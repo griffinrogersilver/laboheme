@@ -11,6 +11,7 @@ to GitHub from the build session.
 | `bohemian-paris-day-12.bundle` | checkpoint 3 (day 12) |
 | `bohemian-paris-day-16.bundle` | checkpoint 4 (day 16) |
 | `bohemian-paris-day-20.bundle` | checkpoint 5 (day 20, release 1.0) |
+| `bohemian-paris-day-24.bundle` | checkpoint 6 (day 24, v1.1 features) |
 | `bohemian-paris-latest.bundle` | everything, including the GitHub upload and the 5-day progress reports |
 
 Restore:
