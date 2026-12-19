@@ -51,6 +51,7 @@ func _ready() -> void:
 	test_commissions()
 	test_guide()
 	test_critics()
+	test_biography()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -864,5 +865,26 @@ func test_critics() -> void:
 	for era in Data.era_order:
 		Game.era_id = era
 		check(Critics.review("poem", "accepted", 0.5).length() > 20, "%s has a critic" % era)
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 43: the memoirs read back as a biography, era by era.
+func test_biography() -> void:
+	Game.new_game("custom", {"name": "Biographer", "career": "painter", "era": "1872"})
+	check(not Memoirs.journal_text().contains("came to"), "no biography before anything happens")
+	Game.memoirs = {"first_work": {"day": 1, "era": "1872"}, "first_sale": {"day": 2, "era": "1872"},
+		"through_clock": {"day": 5, "era": "1925"}, "hung": {"day": 9, "era": "1872"}}
+	var b := Memoirs.biography()
+	var e1872: String = Data.era("1872")["name"]
+	check(b.begins_with("Biographer, painter, came to %s." % e1872), "it opens with who and where (%s)" % b.left(60))
+	check(b.contains("In %s, they made something of their own and sold a first work." % e1872), "clauses in the same era share a sentence")
+	check(b.contains("Then, in %s, they stepped through the café clock." % Data.era("1925")["name"]), "a new era starts a new sentence")
+	check(b.contains("Back in %s, they were accepted by a jury." % e1872), "returning to an era says so")
+	check(Memoirs.journal_text().contains("Biographer, painter"), "the Memoirs page opens with the biography")
+	check(Memoirs._join(["a", "b", "c", "d", "e", "f", "g"]).ends_with("and much else besides"), "long stretches are summarised")
+	check(Memoirs._join(["a"]) == "a" and Memoirs._join(["a", "b"]) == "a and b", "short lists read naturally")
+	Game.new_game("stein")
+	check(Memoirs.biography().contains("Before Paris, they had already"), "a historical life starts with what came before")
 	Game.ui_lock = 0
 	Game.running = false
