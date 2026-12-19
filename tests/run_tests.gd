@@ -1610,3 +1610,13 @@ func test_scene_data() -> void:
 			if day.get_pixel(x, y) != night.get_pixel(x, y):
 				diff += 1
 	check(diff > 0, "windows light up at night")
+	# day 91: the quay's props
+	var P = load("res://scripts/art/props.gd")
+	var kinds := {}
+	for p in sc.props:
+		var ptex: Texture2D = P.texture(p["kind"], pal, int(p.get("variant", 0)))
+		check(ptex.get_size() == Vector2(P.size_of(p["kind"]) * 16), "prop %s is its size" % p["kind"])
+		kinds[p["kind"]] = true
+	for k in ["bouquiniste", "plane_tree", "peniche", "bridge"]:
+		check(kinds.has(k), "the quay has a %s" % k)
+	check(sc.is_solid(Vector2i(2, 22)) and not sc.is_solid(Vector2i(21, 19)), "stalls block, the bridge is walkable")

@@ -15,6 +15,7 @@ const Weather = preload("res://scripts/systems/weather.gd")
 var palette: Dictionary = {}
 var _lit := false   # windows glow from dusk to dawn
 const Facades := preload("res://scripts/art/facades.gd")
+const Props := preload("res://scripts/art/props.gd")
 var scene: RefCounted          # SceneMap for the current scene
 var spots := {}           # loc_id -> Vector2i tile
 var npc_nodes: Array = []
@@ -71,6 +72,8 @@ func _draw() -> void:
 			draw_texture(Pixel.tile(t[0], palette, t[1]), Vector2(x * T, y * T))
 	for b in scene.buildings:
 		draw_texture(Facades.building(b, palette, _lit), Vector2(int(b["x"]) * T, int(b["y"]) * T))
+	for p in scene.props:
+		draw_texture(Props.texture(p["kind"], palette, int(p.get("variant", 0))), Vector2(int(p["x"]) * T, int(p["y"]) * T))
 
 
 func _rebuild_labels() -> void:
