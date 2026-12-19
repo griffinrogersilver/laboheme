@@ -33,6 +33,14 @@ static func init_for_character() -> void:
 		Game.plot_state[pid] = {"step": 0, "base": Game.counters.duplicate(), "base_day": Game.day, "done": false}
 
 
+## Step text that may vary by calling: `<key>_by_career` overrides `<key>` for your career.
+static func text(step: Dictionary, key: String) -> String:
+	var by: Dictionary = step.get(key + "_by_career", {})
+	if by.has(Game.career_id):
+		return by[Game.career_id]
+	return step.get(key, "")
+
+
 static func current_step(pid: String) -> Dictionary:
 	var st: Dictionary = Game.plot_state.get(pid, {})
 	if st.is_empty() or st.get("done", false):
@@ -55,7 +63,7 @@ static func announce_current() -> void:
 	for pid in ordered:
 		var step := current_step(pid)
 		if not step.is_empty():
-			Events.story_card.emit(Data.plots[pid]["title"] + " — " + step.get("title", ""), step.get("intro", ""))
+			Events.story_card.emit(Data.plots[pid]["title"] + " — " + step.get("title", ""), text(step, "intro"))
 
 
 static func check() -> void:
@@ -200,7 +208,7 @@ static func _complete_step(pid: String, step: Dictionary) -> void:
 	st["base"] = Game.counters.duplicate()
 	st["base_day"] = Game.day
 	var steps: Array = plot.get("steps", [])
-	var body: String = step.get("outro", "")
+	var body: String = text(step, "outro")
 	if int(st["step"]) >= steps.size():
 		st["done"] = true
 		Game.bump("plot_done:" + pid)
@@ -209,7 +217,7 @@ static func _complete_step(pid: String, step: Dictionary) -> void:
 		var nxt: Dictionary = steps[int(st["step"])]
 		if body != "":
 			body += "\n\n"
-		body += "NEXT: " + nxt.get("title", "") + "\n" + nxt.get("intro", "")
+		body += "NEXT: " + nxt.get("title", "") + "\n" + text(nxt, "intro")
 		Events.story_card.emit(plot["title"] + " — " + step.get("title", ""), body)
 	Events.plot_advanced.emit(pid, int(st["step"]))
 
@@ -240,5 +248,6 @@ static func objective_lines() -> Array:
 		var step := current_step(pid)
 		if step.is_empty():
 			continue
-		out.append("%s: %s" % [Data.plots[pid]["title"], step.get("objective", step.get("title", ""))])
+		var obj := text(step, "objective")
+		out.append("%s: %s" % [Data.plots[pid]["title"], obj if obj != "" else step.get("title", "")])
 	return out

@@ -1,0 +1,254 @@
+{
+ "id": "custom_bohemian",
+ "title": "A Name of Your Own",
+ "character": "custom",
+ "ending_title": "A Name of Your Own",
+ "summary": "Your own story: an unknown arrival with a cardboard suitcase tries to make a life, and a name, in Paris. It bends to your calling.",
+ "steps": [
+  {
+   "id": "suitcase",
+   "title": "The cardboard suitcase",
+   "intro": "You arrive at the station with a cardboard suitcase, a few coins and an address scribbled on a train ticket. The concierge of your new building looks you up and down.",
+   "objective": "Introduce yourself to the concierge, Madame Pipelet, outside your door.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:concierge",
+     "delta": 1,
+     "label": "Talk to the concierge"
+    }
+   ],
+   "dialogue": {
+    "concierge": "Another one with dreams and no luggage. Rent is on the seventh day. Don't bring wet canvases up my stairs, don't sing after midnight, and if you become famous, remember who kept your mail."
+   },
+   "rewards": {
+    "money": 5,
+    "needs": {
+     "social": 10
+    }
+   },
+   "outro": "She gives you a key, a candle and a long look. Paris begins."
+  },
+  {
+   "id": "first",
+   "title": "First work",
+   "intro": "Nobody in Paris knows your name. The only way to change that is to make something.",
+   "intro_by_career": {
+    "vendor": "Nobody in Paris knows your name. The only way to change that is to sell something.",
+    "patron": "Nobody in Paris knows your name yet. Money opens doors, but taste keeps them open."
+   },
+   "objective": "Make your first work — or, if you deal or collect, make your first deal.",
+   "objective_by_career": {
+    "vendor": "Buy stock and make your first sales at the stall.",
+    "patron": "Buy or commission your first work of art, or host your first salon."
+   },
+   "conditions": [
+    {
+     "type": "any",
+     "label": "Your first work or deal",
+     "of": [
+      {
+       "type": "counter",
+       "key": "create_any",
+       "delta": 1
+      },
+      {
+       "type": "counter",
+       "key": "stall_sales",
+       "delta": 3
+      },
+      {
+       "type": "counter",
+       "key": "collect",
+       "delta": 1
+      },
+      {
+       "type": "counter",
+       "key": "commission",
+       "delta": 1
+      },
+      {
+       "type": "counter",
+       "key": "action:host_salon",
+       "delta": 1
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "career_xp": 40,
+    "rep": 2
+   },
+   "outro": "It isn't much. But it's yours, and it exists, and yesterday it didn't."
+  },
+  {
+   "id": "friends",
+   "title": "Faces in the café",
+   "intro": "A city of two million, and you know one concierge. Time to sit at the zinc and talk.",
+   "objective": "Talk with people eight times.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk_any",
+     "delta": 8,
+     "label": "Conversations"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "charm": 20
+    }
+   },
+   "outro": "Names start to attach to faces. Someone saves you a chair."
+  },
+  {
+   "id": "sale",
+   "title": "The first franc",
+   "intro": "Art is free to make and expensive to live on.",
+   "objective": "Earn 40 ₣ from your calling.",
+   "objective_by_career": {
+    "patron": "Sell a piece from your collection, or reach rank 2 as a patron."
+   },
+   "conditions": [
+    {
+     "type": "any",
+     "label": "Earn from your calling",
+     "of": [
+      {
+       "type": "counter",
+       "key": "earned",
+       "delta": 40
+      },
+      {
+       "type": "counter",
+       "key": "sell:collection",
+       "delta": 1
+      },
+      {
+       "type": "rank",
+       "rank": 2
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "The first money that art ever paid you. You almost frame the coin."
+  },
+  {
+   "id": "rival",
+   "title": "A rival appears",
+   "intro": "Every bohemian needs an enemy: someone whose work you can't stand and can't stop thinking about.",
+   "objective": "Argue about art with someone until you have a real rival (use “Argue about art” in conversation).",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "argue",
+     "delta": 2,
+     "label": "Arguments about art"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 20
+    },
+    "xp": {
+     "charm": 10
+    }
+   },
+   "outro": "You walk home furious and inspired. That is what rivals are for."
+  },
+  {
+   "id": "known",
+   "title": "Known in the quarter",
+   "intro": "People have started to say your name before you introduce yourself.",
+   "objective": "Reach reputation 15.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 15
+    }
+   ],
+   "rewards": {
+    "money": 15,
+    "career_xp": 60
+   },
+   "outro": "The café owner extends you credit. In Paris, that's a knighthood."
+  },
+  {
+   "id": "nest",
+   "title": "A home of your own",
+   "intro": "A garret with nothing in it is a waiting room. Make it a home.",
+   "objective": "Furnish your lodgings with two pieces, or move somewhere bigger.",
+   "conditions": [
+    {
+     "type": "any",
+     "label": "Furnish or move up",
+     "of": [
+      {
+       "type": "counter",
+       "key": "furniture",
+       "delta": 2
+      },
+      {
+       "type": "home",
+       "level": 2
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 15,
+     "health": 5
+    }
+   },
+   "outro": "For the first time, coming home feels like arriving somewhere."
+  },
+  {
+   "id": "masterpiece",
+   "title": "The work they'll remember",
+   "intro": "Everything so far has been practice. Now make the thing that carries your name.",
+   "intro_by_career": {
+    "vendor": "Everything so far has been practice. Now find the one canvas that makes your eye legendary.",
+    "patron": "Everything so far has been practice. Now build a collection the museums will one day beg for."
+   },
+   "objective": "Create a masterwork (quality 70+) — or reach career rank 6.",
+   "objective_by_career": {
+    "vendor": "Reach career rank 6 as a dealer.",
+    "patron": "Reach career rank 6 as a patron."
+   },
+   "conditions": [
+    {
+     "type": "any",
+     "label": "Your masterpiece (or career rank 6)",
+     "of": [
+      {
+       "type": "counter",
+       "key": "masterwork",
+       "delta": 1
+      },
+      {
+       "type": "rank",
+       "rank": 6
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "rep": 10,
+    "money": 30
+   },
+   "outro": "Years later, in a different century, someone will stand in front of it and ask who you were.",
+   "outro_by_career": {
+    "painter": "Your canvas hangs in the gallery window for a week, then in a collector's salon for a century. One day a museum label will carry your name, spelled correctly at last.",
+    "poet": "Your poem is copied out by students and pinned to garret walls. It outlives the review that printed it, the café where you wrote it, and you.",
+    "bard": "Your song escapes you. Errand boys whistle it, organ-grinders steal it, and decades later someone records it without knowing who wrote it. That is the highest praise.",
+    "writer": "Your book finds its readers slowly, then all at once. It will be reprinted long after the publisher who paid you a pittance has gone bust.",
+    "vendor": "Your eye becomes a legend: the dealer who bought unknowns for the price of a meal and was right. Painters you sold for pennies hang in museums with your name in the provenance.",
+    "patron": "Your collection becomes a museum wing. Under every painting, a small card: gift of a bohemian nobody had heard of when they arrived with a cardboard suitcase."
+   }
+  }
+ ]
+}
