@@ -1626,8 +1626,8 @@ func test_scene_data() -> void:
 	# day 93: day and night
 	var DL = load("res://scripts/world/daylight.gd")
 	check(DL.sky(12 * 60).is_equal_approx(Color(1, 1, 1)), "noon light is plain white")
-	var night: Color = DL.sky(0)
-	check(night.b > night.r + 0.2, "night is Van Gogh blue, not grey")
+	var night_sky: Color = DL.sky(0)
+	check(night_sky.b > night_sky.r + 0.2, "night is Van Gogh blue, not grey")
 	var dusk: Color = DL.sky(19 * 60)
 	check(dusk.r > dusk.b, "golden hour on the quai is warm")
 	check(DL.sky(24 * 60 + 30).is_equal_approx(DL.sky(30)), "the light curve wraps at midnight")
