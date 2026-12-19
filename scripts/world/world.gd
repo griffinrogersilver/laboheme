@@ -4,43 +4,19 @@ extends Node2D
 
 const T := 16
 const NameTag = preload("res://scripts/world/name_tag.gd")
-const MAP := [
-	"rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.ggggggggg",
-	"rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.gTgggggTg",
-	"############.############.############.ggggggggg",
-	"############.############.############.ggggTgggg",
-	"###0###a1a##.###2####3###.###4###a5a##.ggggggggg",
-	"..L.....L.....L.....L.....L.....L......gggbggggg",
-	".......................................gTggggggg",
-	".......................................gggggggTg",
-	"rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.ggggPgggg",
-	"rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.gggggbggg",
-	"############.############.############.ggggggggg",
-	"############.############.############.gggTggggg",
-	"###a6a######.####a7a#####.####a8a#####.ggggggggg",
-	".......................................gggggggTg",
-	".......................................gTggggggg",
-	"..L.....L.....L.....L.....L.....L......ggggggggg",
-	"qqqqqqqqqqQqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
-	"wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
-	"wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
-	"wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
-	"wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
-	"wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
-	"qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
-	"qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
-]
-const SLOTS := {
-	"0": "home", "1": "cafe", "2": "studio", "3": "salon", "4": "gallery",
-	"5": "bookshop", "6": "market", "7": "cabaret", "8": "horloge", "P": "park", "Q": "quay",
-}
-const SOLID := "r#aTw012345678"
+const SceneMap = preload("res://scripts/world/scene_map.gd")
+## The scene shown (day 89: scenes are data in data/scenes/; only the Seine exists so far).
+const DEFAULT_SCENE := "seine"
 
 const NpcScript = preload("res://scripts/world/npc.gd")
 const Schedules = preload("res://scripts/systems/schedules.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
 
 var palette: Dictionary = {}
+var _lit := false   # windows glow from dusk to dawn
+const Facades := preload("res://scripts/art/facades.gd")
+const Props := preload("res://scripts/art/props.gd")
+var scene: RefCounted          # SceneMap for the current scene
 var spots := {}           # loc_id -> Vector2i tile
 var npc_nodes: Array = []
 var player: Node2D
@@ -54,11 +30,8 @@ var _light: CanvasModulate
 func _ready() -> void:
 	_light = CanvasModulate.new()
 	add_child(_light)
-	for y in MAP.size():
-		var row: String = MAP[y]
-		for x in row.length():
-			if SLOTS.has(row[x]):
-				spots[SLOTS[row[x]]] = Vector2i(x, y)
+	scene = SceneMap.load_scene(DEFAULT_SCENE)
+	spots = scene.spots()
 	Events.era_changed.connect(_on_era_changed)
 	Events.time_changed.connect(_update_light)
 	Events.time_changed.connect(_update_routines)
@@ -67,7 +40,7 @@ func _ready() -> void:
 
 
 func size_px() -> Vector2:
-	return Vector2(MAP[0].length() * T, MAP.size() * T)
+	return Vector2(scene.width() * T, scene.height() * T)
 
 
 func _on_era_changed(_e: String) -> void:
@@ -93,39 +66,14 @@ func _on_day_started(_d: int) -> void:
 
 
 func _draw() -> void:
-	for y in MAP.size():
-		var row: String = MAP[y]
-		for x in row.length():
-			draw_texture(_tex_for(row[x], x, y), Vector2(x * T, y * T))
-
-
-func _tex_for(ch: String, x: int, y: int) -> Texture2D:
-	match ch:
-		".":
-			return Pixel.tile("street", palette, (x * 7 + y * 3) % 3)
-		"r":
-			return Pixel.tile("roof", palette)
-		"#":
-			return Pixel.tile("wall", palette, 0 if (x % 3 == 1 and y % 2 == 0) else 1)
-		"a":
-			return Pixel.tile("awning", palette)
-		"g", "P":
-			return Pixel.tile("grass", palette, (x + y) % 2)
-		"T":
-			return Pixel.tile("tree", palette)
-		"b":
-			return Pixel.tile("bench", palette)
-		"L":
-			return Pixel.tile("lamp", palette)
-		"q", "Q":
-			return Pixel.tile("quay", palette, (x + y) % 2)
-		"w":
-			return Pixel.tile("water", palette, (x + y) % 3)
-		"=":
-			return Pixel.tile("floor", palette)
-	if SLOTS.has(ch):
-		return Pixel.tile("door", palette)
-	return Pixel.tile("street", palette)
+	for y in scene.height():
+		for x in scene.width():
+			var t: Array = scene.tile_at(x, y)
+			draw_texture(Pixel.tile(t[0], palette, t[1]), Vector2(x * T, y * T))
+	for b in scene.buildings:
+		draw_texture(Facades.building(b, palette, _lit), Vector2(int(b["x"]) * T, int(b["y"]) * T))
+	for p in scene.props:
+		draw_texture(Props.texture(p["kind"], palette, int(p.get("variant", 0))), Vector2(int(p["x"]) * T, int(p["y"]) * T))
 
 
 func _rebuild_labels() -> void:
@@ -244,13 +192,13 @@ func _nearest_walkable(t: Vector2i) -> Vector2i:
 
 
 func tile_char(t: Vector2i) -> String:
-	if t.y < 0 or t.y >= MAP.size() or t.x < 0 or t.x >= MAP[0].length():
+	if t.y < 0 or t.y >= scene.height() or t.x < 0 or t.x >= scene.width():
 		return "#"
-	return MAP[t.y][t.x]
+	return scene.char_at(t)
 
 
 func is_solid_tile(t: Vector2i) -> bool:
-	return SOLID.contains(tile_char(t))
+	return scene.is_solid(t)
 
 
 func is_solid_at(p: Vector2) -> bool:
@@ -296,5 +244,9 @@ func _update_light() -> void:
 		c = Color(1, 1, 1).lerp(Color(1, 0.78, 0.6), (m - 18 * 60) / 120.0)
 	elif m >= 20 * 60:
 		c = Color(1, 0.78, 0.6).lerp(Color(0.42, 0.45, 0.72), (m - 20 * 60) / 120.0)
+	var lit := m >= 19 * 60 or m < 6 * 60
+	if lit != _lit:
+		_lit = lit
+		queue_redraw()
 	var tint := Color(palette.get("tint", "#ffffff"))
 	_light.color = c * tint * Weather.tint_multiplier()

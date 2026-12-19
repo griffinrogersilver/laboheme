@@ -1,0 +1,85 @@
+extends RefCounted
+## A scene's map, read from data/scenes/<id>.json (day 89). Everything the world needs to know
+## about a place's layout lives in that file: the rows, what each character means (tile, how it
+## varies, whether it blocks walking) and which characters are doors to locations.
+## New places (the countryside, Giverny…) are new files, not new code.
+
+var id := ""
+var name := ""
+var rows: Array = []
+var legend: Dictionary = {}
+var slots: Dictionary = {}        # map character -> location id
+var slot_tiles: Dictionary = {}   # map character -> legend entry for slots that aren't doors
+var solid_slots: Array = []
+var props: Array = []           # day 91: pictures bigger than a tile, see scripts/art/props.gd
+var buildings: Array = []       # day 90: painted façades, see scripts/art/facades.gd
+
+
+static func load_scene(scene_id: String) -> RefCounted:
+	var m = load("res://scripts/world/scene_map.gd").new()
+	var d: Dictionary = Data.scenes.get(scene_id, {})
+	m.id = scene_id
+	m.name = d.get("name", scene_id)
+	m.rows = d.get("map", [])
+	m.legend = d.get("legend", {})
+	m.slots = d.get("slots", {})
+	m.slot_tiles = d.get("slot_tiles", {})
+	m.solid_slots = d.get("solid_slots", [])
+	m.buildings = d.get("buildings", [])
+	m.props = d.get("props", [])
+	return m
+
+
+func width() -> int:
+	return 0 if rows.is_empty() else String(rows[0]).length()
+
+
+func height() -> int:
+	return rows.size()
+
+
+func char_at(t: Vector2i) -> String:
+	if t.y < 0 or t.y >= height() or t.x < 0 or t.x >= width():
+		return "#"
+	return String(rows[t.y])[t.x]
+
+
+func is_solid(t: Vector2i) -> bool:
+	var ch := char_at(t)
+	if slots.has(ch):
+		return solid_slots.has(ch)
+	return bool(legend.get(ch, {"solid": true}).get("solid", false))
+
+
+## Location id -> tile, for every door or place in the scene.
+func spots() -> Dictionary:
+	var out := {}
+	for y in height():
+		var row: String = rows[y]
+		for x in row.length():
+			if slots.has(row[x]):
+				out[slots[row[x]]] = Vector2i(x, y)
+	return out
+
+
+## Which generated tile to draw at (x, y): kind and variant.
+func tile_at(x: int, y: int) -> Array:
+	var ch := char_at(Vector2i(x, y))
+	var entry: Dictionary = legend.get(ch, {})
+	if slots.has(ch):
+		entry = slot_tiles.get(ch, {"tile": "door"})
+	return [String(entry.get("tile", "street")), variant(String(entry.get("vary", "")), x, y)]
+
+
+## Named variation rules, so maps don't look tiled.
+static func variant(rule: String, x: int, y: int) -> int:
+	match rule:
+		"street3":
+			return (x * 7 + y * 3) % 3
+		"checker2":
+			return (x + y) % 2
+		"water3":
+			return (x + y) % 3
+		"wall":
+			return 0 if (x % 3 == 1 and y % 2 == 0) else 1
+	return 0

@@ -1,0 +1,353 @@
+{
+ "id": "seine",
+ "name": "The quai and the boulevard",
+ "note": "Rows of the map; each character is explained in the legend. Digits and P/Q are doors or places (see slots).",
+ "map": [
+  "rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.ggggggggg",
+  "rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.gTgggggTg",
+  "############.############.############.ggggggggg",
+  "############.############.############.ggggTgggg",
+  "###0###a1a##.###2####3###.###4###a5a##.ggggggggg",
+  "..L.....Lsss..L.....L.....L.....L......gggbggggg",
+  "....................................s..gTggggggg",
+  ".......................................gggggggTg",
+  "rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.ggggPgggg",
+  "rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.gggggbggg",
+  "############.############.############.ggggggggg",
+  "############.############.############.gggTggggg",
+  "###a6a######.####a7a#####.####a8a#####.ggggggggg",
+  "......ss......ss...sss..........sss....gggggggTg",
+  ".......................................gTggggggg",
+  "..L.....L.....L.....L.....L.....L......ggggggggg",
+  "qqqqqqqqqqQqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
+  "qqkkqqqqkkqqqqkkqqqqqqqqqqqqkkqqqqkkqqqqkkqqqqqq",
+  "qqqqqqtqqqqqtqqqqqqqqqqqqqqqqqqqtqqqqqtqqqqqtqqq"
+ ],
+ "legend": {
+  ".": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "a": {
+   "tile": "awning",
+   "solid": true
+  },
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  "T": {
+   "tile": "tree",
+   "solid": true
+  },
+  "b": {
+   "tile": "bench"
+  },
+  "L": {
+   "tile": "lamp"
+  },
+  "q": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "w": {
+   "tile": "water",
+   "vary": "water3",
+   "solid": true
+  },
+  "=": {
+   "tile": "floor"
+  },
+  "k": {
+   "tile": "quay",
+   "vary": "checker2",
+   "solid": true
+  },
+  "t": {
+   "tile": "quay",
+   "vary": "checker2",
+   "solid": true
+  },
+  "s": {
+   "tile": "street",
+   "vary": "street3",
+   "solid": true
+  }
+ },
+ "slots": {
+  "0": "home",
+  "1": "cafe",
+  "2": "studio",
+  "3": "salon",
+  "4": "gallery",
+  "5": "bookshop",
+  "6": "market",
+  "7": "cabaret",
+  "8": "horloge",
+  "P": "park",
+  "Q": "quay"
+ },
+ "slot_tiles": {
+  "P": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  "Q": {
+   "tile": "quay",
+   "vary": "checker2"
+  }
+ },
+ "solid_slots": [
+  "0",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8"
+ ],
+ "buildings_note": "Whole painted façades over the wall/roof tiles (scripts/art/facades.gd). x,y,w,h in tiles; door = tile offset from x of the door on the bottom row; shop = sign (see facades.gd SHOPS). Collision still comes from the map.",
+ "buildings": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 6,
+   "h": 5,
+   "style": "haussmann",
+   "shop": "",
+   "door": 3
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "w": 6,
+   "h": 5,
+   "style": "cafe",
+   "shop": "cafe",
+   "door": 2
+  },
+  {
+   "x": 13,
+   "y": 0,
+   "w": 6,
+   "h": 5,
+   "style": "atelier",
+   "shop": "",
+   "door": 3
+  },
+  {
+   "x": 19,
+   "y": 0,
+   "w": 6,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "door": 2
+  },
+  {
+   "x": 26,
+   "y": 0,
+   "w": 6,
+   "h": 5,
+   "style": "deco",
+   "shop": "galerie",
+   "door": 3
+  },
+  {
+   "x": 32,
+   "y": 0,
+   "w": 6,
+   "h": 5,
+   "style": "timber",
+   "shop": "librairie",
+   "door": 2
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "w": 8,
+   "h": 5,
+   "style": "plaster",
+   "shop": "boulangerie",
+   "door": 4
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "w": 4,
+   "h": 5,
+   "style": "haussmann",
+   "shop": "tabac"
+  },
+  {
+   "x": 13,
+   "y": 8,
+   "w": 4,
+   "h": 5,
+   "style": "timber",
+   "shop": "fleuriste"
+  },
+  {
+   "x": 17,
+   "y": 8,
+   "w": 8,
+   "h": 5,
+   "style": "deco",
+   "shop": "bal",
+   "door": 1
+  },
+  {
+   "x": 26,
+   "y": 8,
+   "w": 4,
+   "h": 5,
+   "style": "plaster",
+   "shop": "bistro"
+  },
+  {
+   "x": 30,
+   "y": 8,
+   "w": 8,
+   "h": 5,
+   "style": "haussmann",
+   "shop": "horlogerie",
+   "door": 1
+  }
+ ],
+ "props_note": "Pictures bigger than a tile (scripts/art/props.gd); x, y = top-left tile. Stalls (k) and tree trunks (t) are solid map characters under the picture.",
+ "props": [
+  {
+   "kind": "bridge",
+   "x": 20,
+   "y": 17
+  },
+  {
+   "kind": "bouquiniste",
+   "x": 2,
+   "y": 22
+  },
+  {
+   "kind": "bouquiniste",
+   "x": 8,
+   "y": 22
+  },
+  {
+   "kind": "bouquiniste",
+   "x": 14,
+   "y": 22
+  },
+  {
+   "kind": "bouquiniste",
+   "x": 28,
+   "y": 22
+  },
+  {
+   "kind": "bouquiniste",
+   "x": 34,
+   "y": 22
+  },
+  {
+   "kind": "bouquiniste",
+   "x": 40,
+   "y": 22
+  },
+  {
+   "kind": "plane_tree",
+   "x": 5,
+   "y": 21
+  },
+  {
+   "kind": "plane_tree",
+   "x": 11,
+   "y": 21
+  },
+  {
+   "kind": "plane_tree",
+   "x": 31,
+   "y": 21
+  },
+  {
+   "kind": "plane_tree",
+   "x": 37,
+   "y": 21
+  },
+  {
+   "kind": "plane_tree",
+   "x": 43,
+   "y": 21
+  },
+  {
+   "kind": "peniche",
+   "x": 4,
+   "y": 18
+  },
+  {
+   "kind": "peniche",
+   "x": 31,
+   "y": 19,
+   "variant": 1
+  },
+  {
+   "kind": "rowboat",
+   "x": 15,
+   "y": 20
+  },
+  {
+   "kind": "rowboat",
+   "x": 26,
+   "y": 18,
+   "variant": 1
+  },
+  {
+   "kind": "steps",
+   "x": 4,
+   "y": 17
+  },
+  {
+   "kind": "terrace",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "kind": "terrace",
+   "x": 19,
+   "y": 13
+  },
+  {
+   "kind": "terrace",
+   "x": 32,
+   "y": 13
+  },
+  {
+   "kind": "flower_stall",
+   "x": 14,
+   "y": 13
+  },
+  {
+   "kind": "market_stall",
+   "x": 6,
+   "y": 13
+  },
+  {
+   "kind": "morris_column",
+   "x": 36,
+   "y": 5
+  }
+ ]
+}

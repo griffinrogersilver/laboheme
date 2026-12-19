@@ -87,6 +87,7 @@ func _ready() -> void:
 	test_journal_sections()
 	test_ui_components()
 	test_state_fields()
+	test_scene_data()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1578,3 +1579,47 @@ func test_state_fields() -> void:
 	body = body.substr(0, body.find("\nfunc ", 10))
 	for f in SaveLoad.FIELDS:
 		check(body.contains("\t%s = " % f), "reset_state() resets %s" % f)
+
+
+## Day 89: scenes are data; the Seine scene loads and answers the world's questions.
+func test_scene_data() -> void:
+	var SM = load("res://scripts/world/scene_map.gd")
+	var sc = SM.load_scene("seine")
+	check(sc.width() > 0 and sc.height() > 0, "the Seine scene loads (%dx%d)" % [sc.width(), sc.height()])
+	var spots: Dictionary = sc.spots()
+	for loc in ["home", "cafe", "quay", "park"]:
+		check(spots.has(loc), "the scene has a %s" % loc)
+	check(sc.is_solid(spots["home"]) and not sc.is_solid(spots["quay"]), "doors block, the quay is walkable")
+	check(sc.is_solid(Vector2i(-1, 0)), "outside the map blocks")
+	check(sc.tile_at(spots["home"].x, spots["home"].y)[0] == "door", "doors draw as doors")
+	# day 90: painted façades
+	var F = load("res://scripts/art/facades.gd")
+	check(sc.buildings.size() >= 8, "the Seine has a row of façades (%d)" % sc.buildings.size())
+	var pal: Dictionary = Data.era("1872").get("palette", {})
+	var styles := {}
+	for b in sc.buildings:
+		var tex: Texture2D = F.building(b, pal, false)
+		check(tex.get_width() == int(b["w"]) * 16 and tex.get_height() == int(b["h"]) * 16, "façade %s is its size" % b["style"])
+		styles[b["style"]] = true
+	check(styles.size() >= 5, "1800s and 1920s styles mix on the street (%d)" % styles.size())
+	var day: Image = F.building(sc.buildings[0], pal, false).get_image()
+	var night: Image = F.building(sc.buildings[0], pal, true).get_image()
+	var diff := 0
+	for y in day.get_height():
+		for x in day.get_width():
+			if day.get_pixel(x, y) != night.get_pixel(x, y):
+				diff += 1
+	check(diff > 0, "windows light up at night")
+	# day 91: the quay's props
+	var P = load("res://scripts/art/props.gd")
+	var kinds := {}
+	for p in sc.props:
+		var ptex: Texture2D = P.texture(p["kind"], pal, int(p.get("variant", 0)))
+		check(ptex.get_size() == Vector2(P.size_of(p["kind"]) * 16), "prop %s is its size" % p["kind"])
+		kinds[p["kind"]] = true
+	for k in ["bouquiniste", "plane_tree", "peniche", "bridge"]:
+		check(kinds.has(k), "the quay has a %s" % k)
+	check(sc.is_solid(Vector2i(2, 22)) and not sc.is_solid(Vector2i(21, 19)), "stalls block, the bridge is walkable")
+	# day 92: street life
+	for k in ["terrace", "flower_stall", "market_stall", "morris_column"]:
+		check(kinds.has(k), "the street has a %s" % k)

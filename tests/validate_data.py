@@ -344,6 +344,86 @@ for h in (load("help.json") or []):
         if ph not in ("move", "interact", "journal", "settings", "save", "load"):
             errors.append(f"help '{h.get('title')}': unknown placeholder {{{ph}}}")
 
+# Day 89: scenes — rectangular maps, every character explained, doors lead to real places.
+_manifest = load("manifest.json") or {}
+for sid in _manifest.get("scenes", []):
+    sc = load(f"scenes/{sid}.json") or {}
+    rows = sc.get("map", [])
+    where = f"scene {sid}"
+    if not rows:
+        errors.append(f"{where}: empty map")
+        continue
+    if len({len(r) for r in rows}) != 1:
+        errors.append(f"{where}: rows have different lengths")
+    legend, slots = sc.get("legend", {}), sc.get("slots", {})
+    for ch in sorted(set("".join(rows))):
+        if ch not in legend and ch not in slots:
+            errors.append(f"{where}: map character {ch!r} isn't in the legend or slots")
+    for ch, loc in slots.items():
+        if loc not in _loc_ids:
+            errors.append(f"{where}: slot {ch!r} leads to unknown place {loc}")
+    for ch in sc.get("solid_slots", []):
+        if ch not in slots:
+            errors.append(f"{where}: solid slot {ch!r} isn't a slot")
+    # Day 92: props mustn't cut the street apart — every walkable tile and every door's step is reachable.
+    def _walk(x, y):
+        if not (0 <= y < len(rows) and 0 <= x < len(rows[0])):
+            return False
+        ch = rows[y][x]
+        if ch in slots:
+            return ch not in sc.get("solid_slots", [])
+        return not legend.get(ch, {}).get("solid")
+    _open = [(x, y) for y in range(len(rows)) for x in range(len(rows[0])) if _walk(x, y)]
+    if _open:
+        _seen, _todo = {_open[0]}, [_open[0]]
+        while _todo:
+            cx, cy = _todo.pop()
+            for nx, ny in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
+                if (nx, ny) not in _seen and _walk(nx, ny):
+                    _seen.add((nx, ny)); _todo.append((nx, ny))
+        _cut = [t for t in _open if t not in _seen]
+        if _cut:
+            errors.append(f"{where}: {len(_cut)} walkable tiles can't be reached, e.g. {_cut[0]}")
+        for y, r in enumerate(rows):
+            for x, ch in enumerate(r):
+                if ch in sc.get("solid_slots", []) and not any((nx, ny) in _seen for nx, ny in ((x, y + 1), (x, y - 1), (x + 1, y), (x - 1, y))):
+                    errors.append(f"{where}: door {ch!r} has no open step beside it")
+    # Day 91: props are known kinds and stay inside the map.
+    _ptxt = open(os.path.join(ROOT, "..", "scripts", "art", "props.gd"), encoding="utf-8").read()
+    _psizes = {k: (int(a), int(b)) for k, a, b in re.findall(r'"(\w+)": Vector2i\((\d+), (\d+)\)', _ptxt.split("const SIZES")[1].split("}")[0])}
+    for i, pr in enumerate(sc.get("props", [])):
+        k = pr.get("kind")
+        if k not in _psizes:
+            errors.append(f"{where} prop {i}: unknown kind {k}")
+            continue
+        pw, ph = _psizes[k]
+        if pr.get("x", -1) < 0 or pr.get("y", -1) < 0 or pr["x"] + pw > len(rows[0]) or pr["y"] + ph > len(rows):
+            errors.append(f"{where} prop {i} ({k}): outside the map")
+    # Day 90: façades sit on solid wall/roof tiles and stay inside the map.
+    _fac = open(os.path.join(ROOT, "..", "scripts", "art", "facades.gd"), encoding="utf-8").read()
+    _styles = set(re.findall(r'^\t"(\w+)": \[', _fac.split("const STYLE_WALLS")[1].split("}")[0], re.M))
+    _shops = set(re.findall(r'"(\w*)": \[', _fac.split("const SHOPS")[1].split("}")[0]))
+    for i, b in enumerate(sc.get("buildings", [])):
+        bw = f"{where} building {i}"
+        x, y, w, h = (int(b.get(k, -1)) for k in ("x", "y", "w", "h"))
+        if x < 0 or y < 0 or w < 1 or h < 1 or x + w > len(rows[0]) or y + h > len(rows):
+            errors.append(f"{bw}: outside the map")
+            continue
+        if b.get("style") not in _styles:
+            errors.append(f"{bw}: unknown style {b.get('style')}")
+        if b.get("shop", "") not in _shops:
+            errors.append(f"{bw}: unknown shop {b.get('shop')}")
+        for yy in range(y, y + h):
+            for xx in range(x, x + w):
+                ch = rows[yy][xx]
+                if not (legend.get(ch, {}).get("solid") or ch in sc.get("solid_slots", [])):
+                    errors.append(f"{bw}: covers walkable tile {ch!r} at {xx},{yy}")
+                    break
+        if "door" in b:
+            ch = rows[y + h - 1][x + int(b["door"])]
+            if ch not in slots:
+                errors.append(f"{bw}: door isn't on a door slot ({ch!r})")
+
 # Every test_* function in run_tests.gd must be called from _ready (days 27-34 were missed until day 35).
 _src = open(os.path.join(ROOT, "..", "tests", "run_tests.gd"), encoding="utf-8").read()
 _uncalled = sorted(set(re.findall(r"^func (test_\w+)\(", _src, re.M)) - set(re.findall(r"^\t(test_\w+)\(\)", _src, re.M)))
