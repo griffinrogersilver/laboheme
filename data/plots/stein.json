@@ -1,0 +1,144 @@
+{
+ "id": "stein",
+ "title": "Saturdays at Rue de Fleurus",
+ "character": "stein",
+ "ending_title": "Everybody's Autobiography",
+ "summary": "1925: the hostess of 27 rue de Fleurus guides a lost generation and waits for the world to read her.",
+ "steps": [
+  {
+   "id": "saturdays",
+   "title": "Saturday evenings",
+   "intro": "For twenty years your studio at 27 rue de Fleurus has been one of the most famous rooms in Paris: Cézanne, Matisse and Picasso on the walls, and anyone with an introduction at the door on Saturday nights.",
+   "objective": "Host your salon twice.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:host_salon",
+     "delta": 2,
+     "label": "Host your salon"
+    }
+   ],
+   "rewards": {
+    "rep": 4
+   },
+   "outro": "Alice sits with the wives. You sit with the geniuses."
+  },
+  {
+   "id": "kansas",
+   "title": "A young man from Oak Park",
+   "intro": "A young American newspaperman with a letter from Sherwood Anderson wants your opinion of his stories.",
+   "objective": "Become friends with Ernest Hemingway (25).",
+   "conditions": [
+    {
+     "type": "rel",
+     "npc": "hemingway",
+     "value": 25
+    }
+   ],
+   "dialogue": {
+    "hemingway": "Miss Stein, Sherwood Anderson said I should come to you. I've brought some stories. Tell me the truth about them."
+   },
+   "rewards": {
+    "xp": {
+     "prose": 15
+    }
+   },
+   "outro": "You tell him to cut, and cut again, and to give up journalism. He listens — for now."
+  },
+  {
+   "id": "making",
+   "title": "The Making of Americans",
+   "intro": "Your enormous novel — years of work — still has no publisher. Parts of it appear in a little review thanks to Hemingway's help.",
+   "objective": "Write at your desk at home three times.",
+   "actions": [
+    {
+     "id": "gs_write",
+     "label": "Write at the desk in your studio",
+     "location": "home",
+     "minutes": 180,
+     "needs": {
+      "inspiration": -10,
+      "energy": -8
+     },
+     "xp": {
+      "prose": 20
+     },
+     "career_xp": 10,
+     "counter": "gs_write"
+    }
+   ],
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "gs_write",
+     "delta": 3,
+     "label": "Writing sessions"
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "In 1925 a small Paris press finally publishes the whole of “The Making of Americans”. Almost no one reads it all."
+  },
+  {
+   "id": "lost",
+   "title": "A lost generation",
+   "intro": "A garage owner grumbled that the young men who went through the war are a “génération perdue”. You repeat it to Hemingway: that's what you all are, a lost generation.",
+   "objective": "Talk with F. Scott Fitzgerald (at the cabaret) and Pablo Picasso (at the studio).",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:fitzgerald",
+     "delta": 1,
+     "label": "Talk to Fitzgerald"
+    },
+    {
+     "type": "counter",
+     "key": "talk:picasso",
+     "delta": 1,
+     "label": "Talk to Picasso"
+    }
+   ],
+   "dialogue": {
+    "picasso": "Everyone said your portrait didn't look like you. I told them: she will.",
+    "fitzgerald": "Miss Stein, your letter about Gatsby — I've read it twenty times. Nobody else saw what I was trying to do."
+   },
+   "rewards": {
+    "rep": 4
+   },
+   "outro": "Hemingway will put your phrase at the front of his first novel."
+  },
+  {
+   "id": "new",
+   "title": "New painters",
+   "intro": "Matisse and Picasso are famous now. Your eye wants something new.",
+   "objective": "Grow your collection to five works (commission a portrait at the studio, or buy from a hungry artist at the café).",
+   "conditions": [
+    {
+     "type": "collection",
+     "count": 5
+    }
+   ],
+   "rewards": {
+    "career_xp": 40
+   },
+   "outro": "Some of your new painters will be forgotten. That is the risk of having an eye."
+  },
+  {
+   "id": "auto",
+   "title": "The autobiography",
+   "intro": "Everyone wants to know about the Saturdays. Perhaps Alice should tell them.",
+   "objective": "Reach reputation 60.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 60
+    }
+   ],
+   "rewards": {
+    "rep": 5
+   },
+   "outro": "In 1933 you publish “The Autobiography of Alice B. Toklas” — your own life, told in Alice's voice. It becomes a bestseller and makes you famous across America; you tour the United States in 1934–35. You and Alice survive the Second World War in the French countryside. You die in 1946; Alice lives on in Paris for another twenty years."
+  }
+ ]
+}
