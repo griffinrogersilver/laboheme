@@ -1,6 +1,6 @@
-# Status — v1.6 released (day 50), 2026-12-19
+# Status — v1.6 released; v1.7 in progress (checkpoint day 52), 2026-12-19
 
-**Stopping point:** v1.6 is complete, tested on the target machine and published. Nothing is half-done.
+**Stopping point:** checkpoint 13 (day 52). v1.6 is released; days 51–52 of v1.7 (season income, opening-day stalls) are merged, tested (**1811/1811** in Godot 4.8 on the target machine) and saved locally and on GitHub. Nothing is half-done. Next: days 53–55, then the report for days 51–55 and v1.7.
 
 | Item | State |
 |---|---|
@@ -10,8 +10,6 @@
 | Docs | PLAN (v1.0–v1.6 schedules), DEVLOG (checkpoints 1–12 + notes), BALANCE, progress reports for days 1–50 |
 | Waiting on the user | Optional: `git push origin --tags`. The VS Code "Trust this folder?" prompt, then `tools\open_vscode.bat`. To get a `.exe`: Godot → Editor → Manage Export Templates → Download and Install, then `tools\export_windows.bat`. `C:\dev\_to_delete\` (spare `.uid` copies) can be deleted |
 
-## Ideas for v1.7 (days 51–55, checkpoint day 52)
-- Count commission fees and medal prizes in the season review.
-- Vendors at the great fairs: a stall at an exhibition's opening day.
+## Remaining ideas for v1.7 (days 53–55)
 - A "Hall of past lives" with filters by era and career.
 - A Windows build attached to a GitHub release, once export templates are installed.
