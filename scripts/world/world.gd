@@ -19,8 +19,8 @@ const Props := preload("res://scripts/art/props.gd")
 const Daylight := preload("res://scripts/world/daylight.gd")
 const NightLights := preload("res://scripts/world/night_lights.gd")
 const FairyLights := preload("res://scripts/world/fairy_lights.gd")
-var night_lights: Node2D
-var fairy_lights: CanvasLayer
+var night_lights: NightLights
+var fairy_lights: FairyLights
 var scene: RefCounted          # SceneMap for the current scene
 var spots := {}           # loc_id -> Vector2i tile
 var npc_nodes: Array = []
