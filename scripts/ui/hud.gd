@@ -19,11 +19,11 @@ var _toasts: VBoxContainer
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	var top := PanelContainer.new()
-	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(top)
 	var row := HBoxContainer.new()
@@ -40,7 +40,7 @@ func _ready() -> void:
 	_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 	var needs_panel := PanelContainer.new()
-	needs_panel.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	needs_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	needs_panel.position = Vector2(4, 360 - 66)
 	needs_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(needs_panel)

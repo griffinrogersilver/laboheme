@@ -1,0 +1,87 @@
+extends Node
+## Visual smoke test: drives the real game UI and saves screenshots to res://screenshots/.
+## Run this scene from the editor (F6) or:
+##   godot --path . res://tests/visual_smoke.tscn
+## (needs a window — not --headless — because it captures the rendered viewport).
+
+const MainScene = preload("res://scenes/main.tscn")
+
+var main
+var log_lines: Array = []
+
+
+func _ready() -> void:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://screenshots"))
+	main = MainScene.instantiate()
+	add_child(main)
+	await _frames(8)
+	await _shot("01_title")
+	main.title.show_characters()
+	await _shot("02_characters")
+	main.title.show_custom()
+	await _shot("03_custom_bohemian")
+
+	Game.new_game("rimbaud")
+	await _shot("04_story_card")
+	_close_cards()
+	await _shot("05_street_1872")
+	main.action_menu.open_location("cafe")
+	await _shot("06_cafe_menu")
+	main.action_menu.close_modal()
+	main.dialogue.talk("verlaine")
+	await _shot("07_dialogue")
+	main.dialogue.close_modal()
+	_close_cards()
+	main.journal.open_journal()
+	await _shot("08_journal_life")
+	main.journal._switch("stories")
+	await _shot("09_journal_stories")
+	main.journal.close_modal()
+
+	for e in ["1874", "1887", "1925", "1971"]:
+		Game.travel_to_era(e)
+		_close_cards()
+		Game.minute = 13 * 60
+		Events.time_changed.emit()
+		await _shot("10_era_" + e)
+
+	Game.minute = 23 * 60
+	Events.time_changed.emit()
+	await _shot("11_night_1971")
+
+	Game.new_game("stein")
+	_close_cards()
+	main.action_menu.open_location("salon")
+	await _shot("12_stein_salon_menu")
+	main.action_menu.close_modal()
+	main.action_menu.open_location("gallery")
+	await _shot("13_stein_gallery_collection")
+	main.action_menu.close_modal()
+
+	Game.set_flag("clock_unlocked")
+	main.era_menu.open_menu()
+	await _shot("14_era_clock")
+	main.era_menu.close_modal()
+
+	var f := FileAccess.open("res://screenshots/smoke_log.txt", FileAccess.WRITE)
+	f.store_string("\n".join(PackedStringArray(log_lines)) + "\nui_lock=%d\nDONE\n" % Game.ui_lock)
+	f.close()
+	get_tree().quit()
+
+
+func _close_cards() -> void:
+	main.story._queue.clear()
+	main.story.close_modal()
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func _shot(name: String) -> void:
+	await _frames(4)
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	img.save_png("res://screenshots/%s.png" % name)
+	log_lines.append("%s ui_lock=%d era=%s" % [name, Game.ui_lock, Game.era_id])
