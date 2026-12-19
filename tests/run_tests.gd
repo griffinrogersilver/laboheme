@@ -72,6 +72,7 @@ func _ready() -> void:
 	test_collection_market()
 	test_rival_fame()
 	test_calendar()
+	test_codas()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1321,5 +1322,24 @@ func test_calendar() -> void:
 	var j = JournalScript.new()
 	check(j._life().contains("Upcoming"), "the Life tab shows what's coming")
 	j.free()
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 66: a retired historical life closes with what became of the real person.
+func test_codas() -> void:
+	var real_path: String = Lives.path
+	Lives.path = "user://lives_coda_test.json"
+	Lives.move_save = false
+	Game.new_game("monet")
+	var e := Lives.retire()
+	check(String(e["coda"]).begins_with("The real Monet"), "Monet's epilogue ends with Giverny")
+	check(Lives.summary(e).contains("water lilies"), "the coda appears on the past-lives line")
+	Game.new_game("custom", {"name": "Nobody", "career": "poet", "era": "1872"})
+	var c := Lives.retire()
+	check(String(c["coda"]) == "" and not Lives.summary(c).contains("The real"), "an invented bohemian has no coda")
+	DirAccess.remove_absolute(Lives.path)
+	Lives.path = real_path
+	Lives.move_save = true
 	Game.ui_lock = 0
 	Game.running = false

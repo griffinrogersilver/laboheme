@@ -27,6 +27,8 @@ static func retire() -> Dictionary:
 		"title": Careers.title(), "era": Game.native_era, "days": Game.day, "reputation": int(Game.reputation),
 		"money": int(Game.money), "memoirs": Game.memoirs.size(), "biography": Memoirs.biography(),
 		"ended": Time.get_date_string_from_system(),
+		# Day 66: historical characters close with what became of the real person.
+		"coda": String(Data.characters.get(Game.character_id, {}).get("coda", "")),
 	}
 	var lives := all()
 	lives.push_front(entry)
@@ -70,4 +72,5 @@ static func summary(e: Dictionary) -> String:
 	var mem := int(e.get("memoirs", 0))
 	return "[b]%s[/b] — %s, %s · %d %s · reputation %d · %d %s\n[i]%s[/i]" % [
 		e.get("name", "?"), e.get("title", ""), e.get("career", ""), days, "day" if days == 1 else "days",
-		int(e.get("reputation", 0)), mem, "memoir" if mem == 1 else "memoirs", e.get("biography", "")]
+		int(e.get("reputation", 0)), mem, "memoir" if mem == 1 else "memoirs", e.get("biography", "")] + \
+		("\n[color=#9a8a70]%s[/color]" % e["coda"] if String(e.get("coda", "")) != "" else "")
