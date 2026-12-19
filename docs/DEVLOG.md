@@ -622,3 +622,10 @@ open in the editor is closed.
   towards their quarter (the scene's `exits`).
 
 **Verified:** 2398/2398 tests in Godot 4.8 on the target machine; smoke test clean.
+
+## Release v3.0.0 — Day 101
+
+The street by the Seine (façades, quay, street props, outdoor spots), day and night light with
+fairy lights, the time hub and stat hub, effect icons, real history for every life, and
+biographical homes. 2398/2398 tests in Godot 4.8 on the target machine; smoke test clean.
+Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history inside the eras.

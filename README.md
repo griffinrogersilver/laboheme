@@ -2,7 +2,7 @@
 
 *A pixel-art life sim of bohemian Paris, 1872 – 1971.* Built with **Godot 4.8** and GDScript.
 
-![The quarter in 1887 Montmartre](docs/screenshots/10_era_1887.png)
+![The quai at night, with fairy lights over the café terrace](docs/screenshots/11_night_1971.png)
 
 You live as a poet, painter, bard (who becomes a musician), writer, vendor or patron of the arts.
 You eat, sleep, pay rent, make friends, create works of art, sell them, rise through ten career
@@ -12,8 +12,17 @@ F. Scott Fitzgerald**, each with a storyline drawn from their documented lives. 
 **your own invented bohemian**. **Jim Morrison** appears as a guest in 1971 and becomes playable
 once you befriend him. The game also has its own non-historical main plot, **The Lost Hours**.
 
+**New in v3.0:** a street by the Seine painted building by building (Haussmann stone, old plaster,
+half-timbering, Art Deco), bookstalls, barges and a stone bridge; a day that turns golden, violet
+and then Van Gogh blue, with gas lamps and fairy lights; a time dial (top right) and a stat hub
+(lower left, cycle it with H); icons on every action showing what it raises or lowers; an easel
+by the river and other open-air spots; each life's real address; and **real history**: Stein sees
+the Germans enter Paris, Hemingway goes to Spain, Verlaine fires on Rimbaud in Brussels (see
+[docs/HISTORY.md](docs/HISTORY.md)).
+
 | | |
 |---|---|
+| ![The street by day](docs/screenshots/05_street_1872.png) | ![Effect icons in the café](docs/screenshots/06_cafe_menu.png) |
 | ![Character select](docs/screenshots/02_characters.png) | ![Story card](docs/screenshots/04_story_card.png) |
 | ![Café menu](docs/screenshots/06_cafe_menu.png) | ![Journal](docs/screenshots/09_journal_stories.png) |
 | ![1925](docs/screenshots/10_era_1925.png) | ![The clock](docs/screenshots/14_era_clock.png) |
@@ -159,14 +168,14 @@ No binary art assets: every tile and sprite is drawn at runtime from palette str
   decisions and compromises, and a `git bundle` backup in `C:\dev\bohemian-paris-backups\`.
   Recovery point objective: exactly 4 development days.
 - **Verified in Godot 4.8 on this machine** before every release: v1.0 293/293, v1.1 1422/1422,
-  v1.2 1501/1501, v1.3 1649/1649, v1.4 1721/1721, v1.5 1769/1769, v1.6 1802/1802, v1.7 1818/1818, v1.8 1850/1850, v1.9 1863/1863, v2.0 1882/1882, v2.1 1896/1896, v2.2 1913/1913, v2.3 1925/1925, v2.4 **2070/2070** (v1.3 found that 7 test groups had never been wired in; see the
+  v1.2 1501/1501, v1.3 1649/1649, v1.4 1721/1721, v1.5 1769/1769, v1.6 1802/1802, v1.7 1818/1818, v1.8 1850/1850, v1.9 1863/1863, v2.0 1882/1882, v2.1 1896/1896, v2.2 1913/1913, v2.3 1925/1925, v2.4 2070/2070, v3.0 **2398/2398** (v1.3 found that 7 test groups had never been wired in; see the
   [days 31–35 report](docs/progress/days-31-35.md)). The visual smoke test drives every screen and
   captured the screenshots above.
 
 ### GitHub
 Repository: **https://github.com/griffinrogersilver/laboheme** (private, isolated from other projects).
-It holds every branch. Each 4-day checkpoint is also a branch (`checkpoints/day-04` … `checkpoints/day-88`,
-plus `release/v1.0.0` … `release/v2.4.0`), because the build session could not push git tags. The annotated
+It holds every branch. Each 4-day checkpoint is also a branch (`checkpoints/day-04` … `checkpoints/day-100`,
+plus `release/v1.0.0` … `release/v3.0.0`), because the build session could not push git tags. The annotated
 `checkpoint/day-NN` tags live in the local clone and the bundles. To push them as well, run
 `git push origin --tags` from `C:\dev\bohemian-paris` with your own GitHub credentials.
 `tools/publish_to_github.sh` can publish a fresh copy under another name.
