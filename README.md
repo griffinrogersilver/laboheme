@@ -139,7 +139,7 @@ scripts/systems/         time, needs, economy, leveling, careers, plots, random 
 scripts/world/           world map, player, NPCs
 scripts/ui/              HUD, action menu, dialogue, story cards, journal, era clock, title screen
 data/                    ALL content as JSON: eras, locations, careers/, characters, npcs, events, plots/
-tests/                   run_tests.gd (1925 checks, incl. an in-engine balance bot), visual_smoke.gd, validate_data.py
+tests/                   run_tests.gd (2070 checks, incl. an in-engine balance bot), visual_smoke.gd, validate_data.py
 tools/                   Windows launchers, GitHub publisher, checkpoint re-creator
 docs/                    PLAN.md (day-by-day plan), DEVLOG.md (decisions & compromises), screenshots
 ```
@@ -150,7 +150,7 @@ No binary art assets: every tile and sprite is drawn at runtime from palette str
 
 ## How it was built
 
-- **Progress reports every 5 days:** [`docs/progress/`](docs/progress/README.md): what was done, the decisions made and the branches, for days 1–5, 6–10, 11–15, 16–20, 21–25, 26–30, 31–35, 36–40, 41–45, 46–50, 51–55, 56–60, 61–65, 66–70, 71–75, 76–80 and 81–84.
+- **Progress reports every 5 days:** [`docs/progress/`](docs/progress/README.md): what was done, the decisions made and the branches, for days 1–5, 6–10, 11–15, 16–20, 21–25, 26–30, 31–35, 36–40, 41–45, 46–50, 51–55, 56–60, 61–65, 66–70, 71–75, 76–80, 81–84 and 85–88.
 - **Plan first:** [`docs/PLAN.md`](docs/PLAN.md) — 20 development days with hour estimates (~102 h),
   architecture, branch map and the checkpoint protocol.
 - **One branch per system or story** (`feature/*`, `career/*`, `plot/*`, `fix/*`, `docs`), each merged
@@ -159,14 +159,14 @@ No binary art assets: every tile and sprite is drawn at runtime from palette str
   decisions and compromises, and a `git bundle` backup in `C:\dev\bohemian-paris-backups\`.
   Recovery point objective: exactly 4 development days.
 - **Verified in Godot 4.8 on this machine** before every release: v1.0 293/293, v1.1 1422/1422,
-  v1.2 1501/1501, v1.3 1649/1649, v1.4 1721/1721, v1.5 1769/1769, v1.6 1802/1802, v1.7 1818/1818, v1.8 1850/1850, v1.9 1863/1863, v2.0 1882/1882, v2.1 1896/1896, v2.2 1913/1913, v2.3 **1925/1925** (v1.3 found that 7 test groups had never been wired in; see the
+  v1.2 1501/1501, v1.3 1649/1649, v1.4 1721/1721, v1.5 1769/1769, v1.6 1802/1802, v1.7 1818/1818, v1.8 1850/1850, v1.9 1863/1863, v2.0 1882/1882, v2.1 1896/1896, v2.2 1913/1913, v2.3 1925/1925, v2.4 **2070/2070** (v1.3 found that 7 test groups had never been wired in; see the
   [days 31–35 report](docs/progress/days-31-35.md)). The visual smoke test drives every screen and
   captured the screenshots above.
 
 ### GitHub
 Repository: **https://github.com/griffinrogersilver/laboheme** (private, isolated from other projects).
-It holds every branch. Each 4-day checkpoint is also a branch (`checkpoints/day-04` … `checkpoints/day-84`,
-plus `release/v1.0.0` … `release/v2.3.0`), because the build session could not push git tags. The annotated
+It holds every branch. Each 4-day checkpoint is also a branch (`checkpoints/day-04` … `checkpoints/day-88`,
+plus `release/v1.0.0` … `release/v2.4.0`), because the build session could not push git tags. The annotated
 `checkpoint/day-NN` tags live in the local clone and the bundles. To push them as well, run
 `git push origin --tags` from `C:\dev\bohemian-paris` with your own GitHub credentials.
 `tools/publish_to_github.sh` can publish a fresh copy under another name.
@@ -181,7 +181,7 @@ early-1920s Paris lives in "1925").
 
 ## Recreate every 4-day checkpoint
 
-This script rebuilds the project exactly as it stood at the end of **every 4-day checkpoint: day 4, 8, 12, … 84** (and each later one automatically).
+This script rebuilds the project exactly as it stood at the end of **every 4-day checkpoint: day 4, 8, 12, … 88** (and each later one automatically).
 Each checkpoint goes in its own folder, and a full clone keeps every branch. Run it from Git Bash,
 WSL or any shell with git. The source can be GitHub or a backup bundle:
 
@@ -189,7 +189,7 @@ WSL or any shell with git. The source can be GitHub or a backup bundle:
 # from GitHub (after publishing):
 bash tools/recreate_checkpoints.sh https://github.com/griffinrogersilver/laboheme.git recreated
 # or entirely offline, from the latest backup bundle:
-bash tools/recreate_checkpoints.sh C:/dev/bohemian-paris-backups/bohemian-paris-day-84.bundle recreated
+bash tools/recreate_checkpoints.sh C:/dev/bohemian-paris-backups/bohemian-paris-day-88.bundle recreated
 # or restore only up to an earlier checkpoint, from its own bundle:
 bash tools/recreate_checkpoints.sh C:/dev/bohemian-paris-backups/bohemian-paris-day-12.bundle recreated-12
 ```

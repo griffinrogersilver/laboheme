@@ -132,6 +132,12 @@ static func deliver(id: String) -> String:
 	return "%s is delighted with “%s”." % [_npc_name(c["npc"]), w["title"]]
 
 
+## Journal section (see scripts/ui/journal_sections.gd).
+static func journal_section() -> String:
+	var lines := journal_lines()
+	return "" if lines.is_empty() else "[b]Commissions[/b]\n" + "\n".join(PackedStringArray(lines))
+
+
 static func journal_lines() -> Array:
 	var out := []
 	for c in Game.commissions:

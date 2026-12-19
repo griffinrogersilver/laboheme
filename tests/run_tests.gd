@@ -84,6 +84,9 @@ func _ready() -> void:
 	test_help()
 	test_save_slots()
 	test_action_providers()
+	test_journal_sections()
+	test_ui_components()
+	test_state_fields()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1524,3 +1527,54 @@ func test_action_providers() -> void:
 	check(AP.blocker({"special": "sleep"}) == "" and AP.perform({"special": "sleep"}) == "", "unowned actions pass through")
 	var src := FileAccess.get_file_as_string("res://scripts/systems/careers.gd")
 	check(not src.contains("Exhibitions.") and not src.contains("Commissions.") and not src.contains("Apprentice."), "careers.gd doesn't reach into the provider systems")
+
+
+## Decoupling pass: the Life tab is assembled from sections the systems provide.
+func test_journal_sections() -> void:
+	var JS = load("res://scripts/ui/journal_sections.gd")
+	for s in JS.TOP + JS.BOTTOM:
+		check(s.has_method("journal_section") or "journal_section" in s.get_script_method_list().map(func(m): return m["name"]), "%s provides a journal section" % s.resource_path.get_file())
+	Game.new_game("custom", {"name": "Sectioned", "career": "writer", "era": "1925"})
+	var j = JournalScript.new()
+	check(j._life().contains("Novel in progress"), "careers supply the writer's progress")
+	check(not j._life().contains("[b]Commissions[/b]"), "an empty section is left out")
+	Game.commissions = [{"id": "s", "npc": "hemingway", "type": "story", "min_q": 10, "fee": 5.0, "due": Game.day + 3, "what": "a test"}]
+	check(j._life().contains("[b]Commissions[/b]"), "an open commission appears")
+	check(j._life().find("Upcoming") < j._life().find("[b]Skills[/b]"), "top sections come before the skills")
+	Game.commissions = []
+	j.free()
+	var src := FileAccess.get_file_as_string("res://scripts/ui/journal.gd")
+	check(not src.contains("Commissions.") and not src.contains("Apprentice.") and not src.contains("Calendar."), "journal.gd doesn't reach into those systems")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Polish: small UI components behave on their own.
+func test_ui_components() -> void:
+	var TS = load("res://scripts/ui/toast_stack.gd")
+	var stack = TS.new()
+	add_child(stack)
+	for i in TS.MAX_VISIBLE + 3:
+		stack.push("Notice %d" % i)
+	check(stack.get_child_count() == TS.MAX_VISIBLE, "toasts stop at %d visible" % TS.MAX_VISIBLE)
+	stack.queue_free()
+	var UK = load("res://scripts/ui/ui_kit.gd")
+	var sc: ScrollContainer = UK.scroll_text("[b]Hi[/b]", Vector2(200, 100))
+	check(sc.custom_minimum_size == Vector2(200, 100) and sc.get_child(0) is RichTextLabel, "scroll_text builds a scrolling text page")
+	sc.free()
+
+
+## Guard rail: every variable in game.gd is either saved (FIELDS) or declared runtime-only, and
+## everything saved is reset for a new life.
+func test_state_fields() -> void:
+	var listed: Array = SaveLoad.FIELDS + SaveLoad.RUNTIME_ONLY
+	for p in Game.get_script().get_script_property_list():
+		if p["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			check(listed.has(p["name"]), "Game.%s is saved or declared runtime-only" % p["name"])
+	for f in SaveLoad.FIELDS:
+		check(f in Game, "saved field %s exists on Game" % f)
+	var src := FileAccess.get_file_as_string("res://scripts/autoload/game.gd")
+	var body := src.substr(src.find("func reset_state()"))
+	body = body.substr(0, body.find("\nfunc ", 10))
+	for f in SaveLoad.FIELDS:
+		check(body.contains("\t%s = " % f), "reset_state() resets %s" % f)

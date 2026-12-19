@@ -112,17 +112,7 @@ func open_help() -> void:
 	open_modal()
 	UiKit.clear(body)
 	body.add_child(UiKit.label("How to play", 12, UiKit.GOLD))
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(380, 230)
-	body.add_child(scroll)
-	var t := RichTextLabel.new()
-	t.bbcode_enabled = true
-	t.fit_content = true
-	t.custom_minimum_size = Vector2(370, 0)
-	t.add_theme_font_size_override("normal_font_size", 8)
-	t.add_theme_font_size_override("bold_font_size", 9)
-	t.text = Help.text()
-	scroll.add_child(t)
+	body.add_child(UiKit.scroll_text(Help.text(), Vector2(380, 230), 8))
 	body.add_child(UiKit.button("Back", open_menu, 8))
 	_focus_first.call_deferred()
 

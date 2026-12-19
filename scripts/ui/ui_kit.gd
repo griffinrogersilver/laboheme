@@ -100,3 +100,20 @@ static func clear(node: Node) -> void:
 	for c in node.get_children():
 		node.remove_child(c)
 		c.queue_free()
+
+
+## A scrolling block of BBCode text (polish): used by How to play, Past lives and Settings help.
+static func scroll_text(text: String, box: Vector2, font_size: int = 9) -> ScrollContainer:
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = box
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var t := RichTextLabel.new()
+	t.bbcode_enabled = true
+	t.fit_content = true
+	t.custom_minimum_size = Vector2(box.x - 10.0, 0)
+	t.add_theme_font_size_override("normal_font_size", font_size)
+	t.add_theme_font_size_override("bold_font_size", font_size + 1)
+	t.add_theme_font_size_override("italics_font_size", font_size)
+	t.text = text
+	scroll.add_child(t)
+	return scroll

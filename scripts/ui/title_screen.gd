@@ -106,17 +106,7 @@ func show_slots() -> void:
 func show_help() -> void:
 	UiKit.clear(_content)
 	_content.add_child(UiKit.label("How to play", 14, UiKit.GOLD))
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(600, PAGE_HEIGHT)
-	_content.add_child(scroll)
-	var t := RichTextLabel.new()
-	t.bbcode_enabled = true
-	t.fit_content = true
-	t.custom_minimum_size = Vector2(590, 0)
-	t.add_theme_font_size_override("normal_font_size", 9)
-	t.add_theme_font_size_override("bold_font_size", 10)
-	t.text = Help.text()
-	scroll.add_child(t)
+	_content.add_child(UiKit.scroll_text(Help.text(), Vector2(600, PAGE_HEIGHT)))
 	_content.add_child(_back_button(show_main))
 	_focus_first.call_deferred()
 
@@ -136,23 +126,12 @@ func show_past_lives(epilogue: Dictionary = {}) -> void:
 		row.add_child(UiKit.button("Career: %s" % (_filter_career if _filter_career != "" else "all"), _cycle_career, 8))
 		row.add_child(UiKit.button("Era: %s" % (Data.era(_filter_era).get("name", _filter_era) if _filter_era != "" else "all"), _cycle_era, 8))
 		_content.add_child(row)
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(600, PAGE_HEIGHT)
-	_content.add_child(scroll)
-	var text := RichTextLabel.new()
-	text.bbcode_enabled = true
-	text.fit_content = true
-	text.custom_minimum_size = Vector2(590, 0)
-	text.add_theme_font_size_override("normal_font_size", 9)
-	text.add_theme_font_size_override("bold_font_size", 10)
-	text.add_theme_font_size_override("italics_font_size", 9)
 	var parts := PackedStringArray()
 	for e in ([epilogue] if not epilogue.is_empty() else Lives.filtered(_filter_career, _filter_era)):
 		parts.append(Lives.summary(e))
 	if parts.is_empty():
 		parts.append("[i]No past lives match.[/i]")
-	text.text = "\n\n".join(parts)
-	scroll.add_child(text)
+	_content.add_child(UiKit.scroll_text("\n\n".join(parts), Vector2(600, PAGE_HEIGHT)))
 	_content.add_child(_back_button(show_main))
 	_focus_first.call_deferred()
 

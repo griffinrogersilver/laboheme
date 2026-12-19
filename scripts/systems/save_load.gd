@@ -9,6 +9,9 @@ const FIELDS := [
 	"reputation", "home_level", "furniture", "weather", "market", "rent_arrears", "works", "collection", "stock", "chapters",
 	"relationships", "romance", "rivalry", "partner", "last_seen", "memoirs", "exhibitions", "commissions", "hints_seen", "apprentice", "critic_favor", "season_base", "rival_fame", "talked_today", "counters", "flags", "plot_state", "log_lines",
 ]
+## Game variables that are deliberately NOT saved (runtime only). Every other `var` in game.gd
+## must be listed in FIELDS; a test fails otherwise, so new state can't be forgotten by saving.
+const RUNTIME_ONLY := ["running", "ui_lock", "sleep_quality", "_minute_accum", "weather_fx_enabled", "hints_enabled", "last_hint_at"]
 const INT_FIELDS := ["day", "minute", "speed", "career_xp", "career_rank", "home_level", "rent_arrears", "stock"]
 
 

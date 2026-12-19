@@ -42,6 +42,11 @@ static func upcoming(limit: int = 8) -> Array:
 	return out.slice(0, limit)
 
 
+## Journal section (see scripts/ui/journal_sections.gd).
+static func journal_section() -> String:
+	return journal_text().strip_edges()
+
+
 static func journal_text() -> String:
 	var items := upcoming()
 	if items.is_empty():
