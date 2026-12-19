@@ -272,3 +272,28 @@ test captured 15 screens, including the furnished garret.
   The presets pass Godot's checks; building takes two clicks on the machine (see README).
 - After the fixes: **1649/1649** in Godot 4.8 on the target machine; visual smoke test clean
   (18 screens, including the story-choice card).
+
+## Checkpoint 9 — Day 36 (v1.4 in progress: memoirs)
+
+**Built**
+- *Day 36, memoirs:* 25 lifetime milestones in `data/memoirs.json` (first work, first sale,
+  first masterwork, ranks 5 and 10, a name in Paris, two rooms and a studio, eviction, a night on a
+  bench, the hospital, through the clock, every Paris, snow, a worthy rival, a partner, a choice
+  you couldn't take back, a finished novel, a collector's eye, paying it forward, ten story turns).
+  Each is written once, with the day and era, announced with a toast, logged in the diary, and
+  shown on a new **Memoirs** tab in the journal. Saved with the game.
+- Stories and memoirs now share one condition engine (`Plots.cond_met`), which gains an `all`
+  type. `Game.check_progress()` runs both checks wherever stories were checked before.
+
+**Decisions**
+- Milestones a character already has on day 1 (Stein's rank and studio, Fitzgerald's fame) are
+  written in quietly as *before Paris*. They don't fire five toasts on the first frame.
+- No preload cycle: `memoirs.gd` uses `plots.gd`, never the reverse.
+- The validator rejects a memoir whose counter the game never bumps, so a typo can't create a
+  milestone nobody can earn.
+
+**Compromises**
+- Memoirs are per life, not across lives (no account-wide achievements).
+- They have no reward. They're a record, not a goal list, by design.
+
+**Verified:** 1663/1663 tests in Godot 4.8 on the target machine.
