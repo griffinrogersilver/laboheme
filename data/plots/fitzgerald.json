@@ -1,0 +1,166 @@
+{
+ "id": "fitzgerald",
+ "title": "After Gatsby",
+ "character": "fitzgerald",
+ "ending_title": "The Green Light",
+ "summary": "1925: the golden boy of the Jazz Age waits for the world to understand his best book.",
+ "steps": [
+  {
+   "id": "reviews",
+   "title": "The reviews",
+   "intro": "April 1925. “The Great Gatsby” is out. You think it's the best thing you've done. The reviews are mixed and the sales disappointing.",
+   "objective": "Read the reviews of Gatsby at the bookshop.",
+   "actions": [
+    {
+     "id": "sf_reviews",
+     "label": "Read the American reviews of Gatsby",
+     "location": "bookshop",
+     "minutes": 60,
+     "once": true,
+     "needs": {
+      "inspiration": -10,
+      "social": -5
+     },
+     "story": {
+      "title": "The reviews",
+      "body": "Some critics call it a masterpiece. One calls it a dud. The sales are well below your earlier books. You read every review twice and the bad ones three times."
+     }
+    }
+   ],
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:sf_reviews",
+     "delta": 1,
+     "label": "Read the reviews"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "prose": 10
+    }
+   },
+   "outro": "Letters arrive from T. S. Eliot and Gertrude Stein praising the book. They help, a little."
+  },
+  {
+   "id": "post",
+   "title": "The Post pays",
+   "intro": "Short stories for the Saturday Evening Post pay thousands of dollars apiece. You write them fast and resent it.",
+   "objective": "Write two magazine stories and sell one at the bookshop.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "create:story",
+     "delta": 2,
+     "label": "Write stories"
+    },
+    {
+     "type": "counter",
+     "key": "sell:story",
+     "delta": 1,
+     "label": "Sell a story"
+    }
+   ],
+   "rewards": {
+    "money": 50
+   },
+   "outro": "The money goes as fast as it comes."
+  },
+  {
+   "id": "zelda",
+   "title": "Zelda",
+   "intro": "Zelda wants to dance, and so do you — every night.",
+   "objective": "Watch the show at the cabaret twice and talk to Zelda twice.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:watch_show",
+     "delta": 2,
+     "label": "Nights at the cabaret"
+    },
+    {
+     "type": "counter",
+     "key": "talk:zelda",
+     "delta": 2,
+     "label": "Talk to Zelda"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 20
+    }
+   },
+   "outro": "Your life together is the most glamorous story in Paris, and the hardest one to live."
+  },
+  {
+   "id": "dingo",
+   "title": "The Dingo Bar",
+   "intro": "There's a young writer named Hemingway everyone is talking about. You go to find him.",
+   "objective": "Become friends with Ernest Hemingway (20) at the café.",
+   "conditions": [
+    {
+     "type": "rel",
+     "npc": "hemingway",
+     "value": 20
+    }
+   ],
+   "dialogue": {
+    "hemingway": "So you're Fitzgerald. You wrote a good book. Now stop talking about money and write another one."
+   },
+   "rewards": {
+    "rep": 2
+   },
+   "outro": "He becomes your friend, your rival and your harshest critic."
+  },
+  {
+   "id": "perkins",
+   "title": "A letter to Max Perkins",
+   "intro": "Your editor at Scribner's, Maxwell Perkins, trusts your eye.",
+   "objective": "Write to Perkins about Hemingway from the bookshop.",
+   "actions": [
+    {
+     "id": "sf_perkins",
+     "label": "Write to Max Perkins about Hemingway",
+     "location": "bookshop",
+     "minutes": 60,
+     "once": true,
+     "rep": 3,
+     "story": {
+      "title": "To Maxwell Perkins",
+      "body": "You tell Perkins there is a young man living in Paris named Ernest Hemingway, that he has a brilliant future, and that he is the real thing. Sign him before someone else does."
+     }
+    }
+   ],
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:sf_perkins",
+     "delta": 1,
+     "label": "Send the letter"
+    }
+   ],
+   "rewards": {
+    "career_xp": 30
+   },
+   "outro": "Perkins signs Hemingway. Within a few years the younger man's fame overtakes yours."
+  },
+  {
+   "id": "tender",
+   "title": "Tender is the night",
+   "intro": "You begin a new novel, set on the Riviera among rich Americans.",
+   "objective": "Write four chapters of your next novel.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "chapter",
+     "delta": 4,
+     "label": "Write chapters"
+    }
+   ],
+   "rewards": {
+    "rep": 5
+   },
+   "outro": "The novel takes nine years. “Tender Is the Night” (1934) sells poorly in the Depression. Zelda is hospitalised, your money runs out, and you write for Hollywood. You die in 1940 at 44, thinking yourself a failure. After the war “The Great Gatsby” is rediscovered, and becomes one of the most-read American novels of the century."
+  }
+ ]
+}
