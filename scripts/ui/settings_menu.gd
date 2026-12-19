@@ -128,6 +128,7 @@ func _reset_keys() -> void:
 	Keybinds.reset()
 	values["keys"] = {}
 	save_settings()
+	Events.stats_changed.emit()
 	open_controls("Default keys restored.")
 
 
@@ -143,6 +144,7 @@ func _input(event: InputEvent) -> void:
 	var why := Keybinds.rebind(action, int(event.physical_keycode))
 	values["keys"] = Keybinds.to_dict()
 	save_settings()
+	Events.stats_changed.emit()
 	open_controls(why)
 
 
