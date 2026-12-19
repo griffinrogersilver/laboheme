@@ -1623,3 +1623,23 @@ func test_scene_data() -> void:
 	# day 92: street life
 	for k in ["terrace", "flower_stall", "market_stall", "morris_column"]:
 		check(kinds.has(k), "the street has a %s" % k)
+	# day 93: day and night
+	var DL = load("res://scripts/world/daylight.gd")
+	check(DL.sky(12 * 60).is_equal_approx(Color(1, 1, 1)), "noon light is plain white")
+	var night: Color = DL.sky(0)
+	check(night.b > night.r + 0.2, "night is Van Gogh blue, not grey")
+	var dusk: Color = DL.sky(19 * 60)
+	check(dusk.r > dusk.b, "golden hour on the quai is warm")
+	check(DL.sky(24 * 60 + 30).is_equal_approx(DL.sky(30)), "the light curve wraps at midnight")
+	check(DL.lamps(23 * 60) == 1.0 and DL.lamps(13 * 60) == 0.0, "lamps burn at night, not at noon")
+	check(DL.lamps(19 * 60) > 0.0 and DL.lamps(19 * 60) < 1.0, "lamps fade up at dusk")
+	var NL = load("res://scripts/world/night_lights.gd").new()
+	NL.setup(sc)
+	check(NL.count() >= 15, "lamps, shopfronts and terraces all glow (%d lights)" % NL.count())
+	NL.set_amount(0.0)
+	var none_visible := true
+	for l in NL.get_children():
+		if l.visible:
+			none_visible = false
+	check(none_visible, "no glow by day")
+	NL.free()
