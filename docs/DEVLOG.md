@@ -474,3 +474,20 @@ by tests.
 
 **Verified:** 1879/1879 tests in Godot 4.8 on the target machine, run in the background; smoke
 test clean (21 screens).
+
+## Checkpoint 18 — Day 72 (v2.1 in progress: gamepad rebinding)
+
+**Built**
+- *Day 71:* the Controls page gains a Gamepad section. Interact (A), journal (Y), and normal and
+  fast speed (LB/RB) can each be given another button. Clashes swap, B (back), Start (settings)
+  and the d-pad are reserved, and the keyboard keys are untouched. Defaults resets keyboard and
+  pad together. Saved in `settings.cfg` as `pad`.
+- *Day 72:* the smoke-test screenshot of the Controls page confirms both sections fit on the
+  640×360 screen.
+
+**Decisions**
+- Capturing a gamepad button is cancelled with Esc on the keyboard, because every pad button
+  could be a legitimate new binding.
+
+**Verified:** 1892/1892 tests in Godot 4.8 on the target machine, run in the background; smoke
+test clean (21 screens).
