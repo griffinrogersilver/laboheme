@@ -47,6 +47,8 @@ static func retire() -> Dictionary:
 
 ## Title-screen text for one past life.
 static func summary(e: Dictionary) -> String:
-	return "[b]%s[/b] — %s, %s · %d days · reputation %d · %d memoirs\n[i]%s[/i]" % [
-		e.get("name", "?"), e.get("title", ""), e.get("career", ""), int(e.get("days", 0)),
-		int(e.get("reputation", 0)), int(e.get("memoirs", 0)), e.get("biography", "")]
+	var days := int(e.get("days", 0))
+	var mem := int(e.get("memoirs", 0))
+	return "[b]%s[/b] — %s, %s · %d %s · reputation %d · %d %s\n[i]%s[/i]" % [
+		e.get("name", "?"), e.get("title", ""), e.get("career", ""), days, "day" if days == 1 else "days",
+		int(e.get("reputation", 0)), mem, "memoir" if mem == 1 else "memoirs", e.get("biography", "")]

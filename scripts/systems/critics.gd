@@ -7,6 +7,20 @@ extends RefCounted
 const Economy = preload("res://scripts/systems/economy.gd")
 
 
+## Day 47: each era's critic remembers you. Favor rises with medals (+2), acceptances and
+## scandals (+1) and falls with plain refusals (−1), within −3..+5, and adds 2 jury points
+## per step (Exhibitions.score). A critic who likes you says so in the review.
+const FAVOR := {"medal": 2, "accepted": 1, "scandal": 1, "refused": -1}
+
+
+static func favor(era_id: String = "") -> int:
+	return int(Game.critic_favor.get(era_id if era_id != "" else Game.era_id, 0))
+
+
+static func _remember(outcome: String) -> void:
+	Game.critic_favor[Game.era_id] = clampi(favor() + int(FAVOR.get(outcome, 0)), -3, 5)
+
+
 ## outcome: "medal" | "accepted" | "refused". `roll` decides a scandal (pass one in tests).
 ## Returns the review text for the verdict card.
 static func review(work_type: String, outcome: String, roll: float = -1.0) -> String:
@@ -24,6 +38,11 @@ static func review(work_type: String, outcome: String, roll: float = -1.0) -> St
 	var who: Dictionary = cfg["eras"].get(Game.era_id, {"paper": "a newspaper", "critic": "a critic"})
 	var lines: Array = cfg["reviews"].get(outcome, ["%s in %s takes note."])
 	var text: String = String(lines.pick_random()) % [_cap(String(who["critic"])), String(who["paper"])]
+	if favor() >= 3 and outcome != "refused":
+		text += " (By now they write about you like an old friend.)"
+	elif favor() <= -2 and outcome == "refused":
+		text += " (They seem to have made up their mind about you.)"
+	_remember(outcome)
 	return text
 
 
