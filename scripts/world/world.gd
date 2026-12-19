@@ -36,11 +36,14 @@ const SLOTS := {
 const SOLID := "r#aTw012345678"
 
 const NpcScript = preload("res://scripts/world/npc.gd")
+const Schedules = preload("res://scripts/systems/schedules.gd")
 
 var palette: Dictionary = {}
 var spots := {}           # loc_id -> Vector2i tile
 var npc_nodes: Array = []
 var player: Node2D
+var _last_hour := -1
+var _last_total := -1
 var _labels: Array = []
 var _light: CanvasModulate
 
@@ -55,6 +58,7 @@ func _ready() -> void:
 				spots[SLOTS[row[x]]] = Vector2i(x, y)
 	Events.era_changed.connect(_on_era_changed)
 	Events.time_changed.connect(_update_light)
+	Events.time_changed.connect(_update_routines)
 	rebuild()
 
 
@@ -137,6 +141,7 @@ func _spawn_npcs() -> void:
 	for n in npc_nodes:
 		n.queue_free()
 	npc_nodes.clear()
+	var hour := Game.minute / 60
 	for data in Data.npcs_in_era(Game.era_id):
 		if data.get("character", "") == Game.character_id and Game.character_id != "":
 			continue  # don't meet yourself
@@ -145,12 +150,83 @@ func _spawn_npcs() -> void:
 		var npc = NpcScript.new()
 		npc.npc_id = data["id"]
 		npc.world = self
+		var loc := Schedules.location_at(data, hour)
+		npc.loc_id = loc
 		var haunt: String = data.get("haunt", "cafe")
-		var home_tile: Vector2i = spots.get(haunt, Vector2i(20, 6))
-		npc.home = _nearest_walkable(home_tile + Vector2i(0, 1))
-		npc.position = Vector2(npc.home * T) + Vector2(T / 2.0, T / 2.0)
 		add_child(npc)
+		npc.place_at(spot_for(data["id"], haunt if loc == "off" else loc), loc != "off")
 		npc_nodes.append(npc)
+	_last_hour = hour
+	_last_total = Game.day * 1440 + Game.minute
+
+
+## The tile where an NPC stands when "at" a location: just outside its door, spread out a
+## little so several people at the same place don't stack on one tile.
+func spot_for(npc_id: String, loc_id: String) -> Vector2i:
+	var base: Vector2i = spots.get(loc_id, Vector2i(20, 6))
+	if loc_id != "park" and loc_id != "quay":
+		base += Vector2i(0, 1)
+	var spread := int(absi(hash(npc_id)) % 5) - 2
+	return _nearest_walkable(base + Vector2i(spread, int(absi(hash(npc_id + "y")) % 2)))
+
+
+## Re-routes NPCs whenever the hour changes. After a long jump in time (sleep, hospital)
+## they are simply placed where their routine says they should be.
+func _update_routines() -> void:
+	var hour := Game.minute / 60
+	var total := Game.day * 1440 + Game.minute
+	var jumped := _last_total >= 0 and total - _last_total > 45
+	_last_total = total
+	if hour == _last_hour and not jumped:
+		return
+	_last_hour = hour
+	for n in npc_nodes:
+		var data: Dictionary = Data.npcs.get(n.npc_id, {})
+		var want := Schedules.location_at(data, hour)
+		if want == n.loc_id and not jumped:
+			continue
+		var haunt: String = data.get("haunt", "cafe")
+		var dest := spot_for(n.npc_id, haunt if want == "off" else want)
+		if jumped:
+			n.place_at(dest, want != "off")
+		elif want == "off":
+			n.walk_route(find_path(tile_of(n.position), dest), true)
+		else:
+			if n.loc_id == "off":
+				n.place_at(spot_for(n.npc_id, haunt), true)
+			n.walk_route(find_path(tile_of(n.position), dest), false)
+		n.loc_id = want
+
+
+func tile_of(p: Vector2) -> Vector2i:
+	return Vector2i(floori(p.x / T), floori(p.y / T))
+
+
+## Breadth-first route over walkable tiles. Returns the tiles to walk, excluding `from`.
+func find_path(from: Vector2i, to: Vector2i) -> Array:
+	if from == to:
+		return []
+	var came := {from: from}
+	var queue: Array = [from]
+	var dirs := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
+	while not queue.is_empty():
+		var cur: Vector2i = queue.pop_front()
+		if cur == to:
+			break
+		for d in dirs:
+			var nxt: Vector2i = cur + d
+			if came.has(nxt) or is_solid_tile(nxt):
+				continue
+			came[nxt] = cur
+			queue.append(nxt)
+	if not came.has(to):
+		return [to]
+	var route: Array = []
+	var step: Vector2i = to
+	while step != from:
+		route.push_front(step)
+		step = came[step]
+	return route
 
 
 func _nearest_walkable(t: Vector2i) -> Vector2i:
@@ -194,6 +270,8 @@ func npc_near(p: Vector2) -> Node2D:
 	var best: Node2D = null
 	var best_d := 22.0
 	for n in npc_nodes:
+		if not n.is_present():
+			continue
 		var d: float = n.position.distance_to(p)
 		if d < best_d:
 			best_d = d

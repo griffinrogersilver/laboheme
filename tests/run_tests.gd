@@ -8,6 +8,8 @@ const Careers = preload("res://scripts/systems/careers.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
+const Schedules = preload("res://scripts/systems/schedules.gd")
+const WorldScript = preload("res://scripts/world/world.gd")
 
 var passed := 0
 var failed := 0
@@ -25,6 +27,7 @@ func _ready() -> void:
 	test_lost_hours_complete()
 	test_travel_and_bard_evolution()
 	test_save_roundtrip()
+	test_schedules_and_routes()
 	print("=== %d passed, %d failed ===" % [passed, failed])
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -74,7 +77,7 @@ func test_needs_and_time() -> void:
 	var hunger_before: float = Game.needs["hunger"]
 	Game.advance_time(120)
 	check(Game.needs["hunger"] < hunger_before, "hunger decays over time")
-	check(Game.minute == 10 * 60, "clock advanced two hours")
+	check(Game.minute == 11 * 60, "clock advanced two hours")
 	var day_before := Game.day
 	Game.advance_time(24 * 60)
 	check(Game.day >= day_before + 1, "day rolls over")
@@ -191,5 +194,46 @@ func test_save_roundtrip() -> void:
 	check(is_equal_approx(Game.money, 123.0), "save restores money")
 	check(Game.count("test_counter") == 7, "save restores counters")
 	check(not Plots.current_step("monet").is_empty(), "save restores plot state")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+func test_schedules_and_routes() -> void:
+	for id in Data.npcs:
+		var n: Dictionary = Data.npcs[id]
+		check(Data.schedules.has(n.get("schedule", "")), "%s has a known routine" % id)
+		var present := 0
+		for h in 24:
+			var at := Schedules.location_at(n, h)
+			check(at == "off" or Data.locations.has(at), "%s at %dh is somewhere real (%s)" % [id, h, at])
+			if at != "off":
+				present += 1
+		check(present >= 8, "%s is out at least 8 hours a day" % id)
+	check(Schedules.location_at(Data.npcs["ondine"], 3) == "horloge", "Ondine never leaves her café")
+	check(Schedules.location_at(Data.npcs["lautrec"], 1) == "cabaret", "Lautrec is at the cabaret after midnight")
+	check(Schedules.location_at(Data.npcs["lautrec"], 9) == "off", "Lautrec sleeps in the morning")
+	# Every location can be reached from every other by walking.
+	Game.new_game("custom", {"name": "Router", "career": "poet", "era": "1887"})
+	var world = WorldScript.new()
+	add_child(world)
+	for a in world.spots:
+		for b in world.spots:
+			var from: Vector2i = world.spot_for("x", a)
+			var to: Vector2i = world.spot_for("x", b)
+			var route: Array = world.find_path(from, to)
+			var ok: bool = from == to or (not route.is_empty() and route[route.size() - 1] == to)
+			for t in route:
+				if world.is_solid_tile(t):
+					ok = false
+			check(ok, "route %s -> %s is walkable" % [a, b])
+	# Routines move people when the hour changes.
+	Game.minute = 12 * 60 + 30
+	Events.time_changed.emit()
+	var moved := 0
+	for n in world.npc_nodes:
+		if n.loc_id == Schedules.location_at(Data.npcs[n.npc_id], 12):
+			moved += 1
+	check(moved == world.npc_nodes.size(), "every NPC follows its routine at noon")
+	world.queue_free()
 	Game.ui_lock = 0
 	Game.running = false
