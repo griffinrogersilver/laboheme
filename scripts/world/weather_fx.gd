@@ -18,7 +18,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if not Game.running:
+	# Day 69: "Weather effects" can be switched off in Settings (the weather itself still applies).
+	if not Game.running or not Game.weather_fx_enabled:
 		visible = false
 		return
 	visible = true

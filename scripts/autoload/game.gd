@@ -60,6 +60,7 @@ var season_base := {}           # counters at the start of the season, see Seaso
 var critic_favor := {}          # era id -> -3..5, see Critics (day 47)
 var apprentice := {}            # {name, since, lessons, last_lesson}, see Apprentice (day 44)
 var hints_seen := {}            # guide tip id -> true (per life), see Guide (day 39)
+var weather_fx_enabled := true  # from the settings menu (day 69); not part of a save
 var hints_enabled := true       # from the settings menu; not part of a save
 var last_hint_at := -1          # day*1440+minute of the last tip shown
 var commissions: Array = []    # open requests {id, npc, type, min_q, fee, due, what}, see Commissions (day 38)
