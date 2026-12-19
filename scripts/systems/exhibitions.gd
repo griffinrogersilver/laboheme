@@ -111,7 +111,7 @@ static func _judge(id: String, entry: Dictionary) -> void:
 	var s := score(w)
 	var jury := float(e["jury"])
 	var pm := float(Data.era(entry.get("era", Game.era_id)).get("price_mult", 1.0))
-	var title := "Verdict: %s" % e["name"].capitalize()
+	var title := "Verdict: %s" % _cap(e["name"])
 	# A show with no jury (the Indépendants) hangs everything, however the dice fall.
 	if jury <= 0.0 or s >= jury:
 		var medal: bool = e.get("prize", 0) > 0 and s >= jury + MEDAL_MARGIN
@@ -149,5 +149,10 @@ static func journal_lines() -> Array:
 	for e in in_era():
 		var d := next_judge_day(e)
 		var state := "submitted" if entered(e) else ("open now" if window_open(e) else "opens day %d" % (d - WINDOW))
-		out.append("%s — %s; judged day %d (%s)" % [e["name"].capitalize(), " / ".join(PackedStringArray(e["accepts"])), d, state])
+		out.append("%s — %s; judged day %d (%s)" % [_cap(e["name"]), " / ".join(PackedStringArray(e["accepts"])), d, state])
 	return out
+
+
+## First letter only: String.capitalize() would turn "the Salon de Paris" into "The Salon De Paris".
+static func _cap(t: String) -> String:
+	return t.substr(0, 1).to_upper() + t.substr(1)
