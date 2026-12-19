@@ -27,7 +27,8 @@ data/*.json ──► Data (autoload) ──► systems (scripts/systems/*.gd, s
    rebuilt or replaced freely.
 4. **One owner per concern.** Colours and panel styles are in `ui_kit.gd`, name tags in
    `name_tag.gd`, keys in `keybinds.gd`, saving in `save_load.gd`, the condition language in
-   `plots.gd` (`cond_met`), actions added by other systems in `action_providers.gd`.
+   `plots.gd` (`cond_met`), actions added by other systems in `action_providers.gd`, the
+   journal's Life-tab blocks in `journal_sections.gd`, notices in `toast_stack.gd`.
 5. **Every rule has a test.** `tests/run_tests.gd` (engine), `tests/validate_data.py`
    (content), `tests/visual_smoke.gd` (screens).
 
@@ -52,7 +53,9 @@ data/*.json ──► Data (autoload) ──► systems (scripts/systems/*.gd, s
 | Player helpers | `systems/guide.gd`, `help.gd`, `keybinds.gd`, `lives.gd`, `leveling.gd` | tips, manual, bindings, past lives, XP curve | — |
 | Saving | `systems/save_load.gd` | `FIELDS` (what is saved), three slots | Game |
 | World | `world/world.gd`, `npc.gd`, `player.gd`, `weather_fx.gd`, `name_tag.gd` | the map, people walking, weather effects, labels | systems (read only) |
-| Screens | `ui/*.gd` (`modal.gd` is the base for every overlay; `ui_kit.gd` the theme) | HUD, menus, journal, cards, settings, title | systems (call) |
+| Screens | `ui/*.gd` (`modal.gd` is the base for every overlay; `ui_kit.gd` the theme and widgets such as `scroll_text`) | HUD, menus, journal, cards, settings, title | systems (call) |
+| Journal sections | `ui/journal_sections.gd` | registry of systems that add a block to the Life tab (`journal_section()`) | calendar, apprentice, commissions, exhibitions, careers |
+| Notices | `ui/toast_stack.gd` | the toast stack (limit, timing, backing) | — |
 | Tooling | `addons/test_trigger`, `tools/*.sh`, `tools/balance_sim.py` | background tests, checkpoints, balance | — |
 
 **The morning routine** (`time_system._new_day`), in order: weather, upkeep (rent, stipends,
@@ -90,8 +93,11 @@ in `scripts/world/name_tag.gd`, and title-screen layout constants at the top of
    add it to `action_providers.gd` (one line).
 3. If it runs every morning, add one line to `time_system._new_day`.
 4. If it keeps state, add a `var` in `game.gd`, reset it in `reset_state()`, and add its name to
-   `FIELDS` in `save_load.gd`.
-5. Add a `test_<name>()` to `tests/run_tests.gd` and call it from `_ready()` (the validator
+   `FIELDS` in `save_load.gd` (or to `RUNTIME_ONLY` if it must not be saved). A test fails if
+   you forget either step.
+5. If it should show in the journal's Life tab, give it `journal_section()` and list it in
+   `journal_sections.gd`.
+6. Add a `test_<name>()` to `tests/run_tests.gd` and call it from `_ready()` (the validator
    refuses uncalled tests).
 
 **…remove a system?** Undo those same lines; nothing else refers to it.

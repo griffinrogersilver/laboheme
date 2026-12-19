@@ -23,6 +23,7 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 71–75](days-71-75.md) | 71-75 | v2.1: gamepad rebinding, rivals in the simulator, life in numbers | 4 |
 | [Days 76–80](days-76-80.md) | 76-80 | v2.2: comparable past lives, How to play, three save slots | 5 |
 | [Days 81–84](days-81-84.md) | 81-84 | v2.3: polish (name tags, panels, title, menus) and decoupling (action providers, ARCHITECTURE.md) | 6 |
+| [Days 85–88](days-85-88.md) | 85-88 | v2.4: journal sections, UI components, state guard | 5 |
 
 ## Long-lived branches
 
@@ -46,4 +47,5 @@ Each report covers five planned development days: what was done, the decisions m
 | `release/v2.1.0` | the 2.1 release |
 | `release/v2.2.0` | the 2.2 release |
 | `release/v2.3.0` | the 2.3 release |
+| `release/v2.4.0` | the 2.4 release |
 | `backups` | git bundles of every checkpoint (these include the tags) |

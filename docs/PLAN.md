@@ -258,3 +258,12 @@ never played for spectacle. Dialogue is invented and clearly game fiction.
 | 82 | Decoupling: `action_providers.gd` registry; `docs/ARCHITECTURE.md` | 3 | `refactor/action-providers`, `docs-architecture` |
 | 83 | Polish: place menus fit their contents | 1 | `polish/menu-height` |
 | **84** | Screenshots refreshed, release v2.3 — **CHECKPOINT 21** | 1 | `docs` |
+
+## v2.4 schedule (days 85–88): more decoupling
+
+| Day | Work | Est. hours | Branch |
+|---|---|---|---|
+| 85 | Journal sections registry (Life tab built from the systems' own `journal_section()`) | 2 | `refactor/journal-sections` |
+| 86 | `toast_stack.gd` component; `UiKit.scroll_text` replaces three copies | 2 | `polish/ui-components` |
+| 87 | Guard: every Game var is saved or declared runtime-only, and reset for a new life | 1 | `guard/state-fields` |
+| **88** | Architecture guide updated, release v2.4 — **CHECKPOINT 22** | 1 | `docs` |
