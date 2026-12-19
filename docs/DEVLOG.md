@@ -215,3 +215,19 @@ test captured 15 screens, including the furnished garret.
 - These features have tests but have not yet been run on the target machine; that happens on
   day 30, before the v1.2 release. The checkpoint is saved now to keep the 4-day recovery point.
 - Weather affects all eras alike: no era-specific climate.
+
+### Days 29–30 notes (toward release v1.2)
+- *Day 29:* **A Name of Your Own**, an 8-step storyline for the custom bohemian. Steps accept
+  whichever route fits the calling (`any` conditions: making work, stall sales, collecting,
+  salons). Intros, objectives and epilogues can vary by calling through new `*_by_career` text
+  in the story engine. Historical characters keep only their own stories.
+- *Day 30:* an in-engine balance test. The day-23 bot, ported to GDScript, lives every career for
+  14 days in 1872 against the real systems and must never be evicted or hospitalised, must reach
+  rank 2+, and must not get absurdly rich.
+- *Day 30, on the target machine:* Godot found a parse error the offline checks missed: a loop
+  variable in `save_load.from_dict` reused the name of the function's parameter, which GDScript
+  rejects. Fixed on `fix/save-load-shadow`. A scan of every script for other shadowed parameters
+  and duplicate variables found none. After the fix: **1501/1501 tests passed** and the visual
+  smoke test captured 17 screens, including winter snow and autumn rain.
+- *Lesson:* offline review can't replace the engine's parser. Every feature block now ends with a
+  run on the target machine before release.

@@ -17,7 +17,7 @@ once you befriend him. The game also has its own non-historical main plot, **The
 | ![Character select](docs/screenshots/02_characters.png) | ![Story card](docs/screenshots/04_story_card.png) |
 | ![Café menu](docs/screenshots/06_cafe_menu.png) | ![Journal](docs/screenshots/09_journal_stories.png) |
 | ![1925](docs/screenshots/10_era_1925.png) | ![The clock](docs/screenshots/14_era_clock.png) |
-| ![Furnished garret](docs/screenshots/15_home_furniture.png) | |
+| ![Furnished garret](docs/screenshots/15_home_furniture.png) | ![Winter snow](docs/screenshots/16_winter_snow.png) |
 
 ---
 
@@ -53,6 +53,8 @@ Godot copies found on this machine: `C:\Tools\godot\godot.exe` (used by the laun
   Upgrade from garret → two-room flat → studio apartment for better sleep and higher rent.
 - **People:** 36 NPCs (27 historical) follow daily routines: they walk between the market, cafés, salons and cabarets, and sleep at night. The journal shows where everyone is right now. Talking builds friendship
   (stranger → acquaintance → friend → close friend → kindred spirit).
+- **Seasons and weather:** 14-day seasons repaint the quarter. Daily rain, storms, fog, snow or heatwaves change your needs and can stop outdoor work, and winter heating costs money unless you own a stove.
+- **Romance and rivalry:** argue art with rivals to sharpen your work, or court one of Paris's fictional bohemians. A partner becomes your muse, as long as you make time for each other. Romance is never offered with real historical figures.
 - **Home furniture:** feather bed, easel, writing desk, piano, bookshelves and stove, each with a real effect. A garret holds 2, a flat 4, a studio apartment 6.
 - **Procedural sound:** a theme composed per era (musette waltz, piano, music hall, swing jazz, folk guitar), city ambience and sound effects. `M` mutes.
 - **22 random daily events**, many tied to an era (scars of the Commune, Japanese prints at
@@ -95,6 +97,7 @@ Each era changes the palette, names, prices (×1 → ×6), inhabitants and event
 | After Gatsby | Fitzgerald | 6 — the reviews, the *Post*, Zelda, the letter to Perkins |
 | The Poet on Sabbatical *(guest)* | everyone, in 1971 | 4 — meet Jim Morrison; unlocks him as playable |
 | Paris Notebooks | Morrison (unlocked) | 4 |
+| A Name of Your Own | your own bohemian | 8 — from cardboard suitcase to the work they'll remember; bends to your calling |
 
 Story steps add **story-only actions** to locations, script NPC dialogue, and end with an epilogue
 that follows the historical record. Sensitive events are stated plainly in epilogues and never staged.
@@ -111,7 +114,7 @@ scripts/systems/         time, needs, economy, leveling, careers, plots, random 
 scripts/world/           world map, player, NPCs
 scripts/ui/              HUD, action menu, dialogue, story cards, journal, era clock, title screen
 data/                    ALL content as JSON: eras, locations, careers/, characters, npcs, events, plots/
-tests/                   run_tests.gd (1422 checks), visual_smoke.gd, validate_data.py
+tests/                   run_tests.gd (1501 checks, incl. an in-engine balance bot), visual_smoke.gd, validate_data.py
 tools/                   Windows launchers, GitHub publisher, checkpoint re-creator
 docs/                    PLAN.md (day-by-day plan), DEVLOG.md (decisions & compromises), screenshots
 ```
@@ -122,7 +125,7 @@ No binary art assets: every tile and sprite is drawn at runtime from palette str
 
 ## How it was built
 
-- **Progress reports every 5 days:** [`docs/progress/`](docs/progress/README.md): what was done, the decisions made and the branches, for days 1–5, 6–10, 11–15, 16–20 and 21–25.
+- **Progress reports every 5 days:** [`docs/progress/`](docs/progress/README.md): what was done, the decisions made and the branches, for days 1–5, 6–10, 11–15, 16–20, 21–25 and 26–30.
 - **Plan first:** [`docs/PLAN.md`](docs/PLAN.md) — 20 development days with hour estimates (~102 h),
   architecture, branch map and the checkpoint protocol.
 - **One branch per system or story** (`feature/*`, `career/*`, `plot/*`, `fix/*`, `docs`), each merged

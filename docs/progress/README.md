@@ -11,6 +11,7 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 11–15](days-11-15.md) | 11-15 | Eras, people and the first four stories | 7 |
 | [Days 16–20](days-16-20.md) | 16-20 | The last stories, the original plot, release, testing on your machine, GitHub | 13 |
 | [Days 21–25](days-21-25.md) | 21-25 | v1.1: NPC routines, procedural audio, balance pass, home furniture | 6 |
+| [Days 26–30](days-26-30.md) | 26-30 | v1.2: threaded music, seasons and weather, romance and rivalry, custom storyline | 7 |
 
 ## Long-lived branches
 
@@ -22,4 +23,5 @@ Each report covers five planned development days: what was done, the decisions m
 | `checkpoints/day-NN` | the state at the end of each 4-day checkpoint |
 | `release/v1.0.0` | the 1.0 release |
 | `release/v1.1.0` | the 1.1 release |
+| `release/v1.2.0` | the 1.2 release |
 | `backups` | git bundles of every checkpoint (these include the tags) |

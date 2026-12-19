@@ -184,6 +184,10 @@ func _force(c: Dictionary) -> void:
 			_force(c["of"][0])
 		"flag":
 			Game.set_flag(c["flag"])
+		"rank":
+			Game.career_rank = maxi(Game.career_rank, int(c["rank"]))
+		"home":
+			Game.home_level = maxi(Game.home_level, int(c["level"]))
 
 
 func test_travel_and_bard_evolution() -> void:
@@ -410,3 +414,115 @@ func test_relationships() -> void:
 	check(Relationships.rivalry("van_gogh") > 0, "rivalries survive save and load")
 	Game.ui_lock = 0
 	Game.running = false
+
+
+func test_custom_story() -> void:
+	for career in Data.career_order:
+		Game.new_game("custom", {"name": "Nobody", "career": career, "era": "1925"})
+		check(Game.plot_state.has("custom_bohemian"), "%s: the custom bohemian has their own story" % career)
+		check(not Plots.current_step("custom_bohemian").is_empty(), "%s: the story has a first step" % career)
+		var steps: Array = Data.plots["custom_bohemian"]["steps"]
+		for i in steps.size():
+			var st: Dictionary = Game.plot_state["custom_bohemian"]
+			if st.get("done", false):
+				break
+			for c in steps[int(st["step"])].get("conditions", []):
+				_force(c)
+			Plots.check()
+		check(Game.plot_state["custom_bohemian"].get("done", false), "%s: A Name of Your Own can be completed" % career)
+	var last: Dictionary = Data.plots["custom_bohemian"]["steps"][-1]
+	Game.career_id = "vendor"
+	check(Plots.text(last, "outro").contains("dealer"), "the ending changes with your calling")
+	Game.new_game("rimbaud")
+	check(not Game.plot_state.has("custom_bohemian"), "historical characters don't get the custom story")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 30: the balance bot from tools/balance_sim.py, run against the real game systems.
+## Each career lives 14 days in 1872; nobody may be evicted, go broke for good, or get rich absurdly fast.
+func test_engine_balance() -> void:
+	for career in Data.career_order:
+		Game.new_game("custom", {"name": "Bot", "career": career, "era": "1872"})
+		var start_money := Game.money
+		while Game.day <= 14:
+			_bot_day()
+		var label := "%s after 14 days: ₣%d, rank %d" % [career, int(Game.money), Game.career_rank]
+		print("  balance: " + label)
+		check(Game.count("evicted") == 0, label + " — never evicted")
+		check(Game.career_rank >= 2, label + " — made progress")
+		check(Game.money < start_money + 2500.0, label + " — not absurdly rich")
+		check(Game.count("hospital") == 0, label + " — stayed healthy")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+func _find(loc: String, id: String) -> Dictionary:
+	for a in Careers.actions_at(loc):
+		if a["id"] == id:
+			return a
+	return {}
+
+
+func _bot_day() -> void:
+	var guard := 0
+	while Game.minute >= 7 * 60 and Game.minute < 23 * 60 and guard < 40:
+		guard += 1
+		if Game.needs["hunger"] < 45.0:
+			var food := _find("market", "street_food")
+			Game.do_action(food if Careers.action_blocker(food) == "" else _find("market", "haul"))
+			continue
+		if Game.needs["inspiration"] < 25.0:
+			Game.do_action(_find("quay", "river"))
+			continue
+		if Game.needs["social"] < 25.0:
+			Game.do_action(_find("cafe", "regulars"))
+			continue
+		if Game.needs["energy"] < 20.0:
+			break
+		for loc in ["gallery", "bookshop", "cabaret", "cafe", "market"]:
+			var idx := Economy.sellable_here(loc)
+			if not idx.is_empty():
+				Economy.sell_work(idx[0], loc)
+				break
+		var best := _bot_career_action()
+		Game.do_action(best if not best.is_empty() else _find("market", "haul"))
+	# Sleep at home (or rough, if evicted).
+	if Game.home_level > 0:
+		Game.do_action(_find("home", "sleep"))
+	else:
+		Game.do_action(_find("park", "sleep_rough"))
+	if Game.minute < 7 * 60 or Game.minute >= 23 * 60:
+		Game.advance_time(60)
+
+
+func _bot_career_action() -> Dictionary:
+	var options := []
+	for loc in Data.location_order:
+		for a in Careers.actions_at(loc):
+			if not a.has("career") or Careers.action_blocker(a) != "":
+				continue
+			# Patrons spend only from a comfortable balance.
+			if Game.career_id == "patron" and Careers.cost_of(a) > 0.0 and Game.money - Careers.cost_of(a) < 150.0:
+				continue
+			options.append(a)
+	if options.is_empty():
+		return {}
+	for a in options:
+		if a.get("special", "") == "finish_novel":
+			return a
+		if Game.career_id == "vendor" and Game.stock == 0 and a.get("special", "") == "buy_stock":
+			return a
+	var inspired: bool = Game.needs["inspiration"] >= 30.0
+	var pool := []
+	for a in options:
+		var makes: bool = a.has("produce") or a.get("special", "") == "write_chapter"
+		if makes == inspired:
+			pool.append(a)
+	if pool.is_empty():
+		pool = options
+	var best: Dictionary = pool[0]
+	for a in pool:
+		if int(a.get("career_xp", 0)) > int(best.get("career_xp", 0)):
+			best = a
+	return best
