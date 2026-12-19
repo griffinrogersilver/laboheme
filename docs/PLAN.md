@@ -239,3 +239,11 @@ never played for spectacle. Dialogue is invented and clearly game fiction.
 | 73 | Balance simulator models a keen rivalry (no retune needed) | 1 | `balance/sim-rivals` |
 | 74 | "Life in numbers" in the journal's Life tab | 1 | `feature/life-numbers`, `fix/numbers-plural` |
 | 75 | Tests, report 71–75, release v2.1 | 2 | `docs` |
+
+## v2.2 schedule (days 76–80)
+
+| Day | Work | Est. hours | Branch |
+|---|---|---|---|
+| **76** | Past lives keep their Life in numbers — **CHECKPOINT 19** | 1 | `feature/lives-numbers` |
+| 77–79 | Open | — | — |
+| 80 | Tests, report 76–80, release v2.2 — **CHECKPOINT 20** | 2 | `docs` |
