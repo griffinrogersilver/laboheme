@@ -24,6 +24,7 @@ to GitHub from the build session.
 | `bohemian-paris-v1.6.0.bundle` | release v1.6.0 (day 50) |
 | `bohemian-paris-day-52.bundle` | checkpoint (day 52: season income, opening-day stalls) |
 | `bohemian-paris-v1.7.0.bundle` | release v1.7.0 (day 55) |
+| `bohemian-paris-day-56.bundle` | checkpoint (day 56: rivals at the exhibitions) |
 | `bohemian-paris-latest.bundle` | everything, including the GitHub upload and the 5-day progress reports |
 
 Restore:
