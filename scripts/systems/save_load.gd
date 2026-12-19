@@ -7,7 +7,7 @@ const FIELDS := [
 	"character_id", "display_name", "career_id", "era_id", "native_era", "look",
 	"day", "minute", "speed", "money", "needs", "skills_xp", "career_xp", "career_rank",
 	"reputation", "home_level", "furniture", "weather", "rent_arrears", "works", "collection", "stock", "chapters",
-	"relationships", "talked_today", "counters", "flags", "plot_state", "log_lines",
+	"relationships", "romance", "rivalry", "partner", "last_seen", "talked_today", "counters", "flags", "plot_state", "log_lines",
 ]
 const INT_FIELDS := ["day", "minute", "speed", "career_xp", "career_rank", "home_level", "rent_arrears", "stock"]
 
@@ -36,8 +36,9 @@ static func from_dict(d: Dictionary) -> void:
 		Game.counters[k] = int(Game.counters[k])
 	for k in Game.skills_xp.keys():
 		Game.skills_xp[k] = int(Game.skills_xp[k])
-	for k in Game.relationships.keys():
-		Game.relationships[k] = int(Game.relationships[k])
+	for d in [Game.relationships, Game.romance, Game.rivalry, Game.last_seen]:
+		for k in d.keys():
+			d[k] = int(d[k])
 	for pid in Game.plot_state.keys():
 		var st: Dictionary = Game.plot_state[pid]
 		st["step"] = int(st.get("step", 0))

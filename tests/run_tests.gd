@@ -11,6 +11,7 @@ const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const Schedules = preload("res://scripts/systems/schedules.gd")
 const WorldScript = preload("res://scripts/world/world.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
+const Relationships = preload("res://scripts/systems/relationships.gd")
 
 var passed := 0
 var failed := 0
@@ -366,5 +367,46 @@ func test_weather() -> void:
 	Game.reset_state()
 	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
 	check(Game.weather == "snow", "weather survives save and load")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+func test_relationships() -> void:
+	Game.new_game("custom", {"name": "Heart", "career": "poet", "era": "1887"})
+	# Romance is only offered with fictional adults, never with historical figures.
+	for id in Data.npcs:
+		var n: Dictionary = Data.npcs[id]
+		if n.get("romance", false):
+			check(not n.get("historical", false), "%s: romance only with fictional characters" % id)
+	var opts := Relationships.options("van_gogh")
+	var kinds := []
+	for o in opts:
+		kinds.append(o[0])
+	check(not kinds.has("flirt"), "no flirting with Van Gogh")
+	check(kinds.has("argue"), "you can argue art with Van Gogh")
+	Relationships.act("argue", "van_gogh")
+	check(Relationships.rivalry("van_gogh") == 15, "arguing starts a rivalry")
+	check(Relationships.rivalry_bonus() > 0.0, "a rivalry sharpens your work")
+	# Flirting is gated by friendship.
+	var first := Relationships.options("lucien")
+	check(first.size() > 0 and first[0][0] == "flirt" and first[0][2] == false, "flirting needs friendship first")
+	Game.relationships["lucien"] = 40
+	Game.romance["lucien"] = 75
+	var tries := 0
+	while Game.partner == "" and tries < 20:
+		Relationships.act("declare", "lucien")
+		Game.romance["lucien"] = 75
+		tries += 1
+	check(Game.partner == "lucien", "a declaration eventually succeeds")
+	Game.needs["inspiration"] = 10.0
+	Relationships.daily()
+	check(Game.needs["inspiration"] > 10.0, "a partner is a muse")
+	Game.day += 10
+	Relationships.daily()
+	check(Game.partner == "", "a neglected partner drifts away")
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(Relationships.rivalry("van_gogh") > 0, "rivalries survive save and load")
 	Game.ui_lock = 0
 	Game.running = false
