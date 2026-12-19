@@ -69,7 +69,12 @@ func show_main() -> void:
 	_content.add_child(sub)
 	_content.add_child(Control.new())
 	if SaveLoad.has_save():
-		_content.add_child(_big_button("Continue your life", func(): SaveLoad.load_game()))
+		_content.add_child(_big_button("Continue your life", func(): SaveLoad.load_game(SaveLoad.latest_slot())))
+		var saved := 0
+		for s in range(1, SaveLoad.SLOTS + 1):
+			saved += 1 if SaveLoad.has_slot(s) else 0
+		if saved > 1:
+			_content.add_child(_big_button("Load another life…", show_slots))
 	_content.add_child(_big_button("Begin a new life", show_characters))
 	if not Lives.all().is_empty():
 		_content.add_child(_big_button("Past lives", show_past_lives))
@@ -81,6 +86,17 @@ func show_main() -> void:
 
 
 ## Day 46: the lives you've ended, newest first; `epilogue` shows one just ended.
+## Day 78: every saved life, one button each.
+func show_slots() -> void:
+	UiKit.clear(_content)
+	_content.add_child(UiKit.label("Saved lives", 14, UiKit.GOLD))
+	for s in range(1, SaveLoad.SLOTS + 1):
+		if SaveLoad.has_slot(s):
+			_content.add_child(_big_button(SaveLoad.slot_info(s), SaveLoad.load_game.bind(s)))
+	_content.add_child(UiKit.button("Back", show_main))
+	_focus_first.call_deferred()
+
+
 ## Day 77: the manual.
 func show_help() -> void:
 	UiKit.clear(_content)
