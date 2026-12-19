@@ -11,6 +11,7 @@ var legend: Dictionary = {}
 var slots: Dictionary = {}        # map character -> location id
 var slot_tiles: Dictionary = {}   # map character -> legend entry for slots that aren't doors
 var solid_slots: Array = []
+var buildings: Array = []       # day 90: painted façades, see scripts/art/facades.gd
 
 
 static func load_scene(scene_id: String) -> RefCounted:
@@ -23,6 +24,7 @@ static func load_scene(scene_id: String) -> RefCounted:
 	m.slots = d.get("slots", {})
 	m.slot_tiles = d.get("slot_tiles", {})
 	m.solid_slots = d.get("solid_slots", [])
+	m.buildings = d.get("buildings", [])
 	return m
 
 

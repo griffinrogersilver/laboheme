@@ -106,5 +106,113 @@
   "6",
   "7",
   "8"
+ ],
+ "buildings_note": "Whole painted façades over the wall/roof tiles (scripts/art/facades.gd). x,y,w,h in tiles; door = tile offset from x of the door on the bottom row; shop = sign (see facades.gd SHOPS). Collision still comes from the map.",
+ "buildings": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 6,
+   "h": 5,
+   "style": "haussmann",
+   "shop": "",
+   "door": 3
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "w": 6,
+   "h": 5,
+   "style": "cafe",
+   "shop": "cafe",
+   "door": 2
+  },
+  {
+   "x": 13,
+   "y": 0,
+   "w": 6,
+   "h": 5,
+   "style": "atelier",
+   "shop": "",
+   "door": 3
+  },
+  {
+   "x": 19,
+   "y": 0,
+   "w": 6,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "door": 2
+  },
+  {
+   "x": 26,
+   "y": 0,
+   "w": 6,
+   "h": 5,
+   "style": "deco",
+   "shop": "galerie",
+   "door": 3
+  },
+  {
+   "x": 32,
+   "y": 0,
+   "w": 6,
+   "h": 5,
+   "style": "timber",
+   "shop": "librairie",
+   "door": 2
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "w": 8,
+   "h": 5,
+   "style": "plaster",
+   "shop": "boulangerie",
+   "door": 4
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "w": 4,
+   "h": 5,
+   "style": "haussmann",
+   "shop": "tabac"
+  },
+  {
+   "x": 13,
+   "y": 8,
+   "w": 4,
+   "h": 5,
+   "style": "timber",
+   "shop": "fleuriste"
+  },
+  {
+   "x": 17,
+   "y": 8,
+   "w": 8,
+   "h": 5,
+   "style": "deco",
+   "shop": "bal",
+   "door": 1
+  },
+  {
+   "x": 26,
+   "y": 8,
+   "w": 4,
+   "h": 5,
+   "style": "plaster",
+   "shop": "bistro"
+  },
+  {
+   "x": 30,
+   "y": 8,
+   "w": 8,
+   "h": 5,
+   "style": "haussmann",
+   "shop": "horlogerie",
+   "door": 1
+  }
  ]
 }

@@ -13,6 +13,8 @@ const Schedules = preload("res://scripts/systems/schedules.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
 
 var palette: Dictionary = {}
+var _lit := false   # windows glow from dusk to dawn
+const Facades := preload("res://scripts/art/facades.gd")
 var scene: RefCounted          # SceneMap for the current scene
 var spots := {}           # loc_id -> Vector2i tile
 var npc_nodes: Array = []
@@ -67,6 +69,8 @@ func _draw() -> void:
 		for x in scene.width():
 			var t: Array = scene.tile_at(x, y)
 			draw_texture(Pixel.tile(t[0], palette, t[1]), Vector2(x * T, y * T))
+	for b in scene.buildings:
+		draw_texture(Facades.building(b, palette, _lit), Vector2(int(b["x"]) * T, int(b["y"]) * T))
 
 
 func _rebuild_labels() -> void:
@@ -237,5 +241,9 @@ func _update_light() -> void:
 		c = Color(1, 1, 1).lerp(Color(1, 0.78, 0.6), (m - 18 * 60) / 120.0)
 	elif m >= 20 * 60:
 		c = Color(1, 0.78, 0.6).lerp(Color(0.42, 0.45, 0.72), (m - 20 * 60) / 120.0)
+	var lit := m >= 19 * 60 or m < 6 * 60
+	if lit != _lit:
+		_lit = lit
+		queue_redraw()
 	var tint := Color(palette.get("tint", "#ffffff"))
 	_light.color = c * tint * Weather.tint_multiplier()
