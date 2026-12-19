@@ -13,6 +13,7 @@ const WorldScript = preload("res://scripts/world/world.gd")
 
 var passed := 0
 var failed := 0
+var failures: Array = []
 
 
 func _ready() -> void:
@@ -31,7 +32,13 @@ func _ready() -> void:
 	test_audio()
 	test_balance()
 	test_furniture()
-	print("=== %d passed, %d failed ===" % [passed, failed])
+	var summary := "=== %d passed, %d failed ===" % [passed, failed]
+	print(summary)
+	# Also write a report file next to the project (gitignored) for tools that can't see the console.
+	var f := FileAccess.open("res://test_output.txt", FileAccess.WRITE)
+	if f != null:
+		f.store_string(summary + "\n" + "\n".join(PackedStringArray(failures)) + "\n")
+		f.close()
 	get_tree().quit(1 if failed > 0 else 0)
 
 
@@ -40,6 +47,7 @@ func check(cond: bool, label: String) -> void:
 		passed += 1
 	else:
 		failed += 1
+		failures.append("FAIL: " + label)
 		push_error("FAIL: " + label)
 		print("FAIL: " + label)
 
