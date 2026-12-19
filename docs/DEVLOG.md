@@ -30,3 +30,23 @@ player movement with wall sliding, camera, day/night tint, clock, needs decay, H
   checkpoint restores the *source* of days 1–4 but is not runnable on its own. Only
   checkpoint 5 is the playable build.
 - The map layout is shared by all eras; only names, palettes, NPCs and prices change.
+
+## Checkpoint 2 — Day 8 (actions, economy, leveling, painter & poet)
+
+**Built:** data-driven action system (`careers.gd` interprets JSON), location menus, works of art
+as goods with quality and value, selling at different buyers (gallery 100%, market 55%,
+café 45% for poems), weekly rent with eviction after two misses, sleeping rough, home
+upgrades, skill XP curve (L2 = 30 XP … L10 = 1003 XP), 10-rank careers, Painter and Poet.
+
+**Decisions**
+- *Career actions are career-only.* Anyone can do generic actions (odd jobs, eating, reading),
+  but only painters paint canvases. It keeps each life distinct and balance simple.
+- *Quality* = (12 + 7.5·skill + 1.5·rank + bonus) × mood multiplier ± 8, halved again when
+  inspiration is under 15. Mood matters because this is a life sim first.
+- *Plein-air painting gets an era bonus* in 1874 and 1887, so the Impressionist and
+  Montmartre eras reward painting outside.
+
+**Compromises**
+- No item-level inventory (food, furniture). Lodging level stands in for furniture.
+- Prices are abstract "₣", scaled per era by `price_mult` (×1 in 1872 up to ×6 in 1971)
+  rather than tracking real exchange rates and the 1960 new franc.
