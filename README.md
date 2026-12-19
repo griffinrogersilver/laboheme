@@ -130,14 +130,12 @@ No binary art assets: every tile and sprite is drawn at runtime from palette str
   test drove every screen and captured the screenshots above.
 
 ### GitHub
-The build ran with no GitHub account linked, so the repository exists locally in
-`C:\dev\bohemian-paris` with its full history, and as bundles. To publish it as a new, isolated,
-private repository with every branch and tag:
-
-```bash
-gh auth login               # once
-tools/publish_to_github.sh  # creates <you>/bohemian-paris (private) and pushes all branches + tags
-```
+Repository: **https://github.com/griffinrogersilver/laboheme** (private, isolated from other projects).
+It holds every branch. Each 4-day checkpoint is also a branch (`checkpoints/day-04` … `checkpoints/day-20`,
+plus `release/v1.0.0`), because the build session could not push git tags. The annotated
+`checkpoint/day-NN` tags live in the local clone and the bundles. To push them as well, run
+`git push origin --tags` from `C:\dev\bohemian-paris` with your own GitHub credentials.
+`tools/publish_to_github.sh` can publish a fresh copy under another name.
 
 ## Historical note
 Historical figures are portrayed from well-documented events. Dialogue is invented, apart from
@@ -155,7 +153,7 @@ WSL or any shell with git. The source can be GitHub or a backup bundle:
 
 ```bash
 # from GitHub (after publishing):
-bash tools/recreate_checkpoints.sh https://github.com/<you>/bohemian-paris.git recreated
+bash tools/recreate_checkpoints.sh https://github.com/griffinrogersilver/laboheme.git recreated
 # or entirely offline, from the latest backup bundle:
 bash tools/recreate_checkpoints.sh C:/dev/bohemian-paris-backups/bohemian-paris-day-20.bundle recreated
 # or restore only up to an earlier checkpoint, from its own bundle:
@@ -191,8 +189,12 @@ git fetch --quiet origin '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:ref
 for b in $(git branch -r | grep -v HEAD | sed 's#origin/##'); do
   git show-ref -q --verify "refs/heads/$b" || git branch -q --track "$b" "origin/$b"
 done
-for tag in $(git tag -l 'checkpoint/day-*' | sort); do
-  day="${tag#checkpoint/}"
+# Checkpoints are tags (checkpoint/day-NN) in the bundles, and branches
+# (checkpoints/day-NN) on GitHub, which this session could not push tags to. Use whichever exists.
+REFS=$(git tag -l 'checkpoint/day-*' | sort)
+if [ -z "$REFS" ]; then REFS=$(git branch -l 'checkpoints/day-*' --format='%(refname:short)' | sort); fi
+for tag in $REFS; do
+  day="${tag#*/}"
   if [ ! -d "../$day" ]; then
     git worktree add --quiet --detach "../$day" "$tag"
   fi
