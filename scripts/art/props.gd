@@ -13,6 +13,10 @@ const SIZES := {   # kind -> size in tiles
 	"rowboat": Vector2i(2, 1),
 	"bridge": Vector2i(4, 5),
 	"steps": Vector2i(2, 1),
+	"terrace": Vector2i(3, 1),
+	"flower_stall": Vector2i(2, 1),
+	"market_stall": Vector2i(2, 1),
+	"morris_column": Vector2i(1, 2),
 }
 const IRON := Color(0.11, 0.11, 0.13)
 const STONE := Color(0.78, 0.74, 0.64)
@@ -39,6 +43,10 @@ static func texture(kind: String, pal: Dictionary, variant: int = 0) -> ImageTex
 		"rowboat": _rowboat(img, variant)
 		"bridge": _bridge(img, Color(pal.get("quay", "#9a8f80")), Color(pal.get("lamp", "#ffd890")))
 		"steps": _steps(img, Color(pal.get("quay", "#9a8f80")))
+		"terrace": _terrace(img, Color(pal.get("accent", "#a03030")), rng)
+		"flower_stall": _flower_stall(img, rng)
+		"market_stall": _market_stall(img, Color(pal.get("accent", "#a03030")), rng)
+		"morris_column": _morris_column(img, rng)
 		_: img.fill(Color(1, 0, 1))
 	var tex := ImageTexture.create_from_image(img)
 	_cache[key] = tex
@@ -149,3 +157,71 @@ static func _steps(img: Image, quay: Color) -> void:
 		_rect(img, 2, i * 4 + 3, 28, 1, c.darkened(0.25))
 	_rect(img, 1, 0, 1, 16, IRON)
 	_rect(img, 30, 0, 1, 16, IRON)
+
+
+## Day 92: café terrace — round marble tables, bentwood chairs, a glass or two.
+static func _terrace(img: Image, accent: Color, rng: RandomNumberGenerator) -> void:
+	var chair := Color(0.3, 0.18, 0.1)
+	for tx in [8, 24, 40]:
+		for c in [Vector2i(tx - 6, 7), Vector2i(tx + 4, 7)]:
+			_rect(img, c.x, c.y, 3, 3, chair)
+			_rect(img, c.x, c.y - 2, 3, 1, chair.darkened(0.2))
+		for y in range(3, 10):
+			for x in range(tx - 4, tx + 4):
+				if Vector2(x + 0.5, y + 0.5).distance_to(Vector2(tx, 6.5)) < 3.8:
+					img.set_pixel(x, y, Color(0.92, 0.9, 0.86))
+		_rect(img, tx, 10, 1, 4, IRON)
+		_rect(img, tx - 2, 14, 5, 1, IRON)
+		if rng.randf() < 0.7:
+			img.set_pixel(tx - 1, 5, Color(0.6, 0.15, 0.2))   # a glass of red
+		if rng.randf() < 0.5:
+			img.set_pixel(tx + 1, 6, Color(0.9, 0.75, 0.3))   # absinthe or a pastis
+	_rect(img, 0, 15, 48, 1, accent.darkened(0.3))          # the edge of the terrace
+
+
+## A flower seller's cart: buckets of colour under a striped cloth.
+static func _flower_stall(img: Image, rng: RandomNumberGenerator) -> void:
+	var wood := Color(0.45, 0.3, 0.18)
+	_rect(img, 1, 0, 30, 4, Color(0.3, 0.45, 0.3))
+	for x in range(1, 31, 4):
+		_rect(img, x, 0, 2, 4, Color(0.92, 0.9, 0.82))
+	_rect(img, 2, 8, 28, 6, wood)
+	_rect(img, 4, 14, 2, 2, IRON)
+	_rect(img, 26, 14, 2, 2, IRON)
+	for b in 5:
+		var bx := 3 + b * 6
+		_rect(img, bx, 9, 4, 4, Color(0.5, 0.55, 0.6))
+		var hue := rng.randf()
+		for i in 6:
+			img.set_pixel(bx + rng.randi() % 4, 5 + rng.randi() % 4, Color.from_hsv(hue, 0.6, 0.95))
+		_rect(img, bx + 1, 7, 2, 2, Color(0.3, 0.5, 0.25))
+
+
+## A market trestle: awning, crates of produce.
+static func _market_stall(img: Image, accent: Color, rng: RandomNumberGenerator) -> void:
+	for x in 32:
+		_rect(img, x, 0, 1, 5, accent if (x / 3) % 2 == 0 else Color(0.95, 0.92, 0.85))
+	_rect(img, 1, 1, 1, 15, Color(0.4, 0.3, 0.2))
+	_rect(img, 30, 1, 1, 15, Color(0.4, 0.3, 0.2))
+	_rect(img, 2, 9, 28, 2, Color(0.55, 0.4, 0.25))
+	var produce := [Color(0.85, 0.5, 0.15), Color(0.75, 0.15, 0.15), Color(0.45, 0.65, 0.25), Color(0.85, 0.8, 0.45)]
+	for c in 4:
+		var cx := 3 + c * 7
+		_rect(img, cx, 11, 6, 4, Color(0.6, 0.45, 0.3))
+		var col: Color = produce[(c + rng.randi()) % produce.size()]
+		for i in 7:
+			img.set_pixel(cx + rng.randi() % 6, 6 + rng.randi() % 3, col.lightened(rng.randf() * 0.2))
+
+
+## A Morris column: green drum, onion cap, posters for the theatres.
+static func _morris_column(img: Image, rng: RandomNumberGenerator) -> void:
+	var green := Color(0.2, 0.32, 0.24)
+	_rect(img, 5, 0, 6, 1, green.darkened(0.3))
+	_rect(img, 4, 1, 8, 2, green)
+	_rect(img, 3, 3, 10, 2, green.darkened(0.15))
+	for y in range(5, 28):
+		_rect(img, 3, y, 10, 1, Color(0.88, 0.85, 0.75))
+	for i in 5:
+		_rect(img, 3 + (i % 2) * 5, 6 + i * 4, 5, 3, Color.from_hsv(rng.randf(), 0.55, 0.8))
+	_rect(img, 2, 28, 12, 4, green)
+	_rect(img, 2, 31, 12, 1, green.darkened(0.4))

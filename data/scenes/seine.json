@@ -8,15 +8,15 @@
   "############.############.############.ggggggggg",
   "############.############.############.ggggTgggg",
   "###0###a1a##.###2####3###.###4###a5a##.ggggggggg",
-  "..L.....L.....L.....L.....L.....L......gggbggggg",
-  ".......................................gTggggggg",
+  "..L.....Lsss..L.....L.....L.....L......gggbggggg",
+  "....................................s..gTggggggg",
   ".......................................gggggggTg",
   "rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.ggggPgggg",
   "rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.gggggbggg",
   "############.############.############.ggggggggg",
   "############.############.############.gggTggggg",
   "###a6a######.####a7a#####.####a8a#####.ggggggggg",
-  ".......................................gggggggTg",
+  "......ss......ss...sss..........sss....gggggggTg",
   ".......................................gTggggggg",
   "..L.....L.....L.....L.....L.....L......ggggggggg",
   "qqqqqqqqqqQqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
@@ -80,6 +80,11 @@
   "t": {
    "tile": "quay",
    "vary": "checker2",
+   "solid": true
+  },
+  "s": {
+   "tile": "street",
+   "vary": "street3",
    "solid": true
   }
  },
@@ -313,6 +318,36 @@
    "kind": "steps",
    "x": 4,
    "y": 17
+  },
+  {
+   "kind": "terrace",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "kind": "terrace",
+   "x": 19,
+   "y": 13
+  },
+  {
+   "kind": "terrace",
+   "x": 32,
+   "y": 13
+  },
+  {
+   "kind": "flower_stall",
+   "x": 14,
+   "y": 13
+  },
+  {
+   "kind": "market_stall",
+   "x": 6,
+   "y": 13
+  },
+  {
+   "kind": "morris_column",
+   "x": 36,
+   "y": 5
   }
  ]
 }

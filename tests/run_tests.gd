@@ -1620,3 +1620,6 @@ func test_scene_data() -> void:
 	for k in ["bouquiniste", "plane_tree", "peniche", "bridge"]:
 		check(kinds.has(k), "the quay has a %s" % k)
 	check(sc.is_solid(Vector2i(2, 22)) and not sc.is_solid(Vector2i(21, 19)), "stalls block, the bridge is walkable")
+	# day 92: street life
+	for k in ["terrace", "flower_stall", "market_stall", "morris_column"]:
+		check(kinds.has(k), "the street has a %s" % k)
