@@ -57,6 +57,7 @@ func _add_skyline() -> void:
 
 
 func show_main() -> void:
+	Audio.play_theme("1887")
 	UiKit.clear(_content)
 	var title := UiKit.label("BOHEMIAN PARIS", 28, UiKit.GOLD)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
