@@ -25,7 +25,7 @@ var look: Dictionary = {}
 
 # --- time ---
 var day := 1
-var minute := 8 * 60
+var minute := 9 * 60
 var speed := 1
 var running := false
 var ui_lock := 0
@@ -40,6 +40,7 @@ var career_xp := 0
 var career_rank := 1
 var reputation := 0.0
 var home_level := 1
+var furniture: Array = []      # ids from data/furniture.json
 var rent_arrears := 0
 var works: Array = []          # [{type,title,quality,value,era,day}]
 var collection: Array = []     # patron/vendor owned art [{title,artist,value,bought}]
@@ -99,7 +100,7 @@ func reset_state() -> void:
 	native_era = "1872"
 	look = {}
 	day = 1
-	minute = 8 * 60
+	minute = 9 * 60
 	speed = 1
 	running = false
 	ui_lock = 0
@@ -112,6 +113,7 @@ func reset_state() -> void:
 	career_rank = 1
 	reputation = 0.0
 	home_level = 1
+	furniture = []
 	rent_arrears = 0
 	works = []
 	collection = []
@@ -197,6 +199,8 @@ func mood() -> float:
 
 func add_money(amount: float, reason: String = "") -> void:
 	money = maxf(0.0, money + amount)
+	if amount > 0.0:
+		Audio.play_sfx("coin")
 	if reason != "":
 		Events.toast.emit("%s%s ₣  %s" % ["+" if amount >= 0 else "", Economy.fmt(amount), reason])
 	Events.stats_changed.emit()
@@ -215,6 +219,7 @@ func add_skill_xp(skill: String, xp: int) -> void:
 	if after > before:
 		Events.toast.emit("%s skill rose to level %d!" % [Data.skills.get(skill, {}).get("name", skill), after])
 		bump("skill_up:" + skill, after - before)
+		Audio.play_sfx("levelup")
 
 
 func add_career_xp(xp: int) -> void:

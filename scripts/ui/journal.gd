@@ -5,6 +5,7 @@ const Leveling = preload("res://scripts/systems/leveling.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
+const Schedules = preload("res://scripts/systems/schedules.gd")
 
 var _text: RichTextLabel
 var _tab := "life"
@@ -127,6 +128,9 @@ func _people() -> String:
 		var n: Dictionary = Data.npcs.get(id, {})
 		var star := "★ " if n.get("historical", false) else ""
 		s += "  %s%s — %s · friendship %d\n" % [star, n.get("name", id), n.get("role", ""), Game.relationship(id)]
+		var now := Schedules.location_at(n, Game.minute / 60)
+		var where := "asleep" if now == "off" else Data.location_name(now, Game.era_id)
+		s += "      now: %s · routine: %s\n" % [where, Schedules.describe(n)]
 	if ids.is_empty():
 		s += "  Nobody yet. Walk up to someone and press E.\n"
 	return s

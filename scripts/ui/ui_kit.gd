@@ -71,6 +71,7 @@ static func button(text: String, cb: Callable, size: int = 9) -> Button:
 	b.text = text
 	b.add_theme_font_size_override("font_size", size)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.pressed.connect(func(): Audio.play_sfx("click"))
 	b.pressed.connect(cb)
 	return b
 

@@ -23,55 +23,55 @@
   },
   {
    "title": "Barrel-organ balladeer",
-   "xp": 60,
+   "xp": 150,
    "text": "You have a corner and a hat, and the hat is sometimes full.",
    "evolved_title": "Session player"
   },
   {
    "title": "Café chanteur",
-   "xp": 150,
+   "xp": 400,
    "text": "An organ-grinder lets you sing with his machine.",
    "evolved_title": "Bar pianist"
   },
   {
    "title": "Cabaret regular",
-   "xp": 280,
+   "xp": 800,
    "text": "Cafés pay you in soup and coins.",
    "evolved_title": "Club regular"
   },
   {
    "title": "Headliner",
-   "xp": 450,
+   "xp": 1400,
    "text": "The cabaret has you back every week.",
    "evolved_title": "Bandleader"
   },
   {
    "title": "Star of the boulevards",
-   "xp": 680,
+   "xp": 2200,
    "text": "Your name is on the posters.",
    "evolved_title": "Recording artist"
   },
   {
    "title": "Composer of hits",
-   "xp": 960,
+   "xp": 3300,
    "text": "Errand boys whistle your tunes.",
    "evolved_title": "Hit-maker"
   },
   {
    "title": "Darling of Paris",
-   "xp": 1300,
+   "xp": 4700,
    "text": "Composers bring you songs.",
    "evolved_title": "Star"
   },
   {
    "title": "Legend of the stage",
-   "xp": 1700,
+   "xp": 6400,
    "text": "All of Paris sings your choruses.",
    "evolved_title": "Legend"
   },
   {
    "title": "Immortal voice",
-   "xp": 2200,
+   "xp": 8500,
    "text": "Your songs will outlive the century.",
    "evolved_title": "Icon"
   }

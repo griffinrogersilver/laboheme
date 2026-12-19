@@ -8,9 +8,12 @@ const Careers = preload("res://scripts/systems/careers.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
+const Schedules = preload("res://scripts/systems/schedules.gd")
+const WorldScript = preload("res://scripts/world/world.gd")
 
 var passed := 0
 var failed := 0
+var failures: Array = []
 
 
 func _ready() -> void:
@@ -25,7 +28,17 @@ func _ready() -> void:
 	test_lost_hours_complete()
 	test_travel_and_bard_evolution()
 	test_save_roundtrip()
-	print("=== %d passed, %d failed ===" % [passed, failed])
+	test_schedules_and_routes()
+	test_audio()
+	test_balance()
+	test_furniture()
+	var summary := "=== %d passed, %d failed ===" % [passed, failed]
+	print(summary)
+	# Also write a report file next to the project (gitignored) for tools that can't see the console.
+	var f := FileAccess.open("res://test_output.txt", FileAccess.WRITE)
+	if f != null:
+		f.store_string(summary + "\n" + "\n".join(PackedStringArray(failures)) + "\n")
+		f.close()
 	get_tree().quit(1 if failed > 0 else 0)
 
 
@@ -34,6 +47,7 @@ func check(cond: bool, label: String) -> void:
 		passed += 1
 	else:
 		failed += 1
+		failures.append("FAIL: " + label)
 		push_error("FAIL: " + label)
 		print("FAIL: " + label)
 
@@ -74,7 +88,7 @@ func test_needs_and_time() -> void:
 	var hunger_before: float = Game.needs["hunger"]
 	Game.advance_time(120)
 	check(Game.needs["hunger"] < hunger_before, "hunger decays over time")
-	check(Game.minute == 10 * 60, "clock advanced two hours")
+	check(Game.minute == 11 * 60, "clock advanced two hours")
 	var day_before := Game.day
 	Game.advance_time(24 * 60)
 	check(Game.day >= day_before + 1, "day rolls over")
@@ -191,5 +205,117 @@ func test_save_roundtrip() -> void:
 	check(is_equal_approx(Game.money, 123.0), "save restores money")
 	check(Game.count("test_counter") == 7, "save restores counters")
 	check(not Plots.current_step("monet").is_empty(), "save restores plot state")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+func test_schedules_and_routes() -> void:
+	for id in Data.npcs:
+		var n: Dictionary = Data.npcs[id]
+		check(Data.schedules.has(n.get("schedule", "")), "%s has a known routine" % id)
+		var present := 0
+		for h in 24:
+			var at := Schedules.location_at(n, h)
+			check(at == "off" or Data.locations.has(at), "%s at %dh is somewhere real (%s)" % [id, h, at])
+			if at != "off":
+				present += 1
+		check(present >= 8, "%s is out at least 8 hours a day" % id)
+	check(Schedules.location_at(Data.npcs["ondine"], 3) == "horloge", "Ondine never leaves her café")
+	check(Schedules.location_at(Data.npcs["lautrec"], 1) == "cabaret", "Lautrec is at the cabaret after midnight")
+	check(Schedules.location_at(Data.npcs["lautrec"], 9) == "off", "Lautrec sleeps in the morning")
+	# Every location can be reached from every other by walking.
+	Game.new_game("custom", {"name": "Router", "career": "poet", "era": "1887"})
+	var world = WorldScript.new()
+	add_child(world)
+	for a in world.spots:
+		for b in world.spots:
+			var from: Vector2i = world.spot_for("x", a)
+			var to: Vector2i = world.spot_for("x", b)
+			var route: Array = world.find_path(from, to)
+			var ok: bool = from == to or (not route.is_empty() and route[route.size() - 1] == to)
+			for t in route:
+				if world.is_solid_tile(t):
+					ok = false
+			check(ok, "route %s -> %s is walkable" % [a, b])
+	# Routines move people when the hour changes.
+	Game.minute = 12 * 60 + 30
+	Events.time_changed.emit()
+	var moved := 0
+	for n in world.npc_nodes:
+		if n.loc_id == Schedules.location_at(Data.npcs[n.npc_id], 12):
+			moved += 1
+	check(moved == world.npc_nodes.size(), "every NPC follows its routine at noon")
+	world.queue_free()
+	Game.ui_lock = 0
+	Game.running = false
+
+
+func test_audio() -> void:
+	for era in Audio.THEMES:
+		var buf: PackedFloat32Array = Audio.compose_theme(era)
+		check(buf.size() > Audio.RATE * 3, "%s theme is longer than 3 s" % era)
+		var peak := 0.0
+		var bad := false
+		for v in buf:
+			if is_nan(v):
+				bad = true
+			peak = maxf(peak, absf(v))
+		check(not bad and peak > 0.1 and peak <= 1.0, "%s theme is audible and not clipped (peak %.2f)" % [era, peak])
+		var wav: AudioStreamWAV = Audio.to_wav(buf, true)
+		check(wav.loop_mode == AudioStreamWAV.LOOP_FORWARD and wav.data.size() == buf.size() * 2, "%s theme loops" % era)
+	for s in ["click", "coin", "page", "levelup"]:
+		check(Audio.make_sfx(s).size() > 100, "sound effect %s exists" % s)
+	check(Audio.ambience(1.0).size() == Audio.RATE, "ambience has the right length")
+
+
+## Day 23 balance targets (see docs/BALANCE.md): early wages are modest next to rent.
+func test_balance() -> void:
+	Game.new_game("custom", {"name": "Wage", "career": "poet", "era": "1872"})
+	for k in Game.NEED_KEYS:
+		Game.needs[k] = 80.0
+	var before := Game.money
+	var recite: Dictionary = {}
+	for a in Careers.actions_at("cafe"):
+		if a["id"] == "recite":
+			recite = a
+	Game.do_action(recite)
+	var earned := Game.money - before
+	check(earned > 0.3 and earned < 6.0, "a new poet's recital earns a few francs (%.1f)" % earned)
+	check(Leveling.xp_for_level(10) == 3700, "level 10 needs 3700 XP")
+	check(Careers.rank_threshold("painter", 10) == 8500, "rank 10 needs 8500 career XP")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+func test_furniture() -> void:
+	Game.new_game("custom", {"name": "Nester", "career": "painter", "era": "1872"})
+	Game.money = 500.0
+	check(Data.furniture.size() == 6, "six furniture items")
+	var q_before := Economy.sleep_quality()
+	var buys := []
+	for a in Careers.actions_at("home"):
+		if a.get("special", "") == "buy_furniture":
+			buys.append(a)
+	check(buys.size() == 6, "all furniture is for sale at home")
+	for a in buys:
+		if a["item"] == "bed" or a["item"] == "easel":
+			Game.do_action(a)
+	check(Game.furniture.has("bed") and Game.furniture.has("easel"), "bought a bed and an easel")
+	check(Economy.sleep_quality() > q_before, "a feather bed improves sleep")
+	check(Economy.furniture_quality_bonus("painting") == 6.0, "an easel improves paintings")
+	var third: Dictionary = {}
+	for a in Careers.actions_at("home"):
+		if a.get("item", "") == "piano":
+			third = a
+	check(Careers.action_blocker(third).begins_with("No room"), "a garret holds only two pieces")
+	Game.home_level = 2
+	check(Careers.action_blocker(third) == "", "a bigger flat has room for more")
+	Game.home_level = 0
+	check(Economy.furniture_quality_bonus("painting") == 0.0, "furniture does nothing while homeless")
+	Game.home_level = 1
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(Game.furniture.size() == 2, "furniture survives save and load")
 	Game.ui_lock = 0
 	Game.running = false

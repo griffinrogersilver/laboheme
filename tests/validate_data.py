@@ -27,6 +27,8 @@ characters = {c["id"]: c for c in (load("characters.json") or [])}
 npcs = {n["id"]: n for n in (load("npcs.json") or [])}
 events = load("events.json") or []
 plots = {p: load(f"plots/{p}.json") for p in manifest.get("plots", [])}
+schedules = load("schedules.json") or {}
+furniture = load("furniture.json") or []
 
 LOC_SLOTS = {"home", "cafe", "studio", "salon", "gallery", "bookshop", "market", "cabaret", "horloge", "park", "quay"}
 NEEDS = {"hunger", "energy", "social", "inspiration", "health"}
@@ -99,6 +101,35 @@ for n in npcs.values():
             errors.append(f"npc {n['id']}: unknown era {e}")
     if "character" in n and n["character"] not in characters:
         errors.append(f"npc {n['id']}: unknown character {n['character']}")
+for sid, routine in schedules.items():
+    if sid.startswith("_"):
+        continue
+    hours = [0] * 24
+    for e in routine:
+        if e["at"] not in ("haunt", "off") and e["at"] not in LOC_SLOTS:
+            errors.append(f"schedule {sid}: unknown location {e['at']}")
+        h = e["from"]
+        while True:
+            hours[h % 24] += 1
+            h += 1
+            if h % 24 == e["to"] % 24:
+                break
+    if any(c != 1 for c in hours):
+        errors.append(f"schedule {sid}: hours not covered exactly once {hours}")
+for n in npcs.values():
+    if n.get("schedule") not in schedules:
+        errors.append(f"npc {n['id']}: unknown schedule {n.get('schedule')}")
+for f in furniture:
+    fx = f.get("effects", {})
+    for k in fx:
+        if k not in ("sleep", "quality", "daily", "cook_discount"):
+            errors.append(f"furniture {f['id']}: unknown effect {k}")
+    for s_ in fx.get("quality", {}):
+        if s_ not in skills:
+            errors.append(f"furniture {f['id']}: unknown skill {s_}")
+    for n_ in fx.get("daily", {}):
+        if n_ not in NEEDS:
+            errors.append(f"furniture {f['id']}: unknown need {n_}")
 for ev in events:
     for e in ev.get("eras", []):
         if e != "all" and e not in eras:
