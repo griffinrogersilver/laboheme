@@ -245,5 +245,7 @@ never played for spectacle. Dialogue is invented and clearly game fiction.
 | Day | Work | Est. hours | Branch |
 |---|---|---|---|
 | **76** | Past lives keep their Life in numbers — **CHECKPOINT 19** | 1 | `feature/lives-numbers` |
-| 77–79 | Open | — | — |
+| 77 | How to play (title screen and Settings), filled in from the current keys | 2 | `feature/how-to-play` |
+| 78 | Three save slots (slot 1 = the original save file) | 3 | `feature/save-slots` |
+| 79 | How to play screenshot | 1 | `feature/smoke-help` |
 | 80 | Tests, report 76–80, release v2.2 — **CHECKPOINT 20** | 2 | `docs` |
