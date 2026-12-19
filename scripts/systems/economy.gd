@@ -190,6 +190,17 @@ static func sell_price(w: Dictionary, loc_id: String) -> float:
 	return snappedf(float(w["value"]) * factor * charm_bonus * demand(w["type"]), 0.5)
 
 
+## Day 58: where a work sells best today, as [location id, price] ("" if nowhere buys it).
+static func best_buyer(w: Dictionary) -> Array:
+	var best := ["", 0.0]
+	for loc_id in Data.locations:
+		if Data.locations[loc_id].get("buys", {}).has(w["type"]):
+			var p := sell_price(w, loc_id)
+			if p > float(best[1]):
+				best = [loc_id, p]
+	return best
+
+
 static func sellable_here(loc_id: String) -> Array:
 	var out := []
 	var buys: Dictionary = Data.locations.get(loc_id, {}).get("buys", {})

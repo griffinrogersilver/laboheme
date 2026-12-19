@@ -116,6 +116,24 @@
    "text": "You pay a painter's rent. He swears eternal gratitude and paints your portrait from memory."
   },
   {
+   "id": "vernissage",
+   "label": "Host a vernissage for an artist you fund",
+   "location": "gallery",
+   "minutes": 240,
+   "cost": 30,
+   "special": "vernissage",
+   "needs": {
+    "social": 30,
+    "energy": -20
+   },
+   "xp": {
+    "charm": 12,
+    "commerce": 8
+   },
+   "rep": 4,
+   "career_xp": 35
+  },
+  {
    "id": "letters",
    "label": "Write letters to artists and critics",
    "location": "home",

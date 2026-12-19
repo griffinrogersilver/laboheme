@@ -21,6 +21,8 @@ const Apprentice = preload("res://scripts/systems/apprentice.gd")
 const Lives = preload("res://scripts/systems/lives.gd")
 const SeasonReview = preload("res://scripts/systems/season_review.gd")
 const TitleScript = preload("res://scripts/ui/title_screen.gd")
+const JournalScript = preload("res://scripts/ui/journal.gd")
+const Collection = preload("res://scripts/systems/collection.gd")
 
 var passed := 0
 var failed := 0
@@ -64,6 +66,9 @@ func _ready() -> void:
 	test_opening_stall()
 	test_lives_filter()
 	test_rival_entries()
+	test_vernissage()
+	test_works_advice()
+	test_collection_market()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1164,5 +1169,85 @@ func test_rival_entries() -> void:
 	var notes := Exhibitions._rival_notes([{"id": "renoir", "name": "Renoir", "score": 10.0}], 50.0)
 	check(notes.contains("outshone Renoir") and Relationships.rivalry("renoir") == 43, "beating a rival raises the rivalry")
 	check(Exhibitions._rival_notes([{"id": "renoir", "name": "Renoir", "score": 90.0}], 50.0).contains("preferred their work"), "losing to a rival is noted")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 57: patrons host a vernissage for an artist they fund, at most once a week.
+func test_vernissage() -> void:
+	Game.new_game("stein")
+	Game.money = 1000.0
+	var v := _find("gallery", "vernissage")
+	check(not v.is_empty(), "the gallery offers a vernissage to patrons")
+	Game.counters.erase("fund_artist")
+	check(Careers.action_blocker(v) == "Fund an artist first", "you need a protégé first")
+	Game.bump("fund_artist")
+	check(Careers.action_blocker(v) == "", "a funded artist can have an opening")
+	var money := Game.money
+	var rep := Game.reputation
+	Game.needs["energy"] = 100.0
+	Game.do_action(v)
+	check(Game.money > money - 30.0 * Economy.price_mult(), "sales at the opening pay back part of the cost")
+	check(Game.reputation >= rep, "an opening raises your standing")
+	check(Careers.action_blocker(v).begins_with("Next vernissage"), "one vernissage a week")
+	Game.day += 7
+	check(Careers.action_blocker(v) == "", "and again a week later")
+	Game.check_progress()
+	check(Game.memoirs.has("vernissage"), "a first vernissage is a memoir")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 58: the journal says where each unsold work sells best, and what it qualifies for.
+func test_works_advice() -> void:
+	Game.new_game("custom", {"name": "Advised", "career": "painter", "era": "1874"})
+	Economy.create_work("painting", "painting", 30.0)
+	var w: Dictionary = Game.works[-1]
+	var best: Array = Economy.best_buyer(w)
+	check(best[0] != "" and float(best[1]) > 0.0, "a painting has a best buyer")
+	for loc_id in Data.locations:
+		if Data.locations[loc_id].get("buys", {}).has("painting"):
+			check(Economy.sell_price(w, loc_id) <= float(best[1]), "no buyer pays more than the best (%s)" % loc_id)
+	check(JournalScript.work_advice(w).contains("best sold at the") and not JournalScript.work_advice(w).contains("the the"), "the advice names the buyer (%s)" % JournalScript.work_advice(w))
+	check(Economy.best_buyer({"type": "nonsense", "value": 10.0})[0] == "", "unknown work has no buyer")
+	var e := Exhibitions.find("capucines_1874")
+	Game.day = Exhibitions.next_judge_day(e) - 2
+	check(JournalScript.work_advice(w).contains("could go to"), "an open show is suggested")
+	Game.commissions = [{"id": "z", "npc": "renoir", "type": "painting", "min_q": 0, "fee": 5.0, "due": Game.day + 3, "what": "a test"}]
+	check(JournalScript.work_advice(w).contains("commission"), "a matching commission is mentioned")
+	Game.commissions = []
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 59: collected canvases drift in value weekly; sometimes an artist is discovered.
+func test_collection_market() -> void:
+	Game.new_game("stein")
+	Game.collection = [{"title": "T", "artist": "A", "value": 100.0, "bought": 40.0}]
+	var c: Dictionary = Game.collection[0]
+	Collection.revalue(c, 0.9)
+	check(float(c["value"]) >= 95.0 and float(c["value"]) <= 112.0, "a normal week moves value a little (%s)" % str(c["value"]))
+	var before := float(c["value"])
+	Collection.revalue(c, 0.0)
+	check(is_equal_approx(float(c["value"]), snappedf(before * 3.0, 0.5)) and c["discovered"], "a discovery triples the value")
+	Collection.revalue(c, 0.0)
+	check(float(c["value"]) < before * 3.0 * 1.2, "an artist is only discovered once")
+	Game.check_progress()
+	check(Game.memoirs.has("good_eye"), "a discovery is a memoir")
+	seed(11)
+	Game.collection = []
+	for i in 50:
+		Game.collection.append({"title": "T%d" % i, "artist": "A", "value": 100.0, "bought": 50.0})
+	for week in 8:
+		Game.day = (week + 1) * 7
+		Collection.weekly()
+	check(Economy.collection_value() > 50 * 100.0, "over two months a collection tends to rise (%d)" % int(Economy.collection_value()))
+	Game.day = 8
+	var v := Economy.collection_value()
+	Collection.weekly()
+	check(is_equal_approx(Economy.collection_value(), v), "values only move on the seventh day")
+	var j = JournalScript.new()
+	check(j._works().contains("paid"), "the journal shows what the collection cost")
+	j.free()
 	Game.ui_lock = 0
 	Game.running = false

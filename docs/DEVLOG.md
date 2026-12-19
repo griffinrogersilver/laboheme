@@ -415,3 +415,23 @@ by tests.
   block acceptance.
 
 **Verified:** 1827/1827 tests in Godot 4.8 on the target machine, run in the background.
+
+## Checkpoint 15 — Day 60 (v1.8 released: rivals at the shows, vernissages, works advice, collection market)
+
+**Built**
+- *Day 57, vernissage:* patrons who fund an artist can host an opening at the gallery once a
+  week (cost 30, 1–3 canvases sell, and the patron keeps a third; standing, charm and commerce XP).
+- *Day 58, works advice:* the Works tab says, for each unsold work, the best buyer and price
+  today and any open show or commission it qualifies for (`Economy.best_buyer`).
+- *Day 59, the collection's market:* canvases drift −5%…+12% every seventh morning, and 2% of
+  the time an artist is discovered (×3, once per canvas); the journal shows value against cost.
+- *Day 60:* 1850/1850 tests and a clean smoke test, both run in the background.
+
+**Decisions**
+- The vernissage only partly pays for itself, so it can't be farmed for money.
+- Advice quotes today's demand-adjusted price, not list value.
+
+**Compromises**
+- The balance simulator doesn't yet model rival entries, vernissages or collection drift.
+
+**Verified:** 1850/1850 tests in Godot 4.8 on the target machine, run in the background.
