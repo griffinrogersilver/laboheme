@@ -20,6 +20,7 @@ const Critics = preload("res://scripts/systems/critics.gd")
 const Apprentice = preload("res://scripts/systems/apprentice.gd")
 const Lives = preload("res://scripts/systems/lives.gd")
 const SeasonReview = preload("res://scripts/systems/season_review.gd")
+const TitleScript = preload("res://scripts/ui/title_screen.gd")
 
 var passed := 0
 var failed := 0
@@ -61,6 +62,7 @@ func _ready() -> void:
 	test_loans()
 	test_season_review()
 	test_opening_stall()
+	test_lives_filter()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1095,5 +1097,30 @@ func test_opening_stall() -> void:
 	for a in Careers.actions_at("gallery"):
 		painter_stall = painter_stall or a["id"].begins_with("opening_")
 	check(not painter_stall, "only vendors run opening stalls")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 54: past lives can be narrowed by career and era.
+func test_lives_filter() -> void:
+	var real_path: String = Lives.path
+	Lives.path = "user://lives_filter_test.json"
+	Lives.move_save = false
+	if FileAccess.file_exists(Lives.path):
+		DirAccess.remove_absolute(Lives.path)
+	for spec in [["painter", "1872"], ["poet", "1872"], ["painter", "1925"]]:
+		Game.new_game("custom", {"name": "F", "career": spec[0], "era": spec[1]})
+		Lives.retire()
+	check(Lives.filtered().size() == 3, "no filter shows every life")
+	var painter_name: String = Lives.all()[0]["career"]
+	check(Lives.filtered(painter_name).size() == 2, "filter by career")
+	check(Lives.filtered("", "1872").size() == 2, "filter by era")
+	check(Lives.filtered(painter_name, "1925").size() == 1, "filter by both")
+	check(Lives.values_of("era") == ["1925", "1872"], "filter values in first-seen order")
+	check(TitleScript._next_value(["a", "b"], "") == "a" and TitleScript._next_value(["a", "b"], "a") == "b" and TitleScript._next_value(["a", "b"], "b") == "", "filter buttons cycle through all values and back")
+	check(TitleScript._next_value([], "") == "", "no values, no filter")
+	DirAccess.remove_absolute(Lives.path)
+	Lives.path = real_path
+	Lives.move_save = true
 	Game.ui_lock = 0
 	Game.running = false

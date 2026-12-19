@@ -196,5 +196,6 @@ never played for spectacle. Dialogue is invented and clearly game fiction.
 |---|---|---|---|
 | 51 | The season review counts commission fees and medal prizes | 1 | `feature/season-income` |
 | **52** | Vendors sell to the crowd at an exhibition's opening day — **CHECKPOINT 13** | 2 | `feature/opening-stall` |
-| 53–54 | Open | — | — |
+| 53 | Balance simulator models apprentices and opening-day stalls (no retune needed) | 1 | `balance/sim-v17` |
+| 54 | Background testing (editor plugin + script); Past lives filters | 3 | `feature/test-trigger`, `feature/lives-filter` |
 | 55 | Tests on the target machine, report 51–55, release v1.7 | 3 | `docs` |

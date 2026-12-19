@@ -79,10 +79,21 @@ func show_main() -> void:
 
 
 ## Day 46: the lives you've ended, newest first; `epilogue` shows one just ended.
+var _filter_career := ""
+var _filter_era := ""
+
+
 func show_past_lives(epilogue: Dictionary = {}) -> void:
 	UiKit.clear(_content)
 	var head := "Epilogue" if not epilogue.is_empty() else "Past lives"
 	_content.add_child(UiKit.label(head, 14, UiKit.GOLD))
+	if epilogue.is_empty():
+		# Day 54: cycle through careers and eras to narrow the list.
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		row.add_child(UiKit.button("Career: %s" % (_filter_career if _filter_career != "" else "all"), _cycle_career, 8))
+		row.add_child(UiKit.button("Era: %s" % (Data.era(_filter_era).get("name", _filter_era) if _filter_era != "" else "all"), _cycle_era, 8))
+		_content.add_child(row)
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(600, 260)
 	_content.add_child(scroll)
@@ -94,12 +105,30 @@ func show_past_lives(epilogue: Dictionary = {}) -> void:
 	text.add_theme_font_size_override("bold_font_size", 10)
 	text.add_theme_font_size_override("italics_font_size", 9)
 	var parts := PackedStringArray()
-	for e in ([epilogue] if not epilogue.is_empty() else Lives.all()):
+	for e in ([epilogue] if not epilogue.is_empty() else Lives.filtered(_filter_career, _filter_era)):
 		parts.append(Lives.summary(e))
+	if parts.is_empty():
+		parts.append("[i]No past lives match.[/i]")
 	text.text = "\n\n".join(parts)
 	scroll.add_child(text)
 	_content.add_child(UiKit.button("Back", show_main))
 	_focus_first.call_deferred()
+
+
+func _cycle_career() -> void:
+	_filter_career = _next_value(Lives.values_of("career"), _filter_career)
+	show_past_lives()
+
+
+func _cycle_era() -> void:
+	_filter_era = _next_value(Lives.values_of("era"), _filter_era)
+	show_past_lives()
+
+
+## "" (all) → first value → … → last value → "" again.
+static func _next_value(values: Array, current: String) -> String:
+	var i := values.find(current)
+	return values[i + 1] if i + 1 < values.size() else ("" if current != "" or values.is_empty() else values[0])
 
 
 func _big_button(text: String, cb: Callable) -> Button:
