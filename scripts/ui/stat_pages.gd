@@ -83,7 +83,7 @@ static func _people() -> Array:
 	ids.sort_custom(func(a, b): return int(Game.relationships[a]) > int(Game.relationships[b]))
 	var out: Array = []
 	if Game.partner != "":
-		out.append(row("♥ " + _name(Game.partner), float(Game.romance.get(Game.partner, 0)) / 100.0, "", Color(0.9, 0.5, 0.6)))
+		out.append(row("Love: " + _name(Game.partner), float(Game.romance.get(Game.partner, 0)) / 100.0, "", Color(0.9, 0.5, 0.6)))
 	for id in ids:
 		if id == Game.partner:
 			continue
