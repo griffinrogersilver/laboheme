@@ -26,6 +26,7 @@ const Collection = preload("res://scripts/systems/collection.gd")
 const Calendar = preload("res://scripts/systems/calendar.gd")
 const Keybinds = preload("res://scripts/systems/keybinds.gd")
 const WeatherFxScript = preload("res://scripts/world/weather_fx.gd")
+const Help = preload("res://scripts/systems/help.gd")
 
 var passed := 0
 var failed := 0
@@ -80,6 +81,7 @@ func _ready() -> void:
 	test_pad_rebind()
 	test_life_numbers()
 	test_lives_numbers()
+	test_help()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1458,3 +1460,15 @@ func test_lives_numbers() -> void:
 	Lives.move_save = true
 	Game.ui_lock = 0
 	Game.running = false
+
+
+## Day 77: How to play is filled in from the current keys.
+func test_help() -> void:
+	Keybinds.reset()
+	check(Data.help.size() >= 6, "the manual has its sections")
+	var t := Help.text()
+	check(not t.contains("{"), "every placeholder is filled")
+	check(t.contains("WASD or the arrows") and t.contains("journal (J)"), "the manual names the current keys")
+	Keybinds.rebind("journal", KEY_K)
+	check(Help.text().contains("journal (K)"), "and follows a rebind")
+	Keybinds.reset()

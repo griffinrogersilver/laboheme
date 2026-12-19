@@ -2,6 +2,7 @@ extends Control
 ## Title screen, character selection and the "your own bohemian" creator.
 
 const Lives = preload("res://scripts/systems/lives.gd")
+const Help = preload("res://scripts/systems/help.gd")
 const UiKit = preload("res://scripts/ui/ui_kit.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 
@@ -72,6 +73,7 @@ func show_main() -> void:
 	_content.add_child(_big_button("Begin a new life", show_characters))
 	if not Lives.all().is_empty():
 		_content.add_child(_big_button("Past lives", show_past_lives))
+	_content.add_child(_big_button("How to play", show_help))
 	_content.add_child(_big_button("Quit", func(): get_tree().quit()))
 	_focus_first.call_deferred()
 	if not Data.load_errors.is_empty():
@@ -79,6 +81,25 @@ func show_main() -> void:
 
 
 ## Day 46: the lives you've ended, newest first; `epilogue` shows one just ended.
+## Day 77: the manual.
+func show_help() -> void:
+	UiKit.clear(_content)
+	_content.add_child(UiKit.label("How to play", 14, UiKit.GOLD))
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(600, 260)
+	_content.add_child(scroll)
+	var t := RichTextLabel.new()
+	t.bbcode_enabled = true
+	t.fit_content = true
+	t.custom_minimum_size = Vector2(590, 0)
+	t.add_theme_font_size_override("normal_font_size", 9)
+	t.add_theme_font_size_override("bold_font_size", 10)
+	t.text = Help.text()
+	scroll.add_child(t)
+	_content.add_child(UiKit.button("Back", show_main))
+	_focus_first.call_deferred()
+
+
 var _filter_career := ""
 var _filter_era := ""
 
