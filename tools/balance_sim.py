@@ -61,6 +61,25 @@ RIVAL_TYPES = _rival_types()
 COMMISSIONS = J("commissions.json")
 EXHIBITIONS = J("exhibitions.json")
 APPRENTICES = J("apprentices.json")
+RIVALRY = int(os.environ.get("RIVALRY", "50"))   # day 73: keen rivalry from day 10 (0 = none)
+_CRAFT = {"painting": ["painting"], "poetry": ["poem"], "music": ["song"], "prose": ["story", "manuscript"]}
+
+
+def _rival_crafts():
+    """era -> list of work-type lists, one per rival (mirrors Relationships._rival_skill)."""
+    pairs = [("paint", "painting"), ("poet", "poetry"), ("sing", "music"), ("drum", "music"),
+             ("writ", "prose"), ("novel", "prose"), ("photo", "painting")]
+    out = {}
+    for n in J("npcs.json"):
+        if n.get("rival"):
+            role = n.get("role", "").lower()
+            skill = next((sk for k, sk in pairs if k in role), "charm")
+            for e in n.get("eras", []):
+                out.setdefault(e, []).append(_CRAFT.get(skill, []))
+    return out
+
+
+RIVAL_CRAFTS = _rival_crafts()
 
 
 class Life:
@@ -156,8 +175,21 @@ class Life:
                 del self.entries[e["id"]]
                 w = entry["w"]
                 score = w["q"] + self.rep * 0.2 + self.rng.uniform(-8, 8)
+                # Day 73: one keen rival of this era whose craft the show takes (from day 10).
+                rival = None
+                if RIVALRY > 0 and self.day >= 10:
+                    for types in RIVAL_CRAFTS.get(self.era["id"], []):
+                        if any(t in e["accepts"] for t in types) and w["type"] in types:
+                            fame = getattr(self, "rival_fame", 0)
+                            rival = 50 + RIVALRY * 0.25 + min(10, fame * 2) + self.rng.uniform(-10, 10)
+                            score += min(5, RIVALRY / 20)   # rivalry_bonus sharpens you too
+                            break
                 if e["jury"] <= 0 or score >= e["jury"]:
                     medal = e["prize"] > 0 and score >= e["jury"] + 25
+                    if medal and rival is not None and rival > score:
+                        medal = False
+                        self.rival_medals = getattr(self, "rival_medals", 0) + 1
+                        self.rival_fame = getattr(self, "rival_fame", 0) + 1
                     self.rep = min(100, self.rep + e["rep"] * (1.5 if medal else 1))
                     self.accepted += 1
                     if medal:

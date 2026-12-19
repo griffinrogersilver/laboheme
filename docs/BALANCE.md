@@ -104,3 +104,16 @@ once per canvas) remain the rare jump.
 The simulator also models patrons' vernissages (weekly once an artist is funded). Over 60 days:
 patrons end with 1000 ₣ (1872) / 2300 ₣ (1925) in money plus collection, vendors 700 / 1600, and
 no career is evicted in either era.
+
+## Day 73 — rivals in the simulator
+
+The simulator can now give each life a keen rivalry (`RIVALRY=50`, the default; `RIVALRY=0` turns
+it off) with one of its era's rivals in the same craft, from day 10. That rival enters the same
+shows, can take a medal at medal level, and gains fame when they do, just as in the game.
+
+Over 70 days (40 lives) a rivalry barely moves the averages. 1874 painter: 2.42 medals without,
+2.40 with; 1925 painter: 0.62 vs 0.57; 1925 writer: 2.33 vs 2.42. A rival scores about 62 ± 10, and
+the medal bar sits 25 above the jury, so a rival only takes the medal in a narrow band, while the
+rivalry's +2.5 to your own score roughly pays for itself. That's the intent: rivals add drama and
+the occasional sting, not a wall. No numbers changed. (One 1874 painter in 40 was evicted over
+70 days, which is noise at this sample size.)
