@@ -28,6 +28,8 @@ func rebuild() -> void:
 	body.add_child(UiKit.label(Data.location_name(loc_id, Game.era_id), 12, UiKit.GOLD))
 	var blurb: String = Data.era(Game.era_id).get("location_blurbs", {}).get(loc_id, loc.get("description", ""))
 	body.add_child(UiKit.wrap_label(blurb, 7, 318))
+	if loc_id == "home" and Game.home_level > 0:
+		_add_room_strip()
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(318, 190)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -96,3 +98,20 @@ func _sell_collection(i: int) -> void:
 	Economy.sell_from_collection(i)
 	Plots.check()
 	rebuild()
+
+
+## A strip showing the furniture you own and how much room is left.
+func _add_room_strip() -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	row.add_child(UiKit.label("%s · furniture %d/%d" % [Economy.home_name(), Game.furniture.size(), Economy.furniture_slots()], 7, UiKit.GOLD))
+	for fid in Game.furniture:
+		var icon := TextureRect.new()
+		icon.texture = Pixel.furniture_icon(fid)
+		icon.custom_minimum_size = Vector2(24, 24)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		icon.tooltip_text = Data.furniture.get(fid, {}).get("name", fid)
+		row.add_child(icon)
+	body.add_child(row)

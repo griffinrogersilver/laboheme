@@ -28,7 +28,43 @@ static func home_name() -> String:
 
 
 static func sleep_quality() -> float:
-	return HOME_SLEEP_QUALITY[Game.home_level]
+	var q: float = HOME_SLEEP_QUALITY[Game.home_level]
+	if Game.home_level > 0:
+		q += float(furniture_effect("sleep"))
+	return q
+
+
+## Furniture ---------------------------------------------------------------------------------
+const FURNITURE_SLOTS := [0, 2, 4, 6]
+
+
+static func furniture_slots() -> int:
+	return FURNITURE_SLOTS[Game.home_level]
+
+
+## Sum of a numeric furniture effect over owned items (only while you have a home).
+static func furniture_effect(key: String) -> float:
+	if Game.home_level <= 0:
+		return 0.0
+	var total := 0.0
+	for id in Game.furniture:
+		var fx: Dictionary = Data.furniture.get(id, {}).get("effects", {})
+		total += float(fx.get(key, 0.0))
+	return total
+
+
+static func furniture_quality_bonus(skill: String) -> float:
+	if Game.home_level <= 0:
+		return 0.0
+	var total := 0.0
+	for id in Game.furniture:
+		var q: Dictionary = Data.furniture.get(id, {}).get("effects", {}).get("quality", {})
+		total += float(q.get(skill, 0.0))
+	return total
+
+
+static func furniture_cost(id: String) -> float:
+	return float(Data.furniture.get(id, {}).get("cost", 0.0)) * price_mult()
 
 
 static func upgrade_cost() -> float:
@@ -41,6 +77,7 @@ static func upgrade_cost() -> float:
 ## Creates a work of the given type using the player's skill, mood and inspiration.
 static func create_work(work_type: String, skill: String, base_value: float, bonus: float = 0.0) -> Dictionary:
 	var lvl := Game.skill_level(skill)
+	bonus += furniture_quality_bonus(skill)
 	var q := (12.0 + lvl * 7.5 + Game.career_rank * 1.5 + bonus) * Needs.work_multiplier()
 	q += randf_range(-8.0, 8.0)
 	q = clampf(q, 1.0, 100.0)
@@ -165,6 +202,12 @@ static func daily_upkeep() -> void:
 		eye += 0.004
 	for c in Game.collection:
 		c["value"] = snappedf(float(c["value"]) * (1.0 + eye + randf_range(-0.004, 0.006)), 0.5)
+	# Furniture: morning inspiration from books and a piano, warmth from the stove.
+	if Game.home_level > 0:
+		for id in Game.furniture:
+			var daily: Dictionary = Data.furniture.get(id, {}).get("effects", {}).get("daily", {})
+			for k in daily:
+				Game.change_need(k, float(daily[k]))
 	# Fame fades a little if you are idle.
 	Game.reputation = maxf(0.0, Game.reputation - 0.15)
 	# Rent is due every 7th day.

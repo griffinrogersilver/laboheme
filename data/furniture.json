@@ -1,0 +1,8 @@
+[
+  {"id": "bed", "name": "Feather bed", "cost": 25, "description": "No more straw mattress. Better sleep every night.", "effects": {"sleep": 0.15}},
+  {"id": "easel", "name": "Oak easel", "cost": 18, "description": "A proper easel by the window. Paintings are better made.", "effects": {"quality": {"painting": 6}}},
+  {"id": "desk", "name": "Writing desk", "cost": 20, "description": "Ink, a lamp and a drawer full of drafts. Better poems and prose.", "effects": {"quality": {"poetry": 5, "prose": 5}}},
+  {"id": "piano", "name": "Second-hand piano", "cost": 60, "description": "Out of tune, but yours. Better songs and a little joy each morning.", "effects": {"quality": {"music": 7}, "daily": {"inspiration": 3}}},
+  {"id": "bookshelf", "name": "Bookshelves", "cost": 15, "description": "Every quay bargain you ever carried home. Inspiration each morning.", "effects": {"daily": {"inspiration": 6}}},
+  {"id": "stove", "name": "Cast-iron stove", "cost": 22, "description": "Warm in winter, and home cooking costs half as much.", "effects": {"cook_discount": 0.5, "daily": {"health": 2}}}
+]

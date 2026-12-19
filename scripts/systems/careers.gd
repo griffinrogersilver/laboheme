@@ -9,7 +9,7 @@ extends RefCounted
 ##   earn {base, per_level, skill}                  → immediate wages / tips
 ##   special "sleep" | "nap" | "sleep_rough" | "upgrade_home" | "buy_stock" | "run_stall" |
 ##           "buy_cheap_art" | "commission" | "host_salon" | "fund_artist" |
-##           "write_chapter" | "finish_novel" | "travel"
+##           "write_chapter" | "finish_novel" | "travel" | "buy_furniture" (item)
 ##   requires {rank, money, flag, not_flag, eras, home, homeless, stock, chapters, chapters_below,
 ##             collection, skill{}}
 ##   counter "key"  (extra counter bumped for plots), text (shown afterwards)
@@ -102,6 +102,15 @@ static func actions_at(loc_id: String) -> Array:
 			copy2["career"] = Game.career_id
 			copy2["location"] = loc_id
 			out.append(copy2)
+	# Furniture for sale at home, one action per item not yet owned.
+	if loc_id == "home":
+		for fid in Data.furniture_order:
+			if Game.furniture.has(fid):
+				continue
+			var f: Dictionary = Data.furniture[fid]
+			out.append({"id": "buy_" + fid, "label": "Buy: %s" % f["name"], "location": "home", "minutes": 30,
+				"cost": float(f["cost"]), "special": "buy_furniture", "item": fid, "requires": {"home": true},
+				"hint": f.get("description", "")})
 	# Story actions offered by the current step of each active plot.
 	for pid in Game.plot_state:
 		var step: Dictionary = Plots.current_step(pid)
@@ -115,7 +124,10 @@ static func actions_at(loc_id: String) -> Array:
 
 
 static func cost_of(a: Dictionary) -> float:
-	return float(a.get("cost", 0.0)) * Economy.price_mult()
+	var c := float(a.get("cost", 0.0)) * Economy.price_mult()
+	if a.get("id", "") == "cook":
+		c *= 1.0 - minf(0.9, Economy.furniture_effect("cook_discount"))
+	return c
 
 
 static func action_blocker(a: Dictionary) -> String:
@@ -154,6 +166,8 @@ static func action_blocker(a: Dictionary) -> String:
 	for s in sk:
 		if Game.skill_level(s) < int(sk[s]):
 			return "Needs %s level %d" % [Data.skills.get(s, {}).get("name", s), int(sk[s])]
+	if a.get("special", "") == "buy_furniture" and Game.furniture.size() >= Economy.furniture_slots():
+		return "No room (%d/%d) — move somewhere bigger" % [Game.furniture.size(), Economy.furniture_slots()]
 	if a.get("special", "") == "upgrade_home" and Economy.upgrade_cost() < 0.0:
 		return "Finest lodgings already"
 	if a.get("special", "") == "upgrade_home" and Game.money < Economy.upgrade_cost():
@@ -231,6 +245,12 @@ static func perform(a: Dictionary) -> void:
 			Game.bump("home_upgrade")
 			message = "You move into a %s. Weekly rent is now %s ₣." % [Economy.home_name().to_lower(), Economy.fmt(Economy.weekly_rent())]
 			Game.log_event("Moved into a %s." % Economy.home_name().to_lower())
+		"buy_furniture":
+			var fid: String = a.get("item", "")
+			Game.furniture.append(fid)
+			Game.bump("furniture")
+			message = "The %s is carried up the stairs. %s" % [Data.furniture[fid]["name"].to_lower(), Data.furniture[fid].get("description", "")]
+			Game.log_event("Bought a %s." % Data.furniture[fid]["name"].to_lower())
 		"buy_stock":
 			Game.stock += 10
 			message = "You buy ten crates of goods. Stock: %d." % Game.stock
