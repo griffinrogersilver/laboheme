@@ -197,6 +197,8 @@ func mood() -> float:
 
 func add_money(amount: float, reason: String = "") -> void:
 	money = maxf(0.0, money + amount)
+	if amount > 0.0:
+		Audio.play_sfx("coin")
 	if reason != "":
 		Events.toast.emit("%s%s ₣  %s" % ["+" if amount >= 0 else "", Economy.fmt(amount), reason])
 	Events.stats_changed.emit()
@@ -215,6 +217,7 @@ func add_skill_xp(skill: String, xp: int) -> void:
 	if after > before:
 		Events.toast.emit("%s skill rose to level %d!" % [Data.skills.get(skill, {}).get("name", skill), after])
 		bump("skill_up:" + skill, after - before)
+		Audio.play_sfx("levelup")
 
 
 func add_career_xp(xp: int) -> void:

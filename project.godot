@@ -25,6 +25,7 @@ Events="*res://scripts/autoload/events.gd"
 Data="*res://scripts/autoload/data.gd"
 Pixel="*res://scripts/autoload/pixel.gd"
 Game="*res://scripts/autoload/game.gd"
+Audio="*res://scripts/autoload/audio.gd"
 
 [display]
 

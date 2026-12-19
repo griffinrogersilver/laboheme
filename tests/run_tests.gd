@@ -28,6 +28,7 @@ func _ready() -> void:
 	test_travel_and_bard_evolution()
 	test_save_roundtrip()
 	test_schedules_and_routes()
+	test_audio()
 	print("=== %d passed, %d failed ===" % [passed, failed])
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -237,3 +238,21 @@ func test_schedules_and_routes() -> void:
 	world.queue_free()
 	Game.ui_lock = 0
 	Game.running = false
+
+
+func test_audio() -> void:
+	for era in Audio.THEMES:
+		var buf: PackedFloat32Array = Audio.compose_theme(era)
+		check(buf.size() > Audio.RATE * 3, "%s theme is longer than 3 s" % era)
+		var peak := 0.0
+		var bad := false
+		for v in buf:
+			if is_nan(v):
+				bad = true
+			peak = maxf(peak, absf(v))
+		check(not bad and peak > 0.1 and peak <= 1.0, "%s theme is audible and not clipped (peak %.2f)" % [era, peak])
+		var wav: AudioStreamWAV = Audio.to_wav(buf, true)
+		check(wav.loop_mode == AudioStreamWAV.LOOP_FORWARD and wav.data.size() == buf.size() * 2, "%s theme loops" % era)
+	for s in ["click", "coin", "page", "levelup"]:
+		check(Audio.make_sfx(s).size() > 100, "sound effect %s exists" % s)
+	check(Audio.ambience(1.0).size() == Audio.RATE, "ambience has the right length")

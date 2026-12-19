@@ -64,6 +64,7 @@ static func add_xp(xp: int) -> void:
 		Game.career_rank += 1
 		Game.reputation = minf(100.0, Game.reputation + 2.0)
 		Game.bump("promotion")
+		Audio.play_sfx("levelup")
 		var r: Dictionary = ranks[Game.career_rank - 1]
 		Game.log_event("Became %s." % title())
 		Events.story_card.emit("Promotion — %s" % title(), r.get("text", "Your standing in Paris rises."))

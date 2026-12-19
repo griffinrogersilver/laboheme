@@ -1,0 +1,273 @@
+extends Node
+## Procedural audio: every sound is synthesised at runtime, so the project ships no audio files.
+## - One looping era theme (4 bars, composed from a seeded chord progression and scale).
+## - A city ambience bed (filtered noise with a slow swell), quieter at night.
+## - Short sound effects: click, coin, page, levelup.
+## Press M to mute.
+
+const RATE := 11025          # lo-fi sample rate suits the pixel look and keeps generation fast
+const MUSIC_DB := -15.0
+const AMBIENCE_DB := -24.0
+const NIGHT_DROP_DB := -6.0
+
+# Era themes: tempo, beats per bar, scale (semitones), root MIDI note, instrument,
+# chord progression (scale degrees, one per bar), swing.
+const THEMES := {
+	"1872": {"bpm": 138, "beats": 3, "scale": [0, 2, 3, 5, 7, 8, 10], "root": 57, "instr": "accordion", "prog": [0, 3, 4, 0], "swing": false},
+	"1874": {"bpm": 84, "beats": 4, "scale": [0, 2, 4, 5, 7, 9, 11], "root": 60, "instr": "piano", "prog": [0, 5, 3, 4], "swing": false},
+	"1887": {"bpm": 150, "beats": 2, "scale": [0, 2, 4, 5, 7, 9, 11], "root": 62, "instr": "square", "prog": [0, 4, 0, 4], "swing": false},
+	"1925": {"bpm": 112, "beats": 4, "scale": [0, 3, 5, 6, 7, 10], "root": 58, "instr": "piano", "prog": [0, 3, 0, 4], "swing": true},
+	"1971": {"bpm": 96, "beats": 4, "scale": [0, 3, 5, 7, 10], "root": 52, "instr": "pluck", "prog": [0, 4, 2, 3], "swing": false},
+}
+
+var music_player: AudioStreamPlayer
+var ambience_player: AudioStreamPlayer
+var _sfx_players: Array = []
+var _sfx_index := 0
+var _music_cache := {}
+var _sfx_cache := {}
+var _current_theme := ""
+var muted := false
+
+
+func _ready() -> void:
+	music_player = AudioStreamPlayer.new()
+	music_player.volume_db = MUSIC_DB
+	add_child(music_player)
+	ambience_player = AudioStreamPlayer.new()
+	ambience_player.volume_db = AMBIENCE_DB
+	add_child(ambience_player)
+	for i in 4:
+		var p := AudioStreamPlayer.new()
+		p.volume_db = -8.0
+		add_child(p)
+		_sfx_players.append(p)
+	Events.era_changed.connect(play_theme)
+	Events.time_changed.connect(_on_time_changed)
+	Events.story_card.connect(func(_t, _b): play_sfx("page"))
+	if not InputMap.has_action("mute"):
+		InputMap.add_action("mute")
+		var ev := InputEventKey.new()
+		ev.physical_keycode = KEY_M
+		InputMap.action_add_event("mute", ev)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("mute"):
+		set_muted(not muted)
+
+
+func set_muted(m: bool) -> void:
+	muted = m
+	AudioServer.set_bus_mute(0, muted)
+	Events.toast.emit("Sound off" if muted else "Sound on")
+
+
+func play_theme(era_id: String) -> void:
+	if era_id == _current_theme or not THEMES.has(era_id):
+		return
+	_current_theme = era_id
+	if not _music_cache.has(era_id):
+		_music_cache[era_id] = to_wav(compose_theme(era_id), true)
+	music_player.stream = _music_cache[era_id]
+	music_player.play()
+	if ambience_player.stream == null:
+		ambience_player.stream = to_wav(ambience(6.0), true)
+		ambience_player.play()
+
+
+func play_sfx(name: String) -> void:
+	if not _sfx_cache.has(name):
+		var buf := make_sfx(name)
+		if buf.is_empty():
+			return
+		_sfx_cache[name] = to_wav(buf, false)
+	var p: AudioStreamPlayer = _sfx_players[_sfx_index]
+	_sfx_index = (_sfx_index + 1) % _sfx_players.size()
+	p.stream = _sfx_cache[name]
+	p.play()
+
+
+func _on_time_changed() -> void:
+	var night := Game.minute >= 22 * 60 or Game.minute < 6 * 60
+	var drop := NIGHT_DROP_DB if night else 0.0
+	music_player.volume_db = MUSIC_DB + drop
+	ambience_player.volume_db = AMBIENCE_DB + drop * 1.5
+
+
+## Synthesis ---------------------------------------------------------------------------------
+
+static func midi_hz(m: float) -> float:
+	return 440.0 * pow(2.0, (m - 69.0) / 12.0)
+
+
+## Composes a 4-bar looping theme for an era. Deterministic: the same era always sounds the same.
+static func compose_theme(era_id: String) -> PackedFloat32Array:
+	var th: Dictionary = THEMES[era_id]
+	var beat_s := 60.0 / float(th["bpm"])
+	var beats: int = th["beats"]
+	var bars: int = th["prog"].size()
+	var total := int(beat_s * beats * bars * RATE)
+	var out := PackedFloat32Array()
+	out.resize(total)
+	var scale: Array = th["scale"]
+	var root: int = th["root"]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("theme" + era_id)
+	var degree := 0
+	for bar in bars:
+		var chord_deg: int = th["prog"][bar]
+		var chord_root := root + _scale_note(scale, chord_deg)
+		var bar_start := bar * beats * beat_s
+		# Bass: root on beat 1, fifth on the middle beat.
+		out = _add_note(out, bar_start, beat_s * 0.9, chord_root - 12, "bass", 0.55)
+		if beats >= 2:
+			out = _add_note(out, bar_start + beat_s * (beats / 2), beat_s * 0.9, chord_root - 5, "bass", 0.45)
+		# Chord stabs (off-beats) for the waltz, music hall and jazz.
+		if beats != 4 or th["swing"]:
+			for b in range(1, beats):
+				for iv in [0, 4 if scale.has(4) else 3, 7]:
+					out = _add_note(out, bar_start + b * beat_s, beat_s * 0.5, chord_root + iv, th["instr"], 0.12)
+		# Melody: one or two notes per beat, stepping through the scale near the chord.
+		for b in beats:
+			var subdiv := 2 if rng.randf() < 0.45 else 1
+			for s in subdiv:
+				if rng.randf() < 0.15:
+					continue
+				degree = clampi(degree + rng.randi_range(-2, 2), -2, 9)
+				if s == 0 and b == 0:
+					degree = chord_deg + 7 * int(rng.randf() < 0.5)
+				var t := bar_start + b * beat_s
+				var dur := beat_s / subdiv
+				if subdiv == 2 and s == 1:
+					t += dur * (1.33 if th["swing"] else 1.0)
+					dur *= 0.67 if th["swing"] else 1.0
+				out = _add_note(out, t, dur * 0.95, root + 12 + _scale_note(scale, degree), th["instr"], 0.32)
+	out = _normalise(out, 0.8)
+	return out
+
+
+static func _scale_note(scale: Array, degree: int) -> int:
+	var n := scale.size()
+	var octave := floori(float(degree) / n)
+	var idx := degree - octave * n
+	return int(scale[idx]) + 12 * octave
+
+
+static func _add_note(out: PackedFloat32Array, start_s: float, dur_s: float, midi: int, instr: String, amp: float) -> PackedFloat32Array:
+	var f := midi_hz(midi)
+	var start := int(start_s * RATE)
+	var length := int(dur_s * RATE)
+	var size := out.size()
+	if instr == "pluck":
+		return _add_pluck(out, start, length, f, amp)
+	var w := TAU * f / RATE
+	for i in length:
+		var idx := (start + i) % size  # wrap so the loop seam is seamless
+		var t := float(i) / RATE
+		var v := 0.0
+		match instr:
+			"piano":
+				v = (sin(w * i) + 0.4 * sin(2.0 * w * i) + 0.15 * sin(3.0 * w * i)) * exp(-3.2 * t)
+			"accordion":
+				var vib := 1.0 + 0.004 * sin(TAU * 5.5 * t)
+				v = (0.6 * signf(sin(w * i * vib)) + 0.4 * sin(2.0 * w * i)) * minf(1.0, t * 30.0) * 0.6
+			"square":
+				v = 0.5 * signf(sin(w * i)) * exp(-4.0 * t)
+			"bass":
+				v = (2.0 / PI) * asin(sin(w * i)) * exp(-2.0 * t)
+		# Short release so notes don't click.
+		var rel := minf(1.0, float(length - i) / (0.01 * RATE))
+		out[idx] += v * amp * rel
+	return out
+
+
+## Karplus–Strong plucked string.
+static func _add_pluck(out: PackedFloat32Array, start: int, length: int, f: float, amp: float) -> PackedFloat32Array:
+	var period := maxi(2, int(RATE / f))
+	var ring := PackedFloat32Array()
+	ring.resize(period)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(f * 1000.0)
+	for i in period:
+		ring[i] = rng.randf_range(-1.0, 1.0)
+	var size := out.size()
+	for i in length:
+		var a := i % period
+		var b := (i + 1) % period
+		var v := ring[a]
+		ring[a] = 0.5 * (ring[a] + ring[b]) * 0.996
+		out[(start + i) % size] += v * amp
+	return out
+
+
+## City ambience: low-passed noise with a slow swell, like distant traffic and voices.
+static func ambience(seconds: float) -> PackedFloat32Array:
+	var n := int(seconds * RATE)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1872
+	var lp := 0.0
+	for i in n:
+		lp += 0.04 * (rng.randf_range(-1.0, 1.0) - lp)
+		var swell := 0.6 + 0.4 * sin(TAU * float(i) / n)  # one swell per loop: seamless
+		out[i] = lp * swell
+	out = _normalise(out, 0.6)
+	return out
+
+
+static func make_sfx(name: String) -> PackedFloat32Array:
+	var out := PackedFloat32Array()
+	match name:
+		"click":
+			out.resize(int(0.035 * RATE))
+			for i in out.size():
+				out[i] = 0.5 * signf(sin(TAU * 1400.0 * i / RATE)) * exp(-90.0 * float(i) / RATE)
+		"coin":
+			out.resize(int(0.22 * RATE))
+			for i in out.size():
+				var t := float(i) / RATE
+				var f := 988.0 if t < 0.07 else 1319.0
+				out[i] = 0.5 * sin(TAU * f * t) * exp(-10.0 * t)
+		"page":
+			out.resize(int(0.25 * RATE))
+			var rng := RandomNumberGenerator.new()
+			rng.seed = 7
+			var lp := 0.0
+			for i in out.size():
+				var t := float(i) / out.size()
+				lp += 0.3 * (rng.randf_range(-1.0, 1.0) - lp)
+				out[i] = lp * sin(PI * t) * 0.7
+		"levelup":
+			out.resize(int(0.6 * RATE))
+			for k in 4:
+				out = _add_note(out, k * 0.1, 0.3, 72 + [0, 4, 7, 12][k], "piano", 0.3)
+	return out
+
+
+static func _normalise(buf: PackedFloat32Array, peak: float) -> PackedFloat32Array:
+	var m := 0.0001
+	for v in buf:
+		m = maxf(m, absf(v))
+	var k := peak / m
+	for i in buf.size():
+		buf[i] *= k
+	return buf
+
+
+static func to_wav(buf: PackedFloat32Array, loop: bool) -> AudioStreamWAV:
+	var data := PackedByteArray()
+	data.resize(buf.size() * 2)
+	for i in buf.size():
+		data.encode_s16(i * 2, int(clampf(buf[i], -1.0, 1.0) * 32767.0))
+	var w := AudioStreamWAV.new()
+	w.format = AudioStreamWAV.FORMAT_16_BITS
+	w.mix_rate = RATE
+	w.stereo = false
+	w.data = data
+	if loop:
+		w.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		w.loop_begin = 0
+		w.loop_end = buf.size()
+	return w
