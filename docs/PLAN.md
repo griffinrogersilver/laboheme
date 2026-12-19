@@ -227,5 +227,5 @@ never played for spectacle. Dialogue is invented and clearly game fiction.
 | 66 | Historical codas in the epilogue | 1 | `feature/codas` |
 | 67 | Key rebinding (Settings → Controls) | 3 | `feature/keybinds` |
 | **68** | Controls screenshot; the HUD help line follows rebinds — **CHECKPOINT 17** | 1 | `feature/smoke-controls`, `fix/help-line` |
-| 69 | Open | — | — |
+| 69 | Settings toggle for weather effects | 1 | `feature/fx-toggle` |
 | 70 | Tests, report 66–70, release v2.0 | 2 | `docs` |

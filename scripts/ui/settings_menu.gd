@@ -12,7 +12,7 @@ var _capturing := ""            # action waiting for its new key (day 67)
 
 signal large_text_changed(on: bool)
 
-var values := {"Music": 0.8, "SFX": 0.8, "Ambience": 0.7, "speed": 1, "large_text": false, "fullscreen": false, "hints": true, "keys": {}}
+var values := {"Music": 0.8, "SFX": 0.8, "Ambience": 0.7, "speed": 1, "large_text": false, "fullscreen": false, "hints": true, "weather_fx": true, "keys": {}}
 
 
 func _panel_size() -> Vector2:
@@ -49,6 +49,7 @@ func apply_all() -> void:
 		Game.speed = int(values["speed"])
 	large_text_changed.emit(bool(values["large_text"]))
 	Game.hints_enabled = bool(values["hints"])
+	Game.weather_fx_enabled = bool(values["weather_fx"])
 	if values["keys"] is Dictionary:
 		Keybinds.from_dict(values["keys"])
 	var mode := DisplayServer.WINDOW_MODE_FULLSCREEN if values["fullscreen"] else DisplayServer.WINDOW_MODE_WINDOWED
@@ -85,6 +86,7 @@ func open_menu() -> void:
 	body.add_child(_toggle("Large text", "large_text"))
 	body.add_child(_toggle("Fullscreen", "fullscreen"))
 	body.add_child(_toggle("Hints for new players", "hints"))
+	body.add_child(_toggle("Weather effects (rain, snow, fog)", "weather_fx"))
 	body.add_child(UiKit.button("Controls…", open_controls, 9))
 	var row2 := HBoxContainer.new()
 	if Game.running:
