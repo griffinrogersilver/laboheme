@@ -36,6 +36,7 @@ to GitHub from the build session.
 | `bohemian-paris-day-76.bundle` | checkpoint (day 76: comparable past lives) |
 | `bohemian-paris-day-80.bundle` | checkpoint (day 80: v2.2: save slots, How to play, comparable lives) |
 | `bohemian-paris-v2.2.0.bundle` | release v2.2.0 (day 80) |
+| `bohemian-paris-day-84.bundle` | checkpoint (day 84: v2.3: polish and decoupling) |
 | `bohemian-paris-latest.bundle` | everything, including the GitHub upload and the 5-day progress reports |
 
 Restore:
