@@ -50,3 +50,24 @@ upgrades, skill XP curve (L2 = 30 XP … L10 = 1003 XP), 10-rank careers, Painte
 - No item-level inventory (food, furniture). Lodging level stands in for furniture.
 - Prices are abstract "₣", scaled per era by `price_mult` (×1 in 1872 up to ×6 in 1971)
   rather than tracking real exchange rates and the 1960 new franc.
+
+## Checkpoint 3 — Day 12 (all careers, eras, NPCs)
+
+**Built:** Bard → Musician (evolves at rank 5, or at once in 1925/1971, with ×1.4 earnings),
+Writer (novels are 8 chapters, then "finish"; columns pay steadily; magazine stories from
+rank 3), Vendor (wholesale stock → stall sales; buying canvases from hungry artists whose
+hidden value is revealed when sold), Patron (allowance, salons, commissions, an
+appreciating collection). Five eras with palettes, prices, location names and real
+struggling artists (e.g. Sisley and Pissarro in 1874). 36 NPCs, 26 of them historical,
+with wandering, friendship, and talk that costs 15 minutes.
+
+**Decisions**
+- Era-specific location names (Café du Rat Mort → Café Guerbois → Café du Tambourin →
+  Le Dôme → Café de Flore) carry most of the sense of history with very little code.
+- NPC dialogue lines are invented, or short public-domain quotations (Rimbaud's 1871
+  letters, Verlaine, Stein's 1913 "rose" line, Leroy's 1874 review). No copyrighted text
+  is quoted.
+
+**Compromises**
+- NPCs wander near their haunt; they have no daily schedules yet.
+- Friendship is a single number (−100…100) with no romance system.
