@@ -93,7 +93,9 @@ func _rebuild_labels() -> void:
 	_labels.clear()
 	for loc_id in spots:
 		var t: Vector2i = spots[loc_id]
-		var below: bool = loc_id == "park" or loc_id == "quay"
+		if not Data.locations.get(loc_id, {}).get("map_label", true):
+			continue   # small outdoor spots are named by the prompt when you're beside them
+		var below: bool = Data.is_outdoor(loc_id)
 		var door := Vector2(t.x * T + T / 2.0, t.y * T + T / 2.0)
 		var l := NameTag.place(Data.location_name(loc_id, Game.era_id), door, below)
 		add_child(l)
@@ -127,7 +129,7 @@ func _spawn_npcs() -> void:
 ## little so several people at the same place don't stack on one tile.
 func spot_for(npc_id: String, loc_id: String) -> Vector2i:
 	var base: Vector2i = spots.get(loc_id, Vector2i(20, 6))
-	if loc_id != "park" and loc_id != "quay":
+	if not Data.is_outdoor(loc_id):
 		base += Vector2i(0, 1)
 	var spread := int(absi(hash(npc_id)) % 5) - 2
 	return _nearest_walkable(base + Vector2i(spread, int(absi(hash(npc_id + "y")) % 2)))
@@ -221,7 +223,7 @@ func location_near(p: Vector2) -> String:
 	var here := Vector2i(floori(p.x / T), floori(p.y / T))
 	for loc_id in spots:
 		var s: Vector2i = spots[loc_id]
-		if loc_id == "park" or loc_id == "quay":
+		if Data.is_outdoor(loc_id):
 			if absi(s.x - here.x) <= 1 and absi(s.y - here.y) <= 1:
 				return loc_id
 		elif absi(s.x - here.x) <= 1 and here.y == s.y + 1:

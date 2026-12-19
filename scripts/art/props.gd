@@ -17,6 +17,7 @@ const SIZES := {   # kind -> size in tiles
 	"flower_stall": Vector2i(2, 1),
 	"market_stall": Vector2i(2, 1),
 	"morris_column": Vector2i(1, 2),
+	"easel": Vector2i(1, 2),
 }
 const IRON := Color(0.11, 0.11, 0.13)
 const STONE := Color(0.78, 0.74, 0.64)
@@ -47,6 +48,7 @@ static func texture(kind: String, pal: Dictionary, variant: int = 0) -> ImageTex
 		"flower_stall": _flower_stall(img, rng)
 		"market_stall": _market_stall(img, Color(pal.get("accent", "#a03030")), rng)
 		"morris_column": _morris_column(img, rng)
+		"easel": _easel(img, Color(pal.get("water", "#3a5a80")), rng)
 		_: img.fill(Color(1, 0, 1))
 	var tex := ImageTexture.create_from_image(img)
 	_cache[key] = tex
@@ -225,3 +227,24 @@ static func _morris_column(img: Image, rng: RandomNumberGenerator) -> void:
 		_rect(img, 3 + (i % 2) * 5, 6 + i * 4, 5, 3, Color.from_hsv(rng.randf(), 0.55, 0.8))
 	_rect(img, 2, 28, 12, 4, green)
 	_rect(img, 2, 31, 12, 1, green.darkened(0.4))
+
+
+## Day 99: a folding easel with a canvas of the river half done.
+static func _easel(img: Image, river: Color, rng: RandomNumberGenerator) -> void:
+	var wood := Color(0.55, 0.38, 0.22)
+	for y in range(6, 32):   # legs splay outward
+		var spread := (y - 6) / 6
+		img.set_pixel(clampi(7 - spread, 0, 15), y, wood)
+		img.set_pixel(clampi(8 + spread, 0, 15), y, wood)
+	_rect(img, 8, 14, 1, 18, wood.darkened(0.25))   # back leg
+	_rect(img, 2, 3, 12, 12, Color(0.95, 0.93, 0.86))  # canvas
+	_rect(img, 3, 4, 10, 4, Color(0.6, 0.72, 0.85))   # sky
+	_rect(img, 3, 8, 10, 2, Color(0.55, 0.55, 0.5))   # far bank
+	for x in range(3, 13):
+		for y in range(10, 14):
+			if rng.randf() < 0.8:
+				img.set_pixel(x, y, river.lightened(rng.randf() * 0.3))
+	_rect(img, 2, 15, 12, 1, wood.darkened(0.3))      # ledge
+	_rect(img, 11, 26, 4, 3, Color(0.7, 0.6, 0.45))   # paint box on the ground
+	img.set_pixel(12, 26, Color(0.8, 0.2, 0.2))
+	img.set_pixel(13, 26, Color(0.2, 0.4, 0.8))
