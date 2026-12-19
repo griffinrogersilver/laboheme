@@ -135,3 +135,9 @@ VS Code workspace settings.
 - The game was checked by automated tests and scripted screenshots, not by a long hand-played
   session. Balance (prices, XP rates, rent) is first-pass and lives in JSON for easy tuning.
 - No audio and no NPC daily schedules yet. These are the obvious next steps.
+
+### Post-release note — GitHub
+After release, GitHub was connected and the user created the empty private repository
+`griffinrogersilver/laboheme`. All branches were pushed. The session's git proxy refused tag
+pushes and tag creation, so each checkpoint is also published as a branch
+(`checkpoints/day-NN`, `release/v1.0.0`). `tools/recreate_checkpoints.sh` accepts either form.

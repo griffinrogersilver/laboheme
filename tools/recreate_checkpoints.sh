@@ -24,8 +24,12 @@ git fetch --quiet origin '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:ref
 for b in $(git branch -r | grep -v HEAD | sed 's#origin/##'); do
   git show-ref -q --verify "refs/heads/$b" || git branch -q --track "$b" "origin/$b"
 done
-for tag in $(git tag -l 'checkpoint/day-*' | sort); do
-  day="${tag#checkpoint/}"
+# Checkpoints are tags (checkpoint/day-NN) in the bundles, and branches
+# (checkpoints/day-NN) on GitHub, which this session could not push tags to. Use whichever exists.
+REFS=$(git tag -l 'checkpoint/day-*' | sort)
+if [ -z "$REFS" ]; then REFS=$(git branch -l 'checkpoints/day-*' --format='%(refname:short)' | sort); fi
+for tag in $REFS; do
+  day="${tag#*/}"
   if [ ! -d "../$day" ]; then
     git worktree add --quiet --detach "../$day" "$tag"
   fi
