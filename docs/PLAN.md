@@ -1,0 +1,129 @@
+# Bohemian Paris — Master Plan
+
+A pixel-art life simulation (The Sims meets Stardew Valley, at lower fidelity) set in
+bohemian Paris across five eras, 1872 → 1971. Built in **Godot 4.x / GDScript**.
+
+> **About "days".** The schedule below is a list of 20 *development days*. Each day is a
+> unit of work with an estimated effort in hours. Every 4th day is a **checkpoint**:
+> a git tag `checkpoint/day-NN`, a DEVLOG entry recording the decisions and compromises
+> made, and a portable `git bundle` backup. The **recovery point objective is exactly 4 days**:
+> you can never lose more than 4 development days of work, because every 4-day boundary
+> can be restored on its own (see README → "Recreate every 4-day checkpoint").
+
+---
+
+## 1. Design pillars
+
+1. **Life sim first.** Needs (hunger, energy, social, inspiration, health) decay in real time;
+   you eat, sleep, socialise, create, and pay rent. Poor needs → poor work.
+2. **A bohemian career.** Six careers: **Painter, Poet, Bard → Musician, Writer, Vendor,
+   Patron of the Arts**. Each has 10 ranks, its own actions, products and income.
+3. **Five eras of Paris.** 1872 *Les Poètes Maudits*, 1874 *L'Impression*, 1887 *Montmartre*,
+   1925 *Les Années Folles*, 1971 *Le Marais*. Each era has its own palette, prices,
+   locations, NPCs and random events.
+4. **Play as history.** Playable: Arthur Rimbaud, Paul Verlaine, Claude Monet, Vincent van Gogh,
+   Gertrude Stein, Ernest Hemingway, F. Scott Fitzgerald, or your own invented bohemian.
+   Jim Morrison appears as a **guest** (NPC cameo, 1971, with a short guest storyline).
+5. **Plots.** Every historical character has a quest chain grounded in documented history.
+   A separate, **non-historical main plot** — *The Lost Hours* — belongs to the game itself
+   and is available to every character.
+6. **Pixel art with no external assets.** All sprites and tiles are generated at runtime from
+   palette-indexed pixel strings, so the repo has no binary assets to license or lose.
+
+## 2. Architecture
+
+```
+project.godot            autoloads: Data, Game, Pixel, Events
+scripts/autoload/
+  data.gd                loads every JSON file in data/
+  game.gd                single source of truth: time, needs, money, skills, career, plots
+  pixel.gd               palette + sprite/tile texture generation
+  events.gd              global signal bus
+scripts/systems/
+  time_system.gd         clock, days, weekly rent
+  needs_system.gd        decay and effects
+  economy.gd             prices, works inventory, selling, rent
+  leveling.gd            XP curves for skills and career ranks
+  careers.gd             career actions and promotion
+  plots.gd               quest engine (step conditions → rewards)
+  random_events.gd       era-specific daily events
+  save_load.gd           JSON save in user://
+scripts/world/
+  world.gd               draws district, buildings, doors; spawns NPCs
+  player.gd, npc.gd
+scripts/ui/
+  hud.gd, action_menu.gd, dialogue.gd, title_screen.gd, journal.gd, toast.gd
+data/                    JSON: eras, careers/*, characters, plots/*, npcs, events, items
+tests/run_tests.gd       headless test suite (godot --headless -s tests/run_tests.gd)
+```
+
+All gameplay content lives in `data/*.json` so careers, eras and plots can be developed on
+their own branches without code conflicts.
+
+## 3. Git branch map
+
+| Branch | Content |
+|---|---|
+| `main` | Released checkpoints only |
+| `develop` | Integration branch |
+| `feature/core-engine` | Project, autoloads, pixel art, world, player |
+| `feature/time-needs` | Clock, needs |
+| `feature/economy-money` | Money, rent, works, selling |
+| `feature/leveling` | Skills XP, career ranks |
+| `career/painter` `career/poet` `career/bard-musician` `career/writer` `career/vendor` `career/patron` | One per career |
+| `feature/eras` | Five time periods |
+| `feature/npcs-dialogue` | NPCs, relationships, dialogue |
+| `feature/plot-engine` | Quest engine |
+| `plot/rimbaud` `plot/verlaine` `plot/monet` `plot/van-gogh` `plot/stein` `plot/hemingway` `plot/fitzgerald` `plot/morrison-guest` | One per historical storyline |
+| `plot/original-lost-hours` | The game's own non-historical plot |
+| `feature/character-select` | Title and character-creation screen |
+| `feature/random-events` | Era events |
+| `feature/save-load` | Persistence |
+| `feature/tests` | Headless test suite |
+| `docs` | Plans, devlog, README |
+
+Every branch is merged into `develop` with `--no-ff` (so the branch history remains visible),
+and `develop` is merged into `main` at each checkpoint.
+
+## 4. Day-by-day schedule (estimates)
+
+| Day | Work | Est. hours | Branch(es) |
+|---|---|---|---|
+| 1 | Repo, plan, docs scaffold, `project.godot`, autoload skeletons, signal bus | 4 | `docs`, `feature/core-engine` |
+| 2 | Palette, pixel-string sprite generator, tiles, 16×16 characters | 6 | `feature/core-engine` |
+| 3 | District map, buildings & doors, camera, player movement, collisions | 6 | `feature/core-engine` |
+| **4** | Clock (06:00–02:00 waking day), day counter, needs decay & effects, HUD bars — **CHECKPOINT 1** | 5 | `feature/time-needs` |
+| 5 | Location action menus; actions consume time & change needs | 5 | `feature/time-needs` |
+| 6 | Money, weekly rent, eviction, inventory of works, selling, era price scaling | 6 | `feature/economy-money` |
+| 7 | Skill XP curve, levels 1–10, career rank promotion rules | 4 | `feature/leveling` |
+| **8** | Painter & Poet careers (actions, works, ranks, income) — **CHECKPOINT 2** | 6 | `career/painter`, `career/poet` |
+| 9 | Bard → Musician (auto-upgrade at rank 5 or in 1925/1971), Writer | 5 | `career/bard-musician`, `career/writer` |
+| 10 | Vendor (buy low / sell high stall) and Patron (commission, salon, fund artists) | 6 | `career/vendor`, `career/patron` |
+| 11 | Five eras: palettes, prices, locations, era travel | 6 | `feature/eras` |
+| **12** | NPCs, wandering, relationships, dialogue — **CHECKPOINT 3** | 6 | `feature/npcs-dialogue` |
+| 13 | Plot engine: steps, conditions, rewards, journal UI | 6 | `feature/plot-engine` |
+| 14 | Rimbaud & Verlaine storylines | 4 | `plot/rimbaud`, `plot/verlaine` |
+| 15 | Monet & Van Gogh storylines | 4 | `plot/monet`, `plot/van-gogh` |
+| **16** | Stein, Hemingway, Fitzgerald storylines — **CHECKPOINT 4** | 5 | `plot/stein`, `plot/hemingway`, `plot/fitzgerald` |
+| 17 | Morrison guest storyline; original plot *The Lost Hours* | 5 | `plot/morrison-guest`, `plot/original-lost-hours` |
+| 18 | Title screen, character select & custom bohemian, random era events | 5 | `feature/character-select`, `feature/random-events` |
+| 19 | Save/load, balancing pass, headless test suite | 5 | `feature/save-load`, `feature/tests` |
+| **20** | Polish, documentation, README recreate script, release — **CHECKPOINT 5** | 4 | `docs` |
+| | **Total** | **~102 h** | |
+
+## 5. Checkpoint protocol (every 4 days, RPO = 4 days)
+
+At the end of days 4, 8, 12, 16 and 20:
+1. Merge feature branches → `develop` (`--no-ff`), run tests.
+2. Merge `develop` → `main`, tag `checkpoint/day-NN`.
+3. Append a DEVLOG entry: what was built, decisions, compromises.
+4. Write `git bundle create backups/bohemian-paris-day-NN.bundle --all` (kept **outside** the repo
+   next to it, so a lost clone or remote can still be restored).
+5. Push all branches and tags to GitHub (once a remote is available).
+
+## 6. Historical sourcing rules
+
+Storylines use well-documented events only (dates, places, works), told at the level of a
+biography's chapter headings. Characters are portrayed respectfully; sensitive events (the
+1873 Brussels shooting, Van Gogh's illness, Morrison's death) are acknowledged briefly and
+never played for spectacle. Dialogue is invented and clearly game fiction.
