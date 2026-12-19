@@ -38,6 +38,7 @@ to GitHub from the build session.
 | `bohemian-paris-v2.2.0.bundle` | release v2.2.0 (day 80) |
 | `bohemian-paris-day-84.bundle` | checkpoint (day 84: v2.3: polish and decoupling) |
 | `bohemian-paris-v2.3.0.bundle` | release v2.3.0 (day 84) |
+| `bohemian-paris-day-88.bundle` | checkpoint (day 88: v2.4: journal sections, UI components, state guard) |
 | `bohemian-paris-latest.bundle` | everything, including the GitHub upload and the 5-day progress reports |
 
 Restore:
