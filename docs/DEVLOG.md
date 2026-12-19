@@ -231,3 +231,26 @@ test captured 15 screens, including the furnished garret.
   smoke test captured 17 screens, including winter snow and autumn rain.
 - *Lesson:* offline review can't replace the engine's parser. Every feature block now ends with a
   run on the target machine before release.
+
+## Checkpoint 8 — Day 32 (v1.3 in progress: era climate, living art market)
+
+**Built**
+- *Day 31, era climate:* each era multiplies its season's weather odds (`climate` in
+  `data/eras.json`): coal-smoke fog in 1872, bright changeable light in 1874, cold snaps in 1887,
+  hot summers in 1925, grey drizzle in 1971. The journal shows each era's climate.
+- *Day 32, living art market:* each work type has a demand level (0.5–1.3). Each of your sales
+  lowers it by 0.06. The era's rival artists sell too (25% chance each per day, −0.02, and you're
+  told when it's *your* rival). Demand recovers 15% of the way back to normal each day, and
+  sometimes collectors are hungry (+0.15). Sale prices, including collection sales, are
+  multiplied by demand, and every buyer's menu shows today's demand.
+
+**Decisions**
+- The market punishes flooding it with one kind of work, which rewards variety and timing
+  without adding a new screen.
+- A rival's sales come up only when you have a real rivalry (15+), so the toast means something.
+
+**Compromises**
+- `tools/balance_sim.py` doesn't model demand yet. The in-engine bot (which sells constantly)
+  still passes, but long-run income is now a little below the day-23 tables for anyone who
+  sells only one kind of work.
+- Not yet run on the target machine; that happens before the v1.3 release on day 35.

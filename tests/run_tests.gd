@@ -371,6 +371,15 @@ func test_weather() -> void:
 	Game.reset_state()
 	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
 	check(Game.weather == "snow", "weather survives save and load")
+	# Day 31: era climates shift the odds.
+	Game.day = 1
+	Game.era_id = "1872"
+	var fog1872: float = Weather.climate_weights().get("fog", 0.0)
+	Game.era_id = "1925"
+	var fog1925: float = Weather.climate_weights().get("fog", 0.0)
+	check(fog1872 > fog1925, "1872 is foggier than 1925")
+	Game.day = 15
+	check(Weather.climate_weights().get("heat", 0.0) > 2.0, "1925 summers are hot")
 	Game.ui_lock = 0
 	Game.running = false
 
@@ -526,3 +535,24 @@ func _bot_career_action() -> Dictionary:
 		if int(a.get("career_xp", 0)) > int(best.get("career_xp", 0)):
 			best = a
 	return best
+
+
+func test_market() -> void:
+	Game.new_game("custom", {"name": "Seller", "career": "painter", "era": "1874"})
+	var w1 := Economy.create_work("painting", "painting", 30.0)
+	var p1 := Economy.sell_price(w1, "gallery")
+	for i in 5:
+		Economy.create_work("painting", "painting", 30.0)
+		Economy.sell_work(Game.works.size() - 1, "gallery")
+	check(Economy.demand("painting") < 0.8, "selling many paintings saturates the market")
+	check(Economy.sell_price(w1, "gallery") < p1, "a saturated market pays less")
+	seed(31)
+	for i in 20:
+		Economy._market_day()
+	check(Economy.demand("painting") > 0.8, "demand recovers over time")
+	check(Economy.demand_word("poem") != "", "demand has a word")
+	Game.market["song"] = 0.1
+	Economy._shift_demand("song", 0.0)
+	check(Economy.demand("song") >= Economy.DEMAND_MIN, "demand never falls below the floor")
+	Game.ui_lock = 0
+	Game.running = false

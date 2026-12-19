@@ -62,6 +62,7 @@ func _content() -> String:
 func _life() -> String:
 	var s := "[b][color=#dcae5c]%s[/color][/b] — %s, %s\n" % [Game.display_name, Careers.title(), Careers.display_name()]
 	s += "%s · Day %d · %s\n" % [Data.era(Game.era_id).get("name", ""), Game.day, Game.clock_text()]
+	s += "Climate: %s\n" % Data.era(Game.era_id).get("climate_note", "")
 	s += "Bohemian level %d · Reputation %d (%s)\n" % [Leveling.bohemian_level(), int(Game.reputation), Leveling.reputation_title()]
 	s += "Money ₣ %s · Lodging: %s (rent %s ₣/week)\n\n" % [Economy.fmt(Game.money), Economy.home_name(), Economy.fmt(Economy.weekly_rent())]
 	var ranks: Array = Data.career(Game.career_id).get("ranks", [])

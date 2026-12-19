@@ -75,6 +75,53 @@ static func upgrade_cost() -> float:
 	return float(costs[Game.home_level]) * price_mult()
 
 
+## Market demand (day 32) ----------------------------------------------------------------------
+## Each work type has a demand level (0.5–1.3, normally 1.0). Your sales saturate the market,
+## rival artists of the era sell too, and demand recovers a little every day.
+const DEMAND_MIN := 0.5
+const DEMAND_MAX := 1.3
+const SKILL_TO_WORK := {"painting": "painting", "poetry": "poem", "music": "song", "prose": "manuscript"}
+
+
+static func demand(work_type: String) -> float:
+	return float(Game.market.get(work_type, 1.0))
+
+
+static func demand_word(work_type: String) -> String:
+	var d := demand(work_type)
+	if d >= 1.1:
+		return "strong"
+	if d >= 0.9:
+		return "steady"
+	if d >= 0.7:
+		return "weak"
+	return "glutted"
+
+
+static func _shift_demand(work_type: String, delta: float) -> void:
+	Game.market[work_type] = clampf(demand(work_type) + delta, DEMAND_MIN, DEMAND_MAX)
+
+
+static func _market_day() -> void:
+	# Recovery toward normal.
+	for t in Game.market.keys():
+		Game.market[t] = demand(t) + (1.0 - demand(t)) * 0.15
+	# Rival artists of this era sell their own work.
+	for n in Data.npcs_in_era(Game.era_id):
+		if not n.get("rival", false) or n.get("character", "") == Game.character_id or randf() > 0.25:
+			continue
+		var wt: String = SKILL_TO_WORK.get(Relationships._rival_skill(n["id"]), "painting")
+		_shift_demand(wt, -0.02)
+		Game.bump("rival_sale")
+		if int(Game.rivalry.get(n["id"], 0)) >= 15:
+			Events.toast.emit("Your rival %s sold a %s — buyers have one less reason to buy yours." % [n["name"], wt])
+	# A good market day now and then.
+	if randf() < 0.15:
+		var lucky: String = ["painting", "poem", "song", "manuscript", "story"][randi() % 5]
+		_shift_demand(lucky, 0.15)
+		Events.toast.emit("Collectors are hungry for %ss this week." % lucky)
+
+
 ## Creates a work of the given type using the player's skill, mood and inspiration.
 static func create_work(work_type: String, skill: String, base_value: float, bonus: float = 0.0) -> Dictionary:
 	var lvl := Game.skill_level(skill)
@@ -136,7 +183,7 @@ static func sell_price(w: Dictionary, loc_id: String) -> float:
 	var loc: Dictionary = Data.locations.get(loc_id, {})
 	var factor := float(loc.get("buys", {}).get(w["type"], 0.0))
 	var charm_bonus := 1.0 + Game.skill_level("charm") * 0.03 + Game.skill_level("commerce") * 0.03
-	return snappedf(float(w["value"]) * factor * charm_bonus, 0.5)
+	return snappedf(float(w["value"]) * factor * charm_bonus * demand(w["type"]), 0.5)
 
 
 static func sellable_here(loc_id: String) -> Array:
@@ -155,6 +202,7 @@ static func sell_work(index: int, loc_id: String) -> void:
 	var w: Dictionary = Game.works[index]
 	var price := sell_price(w, loc_id)
 	Game.works.remove_at(index)
+	_shift_demand(w["type"], -0.06)
 	Game.add_money(price, "for “%s”" % w["title"])
 	Game.reputation = minf(100.0, Game.reputation + 0.5 + w["quality"] / 40.0)
 	Game.bump("sell:" + w["type"])
@@ -184,9 +232,11 @@ static func sell_from_collection(index: int) -> void:
 		return
 	var c: Dictionary = Game.collection[index]
 	Game.collection.remove_at(index)
-	Game.add_money(c["value"], "selling %s's “%s”" % [c["artist"], c["title"]])
+	var price := float(c["value"]) * demand("painting")
+	_shift_demand("painting", -0.04)
+	Game.add_money(price, "selling %s's “%s”" % [c["artist"], c["title"]])
 	Game.bump("sell:collection")
-	Game.bump("earned", int(c["value"]))
+	Game.bump("earned", int(price))
 	Game.advance_time(30)
 
 
@@ -211,6 +261,7 @@ static func daily_upkeep() -> void:
 			for k in daily:
 				Game.change_need(k, float(daily[k]))
 	Relationships.daily()
+	_market_day()
 	# Fame fades a little if you are idle.
 	Game.reputation = maxf(0.0, Game.reputation - 0.15)
 	# Rent is due every 7th day.

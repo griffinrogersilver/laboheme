@@ -142,6 +142,10 @@ for wid, w in weather.get("types", {}).items():
 for n in npcs.values():
     if n.get("romance") and n.get("historical"):
         errors.append(f"npc {n['id']}: romance is only allowed with fictional characters")
+for e in eras.values():
+    for w in e.get("climate", {}):
+        if w not in weather.get("types", {}):
+            errors.append(f"era {e['id']}: climate names unknown weather {w}")
 if set(weather.get("seasons", {})) != {"Spring", "Summer", "Autumn", "Winter"}:
     errors.append("weather: need exactly the four seasons")
 for ev in events:
