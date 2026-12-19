@@ -1,0 +1,234 @@
+extends RefCounted
+## Quest engine. A plot is an ordered list of steps; each step has conditions, rewards,
+## an intro shown when it begins and an outro shown when it completes.
+##
+## Condition types:
+##   counter {key, delta}   counter rose by `delta` since the step began
+##   total   {key, value}   counter is at least `value` overall
+##   skill {skill, level}   rank {rank}   money {amount}   rep {value}
+##   rel {npc, value}       era {era}     best {work, min}  flag {flag}
+##   days {value}           days elapsed since the step began
+##   home {level}           collection {count}     any {of: [conditions]}
+
+const SaveLoad = preload("res://scripts/systems/save_load.gd")
+
+static var _checking := false
+
+
+static func active_plot_ids() -> Array:
+	var out := []
+	for pid in Data.plot_order:
+		var p: Dictionary = Data.plots[pid]
+		var who: String = p.get("character", "any")
+		if p.get("exclude_characters", []).has(Game.character_id):
+			continue
+		if who == Game.character_id or who == "any":
+			out.append(pid)
+	return out
+
+
+static func init_for_character() -> void:
+	Game.plot_state = {}
+	for pid in active_plot_ids():
+		Game.plot_state[pid] = {"step": 0, "base": Game.counters.duplicate(), "base_day": Game.day, "done": false}
+
+
+static func current_step(pid: String) -> Dictionary:
+	var st: Dictionary = Game.plot_state.get(pid, {})
+	if st.is_empty() or st.get("done", false):
+		return {}
+	var steps: Array = Data.plots[pid].get("steps", [])
+	var i := int(st.get("step", 0))
+	if i >= steps.size():
+		return {}
+	return steps[i]
+
+
+## Show the opening of the character's own story, then the game's own plot.
+static func announce_current() -> void:
+	var ordered := []
+	for pid in Game.plot_state:
+		if Data.plots[pid].get("character", "any") == Game.character_id:
+			ordered.push_front(pid)
+		elif Data.plots[pid].get("announce_at_start", false):
+			ordered.append(pid)
+	for pid in ordered:
+		var step := current_step(pid)
+		if not step.is_empty():
+			Events.story_card.emit(Data.plots[pid]["title"] + " — " + step.get("title", ""), step.get("intro", ""))
+
+
+static func check() -> void:
+	if _checking:
+		return
+	_checking = true
+	for pid in Game.plot_state.keys():
+		var guard := 0
+		while guard < 10:
+			guard += 1
+			var step := current_step(pid)
+			if step.is_empty() or not _satisfied(pid, step):
+				break
+			_complete_step(pid, step)
+	_checking = false
+
+
+static func _satisfied(pid: String, step: Dictionary) -> bool:
+	for c in step.get("conditions", []):
+		if not _cond_ok(pid, c):
+			return false
+	return true
+
+
+static func _cond_ok(pid: String, c: Dictionary) -> bool:
+	var st: Dictionary = Game.plot_state[pid]
+	var base: Dictionary = st.get("base", {})
+	match c.get("type", ""):
+		"counter":
+			return Game.count(c["key"]) - int(base.get(c["key"], 0)) >= int(c.get("delta", 1))
+		"total":
+			return Game.count(c["key"]) >= int(c.get("value", 1))
+		"skill":
+			return Game.skill_level(c["skill"]) >= int(c["level"])
+		"rank":
+			return Game.career_rank >= int(c["rank"])
+		"money":
+			return Game.money >= float(c["amount"])
+		"rep":
+			return Game.reputation >= float(c["value"])
+		"rel":
+			return Game.relationship(c["npc"]) >= int(c["value"])
+		"era":
+			return Game.era_id == c["era"]
+		"best":
+			return Game.count("best:" + c["work"]) >= int(c["min"])
+		"flag":
+			return Game.has_flag(c["flag"])
+		"days":
+			return Game.day - int(st.get("base_day", Game.day)) >= int(c["value"])
+		"home":
+			return Game.home_level >= int(c["level"])
+		"collection":
+			return Game.collection.size() >= int(c["count"])
+		"any":
+			for sub in c.get("of", []):
+				if _cond_ok(pid, sub):
+					return true
+			return false
+	push_warning("Unknown plot condition: %s" % str(c))
+	return false
+
+
+## Short progress text for one condition, used by the journal.
+static func cond_progress(pid: String, c: Dictionary) -> String:
+	var ok := _cond_ok(pid, c)
+	var mark := "[x]" if ok else "[ ]"
+	var st: Dictionary = Game.plot_state[pid]
+	var base: Dictionary = st.get("base", {})
+	var label: String = c.get("label", "")
+	if label == "":
+		label = _auto_label(c)
+	var extra := ""
+	match c.get("type", ""):
+		"counter":
+			extra = " (%d/%d)" % [mini(Game.count(c["key"]) - int(base.get(c["key"], 0)), int(c.get("delta", 1))), int(c.get("delta", 1))]
+		"total":
+			extra = " (%d/%d)" % [mini(Game.count(c["key"]), int(c.get("value", 1))), int(c.get("value", 1))]
+		"rel":
+			extra = " (%d/%d)" % [Game.relationship(c["npc"]), int(c["value"])]
+		"days":
+			extra = " (%d/%d)" % [mini(Game.day - int(st.get("base_day", Game.day)), int(c["value"])), int(c["value"])]
+	return "%s %s%s" % [mark, label, extra]
+
+
+static func _auto_label(c: Dictionary) -> String:
+	match c.get("type", ""):
+		"skill":
+			return "Reach %s level %d" % [Data.skills.get(c["skill"], {}).get("name", c["skill"]), int(c["level"])]
+		"rank":
+			return "Reach career rank %d" % int(c["rank"])
+		"money":
+			return "Have %d ₣" % int(c["amount"])
+		"rep":
+			return "Reputation %d" % int(c["value"])
+		"rel":
+			return "Friendship with %s" % Data.npcs.get(c["npc"], {}).get("name", c["npc"])
+		"era":
+			return "Be in %s" % Data.era(c["era"]).get("name", c["era"])
+		"best":
+			return "Create a %s of quality %d+" % [c["work"], int(c["min"])]
+		"days":
+			return "Let days pass"
+		"home":
+			return "Improve your lodgings"
+		"collection":
+			return "Own %d works of art" % int(c["count"])
+	return str(c.get("key", c.get("type", "?")))
+
+
+static func _complete_step(pid: String, step: Dictionary) -> void:
+	var plot: Dictionary = Data.plots[pid]
+	var r: Dictionary = step.get("rewards", {})
+	if r.has("money"):
+		Game.money += float(r["money"])
+	if r.has("rep"):
+		Game.reputation = clampf(Game.reputation + float(r["rep"]), 0.0, 100.0)
+	var xp: Dictionary = r.get("xp", {})
+	for s in xp:
+		Game.add_skill_xp(s, int(xp[s]))
+	if r.has("career_xp"):
+		Game.add_career_xp(int(r["career_xp"]))
+	var nd: Dictionary = r.get("needs", {})
+	for k in nd:
+		Game.change_need(k, float(nd[k]))
+	for f in r.get("flags", []):
+		Game.set_flag(f)
+	if r.has("work"):
+		var w: Dictionary = r["work"].duplicate()
+		w["era"] = Game.era_id
+		w["day"] = Game.day
+		Game.works.append(w)
+	if r.get("clear_chapters", false):
+		Game.chapters.clear()
+	if r.has("unlock"):
+		SaveLoad.add_unlock(r["unlock"])
+	Game.bump("plot_step")
+	Game.log_event("%s: %s" % [plot["title"], step.get("title", "")])
+
+	var st: Dictionary = Game.plot_state[pid]
+	st["step"] = int(st["step"]) + 1
+	st["base"] = Game.counters.duplicate()
+	st["base_day"] = Game.day
+	var steps: Array = plot.get("steps", [])
+	var body: String = step.get("outro", "")
+	if int(st["step"]) >= steps.size():
+		st["done"] = true
+		Game.bump("plot_done:" + pid)
+		Events.story_card.emit(plot["title"] + " — " + step.get("title", ""), body + "\n\n— " + plot.get("ending_title", "The End") + " —")
+	else:
+		var nxt: Dictionary = steps[int(st["step"])]
+		if body != "":
+			body += "\n\n"
+		body += "NEXT: " + nxt.get("title", "") + "\n" + nxt.get("intro", "")
+		Events.story_card.emit(plot["title"] + " — " + step.get("title", ""), body)
+	Events.plot_advanced.emit(pid, int(st["step"]))
+
+
+## If a current step scripts a line for this NPC, the NPC says that instead.
+static func dialogue_override(npc_id: String) -> String:
+	for pid in Game.plot_state:
+		var step := current_step(pid)
+		var d: Dictionary = step.get("dialogue", {})
+		if d.has(npc_id):
+			return d[npc_id]
+	return ""
+
+
+static func objective_lines() -> Array:
+	var out := []
+	for pid in Game.plot_state:
+		var step := current_step(pid)
+		if step.is_empty():
+			continue
+		out.append("%s: %s" % [Data.plots[pid]["title"], step.get("objective", step.get("title", ""))])
+	return out

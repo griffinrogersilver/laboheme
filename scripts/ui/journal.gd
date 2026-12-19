@@ -1,0 +1,132 @@
+extends "res://scripts/ui/modal.gd"
+## The carnet: character sheet, skills, career, works, stories and diary.
+
+const Leveling = preload("res://scripts/systems/leveling.gd")
+const Careers = preload("res://scripts/systems/careers.gd")
+const Economy = preload("res://scripts/systems/economy.gd")
+const Plots = preload("res://scripts/systems/plots.gd")
+
+var _text: RichTextLabel
+var _tab := "life"
+
+
+func _panel_size() -> Vector2:
+	return Vector2(560, 300)
+
+
+func open_journal() -> void:
+	open_modal()
+	_build()
+
+
+func _build() -> void:
+	UiKit.clear(body)
+	var tabs := HBoxContainer.new()
+	body.add_child(tabs)
+	for t in [["life", "Life"], ["stories", "Stories"], ["works", "Works"], ["people", "People"], ["diary", "Diary"]]:
+		var key: String = t[0]
+		var b := UiKit.button(t[1], func(): _switch(key))
+		b.disabled = key == _tab
+		tabs.add_child(b)
+	tabs.add_child(UiKit.button("Save (F5)", func(): Game.save_game()))
+	tabs.add_child(UiKit.button("Close", close_modal))
+	_text = RichTextLabel.new()
+	_text.bbcode_enabled = true
+	_text.custom_minimum_size = Vector2(548, 270)
+	_text.add_theme_font_size_override("normal_font_size", 8)
+	_text.add_theme_font_size_override("bold_font_size", 9)
+	body.add_child(_text)
+	_text.text = _content()
+
+
+func _switch(key: String) -> void:
+	_tab = key
+	_build()
+
+
+func _content() -> String:
+	match _tab:
+		"stories":
+			return _stories()
+		"works":
+			return _works()
+		"people":
+			return _people()
+		"diary":
+			return "[b]Diary[/b]\n" + "\n".join(PackedStringArray(Game.log_lines.duplicate()))
+	return _life()
+
+
+func _life() -> String:
+	var s := "[b][color=#dcae5c]%s[/color][/b] — %s, %s\n" % [Game.display_name, Careers.title(), Careers.display_name()]
+	s += "%s · Day %d · %s\n" % [Data.era(Game.era_id).get("name", ""), Game.day, Game.clock_text()]
+	s += "Bohemian level %d · Reputation %d (%s)\n" % [Leveling.bohemian_level(), int(Game.reputation), Leveling.reputation_title()]
+	s += "Money ₣ %s · Lodging: %s (rent %s ₣/week)\n\n" % [Economy.fmt(Game.money), Economy.home_name(), Economy.fmt(Economy.weekly_rent())]
+	var ranks: Array = Data.career(Game.career_id).get("ranks", [])
+	s += "[b]Career[/b]  rank %d/%d  %d%% to next rank\n" % [Game.career_rank, ranks.size(), int(Careers.rank_progress() * 100)]
+	if Game.career_rank < ranks.size():
+		s += "Next: %s\n" % ranks[Game.career_rank].get("title", "")
+	s += "\n[b]Skills[/b]\n"
+	for k in Game.SKILL_KEYS:
+		var xp := int(Game.skills_xp.get(k, 0))
+		var lvl := Leveling.level_for_xp(xp)
+		var bar := "■".repeat(lvl) + "□".repeat(10 - lvl)
+		s += "%-12s %s  L%d  (%d%%)\n" % [Data.skills.get(k, {}).get("name", k), bar, lvl, int(Leveling.progress(xp) * 100)]
+	s += "\n[b]Needs[/b]  "
+	for k in Game.NEED_KEYS:
+		s += "%s %d  " % [k.capitalize(), int(Game.needs[k])]
+	if Game.career_id == "writer":
+		s += "\n\nNovel in progress: %d/8 chapters" % Game.chapters.size()
+	if Game.career_id == "vendor":
+		s += "\n\nStock: %d crates" % Game.stock
+	return s
+
+
+func _stories() -> String:
+	var s := ""
+	for pid in Game.plot_state:
+		var p: Dictionary = Data.plots[pid]
+		var st: Dictionary = Game.plot_state[pid]
+		var steps: Array = p.get("steps", [])
+		s += "[b][color=#dcae5c]%s[/color][/b]  (%d/%d)\n" % [p["title"], mini(int(st["step"]), steps.size()), steps.size()]
+		s += "[i]%s[/i]\n" % p.get("summary", "")
+		for i in steps.size():
+			if i < int(st["step"]):
+				s += "  ✓ %s\n" % steps[i].get("title", "")
+		var step := Plots.current_step(pid)
+		if not step.is_empty():
+			s += "  ➤ [b]%s[/b] — %s\n" % [step.get("title", ""), step.get("objective", "")]
+			for c in step.get("conditions", []):
+				s += "      %s\n" % Plots.cond_progress(pid, c)
+		elif st.get("done", false):
+			s += "  [color=#9c9]Story complete.[/color]\n"
+		s += "\n"
+	return s
+
+
+func _works() -> String:
+	var s := "[b]Unsold works[/b]\n"
+	if Game.works.is_empty():
+		s += "  (none)\n"
+	for w in Game.works:
+		s += "  “%s” — %s, quality %d, worth ~%s ₣ (%s)\n" % [w["title"], w["type"], int(w["quality"]), Economy.fmt(w["value"]), w["era"]]
+	s += "\n[b]Collection[/b]  value %s ₣\n" % Economy.fmt(Economy.collection_value())
+	if Game.collection.is_empty():
+		s += "  (none)\n"
+	for c in Game.collection:
+		s += "  %s — “%s”: %s ₣ (paid %s)\n" % [c["artist"], c["title"], Economy.fmt(c["value"]), Economy.fmt(c["bought"])]
+	s += "\nSold so far: %d works · Earned %d ₣" % [Game.count("sell_any"), Game.count("earned")]
+	return s
+
+
+func _people() -> String:
+	var s := "[b]People you know[/b]\n"
+	var ids := Game.relationships.keys()
+	ids.sort_custom(func(a, b): return Game.relationship(a) > Game.relationship(b))
+	for id in ids:
+		var n: Dictionary = Data.npcs.get(id, {})
+		var star := "★ " if n.get("historical", false) else ""
+		s += "  %s%s — %s · friendship %d\n" % [star, n.get("name", id), n.get("role", ""), Game.relationship(id)]
+	if ids.is_empty():
+		s += "  Nobody yet. Walk up to someone and press E.\n"
+	return s
