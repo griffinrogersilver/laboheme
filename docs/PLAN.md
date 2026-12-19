@@ -189,3 +189,12 @@ never played for spectacle. Dialogue is invented and clearly game fiction.
 | **48** | Collectors lend a canvas to exhibitions — **CHECKPOINT 12** | 2 | `feature/loans` |
 | 49 | The season in review: a card summing up each season | 2 | `feature/season-review` |
 | 50 | Tests on the target machine, report 46–50, release v1.6 | 3 | `docs` |
+
+## v1.7 schedule (days 51–55)
+
+| Day | Work | Est. hours | Branch |
+|---|---|---|---|
+| 51 | The season review counts commission fees and medal prizes | 1 | `feature/season-income` |
+| **52** | Vendors sell to the crowd at an exhibition's opening day — **CHECKPOINT 13** | 2 | `feature/opening-stall` |
+| 53–54 | Open | — | — |
+| 55 | Tests on the target machine, report 51–55, release v1.7 | 3 | `docs` |
