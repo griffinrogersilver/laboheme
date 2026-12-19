@@ -25,7 +25,7 @@ var look: Dictionary = {}
 
 # --- time ---
 var day := 1
-var minute := 8 * 60
+var minute := 9 * 60
 var speed := 1
 var running := false
 var ui_lock := 0
@@ -99,7 +99,7 @@ func reset_state() -> void:
 	native_era = "1872"
 	look = {}
 	day = 1
-	minute = 8 * 60
+	minute = 9 * 60
 	speed = 1
 	running = false
 	ui_lock = 0

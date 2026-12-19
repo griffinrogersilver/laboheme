@@ -15,6 +15,7 @@ var locations := {}
 var location_order: Array = []
 var events: Array = []
 var skills := {}
+var schedules := {}
 var load_errors: Array = []
 
 
@@ -33,6 +34,7 @@ func load_all() -> void:
 			eras[e["id"]] = e
 			era_order.append(e["id"])
 	skills = _as_dict(_load_json("res://data/skills.json"))
+	schedules = _as_dict(_load_json("res://data/schedules.json"))
 	var loc_list = _load_json("res://data/locations.json")
 	if loc_list != null:
 		for l in loc_list:

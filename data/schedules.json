@@ -1,0 +1,11 @@
+{
+  "_doc": "Daily routines. Each entry: from/to hour (to may wrap past midnight), at = a location id, 'haunt' (the NPC's own haunt) or 'off' (asleep, not in the streets).",
+  "fixed":      [{"from": 0,  "to": 24, "at": "haunt"}],
+  "bohemian":   [{"from": 9,  "to": 12, "at": "haunt"}, {"from": 12, "to": 14, "at": "cafe"}, {"from": 14, "to": 18, "at": "haunt"}, {"from": 18, "to": 23, "at": "cabaret"}, {"from": 23, "to": 2, "at": "cafe"}, {"from": 2, "to": 9, "at": "off"}],
+  "painter":    [{"from": 7,  "to": 12, "at": "haunt"}, {"from": 12, "to": 14, "at": "cafe"}, {"from": 14, "to": 18, "at": "quay"}, {"from": 18, "to": 22, "at": "cafe"}, {"from": 22, "to": 7, "at": "off"}],
+  "worker":     [{"from": 6,  "to": 19, "at": "haunt"}, {"from": 19, "to": 21, "at": "cafe"}, {"from": 21, "to": 6, "at": "off"}],
+  "host":       [{"from": 10, "to": 13, "at": "park"}, {"from": 13, "to": 15, "at": "cafe"}, {"from": 15, "to": 24, "at": "haunt"}, {"from": 0, "to": 10, "at": "off"}],
+  "night_owl":  [{"from": 13, "to": 17, "at": "cafe"}, {"from": 17, "to": 4, "at": "haunt"}, {"from": 4, "to": 13, "at": "off"}],
+  "writer":     [{"from": 8,  "to": 13, "at": "haunt"}, {"from": 13, "to": 16, "at": "bookshop"}, {"from": 16, "to": 19, "at": "park"}, {"from": 19, "to": 24, "at": "cabaret"}, {"from": 0, "to": 8, "at": "off"}],
+  "stroller":   [{"from": 8,  "to": 13, "at": "haunt"}, {"from": 13, "to": 15, "at": "cafe"}, {"from": 15, "to": 19, "at": "haunt"}, {"from": 19, "to": 22, "at": "salon"}, {"from": 22, "to": 8, "at": "off"}]
+}
