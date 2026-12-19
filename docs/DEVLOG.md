@@ -435,3 +435,20 @@ by tests.
 - The balance simulator doesn't yet model rival entries, vernissages or collection drift.
 
 **Verified:** 1850/1850 tests in Godot 4.8 on the target machine, run in the background.
+
+## Checkpoint 16 — Day 64 (v1.9 in progress: collection fix, famous rivals, Upcoming)
+
+**Built**
+- *Day 61:* the simulator now models vernissages and the collection market, and in doing so
+  showed that day 59's weekly change (−5%…+12%) stacked on the daily appreciation already in
+  `Economy.daily_upkeep`. The weekly change is now an even swing (−8%…+8%); discoveries stay.
+- *Day 62, famous rivals:* every medal a rival takes from you adds to their fame: +2 to their
+  later scores, capped at +10, a toast at the third, and stars in the People tab.
+- *Day 63, Upcoming:* the Life tab lists the next important dates (rent, season, shows,
+  commission deadlines, apprentice, vernissage), soonest first.
+- *Day 64:* smoke test clean; the journal screenshot now shows Upcoming.
+
+**Decisions**
+- Fame only counts medals taken from you, since rivals' shows are simulated only when you enter.
+
+**Verified:** 1863/1863 tests in Godot 4.8 on the target machine, run in the background.
