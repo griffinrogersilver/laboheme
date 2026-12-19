@@ -179,3 +179,13 @@ never played for spectacle. Dialogue is invented and clearly game fiction.
 | 43 | "A life so far": the journal reads your memoirs back as a short biography | 3 | `feature/biography` |
 | **44** | Apprentices: from rank 7, take on a student for daily fame and a little income — **CHECKPOINT 11** | 3 | `feature/apprentice` |
 | 45 | Tests on the target machine, report 41–45, release v1.5 | 3 | `docs` |
+
+## v1.6 schedule (days 46–50)
+
+| Day | Work | Est. hours | Branch |
+|---|---|---|---|
+| 46 | Past lives: retire from Settings, the biography as an epilogue, "Past lives" on the title screen | 3 | `feature/past-lives`, `feature/smoke-epilogue` |
+| 47 | Critics remember you: per-era favor that nudges juries and colors reviews | 2 | `feature/critic-memory` |
+| **48** | Collectors lend a canvas to exhibitions — **CHECKPOINT 12** | 2 | `feature/loans` |
+| 49 | Open | — | — |
+| 50 | Tests on the target machine, report 46–50, release v1.6 | 3 | `docs` |

@@ -53,6 +53,11 @@ static func actions_at(loc_id: String) -> Array:
 	for e in in_era():
 		if e["location"] != loc_id or not window_open(e):
 			continue
+		# Day 48: collectors lend a painting from their walls to shows that hang paintings.
+		if not Game.collection.is_empty() and e["accepts"].has("painting"):
+			out.append({"id": "lend_" + e["id"], "label": "Lend a canvas to %s (judged day %d)" % [e["name"], next_judge_day(e)],
+				"location": loc_id, "minutes": 30, "special": "lend_exhibition", "item": e["id"],
+				"hint": "Your most valuable canvas hangs as a loan: fame for you, a higher value for it."})
 		out.append({"id": "enter_" + e["id"], "label": "Submit to %s (judged day %d)" % [e["name"], next_judge_day(e)],
 			"location": loc_id, "minutes": 30, "cost": float(e.get("fee", 0)), "special": "enter_exhibition", "item": e["id"],
 			"hint": "Your best unsold %s goes before the jury." % " or ".join(PackedStringArray(e["accepts"]))})
@@ -67,6 +72,8 @@ static func blocker(a: Dictionary) -> String:
 		return "Already submitted"
 	if not window_open(e):
 		return "Submissions are closed"
+	if a.get("special", "") == "lend_exhibition":
+		return "Your walls are bare" if Game.collection.is_empty() else ""
 	if best_work(e) < 0:
 		return "Needs an unsold %s" % " or ".join(PackedStringArray(e["accepts"]))
 	return ""
@@ -90,17 +97,48 @@ static func enter(id: String) -> String:
 	return "You hand over “%s” (quality %d). The jury sits on day %d." % [w["title"], int(w["quality"]), next_judge_day(e)]
 
 
+## Day 48: lend the most valuable canvas in your collection. Loans always hang.
+static func lend(id: String) -> String:
+	var e := find(id)
+	var best := 0
+	for i in Game.collection.size():
+		if float(Game.collection[i]["value"]) > float(Game.collection[best]["value"]):
+			best = i
+	var c: Dictionary = Game.collection[best]
+	Game.collection.remove_at(best)
+	Game.exhibitions[id] = {"loan": c, "judge_day": next_judge_day(e), "era": Game.era_id}
+	Game.bump("loan")
+	Game.log_event("Lent %s's “%s” to %s." % [c["artist"], c["title"], e["name"]])
+	return "%s's “%s” goes off to %s on loan, judged day %d." % [c["artist"], c["title"], e["name"], next_judge_day(e)]
+
+
+static func _return_loan(id: String, entry: Dictionary) -> void:
+	var e := find(id)
+	var c: Dictionary = entry["loan"]
+	c["value"] = snappedf(float(c["value"]) * 1.15, 0.5)
+	Game.collection.append(c)
+	Game.reputation = minf(100.0, Game.reputation + float(e.get("rep", 5)) * 0.6)
+	Game.bump("loan_shown")
+	Game.log_event("“%s” came back from %s." % [c["title"], e.get("name", "the show")])
+	Events.story_card.emit("Your loan at %s" % e.get("name", "the show"),
+		"%s's “%s” hung with a card reading “lent by %s”. People asked who %s was.\n\nIt comes home worth %s ₣." % [
+			c["artist"], c["title"], Game.display_name, Game.display_name, Economy.fmt(float(c["value"]))])
+
+
 ## Called each morning: judge every entry whose day has come.
 static func judge_day() -> void:
 	for id in Game.exhibitions.keys():
 		var entry: Dictionary = Game.exhibitions[id]
 		if Game.day >= int(entry["judge_day"]):
-			_judge(id, entry)
+			if entry.has("loan"):
+				_return_loan(id, entry)
+			else:
+				_judge(id, entry)
 			Game.exhibitions.erase(id)
 
 
 static func score(w: Dictionary) -> float:
-	return float(w["quality"]) + Game.reputation * 0.2 + Relationships.rivalry_bonus() + randf_range(-8.0, 8.0)
+	return float(w["quality"]) + Game.reputation * 0.2 + Relationships.rivalry_bonus() + Critics.favor() * 2.0 + randf_range(-8.0, 8.0)
 
 
 static func _judge(id: String, entry: Dictionary) -> void:

@@ -180,7 +180,7 @@ static func action_blocker(a: Dictionary) -> String:
 		var cb := Commissions.blocker(a)
 		if cb != "":
 			return cb
-	if a.get("special", "") == "enter_exhibition":
+	if a.get("special", "") in ["enter_exhibition", "lend_exhibition"]:
 		var eb := Exhibitions.blocker(a)
 		if eb != "":
 			return eb
@@ -278,6 +278,8 @@ static func perform(a: Dictionary) -> void:
 			message = Apprentice.lesson()
 		"deliver_commission":
 			message = Commissions.deliver(a.get("item", ""))
+		"lend_exhibition":
+			message = Exhibitions.lend(a.get("item", ""))
 		"enter_exhibition":
 			message = Exhibitions.enter(a.get("item", ""))
 		"buy_stock":

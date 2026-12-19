@@ -18,6 +18,7 @@ const Commissions = preload("res://scripts/systems/commissions.gd")
 const Guide = preload("res://scripts/systems/guide.gd")
 const Critics = preload("res://scripts/systems/critics.gd")
 const Apprentice = preload("res://scripts/systems/apprentice.gd")
+const Lives = preload("res://scripts/systems/lives.gd")
 
 var passed := 0
 var failed := 0
@@ -54,6 +55,9 @@ func _ready() -> void:
 	test_critics()
 	test_biography()
 	test_apprentice()
+	test_past_lives()
+	test_critic_memory()
+	test_loans()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -924,5 +928,100 @@ func test_apprentice() -> void:
 	Game.day += int(Data.apprentices["leaves_after_days"]) + 1
 	Apprentice.daily()
 	check(not Apprentice.has() and Game.count("apprentice_left") == 1, "a neglected apprentice leaves")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 46: retiring ends a life and keeps it among the past lives (never touching the real save).
+func test_past_lives() -> void:
+	var real_path: String = Lives.path
+	Lives.path = "user://lives_test.json"
+	Lives.move_save = false
+	if FileAccess.file_exists(Lives.path):
+		DirAccess.remove_absolute(Lives.path)
+	check(Lives.all().is_empty(), "no past lives to begin with")
+	Game.new_game("custom", {"name": "Retiree", "career": "painter", "era": "1925"})
+	Game.memoirs = {"first_work": {"day": 2, "era": "1925"}}
+	Game.day = 12
+	var e := Lives.retire()
+	check(not Game.running, "retiring ends the life")
+	check(Lives.all().size() == 1 and Lives.all()[0]["name"] == "Retiree", "the life is remembered")
+	check(String(e["biography"]).contains("made something of their own"), "with its biography as the epilogue")
+	check(int(e["days"]) == 12 and int(e["memoirs"]) == 1, "and its days and memoirs")
+	check(Lives.summary(e).contains("Retiree"), "the title screen can show it")
+	for i in Lives.MAX_LIVES + 3:
+		Game.new_game("custom", {"name": "Life %d" % i, "career": "poet", "era": "1872"})
+		Lives.retire()
+	check(Lives.all().size() == Lives.MAX_LIVES, "at most %d past lives are kept" % Lives.MAX_LIVES)
+	check(Lives.all()[0]["name"] == "Life %d" % (Lives.MAX_LIVES + 2), "newest first")
+	DirAccess.remove_absolute(Lives.path)
+	Lives.path = real_path
+	Lives.move_save = true
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 47: critics remember you, era by era, and their favor nudges the jury.
+func test_critic_memory() -> void:
+	Game.new_game("custom", {"name": "Known", "career": "painter", "era": "1874"})
+	check(Critics.favor() == 0, "critics start neutral")
+	Critics.review("painting", "medal", 0.9)
+	Critics.review("painting", "accepted", 0.9)
+	check(Critics.favor() == 3, "praise builds favor (%d)" % Critics.favor())
+	check(Critics.review("painting", "accepted", 0.9).contains("old friend"), "a friendly critic says so")
+	check(Critics.favor("1887") == 0, "each era's critic has their own memory")
+	for i in 10:
+		Critics.review("painting", "medal", 0.9)
+	check(Critics.favor() == 5, "favor is capped")
+	var w := {"quality": 40, "type": "painting"}
+	seed(7)
+	var liked := Exhibitions.score(w)
+	Game.critic_favor["1874"] = 0
+	seed(7)
+	check(is_equal_approx(liked - Exhibitions.score(w), 10.0), "favor adds two jury points a step")
+	Game.critic_favor["1874"] = -3
+	Critics.review("painting", "refused", 0.99)
+	check(Critics.favor() == -3, "disfavor is floored")
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(Critics.favor() == -3, "favor survives save and load")
+	check(Lives.summary({"name": "A", "days": 1, "memoirs": 1}).contains("1 day ·") and Lives.summary({"name": "A", "days": 1, "memoirs": 1}).contains("1 memoir"), "singulars read naturally")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 48: collectors lend a canvas to a show; it always hangs and comes home worth more.
+func test_loans() -> void:
+	Game.new_game("stein")
+	var e := Exhibitions.find("automne_1925")
+	Game.day = Exhibitions.next_judge_day(e) - 2
+	Game.collection.append({"title": "Small", "artist": "A", "value": 10.0, "bought": 5.0})
+	Game.collection.append({"title": "Big", "artist": "B", "value": 900.0, "bought": 100.0})
+	var n := Game.collection.size()
+	var lend := {}
+	for a in Careers.actions_at("gallery"):
+		if a["id"] == "lend_automne_1925":
+			lend = a
+	check(not lend.is_empty() and Careers.action_blocker(lend) == "", "a collector can lend to the Salon d'Automne")
+	Game.do_action(lend)
+	check(Game.collection.size() == n - 1, "the canvas leaves your walls")
+	var top := 0.0
+	for c in Game.collection:
+		top = maxf(top, float(c["value"]))
+	check(top < 900.0, "your most valuable canvas is the one lent")
+	check(Careers.action_blocker(lend) == "Already submitted", "one loan per show")
+	var rep := Game.reputation
+	Game.day = int(Game.exhibitions["automne_1925"]["judge_day"])
+	Exhibitions.judge_day()
+	check(Game.collection.size() == n, "the loan comes home")
+	var big := {}
+	for c in Game.collection:
+		if c["title"] == "Big":
+			big = c
+	check(float(big["value"]) > 900.0, "worth more for having been seen")
+	check(Game.reputation > rep or Game.reputation >= 100.0, "lending brings fame")
+	Game.check_progress()
+	check(Game.memoirs.has("lender"), "a first loan is a memoir")
 	Game.ui_lock = 0
 	Game.running = false
