@@ -24,6 +24,7 @@ const TitleScript = preload("res://scripts/ui/title_screen.gd")
 const JournalScript = preload("res://scripts/ui/journal.gd")
 const Collection = preload("res://scripts/systems/collection.gd")
 const Calendar = preload("res://scripts/systems/calendar.gd")
+const Keybinds = preload("res://scripts/systems/keybinds.gd")
 
 var passed := 0
 var failed := 0
@@ -73,6 +74,7 @@ func _ready() -> void:
 	test_rival_fame()
 	test_calendar()
 	test_codas()
+	test_keybinds()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1343,3 +1345,27 @@ func test_codas() -> void:
 	Lives.move_save = true
 	Game.ui_lock = 0
 	Game.running = false
+
+
+## Day 67: primary keys can be rebound; clashes swap; reserved keys are refused.
+func test_keybinds() -> void:
+	Keybinds.reset()
+	check(Keybinds.primary("move_up") == KEY_W, "W walks up by default")
+	check(Keybinds.rebind("move_up", KEY_I) == "", "rebinding is accepted")
+	check(Keybinds.primary("move_up") == KEY_I, "I now walks up")
+	var arrow := false
+	for ev in InputMap.action_get_events("move_up"):
+		arrow = arrow or (ev is InputEventKey and ev.physical_keycode == KEY_UP)
+	check(arrow, "the arrow key still works")
+	Keybinds.rebind("move_down", KEY_I)
+	check(Keybinds.primary("move_down") == KEY_I and Keybinds.primary("move_up") == KEY_S, "a clash swaps the two keys")
+	check(Keybinds.rebind("journal", KEY_ESCAPE) != "", "Escape is reserved")
+	check(Keybinds.rebind("ui_close", KEY_Q) != "", "only listed actions can be rebound")
+	var d := Keybinds.to_dict()
+	check(d.size() == 2 and int(d["move_up"]) == KEY_S, "only changed keys are saved")
+	Keybinds.reset()
+	check(Keybinds.to_dict().is_empty() and Keybinds.primary("move_down") == KEY_S, "defaults restore everything")
+	Keybinds.from_dict(d)
+	check(Keybinds.primary("move_down") == KEY_I, "saved keys load back")
+	Keybinds.reset()
+	check(Keybinds.label("journal") == "J", "keys have readable names")
