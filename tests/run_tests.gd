@@ -358,7 +358,8 @@ func test_weather() -> void:
 	for a in Careers.actions_at("park"):
 		if a["id"] == "plein_air":
 			plein = a
-	check(Careers.action_blocker(plein).begins_with("Too wet"), "rain stops plein-air painting")
+	check(not plein.is_empty(), "plein air is offered in the park (career %s)" % Game.career_id)
+	check(Careers.action_blocker(plein).begins_with("Too wet"), "rain stops plein-air painting (got '%s', ₣%d)" % [Careers.action_blocker(plein), int(Game.money)])
 	var studio: Dictionary = {}
 	for a in Careers.actions_at("studio"):
 		if a["id"] == "paint_canvas":
@@ -465,7 +466,7 @@ func test_engine_balance() -> void:
 			_bot_day()
 		var label := "%s after 14 days: ₣%d, rank %d" % [career, int(Game.money), Game.career_rank]
 		print("  balance: " + label)
-		check(Game.count("evicted") == 0, label + " — never evicted")
+		check(Game.count("evicted") == 0, label + " — never evicted (evicted %d times, home %d, %d works unsold)" % [Game.count("evicted"), Game.home_level, Game.works.size()])
 		check(Game.career_rank >= 2, label + " — made progress")
 		check(Game.money < start_money + 2500.0, label + " — not absurdly rich")
 		check(Game.count("hospital") == 0, label + " — stayed healthy")
