@@ -1,0 +1,312 @@
+extends Node
+## Runtime pixel-art generator. Every sprite and tile in the game is drawn here from
+## palette-indexed strings or small procedural routines, so the project ships with no
+## binary art assets.
+
+const TILE := 16
+const OUTLINE := Color(0.08, 0.06, 0.1, 1.0)
+
+# Character template, 16x16. Legend:
+#  H hat   h hair   s skin   e eye   B beard (skin if none)   w shirt/collar
+#  c coat  p trousers (coat colour if dress)   b boots
+const BODY := [
+	"......HHHH......",
+	"....HHHHHHHH....",
+	"....hhhhhhhh....",
+	"....hssssssh....",
+	"....sesssses....",
+	"....ssssssss....",
+	"....sBssssBs....",
+	".....sBBBBs.....",
+	"......ssss......",
+	"....ccwwwwcc....",
+	"...cccwwwwccc...",
+	"...sccccccccs...",
+	"....cccccccc....",
+	"....pppppppp....",
+	"....ppp..ppp....",
+	"....bbb..bbb....",
+]
+const LEGS_STEP := [
+	"....pppppppp....",
+	"....ppp...pp....",
+	"....bbb...bb....",
+]
+
+var _cache := {}
+
+
+func character_frames(look: Dictionary) -> Array:
+	var key := "char:" + JSON.stringify(look)
+	if _cache.has(key):
+		return _cache[key]
+	var a := _paint_body(BODY, look)
+	var step: Array = BODY.duplicate()
+	step[13] = LEGS_STEP[0]
+	step[14] = LEGS_STEP[1]
+	step[15] = LEGS_STEP[2]
+	var b := _paint_body(step, look)
+	var frames := [a, b]
+	_cache[key] = frames
+	return frames
+
+
+func _paint_body(template: Array, look: Dictionary) -> ImageTexture:
+	var skin := Color(look.get("skin", "#e8b896"))
+	var hair := Color(look.get("hair", "#4a3020"))
+	var coat := Color(look.get("coat", "#3a4a6a"))
+	var shirt := Color(look.get("shirt", "#e8e0d0"))
+	var pants := Color(look.get("pants", "#2a2a35"))
+	var boots := Color(look.get("boots", "#1a1414"))
+	var hat_hex: String = look.get("hat", "")
+	var beard: bool = look.get("beard", false)
+	var dress: bool = look.get("dress", false)
+	var img := Image.create(TILE, TILE, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	for y in TILE:
+		var row: String = template[y]
+		if dress and y >= 13 and y <= 14:
+			row = "....cccccccc...."
+		for x in TILE:
+			var ch := row[x]
+			var c := Color(0, 0, 0, 0)
+			match ch:
+				".":
+					continue
+				"H":
+					if hat_hex != "":
+						c = Color(hat_hex)
+					elif y >= 1:
+						c = hair
+					else:
+						continue
+				"h":
+					c = hair
+				"s":
+					c = skin
+				"e":
+					c = Color(0.1, 0.08, 0.12)
+				"B":
+					c = hair.darkened(0.1) if beard else skin
+				"w":
+					c = shirt
+				"c":
+					c = coat
+				"p":
+					c = coat.darkened(0.15) if dress else pants
+				"b":
+					c = boots
+				_:
+					continue
+			img.set_pixel(x, y, c)
+	_outline(img)
+	return ImageTexture.create_from_image(img)
+
+
+func _outline(img: Image) -> void:
+	var w := img.get_width()
+	var h := img.get_height()
+	var src: Image = img.duplicate()
+	for y in h:
+		for x in w:
+			if src.get_pixel(x, y).a > 0.0:
+				continue
+			var touch := false
+			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				var nx: int = x + d.x
+				var ny: int = y + d.y
+				if nx >= 0 and ny >= 0 and nx < w and ny < h and src.get_pixel(nx, ny).a > 0.0:
+					touch = true
+					break
+			if touch:
+				img.set_pixel(x, y, OUTLINE)
+
+
+## Tiles ------------------------------------------------------------------------------
+
+func tile(kind: String, pal: Dictionary, variant: int = 0) -> ImageTexture:
+	var key := "tile:%s:%d:%s" % [kind, variant, JSON.stringify(pal)]
+	if _cache.has(key):
+		return _cache[key]
+	var img := Image.create(TILE, TILE, false, Image.FORMAT_RGBA8)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(kind) + variant * 7919
+	match kind:
+		"street":
+			_cobbles(img, Color(pal.get("street", "#6b6560")), rng)
+		"quay":
+			_cobbles(img, Color(pal.get("quay", "#9a8f80")), rng)
+		"grass":
+			_speckle(img, Color(pal.get("grass", "#4f7a3a")), rng, 0.12)
+		"water":
+			_water(img, Color(pal.get("water", "#3a5a80")), rng, variant)
+		"wall":
+			_wall(img, Color(pal.get("wall", "#c8b89a")), rng, variant)
+		"roof":
+			_roof(img, Color(pal.get("roof", "#5a6070")))
+		"door":
+			_door(img, Color(pal.get("wall", "#c8b89a")), Color(pal.get("door", "#4a2e1e")))
+		"awning":
+			_awning(img, Color(pal.get("wall", "#c8b89a")), Color(pal.get("accent", "#a03030")))
+		"tree":
+			_speckle(img, Color(pal.get("grass", "#4f7a3a")), rng, 0.12)
+			_tree(img, Color(pal.get("tree", "#2f5a2a")))
+		"lamp":
+			_cobbles(img, Color(pal.get("street", "#6b6560")), rng)
+			_lamp(img, Color(pal.get("lamp", "#ffd890")))
+		"bench":
+			_speckle(img, Color(pal.get("grass", "#4f7a3a")), rng, 0.12)
+			_bench(img)
+		"floor":
+			_floor(img, Color(pal.get("floor", "#7a5a3a")))
+		_:
+			img.fill(Color(1, 0, 1))
+	var tex := ImageTexture.create_from_image(img)
+	_cache[key] = tex
+	return tex
+
+
+func _speckle(img: Image, base: Color, rng: RandomNumberGenerator, amount: float) -> void:
+	for y in TILE:
+		for x in TILE:
+			var c := base
+			var r := rng.randf()
+			if r < amount:
+				c = base.lightened(0.15)
+			elif r < amount * 2.0:
+				c = base.darkened(0.15)
+			img.set_pixel(x, y, c)
+
+
+func _cobbles(img: Image, base: Color, rng: RandomNumberGenerator) -> void:
+	_speckle(img, base, rng, 0.08)
+	var mortar := base.darkened(0.3)
+	for y in TILE:
+		for x in TILE:
+			var row := y / 4
+			var off := 2 if row % 2 == 1 else 0
+			if y % 4 == 3 or (x + off) % 5 == 4:
+				img.set_pixel(x, y, mortar)
+
+
+func _water(img: Image, base: Color, rng: RandomNumberGenerator, variant: int) -> void:
+	_speckle(img, base, rng, 0.05)
+	var hi := base.lightened(0.3)
+	for i in 4:
+		var y := (i * 4 + variant * 2) % TILE
+		var x0 := rng.randi_range(0, 10)
+		for x in range(x0, min(x0 + 4, TILE)):
+			img.set_pixel(x, y, hi)
+
+
+func _wall(img: Image, base: Color, rng: RandomNumberGenerator, variant: int) -> void:
+	_speckle(img, base, rng, 0.04)
+	if variant % 2 == 0:
+		# tall Haussmann window with shutters
+		var glass := Color(0.25, 0.32, 0.45)
+		var frame := base.darkened(0.35)
+		for y in range(3, 13):
+			for x in range(5, 11):
+				var edge := x == 5 or x == 10 or y == 3 or y == 12
+				img.set_pixel(x, y, frame if edge else glass)
+		for y in range(3, 13):
+			img.set_pixel(4, y, Color(0.3, 0.4, 0.3))
+			img.set_pixel(11, y, Color(0.3, 0.4, 0.3))
+		for x in range(4, 12):
+			img.set_pixel(x, 13, Color(0.15, 0.15, 0.18))  # iron balcony rail
+
+
+func _roof(img: Image, base: Color) -> void:
+	for y in TILE:
+		for x in TILE:
+			var c := base
+			if x % 4 == 0:
+				c = base.darkened(0.2)
+			if y < 2:
+				c = base.lightened(0.15)
+			img.set_pixel(x, y, c)
+	# chimney pot
+	for y in range(4, 9):
+		for x in range(10, 13):
+			img.set_pixel(x, y, Color(0.55, 0.35, 0.28))
+
+
+func _door(img: Image, wall: Color, door: Color) -> void:
+	img.fill(wall)
+	for y in range(2, TILE):
+		for x in range(3, 13):
+			var c := door
+			if x == 3 or x == 12 or y == 2:
+				c = door.darkened(0.35)
+			elif x == 8:
+				c = door.darkened(0.2)
+			img.set_pixel(x, y, c)
+	img.set_pixel(10, 9, Color(0.9, 0.8, 0.3))
+	img.set_pixel(6, 9, Color(0.9, 0.8, 0.3))
+
+
+func _awning(img: Image, wall: Color, accent: Color) -> void:
+	img.fill(wall)
+	for y in range(0, 8):
+		for x in TILE:
+			img.set_pixel(x, y, accent if (x / 2) % 2 == 0 else Color(0.95, 0.92, 0.85))
+	for x in TILE:
+		if x % 2 == 0:
+			img.set_pixel(x, 8, accent.darkened(0.2))
+	# small café table
+	for x in range(5, 11):
+		img.set_pixel(x, 12, Color(0.85, 0.85, 0.85))
+	img.set_pixel(7, 13, Color(0.2, 0.2, 0.2))
+	img.set_pixel(7, 14, Color(0.2, 0.2, 0.2))
+
+
+func _tree(img: Image, leaf: Color) -> void:
+	var trunk := Color(0.35, 0.24, 0.16)
+	for y in range(10, 16):
+		img.set_pixel(7, y, trunk)
+		img.set_pixel(8, y, trunk)
+	var center := Vector2(7.5, 6)
+	for y in range(0, 12):
+		for x in TILE:
+			var d := Vector2(x, y).distance_to(center)
+			if d < 6.2:
+				var c := leaf
+				if d > 4.8:
+					c = leaf.darkened(0.25)
+				elif (x + y) % 5 == 0:
+					c = leaf.lightened(0.2)
+				img.set_pixel(x, y, c)
+
+
+func _lamp(img: Image, light: Color) -> void:
+	var iron := Color(0.12, 0.13, 0.15)
+	for y in range(4, 16):
+		img.set_pixel(8, y, iron)
+	for y in range(1, 5):
+		for x in range(6, 11):
+			img.set_pixel(x, y, light if (x > 6 and x < 10 and y > 1) else iron)
+	img.set_pixel(7, 15, iron)
+	img.set_pixel(9, 15, iron)
+
+
+func _bench(img: Image) -> void:
+	var wood := Color(0.45, 0.3, 0.18)
+	var iron := Color(0.15, 0.15, 0.18)
+	for x in range(2, 14):
+		img.set_pixel(x, 7, wood)
+		img.set_pixel(x, 9, wood)
+		img.set_pixel(x, 10, wood.darkened(0.2))
+	for y in range(10, 14):
+		img.set_pixel(3, y, iron)
+		img.set_pixel(12, y, iron)
+
+
+func _floor(img: Image, base: Color) -> void:
+	for y in TILE:
+		for x in TILE:
+			var c := base
+			if y % 4 == 0:
+				c = base.darkened(0.25)
+			elif (x + (y / 4) * 5) % 8 == 0:
+				c = base.darkened(0.15)
+			img.set_pixel(x, y, c)
