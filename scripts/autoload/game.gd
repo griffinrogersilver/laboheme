@@ -40,6 +40,7 @@ var career_xp := 0
 var career_rank := 1
 var reputation := 0.0
 var home_level := 1
+var furniture: Array = []      # ids from data/furniture.json
 var rent_arrears := 0
 var works: Array = []          # [{type,title,quality,value,era,day}]
 var collection: Array = []     # patron/vendor owned art [{title,artist,value,bought}]
@@ -112,6 +113,7 @@ func reset_state() -> void:
 	career_rank = 1
 	reputation = 0.0
 	home_level = 1
+	furniture = []
 	rent_arrears = 0
 	works = []
 	collection = []

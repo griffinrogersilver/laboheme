@@ -58,6 +58,13 @@ func _ready() -> void:
 	await _shot("13_stein_gallery_collection")
 	main.action_menu.close_modal()
 
+	Game.new_game("custom", {"name": "Nester", "career": "painter", "era": "1887"})
+	_close_cards()
+	Game.money = 500.0
+	Game.furniture = ["bed", "easel"]
+	main.action_menu.open_location("home")
+	await _shot("15_home_furniture")
+	main.action_menu.close_modal()
 	Game.set_flag("clock_unlocked")
 	main.era_menu.open_menu()
 	await _shot("14_era_clock")

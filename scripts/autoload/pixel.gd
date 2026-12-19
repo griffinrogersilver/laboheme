@@ -310,3 +310,66 @@ func _floor(img: Image, base: Color) -> void:
 			elif (x + (y / 4) * 5) % 8 == 0:
 				c = base.darkened(0.15)
 			img.set_pixel(x, y, c)
+
+
+## Furniture icons ---------------------------------------------------------------------------
+## Legend: w wood  d dark wood  c cloth  p pillow  m metal  k keys  b books (varied)  g glass/ink
+const FURNITURE := {
+	"bed": [
+		"................", "................", "................", "................",
+		"................", "dd..............", "dd..............", "ddpppp..........",
+		"ddppppcccccccccd", "ddcccccccccccccd", "dddddddddddddddd", "dwwwwwwwwwwwwwwd",
+		"d..............d", "d..............d", "................", "................"],
+	"easel": [
+		".......d........", "......ddd.......", "......d.d.......", ".....cccccc.....",
+		".....cgggcc.....", ".....cgcgcc.....", ".....cccccc.....", ".....dddddd.....",
+		".....d..d.d.....", "....d...d..d....", "....d...d..d....", "...d....d...d...",
+		"...d....d...d...", "..d.....d....d..", "..d...........d.", "................"],
+	"desk": [
+		"................", "................", "...........m....", "..........mgm...",
+		"....gg.....m....", "....g......m....", "dddddddddddddddd", "dwwwwwwwwwwwwwwd",
+		"dw.mm.wwddddddwd", "dwwwwwwwd....dwd", "dw.mm.wwd....dwd", "dwwwwwwwd....dwd",
+		"dd.....dd....ddd", "dd.....dd....ddd", "dd.....dd....ddd", "................"],
+	"piano": [
+		"................", "................", "dddddddddddddd..", "dwwwwwwwwwwwwd..",
+		"dw..gggg....wd..", "dw..gggg....wd..", "dwwwwwwwwwwwwd..", "dddddddddddddd..",
+		"kkkkkkkkkkkkkk..", "kdkdkkdkdkdkkd..", "dwwwwwwwwwwwwd..", "dwwwwwwwwwwwwd..",
+		"dd..........dd..", "dd..........dd..", "dd..........dd..", "................"],
+	"bookshelf": [
+		"dddddddddddddddd", "dbbbcbbgbbbcbbbd", "dbbbcbbgbbbcbbbd", "dbbbcbbgbbbcbbbd",
+		"dddddddddddddddd", "dcbbbgbbbcbbgbbd", "dcbbbgbbbcbbgbbd", "dcbbbgbbbcbbgbbd",
+		"dddddddddddddddd", "dbgbbbcbbbbgbcbd", "dbgbbbcbbbbgbcbd", "dbgbbbcbbbbgbcbd",
+		"dddddddddddddddd", "dd............dd", "dd............dd", "................"],
+	"stove": [
+		"..........mm....", "..........mm....", "..........mm....", "..........mm....",
+		"..mmmmmmmmmmmm..", "..mmmmmmmmmmmm..", "..mddddddddddm..", "..mdggggggggdm..",
+		"..mdgcgcgcgcdm..", "..mdggggggggdm..", "..mddddddddddm..", "..mmmmmmmmmmmm..",
+		"..m..........m..", "..m..........m..", "................", "................"],
+}
+
+
+func furniture_icon(id: String) -> ImageTexture:
+	var key := "furniture:" + id
+	if _cache.has(key):
+		return _cache[key]
+	var rows: Array = FURNITURE.get(id, [])
+	var img := Image.create(TILE, TILE, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var pal := {
+		"w": Color(0.62, 0.42, 0.24), "d": Color(0.36, 0.22, 0.14), "c": Color(0.78, 0.25, 0.25),
+		"p": Color(0.95, 0.93, 0.88), "m": Color(0.35, 0.36, 0.4), "k": Color(0.95, 0.95, 0.9),
+		"g": Color(0.98, 0.7, 0.25),
+	}
+	var book_cols := [Color(0.6, 0.2, 0.2), Color(0.2, 0.35, 0.6), Color(0.25, 0.5, 0.3), Color(0.7, 0.6, 0.3)]
+	for y in mini(rows.size(), TILE):
+		var row: String = rows[y]
+		for x in mini(row.length(), TILE):
+			var ch := row[x]
+			if ch == ".":
+				continue
+			var c: Color = book_cols[(x + y / 4) % 4] if ch == "b" else pal.get(ch, Color(1, 0, 1))
+			img.set_pixel(x, y, c)
+	_outline(img)
+	var tex := ImageTexture.create_from_image(img)
+	_cache[key] = tex
+	return tex

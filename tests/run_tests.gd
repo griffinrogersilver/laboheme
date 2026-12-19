@@ -30,6 +30,7 @@ func _ready() -> void:
 	test_schedules_and_routes()
 	test_audio()
 	test_balance()
+	test_furniture()
 	print("=== %d passed, %d failed ===" % [passed, failed])
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -274,5 +275,39 @@ func test_balance() -> void:
 	check(earned > 0.3 and earned < 6.0, "a new poet's recital earns a few francs (%.1f)" % earned)
 	check(Leveling.xp_for_level(10) == 3700, "level 10 needs 3700 XP")
 	check(Careers.rank_threshold("painter", 10) == 8500, "rank 10 needs 8500 career XP")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+func test_furniture() -> void:
+	Game.new_game("custom", {"name": "Nester", "career": "painter", "era": "1872"})
+	Game.money = 500.0
+	check(Data.furniture.size() == 6, "six furniture items")
+	var q_before := Economy.sleep_quality()
+	var buys := []
+	for a in Careers.actions_at("home"):
+		if a.get("special", "") == "buy_furniture":
+			buys.append(a)
+	check(buys.size() == 6, "all furniture is for sale at home")
+	for a in buys:
+		if a["item"] == "bed" or a["item"] == "easel":
+			Game.do_action(a)
+	check(Game.furniture.has("bed") and Game.furniture.has("easel"), "bought a bed and an easel")
+	check(Economy.sleep_quality() > q_before, "a feather bed improves sleep")
+	check(Economy.furniture_quality_bonus("painting") == 6.0, "an easel improves paintings")
+	var third: Dictionary = {}
+	for a in Careers.actions_at("home"):
+		if a.get("item", "") == "piano":
+			third = a
+	check(Careers.action_blocker(third).begins_with("No room"), "a garret holds only two pieces")
+	Game.home_level = 2
+	check(Careers.action_blocker(third) == "", "a bigger flat has room for more")
+	Game.home_level = 0
+	check(Economy.furniture_quality_bonus("painting") == 0.0, "furniture does nothing while homeless")
+	Game.home_level = 1
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(Game.furniture.size() == 2, "furniture survives save and load")
 	Game.ui_lock = 0
 	Game.running = false

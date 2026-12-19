@@ -6,7 +6,7 @@ const UNLOCK_PATH := "user://unlocks.json"
 const FIELDS := [
 	"character_id", "display_name", "career_id", "era_id", "native_era", "look",
 	"day", "minute", "speed", "money", "needs", "skills_xp", "career_xp", "career_rank",
-	"reputation", "home_level", "rent_arrears", "works", "collection", "stock", "chapters",
+	"reputation", "home_level", "furniture", "rent_arrears", "works", "collection", "stock", "chapters",
 	"relationships", "talked_today", "counters", "flags", "plot_state", "log_lines",
 ]
 const INT_FIELDS := ["day", "minute", "speed", "career_xp", "career_rank", "home_level", "rent_arrears", "stock"]
