@@ -9,7 +9,7 @@ extends RefCounted
 ##   earn {base, per_level, skill}                  → immediate wages / tips
 ##   special "sleep" | "nap" | "sleep_rough" | "upgrade_home" | "buy_stock" | "run_stall" |
 ##           "buy_cheap_art" | "commission" | "host_salon" | "fund_artist" |
-##           "write_chapter" | "finish_novel" | "travel" | "buy_furniture" (item) | "enter_exhibition" (item) | "deliver_commission" (item) | "lend_exhibition" (item) | "opening_stall" (item)
+##           "write_chapter" | "finish_novel" | "travel" | "buy_furniture" (item) | "enter_exhibition" (item) | "deliver_commission" (item) | "lend_exhibition" (item) | "opening_stall" (item) | "vernissage"
 ##   requires {rank, money, flag, not_flag, eras, home, homeless, stock, chapters, chapters_below,
 ##             collection, skill{}}
 ##   counter "key"  (extra counter bumped for plots), text (shown afterwards)
@@ -176,6 +176,11 @@ static func action_blocker(a: Dictionary) -> String:
 	for s in sk:
 		if Game.skill_level(s) < int(sk[s]):
 			return "Needs %s level %d" % [Data.skills.get(s, {}).get("name", s), int(sk[s])]
+	if a.get("special", "") == "vernissage":
+		if Game.count("fund_artist") < 1:
+			return "Fund an artist first"
+		if Game.counters.has("vernissage_day") and Game.day - Game.count("vernissage_day") < 7:
+			return "Next vernissage from day %d" % (Game.count("vernissage_day") + 7)
 	if a.get("special", "") == "deliver_commission":
 		var cb := Commissions.blocker(a)
 		if cb != "":
@@ -317,6 +322,17 @@ static func perform(a: Dictionary) -> void:
 			Game.bump("salon")
 		"fund_artist":
 			Game.bump("fund_artist")
+		"vernissage":
+			# Day 57: an opening for your protégé. Guests buy; the patron takes the usual third.
+			Game.counters["vernissage_day"] = Game.day
+			Game.bump("vernissage")
+			var artists: Array = Data.era(Game.era_id).get("struggling_artists", ["your protégé"])
+			var who: String = artists.pick_random()
+			var sold := randi_range(1, 2 + Game.skill_level("charm") / 3)
+			var cut := sold * 18.0 * Economy.price_mult() * (1.0 + Game.skill_level("commerce") * 0.1) / 3.0
+			Game.add_money(cut, "your third of %d sales at the vernissage" % sold)
+			Game.bump("earned", int(cut))
+			message = "Your vernissage for %s fills the gallery. %d canvases sell, and the critics come for the wine and stay for the paintings." % [who, sold]
 		"write_chapter":
 			Game.advance_time(minutes)
 			minutes = 0

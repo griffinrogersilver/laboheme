@@ -64,6 +64,7 @@ func _ready() -> void:
 	test_opening_stall()
 	test_lives_filter()
 	test_rival_entries()
+	test_vernissage()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1164,5 +1165,30 @@ func test_rival_entries() -> void:
 	var notes := Exhibitions._rival_notes([{"id": "renoir", "name": "Renoir", "score": 10.0}], 50.0)
 	check(notes.contains("outshone Renoir") and Relationships.rivalry("renoir") == 43, "beating a rival raises the rivalry")
 	check(Exhibitions._rival_notes([{"id": "renoir", "name": "Renoir", "score": 90.0}], 50.0).contains("preferred their work"), "losing to a rival is noted")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 57: patrons host a vernissage for an artist they fund, at most once a week.
+func test_vernissage() -> void:
+	Game.new_game("stein")
+	Game.money = 1000.0
+	var v := _find("gallery", "vernissage")
+	check(not v.is_empty(), "the gallery offers a vernissage to patrons")
+	Game.counters.erase("fund_artist")
+	check(Careers.action_blocker(v) == "Fund an artist first", "you need a protégé first")
+	Game.bump("fund_artist")
+	check(Careers.action_blocker(v) == "", "a funded artist can have an opening")
+	var money := Game.money
+	var rep := Game.reputation
+	Game.needs["energy"] = 100.0
+	Game.do_action(v)
+	check(Game.money > money - 30.0 * Economy.price_mult(), "sales at the opening pay back part of the cost")
+	check(Game.reputation >= rep, "an opening raises your standing")
+	check(Careers.action_blocker(v).begins_with("Next vernissage"), "one vernissage a week")
+	Game.day += 7
+	check(Careers.action_blocker(v) == "", "and again a week later")
+	Game.check_progress()
+	check(Game.memoirs.has("vernissage"), "a first vernissage is a memoir")
 	Game.ui_lock = 0
 	Game.running = false

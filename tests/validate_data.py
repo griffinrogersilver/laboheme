@@ -33,7 +33,7 @@ weather = load("weather.json") or {}
 
 LOC_SLOTS = {"home", "cafe", "studio", "salon", "gallery", "bookshop", "market", "cabaret", "horloge", "park", "quay"}
 NEEDS = {"hunger", "energy", "social", "inspiration", "health"}
-SPECIALS = {"", "sleep", "nap", "sleep_rough", "upgrade_home", "buy_stock", "run_stall", "buy_cheap_art",
+SPECIALS = {"", "sleep", "nap", "sleep_rough", "upgrade_home", "buy_stock", "run_stall", "buy_cheap_art", "vernissage",
             "commission", "host_salon", "fund_artist", "write_chapter", "finish_novel", "travel"}
 COND_TYPES = {"counter", "total", "skill", "rank", "money", "rep", "rel", "era", "best", "flag", "days", "home", "collection", "any", "all", "need_below"}
 WORK_TYPES = {"painting", "poem", "song", "manuscript", "story"}
