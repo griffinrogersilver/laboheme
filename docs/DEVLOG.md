@@ -542,3 +542,9 @@ test clean (22 screens).
 
 **Verified:** 1925/1925 tests in Godot 4.8 on the target machine, run in the background; smoke
 test clean (22 screens).
+
+### Note — Day 84 (v2.3.1)
+
+v2.3.0 shipped with a README link to `docs/ARCHITECTURE.md` but without the file: a failed
+branch command stopped the shell chain before the file was written, and only the README edit
+was committed. Found when checking the synced copy on the target machine; v2.3.1 adds the file.
