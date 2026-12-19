@@ -548,3 +548,16 @@ test clean (22 screens).
 v2.3.0 shipped with a README link to `docs/ARCHITECTURE.md` but without the file: a failed
 branch command stopped the shell chain before the file was written, and only the README edit
 was committed. Found when checking the synced copy on the target machine; v2.3.1 adds the file.
+
+## Checkpoint 22 — Day 88 (v2.4 released: journal sections, UI components, state guard)
+
+**Built**
+- `scripts/ui/journal_sections.gd`: the Life tab is assembled from the systems' own
+  `journal_section()`. `journal.gd` no longer references calendar, apprentice or commissions.
+- `scripts/ui/toast_stack.gd` (max 4, faint backing, timings as constants) and
+  `UiKit.scroll_text` (replacing three copies).
+- `SaveLoad.RUNTIME_ONLY` plus `test_state_fields`: every Game var is saved or declared
+  runtime-only, and every saved field is reset in `reset_state()`.
+
+**Verified:** 2070/2070 tests in Godot 4.8 on the target machine, run in the background; smoke
+test clean (22 screens).
