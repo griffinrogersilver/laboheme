@@ -5,6 +5,7 @@ extends RefCounted
 const Needs = preload("res://scripts/systems/needs_system.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
 const RandomEvents = preload("res://scripts/systems/random_events.gd")
+const Weather = preload("res://scripts/systems/weather.gd")
 
 const DAY_NAMES := ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 const EXHAUSTION_HOUR := 2
@@ -36,6 +37,7 @@ static func advance(minutes: int, sleeping: bool) -> void:
 static func _new_day() -> void:
 	Game.day += 1
 	Game.talked_today = {}
+	Weather.roll_daily()
 	Economy.daily_upkeep()
 	RandomEvents.roll_daily()
 	Events.day_started.emit(Game.day)

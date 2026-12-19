@@ -49,6 +49,24 @@ func _ready() -> void:
 	Events.time_changed.emit()
 	await _shot("11_night_1971")
 
+	# Day 27: weather and seasons.
+	Game.minute = 14 * 60
+	Game.day = 43
+	Game.weather = "snow"
+	Events.day_started.emit(Game.day)
+	Events.time_changed.emit()
+	await _frames(30)
+	await _shot("16_winter_snow")
+	Game.day = 29
+	Game.weather = "rain"
+	Events.day_started.emit(Game.day)
+	Events.time_changed.emit()
+	await _frames(30)
+	await _shot("17_autumn_rain")
+	Game.day = 1
+	Game.weather = "clear"
+	Events.day_started.emit(Game.day)
+
 	Game.new_game("stein")
 	_close_cards()
 	main.action_menu.open_location("salon")

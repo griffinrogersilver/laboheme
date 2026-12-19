@@ -92,7 +92,8 @@
    "Your rhymes are dead. Paris is full of dead rhymes.",
    "One must be absolutely modern."
   ],
-  "schedule": "bohemian"
+  "schedule": "bohemian",
+  "rival": true
  },
  {
   "id": "verlaine",
@@ -117,7 +118,8 @@
    "Mathilde says I come home too late. She is right, of course.",
    "Another glass of the green fairy? No. Well. Perhaps one."
   ],
-  "schedule": "bohemian"
+  "schedule": "bohemian",
+  "rival": true
  },
  {
   "id": "mathilde",
@@ -162,7 +164,8 @@
    "The young man from Charleville broke my furniture. Talented, though.",
    "Rhyme is the only harmony in verse."
   ],
-  "schedule": "host"
+  "schedule": "host",
+  "rival": true
  },
  {
   "id": "carjat",
@@ -230,7 +233,8 @@
    "The poets drink, the painters argue, and I count.",
    "You look hungry. You all look hungry."
   ],
-  "schedule": "worker"
+  "schedule": "worker",
+  "romance": true
  },
  {
   "id": "monet",
@@ -255,7 +259,8 @@
    "I owe money to everyone in Argenteuil.",
    "Shadows are not black. Look again."
   ],
-  "schedule": "painter"
+  "schedule": "painter",
+  "rival": true
  },
  {
   "id": "renoir",
@@ -278,7 +283,8 @@
    "Claude and I used to share one loaf of bread. And one pot of paint.",
    "Come dancing on Sunday!"
   ],
-  "schedule": "painter"
+  "schedule": "painter",
+  "rival": true
  },
  {
   "id": "morisot",
@@ -301,7 +307,8 @@
    "A woman painter must be twice as stubborn. I am three times.",
    "Paint the air between things."
   ],
-  "schedule": "stroller"
+  "schedule": "stroller",
+  "rival": true
  },
  {
   "id": "nadar",
@@ -392,7 +399,8 @@
    "Theo is a saint. Theo is a saint and I am a burden.",
    "The Japanese draw quickly, like lightning, because their nerves are finer."
   ],
-  "schedule": "painter"
+  "schedule": "painter",
+  "rival": true
  },
  {
   "id": "theo",
@@ -439,7 +447,8 @@
    "Cormon says I draw too cruelly. I draw truthfully.",
    "Another cognac and I'll sketch you for free."
   ],
-  "schedule": "night_owl"
+  "schedule": "night_owl",
+  "rival": true
  },
  {
   "id": "tanguy",
@@ -505,7 +514,8 @@
    "Flat colour, strong outlines, like stained glass!",
    "Vincent and I trade canvases. Neither of us can sell them."
   ],
-  "schedule": "painter"
+  "schedule": "painter",
+  "rival": true
  },
  {
   "id": "stein",
@@ -577,7 +587,8 @@
    "Never write about a place until you're away from it.",
    "The café is warm and the coffee is cheap. That's a working day."
   ],
-  "schedule": "writer"
+  "schedule": "writer",
+  "rival": true
  },
  {
   "id": "fitzgerald",
@@ -601,7 +612,8 @@
    "Let me buy you a drink. Let me buy everyone a drink.",
    "There's a young man named Hemingway you simply must read."
   ],
-  "schedule": "night_owl"
+  "schedule": "night_owl",
+  "rival": true
  },
  {
   "id": "zelda",
@@ -623,7 +635,8 @@
    "Scott writes our life down and sells it.",
    "Paris is the only place where being bored is a crime."
   ],
-  "schedule": "night_owl"
+  "schedule": "night_owl",
+  "rival": true
  },
  {
   "id": "sylvia",
@@ -668,7 +681,8 @@
    "I don't seek. I find.",
    "Good artists copy. Never mind the rest of that saying."
   ],
-  "schedule": "painter"
+  "schedule": "painter",
+  "rival": true
  },
  {
   "id": "jacques",
@@ -689,7 +703,9 @@
    "Sit in with us tonight, if your fingers are fast.",
    "Syncopation is just walking with a limp, beautifully."
   ],
-  "schedule": "night_owl"
+  "schedule": "night_owl",
+  "romance": true,
+  "rival": true
  },
  {
   "id": "morrison",
@@ -714,7 +730,8 @@
    "Rimbaud walked these streets. I keep looking for his footprints.",
    "Got a notebook? I always need another notebook."
   ],
-  "schedule": "bohemian"
+  "schedule": "bohemian",
+  "rival": true
  },
  {
   "id": "whitman",
@@ -758,7 +775,9 @@
    "The Marais is falling down. Good — let artists have it.",
    "Make art the bourgeois can't hang over a sofa."
   ],
-  "schedule": "stroller"
+  "schedule": "stroller",
+  "romance": true,
+  "rival": true
  },
  {
   "id": "malik",
@@ -779,7 +798,9 @@
    "I shot the barricades in '68. Now I shoot tourists.",
    "Stand there. No — there. The light likes you."
   ],
-  "schedule": "painter"
+  "schedule": "painter",
+  "romance": true,
+  "rival": true
  },
  {
   "id": "colette_g",
@@ -801,7 +822,8 @@
    "I sell to Americans. They pay in dollars and doubt.",
    "Your work is either a scandal or wallpaper. Choose."
   ],
-  "schedule": "worker"
+  "schedule": "worker",
+  "romance": true
  },
  {
   "id": "firmin",
@@ -825,5 +847,76 @@
    "Les Halles never sleeps. Neither do I."
   ],
   "schedule": "worker"
+ },
+ {
+  "id": "celeste",
+  "name": "Céleste",
+  "role": "Laundress and painters' model",
+  "eras": [
+   "1874"
+  ],
+  "haunt": "quay",
+  "historical": false,
+  "romance": true,
+  "schedule": "worker",
+  "look": {
+   "skin": "#f0c8a8",
+   "hair": "#c07030",
+   "coat": "#6a8ab0",
+   "dress": true
+  },
+  "lines": [
+   "The painters want me in the sunlight. I want to sit in the shade, for once.",
+   "I wash their shirts and they paint my face. Fair trade?",
+   "The river is different every morning. So am I."
+  ]
+ },
+ {
+  "id": "lucien",
+  "name": "Lucien",
+  "role": "Cabaret singer and part-time poet",
+  "eras": [
+   "1887"
+  ],
+  "haunt": "cabaret",
+  "historical": false,
+  "romance": true,
+  "rival": true,
+  "schedule": "night_owl",
+  "look": {
+   "skin": "#e0b090",
+   "hair": "#2a1a12",
+   "coat": "#4a2a5a",
+   "hat": "#1a1a1a"
+  },
+  "lines": [
+   "I sing other men's songs at night and write my own at dawn.",
+   "Montmartre loves you for one evening. That's enough, isn't it?",
+   "Buy me a drink and I'll tell you which singers are frauds."
+  ]
+ },
+ {
+  "id": "margot",
+  "name": "Margot",
+  "role": "Flapper and street photographer",
+  "eras": [
+   "1925"
+  ],
+  "haunt": "park",
+  "historical": false,
+  "romance": true,
+  "rival": true,
+  "schedule": "stroller",
+  "look": {
+   "skin": "#f0d0b8",
+   "hair": "#1a1010",
+   "coat": "#c0a040",
+   "dress": true
+  },
+  "lines": [
+   "Hold still — no, don't. Candid is better.",
+   "I cut my hair, bought a Leica and never went home to Lyon.",
+   "Everyone here is writing a novel. I'm photographing them doing it."
+  ]
  }
 ]

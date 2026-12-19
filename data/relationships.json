@@ -1,0 +1,17 @@
+{
+ "_doc": "Romance and rivalry: the second relationship axis (day 28). Romance only with fictional adults marked romance:true; rivalry with creative NPCs marked rival:true.",
+ "flirt_min_friendship": 25,
+ "date_min_romance": 40,
+ "declare_min_romance": 70,
+ "partner_daily": {"social": 8, "inspiration": 3},
+ "partner_neglect_days": 4,
+ "lines": {
+  "flirt_ok": ["They laugh, and hold your gaze a moment longer than they need to.", "\u201cYou're trouble,\u201d they say. They don't sound unhappy about it.", "A blush, a smile, and a question about when you'll be back."],
+  "flirt_no": ["They smile politely and change the subject.", "\u201cLet's stay friends,\u201d says their look. For now."],
+  "date": ["You walk along the Seine until the lamps come on, talking about everything.", "You share a cheap bottle on the quay and watch the barges pass.", "You get caught in the rain and don't mind at all."],
+  "declare_yes": ["\u201cI thought you'd never say it.\u201d From today you are together.", "They take your hand. Paris suddenly feels small and warm."],
+  "declare_no": ["\u201cNot yet,\u201d they say gently. \u201cAsk me again.\u201d"],
+  "argue": ["You argue about art until the café closes. Neither of you gives an inch.", "\u201cYour work is sentimental rubbish,\u201d they say. You will prove them wrong.", "A furious debate about the future of art. You leave burning to work."],
+  "breakup": ["You have been neglecting each other. One evening it is simply over."]
+ }
+}

@@ -21,6 +21,7 @@ const Economy = preload("res://scripts/systems/economy.gd")
 const Leveling = preload("res://scripts/systems/leveling.gd")
 const TimeSys = preload("res://scripts/systems/time_system.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
+const Weather = preload("res://scripts/systems/weather.gd")
 
 
 static func rank_threshold(career_id: String, rank: int) -> int:
@@ -172,6 +173,9 @@ static func action_blocker(a: Dictionary) -> String:
 		return "Finest lodgings already"
 	if a.get("special", "") == "upgrade_home" and Game.money < Economy.upgrade_cost():
 		return "Costs %s ₣" % Economy.fmt(Economy.upgrade_cost())
+	var wx := Weather.blocks(a)
+	if wx != "":
+		return wx
 	# Creative work needs at least a little energy.
 	if a.has("produce") and Game.needs["energy"] < 8.0:
 		return "Too exhausted to create"

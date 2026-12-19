@@ -1,9 +1,12 @@
 extends "res://scripts/ui/modal.gd"
 ## Conversation with an NPC. Each "keep talking" spends 15 minutes and builds friendship.
 
+const Relationships = preload("res://scripts/systems/relationships.gd")
+
 var npc_id := ""
 var _line: Label
 var _rel: Label
+var _rel_row: HBoxContainer
 
 
 func _panel_size() -> Vector2:
@@ -37,6 +40,8 @@ func talk(id: String) -> void:
 	body.add_child(buttons)
 	buttons.add_child(UiKit.button("Keep talking (15 min)", _say))
 	buttons.add_child(UiKit.button("Goodbye", close_modal))
+	_rel_row = HBoxContainer.new()
+	body.add_child(_rel_row)
 	_say()
 
 
@@ -53,4 +58,30 @@ func _say() -> void:
 		word = "Friend"
 	elif r >= 10:
 		word = "Acquaintance"
-	_rel.text = "%s (%d)" % [word, r]
+	_refresh_status(word, r)
+
+
+func _refresh_status(word: String, r: int) -> void:
+	var extra := ""
+	if Game.partner == npc_id:
+		extra += " · ♥ your partner"
+	elif Relationships.romance(npc_id) > 0:
+		extra += " · ♥ %d" % Relationships.romance(npc_id)
+	if Relationships.rivalry(npc_id) > 0:
+		extra += " · ⚔ rival %d" % Relationships.rivalry(npc_id)
+	_rel.text = "%s (%d)%s" % [word, r, extra]
+	UiKit.clear(_rel_row)
+	for o in Relationships.options(npc_id):
+		var kind: String = o[0]
+		var label: String = o[1]
+		if not o[2]:
+			label += " — " + o[3]
+		var b := UiKit.button(label, func(): _relate(kind), 8)
+		b.disabled = not o[2]
+		_rel_row.add_child(b)
+
+
+func _relate(kind: String) -> void:
+	_line.text = Relationships.act(kind, npc_id)
+	var r := Game.relationship(npc_id)
+	_refresh_status(_rel.text.get_slice(" (", 0), r)

@@ -10,6 +10,8 @@ const Plots = preload("res://scripts/systems/plots.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const Schedules = preload("res://scripts/systems/schedules.gd")
 const WorldScript = preload("res://scripts/world/world.gd")
+const Weather = preload("res://scripts/systems/weather.gd")
+const Relationships = preload("res://scripts/systems/relationships.gd")
 
 var passed := 0
 var failed := 0
@@ -266,6 +268,14 @@ func test_audio() -> void:
 	for s in ["click", "coin", "page", "levelup"]:
 		check(Audio.make_sfx(s).size() > 100, "sound effect %s exists" % s)
 	check(Audio.ambience(1.0).size() == Audio.RATE, "ambience has the right length")
+	# Day 26: themes are composed on a worker thread and picked up by poll_tasks().
+	Audio.request_theme("1971")
+	for i in 200:
+		Audio.poll_tasks()
+		if Audio._music_cache.has("1971"):
+			break
+		OS.delay_msec(20)
+	check(Audio._music_cache.has("1971"), "the 1971 theme is composed in the background")
 
 
 ## Day 23 balance targets (see docs/BALANCE.md): early wages are modest next to rent.
@@ -317,5 +327,86 @@ func test_furniture() -> void:
 	Game.reset_state()
 	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
 	check(Game.furniture.size() == 2, "furniture survives save and load")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+func test_weather() -> void:
+	Game.new_game("custom", {"name": "Umbrella", "career": "painter", "era": "1874"})
+	check(Weather.season() == "Spring", "the game starts in spring")
+	Game.day = 15
+	check(Weather.season() == "Summer", "day 15 is summer")
+	Game.day = 43
+	check(Weather.season() == "Winter", "day 43 is winter")
+	for i in 50:
+		Weather.roll_daily()
+		check(Data.weather["seasons"]["Winter"].has(Game.weather), "winter weather is a winter type (%s)" % Game.weather)
+	Game.day = 1
+	Game.weather = "rain"
+	var plein: Dictionary = {}
+	for a in Careers.actions_at("park"):
+		if a["id"] == "plein_air":
+			plein = a
+	check(Careers.action_blocker(plein).begins_with("Too wet"), "rain stops plein-air painting")
+	var studio: Dictionary = {}
+	for a in Careers.actions_at("studio"):
+		if a["id"] == "paint_canvas":
+			studio = a
+	check(not Careers.action_blocker(studio).begins_with("Too wet"), "rain doesn't stop studio painting")
+	Game.weather = "fog"
+	var insp: float = Game.needs["inspiration"]
+	Weather.apply_hourly(2.0)
+	check(Game.needs["inspiration"] > insp, "fog is inspiring")
+	Game.weather = "clear"
+	check(Careers.action_blocker(plein) == "" or not Careers.action_blocker(plein).begins_with("Too wet"), "clear skies allow plein air")
+	var pal := Weather.seasonal_palette({"grass": "#000000"})
+	Game.day = 30
+	check(Weather.seasonal_palette({"grass": "#000000"})["grass"] == "#8a7a3a", "autumn turns the grass")
+	Game.weather = "snow"
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(Game.weather == "snow", "weather survives save and load")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+func test_relationships() -> void:
+	Game.new_game("custom", {"name": "Heart", "career": "poet", "era": "1887"})
+	# Romance is only offered with fictional adults, never with historical figures.
+	for id in Data.npcs:
+		var n: Dictionary = Data.npcs[id]
+		if n.get("romance", false):
+			check(not n.get("historical", false), "%s: romance only with fictional characters" % id)
+	var opts := Relationships.options("van_gogh")
+	var kinds := []
+	for o in opts:
+		kinds.append(o[0])
+	check(not kinds.has("flirt"), "no flirting with Van Gogh")
+	check(kinds.has("argue"), "you can argue art with Van Gogh")
+	Relationships.act("argue", "van_gogh")
+	check(Relationships.rivalry("van_gogh") == 15, "arguing starts a rivalry")
+	check(Relationships.rivalry_bonus() > 0.0, "a rivalry sharpens your work")
+	# Flirting is gated by friendship.
+	var first := Relationships.options("lucien")
+	check(first.size() > 0 and first[0][0] == "flirt" and first[0][2] == false, "flirting needs friendship first")
+	Game.relationships["lucien"] = 40
+	Game.romance["lucien"] = 75
+	var tries := 0
+	while Game.partner == "" and tries < 20:
+		Relationships.act("declare", "lucien")
+		Game.romance["lucien"] = 75
+		tries += 1
+	check(Game.partner == "lucien", "a declaration eventually succeeds")
+	Game.needs["inspiration"] = 10.0
+	Relationships.daily()
+	check(Game.needs["inspiration"] > 10.0, "a partner is a muse")
+	Game.day += 10
+	Relationships.daily()
+	check(Game.partner == "", "a neglected partner drifts away")
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(Relationships.rivalry("van_gogh") > 0, "rivalries survive save and load")
 	Game.ui_lock = 0
 	Game.running = false

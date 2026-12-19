@@ -1,6 +1,7 @@
 extends Node
 ## Procedural audio: every sound is synthesised at runtime, so the project ships no audio files.
-## - One looping era theme (4 bars, composed from a seeded chord progression and scale).
+## - One looping era theme (4 bars, composed from a seeded chord progression and scale),
+##   built on a worker thread and faded in; other eras are pre-composed in the background.
 ## - A city ambience bed (filtered noise with a slow swell), quieter at night.
 ## - Short sound effects: click, coin, page, levelup.
 ## Press M to mute.
@@ -28,6 +29,14 @@ var _music_cache := {}
 var _sfx_cache := {}
 var _current_theme := ""
 var muted := false
+# Background composition (day 26): themes are built on WorkerThreadPool so entering an era never
+# stalls the game. Finished streams are handed over under a mutex and picked up in _process().
+var _mutex := Mutex.new()
+var _finished := {}            # era -> AudioStreamWAV, written by worker tasks
+var _tasks := {}               # era -> WorkerThreadPool task id
+var _prefetch: Array = []      # eras still to compose quietly in the background
+var _fade: Tween
+var _prefetch_started := false
 
 
 func _ready() -> void:
@@ -67,13 +76,90 @@ func play_theme(era_id: String) -> void:
 	if era_id == _current_theme or not THEMES.has(era_id):
 		return
 	_current_theme = era_id
-	if not _music_cache.has(era_id):
-		_music_cache[era_id] = to_wav(compose_theme(era_id), true)
+	if _music_cache.has(era_id):
+		_start_music(era_id)
+	else:
+		request_theme(era_id)
+	if ambience_player.stream == null and not _tasks.has("_ambience"):
+		_tasks["_ambience"] = WorkerThreadPool.add_task(_build_ambience, false, "ambience")
+	if not _prefetch_started:
+		_prefetch_started = true
+		for e in THEMES:
+			if e != era_id:
+				_prefetch.append(e)
+
+
+## Starts composing a theme on a worker thread (no-op if cached or already in progress).
+func request_theme(era_id: String) -> void:
+	if _music_cache.has(era_id) or _tasks.has(era_id):
+		return
+	_tasks[era_id] = WorkerThreadPool.add_task(_build_theme.bind(era_id), false, "compose " + era_id)
+
+
+func _build_theme(era_id: String) -> void:  # runs on a worker thread
+	var stream := to_wav(compose_theme(era_id), true)
+	_mutex.lock()
+	_finished[era_id] = stream
+	_mutex.unlock()
+
+
+func _build_ambience() -> void:  # runs on a worker thread
+	var stream := to_wav(ambience(6.0), true)
+	_mutex.lock()
+	_finished["_ambience"] = stream
+	_mutex.unlock()
+
+
+func _process(_delta: float) -> void:
+	poll_tasks()
+
+
+func _exit_tree() -> void:
+	# Never leave worker tasks running when the game closes.
+	for key in _tasks:
+		WorkerThreadPool.wait_for_task_completion(_tasks[key])
+	_tasks.clear()
+
+
+## Collects finished background work. Public so tests can drive it without frames.
+func poll_tasks() -> void:
+	for key in _tasks.keys():
+		var id: int = _tasks[key]
+		if not WorkerThreadPool.is_task_completed(id):
+			continue
+		WorkerThreadPool.wait_for_task_completion(id)
+		_tasks.erase(key)
+		_mutex.lock()
+		var stream = _finished.get(key)
+		_finished.erase(key)
+		_mutex.unlock()
+		if stream == null:
+			continue
+		if key == "_ambience":
+			ambience_player.stream = stream
+			ambience_player.play()
+		else:
+			_music_cache[key] = stream
+			if key == _current_theme:
+				_start_music(key)
+	# Compose one more era quietly whenever nothing else is running.
+	if _tasks.is_empty() and not _prefetch.is_empty():
+		request_theme(_prefetch.pop_front())
+
+
+func _start_music(era_id: String) -> void:
 	music_player.stream = _music_cache[era_id]
+	music_player.volume_db = -40.0
 	music_player.play()
-	if ambience_player.stream == null:
-		ambience_player.stream = to_wav(ambience(6.0), true)
-		ambience_player.play()
+	if _fade != null and _fade.is_valid():
+		_fade.kill()
+	_fade = create_tween()
+	_fade.tween_property(music_player, "volume_db", _target_music_db(), 1.5)
+
+
+func _target_music_db() -> float:
+	var night := Game.minute >= 22 * 60 or Game.minute < 6 * 60
+	return MUSIC_DB + (NIGHT_DROP_DB if night else 0.0)
 
 
 func play_sfx(name: String) -> void:
@@ -91,7 +177,8 @@ func play_sfx(name: String) -> void:
 func _on_time_changed() -> void:
 	var night := Game.minute >= 22 * 60 or Game.minute < 6 * 60
 	var drop := NIGHT_DROP_DB if night else 0.0
-	music_player.volume_db = MUSIC_DB + drop
+	if _fade == null or not _fade.is_running():
+		music_player.volume_db = _target_music_db()
 	ambience_player.volume_db = AMBIENCE_DB + drop * 1.5
 
 
