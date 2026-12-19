@@ -1,0 +1,8 @@
+{
+  "painting": {"name": "Painting", "description": "Drawing, colour and the courage to show your canvases."},
+  "poetry": {"name": "Poetry", "description": "Verse, rhythm, and the derangement of the senses."},
+  "music": {"name": "Music", "description": "Song, voice and instrument, from barrel-organ ballads to rock."},
+  "prose": {"name": "Prose", "description": "Stories, novels and newspaper columns."},
+  "commerce": {"name": "Commerce", "description": "Haggling, buying low, and spotting talent before anyone else."},
+  "charm": {"name": "Charm", "description": "Conversation, friendship and getting invited back."}
+}
