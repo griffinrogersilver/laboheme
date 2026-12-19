@@ -71,3 +71,26 @@ with wandering, friendship, and talk that costs 15 minutes.
 **Compromises**
 - NPCs wander near their haunt; they have no daily schedules yet.
 - Friendship is a single number (−100…100) with no romance system.
+
+## Checkpoint 4 — Day 16 (plot engine and historical stories)
+
+**Built:** a quest engine with 14 condition types (counter deltas since the step began, skill,
+rank, money, reputation, friendship, era, best-work quality, flags, days, lodging, collection,
+and `any` for branching choices), step rewards, scripted dialogue overrides, and **story-only
+actions** that appear at a location only while their step is active. Seven historical
+storylines: Rimbaud, Verlaine, Monet, Van Gogh, Stein, Hemingway, Fitzgerald.
+
+**Decisions**
+- Stories follow documented events (the Vilains Bonshommes dinner and Carjat, Nadar's studio
+  and Leroy's "Impressionists" review, Père Tanguy and the Tambourin, Hadley's lost suitcase at
+  the Gare de Lyon, the Dingo Bar meeting, Fitzgerald's letter to Perkins). Sensitive events
+  (the 1873 Brussels shooting, Van Gogh's illness and death) are stated plainly in the epilogues
+  and never played as scenes.
+- Verlaine's story has a real choice (home with Mathilde, or the café with Rimbaud) using the
+  `any` condition; history notes he kept neither promise.
+
+**Compromises**
+- Era compression: Stein's, Hemingway's and Fitzgerald's stories span 1921–1926 but all live in
+  the "1925" era; Van Gogh's 1886–88 lives in "1887".
+- Endings are epilogue text cards rather than playable late-life chapters; the life sim simply
+  continues after an ending.
