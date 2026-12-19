@@ -181,8 +181,17 @@ static func rival_entries(e: Dictionary, era_id: String) -> Array:
 		for t in types:
 			fits = fits or e["accepts"].has(t)
 		if fits:
-			out.append({"id": id, "name": n.get("name", id), "score": 50.0 + Relationships.rivalry(id) * 0.25 + randf_range(-10.0, 10.0)})
+			out.append({"id": id, "name": n.get("name", id), "score": 50.0 + Relationships.rivalry(id) * 0.25 + fame_bonus(id) + randf_range(-10.0, 10.0)})
 	return out
+
+
+## Day 62: a rival's medals make them famous (+2 score per medal, up to +10).
+static func fame(id: String) -> int:
+	return int(Game.rival_fame.get(id, 0))
+
+
+static func fame_bonus(id: String) -> float:
+	return minf(10.0, fame(id) * 2.0)
 
 
 static func score(w: Dictionary) -> float:
@@ -235,6 +244,9 @@ static func _judge(id: String, entry: Dictionary) -> void:
 			body += "\n\nYour work deserved a medal, but %s's was judged better still, and the medal went to them." % top_rival["name"]
 			Game.rivalry[top_rival["id"]] = mini(100, Relationships.rivalry(top_rival["id"]) + 5)
 			Game.bump("rival_took_medal")
+			Game.rival_fame[top_rival["id"]] = fame(top_rival["id"]) + 1
+			if fame(top_rival["id"]) == 3:
+				Events.toast.emit("%s is the talk of Paris after a third medal." % top_rival["name"])
 		body += _rival_notes(rivals, s)
 		Game.log_event("Accepted at %s%s." % [e["name"], " (medal)" if medal else ""])
 		body += "\n\n" + Critics.review(w["type"], "medal" if medal else "accepted")

@@ -69,6 +69,7 @@ func _ready() -> void:
 	test_vernissage()
 	test_works_advice()
 	test_collection_market()
+	test_rival_fame()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1250,5 +1251,43 @@ func test_collection_market() -> void:
 	var j = JournalScript.new()
 	check(j._works().contains("paid"), "the journal shows what the collection cost")
 	j.free()
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 62: rivals who take medals become famous and harder to beat.
+func test_rival_fame() -> void:
+	Game.new_game("custom", {"name": "Contender", "career": "painter", "era": "1874"})
+	var e := Exhibitions.find("capucines_1874")
+	Game.rivalry = {"renoir": 100}
+	check(Exhibitions.fame("renoir") == 0 and Exhibitions.fame_bonus("renoir") == 0.0, "rivals start unknown")
+	seed(3)
+	for i in 80:
+		Game.works.clear()
+		Economy.create_work("painting", "painting", 30.0)
+		Game.works[-1]["quality"] = 62
+		Game.day = Exhibitions.next_judge_day(e) - 1
+		Exhibitions.enter("capucines_1874")
+		Game.day += 1
+		Game.critic_favor = {}
+		Exhibitions.judge_day()
+	check(Exhibitions.fame("renoir") == Game.count("rival_took_medal") and Exhibitions.fame("renoir") > 0, "each medal a rival takes adds to their fame")
+	check(Exhibitions.fame_bonus("renoir") <= 10.0, "fame's edge is capped")
+	Game.rival_fame["renoir"] = 3
+	seed(5)
+	var famous: float = Exhibitions.rival_entries(e, "1874")[0]["score"]
+	Game.rival_fame["renoir"] = 0
+	seed(5)
+	var unknown: float = Exhibitions.rival_entries(e, "1874")[0]["score"]
+	check(is_equal_approx(famous - unknown, 6.0), "fame makes a rival stronger")
+	var j = JournalScript.new()
+	Game.rival_fame["renoir"] = 2
+	Game.relationships["renoir"] = 10
+	check(j._people().contains("★★ famous"), "the journal marks famous rivals")
+	j.free()
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(Exhibitions.fame("renoir") == 2, "fame survives save and load")
 	Game.ui_lock = 0
 	Game.running = false
