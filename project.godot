@@ -35,6 +35,10 @@ window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/test_trigger/plugin.cfg")
+
 [gui]
 
 theme/default_font_size=10
@@ -44,7 +48,3 @@ theme/default_font_size=10
 textures/canvas_textures/default_texture_filter=0
 textures/vram_compression/import_s3tc_bptc=true
 environment/defaults/default_clear_color=Color(0.08, 0.07, 0.1, 1)
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/test_trigger/plugin.cfg")
