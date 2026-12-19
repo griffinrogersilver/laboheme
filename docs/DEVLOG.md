@@ -297,3 +297,31 @@ test captured 15 screens, including the furnished garret.
 - They have no reward. They're a record, not a goal list, by design.
 
 **Verified:** 1663/1663 tests in Godot 4.8 on the target machine.
+
+## Checkpoint 10 — Day 40 (v1.4 released: memoirs, exhibitions, commissions, guide)
+
+**Built**
+- *Day 37, exhibitions:* ten juried shows (two per era), judged every 14 days, with submissions
+  open for five days before. The jury score is quality + reputation/5 + rivalry ± 8. Medals come
+  25 points above the bar; accepted works sell 60% of the time at 1.5× value; refusals cost 1
+  reputation, and the work comes back.
+- *Day 38, commissions:* up to two open requests, a 30% chance each morning (70% from people you
+  know). The quality asked scales with your skill. Delivered at the café with your weakest
+  qualifying work. A missed deadline costs 5 friendship.
+- *Day 39, guide:* twelve tips on the shared condition engine (new `need_below` type), shown once
+  per life, at least two game hours apart; a settings toggle turns them off.
+- *Day 40:* 1721/1721 in Godot 4.8 on the target machine; smoke test clean (19 screens).
+
+**Decisions**
+- Commissions take your *weakest* qualifying work and exhibitions your *best*, so the two systems
+  pull in complementary directions instead of competing for the same canvas.
+- Sync and checkpoint bundles leave out the `backups` branch (bundles of bundles had pushed the
+  sync bundle to 30 MB, over the 25 MB transfer limit; it's now about 3 MB).
+
+**Compromises**
+- The balance simulator doesn't model commissions or exhibitions (both only add income).
+- Still no exported `.exe`; export templates have to be installed on the machine first.
+
+**Found by Godot on the target machine:** the no-jury Indépendants could refuse a work (score
+noise below 0), and show names were title-cased by `String.capitalize()`. Both fixed, both pinned
+by tests.
