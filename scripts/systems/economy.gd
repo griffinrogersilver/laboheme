@@ -80,6 +80,10 @@ static func upgrade_cost() -> float:
 ## rival artists of the era sell too, and demand recovers a little every day.
 const DEMAND_MIN := 0.5
 const DEMAND_MAX := 1.3
+## Day 35 retune: 0.15 recovery / 0.06 per sale held a one-sale-a-day painter at ~0.6 demand
+## and got them evicted; now one sale a day settles near 0.87, flooding still bites.
+const MARKET_RECOVERY := 0.3
+const SALE_HIT := 0.04
 const SKILL_TO_WORK := {"painting": "painting", "poetry": "poem", "music": "song", "prose": "manuscript"}
 
 
@@ -105,7 +109,7 @@ static func _shift_demand(work_type: String, delta: float) -> void:
 static func _market_day() -> void:
 	# Recovery toward normal.
 	for t in Game.market.keys():
-		Game.market[t] = demand(t) + (1.0 - demand(t)) * 0.15
+		Game.market[t] = demand(t) + (1.0 - demand(t)) * MARKET_RECOVERY
 	# Rival artists of this era sell their own work.
 	for n in Data.npcs_in_era(Game.era_id):
 		if not n.get("rival", false) or n.get("character", "") == Game.character_id or randf() > 0.25:
@@ -202,7 +206,7 @@ static func sell_work(index: int, loc_id: String) -> void:
 	var w: Dictionary = Game.works[index]
 	var price := sell_price(w, loc_id)
 	Game.works.remove_at(index)
-	_shift_demand(w["type"], -0.06)
+	_shift_demand(w["type"], -SALE_HIT)
 	Game.add_money(price, "for “%s”" % w["title"])
 	Game.reputation = minf(100.0, Game.reputation + 0.5 + w["quality"] / 40.0)
 	Game.bump("sell:" + w["type"])

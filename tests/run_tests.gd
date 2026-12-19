@@ -353,6 +353,7 @@ func test_weather() -> void:
 		Weather.roll_daily()
 		check(Data.weather["seasons"]["Winter"].has(Game.weather), "winter weather is a winter type (%s)" % Game.weather)
 	Game.day = 1
+	Game.money = 100.0  # fifty winter days of heating above emptied the purse
 	Game.weather = "rain"
 	var plein: Dictionary = {}
 	for a in Careers.actions_at("park"):
@@ -549,7 +550,7 @@ func test_market() -> void:
 	Game.new_game("custom", {"name": "Seller", "career": "painter", "era": "1874"})
 	var w1 := Economy.create_work("painting", "painting", 30.0)
 	var p1 := Economy.sell_price(w1, "gallery")
-	for i in 5:
+	for i in 8:
 		Economy.create_work("painting", "painting", 30.0)
 		Economy.sell_work(Game.works.size() - 1, "gallery")
 	check(Economy.demand("painting") < 0.8, "selling many paintings saturates the market")
