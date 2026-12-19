@@ -336,6 +336,14 @@ for cid, ch in characters.items():
     if cid != "custom" and not ch.get("coda", "").startswith("The real "):
         errors.append(f"character {cid}: needs a coda starting 'The real …'")
 
+# Day 77: How to play sections need a title and text, and only known {placeholders}.
+for h in (load("help.json") or []):
+    if not h.get("title") or not h.get("text"):
+        errors.append(f"help: section missing title or text: {h}")
+    for ph in re.findall(r"\{(\w+)\}", h.get("text", "")):
+        if ph not in ("move", "interact", "journal", "settings", "save", "load"):
+            errors.append(f"help '{h.get('title')}': unknown placeholder {{{ph}}}")
+
 # Every test_* function in run_tests.gd must be called from _ready (days 27-34 were missed until day 35).
 _src = open(os.path.join(ROOT, "..", "tests", "run_tests.gd"), encoding="utf-8").read()
 _uncalled = sorted(set(re.findall(r"^func (test_\w+)\(", _src, re.M)) - set(re.findall(r"^\t(test_\w+)\(\)", _src, re.M)))

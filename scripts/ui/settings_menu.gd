@@ -4,6 +4,7 @@ extends "res://scripts/ui/modal.gd"
 
 const Lives = preload("res://scripts/systems/lives.gd")
 const Keybinds = preload("res://scripts/systems/keybinds.gd")
+const Help = preload("res://scripts/systems/help.gd")
 const PATH := "user://settings.cfg"
 const BUSES := ["Music", "SFX", "Ambience"]
 
@@ -90,7 +91,11 @@ func open_menu() -> void:
 	body.add_child(_toggle("Fullscreen", "fullscreen"))
 	body.add_child(_toggle("Hints for new players", "hints"))
 	body.add_child(_toggle("Weather effects (rain, snow, fog)", "weather_fx"))
-	body.add_child(UiKit.button("Controls…", open_controls, 9))
+	var extra := HBoxContainer.new()
+	extra.add_theme_constant_override("separation", 6)
+	extra.add_child(UiKit.button("Controls…", open_controls, 9))
+	extra.add_child(UiKit.button("How to play", open_help, 9))
+	body.add_child(extra)
 	var row2 := HBoxContainer.new()
 	if Game.running:
 		row2.add_child(UiKit.button("Save game", func(): Game.save_game(), 8))
@@ -100,6 +105,26 @@ func open_menu() -> void:
 	body.add_child(row2)
 	body.add_child(UiKit.button("Resume", close_modal))
 	_focus_first()
+
+
+## Day 77: How to play, inside Settings.
+func open_help() -> void:
+	open_modal()
+	UiKit.clear(body)
+	body.add_child(UiKit.label("How to play", 12, UiKit.GOLD))
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(380, 230)
+	body.add_child(scroll)
+	var t := RichTextLabel.new()
+	t.bbcode_enabled = true
+	t.fit_content = true
+	t.custom_minimum_size = Vector2(370, 0)
+	t.add_theme_font_size_override("normal_font_size", 8)
+	t.add_theme_font_size_override("bold_font_size", 9)
+	t.text = Help.text()
+	scroll.add_child(t)
+	body.add_child(UiKit.button("Back", open_menu, 8))
+	_focus_first.call_deferred()
 
 
 ## Day 67: the controls page. Press a button, then the new key (Esc cancels).

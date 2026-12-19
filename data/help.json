@@ -1,0 +1,10 @@
+[
+  {"title": "Living", "text": "Walk the quarter with {move}, step through doors and talk with {interact}. Keep an eye on the five needs in the corner: eat, sleep, see people, and feed your inspiration. Rent falls due every seventh day; the journal ({journal}) shows when."},
+  {"title": "Working", "text": "Each career makes or sells something: paintings, poems, songs, stories, goods, or other people's art. Work at the right place, sell where buyers pay best (the journal's Works tab says where), and climb ten ranks. Selling the same thing too often lowers its price for a while."},
+  {"title": "Stories", "text": "Every historical character has their own story, and there's one more that belongs to no history at all. The journal's Stories tab says what each step asks of you. Some steps make you choose, and the choice stays made."},
+  {"title": "Exhibitions and critics", "text": "Each era has juried shows judged once a season. Submit your best work in the five days before; a medal brings prize money and fame. Critics review every verdict, remember you, and now and then a refusal turns into a scandal that sells. Rivals enter too."},
+  {"title": "People", "text": "Friendship, romance and rivalry grow by talking, helping and arguing. People ask for commissions; from rank 7 you can teach an apprentice. A rival sharpens your work, but can take your medal."},
+  {"title": "Paris through the clock", "text": "Once the café clock is open to you, it leads to other Parises: 1872, 1874, 1887, 1925 and 1971. Your work and money come along; prices, climate and company change."},
+  {"title": "Endings", "text": "Your memoirs fill up as you live, and open with your life so far. When you're ready, Retire in Settings closes the life with an epilogue, and the title screen keeps it among your past lives."},
+  {"title": "Settings", "text": "{settings} opens Settings: volumes, speed, large text, fullscreen, hints, weather effects, and Controls, where you can change keys and gamepad buttons. {save} saves and {load} loads."}
+]
