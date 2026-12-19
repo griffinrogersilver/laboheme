@@ -45,6 +45,25 @@ static func retire() -> Dictionary:
 	return entry
 
 
+## Day 54: past lives narrowed by career and/or era ("" means any).
+static func filtered(career: String = "", era: String = "") -> Array:
+	var out := []
+	for e in all():
+		if (career == "" or e.get("career", "") == career) and (era == "" or e.get("era", "") == era):
+			out.append(e)
+	return out
+
+
+## The distinct values of one field across past lives, in first-seen order (for filter buttons).
+static func values_of(field: String) -> Array:
+	var out := []
+	for e in all():
+		var v: String = String(e.get(field, ""))
+		if v != "" and not out.has(v):
+			out.append(v)
+	return out
+
+
 ## Title-screen text for one past life.
 static func summary(e: Dictionary) -> String:
 	var days := int(e.get("days", 0))
