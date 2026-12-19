@@ -14,6 +14,7 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 26–30](days-26-30.md) | 26-30 | v1.2: threaded music, seasons and weather, romance and rivalry, custom storyline | 7 |
 | [Days 31–35](days-31-35.md) | 31-35 | v1.3: era climate, living market, story choices, settings and gamepad, export presets | 10 |
 | [Days 36–40](days-36-40.md) | 36-40 | v1.4: memoirs, exhibitions, commissions, first-day guide | 8 |
+| [Days 41–45](days-41-45.md) | 41-45 | v1.5: market-aware simulator, critics, biography, apprentices | 7 |
 
 ## Long-lived branches
 
@@ -28,4 +29,5 @@ Each report covers five planned development days: what was done, the decisions m
 | `release/v1.2.0` | the 1.2 release |
 | `release/v1.3.0` | the 1.3 release |
 | `release/v1.4.0` | the 1.4 release |
+| `release/v1.5.0` | the 1.5 release |
 | `backups` | git bundles of every checkpoint (these include the tags) |
