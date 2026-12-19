@@ -236,5 +236,6 @@ never played for spectacle. Dialogue is invented and clearly game fiction.
 |---|---|---|---|
 | 71 | Gamepad button rebinding | 2 | `feature/pad-rebind` |
 | **72** | Controls screenshot with the gamepad section — **CHECKPOINT 18** | 1 | `docs` |
-| 73–74 | Open | — | — |
+| 73 | Balance simulator models a keen rivalry (no retune needed) | 1 | `balance/sim-rivals` |
+| 74 | "Life in numbers" in the journal's Life tab | 1 | `feature/life-numbers`, `fix/numbers-plural` |
 | 75 | Tests, report 71–75, release v2.1 | 2 | `docs` |

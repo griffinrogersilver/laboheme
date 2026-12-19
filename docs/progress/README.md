@@ -20,6 +20,7 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 56–60](days-56-60.md) | 56-60 | v1.8: rivals at the shows, vernissages, works advice, collection market | 5 |
 | [Days 61–65](days-61-65.md) | 61-65 | v1.9: collection-market fix, famous rivals, Upcoming dates | 4 |
 | [Days 66–70](days-66-70.md) | 66-70 | v2.0: historical codas, key rebinding, weather-effects toggle | 6 |
+| [Days 71–75](days-71-75.md) | 71-75 | v2.1: gamepad rebinding, rivals in the simulator, life in numbers | 4 |
 
 ## Long-lived branches
 
@@ -40,4 +41,5 @@ Each report covers five planned development days: what was done, the decisions m
 | `release/v1.8.0` | the 1.8 release |
 | `release/v1.9.0` | the 1.9 release |
 | `release/v2.0.0` | the 2.0 release |
+| `release/v2.1.0` | the 2.1 release |
 | `backups` | git bundles of every checkpoint (these include the tags) |

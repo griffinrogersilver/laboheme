@@ -78,6 +78,7 @@ func _ready() -> void:
 	test_keybinds()
 	test_fx_toggle()
 	test_pad_rebind()
+	test_life_numbers()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1417,3 +1418,20 @@ func test_pad_rebind() -> void:
 	Keybinds.pad_from_dict(d)
 	check(Keybinds.pad_label("journal") == "X", "saved buttons load back")
 	Keybinds.reset_pad()
+
+
+## Day 74: the Life tab ends with lifetime totals.
+func test_life_numbers() -> void:
+	Game.new_game("custom", {"name": "Counter", "career": "painter", "era": "1872"})
+	check(JournalScript.life_in_numbers().contains("Nothing yet"), "a new life has no numbers")
+	Game.bump("create_any", 5)
+	Game.bump("sell_any", 3)
+	Game.bump("exhibit_medal")
+	var t := JournalScript.life_in_numbers()
+	check(t.contains("5 works made · 3 works sold") and t.contains("1 medal") and not t.contains("1 medals"), "totals appear, singular where it should be (%s)" % t)
+	check(not t.contains("commissions"), "empty totals are left out")
+	var j = JournalScript.new()
+	check(j._life().contains("Life in numbers"), "the Life tab shows them")
+	j.free()
+	Game.ui_lock = 0
+	Game.running = false

@@ -110,7 +110,27 @@ func _life() -> String:
 		s += "\n\nNovel in progress: %d/8 chapters" % Game.chapters.size()
 	if Game.career_id == "vendor":
 		s += "\n\nStock: %d crates" % Game.stock
+	s += "\n\n" + life_in_numbers()
 	return s
+
+
+## Day 74: lifetime totals, only the lines that have something in them.
+static func life_in_numbers() -> String:
+	var rows := [
+		["work made", "works made", Game.count("create_any")], ["work sold", "works sold", Game.count("sell_any")],
+		["franc earned", "francs earned", Game.count("earned")], ["masterwork", "masterworks", Game.count("masterwork")],
+		["exhibition entered", "exhibitions entered", Game.count("exhibit_enter") + Game.count("loan")],
+		["acceptance by a jury", "acceptances by a jury", Game.count("exhibit_accepted")], ["medal", "medals", Game.count("exhibit_medal")],
+		["rival outshone", "rivals outshone", Game.count("beat_rival")], ["commission delivered", "commissions delivered", Game.count("commission_done")],
+		["apprentice graduated", "apprentices graduated", Game.count("apprentice_graduated")], ["trip through the clock", "trips through the clock", Game.count("travel")],
+		["memoir page", "memoir pages", Game.memoirs.size()],
+	]
+	var parts := PackedStringArray()
+	for r in rows:
+		var n := int(r[2])
+		if n > 0:
+			parts.append("%d %s" % [n, r[0] if n == 1 else r[1]])
+	return "[b]Life in numbers[/b]  day %d\n%s" % [Game.day, " · ".join(parts) if not parts.is_empty() else "Nothing yet: every life starts somewhere."]
 
 
 func _stories() -> String:
