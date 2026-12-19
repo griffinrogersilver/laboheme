@@ -1,3 +1,202 @@
 # Bohemian Paris
 
-See docs/PLAN.md. Full README arrives at checkpoint 5.
+*A pixel-art life sim of bohemian Paris, 1872 – 1971.* Built with **Godot 4.8** and GDScript.
+
+![The quarter in 1887 Montmartre](docs/screenshots/10_era_1887.png)
+
+You live as a poet, painter, bard (who becomes a musician), writer, vendor or patron of the arts.
+You eat, sleep, pay rent, make friends, create works of art, sell them, rise through ten career
+ranks and step through a mysterious café clock between five eras of Paris. Play as **Arthur
+Rimbaud, Paul Verlaine, Claude Monet, Vincent van Gogh, Gertrude Stein, Ernest Hemingway or
+F. Scott Fitzgerald**, each with a storyline drawn from their documented lives. You can also play
+**your own invented bohemian**. **Jim Morrison** appears as a guest in 1971 and becomes playable
+once you befriend him. The game also has its own non-historical main plot, **The Lost Hours**.
+
+| | |
+|---|---|
+| ![Character select](docs/screenshots/02_characters.png) | ![Story card](docs/screenshots/04_story_card.png) |
+| ![Café menu](docs/screenshots/06_cafe_menu.png) | ![Journal](docs/screenshots/09_journal_stories.png) |
+| ![1925](docs/screenshots/10_era_1925.png) | ![The clock](docs/screenshots/14_era_clock.png) |
+
+---
+
+## Quick start (Windows)
+
+| What | How |
+|---|---|
+| **Play** | double-click `tools/play.bat` (uses `C:\Tools\godot\godot.exe`; set `GODOT` to use another copy) |
+| **Open in Godot editor** | `tools/open_editor.bat`, or Godot Project Manager → Import → `project.godot` |
+| **Open in VS Code (own window)** | `tools/open_vscode.bat` (`code --new-window`). Recommended extension: *godot-tools* |
+| **Run the tests** | `tools/run_tests.bat` → writes `test_output.txt`; or open `tests/test_runner.tscn` and press F6 |
+| **Visual smoke test** | open `tests/visual_smoke.tscn`, press F6 → screenshots of every screen in `screenshots/` |
+| **Validate data without Godot** | `python3 tests/validate_data.py` |
+
+Godot copies found on this machine: `C:\Tools\godot\godot.exe` (used by the launchers) and
+`Downloads\Godot_v4.8-stable_windows_arm64.exe\` (a *folder* with that name containing the editor).
+
+### Controls
+
+`WASD`/arrows move · `E`/`Space` enter a door or talk · `J`/`Tab` journal · `1` `2` `3` game speed ·
+`P` pause · `F5` save · `F9` load · `Esc` close a menu.
+
+---
+
+## What's in the game
+
+### Life simulation
+- **Needs** (0–100): hunger, energy, social, inspiration, health. They decay hour by hour; your
+  **mood** (their average) scales the quality of everything you create.
+- **Time:** 1 real second = 2 game minutes at speed 1. Stay up past 02:00 and you pass out. Neglect
+  your health and you wake up in the Hôtel-Dieu, two days and a quarter of your money later.
+- **Lodging:** weekly rent; miss it twice and the concierge evicts you (sleep on a park bench).
+  Upgrade from garret → two-room flat → studio apartment for better sleep and higher rent.
+- **People:** 36 NPCs (27 historical) wander near their haunts. Talking builds friendship
+  (stranger → acquaintance → friend → close friend → kindred spirit).
+- **22 random daily events**, many tied to an era (scars of the Commune, Japanese prints at
+  Bing's, jazz until dawn, the demolition of Les Halles).
+
+### Careers (10 ranks each)
+| Career | How you earn | Notes |
+|---|---|---|
+| **Painter** | paint canvases (studio) or *en plein air* (park, Seine); sell at galleries (100%) or the market (55%) | plein-air bonus in 1874 & 1887; café portraits from rank 3, teaching from rank 6 |
+| **Poet** | write verses anywhere; recite in cafés for tips; sell to reviews | criticism from rank 3; salon improvisation from rank 5 |
+| **Bard → Musician** | compose, busk, perform at the cabaret | becomes **Musician** at rank 5, or at once in 1925/1971 (×1.4 earnings) |
+| **Writer** | newspaper columns; 8-chapter novels; magazine stories (rank 3+) | sell manuscripts at the bookshop/publisher |
+| **Vendor** | buy stock wholesale, run a stall; buy canvases from hungry artists and resell | hidden value revealed at sale; commerce skill matters |
+| **Patron of the Arts** | daily allowance; collection appreciates | host salons, commission portraits, fund artists |
+
+Six skills (painting, poetry, music, prose, commerce, charm) level 1–10 on a curve:
+L2 = 30 XP … L10 = 1003 XP. Reputation (0–100) raises prices and opens doors.
+
+### Five eras
+| Era | Feel | Example places |
+|---|---|---|
+| **1872 Les Poètes Maudits** | after the Commune | Café du Rat Mort, Lemerre's bookshop, Nina de Villard's salon |
+| **1874 L'Impression** | the first Impressionist show | Café Guerbois, Nadar's studio, Folies Bergère |
+| **1887 Montmartre** | windmills and cabarets | Café du Tambourin, Atelier Cormon, Le Chat Noir |
+| **1925 Les Années Folles** | jazz and expatriates | Le Dôme, 27 rue de Fleurus, Shakespeare and Company |
+| **1971 Le Marais** | long hair and rock | Café de Flore, Rock'n'Roll Circus, Marché des Enfants Rouges |
+
+Each era changes the palette, names, prices (×1 → ×6), inhabitants and events.
+
+### Stories
+| Story | Who | Steps |
+|---|---|---|
+| **The Lost Hours** *(original, non-historical)* | everyone | 8 — Ondine, the café that exists in every era, and Monsieur Tic-Tac who steals the hours art is made of. Ends in a choice. |
+| A Season in Paris | Rimbaud | 6 — Verlaine's invitation, *Le Bateau ivre*, the Zutistes, the Carjat incident, *Voyelles* |
+| Songs Without Words | Verlaine | 5 — including a real choice: Mathilde or Rimbaud |
+| Impression, Sunrise | Monet | 5 — Nadar's studio, Leroy's review, debts in Argenteuil |
+| Colour in Montmartre | Van Gogh | 7 — Theo, Cormon, Père Tanguy, the Tambourin, the Petit Boulevard |
+| Saturdays at Rue de Fleurus | Stein | 6 — salons, Hemingway, a lost generation, the *Autobiography* |
+| A Moveable Feast | Hemingway | 6 — Sylvia Beach, Stein, the lost suitcase, the Dingo Bar, *The Sun Also Rises* |
+| After Gatsby | Fitzgerald | 6 — the reviews, the *Post*, Zelda, the letter to Perkins |
+| The Poet on Sabbatical *(guest)* | everyone, in 1971 | 4 — meet Jim Morrison; unlocks him as playable |
+| Paris Notebooks | Morrison (unlocked) | 4 |
+
+Story steps add **story-only actions** to locations, script NPC dialogue, and end with an epilogue
+that follows the historical record. Sensitive events are stated plainly in epilogues and never staged.
+
+---
+
+## Project layout
+
+```
+project.godot            Godot 4.8 project (640×360, pixel-perfect, canvas_items stretch)
+scenes/main.tscn         the only gameplay scene; everything else is built in code
+scripts/autoload/        Events (signal bus), Data (JSON loader), Pixel (art generator), Game (state)
+scripts/systems/         time, needs, economy, leveling, careers, plots, random events, save/load
+scripts/world/           world map, player, NPCs
+scripts/ui/              HUD, action menu, dialogue, story cards, journal, era clock, title screen
+data/                    ALL content as JSON: eras, locations, careers/, characters, npcs, events, plots/
+tests/                   run_tests.gd (293 checks), visual_smoke.gd, validate_data.py
+tools/                   Windows launchers, GitHub publisher, checkpoint re-creator
+docs/                    PLAN.md (day-by-day plan), DEVLOG.md (decisions & compromises), screenshots
+```
+
+No binary art assets: every tile and sprite is drawn at runtime from palette strings in
+`scripts/autoload/pixel.gd`. To add content, edit JSON — e.g. a new plot is a file in
+`data/plots/` plus a line in `data/manifest.json`.
+
+## How it was built
+
+- **Plan first:** [`docs/PLAN.md`](docs/PLAN.md) — 20 development days with hour estimates (~102 h),
+  architecture, branch map and the checkpoint protocol.
+- **One branch per system or story** (`feature/*`, `career/*`, `plot/*`, `fix/*`, `docs`), each merged
+  into `develop` with `--no-ff` so history shows every sub-project; `main` receives checkpoints only.
+- **Every 4 days a checkpoint:** tag `checkpoint/day-NN`, a [`DEVLOG`](docs/DEVLOG.md) entry with
+  decisions and compromises, and a `git bundle` backup in `C:\dev\bohemian-paris-backups\`.
+  Recovery point objective: exactly 4 development days.
+- **Verified in Godot 4.8 on this machine:** the headless suite passes (293/293), and the visual smoke
+  test drove every screen and captured the screenshots above.
+
+### GitHub
+The build ran with no GitHub account linked, so the repository exists locally in
+`C:\dev\bohemian-paris` with its full history, and as bundles. To publish it as a new, isolated,
+private repository with every branch and tag:
+
+```bash
+gh auth login               # once
+tools/publish_to_github.sh  # creates <you>/bohemian-paris (private) and pushes all branches + tags
+```
+
+## Historical note
+Historical figures are portrayed from well-documented events. Dialogue is invented, apart from
+short public-domain quotations (Rimbaud's 1871 letters, Verlaine, Stein's 1913 "rose", Leroy's 1874
+review). This is a game, not a biography: eras are compressed (Stein's, Hemingway's and Fitzgerald's
+early-1920s Paris lives in "1925").
+
+---
+
+## Recreate every 4-day checkpoint
+
+This script rebuilds the project exactly as it stood at the end of **day 4, 8, 12, 16 and 20**.
+Each checkpoint goes in its own folder, and a full clone keeps every branch. Run it from Git Bash,
+WSL or any shell with git. The source can be GitHub or a backup bundle:
+
+```bash
+# from GitHub (after publishing):
+bash tools/recreate_checkpoints.sh https://github.com/<you>/bohemian-paris.git recreated
+# or entirely offline, from the latest backup bundle:
+bash tools/recreate_checkpoints.sh C:/dev/bohemian-paris-backups/bohemian-paris-day-20.bundle recreated
+# or restore only up to an earlier checkpoint, from its own bundle:
+bash tools/recreate_checkpoints.sh C:/dev/bohemian-paris-backups/bohemian-paris-day-12.bundle recreated-12
+```
+
+`tools/recreate_checkpoints.sh`:
+
+```bash
+#!/usr/bin/env bash
+# Recreates every 4-day checkpoint of Bohemian Paris as its own folder.
+#
+# Usage:
+#   tools/recreate_checkpoints.sh [SOURCE] [OUT_DIR]
+#     SOURCE   a git URL (e.g. https://github.com/<you>/bohemian-paris.git)
+#              or a git bundle (e.g. C:/dev/bohemian-paris-backups/bohemian-paris-day-20.bundle)
+#              default: the GitHub remote "origin" of the current clone
+#     OUT_DIR  where to put the checkpoints (default: ./recreated)
+#
+# Result: OUT_DIR/day-04, day-08, day-12, day-16, day-20 — each a full checkout of the
+# matching tag, plus OUT_DIR/repo (a complete clone with every branch and tag).
+# The recovery point objective is 4 days: no checkpoint is more than 4 development days
+# from the next, and each bundle in bohemian-paris-backups restores everything up to it.
+set -euo pipefail
+SRC="${1:-$(git remote get-url origin 2>/dev/null || echo ../bohemian-paris-backups/bohemian-paris-day-20.bundle)}"
+OUT="${2:-recreated}"
+mkdir -p "$OUT"
+if [ ! -d "$OUT/repo/.git" ]; then
+  git clone --quiet "$SRC" "$OUT/repo"
+fi
+cd "$OUT/repo"
+git fetch --quiet origin '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*'
+for b in $(git branch -r | grep -v HEAD | sed 's#origin/##'); do
+  git show-ref -q --verify "refs/heads/$b" || git branch -q --track "$b" "origin/$b"
+done
+for tag in $(git tag -l 'checkpoint/day-*' | sort); do
+  day="${tag#checkpoint/}"
+  if [ ! -d "../$day" ]; then
+    git worktree add --quiet --detach "../$day" "$tag"
+  fi
+  echo "recreated $tag -> $OUT/$day ($(git log -1 --format='%h %s' "$tag"))"
+done
+echo "Branches: $(git branch | wc -l)   Tags: $(git tag | wc -l)"
+```
