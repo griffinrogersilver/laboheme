@@ -1,0 +1,195 @@
+extends Node
+## Headless test suite. Run from the project folder:
+##   godot --headless --path . res://tests/test_runner.tscn
+## Exits with code 0 when everything passes, 1 otherwise.
+
+const Leveling = preload("res://scripts/systems/leveling.gd")
+const Careers = preload("res://scripts/systems/careers.gd")
+const Economy = preload("res://scripts/systems/economy.gd")
+const Plots = preload("res://scripts/systems/plots.gd")
+const SaveLoad = preload("res://scripts/systems/save_load.gd")
+
+var passed := 0
+var failed := 0
+
+
+func _ready() -> void:
+	print("=== Bohemian Paris test suite ===")
+	test_data_loaded()
+	test_leveling_curve()
+	test_every_character_starts()
+	test_needs_and_time()
+	test_every_career_action()
+	test_economy_sell_and_rent()
+	test_plot_engine()
+	test_lost_hours_complete()
+	test_travel_and_bard_evolution()
+	test_save_roundtrip()
+	print("=== %d passed, %d failed ===" % [passed, failed])
+	get_tree().quit(1 if failed > 0 else 0)
+
+
+func check(cond: bool, label: String) -> void:
+	if cond:
+		passed += 1
+	else:
+		failed += 1
+		push_error("FAIL: " + label)
+		print("FAIL: " + label)
+
+
+func test_data_loaded() -> void:
+	check(Data.load_errors.is_empty(), "data loads without errors " + str(Data.load_errors))
+	check(Data.eras.size() == 5, "five eras")
+	check(Data.careers.size() == 6, "six careers")
+	check(Data.plots.size() >= 10, "ten plots")
+	check(Data.npcs_in_era("1925").size() > 5, "1925 has NPCs")
+
+
+func test_leveling_curve() -> void:
+	check(Leveling.level_for_xp(0) == 1, "xp 0 is level 1")
+	check(Leveling.level_for_xp(Leveling.xp_for_level(5)) == 5, "threshold lands on level 5")
+	check(Leveling.level_for_xp(999999) == 10, "level caps at 10")
+	for l in range(1, 10):
+		check(Leveling.xp_for_level(l + 1) > Leveling.xp_for_level(l), "curve increases at %d" % l)
+
+
+func test_every_character_starts() -> void:
+	for id in Data.character_order:
+		Game.new_game(id, {"name": "Test", "career": "poet", "era": "1872"} if id == "custom" else {})
+		check(Game.running, "%s starts running" % id)
+		check(Data.careers.has(Game.career_id), "%s has a valid career" % id)
+		check(Data.eras.has(Game.era_id), "%s has a valid era" % id)
+		check(not Game.plot_state.is_empty(), "%s has active plots" % id)
+		var own := false
+		for pid in Game.plot_state:
+			if Data.plots[pid].get("character", "") == id:
+				own = true
+		check(own or id == "custom", "%s has their own story" % id)
+	Game.ui_lock = 0
+
+
+func test_needs_and_time() -> void:
+	Game.new_game("rimbaud")
+	var hunger_before: float = Game.needs["hunger"]
+	Game.advance_time(120)
+	check(Game.needs["hunger"] < hunger_before, "hunger decays over time")
+	check(Game.minute == 10 * 60, "clock advanced two hours")
+	var day_before := Game.day
+	Game.advance_time(24 * 60)
+	check(Game.day >= day_before + 1, "day rolls over")
+	for k in Game.NEED_KEYS:
+		check(Game.needs[k] >= 0.0 and Game.needs[k] <= 100.0, "need %s stays in range" % k)
+
+
+func test_every_career_action() -> void:
+	for cid in Data.career_order:
+		Game.new_game("custom", {"name": "Tester", "career": cid, "era": "1874"})
+		Game.money = 5000.0
+		Game.career_rank = 10
+		Game.stock = 20
+		for i in 8:
+			Game.chapters.append(50.0)
+		for loc in Data.location_order:
+			for a in Careers.actions_at(loc):
+				if a.get("special", "") in ["travel", "sleep", "sleep_rough"]:
+					continue
+				for k in Game.NEED_KEYS:
+					Game.needs[k] = 90.0
+				Game.minute = 9 * 60
+				var before_xp := Game.count("action:" + a["id"])
+				Game.do_action(a)
+				var blocked := Careers.action_blocker(a) != "" and Game.count("action:" + a["id"]) == before_xp
+				check(Game.count("action:" + a["id"]) > before_xp or blocked, "%s can perform %s at %s" % [cid, a["id"], loc])
+	Game.ui_lock = 0
+
+
+func test_economy_sell_and_rent() -> void:
+	Game.new_game("custom", {"name": "Seller", "career": "painter", "era": "1872"})
+	var w := Economy.create_work("painting", "painting", 30.0)
+	check(Game.works.size() == 1, "work created")
+	check(w["quality"] >= 1 and w["quality"] <= 100, "quality in range")
+	var money_before := Game.money
+	var idx: int = Economy.sellable_here("gallery")[0]
+	Economy.sell_work(idx, "gallery")
+	check(Game.works.is_empty(), "work sold")
+	check(Game.money > money_before, "selling earns money")
+	Game.money = 0.0
+	Game.home_level = 1
+	Game.rent_arrears = 1
+	Game.day = 7
+	Economy.daily_upkeep()
+	Game.day = 8
+	Economy.daily_upkeep()
+	check(Game.home_level == 0, "two missed rents evict")
+
+
+func test_plot_engine() -> void:
+	Game.new_game("rimbaud")
+	var step := Plots.current_step("rimbaud")
+	check(step.get("id", "") == "arrive", "rimbaud starts at arrival")
+	Game.talk_to("verlaine")
+	check(Plots.current_step("rimbaud").get("id", "") == "boat", "talking to Verlaine advances the story")
+	var acts := Careers.actions_at("cafe")
+	var found := false
+	for a in acts:
+		if a["id"] == "rb_bateau":
+			found = true
+			Game.do_action(a)
+	check(found, "story action appears at the café")
+	check(Plots.current_step("rimbaud").get("id", "") == "zutistes", "story action advances the story")
+	Game.ui_lock = 0
+
+
+func test_lost_hours_complete() -> void:
+	Game.new_game("custom", {"name": "Walker", "career": "painter", "era": "1887"})
+	var steps: Array = Data.plots["lost_hours"]["steps"]
+	# Force each step's conditions by satisfying counters directly.
+	for i in steps.size():
+		var st: Dictionary = Game.plot_state["lost_hours"]
+		var step: Dictionary = steps[int(st["step"])]
+		for c in step.get("conditions", []):
+			_force(c)
+		Plots.check()
+	check(Game.plot_state["lost_hours"].get("done", false), "Lost Hours can be completed")
+	check(Game.has_flag("clock_unlocked"), "clock unlocked by the story")
+	Game.ui_lock = 0
+
+
+func _force(c: Dictionary) -> void:
+	match c.get("type", ""):
+		"counter":
+			Game.bump(c["key"], int(c.get("delta", 1)))
+		"rel":
+			Game.relationships[c["npc"]] = int(c["value"])
+		"rep":
+			Game.reputation = float(c["value"])
+		"any":
+			_force(c["of"][0])
+		"flag":
+			Game.set_flag(c["flag"])
+
+
+func test_travel_and_bard_evolution() -> void:
+	Game.new_game("custom", {"name": "Singer", "career": "bard", "era": "1872"})
+	check(Careers.display_name() == "Bard", "bard in 1872")
+	Game.travel_to_era("1925")
+	check(Game.era_id == "1925", "travel changes era")
+	check(Careers.display_name() == "Musician", "bard becomes musician in 1925")
+	Game.ui_lock = 0
+
+
+func test_save_roundtrip() -> void:
+	Game.new_game("monet")
+	Game.money = 123.0
+	Game.bump("test_counter", 7)
+	var d := SaveLoad.to_dict()
+	var text := JSON.stringify(d)
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(text))
+	check(Game.character_id == "monet", "save restores character")
+	check(is_equal_approx(Game.money, 123.0), "save restores money")
+	check(Game.count("test_counter") == 7, "save restores counters")
+	check(not Plots.current_step("monet").is_empty(), "save restores plot state")
+	Game.ui_lock = 0
+	Game.running = false

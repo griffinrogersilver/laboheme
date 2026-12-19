@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Static validator for data/*.json — runs without Godot.
+
+Checks JSON syntax and every cross-reference: careers, eras, NPC haunts, plot
+conditions (npcs, skills, action ids, condition types), and story actions.
+Usage: python3 tests/validate_data.py   (exit code 1 on any error)
+"""
+import json, os, sys
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+errors = []
+
+def load(rel):
+    try:
+        with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+            return json.load(f)
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"{rel}: {e}")
+        return None
+
+manifest = load("manifest.json") or {}
+eras = {e["id"]: e for e in (load("eras.json") or [])}
+skills = load("skills.json") or {}
+locations = {l["id"]: l for l in (load("locations.json") or [])}
+careers = {c: load(f"careers/{c}.json") for c in manifest.get("careers", [])}
+characters = {c["id"]: c for c in (load("characters.json") or [])}
+npcs = {n["id"]: n for n in (load("npcs.json") or [])}
+events = load("events.json") or []
+plots = {p: load(f"plots/{p}.json") for p in manifest.get("plots", [])}
+
+LOC_SLOTS = {"home", "cafe", "studio", "salon", "gallery", "bookshop", "market", "cabaret", "horloge", "park", "quay"}
+NEEDS = {"hunger", "energy", "social", "inspiration", "health"}
+SPECIALS = {"", "sleep", "nap", "sleep_rough", "upgrade_home", "buy_stock", "run_stall", "buy_cheap_art",
+            "commission", "host_salon", "fund_artist", "write_chapter", "finish_novel", "travel"}
+COND_TYPES = {"counter", "total", "skill", "rank", "money", "rep", "rel", "era", "best", "flag", "days", "home", "collection", "any"}
+WORK_TYPES = {"painting", "poem", "song", "manuscript", "story"}
+
+action_ids = set()
+
+def check_action(a, where):
+    action_ids.add(a.get("id"))
+    if "id" not in a or "label" not in a:
+        errors.append(f"{where}: action missing id/label: {a}")
+    locs = [a["location"]] if "location" in a else a.get("locations", [])
+    for l in locs:
+        if l not in LOC_SLOTS:
+            errors.append(f"{where}/{a.get('id')}: unknown location {l}")
+    if a.get("special", "") not in SPECIALS:
+        errors.append(f"{where}/{a.get('id')}: unknown special {a.get('special')}")
+    for k in a.get("needs", {}):
+        if k not in NEEDS:
+            errors.append(f"{where}/{a.get('id')}: unknown need {k}")
+    for k in a.get("xp", {}):
+        if k not in skills:
+            errors.append(f"{where}/{a.get('id')}: unknown skill {k}")
+    p = a.get("produce")
+    if p and p.get("type") not in WORK_TYPES:
+        errors.append(f"{where}/{a.get('id')}: unknown work type {p.get('type')}")
+    for e in a.get("requires", {}).get("eras", []):
+        if e not in eras:
+            errors.append(f"{where}/{a.get('id')}: unknown era {e}")
+
+for e in eras.values():
+    for k in e.get("location_names", {}):
+        if k not in LOC_SLOTS:
+            errors.append(f"era {e['id']}: unknown location name key {k}")
+for l in locations.values():
+    for a in l.get("actions", []):
+        check_action(a, f"location {l['id']}")
+for cid, c in careers.items():
+    if not c:
+        continue
+    if len(c.get("ranks", [])) != 10:
+        errors.append(f"career {cid}: expected 10 ranks")
+    if c.get("skill") not in skills:
+        errors.append(f"career {cid}: unknown skill")
+    for a in c.get("actions", []):
+        check_action(a, f"career {cid}")
+for p in plots.values():
+    if not p:
+        continue
+    for s in p.get("steps", []):
+        for a in s.get("actions", []):
+            check_action(a, f"plot {p['id']}")
+
+for ch in characters.values():
+    if ch.get("career") not in careers:
+        errors.append(f"character {ch['id']}: unknown career {ch.get('career')}")
+    if ch.get("era") not in eras:
+        errors.append(f"character {ch['id']}: unknown era {ch.get('era')}")
+    for s in ch.get("skills", {}):
+        if s not in skills:
+            errors.append(f"character {ch['id']}: unknown skill {s}")
+for n in npcs.values():
+    if n.get("haunt") not in LOC_SLOTS:
+        errors.append(f"npc {n['id']}: unknown haunt {n.get('haunt')}")
+    for e in n.get("eras", []):
+        if e != "all" and e not in eras:
+            errors.append(f"npc {n['id']}: unknown era {e}")
+    if "character" in n and n["character"] not in characters:
+        errors.append(f"npc {n['id']}: unknown character {n['character']}")
+for ev in events:
+    for e in ev.get("eras", []):
+        if e != "all" and e not in eras:
+            errors.append(f"event {ev['id']}: unknown era {e}")
+    for c in ev.get("careers", []):
+        if c not in careers:
+            errors.append(f"event {ev['id']}: unknown career {c}")
+
+def check_cond(c, where):
+    t = c.get("type")
+    if t not in COND_TYPES:
+        errors.append(f"{where}: unknown condition type {t}")
+        return
+    if t == "any":
+        for sub in c.get("of", []):
+            check_cond(sub, where)
+    if t in ("counter", "total"):
+        key = c.get("key", "")
+        kind, _, arg = key.partition(":")
+        if kind == "talk" and arg not in npcs:
+            errors.append(f"{where}: talk counter for unknown npc {arg}")
+        if kind == "action" and arg not in action_ids:
+            errors.append(f"{where}: unknown action id {arg}")
+        if kind in ("create", "sell") and arg not in WORK_TYPES and arg != "collection":
+            errors.append(f"{where}: unknown work type {arg}")
+        if kind == "visit" and arg not in LOC_SLOTS:
+            errors.append(f"{where}: unknown location {arg}")
+    if t == "rel" and c.get("npc") not in npcs:
+        errors.append(f"{where}: rel with unknown npc {c.get('npc')}")
+    if t == "skill" and c.get("skill") not in skills:
+        errors.append(f"{where}: unknown skill {c.get('skill')}")
+    if t == "era" and c.get("era") not in eras:
+        errors.append(f"{where}: unknown era {c.get('era')}")
+    if t == "best" and c.get("work") not in WORK_TYPES:
+        errors.append(f"{where}: unknown work type {c.get('work')}")
+
+for p in plots.values():
+    if not p:
+        continue
+    who = p.get("character", "any")
+    if who != "any" and who not in characters:
+        errors.append(f"plot {p['id']}: unknown character {who}")
+    if not p.get("steps"):
+        errors.append(f"plot {p['id']}: no steps")
+    for s in p.get("steps", []):
+        where = f"plot {p['id']}/{s.get('id')}"
+        for k in ("id", "title", "objective", "conditions"):
+            if k not in s:
+                errors.append(f"{where}: missing {k}")
+        for c in s.get("conditions", []):
+            check_cond(c, where)
+        for npc_id in s.get("dialogue", {}):
+            if npc_id not in npcs:
+                errors.append(f"{where}: dialogue for unknown npc {npc_id}")
+
+# Every historical character has a story.
+for cid in characters:
+    if cid != "custom" and not any(p and p.get("character") == cid for p in plots.values()):
+        errors.append(f"character {cid} has no plot")
+
+if errors:
+    print("DATA ERRORS:")
+    for e in errors:
+        print("  -", e)
+    sys.exit(1)
+print(f"data OK: {len(eras)} eras, {len(careers)} careers, {len(characters)} characters, "
+      f"{len(npcs)} npcs, {len(plots)} plots, {len(events)} events, {len(action_ids)} actions")
