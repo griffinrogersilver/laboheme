@@ -16,6 +16,7 @@ const SKY := Color(0, 0, 0, 0)
 const GLASS := Color(0.22, 0.29, 0.40)
 const GLASS_LIT := Color(1.0, 0.83, 0.45)
 const IRON := Color(0.11, 0.11, 0.13)
+const RAIL := Color(0.22, 0.22, 0.25, 0.85)
 const ZINC := Color(0.42, 0.47, 0.53)
 const CLAY := Color(0.62, 0.33, 0.24)
 const STYLE_WALLS := {
@@ -161,11 +162,10 @@ static func _floors(img: Image, w: int, y0: int, y1: int, wall: Color, rng: Rand
 			if shutter.a > 0.0:
 				_rect(img, x - 3, wy, 2, wh, shutter)
 				_rect(img, x + win_w + 1, wy, 2, wh, shutter)
-			if balcony:
-				_rect(img, x - 1, wy + wh, win_w + 2, 1, IRON)
+			if balcony:   # a light wrought-iron rail: one bar and alternate balusters
+				_rect(img, x - 1, wy + wh, win_w + 2, 1, RAIL)
 				for bx in range(x - 1, x + win_w + 1, 2):
-					img.set_pixel(clampi(bx, 0, w - 1), wy + wh + 1, IRON)
-				_rect(img, x - 1, wy + wh + 2, win_w + 2, 1, IRON)
+					img.set_pixel(clampi(bx, 0, w - 1), wy + wh + 1, RAIL)
 			x += pitch
 		y += floor_h
 

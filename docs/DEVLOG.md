@@ -607,3 +607,18 @@ that's open in the editor is closed (running them would stop it).
 
 **Verified:** offline data validator. Godot tests for days 89–96 wait until the game that's
 open in the editor is closed.
+
+## Checkpoint 25 — Day 100 (v3: effect icons, real history, outdoor spots, homes)
+
+**Built**
+- Day 97 effect icons on every action (`scripts/ui/effects.gd`, `effect_chips.gd`).
+- Day 98 real history (`scripts/systems/history.gd`, `data/history/*.json`, `docs/HISTORY.md`).
+- Day 99 outdoor spots on the Seine: an easel (plein-air painting tires you and feeds
+  creativity, and stops in the rain), the bouquinistes, the café terrace, the bridge and the
+  flower cart. "Outdoor" is now a location flag rather than a hard-coded list.
+- Day 100 biographical homes: each life's real address in their own era (27 rue de Fleurus,
+  113 rue Notre-Dame-des-Champs, 14 rue Nicolet, 54 rue Lepic, 17–19 rue Beautreillis…), an
+  address for every NPC, and at night NPCs walk home through their own door or off the map
+  towards their quarter (the scene's `exits`).
+
+**Verified:** 2398/2398 tests in Godot 4.8 on the target machine; smoke test clean.

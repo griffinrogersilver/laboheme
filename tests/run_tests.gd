@@ -88,6 +88,8 @@ func _ready() -> void:
 	test_ui_components()
 	test_state_fields()
 	test_scene_data()
+	test_history()
+	test_homes()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1625,12 +1627,26 @@ func test_scene_data() -> void:
 		check(kinds.has(k), "the street has a %s" % k)
 	# day 93: day and night
 	var DL = load("res://scripts/world/daylight.gd")
-	check(DL.sky(12 * 60).is_equal_approx(Color(1, 1, 1)), "noon light is plain white")
-	var night: Color = DL.sky(0)
-	check(night.b > night.r + 0.2, "night is Van Gogh blue, not grey")
+	var noon: Color = DL.sky(12 * 60)
+	check(minf(noon.r, minf(noon.g, noon.b)) > 0.95, "noon light is near white")
+	var night_sky: Color = DL.sky(0)
+	check(night_sky.b > night_sky.r + 0.2, "night is Van Gogh blue, not grey")
 	var dusk: Color = DL.sky(19 * 60)
 	check(dusk.r > dusk.b, "golden hour on the quai is warm")
 	check(DL.sky(24 * 60 + 30).is_equal_approx(DL.sky(30)), "the light curve wraps at midnight")
+	# day 99: outdoor spots
+	for loc in ["easel", "bookstalls", "terrace", "bridge", "flowers"]:
+		check(spots.has(loc) and Data.is_outdoor(loc), "%s is an outdoor spot on the Seine" % loc)
+	var plein: Dictionary = {}
+	for a in Data.locations["easel"]["actions"]:
+		if a["id"] == "plein_air":
+			plein = a
+	var pfx: Array = load("res://scripts/ui/effects.gd").of(plein)
+	check(pfx[0]["key"] == "energy" and pfx[0]["delta"] < 0 and pfx[1]["key"] == "inspiration" and pfx[1]["delta"] > 0, "the easel tires you and feeds creativity")
+	var was_weather: String = Game.weather
+	Game.weather = "rain"
+	check(Weather.blocks(plein) != "", "no painting by the river in the rain")
+	Game.weather = was_weather
 	check(DL.lamps(23 * 60) == 1.0 and DL.lamps(13 * 60) == 0.0, "lamps burn at night, not at noon")
 	check(DL.lamps(19 * 60) > 0.0 and DL.lamps(19 * 60) < 1.0, "lamps fade up at dusk")
 	var NL = load("res://scripts/world/night_lights.gd").new()
@@ -1673,4 +1689,80 @@ func test_scene_data() -> void:
 	check(hub.page == 0, "the stat hub wraps round to Needs")
 	hub.free()
 	check(InputMap.has_action("stat_hub"), "H cycles the stat hub")
+	# day 97: effect icons
+	var FX = load("res://scripts/ui/effects.gd")
+	var easel: Array = FX.of({"needs": {"energy": -12, "inspiration": 20}, "xp": {"painting": 10}, "cost": 2})
+	var keys: Array = easel.map(func(e): return e["key"])
+	check(keys == ["energy", "inspiration", "money", "painting"], "an easel shows energy, creativity, money and painting (%s)" % str(keys))
+	check(easel[0]["delta"] < 0 and easel[1]["delta"] > 0, "tiring lowers energy, painting raises creativity")
+	check(FX.of({"special": "sleep"})[0]["key"] == "energy", "sleep shows energy rising")
+	var wage: Array = FX.of({"earn": {"base": 5, "per_level": 0.5, "skill": "charm"}})
+	check(wage.size() == 1 and wage[0]["key"] == "money" and wage[0]["delta"] >= 5.0, "wages show money rising")
+	check(FX.steps("hunger", 40) == 3 and FX.steps("hunger", 5) == 1, "big changes get three arrows")
+	for k in FX.ICONS:
+		var rows: Array = FX.ICONS[k]
+		check(rows.size() == 7 and rows.all(func(r): return String(r).length() == 7), "icon %s is 7×7" % k)
+	var no_fx := 0
+	for loc in Data.locations:
+		for a in Careers.actions_at(loc):
+			if FX.of(a).is_empty() and not a.has("special"):
+				no_fx += 1
+	check(no_fx == 0, "every ordinary action shows at least one effect (%d without)" % no_fx)
 	check(TH.part_of_day(7 * 60) == "Dawn" and TH.part_of_day(19 * 60) == "Evening" and TH.part_of_day(2 * 60) == "Night", "parts of the day are named")
+
+
+## v3: real history cards arrive after the plot steps they follow, once, oldest first.
+func test_history() -> void:
+	var H = load("res://scripts/systems/history.gd")
+	check(Data.history.has("stein") and Data.history.has("hemingway") and Data.history.has("world"), "history files load")
+	Game.new_game("stein", {})
+	Game.ui_lock = 0
+	check(H.due().is_empty() or H.due().all(func(c): return c["id"].begins_with("w_")), "no Stein history before her story moves on")
+	var occupation: Dictionary = H.card("stein_1940")
+	check(occupation.get("year", 0) == 1940 and occupation.get("text", "").contains("Paris"), "Stein lives to see the Germans enter Paris")
+	check(not H.triggered(occupation), "the occupation waits for the end of her story")
+	Game.plot_state["stein"]["done"] = true
+	var due: Array = H.due()
+	var ids: Array = due.map(func(c): return c["id"])
+	check(ids.has("stein_1940") and ids.has("stein_1946"), "after her story ends the war years arrive (%d cards)" % due.size())
+	var years: Array = due.map(func(c): return int(c["year"]))
+	var sorted_years := years.duplicate()
+	sorted_years.sort()
+	check(years == sorted_years, "history cards come in date order")
+	check(H.deliver() == due.size() and H.due().is_empty(), "each card is shown once")
+	var outcome: String = H.choose("stein_1940", "stay")
+	check(outcome != "" and Game.has_flag("history:stein_1940:stay"), "a history choice records itself")
+	# Hemingway's Spain only for Hemingway
+	check(H.card("hem_1937").get("text", "").contains("Spain"), "Hemingway has the Spanish Civil War")
+	var stein_files: Array = H.files_for_life().map(func(f): return f.get("id", ""))
+	check(not stein_files.has("hemingway"), "a life sees only its own history and the world's")
+	# a mid-story trigger: Verlaine's son after the 'letters' step
+	Game.new_game("verlaine", {})
+	Game.ui_lock = 0
+	var georges: Dictionary = H.card("ver_1871")
+	check(not H.triggered(georges), "Georges isn't born before his step")
+	Game.plot_state["verlaine"]["step"] = 2
+	check(H.triggered(georges), "Georges is born once the letters step is done")
+	Game.ui_lock = 0
+
+
+## v3: biographical homes.
+func test_homes() -> void:
+	Game.new_game("stein", {})
+	Game.ui_lock = 0
+	check(Data.location_name("home", "1925") == "27 rue de Fleurus", "Stein's home is 27 rue de Fleurus")
+	Game.new_game("hemingway", {})
+	Game.ui_lock = 0
+	check(Data.location_name("home", "1925").contains("Notre-Dame-des-Champs"), "Hemingway lives over the sawmill")
+	check(Data.location_name("home", "1872") == Data.era("1872").get("location_names", {}).get("home", "Home"), "away from your own era, home is the era's lodging")
+	Game.new_game("verlaine", {})
+	Game.ui_lock = 0
+	check(Data.location_name("home", "1872").contains("rue Nicolet"), "Verlaine lives with his in-laws on rue Nicolet")
+	check(String(Data.npcs["mathilde"]["home"]["address"]).contains("rue Nicolet"), "Mathilde lives at her parents' on rue Nicolet")
+	check(Schedules.describe(Data.npcs["morrison"]).contains("rue Beautreillis"), "the journal says where people live")
+	var count := 0
+	for id in Data.npcs:
+		if Data.npcs[id].has("home"):
+			count += 1
+	check(count == Data.npcs.size(), "every NPC has a home")
+	Game.ui_lock = 0

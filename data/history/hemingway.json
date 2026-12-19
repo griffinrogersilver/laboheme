@@ -1,0 +1,99 @@
+{
+ "id": "hemingway",
+ "cards": [
+  {
+   "id": "hem_1926",
+   "date": "October 1926",
+   "year": 1926,
+   "title": "The Sun Also Rises",
+   "text": "Scribner's publishes your novel of Paris and Pamplona. It makes your name, and in it you quote Miss Stein: \"You are all a lost generation.\"",
+   "after": {
+    "plot": "hemingway",
+    "step": "sun"
+   }
+  },
+  {
+   "id": "hem_1928",
+   "date": "March 1928",
+   "year": 1928,
+   "title": "Leaving Paris",
+   "text": "Divorced from Hadley and married to Pauline Pfeiffer, you leave Paris for Key West. A Farewell to Arms follows the next year.",
+   "after": {
+    "plot_done": "hemingway"
+   }
+  },
+  {
+   "id": "hem_1937",
+   "date": "March 1937",
+   "year": 1937,
+   "title": "Spain",
+   "text": "Civil war has broken out in Spain. The North American Newspaper Alliance hires you to report it. Madrid is under siege; shells fall around the Hotel Florida where the correspondents live.",
+   "after": {
+    "plot_done": "hemingway"
+   },
+   "choices": [
+    {
+     "id": "madrid",
+     "label": "Go to Madrid for the newspapers",
+     "outcome": "You file dispatches from the front, help make the film \"The Spanish Earth\", and meet Martha Gellhorn. Spain becomes \"For Whom the Bell Tolls\" (1940).",
+     "rewards": {
+      "xp": {
+       "prose": 25
+      },
+      "rep": 4
+     }
+    },
+    {
+     "id": "home",
+     "label": "Raise money for ambulances from home",
+     "outcome": "History says you went anyway: by March you are in Madrid with the other correspondents.",
+     "rewards": {
+      "rep": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "hem_1944",
+   "date": "25 August 1944",
+   "year": 1944,
+   "title": "Paris is liberated",
+   "text": "As a war correspondent you ride into Paris with the Liberation. You head for the Ritz bar, and look for old friends from rue de Fleurus and rue de l'Odéon.",
+   "after": {
+    "plot_done": "hemingway"
+   },
+   "choices": [
+    {
+     "id": "sylvia",
+     "label": "Go to Sylvia Beach's shop first",
+     "outcome": "On rue de l'Odéon, Sylvia hears her name shouted in the street and runs down to you. Her shop closed in the occupation, but she is alive.",
+     "rewards": {
+      "needs": {
+       "social": 20
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hem_1954",
+   "date": "October 1954",
+   "year": 1954,
+   "title": "The Nobel Prize",
+   "text": "You are awarded the Nobel Prize in Literature. Too injured from two plane crashes in Africa to travel, you send a short speech to be read in Stockholm.",
+   "after": {
+    "plot_done": "hemingway"
+   }
+  },
+  {
+   "id": "hem_1964",
+   "date": "1964",
+   "year": 1964,
+   "title": "A Moveable Feast",
+   "text": "Your memoir of the Paris years, written from notebooks found in an old trunk at the Ritz, is published after your death: if you were lucky enough to have lived in Paris as a young man, it stays with you.",
+   "after": {
+    "plot_done": "hemingway"
+   }
+  }
+ ]
+}

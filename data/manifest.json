@@ -22,5 +22,16 @@
   ],
   "scenes": [
     "seine"
+  ],
+  "history": [
+    "stein",
+    "hemingway",
+    "fitzgerald",
+    "rimbaud",
+    "verlaine",
+    "monet",
+    "van_gogh",
+    "morrison",
+    "world"
   ]
 }

@@ -9,6 +9,7 @@ const HudScript = preload("res://scripts/ui/hud.gd")
 const ActionMenuScript = preload("res://scripts/ui/action_menu.gd")
 const DialogueScript = preload("res://scripts/ui/dialogue_box.gd")
 const StoryScript = preload("res://scripts/ui/story_card.gd")
+const History = preload("res://scripts/systems/history.gd")
 const JournalScript = preload("res://scripts/ui/journal.gd")
 const EraMenuScript = preload("res://scripts/ui/era_menu.gd")
 const Lives = preload("res://scripts/systems/lives.gd")
@@ -69,6 +70,9 @@ func _ready() -> void:
 	Events.dialogue_requested.connect(func(id): dialogue.talk(id))
 	action_menu.travel_requested.connect(func(): era_menu.open_menu())
 	Events.era_changed.connect(_on_era_changed)
+	# v3: real history arrives as plots advance and days pass.
+	Events.plot_advanced.connect(func(_p, _s): History.deliver())
+	Events.day_started.connect(func(_d): History.deliver())
 
 
 func _on_game_started() -> void:

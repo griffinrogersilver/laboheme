@@ -1,0 +1,15 @@
+{
+ "id": "morrison",
+ "cards": [
+  {
+   "id": "mor_1971",
+   "date": "3 July 1971",
+   "year": 1971,
+   "title": "Rue Beautreillis",
+   "text": "Jim Morrison is found dead in the bath of his apartment at 17–19 rue Beautreillis, aged 27. He is buried at Père Lachaise, near the poets and painters he came to Paris to join.",
+   "after": {
+    "plot_done": "morrison"
+   }
+  }
+ ]
+}

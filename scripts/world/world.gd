@@ -19,8 +19,8 @@ const Props := preload("res://scripts/art/props.gd")
 const Daylight := preload("res://scripts/world/daylight.gd")
 const NightLights := preload("res://scripts/world/night_lights.gd")
 const FairyLights := preload("res://scripts/world/fairy_lights.gd")
-var night_lights: Node2D
-var fairy_lights: CanvasLayer
+var night_lights: NightLights
+var fairy_lights: FairyLights
 var scene: RefCounted          # SceneMap for the current scene
 var spots := {}           # loc_id -> Vector2i tile
 var npc_nodes: Array = []
@@ -93,7 +93,9 @@ func _rebuild_labels() -> void:
 	_labels.clear()
 	for loc_id in spots:
 		var t: Vector2i = spots[loc_id]
-		var below: bool = loc_id == "park" or loc_id == "quay"
+		if not Data.locations.get(loc_id, {}).get("map_label", true):
+			continue   # small outdoor spots are named by the prompt when you're beside them
+		var below: bool = Data.is_outdoor(loc_id)
 		var door := Vector2(t.x * T + T / 2.0, t.y * T + T / 2.0)
 		var l := NameTag.place(Data.location_name(loc_id, Game.era_id), door, below)
 		add_child(l)
@@ -127,7 +129,7 @@ func _spawn_npcs() -> void:
 ## little so several people at the same place don't stack on one tile.
 func spot_for(npc_id: String, loc_id: String) -> Vector2i:
 	var base: Vector2i = spots.get(loc_id, Vector2i(20, 6))
-	if loc_id != "park" and loc_id != "quay":
+	if not Data.is_outdoor(loc_id):
 		base += Vector2i(0, 1)
 	var spread := int(absi(hash(npc_id)) % 5) - 2
 	return _nearest_walkable(base + Vector2i(spread, int(absi(hash(npc_id + "y")) % 2)))
@@ -149,16 +151,28 @@ func _update_routines() -> void:
 		if want == n.loc_id and not jumped:
 			continue
 		var haunt: String = data.get("haunt", "cafe")
-		var dest := spot_for(n.npc_id, haunt if want == "off" else want)
+		var dest := home_spot(n.npc_id) if want == "off" else spot_for(n.npc_id, want)
 		if jumped:
 			n.place_at(dest, want != "off")
 		elif want == "off":
 			n.walk_route(find_path(tile_of(n.position), dest), true)
 		else:
-			if n.loc_id == "off":
-				n.place_at(spot_for(n.npc_id, haunt), true)
+			if n.loc_id == "off":   # morning: they come in from home
+				n.place_at(home_spot(n.npc_id), true)
 			n.walk_route(find_path(tile_of(n.position), dest), false)
 		n.loc_id = want
+
+
+## v3: where an NPC goes at night — their own door if it's on this street, otherwise the
+## edge of the map towards their quarter (data/npcs.json "home", the scene's "exits").
+func home_spot(npc_id: String) -> Vector2i:
+	var home: Dictionary = Data.npcs.get(npc_id, {}).get("home", {})
+	if home.has("door") and spots.has(home["door"]):
+		return spot_for(npc_id, home["door"])
+	var ex: Array = scene.exits.get(home.get("exit", ""), [])
+	if ex.size() == 2:
+		return _nearest_walkable(Vector2i(int(ex[0]), int(ex[1])))
+	return spot_for(npc_id, Data.npcs.get(npc_id, {}).get("haunt", "cafe"))
 
 
 func tile_of(p: Vector2) -> Vector2i:
@@ -221,7 +235,7 @@ func location_near(p: Vector2) -> String:
 	var here := Vector2i(floori(p.x / T), floori(p.y / T))
 	for loc_id in spots:
 		var s: Vector2i = spots[loc_id]
-		if loc_id == "park" or loc_id == "quay":
+		if Data.is_outdoor(loc_id):
 			if absi(s.x - here.x) <= 1 and absi(s.y - here.y) <= 1:
 				return loc_id
 		elif absi(s.x - here.x) <= 1 and here.y == s.y + 1:

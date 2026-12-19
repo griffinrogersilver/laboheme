@@ -1,0 +1,91 @@
+{
+ "id": "rimbaud",
+ "cards": [
+  {
+   "id": "rim_1873",
+   "date": "10 July 1873",
+   "year": 1873,
+   "title": "Brussels",
+   "text": "In a Brussels hotel room, after a quarrel, a drunk Verlaine fires two shots at you with a revolver he bought that morning. One wounds your wrist. He is arrested and sentenced to two years in prison.",
+   "after": {
+    "plot": "rimbaud",
+    "step": "leave"
+   },
+   "choices": [
+    {
+     "id": "charge",
+     "label": "Tell the police what happened",
+     "outcome": "Your statement goes on the record. Later you withdraw the complaint, but the court sentences Verlaine to two years anyway.",
+     "rewards": {
+      "needs": {
+       "health": -15
+      }
+     }
+    },
+    {
+     "id": "withdraw",
+     "label": "Withdraw your complaint",
+     "outcome": "You formally drop the complaint, but it changes nothing: the Belgian court sentences Verlaine to two years.",
+     "rewards": {
+      "needs": {
+       "health": -15,
+       "social": -10
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rim_1873b",
+   "date": "Autumn 1873",
+   "year": 1873,
+   "title": "A Season in Hell",
+   "text": "At your mother's farm in Roche you finish \"Une saison en enfer\" and have it printed in Brussels. You collect a few copies and leave the rest at the printer's.",
+   "after": {
+    "plot_done": "rimbaud"
+   }
+  },
+  {
+   "id": "rim_1875",
+   "date": "1875",
+   "year": 1875,
+   "title": "The end of poetry",
+   "text": "You are twenty. You stop writing poems and set out to learn languages and see the world: Stuttgart, Italy, the Dutch colonial army in Java (you desert), Cyprus.",
+   "after": {
+    "plot_done": "rimbaud"
+   },
+   "choices": [
+    {
+     "id": "go",
+     "label": "Leave poetry behind",
+     "outcome": "You never publish another line. Paris will make you a legend without you.",
+     "rewards": {
+      "needs": {
+       "inspiration": -20
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rim_1880",
+   "date": "1880",
+   "year": 1880,
+   "title": "Aden and Harar",
+   "text": "You work for a coffee trading company in Aden, then in Harar in Ethiopia, trading coffee, hides and later guns. In Paris, Verlaine publishes your Illuminations (1886); you hardly care.",
+   "after": {
+    "plot_done": "rimbaud"
+   }
+  },
+  {
+   "id": "rim_1891",
+   "date": "10 November 1891",
+   "year": 1891,
+   "title": "Marseille",
+   "text": "A tumour in your knee forces you home. Your leg is amputated in Marseille, and you die there at the Hôpital de la Conception, aged 37.",
+   "after": {
+    "plot_done": "rimbaud"
+   }
+  }
+ ]
+}

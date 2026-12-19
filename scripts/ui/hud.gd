@@ -10,7 +10,7 @@ const Keybinds = preload("res://scripts/systems/keybinds.gd")
 const ToastStack = preload("res://scripts/ui/toast_stack.gd")
 const TimeHub = preload("res://scripts/ui/time_hub.gd")
 const StatHub = preload("res://scripts/ui/stat_hub.gd")
-var stat_hub: Control
+var stat_hub: StatHub
 
 var _name: Label
 var _era: Label

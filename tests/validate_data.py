@@ -430,6 +430,61 @@ for sid in _manifest.get("scenes", []):
             if ch not in slots:
                 errors.append(f"{bw}: door isn't on a door slot ({ch!r})")
 
+# v3: history cards — triggers point at real plot steps or eras, ids are unique, choices are complete.
+_hist_ids = set()
+_chars = set(characters)
+for hid in _manifest.get("history", []):
+    hf = load(f"history/{hid}.json") or {}
+    if hid != "world" and hid not in _chars:
+        errors.append(f"history {hid}: not a character (or 'world')")
+    for c in hf.get("cards", []):
+        w = f"history {hid}/{c.get('id')}"
+        if c.get("id") in _hist_ids:
+            errors.append(f"{w}: duplicate id")
+        _hist_ids.add(c.get("id"))
+        for k in ("date", "title", "text"):
+            if not c.get(k):
+                errors.append(f"{w}: missing {k}")
+        if not isinstance(c.get("year"), int):
+            errors.append(f"{w}: year must be a whole number")
+        t = c.get("after", {})
+        if "plot_done" in t:
+            if t["plot_done"] not in plots:
+                errors.append(f"{w}: unknown plot {t['plot_done']}")
+        elif "plot" in t:
+            if t["plot"] not in plots:
+                errors.append(f"{w}: unknown plot {t['plot']}")
+            elif t.get("step") not in [st["id"] for st in plots[t["plot"]].get("steps", [])]:
+                errors.append(f"{w}: plot {t['plot']} has no step {t.get('step')}")
+        elif "era" in t:
+            if t["era"] not in eras:
+                errors.append(f"{w}: unknown era {t['era']}")
+        else:
+            errors.append(f"{w}: no trigger")
+        for o in c.get("choices", []):
+            if not (o.get("id") and o.get("label") and o.get("outcome")):
+                errors.append(f"{w}: a choice needs id, label and outcome")
+
+# v3: homes — every NPC has an address and a way home on the Seine scene.
+_seine = load("scenes/seine.json") or {}
+_exits = _seine.get("exits", {})
+for k, xy in _exits.items():
+    r = _seine["map"][xy[1]]
+    ch = r[xy[0]]
+    if _seine["legend"].get(ch, {}).get("solid") or ch in _seine.get("solid_slots", []):
+        errors.append(f"scene seine: exit {k} is on a solid tile")
+for nid, n in npcs.items():
+    h = n.get("home", {})
+    if not h.get("address"):
+        errors.append(f"npc {nid}: no home address")
+    if "door" in h and h["door"] not in _seine.get("slots", {}).values():
+        errors.append(f"npc {nid}: home door {h['door']} isn't on the street")
+    if "door" not in h and h.get("exit") not in _exits:
+        errors.append(f"npc {nid}: home exit {h.get('exit')} isn't one of {sorted(_exits)}")
+for cid, c in characters.items():
+    if "home" in c and not c["home"].get("name"):
+        errors.append(f"character {cid}: home without a name")
+
 # Every test_* function in run_tests.gd must be called from _ready (days 27-34 were missed until day 35).
 _src = open(os.path.join(ROOT, "..", "tests", "run_tests.gd"), encoding="utf-8").read()
 _uncalled = sorted(set(re.findall(r"^func (test_\w+)\(", _src, re.M)) - set(re.findall(r"^\t(test_\w+)\(\)", _src, re.M)))

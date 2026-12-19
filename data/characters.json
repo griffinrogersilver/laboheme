@@ -19,7 +19,11 @@
    "pants": "#3a3a40"
   },
   "blurb": "Seventeen, from Charleville, with “Le Bateau ivre” in his pocket and contempt for everything. A genius with no money and fewer manners.",
-  "coda": "The real Rimbaud gave up poetry at about twenty-one and spent his last years as a trader in Aden and Harar."
+  "coda": "The real Rimbaud gave up poetry at about twenty-one and spent his last years as a trader in Aden and Harar.",
+  "home": {
+   "name": "Room on rue Monsieur-le-Prince",
+   "note": "Rimbaud moves between borrowed rooms in 1872; rue Monsieur-le-Prince is one of them."
+  }
  },
  {
   "id": "verlaine",
@@ -43,7 +47,11 @@
    "beard": true
   },
   "blurb": "A gentle, gifted poet of 27 who lost his clerk's post after the Commune. Married, a new father, and about to meet the boy who will upend his life.",
-  "coda": "The real Verlaine was hailed late in life as the 'Prince of Poets' by a younger generation of writers."
+  "coda": "The real Verlaine was hailed late in life as the 'Prince of Poets' by a younger generation of writers.",
+  "home": {
+   "name": "The Mautés' house, 14 rue Nicolet",
+   "note": "You live with Mathilde, baby Georges and her parents in Montmartre."
+  }
  },
  {
   "id": "monet",
@@ -67,7 +75,11 @@
    "beard": true
   },
   "blurb": "Thirty-three, broke, stubborn, chasing light on water. The Salon keeps rejecting him, so he and his friends will hold their own exhibition.",
-  "coda": "The real Monet spent his last decades at Giverny, painting the water lilies of his own garden."
+  "coda": "The real Monet spent his last decades at Giverny, painting the water lilies of his own garden.",
+  "home": {
+   "name": "The house at Argenteuil",
+   "note": "Your home is the rented house at Argenteuil with Camille and Jean, a short train ride down the Seine."
+  }
  },
  {
   "id": "van_gogh",
@@ -90,7 +102,11 @@
    "beard": true
   },
   "blurb": "A Dutch painter of dark peasant scenes, living on his brother Theo's allowance. In Paris his palette is about to explode into colour.",
-  "coda": "The real Van Gogh sold almost nothing in his lifetime; his fame came only after his death in 1890."
+  "coda": "The real Van Gogh sold almost nothing in his lifetime; his fame came only after his death in 1890.",
+  "home": {
+   "name": "Theo's flat, 54 rue Lepic",
+   "note": "You share your brother's flat in Montmartre, and his patience."
+  }
  },
  {
   "id": "stein",
@@ -135,7 +151,11 @@
    }
   ],
   "blurb": "American writer and collector at 27 rue de Fleurus. Her Saturday evenings bring Picasso, Matisse and the young American writers to her door.",
-  "coda": "The real Gertrude Stein's salon at 27 rue de Fleurus became one of the legends of modern art."
+  "coda": "The real Gertrude Stein's salon at 27 rue de Fleurus became one of the legends of modern art.",
+  "home": {
+   "name": "27 rue de Fleurus",
+   "note": "The pavilion and studio you have shared with Alice since 1910."
+  }
  },
  {
   "id": "hemingway",
@@ -157,7 +177,11 @@
    "beard": true
   },
   "blurb": "A young newspaper correspondent from Illinois, poor and happy in a cold flat above a sawmill, learning to write one true sentence.",
-  "coda": "The real Hemingway turned his Paris years into A Moveable Feast, published after his death."
+  "coda": "The real Hemingway turned his Paris years into A Moveable Feast, published after his death.",
+  "home": {
+   "name": "113 rue Notre-Dame-des-Champs",
+   "note": "A flat over a sawmill with Hadley and Bumby; you write in cafés to escape the noise."
+  }
  },
  {
   "id": "fitzgerald",
@@ -179,7 +203,11 @@
    "shirt": "#f0f0f0"
   },
   "blurb": "The golden boy of the Jazz Age, just published a novel called The Great Gatsby. The reviews are mixed, the parties are endless, the money never lasts.",
-  "coda": "The real Fitzgerald published The Great Gatsby in 1925, the spring he met Hemingway in Paris."
+  "coda": "The real Fitzgerald published The Great Gatsby in 1925, the spring he met Hemingway in Paris.",
+  "home": {
+   "name": "14 rue de Tilsitt",
+   "note": "A gloomy, expensive flat near the Étoile with Zelda and Scottie."
+  }
  },
  {
   "id": "morrison",
@@ -205,7 +233,11 @@
   "unlock": "morrison",
   "unlock_hint": "Guest star. Befriend the American poet in 1971 Paris (his guest story) to unlock.",
   "blurb": "Rock singer on sabbatical in the Marais, filling notebooks, hoping Paris will take him seriously as a poet.",
-  "coda": "The real Jim Morrison died in Paris in July 1971 and is buried in Père Lachaise cemetery."
+  "coda": "The real Jim Morrison died in Paris in July 1971 and is buried in Père Lachaise cemetery.",
+  "home": {
+   "name": "17–19 rue Beautreillis",
+   "note": "Pamela found the flat in the Marais; you write at the window over the street."
+  }
  },
  {
   "id": "custom",

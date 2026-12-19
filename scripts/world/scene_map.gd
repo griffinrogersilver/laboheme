@@ -12,6 +12,7 @@ var slots: Dictionary = {}        # map character -> location id
 var slot_tiles: Dictionary = {}   # map character -> legend entry for slots that aren't doors
 var solid_slots: Array = []
 var props: Array = []           # day 91: pictures bigger than a tile, see scripts/art/props.gd
+var exits: Dictionary = {}      # v3: direction -> [x, y] where people leave for other quarters
 var garlands: Array = []        # day 94: fairy-light strings
 var buildings: Array = []       # day 90: painted façades, see scripts/art/facades.gd
 
@@ -29,6 +30,7 @@ static func load_scene(scene_id: String) -> RefCounted:
 	m.buildings = d.get("buildings", [])
 	m.props = d.get("props", [])
 	m.garlands = d.get("garlands", [])
+	m.exits = d.get("exits", {})
 	return m
 
 

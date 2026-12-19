@@ -19,6 +19,7 @@ var schedules := {}
 var furniture := {}
 var apprentices := {}          # day 44: apprentice settings, see Apprentice
 var critics := {}              # day 42: reviews after exhibitions, see Critics
+var history := {}              # v3: history id -> {cards}, see scripts/systems/history.gd
 var scenes := {}               # day 89: scene id -> map data, see scripts/world/scene_map.gd
 var help: Array = []           # day 77: How to play sections, see Help
 var guide: Array = []          # day 39: first-day tips, see Guide
@@ -55,6 +56,10 @@ func load_all() -> void:
 	var crit = _load_json("res://data/critics.json")
 	if crit is Dictionary:
 		critics = crit
+	for hid in manifest.get("history", []):
+		var hd = _load_json("res://data/history/%s.json" % hid)
+		if hd is Dictionary:
+			history[hid] = hd
 	for sid in manifest.get("scenes", []):
 		var sc = _load_json("res://data/scenes/%s.json" % sid)
 		if sc is Dictionary:
@@ -149,7 +154,17 @@ func npcs_in_era(era_id: String) -> Array:
 
 
 ## Location display name for an era, e.g. "cafe" in 1872 → "Café du Rat Mort".
+## Open-air places (v3): you use them standing beside them, and rain can stop work there.
+func is_outdoor(loc_id: String) -> bool:
+	return bool(locations.get(loc_id, {}).get("outdoor", false))
+
+
 func location_name(loc_id: String, era_id: String) -> String:
+	# v3: a historical life's own address, in their own era
+	if loc_id == "home" and era_id == Game.native_era:
+		var ch: Dictionary = characters.get(Game.character_id, {})
+		if ch.has("home"):
+			return String(ch["home"].get("name", ""))
 	var e := era(era_id)
 	var names: Dictionary = e.get("location_names", {})
 	if names.has(loc_id):
