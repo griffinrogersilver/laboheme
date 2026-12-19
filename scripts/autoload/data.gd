@@ -17,6 +17,7 @@ var events: Array = []
 var skills := {}
 var schedules := {}
 var furniture := {}
+var critics := {}              # day 42: reviews after exhibitions, see Critics
 var guide: Array = []          # day 39: first-day tips, see Guide
 var commissions := {}          # day 38: commission settings, see Commissions
 var exhibitions: Array = []    # day 37: juried shows per era, see Exhibitions
@@ -45,6 +46,9 @@ func load_all() -> void:
 	schedules = _as_dict(_load_json("res://data/schedules.json"))
 	weather = _as_dict(_load_json("res://data/weather.json"))
 	relationships_cfg = _as_dict(_load_json("res://data/relationships.json"))
+	var crit = _load_json("res://data/critics.json")
+	if crit is Dictionary:
+		critics = crit
 	var gd = _load_json("res://data/guide.json")
 	if gd is Array:
 		guide = gd
