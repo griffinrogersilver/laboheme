@@ -1,0 +1,66 @@
+{
+ "id": "monet",
+ "cards": [
+  {
+   "id": "mon_1874",
+   "date": "15 April 1874",
+   "year": 1874,
+   "title": "Impression, soleil levant",
+   "text": "At Nadar's old studio on the boulevard des Capucines, your painting of Le Havre harbour hangs in the first group show. A critic mocks it, and the painters keep the name: Impressionists.",
+   "after": {
+    "plot": "monet",
+    "step": "impressionists"
+   }
+  },
+  {
+   "id": "mon_1879",
+   "date": "5 September 1879",
+   "year": 1879,
+   "title": "Camille",
+   "text": "Camille dies at Vétheuil, aged 32, after a long illness. You paint her on her deathbed and are horrified to catch yourself studying the colours.",
+   "after": {
+    "plot_done": "monet"
+   }
+  },
+  {
+   "id": "mon_1883",
+   "date": "April 1883",
+   "year": 1883,
+   "title": "Giverny",
+   "text": "You rent a house in Giverny with Alice Hoschedé and the children of both families. You buy it in 1890 and begin digging a water garden.",
+   "after": {
+    "plot_done": "monet"
+   }
+  },
+  {
+   "id": "mon_1914",
+   "date": "August 1914",
+   "year": 1914,
+   "title": "The war",
+   "text": "Germany invades France. Your son Michel goes to the army. You refuse to leave Giverny and keep painting the water lilies, with the front never very far away.",
+   "after": {
+    "plot_done": "monet"
+   }
+  },
+  {
+   "id": "mon_1918",
+   "date": "12 November 1918",
+   "year": 1918,
+   "title": "A gift to France",
+   "text": "The day after the Armistice you write to your friend Clemenceau: you will give the nation two of your water-lily panels.",
+   "after": {
+    "plot_done": "monet"
+   },
+   "choices": [
+    {
+     "id": "give",
+     "label": "Give the Water Lilies to the state",
+     "outcome": "The gift grows into the great panels for the Orangerie, which open in 1927, the year after your death at Giverny (5 December 1926).",
+     "rewards": {
+      "rep": 6
+     }
+    }
+   ]
+  }
+ ]
+}

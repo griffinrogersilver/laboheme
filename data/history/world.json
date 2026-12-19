@@ -1,0 +1,49 @@
+{
+ "id": "world",
+ "cards": [
+  {
+   "id": "w_1872",
+   "date": "1872",
+   "year": 1872,
+   "title": "After the Commune",
+   "text": "A year ago Paris rose up and was crushed: the Commune ended in the Bloody Week of May 1871. The Hôtel de Ville and the Tuileries are burnt-out shells, and many artists are in exile.",
+   "after": {
+    "era": "1872",
+    "day": 2
+   }
+  },
+  {
+   "id": "w_1887",
+   "date": "28 January 1887",
+   "year": 1887,
+   "title": "The tower",
+   "text": "Work begins on Gustave Eiffel's iron tower for the Exposition of 1889. Writers and artists sign a protest against it in the newspapers.",
+   "after": {
+    "era": "1887",
+    "day": 2
+   }
+  },
+  {
+   "id": "w_1925",
+   "date": "April 1925",
+   "year": 1925,
+   "title": "Arts Décoratifs",
+   "text": "The International Exhibition of Modern Decorative and Industrial Arts opens on both banks of the Seine. Its style will be called Art Deco.",
+   "after": {
+    "era": "1925",
+    "day": 2
+   }
+  },
+  {
+   "id": "w_1971",
+   "date": "1971",
+   "year": 1971,
+   "title": "Les Halles",
+   "text": "The great iron market halls of Les Halles are being torn down; the market has moved to Rungis. Paris argues about what should take their place.",
+   "after": {
+    "era": "1971",
+    "day": 2
+   }
+  }
+ ]
+}

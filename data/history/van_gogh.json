@@ -1,0 +1,46 @@
+{
+ "id": "van_gogh",
+ "cards": [
+  {
+   "id": "vg_1888",
+   "date": "February 1888",
+   "year": 1888,
+   "title": "Arles",
+   "text": "You leave Paris for the south. In September you paint the café terrace on the place du Forum at night — no black in it, only blue, violet and gas-lit yellow.",
+   "after": {
+    "plot": "van_gogh",
+    "step": "south"
+   }
+  },
+  {
+   "id": "vg_1888b",
+   "date": "23 December 1888",
+   "year": 1888,
+   "title": "Gauguin",
+   "text": "Gauguin has lived with you in the Yellow House since October. After a quarrel you cut off your ear. Gauguin leaves for Paris; Theo rushes down from Paris.",
+   "after": {
+    "plot_done": "van_gogh"
+   }
+  },
+  {
+   "id": "vg_1889",
+   "date": "May 1889",
+   "year": 1889,
+   "title": "Saint-Rémy",
+   "text": "You enter the asylum at Saint-Rémy of your own will. From your window you paint The Starry Night.",
+   "after": {
+    "plot_done": "van_gogh"
+   }
+  },
+  {
+   "id": "vg_1890",
+   "date": "29 July 1890",
+   "year": 1890,
+   "title": "Auvers",
+   "text": "In Auvers-sur-Oise, near Doctor Gachet, you paint almost a picture a day. On 27 July you are shot in the chest and die two days later, Theo at your side. He dies six months after you.",
+   "after": {
+    "plot_done": "van_gogh"
+   }
+  }
+ ]
+}
