@@ -10,6 +10,7 @@ const Plots = preload("res://scripts/systems/plots.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const Schedules = preload("res://scripts/systems/schedules.gd")
 const WorldScript = preload("res://scripts/world/world.gd")
+const Weather = preload("res://scripts/systems/weather.gd")
 
 var passed := 0
 var failed := 0
@@ -325,5 +326,45 @@ func test_furniture() -> void:
 	Game.reset_state()
 	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
 	check(Game.furniture.size() == 2, "furniture survives save and load")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+func test_weather() -> void:
+	Game.new_game("custom", {"name": "Umbrella", "career": "painter", "era": "1874"})
+	check(Weather.season() == "Spring", "the game starts in spring")
+	Game.day = 15
+	check(Weather.season() == "Summer", "day 15 is summer")
+	Game.day = 43
+	check(Weather.season() == "Winter", "day 43 is winter")
+	for i in 50:
+		Weather.roll_daily()
+		check(Data.weather["seasons"]["Winter"].has(Game.weather), "winter weather is a winter type (%s)" % Game.weather)
+	Game.day = 1
+	Game.weather = "rain"
+	var plein: Dictionary = {}
+	for a in Careers.actions_at("park"):
+		if a["id"] == "plein_air":
+			plein = a
+	check(Careers.action_blocker(plein).begins_with("Too wet"), "rain stops plein-air painting")
+	var studio: Dictionary = {}
+	for a in Careers.actions_at("studio"):
+		if a["id"] == "paint_canvas":
+			studio = a
+	check(not Careers.action_blocker(studio).begins_with("Too wet"), "rain doesn't stop studio painting")
+	Game.weather = "fog"
+	var insp: float = Game.needs["inspiration"]
+	Weather.apply_hourly(2.0)
+	check(Game.needs["inspiration"] > insp, "fog is inspiring")
+	Game.weather = "clear"
+	check(Careers.action_blocker(plein) == "" or not Careers.action_blocker(plein).begins_with("Too wet"), "clear skies allow plein air")
+	var pal := Weather.seasonal_palette({"grass": "#000000"})
+	Game.day = 30
+	check(Weather.seasonal_palette({"grass": "#000000"})["grass"] == "#8a7a3a", "autumn turns the grass")
+	Game.weather = "snow"
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(Game.weather == "snow", "weather survives save and load")
 	Game.ui_lock = 0
 	Game.running = false

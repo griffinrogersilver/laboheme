@@ -1,0 +1,25 @@
+{
+ "days_per_season": 14,
+ "types": {
+  "clear":  {"name": "Clear skies", "hourly": {"inspiration": 0.3}},
+  "cloudy": {"name": "Overcast", "hourly": {}},
+  "rain":   {"name": "Rain", "hourly": {"social": -0.5, "inspiration": 0.5}, "outdoor_work": false, "particles": "rain", "toast": "Rain drums on the zinc roofs. Too wet to work outdoors."},
+  "storm":  {"name": "Thunderstorm", "hourly": {"energy": -0.5, "inspiration": 1.0}, "outdoor_work": false, "particles": "rain", "lightning": true, "toast": "A thunderstorm rolls over Paris. Stay inside."},
+  "fog":    {"name": "Fog", "hourly": {"inspiration": 0.8}, "particles": "fog", "toast": "Fog on the Seine: the city turns into a watercolour."},
+  "snow":   {"name": "Snow", "hourly": {"health": -0.4, "inspiration": 0.6}, "outdoor_work": false, "particles": "snow", "toast": "Snow! Paris goes quiet and white. Too cold to work outdoors."},
+  "heat":   {"name": "Heatwave", "hourly": {"energy": -0.8, "social": 0.4}, "toast": "A heatwave. Everyone lives on the café terraces."}
+ },
+ "seasons": {
+  "Spring": {"clear": 4, "cloudy": 3, "rain": 3, "fog": 1},
+  "Summer": {"clear": 6, "heat": 2, "storm": 1, "cloudy": 1},
+  "Autumn": {"cloudy": 3, "rain": 4, "fog": 3, "clear": 2, "storm": 1},
+  "Winter": {"cloudy": 3, "snow": 3, "fog": 2, "clear": 1, "rain": 1}
+ },
+ "season_palette": {
+  "Spring": {},
+  "Summer": {"grass": "#6aa040"},
+  "Autumn": {"grass": "#8a7a3a", "tree": "#9a5a2a"},
+  "Winter": {"grass": "#c8ccd4", "tree": "#4a5a4a", "tint_mul": "#e4ebff"}
+ },
+ "winter_heating": 1.0
+}

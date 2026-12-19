@@ -1,4 +1,6 @@
 extends RefCounted
+
+const Weather = preload("res://scripts/systems/weather.gd")
 ## Needs decay and their consequences. All needs run 0–100.
 
 # Change per game hour while awake.
@@ -15,6 +17,8 @@ static func decay(minutes: int, sleeping: bool) -> void:
 		if sleeping and k == "energy":
 			r *= Game.sleep_quality
 		Game.change_need(k, r * hours)
+	if not sleeping:
+		Weather.apply_hourly(hours)
 	# Health drifts up when you are fed and rested, down when neglected.
 	var h := 0.6
 	if Game.needs["hunger"] < 15.0:

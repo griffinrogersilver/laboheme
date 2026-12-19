@@ -37,6 +37,7 @@ const SOLID := "r#aTw012345678"
 
 const NpcScript = preload("res://scripts/world/npc.gd")
 const Schedules = preload("res://scripts/systems/schedules.gd")
+const Weather = preload("res://scripts/systems/weather.gd")
 
 var palette: Dictionary = {}
 var spots := {}           # loc_id -> Vector2i tile
@@ -44,6 +45,7 @@ var npc_nodes: Array = []
 var player: Node2D
 var _last_hour := -1
 var _last_total := -1
+var _season := ""
 var _labels: Array = []
 var _light: CanvasModulate
 
@@ -59,6 +61,7 @@ func _ready() -> void:
 	Events.era_changed.connect(_on_era_changed)
 	Events.time_changed.connect(_update_light)
 	Events.time_changed.connect(_update_routines)
+	Events.day_started.connect(_on_day_started)
 	rebuild()
 
 
@@ -71,10 +74,20 @@ func _on_era_changed(_e: String) -> void:
 
 
 func rebuild() -> void:
-	palette = Data.era(Game.era_id).get("palette", {})
+	_season = Weather.season()
+	palette = Weather.seasonal_palette(Data.era(Game.era_id).get("palette", {}))
 	_rebuild_labels()
 	_spawn_npcs()
 	queue_redraw()
+	_update_light()
+
+
+## Repaints the quarter when the season turns (no NPC respawn), and refreshes the weather tint.
+func _on_day_started(_d: int) -> void:
+	if Weather.season() != _season:
+		_season = Weather.season()
+		palette = Weather.seasonal_palette(Data.era(Game.era_id).get("palette", {}))
+		queue_redraw()
 	_update_light()
 
 
@@ -293,4 +306,4 @@ func _update_light() -> void:
 	elif m >= 20 * 60:
 		c = Color(1, 0.78, 0.6).lerp(Color(0.42, 0.45, 0.72), (m - 20 * 60) / 120.0)
 	var tint := Color(palette.get("tint", "#ffffff"))
-	_light.color = c * tint
+	_light.color = c * tint * Weather.tint_multiplier()
