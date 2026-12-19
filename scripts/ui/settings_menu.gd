@@ -9,10 +9,11 @@ const BUSES := ["Music", "SFX", "Ambience"]
 
 var _retire_armed := false
 var _capturing := ""            # action waiting for its new key (day 67)
+var _capturing_pad := ""        # action waiting for its new gamepad button (day 71)
 
 signal large_text_changed(on: bool)
 
-var values := {"Music": 0.8, "SFX": 0.8, "Ambience": 0.7, "speed": 1, "large_text": false, "fullscreen": false, "hints": true, "weather_fx": true, "keys": {}}
+var values := {"Music": 0.8, "SFX": 0.8, "Ambience": 0.7, "speed": 1, "large_text": false, "fullscreen": false, "hints": true, "weather_fx": true, "keys": {}, "pad": {}}
 
 
 func _panel_size() -> Vector2:
@@ -52,6 +53,8 @@ func apply_all() -> void:
 	Game.weather_fx_enabled = bool(values["weather_fx"])
 	if values["keys"] is Dictionary:
 		Keybinds.from_dict(values["keys"])
+	if values["pad"] is Dictionary:
+		Keybinds.pad_from_dict(values["pad"])
 	var mode := DisplayServer.WINDOW_MODE_FULLSCREEN if values["fullscreen"] else DisplayServer.WINDOW_MODE_WINDOWED
 	if DisplayServer.get_name() != "headless" and DisplayServer.window_get_mode() != mode:
 		DisplayServer.window_set_mode(mode)
@@ -114,6 +117,16 @@ func open_controls(note: String = "") -> void:
 		var key_text := "press a key…" if _capturing == a else Keybinds.label(a)
 		row.add_child(UiKit.button(key_text, _start_capture.bind(a), 9))
 		body.add_child(row)
+	body.add_child(UiKit.label("Gamepad", 10, UiKit.GOLD))
+	for a in Keybinds.PAD_REBINDABLE:
+		var prow := HBoxContainer.new()
+		prow.add_theme_constant_override("separation", 8)
+		var pl := UiKit.label(Keybinds.PAD_LABELS[a], 9)
+		pl.custom_minimum_size = Vector2(110, 0)
+		prow.add_child(pl)
+		var pad_text := "press a button…" if _capturing_pad == a else Keybinds.pad_label(a)
+		prow.add_child(UiKit.button(pad_text, _start_pad_capture.bind(a), 9))
+		body.add_child(prow)
 	var row2 := HBoxContainer.new()
 	row2.add_child(UiKit.button("Defaults", _reset_keys, 8))
 	row2.add_child(UiKit.button("Back", open_menu, 8))
@@ -126,15 +139,36 @@ func _start_capture(action: String) -> void:
 	open_controls()
 
 
+func _start_pad_capture(action: String) -> void:
+	_capturing_pad = action
+	open_controls("Press the new gamepad button (Esc on the keyboard cancels).")
+
+
 func _reset_keys() -> void:
 	Keybinds.reset()
+	Keybinds.reset_pad()
 	values["keys"] = {}
+	values["pad"] = {}
 	save_settings()
 	Events.stats_changed.emit()
 	open_controls("Default keys restored.")
 
 
 func _input(event: InputEvent) -> void:
+	if _capturing_pad != "":
+		if event is InputEventKey and event.pressed and event.physical_keycode == KEY_ESCAPE:
+			get_viewport().set_input_as_handled()
+			_capturing_pad = ""
+			open_controls()
+		elif event is InputEventJoypadButton and event.pressed:
+			get_viewport().set_input_as_handled()
+			var pa := _capturing_pad
+			_capturing_pad = ""
+			var pwhy := Keybinds.rebind_pad(pa, int(event.button_index))
+			values["pad"] = Keybinds.pad_to_dict()
+			save_settings()
+			open_controls(pwhy)
+		return
 	if _capturing == "" or not (event is InputEventKey) or not event.pressed or event.echo:
 		return
 	get_viewport().set_input_as_handled()
