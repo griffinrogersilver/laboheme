@@ -4,6 +4,10 @@ extends "res://scripts/ui/modal.gd"
 const Careers = preload("res://scripts/systems/careers.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
+const Effects = preload("res://scripts/ui/effects.gd")
+const EffectChips = preload("res://scripts/ui/effect_chips.gd")
+## Width of the icon column in front of each action (day 97).
+const CHIPS_W := 80
 
 signal travel_requested
 
@@ -16,7 +20,7 @@ const MAX_LIST_HEIGHT := 190.0
 
 
 func _panel_size() -> Vector2:
-	return Vector2(330, 60)
+	return Vector2(410, 60)
 
 
 func open_location(id: String) -> void:
@@ -31,7 +35,7 @@ func rebuild() -> void:
 	var loc: Dictionary = Data.locations.get(loc_id, {})
 	body.add_child(UiKit.label(Data.location_name(loc_id, Game.era_id), 12, UiKit.GOLD))
 	var blurb: String = Data.era(Game.era_id).get("location_blurbs", {}).get(loc_id, loc.get("description", ""))
-	body.add_child(UiKit.wrap_label(blurb, 7, 318))
+	body.add_child(UiKit.wrap_label(blurb, 7, 398))
 	if loc_id == "home" and Game.home_level > 0:
 		_add_room_strip()
 	var buys: Dictionary = loc.get("buys", {})
@@ -41,7 +45,7 @@ func rebuild() -> void:
 			parts.append("%ss %s" % [t, Economy.demand_word(t)])
 		body.add_child(UiKit.label("Demand today: " + ", ".join(PackedStringArray(parts)), 7, UiKit.DIM))
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(318, MAX_LIST_HEIGHT)
+	scroll.custom_minimum_size = Vector2(398, MAX_LIST_HEIGHT)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	body.add_child(scroll)
 	_list = VBoxContainer.new()
@@ -95,8 +99,17 @@ func _add_action(a: Dictionary) -> void:
 		text += "  — " + blocker
 	var b := UiKit.button(text, func(): _do(a))
 	b.disabled = blocker != ""
-	b.tooltip_text = a.get("hint", "")
-	_list.add_child(b)
+	var fx := Effects.of(a)
+	b.tooltip_text = "\n".join(PackedStringArray([a.get("hint", ""), Effects.summary(fx)])).strip_edges()
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var chips := EffectChips.new()
+	chips.set_effects(fx)
+	chips.custom_minimum_size.x = CHIPS_W
+	chips.max_shown = CHIPS_W / EffectChips.CELL
+	var row := HBoxContainer.new()
+	row.add_child(chips)
+	row.add_child(b)
+	_list.add_child(row)
 
 
 func _do(a: Dictionary) -> void:
