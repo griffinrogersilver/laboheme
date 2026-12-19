@@ -344,6 +344,28 @@ for h in (load("help.json") or []):
         if ph not in ("move", "interact", "journal", "settings", "save", "load"):
             errors.append(f"help '{h.get('title')}': unknown placeholder {{{ph}}}")
 
+# Day 89: scenes — rectangular maps, every character explained, doors lead to real places.
+_manifest = load("manifest.json") or {}
+for sid in _manifest.get("scenes", []):
+    sc = load(f"scenes/{sid}.json") or {}
+    rows = sc.get("map", [])
+    where = f"scene {sid}"
+    if not rows:
+        errors.append(f"{where}: empty map")
+        continue
+    if len({len(r) for r in rows}) != 1:
+        errors.append(f"{where}: rows have different lengths")
+    legend, slots = sc.get("legend", {}), sc.get("slots", {})
+    for ch in sorted(set("".join(rows))):
+        if ch not in legend and ch not in slots:
+            errors.append(f"{where}: map character {ch!r} isn't in the legend or slots")
+    for ch, loc in slots.items():
+        if loc not in _loc_ids:
+            errors.append(f"{where}: slot {ch!r} leads to unknown place {loc}")
+    for ch in sc.get("solid_slots", []):
+        if ch not in slots:
+            errors.append(f"{where}: solid slot {ch!r} isn't a slot")
+
 # Every test_* function in run_tests.gd must be called from _ready (days 27-34 were missed until day 35).
 _src = open(os.path.join(ROOT, "..", "tests", "run_tests.gd"), encoding="utf-8").read()
 _uncalled = sorted(set(re.findall(r"^func (test_\w+)\(", _src, re.M)) - set(re.findall(r"^\t(test_\w+)\(\)", _src, re.M)))

@@ -87,6 +87,7 @@ func _ready() -> void:
 	test_journal_sections()
 	test_ui_components()
 	test_state_fields()
+	test_scene_data()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1578,3 +1579,16 @@ func test_state_fields() -> void:
 	body = body.substr(0, body.find("\nfunc ", 10))
 	for f in SaveLoad.FIELDS:
 		check(body.contains("\t%s = " % f), "reset_state() resets %s" % f)
+
+
+## Day 89: scenes are data; the Seine scene loads and answers the world's questions.
+func test_scene_data() -> void:
+	var SM = load("res://scripts/world/scene_map.gd")
+	var sc = SM.load_scene("seine")
+	check(sc.width() > 0 and sc.height() > 0, "the Seine scene loads (%dx%d)" % [sc.width(), sc.height()])
+	var spots: Dictionary = sc.spots()
+	for loc in ["home", "cafe", "quay", "park"]:
+		check(spots.has(loc), "the scene has a %s" % loc)
+	check(sc.is_solid(spots["home"]) and not sc.is_solid(spots["quay"]), "doors block, the quay is walkable")
+	check(sc.is_solid(Vector2i(-1, 0)), "outside the map blocks")
+	check(sc.tile_at(spots["home"].x, spots["home"].y)[0] == "door", "doors draw as doors")
