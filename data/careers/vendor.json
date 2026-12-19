@@ -1,0 +1,150 @@
+{
+ "id": "vendor",
+ "name": "Vendor",
+ "skill": "commerce",
+ "start_money": 60,
+ "description": "Buy crates of goods wholesale and sell them at your stall. Later, buy canvases from hungry artists and sell them at the gallery when their value rises. A merchant's road from hawker to art dealer.",
+ "ranks": [
+  {
+   "title": "Hawker",
+   "xp": 0,
+   "text": ""
+  },
+  {
+   "title": "Porter-trader",
+   "xp": 60,
+   "text": "The porters of Les Halles let you trade alongside them."
+  },
+  {
+   "title": "Stallholder",
+   "xp": 150,
+   "text": "You have a stall with your name painted on it."
+  },
+  {
+   "title": "Bouquiniste",
+   "xp": 280,
+   "text": "You hold a licence for a green box on the quays."
+  },
+  {
+   "title": "Shopkeeper",
+   "xp": 450,
+   "text": "A real shop, with a bell over the door."
+  },
+  {
+   "title": "Merchant",
+   "xp": 680,
+   "text": "You trade by the wagon-load."
+  },
+  {
+   "title": "Art dealer",
+   "xp": 960,
+   "text": "Painters court you, critics fear you."
+  },
+  {
+   "title": "Gallery owner",
+   "xp": 1300,
+   "text": "Your gallery sets the season's taste."
+  },
+  {
+   "title": "Tastemaker",
+   "xp": 1700,
+   "text": "What you hang today, museums buy tomorrow."
+  },
+  {
+   "title": "Legendary dealer",
+   "xp": 2200,
+   "text": "Historians will write about your eye."
+  }
+ ],
+ "actions": [
+  {
+   "id": "buy_stock",
+   "label": "Buy ten crates wholesale",
+   "location": "market",
+   "minutes": 60,
+   "cost": 12,
+   "special": "buy_stock",
+   "xp": {
+    "commerce": 4
+   },
+   "career_xp": 6
+  },
+  {
+   "id": "run_stall",
+   "label": "Run your stall",
+   "locations": [
+    "market",
+    "quay"
+   ],
+   "minutes": 180,
+   "special": "run_stall",
+   "requires": {
+    "stock": 1
+   },
+   "needs": {
+    "energy": -10,
+    "social": 8
+   },
+   "xp": {
+    "commerce": 14,
+    "charm": 2
+   },
+   "career_xp": 18
+  },
+  {
+   "id": "supplies",
+   "label": "Sell paints and canvas to painters",
+   "location": "studio",
+   "minutes": 90,
+   "needs": {
+    "social": 8
+   },
+   "earn": {
+    "base": 5,
+    "per_level": 1.2,
+    "skill": "commerce"
+   },
+   "earn_label": "from the painters",
+   "xp": {
+    "commerce": 6
+   },
+   "career_xp": 10,
+   "requires": {
+    "rank": 2
+   }
+  },
+  {
+   "id": "buy_cheap_art",
+   "label": "Buy a canvas from a hungry artist",
+   "location": "cafe",
+   "minutes": 60,
+   "cost": 14,
+   "special": "buy_cheap_art",
+   "xp": {
+    "commerce": 8
+   },
+   "career_xp": 14,
+   "requires": {
+    "rank": 3
+   },
+   "hint": "Its true value is hidden until you sell it at the gallery."
+  },
+  {
+   "id": "appraise",
+   "label": "Appraise canvases for the dealer",
+   "location": "gallery",
+   "minutes": 90,
+   "earn": {
+    "base": 6,
+    "per_level": 1.5,
+    "skill": "commerce"
+   },
+   "earn_label": "for appraisals",
+   "xp": {
+    "commerce": 8,
+    "painting": 2
+   },
+   "career_xp": 12
+  }
+ ]
+}
