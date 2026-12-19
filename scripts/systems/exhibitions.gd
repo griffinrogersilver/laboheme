@@ -6,6 +6,7 @@ extends RefCounted
 
 const Economy = preload("res://scripts/systems/economy.gd")
 const Relationships = preload("res://scripts/systems/relationships.gd")
+const Critics = preload("res://scripts/systems/critics.gd")
 
 const WINDOW := 5          # days before judging when submissions are open
 const MEDAL_MARGIN := 25   # points above the jury bar for a medal
@@ -134,13 +135,15 @@ static func _judge(id: String, entry: Dictionary) -> void:
 			Game.works.append(w)
 			body += "\n\n“%s” comes home with you, worth more for having been seen." % w["title"]
 		Game.log_event("Accepted at %s%s." % [e["name"], " (medal)" if medal else ""])
+		body += "\n\n" + Critics.review(w["type"], "medal" if medal else "accepted")
 		Events.story_card.emit(title, body)
 	else:
 		Game.reputation = maxf(0.0, Game.reputation - 1.0)
 		Game.works.append(w)
 		Game.bump("exhibit_refused")
 		Game.log_event("Refused by %s." % e["name"])
-		Events.story_card.emit(title, "%s\n\n“%s” is returned to you." % [e["refused"], w["title"]])
+		var review := Critics.review(w["type"], "refused")
+		Events.story_card.emit(title, "%s\n\n“%s” is returned to you.\n\n%s" % [e["refused"], w["title"], review])
 
 
 ## One line per show in this era for the journal.

@@ -292,6 +292,21 @@ for m in _mem:
     if "when" in m:
         _mem_cond(m["when"], where)
 
+# Day 42: critics need a paper for every era, review lines for every outcome, and two %s slots.
+_crit = load("critics.json") or {}
+for era_id in eras:
+    if era_id not in _crit.get("eras", {}):
+        errors.append(f"critics: no paper for era {era_id}")
+for outcome in ("medal", "accepted", "refused", "scandal"):
+    lines = _crit.get("reviews", {}).get(outcome, [])
+    if not lines:
+        errors.append(f"critics: no review lines for {outcome}")
+    for ln in lines:
+        if ln.count("%s") != 2:
+            errors.append(f"critics: review line needs exactly two %s: {ln[:40]}")
+    if outcome not in _crit.get("demand", {}):
+        errors.append(f"critics: no demand shift for {outcome}")
+
 # Day 39: guide tips use story conditions (plus need_below on a real need).
 _guide = load("guide.json") or []
 _gids = set()

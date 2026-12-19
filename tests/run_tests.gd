@@ -16,6 +16,7 @@ const Memoirs = preload("res://scripts/systems/memoirs.gd")
 const Exhibitions = preload("res://scripts/systems/exhibitions.gd")
 const Commissions = preload("res://scripts/systems/commissions.gd")
 const Guide = preload("res://scripts/systems/guide.gd")
+const Critics = preload("res://scripts/systems/critics.gd")
 
 var passed := 0
 var failed := 0
@@ -49,6 +50,7 @@ func _ready() -> void:
 	test_exhibitions()
 	test_commissions()
 	test_guide()
+	test_critics()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -837,5 +839,30 @@ func test_guide() -> void:
 	check(not Game.hints_seen.has("evicted"), "situational tips wait for their situation")
 	check(Game.hints_seen.has("journal") and Game.hints_seen.has("rent"), "timed tips appear in the first days")
 	check(Plots.cond_met({"type": "need_below", "need": "energy", "value": 101}), "need_below compares needs")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 42: reviews after exhibitions move demand; a refusal can become a succès de scandale.
+func test_critics() -> void:
+	Game.new_game("custom", {"name": "Reviewed", "career": "painter", "era": "1874"})
+	var base := Economy.demand("painting")
+	var t := Critics.review("painting", "medal", 0.9)
+	check(Economy.demand("painting") > base, "a rave raises demand")
+	check(t.contains("Louis Leroy") and t.contains("Le Charivari"), "1874's critic is Leroy in Le Charivari")
+	Game.market["painting"] = 1.0
+	Critics.review("painting", "refused", 0.99)
+	check(Economy.demand("painting") < 1.0, "being ignored lowers demand")
+	check(Game.count("scandal") == 0, "most refusals are just refusals")
+	Game.market["painting"] = 1.0
+	var rep := Game.reputation
+	Critics.review("painting", "refused", 0.0)
+	check(Game.count("scandal") == 1, "some refusals become a scandal")
+	check(Economy.demand("painting") > 1.0 and Game.reputation > rep, "a scandal sells")
+	Game.check_progress()
+	check(Game.memoirs.has("scandal"), "a scandal is a memoir")
+	for era in Data.era_order:
+		Game.era_id = era
+		check(Critics.review("poem", "accepted", 0.5).length() > 20, "%s has a critic" % era)
 	Game.ui_lock = 0
 	Game.running = false
