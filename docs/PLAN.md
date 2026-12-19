@@ -209,3 +209,13 @@ never played for spectacle. Dialogue is invented and clearly game fiction.
 | 58 | Works tab advice: best buyer today, open shows and commissions each work fits | 2 | `feature/works-advice` |
 | 59 | The collection's market: weekly drift and rare discoveries | 2 | `feature/collection-market` |
 | 60 | Tests on the target machine (in the background), report 56–60, release v1.8 — **CHECKPOINT 15** | 3 | `docs` |
+
+## v1.9 schedule (days 61–65)
+
+| Day | Work | Est. hours | Branch |
+|---|---|---|---|
+| 61 | Simulator models vernissages and the collection market; the weekly swing made even (it had doubled the trend) | 2 | `balance/sim-v19` |
+| 62 | Famous rivals: medals they take make them stronger | 2 | `feature/rival-fame` |
+| 63 | "Upcoming" dates in the journal's Life tab | 2 | `feature/calendar` |
+| **64** | Smoke test, screenshot — **CHECKPOINT 16** | 1 | `docs` |
+| 65 | Tests, report 61–65, release v1.9 | 2 | `docs` |
