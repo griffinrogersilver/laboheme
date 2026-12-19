@@ -141,3 +141,45 @@ After release, GitHub was connected and the user created the empty private repos
 `griffinrogersilver/laboheme`. All branches were pushed. The session's git proxy refused tag
 pushes and tag creation, so each checkpoint is also published as a branch
 (`checkpoints/day-NN`, `release/v1.0.0`). `tools/recreate_checkpoints.sh` accepts either form.
+
+## Checkpoint 6 — Day 24 (v1.1: routines, audio, balance, furniture)
+
+**Built**
+- *Day 21, NPC routines:* 8 routine types (`data/schedules.json`: fixed, bohemian, painter, worker,
+  host, night owl, writer, stroller), each covering 24 hours exactly. NPCs walk a breadth-first
+  route between doors when the hour changes, and go indoors ("off") to sleep. After a long time
+  jump they are placed directly. The journal shows where each person is right now and their routine.
+- *Day 22, procedural audio:* the `Audio` autoload composes a 4-bar looping theme per era from a
+  seeded scale and chord progression. 1872 is a musette waltz on accordion, 1874 gentle piano,
+  1887 a square-wave music-hall tune, 1925 swung jazz piano, and 1971 a plucked-guitar folk loop
+  (Karplus–Strong). Also a city-noise ambience bed (quieter at night) and click, coin, page and
+  level-up sounds. M mutes.
+- *Day 23, balance:* `tools/balance_sim.py` lives each career for 30 days. See `docs/BALANCE.md`.
+- *Day 24, furniture:* bed, easel, desk, piano, bookshelves and stove, each with a pixel icon and a
+  real effect (sleep, work quality, daily inspiration or health, cheaper cooking). Slots by
+  lodging: 2/4/6. The test runner now also writes `test_output.txt`.
+
+**Verification on the target machine (Godot 4.8):** after reloading the project so the editor
+registered the new `Audio` autoload, **1422/1422 tests passed**, including 24-hour coverage of every
+routine, every route between every pair of locations, audio buffers and furniture. The visual smoke
+test captured 15 screens, including the furnished garret.
+
+**Decisions**
+- Audio at 11,025 Hz mono: the lo-fi sound suits the pixel art and keeps generation to well
+  under a second per era.
+- One global `Economy.INCOME_SCALE` (0.3) instead of editing 40 numbers, so future tuning is one line.
+  It is mirrored in the simulation, which reads the same JSON.
+- The game day now starts at 09:00, so the people a story needs are awake for its first step.
+- Furniture effects apply only while you have a home. An evicted bohemian keeps their things, but
+  they do nothing until you rent again.
+
+**Compromises**
+- The balance simulation is a Python port of the formulas. It reads the same JSON, and Godot
+  tests pin the key numbers (wages, XP thresholds), but the two could drift if formulas change
+  without the port being updated.
+- Each era's theme is generated on the main thread the first time you enter the era, which can
+  cause a brief hitch.
+- An external change to `project.godot` (the new autoload) needs Project → Reload Current Project
+  in an open editor. This is noted for the user.
+- Godot tags still can't be pushed from the build session. Checkpoints are branches on GitHub;
+  the tags are in the local clone and the bundles.

@@ -127,3 +127,15 @@ Storylines use well-documented events only (dates, places, works), told at the l
 biography's chapter headings. Characters are portrayed respectfully; sensitive events (the
 1873 Brussels shooting, Van Gogh's illness, Morrison's death) are acknowledged briefly and
 never played for spectacle. Dialogue is invented and clearly game fiction.
+
+---
+
+## v1.1 schedule (days 21–25)
+
+| Day | Work | Est. hours | Branch |
+|---|---|---|---|
+| 21 | NPC daily routines: 8 routine types, walking routes between doors, sleeping off-street | 5 | `feature/npc-schedules` |
+| 22 | Procedural audio: a theme per era, city ambience, sound effects, mute | 5 | `feature/audio` |
+| 23 | Balance pass: 30-day bot simulation per career and era, retune XP and income | 5 | `feature/balance-pass` |
+| **24** | Home furniture (6 pieces, slots by lodging), test report file, test on the target machine — **CHECKPOINT 6** | 5 | `feature/home-interior`, `feature/test-report`, `chore/uids-v1.1` |
+| 25 | Progress report for days 21–25, README update, release v1.1 | 2 | `docs` |
