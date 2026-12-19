@@ -21,6 +21,7 @@ const Apprentice = preload("res://scripts/systems/apprentice.gd")
 const Lives = preload("res://scripts/systems/lives.gd")
 const SeasonReview = preload("res://scripts/systems/season_review.gd")
 const TitleScript = preload("res://scripts/ui/title_screen.gd")
+const JournalScript = preload("res://scripts/ui/journal.gd")
 
 var passed := 0
 var failed := 0
@@ -65,6 +66,7 @@ func _ready() -> void:
 	test_lives_filter()
 	test_rival_entries()
 	test_vernissage()
+	test_works_advice()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1190,5 +1192,27 @@ func test_vernissage() -> void:
 	check(Careers.action_blocker(v) == "", "and again a week later")
 	Game.check_progress()
 	check(Game.memoirs.has("vernissage"), "a first vernissage is a memoir")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 58: the journal says where each unsold work sells best, and what it qualifies for.
+func test_works_advice() -> void:
+	Game.new_game("custom", {"name": "Advised", "career": "painter", "era": "1874"})
+	Economy.create_work("painting", "painting", 30.0)
+	var w: Dictionary = Game.works[-1]
+	var best: Array = Economy.best_buyer(w)
+	check(best[0] != "" and float(best[1]) > 0.0, "a painting has a best buyer")
+	for loc_id in Data.locations:
+		if Data.locations[loc_id].get("buys", {}).has("painting"):
+			check(Economy.sell_price(w, loc_id) <= float(best[1]), "no buyer pays more than the best (%s)" % loc_id)
+	check(JournalScript.work_advice(w).contains("best sold at the") and not JournalScript.work_advice(w).contains("the the"), "the advice names the buyer (%s)" % JournalScript.work_advice(w))
+	check(Economy.best_buyer({"type": "nonsense", "value": 10.0})[0] == "", "unknown work has no buyer")
+	var e := Exhibitions.find("capucines_1874")
+	Game.day = Exhibitions.next_judge_day(e) - 2
+	check(JournalScript.work_advice(w).contains("could go to"), "an open show is suggested")
+	Game.commissions = [{"id": "z", "npc": "renoir", "type": "painting", "min_q": 0, "fee": 5.0, "due": Game.day + 3, "what": "a test"}]
+	check(JournalScript.work_advice(w).contains("commission"), "a matching commission is mentioned")
+	Game.commissions = []
 	Game.ui_lock = 0
 	Game.running = false

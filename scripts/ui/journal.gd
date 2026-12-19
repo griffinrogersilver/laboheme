@@ -139,6 +139,7 @@ func _works() -> String:
 		s += "  (none)\n"
 	for w in Game.works:
 		s += "  “%s” — %s, quality %d, worth ~%s ₣ (%s)\n" % [w["title"], w["type"], int(w["quality"]), Economy.fmt(w["value"]), w["era"]]
+		s += "      [color=#9a8a70]%s[/color]\n" % work_advice(w)
 	s += "\n[b]Collection[/b]  value %s ₣\n" % Economy.fmt(Economy.collection_value())
 	if Game.collection.is_empty():
 		s += "  (none)\n"
@@ -146,6 +147,27 @@ func _works() -> String:
 		s += "  %s — “%s”: %s ₣ (paid %s)\n" % [c["artist"], c["title"], Economy.fmt(c["value"]), Economy.fmt(c["bought"])]
 	s += "\nSold so far: %d works · Earned %d ₣" % [Game.count("sell_any"), Game.count("earned")]
 	return s
+
+
+## Day 58: one line of advice per unsold work: the best buyer today, and any open show or
+## commission it qualifies for.
+static func work_advice(w: Dictionary) -> String:
+	var parts := PackedStringArray()
+	var best: Array = Economy.best_buyer(w)
+	if best[0] != "":
+		var place: String = Data.locations[best[0]].get("name", best[0])
+		if place.begins_with("The "):
+			place = place.substr(4)
+		parts.append("best sold at the %s today, ~%s ₣" % [place.to_lower(), Economy.fmt(float(best[1]))])
+	else:
+		parts.append("nobody buys this kind of work")
+	for e in Exhibitions.in_era():
+		if Exhibitions.window_open(e) and not Exhibitions.entered(e) and e["accepts"].has(w["type"]):
+			parts.append("could go to %s" % e["name"])
+	for c in Game.commissions:
+		if c["type"] == w["type"] and int(w["quality"]) >= int(c["min_q"]):
+			parts.append("meets %s's commission" % Data.npcs.get(c["npc"], {}).get("name", c["npc"]))
+	return "; ".join(parts)
 
 
 func _people() -> String:
