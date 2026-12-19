@@ -8,6 +8,8 @@ const Plots = preload("res://scripts/systems/plots.gd")
 const Schedules = preload("res://scripts/systems/schedules.gd")
 const Relationships = preload("res://scripts/systems/relationships.gd")
 const Memoirs = preload("res://scripts/systems/memoirs.gd")
+const Exhibitions = preload("res://scripts/systems/exhibitions.gd")
+const Commissions = preload("res://scripts/systems/commissions.gd")
 
 var _text: RichTextLabel
 var _tab := "life"
@@ -93,6 +95,12 @@ func _life() -> String:
 	s += "\n[b]Needs[/b]  "
 	for k in Game.NEED_KEYS:
 		s += "%s %d  " % [k.capitalize(), int(Game.needs[k])]
+	var asks := Commissions.journal_lines()
+	if not asks.is_empty():
+		s += "\n\n[b]Commissions[/b]\n" + "\n".join(PackedStringArray(asks))
+	var shows := Exhibitions.journal_lines()
+	if not shows.is_empty():
+		s += "\n\n[b]Exhibitions[/b]\n" + "\n".join(PackedStringArray(shows))
 	if Game.career_id == "writer":
 		s += "\n\nNovel in progress: %d/8 chapters" % Game.chapters.size()
 	if Game.career_id == "vendor":

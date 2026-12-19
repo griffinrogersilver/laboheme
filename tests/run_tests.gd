@@ -13,6 +13,9 @@ const WorldScript = preload("res://scripts/world/world.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
 const Relationships = preload("res://scripts/systems/relationships.gd")
 const Memoirs = preload("res://scripts/systems/memoirs.gd")
+const Exhibitions = preload("res://scripts/systems/exhibitions.gd")
+const Commissions = preload("res://scripts/systems/commissions.gd")
+const Guide = preload("res://scripts/systems/guide.gd")
 
 var passed := 0
 var failed := 0
@@ -43,6 +46,9 @@ func _ready() -> void:
 	test_story_choices()
 	test_settings_and_input()
 	test_memoirs()
+	test_exhibitions()
+	test_commissions()
+	test_guide()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -657,5 +663,179 @@ func test_memoirs() -> void:
 		Plots.cond_met(m["when"])
 	check(Plots.cond_met({"type": "all", "of": []}), "an empty 'all' is true")
 	check(not Plots.cond_met({"type": "any", "of": []}), "an empty 'any' is false")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 37: juried exhibitions — submission window, jury verdicts, medals, refusals, saving.
+func test_exhibitions() -> void:
+	for era in Data.era_order:
+		Game.era_id = era
+		check(not Exhibitions.in_era().is_empty(), "%s has an exhibition" % era)
+	Game.new_game("custom", {"name": "Exhibitor", "career": "painter", "era": "1872"})
+	Game.money = 500.0
+	var salon := Exhibitions.find("salon_1872")
+	Game.day = Exhibitions.next_judge_day(salon) - 2
+	check(Exhibitions.window_open(salon), "submissions open two days before judging")
+	var act := {}
+	for a in Careers.actions_at("gallery"):
+		if a["id"] == "enter_salon_1872":
+			act = a
+	check(not act.is_empty(), "the gallery offers the Salon while submissions are open")
+	check(Careers.action_blocker(act).begins_with("Needs an unsold"), "you need a painting to submit")
+	Economy.create_work("painting", "painting", 40.0)
+	Game.works[-1]["quality"] = 95
+	Economy.create_work("painting", "painting", 40.0)
+	Game.works[-1]["quality"] = 20
+	check(Careers.action_blocker(act) == "", "a painting makes you eligible")
+	Game.do_action(act)
+	check(Game.exhibitions.has("salon_1872"), "the entry is recorded")
+	check(Game.works.size() == 1 and int(Game.works[0]["quality"]) == 20, "your best painting goes to the jury")
+	check(Careers.action_blocker(act) == "Already submitted", "one entry per show")
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(Game.exhibitions.has("salon_1872"), "a pending entry survives save and load")
+	Game.reputation = 50.0
+	var rep_before := Game.reputation
+	Game.day = int(Game.exhibitions["salon_1872"]["judge_day"])
+	Exhibitions.judge_day()
+	check(Game.exhibitions.is_empty(), "the jury sits on judging day")
+	check(Game.count("exhibit_accepted") == 1, "a fine painting is accepted")
+	check(Game.count("exhibit_medal") == 1, "an outstanding one wins a medal")
+	check(Game.reputation > rep_before, "acceptance brings fame")
+	# A weak painting is refused and comes back.
+	Game.reputation = 0.0
+	Game.day = Exhibitions.next_judge_day(salon) - 1
+	Game.works.clear()
+	Economy.create_work("painting", "painting", 40.0)
+	Game.works[-1]["quality"] = 1
+	Exhibitions.enter("salon_1872")
+	Game.day += 1
+	Exhibitions.judge_day()
+	check(Game.count("exhibit_refused") == 1, "a weak painting is refused")
+	check(Game.works.size() == 1, "a refused work is returned")
+	Game.check_progress()
+	check(Game.memoirs.has("hung") and Game.memoirs.has("medal") and Game.memoirs.has("refused"), "exhibitions write memoirs")
+	# The Indépendants have no jury: everything hangs.
+	Game.era_id = "1887"
+	var ind := Exhibitions.find("independants_1887")
+	Game.day = Exhibitions.next_judge_day(ind) - 1
+	Game.works[0]["quality"] = 1
+	Exhibitions.enter("independants_1887")
+	Game.day += 1
+	Exhibitions.judge_day()
+	check(Game.count("exhibit_accepted") == 2, "the Indépendants hang everything")
+	check(Game.count("exhibit_medal") == 1, "and give no medals")
+	Game.era_id = "1872"
+	Game.day = Exhibitions.next_judge_day(salon)
+	check(not Exhibitions.window_open(salon) or Exhibitions.next_judge_day(salon) - Game.day <= Exhibitions.WINDOW, "the window follows the cycle")
+	check(not Exhibitions.journal_lines().is_empty(), "the journal lists this era's shows")
+	check(Exhibitions.journal_lines()[0].begins_with("The Salon de Paris"), "show names keep their own capitals")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 38: commissions — offers, delivery at the café, deadlines, saving.
+func test_commissions() -> void:
+	for career in ["painter", "poet", "bard", "writer"]:
+		Game.new_game("custom", {"name": "Hire", "career": career, "era": "1874"})
+		check(Commissions.work_type() != "", "%s can be commissioned" % career)
+		var c := Commissions.offer()
+		check(not c.is_empty() and c["type"] == Commissions.work_type(), "%s gets requests for their own kind of work" % career)
+	Game.new_game("custom", {"name": "Trader", "career": "vendor", "era": "1874"})
+	check(Commissions.work_type() == "", "vendors aren't commissioned")
+	check(Commissions.offer().is_empty(), "so nobody asks them")
+	Game.new_game("custom", {"name": "Hire", "career": "painter", "era": "1887"})
+	var c := Commissions.offer()
+	var npc: String = c["npc"]
+	var rel_before := Game.relationship(npc)
+	var act := {}
+	for a in Careers.actions_at("cafe"):
+		if a["id"] == "deliver_" + c["id"]:
+			act = a
+	check(not act.is_empty(), "the café offers the delivery")
+	check(Careers.action_blocker(act).begins_with("Needs an unsold"), "you need a good enough painting")
+	Economy.create_work("painting", "painting", 30.0)
+	Game.works[-1]["quality"] = int(c["min_q"]) - 1
+	check(Careers.action_blocker(act) != "", "a painting below the bar won't do")
+	Economy.create_work("painting", "painting", 30.0)
+	Game.works[-1]["quality"] = 99
+	Economy.create_work("painting", "painting", 30.0)
+	Game.works[-1]["quality"] = int(c["min_q"]) + 1
+	var money_before := Game.money
+	Game.do_action(act)
+	check(Game.commissions.is_empty(), "the commission is fulfilled")
+	check(Game.money > money_before, "and paid")
+	check(Game.relationship(npc) >= rel_before + 10, "and the client likes you more")
+	var kept := []
+	for w in Game.works:
+		kept.append(int(w["quality"]))
+	check(kept.has(99), "your best painting is kept for the exhibitions")
+	check(Game.memoirs.has("commissioned"), "the first commission is a memoir")
+	# Deadlines.
+	var late := Commissions.offer()
+	var late_npc: String = late["npc"]
+	var r := Game.relationship(late_npc)
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(Game.commissions.size() == 1, "an open commission survives save and load")
+	Game.day = int(Game.commissions[0]["due"]) + 1
+	Commissions.daily()
+	check(Commissions.find(late["id"]).is_empty(), "a missed deadline ends the request")
+	check(Game.relationship(late_npc) < r, "and costs the friendship")
+	for i in 10:
+		Commissions.offer()
+	var askers := {}
+	for oc in Game.commissions:
+		askers[oc["npc"]] = true
+	check(askers.size() == Game.commissions.size(), "nobody has two open requests at once")
+	Game.commissions.clear()
+	Game.commissions.append({"id": "x", "npc": late_npc, "type": "painting", "min_q": 10, "fee": 5.0, "due": Game.day + 3, "what": "a test"})
+	Game.commissions.append({"id": "y", "npc": npc, "type": "painting", "min_q": 10, "fee": 5.0, "due": Game.day + 3, "what": "a test"})
+	seed(2)
+	for i in 30:
+		Commissions.daily()
+	check(Game.commissions.size() <= int(Data.commissions["max_open"]), "no more than %d open at once" % int(Data.commissions["max_open"]))
+	check(not Commissions.journal_lines().is_empty(), "the journal lists open commissions")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 39: the first-day guide shows each tip once, spaced out, and can be switched off.
+func test_guide() -> void:
+	Game.hints_enabled = true
+	Game.new_game("custom", {"name": "Newcomer", "career": "poet", "era": "1872"})
+	Game.check_progress()
+	check(Game.hints_seen.has("welcome"), "a newcomer is welcomed")
+	Game.needs["hunger"] = 10.0
+	Game.check_progress()
+	check(not Game.hints_seen.has("hungry"), "tips are spaced out")
+	Game.last_hint_at = -1
+	Game.check_progress()
+	check(Game.hints_seen.has("hungry"), "hunger brings the food tip")
+	var seen := Game.hints_seen.size()
+	Game.hints_enabled = false
+	Game.last_hint_at = -1
+	Game.needs["energy"] = 5.0
+	Game.check_progress()
+	check(Game.hints_seen.size() == seen, "no tips when hints are off")
+	Game.hints_enabled = true
+	Game.last_hint_at = -1
+	Game.check_progress()
+	check(Game.hints_seen.has("tired"), "tips resume when switched back on")
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(Game.hints_seen.has("tired"), "seen tips survive save and load")
+	Game.running = true
+	for i in 40:
+		Game.last_hint_at = -1
+		Game.day += 1
+		Game.check_progress()
+	check(not Game.hints_seen.has("evicted"), "situational tips wait for their situation")
+	check(Game.hints_seen.has("journal") and Game.hints_seen.has("rent"), "timed tips appear in the first days")
+	check(Plots.cond_met({"type": "need_below", "need": "energy", "value": 101}), "need_below compares needs")
 	Game.ui_lock = 0
 	Game.running = false
