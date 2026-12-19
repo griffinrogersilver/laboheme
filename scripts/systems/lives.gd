@@ -41,8 +41,10 @@ static func retire() -> Dictionary:
 	if f != null:
 		f.store_string(JSON.stringify(lives, "  "))
 		f.close()
-	if move_save and FileAccess.file_exists(SaveLoad.SAVE_PATH):
-		DirAccess.rename_absolute(SaveLoad.SAVE_PATH, retired_save_path)
+	var live_path := SaveLoad.path(SaveLoad.slot)
+	if move_save and FileAccess.file_exists(live_path):
+		var dest := retired_save_path if SaveLoad.slot == 1 else retired_save_path.replace(".json", "_%d.json" % SaveLoad.slot)
+		DirAccess.rename_absolute(live_path, dest)
 	Game.log_event("Retired after %d days." % Game.day)
 	Game.running = false
 	Game.ui_lock = 0

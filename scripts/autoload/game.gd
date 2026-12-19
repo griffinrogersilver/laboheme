@@ -189,6 +189,7 @@ func reset_state() -> void:
 ## Starts a new life. `custom` is used only for the player-invented bohemian.
 func new_game(char_id: String, custom: Dictionary = {}) -> void:
 	reset_state()
+	SaveLoad.slot = SaveLoad.free_slot()   # day 78: a new life gets its own save slot
 	var c: Dictionary = Data.characters.get(char_id, {})
 	character_id = char_id
 	display_name = custom.get("name", c.get("name", "Anonyme"))
@@ -391,5 +392,5 @@ func save_game() -> bool:
 	return SaveLoad.save_game()
 
 
-func load_game() -> bool:
-	return SaveLoad.load_game()
+func load_game(s: int = -1) -> bool:
+	return SaveLoad.load_game(s)

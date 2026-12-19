@@ -82,6 +82,7 @@ func _ready() -> void:
 	test_life_numbers()
 	test_lives_numbers()
 	test_help()
+	test_save_slots()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1472,3 +1473,38 @@ func test_help() -> void:
 	Keybinds.rebind("journal", KEY_K)
 	check(Help.text().contains("journal (K)"), "and follows a rebind")
 	Keybinds.reset()
+
+
+## Day 78: three save slots; slot 1 is the old save path; tests use their own files.
+func test_save_slots() -> void:
+	var real_prefix: String = SaveLoad.prefix
+	check(SaveLoad.path(1) == "user://save.json" and SaveLoad.path(2) == "user://save_2.json", "slot 1 keeps the original save file")
+	SaveLoad.prefix = "user://test_slot"
+	for s in range(1, SaveLoad.SLOTS + 1):
+		if SaveLoad.has_slot(s):
+			DirAccess.remove_absolute(SaveLoad.path(s))
+	check(not SaveLoad.has_save() and SaveLoad.latest_slot() == 0, "no saves to begin with")
+	Game.new_game("custom", {"name": "First", "career": "poet", "era": "1872"})
+	check(SaveLoad.slot == 1, "the first life goes in slot 1")
+	SaveLoad.save_game()
+	Game.new_game("custom", {"name": "Second", "career": "painter", "era": "1925"})
+	check(SaveLoad.slot == 2, "a new life takes the next empty slot")
+	Game.day = 9
+	SaveLoad.save_game()
+	check(SaveLoad.slot_info(2).contains("Second — day 9"), "a slot describes its life (%s)" % SaveLoad.slot_info(2))
+	check(SaveLoad.slot_info(3) == "", "an empty slot says nothing")
+	check(SaveLoad.load_game(1) and Game.display_name == "First" and SaveLoad.slot == 1, "any slot can be loaded")
+	Game.day = 4
+	SaveLoad.save_game()
+	var dn := Game.display_name
+	SaveLoad.load_game(2)
+	check(Game.display_name == "Second" and dn == "First", "saving goes to the loaded life's slot")
+	Game.new_game("custom", {"name": "Third", "career": "bard", "era": "1971"})
+	SaveLoad.save_game()
+	check(SaveLoad.slot == 3 and SaveLoad.has_slot(3), "three lives, three slots")
+	for s in range(1, SaveLoad.SLOTS + 1):
+		DirAccess.remove_absolute(SaveLoad.path(s))
+	SaveLoad.prefix = real_prefix
+	SaveLoad.slot = 1
+	Game.ui_lock = 0
+	Game.running = false
