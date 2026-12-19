@@ -3,6 +3,7 @@ extends Node2D
 ## Seine. The layout is shared by every era; names, colours and inhabitants change.
 
 const T := 16
+const NameTag = preload("res://scripts/world/name_tag.gd")
 const MAP := [
 	"rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.ggggggggg",
 	"rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.gTgggggTg",
@@ -133,19 +134,9 @@ func _rebuild_labels() -> void:
 	_labels.clear()
 	for loc_id in spots:
 		var t: Vector2i = spots[loc_id]
-		var l := Label.new()
-		l.text = Data.location_name(loc_id, Game.era_id)
-		l.add_theme_font_size_override("font_size", 5)
-		l.add_theme_color_override("font_color", Color(1, 0.95, 0.8))
-		l.add_theme_color_override("font_outline_color", Color(0.05, 0.04, 0.06))
-		l.add_theme_constant_override("outline_size", 3)
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		l.size = Vector2(72, 14)
-		var above := 1 if loc_id != "park" and loc_id != "quay" else -1
-		l.position = Vector2(t.x * T + T / 2.0 - 36.0, (t.y - above) * T - 2)
-		l.z_index = 5
+		var below: bool = loc_id == "park" or loc_id == "quay"
+		var door := Vector2(t.x * T + T / 2.0, t.y * T + T / 2.0)
+		var l := NameTag.place(Data.location_name(loc_id, Game.era_id), door, below)
 		add_child(l)
 		_labels.append(l)
 

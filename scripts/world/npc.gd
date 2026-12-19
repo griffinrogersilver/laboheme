@@ -7,6 +7,7 @@ const T := 16
 const WANDER_SPEED := 22.0
 const WALK_SPEED := 42.0
 
+const NameTag = preload("res://scripts/world/name_tag.gd")
 var npc_id := ""
 var world  # the World node (untyped so its methods resolve at runtime)
 var home := Vector2i.ZERO      # tile the NPC idles around
@@ -29,15 +30,7 @@ func _ready() -> void:
 	_sprite.texture = _frames[0]
 	_sprite.offset = Vector2(0, -6)
 	add_child(_sprite)
-	_name_label = Label.new()
-	_name_label.text = data.get("name", npc_id)
-	_name_label.add_theme_font_size_override("font_size", 5)
-	_name_label.add_theme_color_override("font_color", Color(1, 0.9, 0.6) if data.get("historical", false) else Color(0.85, 0.9, 1))
-	_name_label.add_theme_color_override("font_outline_color", Color(0, 0, 0))
-	_name_label.add_theme_constant_override("outline_size", 2)
-	_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_name_label.size = Vector2(80, 8)
-	_name_label.position = Vector2(-40, -24)
+	_name_label = NameTag.person(data.get("name", npc_id), data.get("historical", false))
 	add_child(_name_label)
 	z_index = 2
 	_target = position

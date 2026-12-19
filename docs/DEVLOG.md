@@ -523,3 +523,22 @@ test clean (21 screens).
 
 **Verified:** 1913/1913 tests in Godot 4.8 on the target machine, run in the background; smoke
 test clean (22 screens).
+
+## Checkpoint 21 — Day 84 (v2.3 released: polish and decoupling)
+
+**Built**
+- `scripts/world/name_tag.gd`: one component for character and building labels (names under
+  the feet, wider signs).
+- Opaque panels (`ui_kit.gd`); title pages above the skyline with `PAGE_HEIGHT` and one Back
+  button; place menus fit their contents.
+- `scripts/systems/action_providers.gd`: exhibitions, commissions and apprentices declare
+  `HANDLES`/`actions_at`/`blocker`/`perform`; `careers.gd` routes to them and a test guards the
+  boundary.
+- `docs/ARCHITECTURE.md`: layers, rules, component map, recipes.
+
+**Decisions**
+- The baseline for future edits is this release; the guide explains where each kind of change
+  goes so edits stay local.
+
+**Verified:** 1925/1925 tests in Godot 4.8 on the target machine, run in the background; smoke
+test clean (22 screens).

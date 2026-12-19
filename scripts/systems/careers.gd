@@ -22,9 +22,7 @@ const Leveling = preload("res://scripts/systems/leveling.gd")
 const TimeSys = preload("res://scripts/systems/time_system.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
-const Exhibitions = preload("res://scripts/systems/exhibitions.gd")
-const Commissions = preload("res://scripts/systems/commissions.gd")
-const Apprentice = preload("res://scripts/systems/apprentice.gd")
+const ActionProviders = preload("res://scripts/systems/action_providers.gd")
 
 
 static func rank_threshold(career_id: String, rank: int) -> int:
@@ -106,12 +104,8 @@ static func actions_at(loc_id: String) -> Array:
 			copy2["career"] = Game.career_id
 			copy2["location"] = loc_id
 			out.append(copy2)
-	# Day 37: juried exhibitions open for submissions here.
-	out.append_array(Exhibitions.actions_at(loc_id))
-	# Day 38: commissions are delivered at the café.
-	out.append_array(Commissions.actions_at(loc_id))
-	# Day 44: an apprentice, from rank 7.
-	out.append_array(Apprentice.actions_at(loc_id))
+	# Exhibitions, commissions, apprentices… (see action_providers.gd).
+	out.append_array(ActionProviders.actions_at(loc_id))
 	# Furniture for sale at home, one action per item not yet owned.
 	if loc_id == "home":
 		for fid in Data.furniture_order:
@@ -181,14 +175,9 @@ static func action_blocker(a: Dictionary) -> String:
 			return "Fund an artist first"
 		if Game.counters.has("vernissage_day") and Game.day - Game.count("vernissage_day") < 7:
 			return "Next vernissage from day %d" % (Game.count("vernissage_day") + 7)
-	if a.get("special", "") == "deliver_commission":
-		var cb := Commissions.blocker(a)
-		if cb != "":
-			return cb
-	if a.get("special", "") in ["enter_exhibition", "lend_exhibition"]:
-		var eb := Exhibitions.blocker(a)
-		if eb != "":
-			return eb
+	var pb := ActionProviders.blocker(a)
+	if pb != "":
+		return pb
 	if a.get("special", "") == "buy_furniture" and Game.furniture.size() >= Economy.furniture_slots():
 		return "No room (%d/%d) — move somewhere bigger" % [Game.furniture.size(), Economy.furniture_slots()]
 	if a.get("special", "") == "upgrade_home" and Economy.upgrade_cost() < 0.0:
@@ -252,6 +241,10 @@ static func perform(a: Dictionary) -> void:
 	var minutes := int(a.get("minutes", 0))
 	var message: String = a.get("text", "")
 
+	# Actions owned by another system (exhibitions, commissions, apprentices…).
+	if ActionProviders.handles(a):
+		message = ActionProviders.perform(a)
+
 	match special:
 		"sleep":
 			Needs.sleep(maxi(60, TimeSys.minutes_until_morning()), Economy.sleep_quality())
@@ -277,18 +270,6 @@ static func perform(a: Dictionary) -> void:
 			Game.bump("furniture")
 			message = "The %s is carried up the stairs. %s" % [Data.furniture[fid]["name"].to_lower(), Data.furniture[fid].get("description", "")]
 			Game.log_event("Bought a %s." % Data.furniture[fid]["name"].to_lower())
-		"take_apprentice":
-			message = Apprentice.take()
-		"give_lesson":
-			message = Apprentice.lesson()
-		"deliver_commission":
-			message = Commissions.deliver(a.get("item", ""))
-		"opening_stall":
-			message = Exhibitions.opening_stall(a.get("item", ""))
-		"lend_exhibition":
-			message = Exhibitions.lend(a.get("item", ""))
-		"enter_exhibition":
-			message = Exhibitions.enter(a.get("item", ""))
 		"buy_stock":
 			Game.stock += 10
 			message = "You buy ten crates of goods. Stock: %d." % Game.stock

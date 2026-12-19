@@ -1,0 +1,44 @@
+extends RefCounted
+## Action providers (decoupling pass). Systems that add their own actions to places register
+## here instead of being wired into careers.gd one by one. A provider is a script with:
+##   const HANDLES := ["special_a", ...]          the action "special"s it owns
+##   static func actions_at(loc_id) -> Array      actions it offers at a place
+##   static func blocker(a) -> String             "" if the action can run, else why not
+##   static func perform(a) -> String             runs it; returns the message to show
+## To add a system: write those four members and add the script to PROVIDERS. To remove one,
+## delete its line. careers.gd never needs to change.
+
+const PROVIDERS := [
+	preload("res://scripts/systems/exhibitions.gd"),
+	preload("res://scripts/systems/commissions.gd"),
+	preload("res://scripts/systems/apprentice.gd"),
+]
+
+
+static func actions_at(loc_id: String) -> Array:
+	var out := []
+	for p in PROVIDERS:
+		out.append_array(p.actions_at(loc_id))
+	return out
+
+
+static func _owner(a: Dictionary):
+	var sp: String = a.get("special", "")
+	for p in PROVIDERS:
+		if p.HANDLES.has(sp):
+			return p
+	return null
+
+
+static func handles(a: Dictionary) -> bool:
+	return _owner(a) != null
+
+
+static func blocker(a: Dictionary) -> String:
+	var p = _owner(a)
+	return p.blocker(a) if p != null else ""
+
+
+static func perform(a: Dictionary) -> String:
+	var p = _owner(a)
+	return p.perform(a) if p != null else ""
