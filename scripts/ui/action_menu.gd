@@ -1,0 +1,98 @@
+extends "res://scripts/ui/modal.gd"
+## Menu shown when entering a location: generic actions, career actions, selling, travel.
+
+const Careers = preload("res://scripts/systems/careers.gd")
+const Economy = preload("res://scripts/systems/economy.gd")
+const Plots = preload("res://scripts/systems/plots.gd")
+
+signal travel_requested
+
+var loc_id := ""
+var _list: VBoxContainer
+
+
+func _panel_size() -> Vector2:
+	return Vector2(330, 200)
+
+
+func open_location(id: String) -> void:
+	loc_id = id
+	Game.bump("visit:" + id)
+	open_modal()
+	rebuild()
+
+
+func rebuild() -> void:
+	UiKit.clear(body)
+	var loc: Dictionary = Data.locations.get(loc_id, {})
+	body.add_child(UiKit.label(Data.location_name(loc_id, Game.era_id), 12, UiKit.GOLD))
+	var blurb: String = Data.era(Game.era_id).get("location_blurbs", {}).get(loc_id, loc.get("description", ""))
+	body.add_child(UiKit.wrap_label(blurb, 7, 318))
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(318, 190)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	body.add_child(scroll)
+	_list = VBoxContainer.new()
+	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(_list)
+
+	for a in Careers.actions_at(loc_id):
+		_add_action(a)
+
+	# Selling your own works here.
+	var sellable := Economy.sellable_here(loc_id)
+	if not sellable.is_empty():
+		_list.add_child(UiKit.label("— Sell your work —", 8, UiKit.GOLD))
+		for i in sellable:
+			var w: Dictionary = Game.works[i]
+			var idx: int = i
+			var price := Economy.sell_price(w, loc_id)
+			_list.add_child(UiKit.button("Sell “%s” (%s, q%d) — %s ₣" % [w["title"], w["type"], w["quality"], Economy.fmt(price)],
+				func(): _sell(idx)))
+	# Selling from a collection (patrons and dealers) at galleries.
+	if loc.get("buys_collection", false) and not Game.collection.is_empty():
+		_list.add_child(UiKit.label("— Your collection —", 8, UiKit.GOLD))
+		for j in Game.collection.size():
+			var c: Dictionary = Game.collection[j]
+			var jdx: int = j
+			_list.add_child(UiKit.button("Sell %s's “%s” — %s ₣ (paid %s)" % [c["artist"], c["title"], Economy.fmt(c["value"]), Economy.fmt(c["bought"])],
+				func(): _sell_collection(jdx)))
+	body.add_child(UiKit.button("Leave", close_modal))
+
+
+func _add_action(a: Dictionary) -> void:
+	var blocker := Careers.action_blocker(a)
+	var desc := Careers.describe(a)
+	var text: String = a.get("label", a.get("id", "?"))
+	if a.has("career"):
+		text = "★ " + text
+	if desc != "":
+		text += "  (" + desc + ")"
+	if blocker != "":
+		text += "  — " + blocker
+	var b := UiKit.button(text, func(): _do(a))
+	b.disabled = blocker != ""
+	b.tooltip_text = a.get("hint", "")
+	_list.add_child(b)
+
+
+func _do(a: Dictionary) -> void:
+	if a.get("special", "") == "travel":
+		close_modal()
+		travel_requested.emit()
+		return
+	Game.do_action(a)
+	if is_open:
+		rebuild()
+
+
+func _sell(i: int) -> void:
+	Economy.sell_work(i, loc_id)
+	Plots.check()
+	rebuild()
+
+
+func _sell_collection(i: int) -> void:
+	Economy.sell_from_collection(i)
+	Plots.check()
+	rebuild()
