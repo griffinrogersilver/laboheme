@@ -17,6 +17,7 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 41–45](days-41-45.md) | 41-45 | v1.5: market-aware simulator, critics, biography, apprentices | 7 |
 | [Days 46–50](days-46-50.md) | 46-50 | v1.6: past lives, critics who remember, loans, season reviews | 7 |
 | [Days 51–55](days-51-55.md) | 51-55 | v1.7: season income, opening stalls, background testing, past-lives filters | 6 |
+| [Days 56–60](days-56-60.md) | 56-60 | v1.8: rivals at the shows, vernissages, works advice, collection market | 5 |
 
 ## Long-lived branches
 
@@ -34,4 +35,5 @@ Each report covers five planned development days: what was done, the decisions m
 | `release/v1.5.0` | the 1.5 release |
 | `release/v1.6.0` | the 1.6 release |
 | `release/v1.7.0` | the 1.7 release |
+| `release/v1.8.0` | the 1.8 release |
 | `backups` | git bundles of every checkpoint (these include the tags) |
