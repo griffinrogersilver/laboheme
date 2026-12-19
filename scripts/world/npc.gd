@@ -38,6 +38,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	# Name tags appear only when the player is close, so crowded doorways stay readable.
+	if world.player != null:
+		_name_label.visible = world.player.position.distance_to(position) < 40.0
 	if Game.ui_lock > 0 or not Game.running:
 		return
 	if _wait > 0.0:

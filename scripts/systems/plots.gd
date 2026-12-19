@@ -225,8 +225,18 @@ static func dialogue_override(npc_id: String) -> String:
 
 
 static func objective_lines() -> Array:
-	var out := []
+	# Your own story first, then the game's own plot, then guest stories.
+	var ordered := []
 	for pid in Game.plot_state:
+		if Data.plots[pid].get("character", "any") == Game.character_id:
+			ordered.push_front(pid)
+		elif Data.plots[pid].get("announce_at_start", false):
+			ordered.append(pid)
+	for pid in Game.plot_state:
+		if not ordered.has(pid):
+			ordered.append(pid)
+	var out := []
+	for pid in ordered:
 		var step := current_step(pid)
 		if step.is_empty():
 			continue

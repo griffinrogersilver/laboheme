@@ -40,6 +40,7 @@ const NpcScript = preload("res://scripts/world/npc.gd")
 var palette: Dictionary = {}
 var spots := {}           # loc_id -> Vector2i tile
 var npc_nodes: Array = []
+var player: Node2D
 var _labels: Array = []
 var _light: CanvasModulate
 
@@ -117,14 +118,16 @@ func _rebuild_labels() -> void:
 		var t: Vector2i = spots[loc_id]
 		var l := Label.new()
 		l.text = Data.location_name(loc_id, Game.era_id)
-		l.add_theme_font_size_override("font_size", 6)
+		l.add_theme_font_size_override("font_size", 5)
 		l.add_theme_color_override("font_color", Color(1, 0.95, 0.8))
 		l.add_theme_color_override("font_outline_color", Color(0.05, 0.04, 0.06))
 		l.add_theme_constant_override("outline_size", 3)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.size = Vector2(110, 10)
+		l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.size = Vector2(72, 14)
 		var above := 1 if loc_id != "park" and loc_id != "quay" else -1
-		l.position = Vector2(t.x * T + T / 2.0 - 55.0, (t.y - above) * T + 2)
+		l.position = Vector2(t.x * T + T / 2.0 - 36.0, (t.y - above) * T - 2)
 		l.z_index = 5
 		add_child(l)
 		_labels.append(l)

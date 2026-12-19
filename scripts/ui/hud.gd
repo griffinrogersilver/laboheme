@@ -40,8 +40,17 @@ func _ready() -> void:
 	_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 	var needs_panel := PanelContainer.new()
-	needs_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	needs_panel.position = Vector2(4, 360 - 66)
+	# Anchored to the bottom-left corner with explicit offsets, so it never depends
+	# on the HUD's size at the moment it is built.
+	needs_panel.anchor_left = 0.0
+	needs_panel.anchor_right = 0.0
+	needs_panel.anchor_top = 1.0
+	needs_panel.anchor_bottom = 1.0
+	needs_panel.offset_left = 4
+	needs_panel.offset_right = 120
+	needs_panel.offset_top = -72
+	needs_panel.offset_bottom = -14
+	needs_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	needs_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(needs_panel)
 	var grid := GridContainer.new()
@@ -67,8 +76,10 @@ func _ready() -> void:
 	prompt.position = Vector2(140, 300)
 	add_child(prompt)
 
-	var help := UiKit.label("WASD move · E interact · J journal · 1-3 speed · P pause · F5 save · F9 load", 6, UiKit.DIM)
-	help.position = Vector2(150, 348)
+	var help := UiKit.label("WASD move · E interact · J journal · 1-3 speed · P pause · F5 save · F9 load", 6, Color(0.85, 0.8, 0.7))
+	help.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	help.add_theme_constant_override("outline_size", 3)
+	help.position = Vector2(170, 348)
 	add_child(help)
 
 	_toasts = VBoxContainer.new()
