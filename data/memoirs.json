@@ -32,5 +32,6 @@
   {"id": "teacher", "title": "A student of my own", "text": "Someone wanted to learn from me. I pretended I knew what I was doing; it turned out I did.", "when": {"type": "total", "key": "apprentice", "value": 1}, "bio": "took on an apprentice"},
   {"id": "graduate", "title": "They don't need me any more", "text": "My apprentice graduated. The best compliment a teacher can get.", "when": {"type": "total", "key": "apprentice_graduated", "value": 1}, "bio": "saw an apprentice graduate"},
   {"id": "lender", "title": "Lent by the collector", "text": "A painting from my walls hung in a show with my name on the card.", "when": {"type": "total", "key": "loan_shown", "value": 1}, "bio": "lent a painting to an exhibition"},
-  {"id": "opening", "title": "Opening night", "text": "The art was inside. The money was outside, at my stall.", "when": {"type": "total", "key": "opening_stall", "value": 1}, "bio": "worked the crowd at an exhibition's opening"}
+  {"id": "opening", "title": "Opening night", "text": "The art was inside. The money was outside, at my stall.", "when": {"type": "total", "key": "opening_stall", "value": 1}, "bio": "worked the crowd at an exhibition's opening"},
+  {"id": "outshone", "title": "Outshone", "text": "My rival hung in the same show, and mine was the work people talked about.", "when": {"type": "total", "key": "beat_rival", "value": 1}, "bio": "outshone a rival at an exhibition"}
 ]
