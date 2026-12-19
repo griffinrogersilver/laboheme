@@ -224,6 +224,17 @@ for cid in characters:
     if cid != "custom" and not any(p and p.get("character") == cid for p in plots.values()):
         errors.append(f"character {cid} has no plot")
 
+# Day 38: commissions need a fee and request texts for every kind of work a career produces.
+_com = load("commissions.json") or {}
+for c in careers.values():
+    for a in c.get("actions", []):
+        t = a.get("produce", {}).get("type")
+        if t and (t not in _com.get("base_fee", {}) or not _com.get("requests", {}).get(t)):
+            errors.append(f"commissions: no fee or request text for {t} (career {c.get('id')})")
+for t in list(_com.get("base_fee", {})) + list(_com.get("requests", {})):
+    if t not in WORK_TYPES:
+        errors.append(f"commissions: unknown work type {t}")
+
 # Day 37: exhibitions must sit in a real era and place, accept real work types, and be judgeable.
 _exh = load("exhibitions.json") or []
 _loc_ids = {l["id"] for l in (load("locations.json") or [])}

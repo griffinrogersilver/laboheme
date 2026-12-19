@@ -14,6 +14,7 @@ const Weather = preload("res://scripts/systems/weather.gd")
 const Relationships = preload("res://scripts/systems/relationships.gd")
 const Memoirs = preload("res://scripts/systems/memoirs.gd")
 const Exhibitions = preload("res://scripts/systems/exhibitions.gd")
+const Commissions = preload("res://scripts/systems/commissions.gd")
 
 var passed := 0
 var failed := 0
@@ -45,6 +46,7 @@ func _ready() -> void:
 	test_settings_and_input()
 	test_memoirs()
 	test_exhibitions()
+	test_commissions()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -727,5 +729,69 @@ func test_exhibitions() -> void:
 	Game.day = Exhibitions.next_judge_day(salon)
 	check(not Exhibitions.window_open(salon) or Exhibitions.next_judge_day(salon) - Game.day <= Exhibitions.WINDOW, "the window follows the cycle")
 	check(not Exhibitions.journal_lines().is_empty(), "the journal lists this era's shows")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 38: commissions — offers, delivery at the café, deadlines, saving.
+func test_commissions() -> void:
+	for career in ["painter", "poet", "bard", "writer"]:
+		Game.new_game("custom", {"name": "Hire", "career": career, "era": "1874"})
+		check(Commissions.work_type() != "", "%s can be commissioned" % career)
+		var c := Commissions.offer()
+		check(not c.is_empty() and c["type"] == Commissions.work_type(), "%s gets requests for their own kind of work" % career)
+	Game.new_game("custom", {"name": "Trader", "career": "vendor", "era": "1874"})
+	check(Commissions.work_type() == "", "vendors aren't commissioned")
+	check(Commissions.offer().is_empty(), "so nobody asks them")
+	Game.new_game("custom", {"name": "Hire", "career": "painter", "era": "1887"})
+	var c := Commissions.offer()
+	var npc: String = c["npc"]
+	var rel_before := Game.relationship(npc)
+	var act := {}
+	for a in Careers.actions_at("cafe"):
+		if a["id"] == "deliver_" + c["id"]:
+			act = a
+	check(not act.is_empty(), "the café offers the delivery")
+	check(Careers.action_blocker(act).begins_with("Needs an unsold"), "you need a good enough painting")
+	Economy.create_work("painting", "painting", 30.0)
+	Game.works[-1]["quality"] = int(c["min_q"]) - 1
+	check(Careers.action_blocker(act) != "", "a painting below the bar won't do")
+	Economy.create_work("painting", "painting", 30.0)
+	Game.works[-1]["quality"] = 99
+	Economy.create_work("painting", "painting", 30.0)
+	Game.works[-1]["quality"] = int(c["min_q"]) + 1
+	var money_before := Game.money
+	Game.do_action(act)
+	check(Game.commissions.is_empty(), "the commission is fulfilled")
+	check(Game.money > money_before, "and paid")
+	check(Game.relationship(npc) >= rel_before + 10, "and the client likes you more")
+	var kept := []
+	for w in Game.works:
+		kept.append(int(w["quality"]))
+	check(kept.has(99), "your best painting is kept for the exhibitions")
+	check(Game.memoirs.has("commissioned"), "the first commission is a memoir")
+	# Deadlines.
+	var late := Commissions.offer()
+	var late_npc: String = late["npc"]
+	var r := Game.relationship(late_npc)
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(Game.commissions.size() == 1, "an open commission survives save and load")
+	Game.day = int(Game.commissions[0]["due"]) + 1
+	Commissions.daily()
+	check(Commissions.find(late["id"]).is_empty(), "a missed deadline ends the request")
+	check(Game.relationship(late_npc) < r, "and costs the friendship")
+	for i in 10:
+		Commissions.offer()
+	check(Game.commissions.size() <= 10, "offers don't duplicate a person")
+	Game.commissions.clear()
+	Game.commissions.append({"id": "x", "npc": late_npc, "type": "painting", "min_q": 10, "fee": 5.0, "due": Game.day + 3, "what": "a test"})
+	Game.commissions.append({"id": "y", "npc": npc, "type": "painting", "min_q": 10, "fee": 5.0, "due": Game.day + 3, "what": "a test"})
+	seed(2)
+	for i in 30:
+		Commissions.daily()
+	check(Game.commissions.size() <= int(Data.commissions["max_open"]), "no more than %d open at once" % int(Data.commissions["max_open"]))
+	check(not Commissions.journal_lines().is_empty(), "the journal lists open commissions")
 	Game.ui_lock = 0
 	Game.running = false

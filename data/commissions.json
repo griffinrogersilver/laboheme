@@ -1,0 +1,12 @@
+{
+  "max_open": 2,
+  "daily_chance": 0.3,
+  "days_to_deliver": [3, 6],
+  "base_fee": {"painting": 22, "poem": 10, "song": 12, "story": 16},
+  "requests": {
+    "painting": ["a portrait of their mother before she leaves for Lyon", "a small view of the Seine for their dining room", "a still life to hang over the counter", "a painting of the café at night"],
+    "poem": ["verses for a wedding toast", "a poem to slip into a love letter", "an epitaph for a much-loved dog", "a sonnet for a birthday"],
+    "song": ["a song for a farewell party", "a tune to open the cabaret's new season", "a lullaby for a new baby", "a drinking song for the regulars"],
+    "story": ["a short story for their little magazine", "a sketch of Paris life for a newspaper column", "a ghost story for a winter evening", "a story to read aloud at a salon"]
+  }
+}
