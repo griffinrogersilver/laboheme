@@ -18,6 +18,7 @@ once you befriend him. The game also has its own non-historical main plot, **The
 | ![Café menu](docs/screenshots/06_cafe_menu.png) | ![Journal](docs/screenshots/09_journal_stories.png) |
 | ![1925](docs/screenshots/10_era_1925.png) | ![The clock](docs/screenshots/14_era_clock.png) |
 | ![Furnished garret](docs/screenshots/15_home_furniture.png) | ![Winter snow](docs/screenshots/16_winter_snow.png) |
+| ![A story choice](docs/screenshots/18_story_choice.png) | ![Autumn rain](docs/screenshots/17_autumn_rain.png) |
 
 ---
 
@@ -31,6 +32,8 @@ once you befriend him. The game also has its own non-historical main plot, **The
 | **Run the tests** | `tools/run_tests.bat` → writes `test_output.txt`; or open `tests/test_runner.tscn` and press F6 |
 | **Visual smoke test** | open `tests/visual_smoke.tscn`, press F6 → screenshots of every screen in `screenshots/` |
 | **Validate data without Godot** | `python3 tests/validate_data.py` |
+| **Build a Windows .exe** | once: Godot → Editor → Manage Export Templates → Download and Install; then `tools/export_windows.bat` → `export/windows-arm64/BohemianParis.exe` (and x86_64) |
+| **Balance check** | `python3 tools/balance_sim.py 1872 14 100` (money, rank, skill and eviction rate per career, market included) |
 
 Godot copies found on this machine: `C:\Tools\godot\godot.exe` (used by the launchers) and
 `Downloads\Godot_v4.8-stable_windows_arm64.exe\` (a *folder* with that name containing the editor).
@@ -38,7 +41,11 @@ Godot copies found on this machine: `C:\Tools\godot\godot.exe` (used by the laun
 ### Controls
 
 `WASD`/arrows move · `E`/`Space` enter a door or talk · `J`/`Tab` journal · `1` `2` `3` game speed ·
-`P` pause · `M` mute · `F5` save · `F9` load · `Esc` close a menu.
+`P` pause · `M` mute · `F5` save · `F9` load · `Esc` close a menu, or open **Settings** (volumes, speed,
+large text, fullscreen).
+
+**Gamepad:** left stick / D-pad move · A interact · B back · Y journal · Start settings; every menu
+can be driven by focus.
 
 ---
 
@@ -53,7 +60,9 @@ Godot copies found on this machine: `C:\Tools\godot\godot.exe` (used by the laun
   Upgrade from garret → two-room flat → studio apartment for better sleep and higher rent.
 - **People:** 36 NPCs (27 historical) follow daily routines: they walk between the market, cafés, salons and cabarets, and sleep at night. The journal shows where everyone is right now. Talking builds friendship
   (stranger → acquaintance → friend → close friend → kindred spirit).
-- **Seasons and weather:** 14-day seasons repaint the quarter. Daily rain, storms, fog, snow or heatwaves change your needs and can stop outdoor work, and winter heating costs money unless you own a stove.
+- **Seasons, weather and climate:** 14-day seasons repaint the quarter, and each era has its own climate (1872 fog, 1925 heat, 1971 drizzle). Daily rain, storms, fog, snow or heatwaves change your needs and can stop outdoor work, and winter heating costs money unless you own a stove.
+- **A living art market:** demand for paintings, poems, songs and manuscripts falls when you (or your rivals) flood the market and recovers day by day; buyers' menus show today's demand.
+- **Choices with consequences:** at key moments the historical stories stop and ask, such as whether Monet should take Durand-Ruel's cheap offer, and the answer changes what follows.
 - **Romance and rivalry:** argue art with rivals to sharpen your work, or court one of Paris's fictional bohemians. A partner becomes your muse, as long as you make time for each other. Romance is never offered with real historical figures.
 - **Home furniture:** feather bed, easel, writing desk, piano, bookshelves and stove, each with a real effect. A garret holds 2, a flat 4, a studio apartment 6.
 - **Procedural sound:** a theme composed per era (musette waltz, piano, music hall, swing jazz, folk guitar), city ambience and sound effects. `M` mutes.
@@ -114,7 +123,7 @@ scripts/systems/         time, needs, economy, leveling, careers, plots, random 
 scripts/world/           world map, player, NPCs
 scripts/ui/              HUD, action menu, dialogue, story cards, journal, era clock, title screen
 data/                    ALL content as JSON: eras, locations, careers/, characters, npcs, events, plots/
-tests/                   run_tests.gd (1501 checks, incl. an in-engine balance bot), visual_smoke.gd, validate_data.py
+tests/                   run_tests.gd (1649 checks, incl. an in-engine balance bot), visual_smoke.gd, validate_data.py
 tools/                   Windows launchers, GitHub publisher, checkpoint re-creator
 docs/                    PLAN.md (day-by-day plan), DEVLOG.md (decisions & compromises), screenshots
 ```
@@ -125,7 +134,7 @@ No binary art assets: every tile and sprite is drawn at runtime from palette str
 
 ## How it was built
 
-- **Progress reports every 5 days:** [`docs/progress/`](docs/progress/README.md): what was done, the decisions made and the branches, for days 1–5, 6–10, 11–15, 16–20, 21–25 and 26–30.
+- **Progress reports every 5 days:** [`docs/progress/`](docs/progress/README.md): what was done, the decisions made and the branches, for days 1–5, 6–10, 11–15, 16–20, 21–25, 26–30 and 31–35.
 - **Plan first:** [`docs/PLAN.md`](docs/PLAN.md) — 20 development days with hour estimates (~102 h),
   architecture, branch map and the checkpoint protocol.
 - **One branch per system or story** (`feature/*`, `career/*`, `plot/*`, `fix/*`, `docs`), each merged
@@ -133,13 +142,15 @@ No binary art assets: every tile and sprite is drawn at runtime from palette str
 - **Every 4 days a checkpoint:** tag `checkpoint/day-NN`, a [`DEVLOG`](docs/DEVLOG.md) entry with
   decisions and compromises, and a `git bundle` backup in `C:\dev\bohemian-paris-backups\`.
   Recovery point objective: exactly 4 development days.
-- **Verified in Godot 4.8 on this machine:** the headless suite passes (293/293), and the visual smoke
-  test drove every screen and captured the screenshots above.
+- **Verified in Godot 4.8 on this machine** before every release: v1.0 293/293, v1.1 1422/1422,
+  v1.2 1501/1501, v1.3 **1649/1649** (v1.3 found that 7 test groups had never been wired in; see the
+  [days 31–35 report](docs/progress/days-31-35.md)). The visual smoke test drives every screen and
+  captured the screenshots above.
 
 ### GitHub
 Repository: **https://github.com/griffinrogersilver/laboheme** (private, isolated from other projects).
-It holds every branch. Each 4-day checkpoint is also a branch (`checkpoints/day-04` … `checkpoints/day-20`,
-plus `release/v1.0.0`), because the build session could not push git tags. The annotated
+It holds every branch. Each 4-day checkpoint is also a branch (`checkpoints/day-04` … `checkpoints/day-32`,
+plus `release/v1.0.0` … `release/v1.3.0`), because the build session could not push git tags. The annotated
 `checkpoint/day-NN` tags live in the local clone and the bundles. To push them as well, run
 `git push origin --tags` from `C:\dev\bohemian-paris` with your own GitHub credentials.
 `tools/publish_to_github.sh` can publish a fresh copy under another name.
@@ -154,7 +165,7 @@ early-1920s Paris lives in "1925").
 
 ## Recreate every 4-day checkpoint
 
-This script rebuilds the project exactly as it stood at the end of **day 4, 8, 12, 16 and 20**.
+This script rebuilds the project exactly as it stood at the end of **every 4-day checkpoint: day 4, 8, 12, … 32** (and each later one automatically).
 Each checkpoint goes in its own folder, and a full clone keeps every branch. Run it from Git Bash,
 WSL or any shell with git. The source can be GitHub or a backup bundle:
 
@@ -162,7 +173,7 @@ WSL or any shell with git. The source can be GitHub or a backup bundle:
 # from GitHub (after publishing):
 bash tools/recreate_checkpoints.sh https://github.com/griffinrogersilver/laboheme.git recreated
 # or entirely offline, from the latest backup bundle:
-bash tools/recreate_checkpoints.sh C:/dev/bohemian-paris-backups/bohemian-paris-day-20.bundle recreated
+bash tools/recreate_checkpoints.sh C:/dev/bohemian-paris-backups/bohemian-paris-day-32.bundle recreated
 # or restore only up to an earlier checkpoint, from its own bundle:
 bash tools/recreate_checkpoints.sh C:/dev/bohemian-paris-backups/bohemian-paris-day-12.bundle recreated-12
 ```
