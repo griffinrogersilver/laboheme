@@ -267,3 +267,48 @@ never played for spectacle. Dialogue is invented and clearly game fiction.
 | 86 | `toast_stack.gd` component; `UiKit.scroll_text` replaces three copies | 2 | `polish/ui-components` |
 | 87 | Guard: every Game var is saved or declared runtime-only, and reset for a new life | 1 | `guard/state-fields` |
 | **88** | Architecture guide updated, release v2.4 — **CHECKPOINT 22** | 1 | `docs` |
+
+---
+
+# v3 — The Seine, then the lives (requested 2026-12-19, day 89)
+
+The user's brief, in short: much more detail on the streets, starting with **one area by the
+Seine** (varied 1800s and 1920s façades side by side, windows, stalls, café terraces, fairy
+lights at night, a Van Gogh night palette, real day and night); a **Sims 2 console-style hub**
+in a lower corner that cycles through stats; a **time hub** in the top right; **icons on every
+action** showing what it raises and lowers; **biographical homes** for every character; many
+more **historical artists' lives** with their real major events (accurate, e.g. Brussels 1873
+for Rimbaud and Verlaine); **rural scenes** later (Monet's countryside); **Bob Dylan** as
+unlockable post-game content.
+
+Scenes become data so new places (countryside, Giverny) are added as files, not code.
+
+## v3.0 schedule — the Seine scene (days 89–100)
+
+| Day | Work | Est. hours | Branch |
+|---|---|---|---|
+| 89 | This plan; scenes as data (`data/scenes/seine.json`), world loads a scene | 3 | `feature/scene-data` |
+| 90 | Façade kit: Haussmann stone with balconies, old plaster with shutters, half-timbered, 1920s Art Deco shopfronts; windows | 4 | `feature/facades` |
+| 91 | The quay: bouquinistes' green boxes, steps, plane trees, boats on the river, the bridge | 4 | `feature/quay` |
+| **92** | Street furniture: café terraces, flower and market stalls, Morris column, benches — **CHECKPOINT 23** | 3 | `feature/street-props` |
+| 93 | Day and night: a light curve over the day, Van Gogh night palette, glowing lamps and lit windows | 4 | `feature/day-night` |
+| 94 | Fairy lights over terraces in the evening | 2 | `feature/fairy-lights` |
+| 95 | Time hub (top right): clock face with sun and moon, day, time of day, hours passed | 2 | `feature/time-hub` |
+| **96** | Sims 2-style hub (lower left): cycle Needs / Mood / Skills / Career / People / Money — **CHECKPOINT 24** | 4 | `feature/stat-hub` |
+| 97 | Effect icons on every action (needs, skills, money, fame: up and down) | 3 | `feature/effect-icons` |
+| 98 | The easel by the Seine: outdoor activity spots in the scene, not only doors | 3 | `feature/outdoor-spots` |
+| 99 | Biographical homes: where each character and NPC sleeps, from the record | 3 | `feature/bio-homes` |
+| **100** | Tests, smoke, report 96–100, release v3.0 — **CHECKPOINT 25** | 3 | `docs` |
+
+## v3.1+ — the lives (days 101 onward, estimate ~20 days)
+
+- **Accurate arcs for the existing lives**, with sources in `docs/HISTORY.md`. Rimbaud: Paris from
+  September 1871, *Le Bateau ivre*, London with Verlaine (1872–73); in **Brussels, 10 July 1873,
+  Verlaine shoots Rimbaud in the wrist** and is imprisoned; *Une saison en enfer* (1873); the
+  poet's career ends at about twenty; Africa as an epilogue or end-game return. Verlaine: married
+  to Mathilde Mauté, living with her parents on rue Nicolet, their son Georges born October 1871.
+- **New playable lives:** Simone de Beauvoir, Jean-Paul Sartre, Salvador Dalí, Pablo Picasso,
+  then more artists of 1872–1971, each with documented major events as story beats.
+- **Countryside scenes:** Monet's Argenteuil and Giverny, rural France.
+- **Bob Dylan, post-game unlock:** a folk-singer life built only from his documented public
+  career (e.g. his 1966 Paris Olympia concert). He is a living person, so no invented private life.
