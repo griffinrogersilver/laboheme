@@ -731,6 +731,7 @@ func test_exhibitions() -> void:
 	Game.day = Exhibitions.next_judge_day(salon)
 	check(not Exhibitions.window_open(salon) or Exhibitions.next_judge_day(salon) - Game.day <= Exhibitions.WINDOW, "the window follows the cycle")
 	check(not Exhibitions.journal_lines().is_empty(), "the journal lists this era's shows")
+	check(Exhibitions.journal_lines()[0].begins_with("The Salon de Paris"), "show names keep their own capitals")
 	Game.ui_lock = 0
 	Game.running = false
 
