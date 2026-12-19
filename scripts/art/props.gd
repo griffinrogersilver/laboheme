@@ -92,7 +92,7 @@ static func _plane_tree(img: Image, leaf: Color, rng: RandomNumberGenerator) -> 
 
 ## A long river barge with a cabin and washing on a line.
 static func _peniche(img: Image, rng: RandomNumberGenerator, variant: int) -> void:
-	var hull := [Color(0.2, 0.2, 0.22), Color(0.35, 0.18, 0.14), Color(0.16, 0.24, 0.32)][variant % 3]
+	var hull: Color = [Color(0.2, 0.2, 0.22), Color(0.35, 0.18, 0.14), Color(0.16, 0.24, 0.32)][variant % 3]
 	var w := img.get_width()
 	for y in range(14, 28):
 		var inset := maxi(0, (y - 22)) * 2
