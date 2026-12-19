@@ -36,7 +36,7 @@ static func of(a: Dictionary) -> Array:
 		acc[k] = float(acc.get(k, 0.0)) + float(a["needs"][k])
 	for k in SPECIAL.get(a.get("special", ""), {}):
 		acc[k] = float(acc.get(k, 0.0)) + float(SPECIAL[a["special"]][k])
-	var money := float(a.get("earn", 0.0)) - float(a.get("cost", 0.0))
+	var money := _earn(a) - float(a.get("cost", 0.0))
 	if money != 0.0:
 		acc["money"] = money
 	for k in a.get("xp", {}):
@@ -50,6 +50,14 @@ static func of(a: Dictionary) -> Array:
 		if acc.has(k) and float(acc[k]) != 0.0:
 			out.append({"key": k, "delta": acc[k], "steps": steps(k, acc[k]), "name": NAMES.get(k, k)})
 	return out
+
+
+## Expected wages: earn is {base, per_level, skill}, paid on the skill's level.
+static func _earn(a: Dictionary) -> float:
+	var e = a.get("earn", 0.0)
+	if e is Dictionary:
+		return float(e.get("base", 0.0)) + float(e.get("per_level", 0.0)) * Game.skill_level(String(e.get("skill", "")))
+	return float(e)
 
 
 ## 1-3 arrows by size, scaled per kind.

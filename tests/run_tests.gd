@@ -1681,6 +1681,8 @@ func test_scene_data() -> void:
 	check(keys == ["energy", "inspiration", "money", "painting"], "an easel shows energy, creativity, money and painting (%s)" % str(keys))
 	check(easel[0]["delta"] < 0 and easel[1]["delta"] > 0, "tiring lowers energy, painting raises creativity")
 	check(FX.of({"special": "sleep"})[0]["key"] == "energy", "sleep shows energy rising")
+	var wage: Array = FX.of({"earn": {"base": 5, "per_level": 0.5, "skill": "charm"}})
+	check(wage.size() == 1 and wage[0]["key"] == "money" and wage[0]["delta"] >= 5.0, "wages show money rising")
 	check(FX.steps("hunger", 40) == 3 and FX.steps("hunger", 5) == 1, "big changes get three arrows")
 	for k in FX.ICONS:
 		var rows: Array = FX.ICONS[k]
