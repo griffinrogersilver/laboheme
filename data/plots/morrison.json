@@ -1,0 +1,139 @@
+{
+ "id": "morrison",
+ "title": "Paris Notebooks",
+ "character": "morrison",
+ "ending_title": "Père Lachaise",
+ "summary": "Spring 1971: a rock singer on sabbatical tries to become the poet he always wanted to be.",
+ "steps": [
+  {
+   "id": "incognito",
+   "title": "Incognito",
+   "intro": "March 1971. You've left Los Angeles, the band, the court case and the crowds. In a borrowed flat in the Marais you let your beard grow and buy notebooks.",
+   "objective": "Fill notebooks: write three poems (at home, the café or the river).",
+   "actions": [
+    {
+     "id": "jmp_notebook",
+     "label": "Fill a notebook with poems",
+     "locations": [
+      "home",
+      "cafe",
+      "quay"
+     ],
+     "minutes": 120,
+     "needs": {
+      "inspiration": -14,
+      "energy": -6
+     },
+     "produce": {
+      "type": "poem",
+      "skill": "poetry",
+      "base_value": 20
+     },
+     "xp": {
+      "poetry": 20
+     }
+    }
+   ],
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "create:poem",
+     "delta": 3,
+     "label": "Write poems"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 15
+    }
+   },
+   "outro": "Nobody here wants the Lizard King. It's a relief."
+  },
+  {
+   "id": "rimbaud",
+   "title": "Rimbaud's streets",
+   "intro": "You've loved Rimbaud since you were a teenager. This is his city.",
+   "objective": "Talk to George Whitman at Shakespeare and Company and sit by the Seine.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:whitman",
+     "delta": 1,
+     "label": "Talk to George Whitman"
+    },
+    {
+     "type": "counter",
+     "key": "action:river",
+     "delta": 1,
+     "label": "Sit by the river"
+    }
+   ],
+   "dialogue": {
+    "whitman": "Rimbaud? Upstairs, second shelf. Take it. Bring it back or don't — books are meant to travel."
+   },
+   "rewards": {
+    "xp": {
+     "poetry": 15
+    }
+   },
+   "outro": "You read the “Saison en enfer” again on the quai, slowly."
+  },
+  {
+   "id": "reading",
+   "title": "A poet, not a singer",
+   "intro": "You want someone to hear the poems without the band.",
+   "objective": "Read your poems at the café, and sell a poem at the bookshop.",
+   "actions": [
+    {
+     "id": "jmp_read",
+     "label": "Read your poems aloud at the Flore",
+     "location": "cafe",
+     "minutes": 60,
+     "once": true,
+     "rep": 3,
+     "needs": {
+      "social": 15
+     },
+     "story": {
+      "title": "A reading",
+      "body": "A few students listen politely, then properly. One asks if you're American. You say yes, a poet. It's the first time you've said it like that."
+     }
+    }
+   ],
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:jmp_read",
+     "delta": 1,
+     "label": "Read at the café"
+    },
+    {
+     "type": "counter",
+     "key": "sell:poem",
+     "delta": 1,
+     "label": "Sell a poem"
+    }
+   ],
+   "rewards": {
+    "rep": 4
+   },
+   "outro": "It's a small audience. It's yours."
+  },
+  {
+   "id": "circus",
+   "title": "One more set",
+   "intro": "Musicians recognise you in the Left Bank clubs. Someone hands you a microphone.",
+   "objective": "Perform a set on stage at the Rock'n'Roll Circus.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:perform",
+     "delta": 1,
+     "label": "Perform"
+    }
+   ],
+   "rewards": {},
+   "outro": "Your story ends here, in the summer of 1971. Jim Morrison died in Paris on 3 July 1971, aged 27, and is buried at Père Lachaise, where visitors still leave flowers and poems. His poetry was published after his death."
+  }
+ ]
+}

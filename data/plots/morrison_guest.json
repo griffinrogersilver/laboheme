@@ -1,0 +1,126 @@
+{
+ "id": "morrison_guest",
+ "title": "The Poet on Sabbatical",
+ "character": "any",
+ "exclude_characters": [
+  "morrison"
+ ],
+ "ending_title": "Père Lachaise",
+ "summary": "Guest story, 1971: a famous American singer lives quietly in the Marais and wants to be a poet. Travel to 1971 to meet him.",
+ "steps": [
+  {
+   "id": "flore",
+   "title": "An American at the Flore",
+   "intro": "Rumour says a famous American rock singer is living in the Marais under his own name, and nobody recognises him.",
+   "objective": "In 1971 Paris, find the bearded American at the Café de Flore and talk to him.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:morrison",
+     "delta": 1,
+     "label": "Talk to the American"
+    }
+   ],
+   "dialogue": {
+    "morrison": "Hey. You're not going to ask me to sign anything, are you? Good. Sit down. Tell me what you're working on."
+   },
+   "rewards": {
+    "needs": {
+     "inspiration": 15
+    }
+   },
+   "outro": "He's Jim Morrison. He asks you not to tell anyone. You don't."
+  },
+  {
+   "id": "notebooks",
+   "title": "Notebooks",
+   "intro": "Jim carries notebooks everywhere.",
+   "objective": "Create something, then show it to Jim.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "create_any",
+     "delta": 1,
+     "label": "Create a work"
+    },
+    {
+     "type": "counter",
+     "key": "talk:morrison",
+     "delta": 1,
+     "label": "Show Jim"
+    }
+   ],
+   "dialogue": {
+    "morrison": "That's good. That's real. Back home they only want the shouting. Here I can just... write."
+   },
+   "rewards": {
+    "xp": {
+     "poetry": 15
+    }
+   },
+   "outro": "He reads you some of his own lines, then laughs and closes the notebook."
+  },
+  {
+   "id": "jam",
+   "title": "Jam by the Seine",
+   "intro": "“Let's get out of here,” says Jim. “I'll show you the river.”",
+   "objective": "Jam with Jim by the Seine.",
+   "actions": [
+    {
+     "id": "jm_jam",
+     "label": "Jam with the American by the river",
+     "location": "quay",
+     "minutes": 120,
+     "once": true,
+     "requires": {
+      "eras": [
+       "1971"
+      ]
+     },
+     "needs": {
+      "social": 20,
+      "inspiration": 20
+     },
+     "xp": {
+      "music": 15,
+      "poetry": 5
+     },
+     "story": {
+      "title": "Quai de Bourbon",
+      "body": "He sings old blues songs, badly on purpose, laughing. A few tourists throw coins. Nobody recognises him. He looks happier than he has in years."
+     }
+    }
+   ],
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:jm_jam",
+     "delta": 1,
+     "label": "Jam by the river"
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "Paris in spring. For an afternoon, nothing else exists."
+  },
+  {
+   "id": "friends",
+   "title": "Friends",
+   "intro": "You meet often that spring.",
+   "objective": "Become good friends with Jim (35).",
+   "conditions": [
+    {
+     "type": "rel",
+     "npc": "morrison",
+     "value": 35
+    }
+   ],
+   "rewards": {
+    "unlock": "morrison",
+    "rep": 5
+   },
+   "outro": "That summer, on 3 July 1971, Jim Morrison dies in Paris at 27. He is buried in Père Lachaise cemetery, where people still leave flowers and poems every day. Collections of his poetry are published after his death. Somewhere in them, perhaps, is a line from your conversations.\n\n(Jim Morrison is now playable from the title screen.)"
+  }
+ ]
+}

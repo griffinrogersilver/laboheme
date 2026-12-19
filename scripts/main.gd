@@ -29,7 +29,7 @@ func _ready() -> void:
 	layer.layer = 10
 	add_child(layer)
 	ui_root = Control.new()
-	ui_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	ui_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ui_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui_root.theme = UiKit.build_theme()
 	layer.add_child(ui_root)
@@ -66,6 +66,7 @@ func _on_game_started() -> void:
 		move_child(world, 0)
 		player = PlayerScript.new()
 		player.world = world
+		world.player = player
 		world.add_child(player)
 		player.setup_camera_limits(world.size_px())
 	world.rebuild()

@@ -1,0 +1,240 @@
+{
+ "id": "lost_hours",
+ "title": "The Lost Hours",
+ "character": "any",
+ "announce_at_start": true,
+ "summary": "A café that exists in every era, a keeper named Ondine, and a grey gentleman who steals the hours that make art possible. The game's own story — not history's.",
+ "ending_title": "The Lost Hours",
+ "steps": [
+  {
+   "id": "door",
+   "title": "The café that shouldn't exist",
+   "intro": "Behind a door you are sure wasn't there yesterday, on the lower boulevard, a sign reads CAFÉ DES HEURES PERDUES. The clock above the door has thirteen numbers.",
+   "objective": "Visit the Café des Heures Perdues and talk to Ondine.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit:horloge",
+     "delta": 1,
+     "label": "Enter the Café des Heures Perdues"
+    },
+    {
+     "type": "counter",
+     "key": "talk:ondine",
+     "delta": 1,
+     "label": "Talk to Ondine"
+    }
+   ],
+   "dialogue": {
+    "ondine": "You can see my door? Then you're one of us — someone who notices. Sit. Someone has been stealing hours from Paris, and I need help getting them back."
+   },
+   "rewards": {
+    "flags": [
+     "clock_unlocked",
+     "met_ondine"
+    ],
+    "needs": {
+     "inspiration": 15
+    }
+   },
+   "outro": "Ondine explains: every work of art is made of hours — hours of attention, longing and hunger. A man called Monsieur Tic-Tac has been collecting them in his pocket watch, and artists in every era wake up empty. The great clock behind her counter lets you step between the years. “Bring the hours back,” she says, “by making things that matter.”\n\n(The clock is now open: use “Step through the great clock” at the Café des Heures Perdues to travel between eras.)"
+  },
+  {
+   "id": "first_hour",
+   "title": "The first lost hour",
+   "intro": "Ondine says that anything made with real attention releases an hour back into the city.",
+   "objective": "Create any work of art, then tell Ondine.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "create_any",
+     "delta": 1,
+     "label": "Create a work of art"
+    },
+    {
+     "type": "counter",
+     "key": "talk:ondine",
+     "delta": 1,
+     "label": "Tell Ondine"
+    }
+   ],
+   "dialogue": {
+    "ondine": "There — I felt it. One hour, back where it belongs. Tic-Tac will have felt it too."
+   },
+   "rewards": {
+    "money": 5,
+    "xp": {
+     "charm": 10
+    },
+    "rep": 2
+   },
+   "outro": "The clock's hands tremble. Somewhere, a stuck painter picks up a brush."
+  },
+  {
+   "id": "through",
+   "title": "Through the clock",
+   "intro": "“The hours were stolen from every year,” says Ondine. “You must make things in more than one Paris.”",
+   "objective": "Step through the clock into another era and create something there.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "travel",
+     "delta": 1,
+     "label": "Travel to another era"
+    },
+    {
+     "type": "counter",
+     "key": "create_any",
+     "delta": 1,
+     "label": "Create a work of art"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 20
+    },
+    "career_xp": 30
+   },
+   "outro": "The years fold like a fan. It is the same river with other people beside it, arguing about art in other words. Your work belongs here too."
+  },
+  {
+   "id": "grey",
+   "title": "The grey gentleman",
+   "intro": "A man in grey has been seen in the park, in every year, never ageing, always checking his watch.",
+   "objective": "Find Monsieur Tic-Tac in the park and speak with him twice.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:tictac",
+     "delta": 2,
+     "label": "Speak with Monsieur Tic-Tac"
+    }
+   ],
+   "dialogue": {
+    "tictac": "So you're Ondine's new errand-runner. Paris was perfect, once, for one evening. I simply intend to keep it so. Stop making things. Things change."
+   },
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "His watch ticks louder than any watch should. Inside, for a moment, you glimpse thousands of tiny glowing moments — stolen afternoons and midnights. He snaps it shut and walks away without hurrying."
+  },
+  {
+   "id": "friends",
+   "title": "Friends across time",
+   "intro": "“He steals hours from lonely people first,” says Ondine. “Lonely people don't notice.”",
+   "objective": "Talk with people six times, and become friends with Ondine (25).",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk_any",
+     "delta": 6,
+     "label": "Conversations"
+    },
+    {
+     "type": "rel",
+     "npc": "ondine",
+     "value": 25
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "charm": 20
+    },
+    "money": 10
+   },
+   "outro": "Every conversation loosens Tic-Tac's grip a little. Hours, it turns out, are also made of people."
+  },
+  {
+   "id": "name",
+   "title": "A name in Paris",
+   "intro": "To fight a man who wants time to stop, become someone the city cannot forget.",
+   "objective": "Reach reputation 25.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 25
+    }
+   ],
+   "rewards": {
+    "career_xp": 60
+   },
+   "outro": "People start to recognise you in more than one century. Ondine laughs: “That's how you fight him — you become impossible to forget.”"
+  },
+  {
+   "id": "seventh",
+   "title": "The seventh hour",
+   "intro": "One last hour is locked inside the watch, and only a true masterwork can pull it out.",
+   "objective": "Create a masterwork (quality 70 or more).",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "masterwork",
+     "delta": 1,
+     "label": "Create a work of quality 70+"
+    }
+   ],
+   "rewards": {
+    "rep": 5,
+    "money": 30
+   },
+   "outro": "The moment you finish, every clock in Paris strikes at once. In the park, Tic-Tac's watch cracks across its face. That evening Ondine sends for you."
+  },
+  {
+   "id": "choice",
+   "title": "The clock's choice",
+   "intro": "Ondine holds Tic-Tac's cracked watch. “It holds every perfect moment Paris ever had. We can release them, and time goes on — messy, cruel, alive. Or we keep them safe, and Paris stays beautiful and never changes again. You choose.”",
+   "objective": "At the Café des Heures Perdues, decide what to do with the watch.",
+   "conditions": [
+    {
+     "type": "any",
+     "label": "Make your choice",
+     "of": [
+      {
+       "type": "flag",
+       "flag": "ending_free"
+      },
+      {
+       "type": "flag",
+       "flag": "ending_frozen"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "id": "lh_free",
+     "label": "Open the watch and let the hours go",
+     "location": "horloge",
+     "minutes": 30,
+     "once": true,
+     "set_flags": [
+      "ending_free"
+     ],
+     "story": {
+      "title": "The hours fly",
+      "body": "You open the watch. Ten thousand hours fly out over the rooftops like sparks — into studios, attics and cafés, into 1872 and 1971 and every year between. Paris keeps moving: it will be bombed, rebuilt, sold and loved. Art keeps being made, because time keeps running out."
+     }
+    },
+    {
+     "id": "lh_frozen",
+     "label": "Keep the watch and stop the clocks",
+     "location": "horloge",
+     "minutes": 30,
+     "once": true,
+     "set_flags": [
+      "ending_frozen"
+     ],
+     "story": {
+      "title": "The perfect evening",
+      "body": "You close your hand around the watch. Every clock in Paris stops on a golden evening — and nothing new is ever made again. The cafés fill with people who have nothing left to talk about. After a long time, or no time at all, you open the watch anyway. Some perfection is just a prettier kind of ending."
+     }
+    }
+   ],
+   "rewards": {
+    "unlock": "lost_hours_complete",
+    "rep": 10
+   },
+   "outro": "Whatever you chose, Ondine pours two cups of tea. “There will be other thieves,” she says. “There are always other thieves. Keep making things.”"
+  }
+ ]
+}

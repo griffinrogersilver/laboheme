@@ -3,3 +3,6 @@
 export/
 /backups/
 *.tmp
+test_output.txt
+screenshots/*.png
+screenshots/*.txt

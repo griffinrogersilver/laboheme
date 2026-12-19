@@ -58,7 +58,7 @@ Writer (novels are 8 chapters, then "finish"; columns pay steadily; magazine sto
 rank 3), Vendor (wholesale stock → stall sales; buying canvases from hungry artists whose
 hidden value is revealed when sold), Patron (allowance, salons, commissions, an
 appreciating collection). Five eras with palettes, prices, location names and real
-struggling artists (e.g. Sisley and Pissarro in 1874). 36 NPCs, 26 of them historical,
+struggling artists (e.g. Sisley and Pissarro in 1874). 36 NPCs, 27 of them historical,
 with wandering, friendship, and talk that costs 15 minutes.
 
 **Decisions**
@@ -94,3 +94,44 @@ storylines: Rimbaud, Verlaine, Monet, Van Gogh, Stein, Hemingway, Fitzgerald.
   the "1925" era; Van Gogh's 1886–88 lives in "1887".
 - Endings are epilogue text cards rather than playable late-life chapters; the life sim simply
   continues after an ending.
+
+## Checkpoint 5 — Day 20 (release)
+
+**Built (days 17–20):** Jim Morrison's guest storyline (any character, 1971) and his unlockable
+"Paris Notebooks"; **The Lost Hours**, the game's own non-historical eight-step plot with a final
+choice; the title screen and character select, with a custom-bohemian creator (name, calling, era,
+look); 22 era-flavoured events; JSON save/load (F5/F9) with cross-game unlocks; a 293-check
+headless test suite, a visual smoke test and an offline data validator; Windows launchers and
+VS Code workspace settings.
+
+**Verification on the target machine (Windows on ARM, Godot 4.8 at `C:\Tools\godot`)**
+- Godot upgraded the project from the 4.3 feature tag to 4.8 on import and generated `.uid` files.
+  Both changes were committed on `chore/godot-4.8-import`.
+- Headless suite: **293 passed, 0 failed**.
+- The visual smoke test drove every screen and saved screenshots. They showed three layout bugs,
+  now fixed on `fix/ui-layout` and `fix/hud-labels`:
+  1. The title screen and panels were not centred: anchors were set without offsets.
+  2. The needs panel was off-screen: it was positioned before the HUD had a size. It is now
+     anchored with explicit offsets.
+  3. Location labels and NPC name tags overlapped at doorways. Labels are now smaller and wrapped,
+     and name tags appear only when the player is close.
+
+**Decisions**
+- Morrison is a *guest*, as the brief asked, rather than a starting character. Befriending him
+  unlocks him as playable. This is recorded in `user://unlocks.json` and survives new games.
+- The Lost Hours explains why any character can travel between eras: completing its first step
+  opens the café's clock. That ties the original plot to the multi-era design.
+- Its ending choice offers "freeze Paris forever", but that branch also ends with the hours
+  released. The story's point is that art needs time to keep moving.
+
+**Compromises**
+- **GitHub:** no GitHub account was linked to this session, so the plan could not be pushed
+  to a new repository *before* work began, as the brief asked. Instead the full history (30+
+  branches, five checkpoint tags, a bundle per checkpoint) lives in `C:\dev\bohemian-paris` and
+  `C:\dev\bohemian-paris-backups`. `tools/publish_to_github.sh` creates the isolated private
+  repository and pushes everything in one step.
+- Checkpoints 1–4 hold the source as of those days but are not runnable on their own, because
+  `game.gd` references systems from later branches. Checkpoint 5 is the playable build.
+- The game was checked by automated tests and scripted screenshots, not by a long hand-played
+  session. Balance (prices, XP rates, rent) is first-pass and lives in JSON for easy tuning.
+- No audio and no NPC daily schedules yet. These are the obvious next steps.

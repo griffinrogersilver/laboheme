@@ -89,7 +89,7 @@ static func need_bar(key: String) -> ProgressBar:
 static func centered_panel(min_size: Vector2) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.custom_minimum_size = min_size
-	p.set_anchors_preset(Control.PRESET_CENTER)
+	p.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	p.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	p.grow_vertical = Control.GROW_DIRECTION_BOTH
 	return p
