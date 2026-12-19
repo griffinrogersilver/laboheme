@@ -1,0 +1,69 @@
+{
+ "id": "fitzgerald",
+ "cards": [
+  {
+   "id": "fitz_1929",
+   "date": "October 1929",
+   "year": 1929,
+   "title": "The Crash",
+   "text": "Wall Street collapses. The magazines that paid you so well start paying less, and the party you wrote about is over.",
+   "after": {
+    "plot_done": "fitzgerald"
+   }
+  },
+  {
+   "id": "fitz_1930",
+   "date": "April 1930",
+   "year": 1930,
+   "title": "Zelda",
+   "text": "In Paris, Zelda breaks down. She is treated in clinics near Paris and then in Switzerland; you move to be near her and write stories to pay the bills.",
+   "after": {
+    "plot_done": "fitzgerald"
+   },
+   "choices": [
+    {
+     "id": "stay",
+     "label": "Stay near her clinic in Switzerland",
+     "outcome": "You spend more than a year in Swiss hotels near her clinic, and her illness and your marriage go into your next novel.",
+     "rewards": {
+      "needs": {
+       "social": -15,
+       "inspiration": 15
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitz_1934",
+   "date": "April 1934",
+   "year": 1934,
+   "title": "Tender Is the Night",
+   "text": "Your Riviera novel is published at last. It sells poorly in the Depression.",
+   "after": {
+    "plot": "fitzgerald",
+    "step": "tender"
+   }
+  },
+  {
+   "id": "fitz_1937",
+   "date": "July 1937",
+   "year": 1937,
+   "title": "Hollywood",
+   "text": "Deep in debt, you go to Hollywood as a screenwriter for MGM, and begin a novel about the studios.",
+   "after": {
+    "plot_done": "fitzgerald"
+   }
+  },
+  {
+   "id": "fitz_1940",
+   "date": "21 December 1940",
+   "year": 1940,
+   "title": "The Last Tycoon",
+   "text": "You die of a heart attack in Hollywood, aged 44, the Hollywood novel unfinished. You thought yourself a failure; after the war, The Great Gatsby becomes the American novel everyone reads.",
+   "after": {
+    "plot_done": "fitzgerald"
+   }
+  }
+ ]
+}

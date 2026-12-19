@@ -1,0 +1,69 @@
+{
+ "id": "verlaine",
+ "cards": [
+  {
+   "id": "ver_1871",
+   "date": "30 October 1871",
+   "year": 1871,
+   "title": "Georges",
+   "text": "Your son Georges is born. You and Mathilde live with her parents on rue Nicolet in Montmartre, where Rimbaud stayed in September — until her family could bear him no longer.",
+   "after": {
+    "plot": "verlaine",
+    "step": "letters"
+   }
+  },
+  {
+   "id": "ver_1873",
+   "date": "10 July 1873",
+   "year": 1873,
+   "title": "Brussels",
+   "text": "Drunk and desperate after Rimbaud says he's leaving, you fire two shots at him in a Brussels hotel room and wound his wrist. You are arrested and sentenced to two years in prison.",
+   "after": {
+    "plot_done": "verlaine"
+   },
+   "choices": [
+    {
+     "id": "prison",
+     "label": "Serve your sentence",
+     "outcome": "In the prison at Mons you return to the Catholic faith and write the poems of \"Sagesse\". \"Romances sans paroles\" is published while you are inside.",
+     "rewards": {
+      "needs": {
+       "social": -30,
+       "inspiration": 20
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ver_1884",
+   "date": "1884",
+   "year": 1884,
+   "title": "The accursed poets",
+   "text": "Your essays \"Les Poètes maudits\" introduce Rimbaud, Mallarmé and Corbière to young readers. In 1886 you publish Rimbaud's Illuminations.",
+   "after": {
+    "plot_done": "verlaine"
+   }
+  },
+  {
+   "id": "ver_1894",
+   "date": "1894",
+   "year": 1894,
+   "title": "Prince of Poets",
+   "text": "Poor, ill and drinking, you are still elected Prince of Poets by the young writers of Paris.",
+   "after": {
+    "plot_done": "verlaine"
+   }
+  },
+  {
+   "id": "ver_1896",
+   "date": "8 January 1896",
+   "year": 1896,
+   "title": "Rue Descartes",
+   "text": "You die in Paris, aged 51. Thousands follow your coffin to the Batignolles cemetery.",
+   "after": {
+    "plot_done": "verlaine"
+   }
+  }
+ ]
+}

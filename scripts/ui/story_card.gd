@@ -3,6 +3,7 @@ extends "res://scripts/ui/modal.gd"
 ## A choice card has one button per option and no Continue: the story waits for a decision.
 
 const Plots = preload("res://scripts/systems/plots.gd")
+const History = preload("res://scripts/systems/history.gd")
 
 var _queue: Array = []
 var _title: Label
@@ -29,6 +30,7 @@ func _ready() -> void:
 	body.add_child(_continue)
 	Events.story_card.connect(push)
 	Events.story_choice.connect(push_choice)
+	Events.history_card.connect(push_history)
 
 
 func push(title: String, text: String) -> void:
@@ -43,6 +45,12 @@ func push_choice(plot_id: String, step_id: String) -> void:
 		_show_next()
 
 
+func push_history(card_id: String) -> void:
+	_queue.append(["__history__", card_id])
+	if not is_open:
+		_show_next()
+
+
 func _show_next() -> void:
 	UiKit.clear(_choices)
 	_choosing = false
@@ -50,6 +58,19 @@ func _show_next() -> void:
 		close_modal()
 		return
 	var item: Array = _queue.pop_front()
+	if item[0] == "__history__":
+		var c := History.card(item[1])
+		_title.text = History.heading(c)
+		_text.text = c.get("text", "")
+		var opts: Array = c.get("choices", [])
+		for o in opts:
+			var hid: String = item[1]
+			var oid: String = o["id"]
+			_choices.add_child(UiKit.button("➤ " + o.get("label", oid), func(): _choose_history(hid, oid)))
+		_continue.visible = opts.is_empty()
+		_choosing = not opts.is_empty()
+		open_modal()
+		return
 	if item[0] == "__choice__":
 		var step := Plots.current_step(item[1])
 		if step.get("id", "") != item[2] or Game.has_flag(Plots.choice_flag(item[1], item[2])):
@@ -75,6 +96,13 @@ func _choose(pid: String, sid: String, cid: String) -> void:
 	var outcome := Plots.choose(pid, sid, cid)
 	if outcome != "":
 		_queue.push_front(["Your choice", outcome])
+	_show_next()
+
+
+func _choose_history(card_id: String, choice_id: String) -> void:
+	var outcome := History.choose(card_id, choice_id)
+	if outcome != "":
+		_queue.push_front([History.card(card_id).get("title", ""), outcome])
 	_show_next()
 
 

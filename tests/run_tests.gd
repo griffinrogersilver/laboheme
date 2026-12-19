@@ -88,6 +88,7 @@ func _ready() -> void:
 	test_ui_components()
 	test_state_fields()
 	test_scene_data()
+	test_history()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1694,3 +1695,38 @@ func test_scene_data() -> void:
 				no_fx += 1
 	check(no_fx == 0, "every ordinary action shows at least one effect (%d without)" % no_fx)
 	check(TH.part_of_day(7 * 60) == "Dawn" and TH.part_of_day(19 * 60) == "Evening" and TH.part_of_day(2 * 60) == "Night", "parts of the day are named")
+
+
+## v3: real history cards arrive after the plot steps they follow, once, oldest first.
+func test_history() -> void:
+	var H = load("res://scripts/systems/history.gd")
+	check(Data.history.has("stein") and Data.history.has("hemingway") and Data.history.has("world"), "history files load")
+	Game.new_game("stein", {})
+	Game.ui_lock = 0
+	check(H.due().is_empty() or H.due().all(func(c): return c["id"].begins_with("w_")), "no Stein history before her story moves on")
+	var occupation: Dictionary = H.card("stein_1940")
+	check(occupation.get("year", 0) == 1940 and occupation.get("text", "").contains("Paris"), "Stein lives to see the Germans enter Paris")
+	check(not H.triggered(occupation), "the occupation waits for the end of her story")
+	Game.plot_state["stein"]["done"] = true
+	var due: Array = H.due()
+	var ids: Array = due.map(func(c): return c["id"])
+	check(ids.has("stein_1940") and ids.has("stein_1946"), "after her story ends the war years arrive (%d cards)" % due.size())
+	var years: Array = due.map(func(c): return int(c["year"]))
+	var sorted_years := years.duplicate()
+	sorted_years.sort()
+	check(years == sorted_years, "history cards come in date order")
+	check(H.deliver() == due.size() and H.due().is_empty(), "each card is shown once")
+	var outcome: String = H.choose("stein_1940", "stay")
+	check(outcome != "" and Game.has_flag("history:stein_1940:stay"), "a history choice records itself")
+	# Hemingway's Spain only for Hemingway
+	check(H.card("hem_1937").get("text", "").contains("Spain"), "Hemingway has the Spanish Civil War")
+	var stein_files: Array = H.files_for_life().map(func(f): return f.get("id", ""))
+	check(not stein_files.has("hemingway"), "a life sees only its own history and the world's")
+	# a mid-story trigger: Verlaine's son after the 'letters' step
+	Game.new_game("verlaine", {})
+	Game.ui_lock = 0
+	var georges: Dictionary = H.card("ver_1871")
+	check(not H.triggered(georges), "Georges isn't born before his step")
+	Game.plot_state["verlaine"]["step"] = 2
+	check(H.triggered(georges), "Georges is born once the letters step is done")
+	Game.ui_lock = 0
