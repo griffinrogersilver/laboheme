@@ -169,3 +169,13 @@ never played for spectacle. Dialogue is invented and clearly game fiction.
 | 38 | Commissions board: NPC requests for a specific work by a deadline | 4 | `feature/commissions` |
 | 39 | First-day guide: contextual hints for new players, can be switched off in settings | 2 | `feature/guide` |
 | **40** | Tests on the target machine, report 36–40, release v1.4 — **CHECKPOINT 10** | 3 | `docs` |
+
+## v1.5 schedule (days 41–45)
+
+| Day | Work | Est. hours | Branch |
+|---|---|---|---|
+| 41 | Balance simulator models commissions and exhibitions; retune if needed | 2 | `balance/sim-v15` |
+| 42 | Critics: a review after each exhibition verdict, moving demand for that kind of work | 3 | `feature/critics` |
+| 43 | "A life so far": the journal reads your memoirs back as a short biography | 3 | `feature/biography` |
+| **44** | Apprentices: from rank 7, take on a student for daily fame and a little income — **CHECKPOINT 11** | 3 | `feature/apprentice` |
+| 45 | Tests on the target machine, report 41–45, release v1.5 | 3 | `docs` |
