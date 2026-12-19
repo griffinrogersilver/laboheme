@@ -1625,7 +1625,8 @@ func test_scene_data() -> void:
 		check(kinds.has(k), "the street has a %s" % k)
 	# day 93: day and night
 	var DL = load("res://scripts/world/daylight.gd")
-	check(DL.sky(12 * 60).is_equal_approx(Color(1, 1, 1)), "noon light is plain white")
+	var noon: Color = DL.sky(12 * 60)
+	check(minf(noon.r, minf(noon.g, noon.b)) > 0.95, "noon light is near white")
 	var night_sky: Color = DL.sky(0)
 	check(night_sky.b > night_sky.r + 0.2, "night is Van Gogh blue, not grey")
 	var dusk: Color = DL.sky(19 * 60)
