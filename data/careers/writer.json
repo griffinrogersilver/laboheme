@@ -1,0 +1,167 @@
+{
+ "id": "writer",
+ "name": "Writer",
+ "skill": "prose",
+ "start_money": 35,
+ "description": "File newspaper columns for steady money, write a novel chapter by chapter (eight chapters, then finish it) and sell manuscripts to publishers. From rank 3, magazine stories pay well.",
+ "ranks": [
+  {
+   "title": "Hack",
+   "xp": 0,
+   "text": ""
+  },
+  {
+   "title": "Copy boy",
+   "xp": 60,
+   "text": "An editor lets you rewrite other people's copy."
+  },
+  {
+   "title": "Columnist",
+   "xp": 150,
+   "text": "You have a column, a byline and a deadline."
+  },
+  {
+   "title": "Short-story writer",
+   "xp": 280,
+   "text": "Magazines pay for your stories."
+  },
+  {
+   "title": "Published novelist",
+   "xp": 450,
+   "text": "There is a book with your name on its spine."
+  },
+  {
+   "title": "Respected novelist",
+   "xp": 680,
+   "text": "Critics take you seriously."
+  },
+  {
+   "title": "Literary lion",
+   "xp": 960,
+   "text": "Young writers come to you for advice you never follow yourself."
+  },
+  {
+   "title": "Great writer",
+   "xp": 1300,
+   "text": "Your books are translated."
+  },
+  {
+   "title": "Nobel hopeful",
+   "xp": 1700,
+   "text": "The Swedes are said to be reading you."
+  },
+  {
+   "title": "Immortal",
+   "xp": 2200,
+   "text": "Your sentences are quoted by people who never read your books."
+  }
+ ],
+ "actions": [
+  {
+   "id": "write_chapter",
+   "label": "Write a chapter of your novel",
+   "locations": [
+    "home",
+    "cafe"
+   ],
+   "minutes": 180,
+   "special": "write_chapter",
+   "needs": {
+    "inspiration": -14,
+    "energy": -12
+   },
+   "xp": {
+    "prose": 24
+   },
+   "career_xp": 20,
+   "requires": {
+    "chapters_below": 8
+   }
+  },
+  {
+   "id": "finish_novel",
+   "label": "Finish the novel",
+   "location": "home",
+   "minutes": 120,
+   "special": "finish_novel",
+   "requires": {
+    "chapters": 8
+   },
+   "xp": {
+    "prose": 40
+   },
+   "career_xp": 60,
+   "rep": 4,
+   "hint": "Eight chapters make a novel. Sell the manuscript at the bookshop."
+  },
+  {
+   "id": "column",
+   "label": "File a newspaper column",
+   "location": "bookshop",
+   "minutes": 120,
+   "needs": {
+    "energy": -8,
+    "inspiration": -4
+   },
+   "earn": {
+    "base": 7,
+    "per_level": 1.6,
+    "skill": "prose"
+   },
+   "earn_label": "for your column",
+   "xp": {
+    "prose": 8
+   },
+   "career_xp": 14
+  },
+  {
+   "id": "write_story",
+   "label": "Write a magazine story",
+   "locations": [
+    "cafe",
+    "home"
+   ],
+   "minutes": 180,
+   "needs": {
+    "inspiration": -14,
+    "energy": -10
+   },
+   "produce": {
+    "type": "story",
+    "skill": "prose",
+    "base_value": 45
+   },
+   "xp": {
+    "prose": 18
+   },
+   "career_xp": 22,
+   "requires": {
+    "rank": 3
+   }
+  }
+ ],
+ "titles": {
+  "manuscript": [
+   "The Garret Years",
+   "A Season of Rain",
+   "The Concierge's Daughter",
+   "Smoke and Green Hours",
+   "Left Bank",
+   "The Last Barge to Rouen",
+   "Saturday Nights at the Café",
+   "The Fortifications",
+   "The Clockmaker's Apprentice",
+   "Paris Owes Me Nothing"
+  ],
+  "story": [
+   "Champagne for the Losers",
+   "The Night Train to Nice",
+   "A Letter Never Sent",
+   "The Heiress and the Saxophone",
+   "A Room on the Fifth Floor",
+   "The Pawnshop Diamond",
+   "Rain at the Racecourse",
+   "The Bet at the Bar"
+  ]
+ }
+}

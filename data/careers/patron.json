@@ -1,0 +1,148 @@
+{
+ "id": "patron",
+ "name": "Patron of the Arts",
+ "skill": "charm",
+ "start_money": 400,
+ "daily_income": 5,
+ "description": "Live on an allowance, host salons, commission portraits and buy canvases from unknowns. Your collection appreciates over time; your reputation grows with every artist you help.",
+ "ranks": [
+  {
+   "title": "Curious amateur",
+   "xp": 0,
+   "text": ""
+  },
+  {
+   "title": "Collector",
+   "xp": 60,
+   "text": "Your walls begin to fill."
+  },
+  {
+   "title": "Hostess / Host",
+   "xp": 150,
+   "text": "People ask to be invited on your evenings."
+  },
+  {
+   "title": "Benefactor",
+   "xp": 280,
+   "text": "Starving painters thank you by name."
+  },
+  {
+   "title": "Patron of note",
+   "xp": 450,
+   "text": "Your patronage is a recommendation in itself."
+  },
+  {
+   "title": "Arbiter of taste",
+   "xp": 680,
+   "text": "When you praise a painter, prices rise."
+  },
+  {
+   "title": "Kingmaker",
+   "xp": 960,
+   "text": "You make careers with a word."
+  },
+  {
+   "title": "Legend of the salons",
+   "xp": 1300,
+   "text": "Every memoir of the age mentions your evenings."
+  },
+  {
+   "title": "Muse of an era",
+   "xp": 1700,
+   "text": "An era is named after the people you gathered."
+  },
+  {
+   "title": "Immortal patron",
+   "xp": 2200,
+   "text": "The museum wing bears your name."
+  }
+ ],
+ "actions": [
+  {
+   "id": "host_salon",
+   "label": "Host your salon",
+   "location": "salon",
+   "minutes": 240,
+   "cost": 30,
+   "special": "host_salon",
+   "needs": {
+    "social": 35,
+    "energy": -15,
+    "inspiration": 10
+   },
+   "xp": {
+    "charm": 14
+   },
+   "rep": 3,
+   "career_xp": 30
+  },
+  {
+   "id": "commission",
+   "label": "Commission a portrait",
+   "location": "studio",
+   "minutes": 90,
+   "cost": 60,
+   "special": "commission",
+   "xp": {
+    "commerce": 8,
+    "painting": 2
+   },
+   "career_xp": 24
+  },
+  {
+   "id": "patron_buy",
+   "label": "Buy a canvas from a hungry artist",
+   "location": "cafe",
+   "minutes": 60,
+   "cost": 14,
+   "special": "buy_cheap_art",
+   "xp": {
+    "commerce": 8
+   },
+   "career_xp": 12
+  },
+  {
+   "id": "fund_artist",
+   "label": "Pay a painter's rent for a month",
+   "location": "cafe",
+   "minutes": 30,
+   "cost": 20,
+   "special": "fund_artist",
+   "needs": {
+    "social": 10
+   },
+   "rep": 2,
+   "career_xp": 18,
+   "text": "You pay a painter's rent. He swears eternal gratitude and paints your portrait from memory."
+  },
+  {
+   "id": "letters",
+   "label": "Write letters to artists and critics",
+   "location": "home",
+   "minutes": 90,
+   "needs": {
+    "social": 6
+   },
+   "xp": {
+    "prose": 6,
+    "charm": 6
+   },
+   "career_xp": 10
+  },
+  {
+   "id": "visit_studios",
+   "label": "Tour the studios",
+   "location": "studio",
+   "minutes": 90,
+   "needs": {
+    "inspiration": 12,
+    "energy": -6
+   },
+   "xp": {
+    "commerce": 6,
+    "painting": 3
+   },
+   "career_xp": 10
+  }
+ ]
+}
