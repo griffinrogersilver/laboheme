@@ -66,6 +66,7 @@ func _on_game_started() -> void:
 		move_child(world, 0)
 		player = PlayerScript.new()
 		player.world = world
+		world.player = player
 		world.add_child(player)
 		player.setup_camera_limits(world.size_px())
 	world.rebuild()
