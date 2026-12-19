@@ -1,11 +1,11 @@
 extends RefCounted
-## The season in review (day 49): on the first morning of each new season a card sums up the
+## The season in review (day 49; fees and prizes counted since day 51): on the first morning of each new season a card sums up the
 ## one just ended — works made and sold, shows, commissions, money from sales, memoirs written.
 ## Counters are compared with a snapshot taken at the start of the season (Game.season_base).
 
 const Weather = preload("res://scripts/systems/weather.gd")
 
-const KEYS := ["create_any", "sell_any", "exhibit_accepted", "exhibit_refused", "commission_done", "earned"]
+const KEYS := ["create_any", "sell_any", "exhibit_accepted", "exhibit_refused", "commission_done", "earned", "earned_commission", "earned_prize"]
 
 
 static func snapshot() -> void:
@@ -42,7 +42,9 @@ static func summary() -> String:
 	if d["exhibit_accepted"] + d["exhibit_refused"] > 0:
 		lines.append("• exhibitions: %d accepted, %d refused" % [d["exhibit_accepted"], d["exhibit_refused"]])
 	if d["commission_done"] > 0:
-		lines.append("• %d commission%s delivered" % [d["commission_done"], "" if d["commission_done"] == 1 else "s"])
+		lines.append("• %d commission%s delivered, %s ₣ in fees" % [d["commission_done"], "" if d["commission_done"] == 1 else "s", str(d["earned_commission"])])
+	if d["earned_prize"] > 0:
+		lines.append("• %s ₣ in prize money" % str(d["earned_prize"]))
 	var mem := Game.memoirs.size() - int(b.get("memoirs", 0))
 	if mem > 0:
 		lines.append("• %d new page%s in your memoirs" % [mem, "" if mem == 1 else "s"])

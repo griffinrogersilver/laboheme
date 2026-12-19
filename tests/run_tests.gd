@@ -60,6 +60,7 @@ func _ready() -> void:
 	test_critic_memory()
 	test_loans()
 	test_season_review()
+	test_opening_stall()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -714,6 +715,7 @@ func test_exhibitions() -> void:
 	check(Game.exhibitions.is_empty(), "the jury sits on judging day")
 	check(Game.count("exhibit_accepted") == 1, "a fine painting is accepted")
 	check(Game.count("exhibit_medal") == 1, "an outstanding one wins a medal")
+	check(Game.count("earned_prize") > 0, "prize money is counted")
 	check(Game.reputation > rep_before, "acceptance brings fame")
 	# A weak painting is refused and comes back.
 	Game.reputation = 0.0
@@ -784,6 +786,7 @@ func test_commissions() -> void:
 		kept.append(int(w["quality"]))
 	check(kept.has(99), "your best painting is kept for the exhibitions")
 	check(Game.memoirs.has("commissioned"), "the first commission is a memoir")
+	check(Game.count("earned_commission") > 0, "commission fees are counted")
 	# Deadlines.
 	var late := Commissions.offer()
 	var late_npc: String = late["npc"]
@@ -1038,6 +1041,8 @@ func test_season_review() -> void:
 	Game.bump("sell_any", 3)
 	Game.bump("earned", 25)
 	Game.bump("commission_done")
+	Game.bump("earned_commission", 12)
+	Game.bump("earned_prize", 40)
 	var per := int(Data.weather.get("days_per_season", 14))
 	Game.day = per
 	SeasonReview.daily()
@@ -1046,7 +1051,8 @@ func test_season_review() -> void:
 	var text := SeasonReview.summary()
 	check(text.begins_with("Spring is over."), "the review names the season just ended (%s)" % text.left(20))
 	check(text.contains("4 works made, 3 sold, 25 ₣"), "it counts works and money")
-	check(text.contains("1 commission delivered"), "and commissions, in the singular")
+	check(text.contains("1 commission delivered, 12 ₣ in fees"), "and commissions, in the singular, with fees")
+	check(text.contains("40 ₣ in prize money"), "and prizes")
 	SeasonReview.daily()
 	check(Game.count("season_review") == 1, "a review on the first day of summer")
 	check(SeasonReview.summary().contains("A quiet season"), "the next season starts from zero")
@@ -1054,5 +1060,40 @@ func test_season_review() -> void:
 	Game.reset_state()
 	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
 	check(int(Game.season_base.get("create_any", -1)) == 4, "the snapshot survives save and load")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 52: vendors sell to the crowd on a show's opening day — once per show, at double price.
+func test_opening_stall() -> void:
+	Game.new_game("custom", {"name": "Hawker", "career": "vendor", "era": "1874"})
+	var e := Exhibitions.find("capucines_1874")
+	Game.stock = 30
+	Game.day = Exhibitions.next_judge_day(e) - 1
+	var found := false
+	for a in Careers.actions_at("gallery"):
+		found = found or a["id"] == "opening_capucines_1874"
+	check(not found, "no opening stall the day before")
+	Game.day += 1
+	var act := {}
+	for a in Careers.actions_at("gallery"):
+		if a["id"] == "opening_capucines_1874":
+			act = a
+	check(not act.is_empty() and Careers.action_blocker(act) == "", "the opening day offers a stall")
+	var money := Game.money
+	Game.do_action(act)
+	check(Game.money > money and Game.stock < 30, "the crowd buys")
+	var again := false
+	for a in Careers.actions_at("gallery"):
+		again = again or a["id"] == "opening_capucines_1874"
+	check(not again, "one opening stall per show")
+	check(Game.memoirs.has("opening"), "a first opening is a memoir")
+	Game.new_game("custom", {"name": "Painter", "career": "painter", "era": "1874"})
+	Game.stock = 10
+	Game.day = Exhibitions.next_judge_day(e)
+	var painter_stall := false
+	for a in Careers.actions_at("gallery"):
+		painter_stall = painter_stall or a["id"].begins_with("opening_")
+	check(not painter_stall, "only vendors run opening stalls")
 	Game.ui_lock = 0
 	Game.running = false

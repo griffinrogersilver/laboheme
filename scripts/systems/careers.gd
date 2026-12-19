@@ -9,7 +9,7 @@ extends RefCounted
 ##   earn {base, per_level, skill}                  → immediate wages / tips
 ##   special "sleep" | "nap" | "sleep_rough" | "upgrade_home" | "buy_stock" | "run_stall" |
 ##           "buy_cheap_art" | "commission" | "host_salon" | "fund_artist" |
-##           "write_chapter" | "finish_novel" | "travel" | "buy_furniture" (item) | "enter_exhibition" (item) | "deliver_commission" (item)
+##           "write_chapter" | "finish_novel" | "travel" | "buy_furniture" (item) | "enter_exhibition" (item) | "deliver_commission" (item) | "lend_exhibition" (item) | "opening_stall" (item)
 ##   requires {rank, money, flag, not_flag, eras, home, homeless, stock, chapters, chapters_below,
 ##             collection, skill{}}
 ##   counter "key"  (extra counter bumped for plots), text (shown afterwards)
@@ -278,6 +278,8 @@ static func perform(a: Dictionary) -> void:
 			message = Apprentice.lesson()
 		"deliver_commission":
 			message = Commissions.deliver(a.get("item", ""))
+		"opening_stall":
+			message = Exhibitions.opening_stall(a.get("item", ""))
 		"lend_exhibition":
 			message = Exhibitions.lend(a.get("item", ""))
 		"enter_exhibition":

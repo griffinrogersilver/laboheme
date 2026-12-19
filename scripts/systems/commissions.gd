@@ -119,6 +119,7 @@ static func deliver(id: String) -> String:
 	Game.relationships[c["npc"]] = clampi(Game.relationship(c["npc"]) + 10, -100, 100)
 	Game.reputation = minf(100.0, Game.reputation + 1.5)
 	Game.bump("commission_done")
+	Game.bump("earned_commission", int(float(c["fee"])))
 	Game.bump("sell_any")
 	Game.log_event("Delivered “%s” to %s." % [w["title"], _npc_name(c["npc"])])
 	return "%s is delighted with “%s”." % [_npc_name(c["npc"]), w["title"]]
