@@ -97,7 +97,7 @@ func _stories() -> String:
 				s += "  ✓ %s\n" % steps[i].get("title", "")
 		var step := Plots.current_step(pid)
 		if not step.is_empty():
-			s += "  ➤ [b]%s[/b] — %s\n" % [step.get("title", ""), step.get("objective", "")]
+			s += "  ➤ [b]%s[/b] — %s\n" % [step.get("title", ""), Plots.text(step, "objective")]
 			for c in step.get("conditions", []):
 				s += "      %s\n" % Plots.cond_progress(pid, c)
 		elif st.get("done", false):

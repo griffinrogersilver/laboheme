@@ -137,7 +137,7 @@ func _custom_card() -> PanelContainer:
 	var col := VBoxContainer.new()
 	p.add_child(col)
 	col.add_child(UiKit.label("Your own bohemian", 10, UiKit.GOLD))
-	col.add_child(UiKit.wrap_label("An unknown arrival with a cardboard suitcase. Choose a calling, an era and a face. History won't tell your story; the Lost Hours will.", 6, 180))
+	col.add_child(UiKit.wrap_label("An unknown arrival with a cardboard suitcase. Choose a calling, an era and a face. History won't tell your story — you will, in “A Name of Your Own”.", 6, 180))
 	col.add_child(UiKit.button("Create…", show_custom, 8))
 	return p
 

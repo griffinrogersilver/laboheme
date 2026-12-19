@@ -184,6 +184,10 @@ func _force(c: Dictionary) -> void:
 			_force(c["of"][0])
 		"flag":
 			Game.set_flag(c["flag"])
+		"rank":
+			Game.career_rank = maxi(Game.career_rank, int(c["rank"]))
+		"home":
+			Game.home_level = maxi(Game.home_level, int(c["level"]))
 
 
 func test_travel_and_bard_evolution() -> void:
@@ -408,5 +412,28 @@ func test_relationships() -> void:
 	Game.reset_state()
 	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
 	check(Relationships.rivalry("van_gogh") > 0, "rivalries survive save and load")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+func test_custom_story() -> void:
+	for career in Data.career_order:
+		Game.new_game("custom", {"name": "Nobody", "career": career, "era": "1925"})
+		check(Game.plot_state.has("custom_bohemian"), "%s: the custom bohemian has their own story" % career)
+		check(not Plots.current_step("custom_bohemian").is_empty(), "%s: the story has a first step" % career)
+		var steps: Array = Data.plots["custom_bohemian"]["steps"]
+		for i in steps.size():
+			var st: Dictionary = Game.plot_state["custom_bohemian"]
+			if st.get("done", false):
+				break
+			for c in steps[int(st["step"])].get("conditions", []):
+				_force(c)
+			Plots.check()
+		check(Game.plot_state["custom_bohemian"].get("done", false), "%s: A Name of Your Own can be completed" % career)
+	var last: Dictionary = Data.plots["custom_bohemian"]["steps"][-1]
+	Game.career_id = "vendor"
+	check(Plots.text(last, "outro").contains("dealer"), "the ending changes with your calling")
+	Game.new_game("rimbaud")
+	check(not Game.plot_state.has("custom_bohemian"), "historical characters don't get the custom story")
 	Game.ui_lock = 0
 	Game.running = false

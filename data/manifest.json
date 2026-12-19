@@ -1,4 +1,23 @@
 {
-  "careers": ["painter", "poet", "bard", "writer", "vendor", "patron"],
-  "plots": ["lost_hours", "rimbaud", "verlaine", "monet", "van_gogh", "stein", "hemingway", "fitzgerald", "morrison_guest", "morrison"]
+  "careers": [
+    "painter",
+    "poet",
+    "bard",
+    "writer",
+    "vendor",
+    "patron"
+  ],
+  "plots": [
+    "lost_hours",
+    "rimbaud",
+    "verlaine",
+    "monet",
+    "van_gogh",
+    "stein",
+    "hemingway",
+    "fitzgerald",
+    "morrison_guest",
+    "morrison",
+    "custom_bohemian"
+  ]
 }
