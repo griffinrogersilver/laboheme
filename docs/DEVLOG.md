@@ -355,3 +355,28 @@ by tests.
 - The balance bot doesn't take apprentices.
 
 **Verified:** 1769/1769 tests in Godot 4.8 on the target machine.
+
+## Checkpoint 12 — Day 48 (v1.6 in progress: past lives, critic memory, loans)
+
+**Built**
+- *Day 46, past lives:* "Retire…" in Settings (press it twice) ends a life. Its biography
+  becomes the epilogue, a record goes into `user://lives.json` (newest first, up to 30), and the
+  title screen gains a "Past lives" list. The save is set aside as `user://save_retired.json`,
+  never deleted. The smoke test captures the epilogue (screen 20) from a made-up record.
+- *Day 47, critics remember you:* each era's critic keeps a favor score (−3…+5): +2 for a medal,
+  +1 for an acceptance or a scandal, −1 for a plain refusal. It adds 2 jury points per step and
+  shows in the reviews.
+- *Day 48, loans:* collectors (patrons especially) can lend their most valuable canvas to any
+  show that hangs paintings. Loans always hang, bring 60% of the show's fame, and come home worth
+  15% more.
+
+**Decisions**
+- Retiring never deletes anything. The save is renamed, and tests switch `Lives.move_save` off
+  so a test run can't move the player's real save.
+- Patrons and vendors finally have a stake in the exhibition calendar without becoming artists.
+
+**Compromises**
+- Past lives are stored per machine (`user://`), not synced anywhere.
+- Day 49 is left open in the plan.
+
+**Verified:** 1794/1794 tests in Godot 4.8 on the target machine; smoke test clean (20 screens).
