@@ -17,6 +17,7 @@ const Exhibitions = preload("res://scripts/systems/exhibitions.gd")
 const Commissions = preload("res://scripts/systems/commissions.gd")
 const Guide = preload("res://scripts/systems/guide.gd")
 const Critics = preload("res://scripts/systems/critics.gd")
+const Apprentice = preload("res://scripts/systems/apprentice.gd")
 
 var passed := 0
 var failed := 0
@@ -52,6 +53,7 @@ func _ready() -> void:
 	test_guide()
 	test_critics()
 	test_biography()
+	test_apprentice()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -886,5 +888,41 @@ func test_biography() -> void:
 	check(Memoirs._join(["a"]) == "a" and Memoirs._join(["a", "b"]) == "a and b", "short lists read naturally")
 	Game.new_game("stein")
 	check(Memoirs.biography().contains("Before Paris, they had already"), "a historical life starts with what came before")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 44: apprentices — from rank 7, tuition while taught, graduation, leaving if neglected.
+func test_apprentice() -> void:
+	Game.new_game("custom", {"name": "Teacher", "career": "poet", "era": "1887"})
+	check(_find("home", "take_apprentice").is_empty(), "no apprentice before rank 7")
+	Game.career_rank = 7
+	var take := _find("home", "take_apprentice")
+	check(not take.is_empty() and Careers.action_blocker(take) == "", "rank 7 can take an apprentice")
+	Game.do_action(take)
+	check(Apprentice.has(), "the apprentice arrives")
+	check(Data.apprentices["names"]["1887"].has(Game.apprentice["name"]), "with a name from the era")
+	check(Game.memoirs.has("teacher"), "taking a student is a memoir")
+	var money := Game.money
+	Game.day += 1
+	Apprentice.daily()
+	check(Game.money > money, "tuition is paid while lessons are recent")
+	var xp := int(Game.skills_xp.get("poetry", 0))
+	for i in int(Data.apprentices["lessons_to_graduate"]):
+		var l := _find("home", "give_lesson")
+		check(not l.is_empty(), "a lesson is offered (%d)" % i)
+		Game.needs["energy"] = 100.0
+		Game.do_action(l)
+	check(int(Game.skills_xp.get("poetry", 0)) > xp, "teaching sharpens your own skill")
+	check(not Apprentice.has() and Game.count("apprentice_graduated") == 1, "ten lessons and they graduate")
+	check(Game.memoirs.has("graduate"), "graduation is a memoir")
+	Game.do_action(_find("home", "take_apprentice"))
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(Apprentice.has(), "an apprentice survives save and load")
+	Game.day += int(Data.apprentices["leaves_after_days"]) + 1
+	Apprentice.daily()
+	check(not Apprentice.has() and Game.count("apprentice_left") == 1, "a neglected apprentice leaves")
 	Game.ui_lock = 0
 	Game.running = false

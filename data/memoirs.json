@@ -28,5 +28,7 @@
   {"id": "medal", "title": "A medal", "text": "They gave me a medal. I'll pretend it doesn't matter.", "when": {"type": "total", "key": "exhibit_medal", "value": 1}, "bio": "won a medal"},
   {"id": "refused", "title": "Refused", "text": "The jury said no. Manet, Monet and Cézanne heard the same word.", "when": {"type": "total", "key": "exhibit_refused", "value": 1}, "bio": "were refused by a jury"},
   {"id": "commissioned", "title": "Made to order", "text": "Someone asked me for something specific, and I made it. Real work, real money.", "when": {"type": "total", "key": "commission_done", "value": 1}, "bio": "delivered a first commission"},
-  {"id": "scandal", "title": "Succès de scandale", "text": "The critics hated it in print. Everyone came to see it anyway.", "when": {"type": "total", "key": "scandal", "value": 1}, "bio": "caused a scandal in the papers"}
+  {"id": "scandal", "title": "Succès de scandale", "text": "The critics hated it in print. Everyone came to see it anyway.", "when": {"type": "total", "key": "scandal", "value": 1}, "bio": "caused a scandal in the papers"},
+  {"id": "teacher", "title": "A student of my own", "text": "Someone wanted to learn from me. I pretended I knew what I was doing; it turned out I did.", "when": {"type": "total", "key": "apprentice", "value": 1}, "bio": "took on an apprentice"},
+  {"id": "graduate", "title": "They don't need me any more", "text": "My apprentice graduated. The best compliment a teacher can get.", "when": {"type": "total", "key": "apprentice_graduated", "value": 1}, "bio": "saw an apprentice graduate"}
 ]

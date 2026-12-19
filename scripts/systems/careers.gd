@@ -24,6 +24,7 @@ const Plots = preload("res://scripts/systems/plots.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
 const Exhibitions = preload("res://scripts/systems/exhibitions.gd")
 const Commissions = preload("res://scripts/systems/commissions.gd")
+const Apprentice = preload("res://scripts/systems/apprentice.gd")
 
 
 static func rank_threshold(career_id: String, rank: int) -> int:
@@ -109,6 +110,8 @@ static func actions_at(loc_id: String) -> Array:
 	out.append_array(Exhibitions.actions_at(loc_id))
 	# Day 38: commissions are delivered at the café.
 	out.append_array(Commissions.actions_at(loc_id))
+	# Day 44: an apprentice, from rank 7.
+	out.append_array(Apprentice.actions_at(loc_id))
 	# Furniture for sale at home, one action per item not yet owned.
 	if loc_id == "home":
 		for fid in Data.furniture_order:
@@ -269,6 +272,10 @@ static func perform(a: Dictionary) -> void:
 			Game.bump("furniture")
 			message = "The %s is carried up the stairs. %s" % [Data.furniture[fid]["name"].to_lower(), Data.furniture[fid].get("description", "")]
 			Game.log_event("Bought a %s." % Data.furniture[fid]["name"].to_lower())
+		"take_apprentice":
+			message = Apprentice.take()
+		"give_lesson":
+			message = Apprentice.lesson()
 		"deliver_commission":
 			message = Commissions.deliver(a.get("item", ""))
 		"enter_exhibition":

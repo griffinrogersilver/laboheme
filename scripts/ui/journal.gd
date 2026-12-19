@@ -10,6 +10,7 @@ const Relationships = preload("res://scripts/systems/relationships.gd")
 const Memoirs = preload("res://scripts/systems/memoirs.gd")
 const Exhibitions = preload("res://scripts/systems/exhibitions.gd")
 const Commissions = preload("res://scripts/systems/commissions.gd")
+const Apprentice = preload("res://scripts/systems/apprentice.gd")
 
 var _text: RichTextLabel
 var _tab := "life"
@@ -95,6 +96,8 @@ func _life() -> String:
 	s += "\n[b]Needs[/b]  "
 	for k in Game.NEED_KEYS:
 		s += "%s %d  " % [k.capitalize(), int(Game.needs[k])]
+	if Apprentice.has():
+		s += "\n\n" + Apprentice.journal_line()
 	var asks := Commissions.journal_lines()
 	if not asks.is_empty():
 		s += "\n\n[b]Commissions[/b]\n" + "\n".join(PackedStringArray(asks))
