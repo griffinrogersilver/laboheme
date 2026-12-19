@@ -48,8 +48,20 @@ static func best_work(e: Dictionary) -> int:
 
 
 ## Actions offered at a location: one "Submit to ..." per open show.
+## Day 52: the show's opening is its judging day, when the crowds come.
+static func opening_today(e: Dictionary) -> bool:
+	return Game.day % int(e.get("every", 14)) == int(e["judge"]) % int(e.get("every", 14))
+
+
 static func actions_at(loc_id: String) -> Array:
 	var out := []
+	# Day 52: vendors set up a stall outside a show on its opening day.
+	if Game.career_id == "vendor" and Game.stock > 0:
+		for e in in_era():
+			if e["location"] == loc_id and opening_today(e) and not Game.has_flag("opening:%d:%s" % [Game.day, e["id"]]):
+				out.append({"id": "opening_" + e["id"], "label": "Sell to the crowd at the opening of %s" % e["name"],
+					"location": loc_id, "minutes": 180, "special": "opening_stall", "item": e["id"],
+					"hint": "Opening-day crowds pay double, and buy more."})
 	for e in in_era():
 		if e["location"] != loc_id or not window_open(e):
 			continue
@@ -123,6 +135,21 @@ static func _return_loan(id: String, entry: Dictionary) -> void:
 	Events.story_card.emit("Your loan at %s" % e.get("name", "the show"),
 		"%s's “%s” hung with a card reading “lent by %s”. People asked who %s was.\n\nIt comes home worth %s ₣." % [
 			c["artist"], c["title"], Game.display_name, Game.display_name, Economy.fmt(float(c["value"]))])
+
+
+## Day 52: an opening-day stall sells more units at twice the usual price (cf. run_stall).
+static func opening_stall(id: String) -> String:
+	var e := find(id)
+	Game.set_flag("opening:%d:%s" % [Game.day, id])
+	var units := mini(Game.stock, 6 + Game.skill_level("commerce") * 2)
+	Game.stock -= units
+	var unit_price := Economy.INCOME_SCALE * 3.2 * Economy.price_mult() * (1.0 + Game.skill_level("commerce") * 0.12 + Game.career_rank * 0.06) * 2.0
+	Game.add_money(units * unit_price, "from %d sales at the opening" % units)
+	Game.bump("stall_sales", units)
+	Game.bump("opening_stall")
+	Game.bump("earned", int(units * unit_price))
+	Game.reputation = minf(100.0, Game.reputation + 1.0)
+	return "The crowd spills out of %s straight to your stall. You sell %d crates' worth." % [e["name"], units]
 
 
 ## Called each morning: judge every entry whose day has come.
