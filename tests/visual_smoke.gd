@@ -117,6 +117,10 @@ func _ready() -> void:
 		"biography": main.Memoirs.biography()})
 	await _shot("20_epilogue")
 	main.title.visible = false
+	# Day 67: the controls page in Settings.
+	main.settings.open_controls()
+	await _shot("21_controls")
+	main.settings.close_modal()
 
 	var f := FileAccess.open("res://screenshots/smoke_log.txt", FileAccess.WRITE)
 	f.store_string("\n".join(PackedStringArray(log_lines)) + "\nui_lock=%d\nDONE\n" % Game.ui_lock)

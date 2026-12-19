@@ -1,41 +1,219 @@
 [
-  {"id": "rimbaud", "name": "Arthur Rimbaud", "career": "poet", "era": "1872", "rank": 2, "money": 8, "reputation": 5,
-   "skills": {"poetry": 4, "charm": 1},
-   "look": {"skin": "#f0caa8", "hair": "#8a5a30", "coat": "#2a3048", "shirt": "#d8d0c0", "pants": "#3a3a40"},
-   "blurb": "Seventeen, from Charleville, with “Le Bateau ivre” in his pocket and contempt for everything. A genius with no money and fewer manners."},
-  {"id": "verlaine", "name": "Paul Verlaine", "career": "poet", "era": "1872", "rank": 4, "money": 60, "reputation": 18, "daily_income": 1.5,
-   "skills": {"poetry": 5, "charm": 3, "prose": 2},
-   "look": {"skin": "#e8b896", "hair": "#3a2418", "coat": "#1e1e26", "hat": "#141418", "beard": true},
-   "blurb": "A gentle, gifted poet of 27 who lost his clerk's post after the Commune. Married, a new father, and about to meet the boy who will upend his life."},
-  {"id": "monet", "name": "Claude Monet", "career": "painter", "era": "1874", "rank": 3, "money": 40, "reputation": 10, "home_level": 2,
-   "skills": {"painting": 5, "commerce": 2, "charm": 2},
-   "look": {"skin": "#e0b090", "hair": "#2a1a12", "coat": "#6a4a30", "hat": "#3a2a1a", "beard": true},
-   "blurb": "Thirty-three, broke, stubborn, chasing light on water. The Salon keeps rejecting him, so he and his friends will hold their own exhibition."},
-  {"id": "van_gogh", "name": "Vincent van Gogh", "career": "painter", "era": "1887", "rank": 2, "money": 20, "reputation": 0, "daily_income": 4,
-   "skills": {"painting": 3, "prose": 3},
-   "look": {"skin": "#e8b890", "hair": "#c0602a", "coat": "#3a5a9a", "hat": "#d8c060", "beard": true},
-   "blurb": "A Dutch painter of dark peasant scenes, living on his brother Theo's allowance. In Paris his palette is about to explode into colour."},
-  {"id": "stein", "name": "Gertrude Stein", "career": "patron", "era": "1925", "rank": 6, "money": 600, "reputation": 45, "daily_income": 8, "home_level": 3,
-   "skills": {"charm": 6, "prose": 4, "commerce": 4, "painting": 2},
-   "look": {"skin": "#e8c0a0", "hair": "#3a2a20", "coat": "#6a4a30", "dress": true},
-   "collection": [
-     {"title": "Woman with a Hat", "artist": "Henri Matisse", "value": 420, "bought": 120},
-     {"title": "Portrait of Gertrude Stein", "artist": "Pablo Picasso", "value": 380, "bought": 0},
-     {"title": "Madame Cézanne with a Fan", "artist": "Paul Cézanne", "value": 520, "bought": 150}
-   ],
-   "blurb": "American writer and collector at 27 rue de Fleurus. Her Saturday evenings bring Picasso, Matisse and the young American writers to her door."},
-  {"id": "hemingway", "name": "Ernest Hemingway", "career": "writer", "era": "1925", "rank": 2, "money": 30, "reputation": 4, "daily_income": 2,
-   "skills": {"prose": 4, "charm": 2},
-   "look": {"skin": "#e0b090", "hair": "#2a1a12", "coat": "#6a5a40", "beard": true},
-   "blurb": "A young newspaper correspondent from Illinois, poor and happy in a cold flat above a sawmill, learning to write one true sentence."},
-  {"id": "fitzgerald", "name": "F. Scott Fitzgerald", "career": "writer", "era": "1925", "rank": 6, "money": 300, "reputation": 40, "home_level": 3,
-   "skills": {"prose": 6, "charm": 5},
-   "look": {"skin": "#f0c8a8", "hair": "#c8a060", "coat": "#8a8070", "shirt": "#f0f0f0"},
-   "blurb": "The golden boy of the Jazz Age, just published a novel called The Great Gatsby. The reviews are mixed, the parties are endless, the money never lasts."},
-  {"id": "morrison", "name": "Jim Morrison", "career": "bard", "era": "1971", "rank": 6, "money": 200, "reputation": 60, "daily_income": 6,
-   "skills": {"music": 6, "poetry": 5, "charm": 4},
-   "look": {"skin": "#e8c0a0", "hair": "#5a3a20", "coat": "#5a3a2a", "pants": "#2a2a3a", "beard": true},
-   "unlock": "morrison", "unlock_hint": "Guest star. Befriend the American poet in 1971 Paris (his guest story) to unlock.",
-   "blurb": "Rock singer on sabbatical in the Marais, filling notebooks, hoping Paris will take him seriously as a poet."},
-  {"id": "custom", "name": "Your own bohemian", "hidden": true, "career": "poet", "era": "1872", "money": 30, "look": {}}
+ {
+  "id": "rimbaud",
+  "name": "Arthur Rimbaud",
+  "career": "poet",
+  "era": "1872",
+  "rank": 2,
+  "money": 8,
+  "reputation": 5,
+  "skills": {
+   "poetry": 4,
+   "charm": 1
+  },
+  "look": {
+   "skin": "#f0caa8",
+   "hair": "#8a5a30",
+   "coat": "#2a3048",
+   "shirt": "#d8d0c0",
+   "pants": "#3a3a40"
+  },
+  "blurb": "Seventeen, from Charleville, with “Le Bateau ivre” in his pocket and contempt for everything. A genius with no money and fewer manners.",
+  "coda": "The real Rimbaud gave up poetry at about twenty-one and spent his last years as a trader in Aden and Harar."
+ },
+ {
+  "id": "verlaine",
+  "name": "Paul Verlaine",
+  "career": "poet",
+  "era": "1872",
+  "rank": 4,
+  "money": 60,
+  "reputation": 18,
+  "daily_income": 1.5,
+  "skills": {
+   "poetry": 5,
+   "charm": 3,
+   "prose": 2
+  },
+  "look": {
+   "skin": "#e8b896",
+   "hair": "#3a2418",
+   "coat": "#1e1e26",
+   "hat": "#141418",
+   "beard": true
+  },
+  "blurb": "A gentle, gifted poet of 27 who lost his clerk's post after the Commune. Married, a new father, and about to meet the boy who will upend his life.",
+  "coda": "The real Verlaine was hailed late in life as the 'Prince of Poets' by a younger generation of writers."
+ },
+ {
+  "id": "monet",
+  "name": "Claude Monet",
+  "career": "painter",
+  "era": "1874",
+  "rank": 3,
+  "money": 40,
+  "reputation": 10,
+  "home_level": 2,
+  "skills": {
+   "painting": 5,
+   "commerce": 2,
+   "charm": 2
+  },
+  "look": {
+   "skin": "#e0b090",
+   "hair": "#2a1a12",
+   "coat": "#6a4a30",
+   "hat": "#3a2a1a",
+   "beard": true
+  },
+  "blurb": "Thirty-three, broke, stubborn, chasing light on water. The Salon keeps rejecting him, so he and his friends will hold their own exhibition.",
+  "coda": "The real Monet spent his last decades at Giverny, painting the water lilies of his own garden."
+ },
+ {
+  "id": "van_gogh",
+  "name": "Vincent van Gogh",
+  "career": "painter",
+  "era": "1887",
+  "rank": 2,
+  "money": 20,
+  "reputation": 0,
+  "daily_income": 4,
+  "skills": {
+   "painting": 3,
+   "prose": 3
+  },
+  "look": {
+   "skin": "#e8b890",
+   "hair": "#c0602a",
+   "coat": "#3a5a9a",
+   "hat": "#d8c060",
+   "beard": true
+  },
+  "blurb": "A Dutch painter of dark peasant scenes, living on his brother Theo's allowance. In Paris his palette is about to explode into colour.",
+  "coda": "The real Van Gogh sold almost nothing in his lifetime; his fame came only after his death in 1890."
+ },
+ {
+  "id": "stein",
+  "name": "Gertrude Stein",
+  "career": "patron",
+  "era": "1925",
+  "rank": 6,
+  "money": 600,
+  "reputation": 45,
+  "daily_income": 8,
+  "home_level": 3,
+  "skills": {
+   "charm": 6,
+   "prose": 4,
+   "commerce": 4,
+   "painting": 2
+  },
+  "look": {
+   "skin": "#e8c0a0",
+   "hair": "#3a2a20",
+   "coat": "#6a4a30",
+   "dress": true
+  },
+  "collection": [
+   {
+    "title": "Woman with a Hat",
+    "artist": "Henri Matisse",
+    "value": 420,
+    "bought": 120
+   },
+   {
+    "title": "Portrait of Gertrude Stein",
+    "artist": "Pablo Picasso",
+    "value": 380,
+    "bought": 0
+   },
+   {
+    "title": "Madame Cézanne with a Fan",
+    "artist": "Paul Cézanne",
+    "value": 520,
+    "bought": 150
+   }
+  ],
+  "blurb": "American writer and collector at 27 rue de Fleurus. Her Saturday evenings bring Picasso, Matisse and the young American writers to her door.",
+  "coda": "The real Gertrude Stein's salon at 27 rue de Fleurus became one of the legends of modern art."
+ },
+ {
+  "id": "hemingway",
+  "name": "Ernest Hemingway",
+  "career": "writer",
+  "era": "1925",
+  "rank": 2,
+  "money": 30,
+  "reputation": 4,
+  "daily_income": 2,
+  "skills": {
+   "prose": 4,
+   "charm": 2
+  },
+  "look": {
+   "skin": "#e0b090",
+   "hair": "#2a1a12",
+   "coat": "#6a5a40",
+   "beard": true
+  },
+  "blurb": "A young newspaper correspondent from Illinois, poor and happy in a cold flat above a sawmill, learning to write one true sentence.",
+  "coda": "The real Hemingway turned his Paris years into A Moveable Feast, published after his death."
+ },
+ {
+  "id": "fitzgerald",
+  "name": "F. Scott Fitzgerald",
+  "career": "writer",
+  "era": "1925",
+  "rank": 6,
+  "money": 300,
+  "reputation": 40,
+  "home_level": 3,
+  "skills": {
+   "prose": 6,
+   "charm": 5
+  },
+  "look": {
+   "skin": "#f0c8a8",
+   "hair": "#c8a060",
+   "coat": "#8a8070",
+   "shirt": "#f0f0f0"
+  },
+  "blurb": "The golden boy of the Jazz Age, just published a novel called The Great Gatsby. The reviews are mixed, the parties are endless, the money never lasts.",
+  "coda": "The real Fitzgerald published The Great Gatsby in 1925, the spring he met Hemingway in Paris."
+ },
+ {
+  "id": "morrison",
+  "name": "Jim Morrison",
+  "career": "bard",
+  "era": "1971",
+  "rank": 6,
+  "money": 200,
+  "reputation": 60,
+  "daily_income": 6,
+  "skills": {
+   "music": 6,
+   "poetry": 5,
+   "charm": 4
+  },
+  "look": {
+   "skin": "#e8c0a0",
+   "hair": "#5a3a20",
+   "coat": "#5a3a2a",
+   "pants": "#2a2a3a",
+   "beard": true
+  },
+  "unlock": "morrison",
+  "unlock_hint": "Guest star. Befriend the American poet in 1971 Paris (his guest story) to unlock.",
+  "blurb": "Rock singer on sabbatical in the Marais, filling notebooks, hoping Paris will take him seriously as a poet.",
+  "coda": "The real Jim Morrison died in Paris in July 1971 and is buried in Père Lachaise cemetery."
+ },
+ {
+  "id": "custom",
+  "name": "Your own bohemian",
+  "hidden": true,
+  "career": "poet",
+  "era": "1872",
+  "money": 30,
+  "look": {}
+ }
 ]

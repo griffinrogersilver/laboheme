@@ -452,3 +452,25 @@ by tests.
 - Fame only counts medals taken from you, since rivals' shows are simulated only when you enter.
 
 **Verified:** 1863/1863 tests in Godot 4.8 on the target machine, run in the background.
+
+## Checkpoint 17 — Day 68 (v2.0 in progress: codas, key rebinding)
+
+**Built**
+- *Day 66, codas:* each historical character's epilogue and Past lives line ends with one
+  well-documented line on what became of the real person (Rimbaud in Harar, Monet at Giverny,
+  Morrison at Père Lachaise…). The validator requires one for every historical character.
+- *Day 67, key rebinding:* Settings → Controls… changes the primary key for walking, interact,
+  journal and pause. Press the button, then the key (Esc cancels). A clash swaps the two keys, and
+  Esc/F5/F9 are reserved. Arrows, Space and the gamepad keep working. Choices are saved in
+  `settings.cfg`, and there's a Defaults button.
+- *Day 68:* the HUD's help line is built from the current keys; the smoke test captures the
+  Controls page (screen 21).
+
+**Decisions**
+- Only the primary key is rebindable, so a broken binding can never strand the player: the
+  arrows and gamepad always work.
+- Codas stick to facts any reference book agrees on, one sentence each, so the game never puts
+  invented words in a real person's mouth.
+
+**Verified:** 1879/1879 tests in Godot 4.8 on the target machine, run in the background; smoke
+test clean (21 screens).

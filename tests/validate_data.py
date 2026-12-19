@@ -331,6 +331,11 @@ for h in _guide:
         errors.append(f"{where}: unknown need {c.get('need')}")
     _mem_cond(c, where)
 
+# Day 66: every historical character closes with a coda; invented ones don't.
+for cid, ch in characters.items():
+    if cid != "custom" and not ch.get("coda", "").startswith("The real "):
+        errors.append(f"character {cid}: needs a coda starting 'The real …'")
+
 # Every test_* function in run_tests.gd must be called from _ready (days 27-34 were missed until day 35).
 _src = open(os.path.join(ROOT, "..", "tests", "run_tests.gd"), encoding="utf-8").read()
 _uncalled = sorted(set(re.findall(r"^func (test_\w+)\(", _src, re.M)) - set(re.findall(r"^\t(test_\w+)\(\)", _src, re.M)))

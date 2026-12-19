@@ -3,14 +3,16 @@ extends "res://scripts/ui/modal.gd"
 ## fullscreen, save / load / quit. Persisted in user://settings.cfg.
 
 const Lives = preload("res://scripts/systems/lives.gd")
+const Keybinds = preload("res://scripts/systems/keybinds.gd")
 const PATH := "user://settings.cfg"
 const BUSES := ["Music", "SFX", "Ambience"]
 
 var _retire_armed := false
+var _capturing := ""            # action waiting for its new key (day 67)
 
 signal large_text_changed(on: bool)
 
-var values := {"Music": 0.8, "SFX": 0.8, "Ambience": 0.7, "speed": 1, "large_text": false, "fullscreen": false, "hints": true}
+var values := {"Music": 0.8, "SFX": 0.8, "Ambience": 0.7, "speed": 1, "large_text": false, "fullscreen": false, "hints": true, "keys": {}}
 
 
 func _panel_size() -> Vector2:
@@ -47,6 +49,8 @@ func apply_all() -> void:
 		Game.speed = int(values["speed"])
 	large_text_changed.emit(bool(values["large_text"]))
 	Game.hints_enabled = bool(values["hints"])
+	if values["keys"] is Dictionary:
+		Keybinds.from_dict(values["keys"])
 	var mode := DisplayServer.WINDOW_MODE_FULLSCREEN if values["fullscreen"] else DisplayServer.WINDOW_MODE_WINDOWED
 	if DisplayServer.get_name() != "headless" and DisplayServer.window_get_mode() != mode:
 		DisplayServer.window_set_mode(mode)
@@ -81,6 +85,7 @@ func open_menu() -> void:
 	body.add_child(_toggle("Large text", "large_text"))
 	body.add_child(_toggle("Fullscreen", "fullscreen"))
 	body.add_child(_toggle("Hints for new players", "hints"))
+	body.add_child(UiKit.button("Controls…", open_controls, 9))
 	var row2 := HBoxContainer.new()
 	if Game.running:
 		row2.add_child(UiKit.button("Save game", func(): Game.save_game(), 8))
@@ -90,6 +95,57 @@ func open_menu() -> void:
 	body.add_child(row2)
 	body.add_child(UiKit.button("Resume", close_modal))
 	_focus_first()
+
+
+## Day 67: the controls page. Press a button, then the new key (Esc cancels).
+func open_controls(note: String = "") -> void:
+	open_modal()
+	UiKit.clear(body)
+	body.add_child(UiKit.label("Controls", 12, UiKit.GOLD))
+	body.add_child(UiKit.label(note if note != "" else "Choose an action, then press its new key. Arrows, Space and the gamepad keep working.", 8))
+	for a in Keybinds.REBINDABLE:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		var l := UiKit.label(Keybinds.LABELS[a], 9)
+		l.custom_minimum_size = Vector2(110, 0)
+		row.add_child(l)
+		var key_text := "press a key…" if _capturing == a else Keybinds.label(a)
+		row.add_child(UiKit.button(key_text, _start_capture.bind(a), 9))
+		body.add_child(row)
+	var row2 := HBoxContainer.new()
+	row2.add_child(UiKit.button("Defaults", _reset_keys, 8))
+	row2.add_child(UiKit.button("Back", open_menu, 8))
+	body.add_child(row2)
+	_focus_first.call_deferred()
+
+
+func _start_capture(action: String) -> void:
+	_capturing = action
+	open_controls()
+
+
+func _reset_keys() -> void:
+	Keybinds.reset()
+	values["keys"] = {}
+	save_settings()
+	Events.stats_changed.emit()
+	open_controls("Default keys restored.")
+
+
+func _input(event: InputEvent) -> void:
+	if _capturing == "" or not (event is InputEventKey) or not event.pressed or event.echo:
+		return
+	get_viewport().set_input_as_handled()
+	var action := _capturing
+	_capturing = ""
+	if event.physical_keycode == KEY_ESCAPE:
+		open_controls()
+		return
+	var why := Keybinds.rebind(action, int(event.physical_keycode))
+	values["keys"] = Keybinds.to_dict()
+	save_settings()
+	Events.stats_changed.emit()
+	open_controls(why)
 
 
 func _toggle(label: String, key: String) -> CheckButton:
