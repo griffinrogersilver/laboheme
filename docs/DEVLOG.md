@@ -491,3 +491,18 @@ test clean (21 screens).
 
 **Verified:** 1892/1892 tests in Godot 4.8 on the target machine, run in the background; smoke
 test clean (21 screens).
+
+## Checkpoint 19 — Day 76 (v2.2 in progress: comparable past lives)
+
+**Built**
+- *Day 73:* the simulator models a keen rivalry; no retune needed (see BALANCE.md).
+- *Day 74:* "Life in numbers" ends the journal's Life tab (lifetime totals, singulars handled).
+- *Day 75:* release v2.1 (1896/1896).
+- *Day 76:* retiring a life now keeps those totals in its record, and the Past lives list shows
+  them under the biography, so lives can be compared. Records from before day 76 still display.
+
+**Decisions**
+- The totals are stored as text in the record, not recomputed, because the counters belong to
+  a save that may no longer exist.
+
+**Verified:** 1900/1900 tests in Godot 4.8 on the target machine, run in the background.

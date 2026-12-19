@@ -1,6 +1,6 @@
-# Status — v2.1 released (day 75), 2026-12-19
+# Status — v2.1 released; v2.2 in progress (checkpoint day 76), 2026-12-19
 
-**Stopping point:** v2.1 is complete, tested on the target machine (in the background) and published. Nothing is half-done.
+**Stopping point:** checkpoint 19 (day 76). v2.1 is released; day 76 (Past lives keep their totals) is merged and tested (**1900/1900**, in the background). Nothing is half-done. Next: days 77–80 and v2.2.
 
 | Item | State |
 |---|---|
@@ -12,5 +12,4 @@
 | Waiting on the user | Optional: `git push origin --tags`. The VS Code "Trust this folder?" prompt, then `tools\open_vscode.bat`. To get a `.exe`: Godot → Editor → Manage Export Templates → Download and Install, then `tools\export_windows.bat`. `C:\dev\_to_delete\` (spare `.uid` copies) can be deleted |
 
 ## Ideas for v2.2 (days 76–80, checkpoint day 76)
-- Life in numbers on the Past lives list, to compare lives.
 - A Windows build attached to a GitHub release, once export templates are installed.

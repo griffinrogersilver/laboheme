@@ -133,6 +133,13 @@ static func life_in_numbers() -> String:
 	return "[b]Life in numbers[/b]  day %d\n%s" % [Game.day, " · ".join(parts) if not parts.is_empty() else "Nothing yet: every life starts somewhere."]
 
 
+## The totals alone, on one line ("" if there are none), for the Past lives list (day 76).
+static func numbers_line() -> String:
+	var t := life_in_numbers()
+	var body := t.substr(t.find("\n") + 1)
+	return "" if body.begins_with("Nothing yet") else body
+
+
 func _stories() -> String:
 	var s := ""
 	for pid in Game.plot_state:
