@@ -249,3 +249,12 @@ never played for spectacle. Dialogue is invented and clearly game fiction.
 | 78 | Three save slots (slot 1 = the original save file) | 3 | `feature/save-slots` |
 | 79 | How to play screenshot | 1 | `feature/smoke-help` |
 | 80 | Tests, report 76–80, release v2.2 — **CHECKPOINT 20** | 2 | `docs` |
+
+## v2.3 schedule (days 81–85): polish and decoupling
+
+| Day | Work | Est. hours | Branch |
+|---|---|---|---|
+| 81 | Polish: `name_tag.gd` (names under the feet, wider signs), opaque panels, title pages above the skyline with one Back button | 2 | `polish/name-tags`, `fix/name-tag-typing` |
+| 82 | Decoupling: `action_providers.gd` registry; `docs/ARCHITECTURE.md` | 3 | `refactor/action-providers`, `docs-architecture` |
+| 83 | Polish: place menus fit their contents | 1 | `polish/menu-height` |
+| **84** | Screenshots refreshed, release v2.3 — **CHECKPOINT 21** | 1 | `docs` |
