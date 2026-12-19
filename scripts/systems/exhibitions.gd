@@ -288,6 +288,12 @@ static func _rival_notes(rivals: Array, mine: float) -> String:
 	return t
 
 
+## Journal section (see scripts/ui/journal_sections.gd).
+static func journal_section() -> String:
+	var lines := journal_lines()
+	return "" if lines.is_empty() else "[b]Exhibitions[/b]\n" + "\n".join(PackedStringArray(lines))
+
+
 ## One line per show in this era for the journal.
 static func journal_lines() -> Array:
 	var out := []
