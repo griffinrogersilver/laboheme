@@ -30,6 +30,12 @@ func rebuild() -> void:
 	body.add_child(UiKit.wrap_label(blurb, 7, 318))
 	if loc_id == "home" and Game.home_level > 0:
 		_add_room_strip()
+	var buys: Dictionary = loc.get("buys", {})
+	if not buys.is_empty():
+		var parts := []
+		for t in buys:
+			parts.append("%ss %s" % [t, Economy.demand_word(t)])
+		body.add_child(UiKit.label("Demand today: " + ", ".join(PackedStringArray(parts)), 7, UiKit.DIM))
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(318, 190)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
