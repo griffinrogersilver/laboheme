@@ -139,3 +139,13 @@ never played for spectacle. Dialogue is invented and clearly game fiction.
 | 23 | Balance pass: 30-day bot simulation per career and era, retune XP and income | 5 | `feature/balance-pass` |
 | **24** | Home furniture (6 pieces, slots by lodging), test report file, test on the target machine — **CHECKPOINT 6** | 5 | `feature/home-interior`, `feature/test-report`, `chore/uids-v1.1` |
 | 25 | Progress report for days 21–25, README update, release v1.1 | 2 | `docs` |
+
+## v1.2 schedule (days 26–30)
+
+| Day | Work | Est. hours | Branch |
+|---|---|---|---|
+| 26 | Compose era themes on `WorkerThreadPool`, fade in, pre-compose the other eras | 2 | `feature/audio-thread` |
+| 27 | Seasons (14 days each, seasonal palettes) and daily weather with needs effects, outdoor limits, winter heating and screen-space rain, snow and fog | 5 | `feature/weather` |
+| **28** | Romance (fictional adults only) and rivalry, partner as muse, 3 new fictional characters — **CHECKPOINT 7** | 5 | `feature/relationships` |
+| 29 | A storyline of its own for the custom bohemian, shaped by their calling | 4 | `plot/custom-bohemian` |
+| 30 | In-engine balance test, tests on the target machine, progress report for days 26–30, release v1.2 | 3 | `feature/engine-balance-test`, `docs` |
