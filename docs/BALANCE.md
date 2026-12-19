@@ -66,3 +66,20 @@ patron        1677        5.3   6.0   5.0    0.00
 ```
 
 **Targets met:** no evictions in any career or era; rank 4.6–6 and main skill 5–7 by day 30; the best-paid career earns at most ~2.4× the lowest-paid one in every era. Patrons turn their allowance into an appreciating collection and stay solvent.
+
+## Day 41 — commissions and exhibitions in the simulator
+
+`tools/balance_sim.py` now models commissions (same offer rate, quality bar and fees as
+`data/commissions.json`) and exhibitions (same windows, juries, medals and sales as
+`data/exhibitions.json`). Its bot holds back the work an open show or commission needs, as a
+sensible player would, instead of selling everything at once. New columns: commissions delivered,
+shows accepted, medals.
+
+Findings and changes:
+- With the day-37 jury bars, a 30-day painter (best work around quality 30–46) was almost never
+  accepted anywhere except the no-jury Indépendants. Nadar's cooperative show, meant as the
+  painter's way in, needed quality 42. All juried bars came down by 4–8 points (Nadar's 42 → 34,
+  Salon 1872 62 → 56, Salon 1874 64 → 58, Salon d'Automne 58 → 50, others similar).
+- After: a painter is accepted 40–57% of the time over 70 days (1872: 1.9 of 5 entries; 1874:
+  5.7 of 10; 1925: 2.5 of 5). The official Salon remains a mid-game goal, as it was historically.
+- Commissions add about 2 (painter) to 8 (poet) deliveries a month. Evictions stay at 0–3% in every era.
