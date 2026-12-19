@@ -35,7 +35,7 @@ LOC_SLOTS = {"home", "cafe", "studio", "salon", "gallery", "bookshop", "market",
 NEEDS = {"hunger", "energy", "social", "inspiration", "health"}
 SPECIALS = {"", "sleep", "nap", "sleep_rough", "upgrade_home", "buy_stock", "run_stall", "buy_cheap_art",
             "commission", "host_salon", "fund_artist", "write_chapter", "finish_novel", "travel"}
-COND_TYPES = {"counter", "total", "skill", "rank", "money", "rep", "rel", "era", "best", "flag", "days", "home", "collection", "any", "all"}
+COND_TYPES = {"counter", "total", "skill", "rank", "money", "rep", "rel", "era", "best", "flag", "days", "home", "collection", "any", "all", "need_below"}
 WORK_TYPES = {"painting", "poem", "song", "manuscript", "story"}
 
 action_ids = set()
@@ -292,6 +292,21 @@ for m in _mem:
     if "when" in m:
         _mem_cond(m["when"], where)
 
+# Day 39: guide tips use story conditions (plus need_below on a real need).
+_guide = load("guide.json") or []
+_gids = set()
+for h in _guide:
+    where = f"guide tip {h.get('id')}"
+    if h.get("id") in _gids:
+        errors.append(f"{where}: duplicate id")
+    _gids.add(h.get("id"))
+    if not h.get("text"):
+        errors.append(f"{where}: missing text")
+    c = h.get("when", {})
+    if c.get("type") == "need_below" and c.get("need") not in ("hunger", "energy", "social", "inspiration", "health"):
+        errors.append(f"{where}: unknown need {c.get('need')}")
+    _mem_cond(c, where)
+
 # Every test_* function in run_tests.gd must be called from _ready (days 27-34 were missed until day 35).
 _src = open(os.path.join(ROOT, "..", "tests", "run_tests.gd"), encoding="utf-8").read()
 _uncalled = sorted(set(re.findall(r"^func (test_\w+)\(", _src, re.M)) - set(re.findall(r"^\t(test_\w+)\(\)", _src, re.M)))
@@ -304,5 +319,5 @@ if errors:
         print("  -", e)
     sys.exit(1)
 print(f"data OK: {len(eras)} eras, {len(careers)} careers, {len(characters)} characters, "
-      f"{len(npcs)} npcs, {len(plots)} plots, {len(events)} events, {len(action_ids)} actions, {len(_mem)} memoirs, {len(_exh)} exhibitions")
+      f"{len(npcs)} npcs, {len(plots)} plots, {len(events)} events, {len(action_ids)} actions, {len(_mem)} memoirs, {len(_exh)} exhibitions, {len(_guide)} tips")
 
