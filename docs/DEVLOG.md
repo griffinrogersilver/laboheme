@@ -561,3 +561,26 @@ was committed. Found when checking the synced copy on the target machine; v2.3.1
 
 **Verified:** 2070/2070 tests in Godot 4.8 on the target machine, run in the background; smoke
 test clean (22 screens).
+
+## Checkpoint 23 — Day 92 (v3 street detail: scenes as data, façades, the quay, street props)
+
+**Built**
+- Day 89 `data/scenes/seine.json` + `scripts/world/scene_map.gd`: the map, legend, doors and
+  variation rules are data; `world.gd` only draws what the scene says.
+- Day 90 `scripts/art/facades.gd`: whole painted buildings in six styles — Haussmann stone with
+  balconies and zinc mansards, old plaster with shutters, half-timbering, a brick atelier with a
+  north-light window, 1920s Art Deco, a café front — with lettered shop signs. Windows light up
+  from 19:00 to 06:00. Twelve buildings on the Seine street, 1800s and 1920s side by side.
+- Day 91 `scripts/art/props.gd`: bouquinistes, plane trees, two péniches, rowboats, the stone
+  bridge and river steps.
+- Day 92: café terraces, a flower cart, a market trestle and a Morris column.
+
+**Decisions**
+- Façades and props are pictures only; walking is still decided by the map characters under
+  them (`k` stalls, `t` trunks, `s` street furniture), so art can change without breaking paths.
+- One painter function per style or prop kind: a new kind never edits another.
+- The validator now checks façades sit on solid tiles, props stay in the map, doors sit on door
+  slots, and every walkable tile and door step is still reachable.
+
+**Verified:** offline data validator. Godot tests for days 89–92 are waiting until the game
+that's open in the editor is closed (running them would stop it).
