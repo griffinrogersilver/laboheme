@@ -8,6 +8,8 @@ const Economy = preload("res://scripts/systems/economy.gd")
 const Relationships = preload("res://scripts/systems/relationships.gd")
 const Critics = preload("res://scripts/systems/critics.gd")
 
+## Action provider (see action_providers.gd).
+const HANDLES := ["enter_exhibition", "lend_exhibition", "opening_stall"]
 const WINDOW := 5          # days before judging when submissions are open
 const MEDAL_MARGIN := 25   # points above the jury bar for a medal
 
@@ -76,7 +78,20 @@ static func actions_at(loc_id: String) -> Array:
 	return out
 
 
+static func perform(a: Dictionary) -> String:
+	match a.get("special", ""):
+		"enter_exhibition":
+			return enter(a.get("item", ""))
+		"lend_exhibition":
+			return lend(a.get("item", ""))
+		"opening_stall":
+			return opening_stall(a.get("item", ""))
+	return ""
+
+
 static func blocker(a: Dictionary) -> String:
+	if a.get("special", "") == "opening_stall":
+		return ""   # only offered on the opening day, once (see actions_at)
 	var e := find(a.get("item", ""))
 	if e.is_empty():
 		return "No such exhibition"
