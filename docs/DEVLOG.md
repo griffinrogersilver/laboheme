@@ -506,3 +506,20 @@ test clean (21 screens).
   a save that may no longer exist.
 
 **Verified:** 1900/1900 tests in Godot 4.8 on the target machine, run in the background.
+
+## Checkpoint 20 — Day 80 (v2.2 released: save slots, How to play, comparable lives)
+
+**Built**
+- *Day 77, How to play:* eight sections from `data/help.json`, on the title screen and in
+  Settings, with key names filled in from the current bindings.
+- *Day 78, save slots:* three slots (slot 1 = the original `save.json`). A new life takes the
+  first empty slot, else the oldest. *Continue your life* opens the latest and *Load another
+  life…* lists them all. Retiring sets aside that slot's save.
+- *Day 79–80:* How to play screenshot (22); 1913/1913 tests; release v2.2.
+
+**Decisions**
+- Existing saves need no migration (slot 1 keeps its path).
+- Tests redirect `SaveLoad.prefix` and `Lives.path`, so they never touch a player's files.
+
+**Verified:** 1913/1913 tests in Godot 4.8 on the target machine, run in the background; smoke
+test clean (22 screens).
