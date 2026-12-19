@@ -283,7 +283,7 @@ def _mem_cond(c, where):
         errors.append(f"{where}: counter '{c.get('key')}' is never bumped by the game")
 for m in _mem:
     where = f"memoir {m.get('id')}"
-    for k in ("id", "title", "text", "when"):
+    for k in ("id", "title", "text", "when", "bio"):
         if k not in m:
             errors.append(f"{where}: missing {k}")
     if m.get("id") in _seen:
