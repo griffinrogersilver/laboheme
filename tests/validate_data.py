@@ -192,8 +192,24 @@ for p in plots.values():
         errors.append(f"plot {p['id']}: unknown character {who}")
     if not p.get("steps"):
         errors.append(f"plot {p['id']}: no steps")
+    ids = [s.get("id") for s in p.get("steps", [])]
+    if len(ids) != len(set(ids)):
+        errors.append(f"plot {p['id']}: duplicate step ids {ids}")
     for s in p.get("steps", []):
         where = f"plot {p['id']}/{s.get('id')}"
+        if "choices" in s:
+            if len(s["choices"]) < 2:
+                errors.append(f"{where}: a choice needs at least two options")
+            for c in s["choices"]:
+                for k in ("id", "label", "text"):
+                    if k not in c:
+                        errors.append(f"{where}: choice missing {k}")
+                for npc_id in c.get("rewards", {}).get("relationships", {}):
+                    if npc_id not in npcs:
+                        errors.append(f"{where}: choice rewards unknown npc {npc_id}")
+            want = f"chose:{p['id']}:{s['id']}"
+            if not any(c.get("flag") == want for c in s.get("conditions", [])):
+                errors.append(f"{where}: choice step must wait for flag {want}")
         for k in ("id", "title", "objective", "conditions"):
             if k not in s:
                 errors.append(f"{where}: missing {k}")

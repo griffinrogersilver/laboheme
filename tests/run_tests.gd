@@ -556,3 +556,31 @@ func test_market() -> void:
 	check(Economy.demand("song") >= Economy.DEMAND_MIN, "demand never falls below the floor")
 	Game.ui_lock = 0
 	Game.running = false
+
+
+func test_story_choices() -> void:
+	Game.new_game("monet")
+	var steps: Array = Data.plots["monet"]["steps"]
+	# Walk to the choice step.
+	var guard := 0
+	while Plots.current_step("monet").get("id", "") != "offer" and guard < 10:
+		guard += 1
+		for c in Plots.current_step("monet").get("conditions", []):
+			_force(c)
+		Plots.check()
+	check(Plots.current_step("monet").get("id", "") == "offer", "Monet reaches Durand-Ruel's offer")
+	check(Plots.pending_choices().size() == 1, "the offer is a pending decision")
+	var money := Game.money
+	var outcome := Plots.choose("monet", "offer", "sell_cheap")
+	check(outcome.contains("twelve canvases"), "the choice tells its outcome")
+	check(Game.money > money, "selling cheap brings money")
+	check(Game.has_flag("monet:sell_cheap"), "the choice is remembered")
+	check(Plots.current_step("monet").get("id", "") == "debts", "the story moves on after choosing")
+	check(Plots.pending_choices().is_empty(), "no decision left pending")
+	# Every choice step in every story is well formed.
+	for pid in Data.plots:
+		for st in Data.plots[pid]["steps"]:
+			if st.has("choices"):
+				check(st["choices"].size() >= 2, "%s/%s offers a real choice" % [pid, st["id"]])
+	Game.ui_lock = 0
+	Game.running = false

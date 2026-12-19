@@ -118,6 +118,49 @@
    "outro": "Within a few years the painters call themselves Impressionists without irony."
   },
   {
+   "id": "offer",
+   "title": "Durand-Ruel's offer",
+   "intro": "The recession has hit the dealers. Durand-Ruel can't buy as before, but a lesser dealer offers to take a dozen canvases at once — at a humiliating price. Camille hasn't eaten meat in a week.",
+   "objective": "Decide what to do with the offer.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:monet:offer",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "sell_cheap",
+     "label": "Sell the dozen cheaply — the family must eat",
+     "text": "You sell twelve canvases for less than the frames cost. Camille cooks a real dinner. You don't sleep that night. (Historically, Monet often sold cheaply and borrowed from friends like Manet to survive these years.)",
+     "rewards": {
+      "money": 120,
+      "rep": -2,
+      "needs": {
+       "hunger": 30
+      }
+     }
+    },
+    {
+     "id": "hold_out",
+     "label": "Refuse — the work is worth more",
+     "text": "You refuse and go back to the river with your easel. Hunger sharpens the eye, you tell Camille. She doesn't laugh. But the next canvas is the best you have painted.",
+     "rewards": {
+      "rep": 4,
+      "needs": {
+       "inspiration": 25,
+       "hunger": -15
+      },
+      "xp": {
+       "painting": 40
+      }
+     }
+    }
+   ],
+   "rewards": {}
+  },
+  {
    "id": "debts",
    "title": "Debts in Argenteuil",
    "intro": "The exhibition was a financial failure. In the recession your dealer, Durand-Ruel, has stopped buying. Camille and little Jean need food.",

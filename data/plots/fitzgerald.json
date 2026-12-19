@@ -93,6 +93,47 @@
    "outro": "Your life together is the most glamorous story in Paris, and the hardest one to live."
   },
   {
+   "id": "riviera",
+   "title": "A summer on the Riviera",
+   "intro": "Zelda wants to spend the summer on the Riviera with the Murphys: sun, champagne, the beach at Antibes. Your new novel needs quiet and sober mornings.",
+   "objective": "Decide how to spend the summer.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:fitzgerald:riviera",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "go",
+     "label": "Go to the Riviera",
+     "text": "Sun, parties, swimming at midnight. You come back brown, broke and full of material. (The Riviera summers of 1925–26 fed straight into Tender Is the Night.)",
+     "rewards": {
+      "needs": {
+       "inspiration": 35,
+       "social": 30
+      },
+      "money": -40
+     }
+    },
+    {
+     "id": "stay",
+     "label": "Stay in Paris and write",
+     "text": "Zelda goes south without you for a few weeks. You write in the empty flat, and miss her, and write some more.",
+     "rewards": {
+      "xp": {
+       "prose": 50
+      },
+      "needs": {
+       "social": -15
+      }
+     }
+    }
+   ],
+   "rewards": {}
+  },
+  {
    "id": "dingo",
    "title": "The Dingo Bar",
    "intro": "There's a young writer named Hemingway everyone is talking about. You go to find him.",
