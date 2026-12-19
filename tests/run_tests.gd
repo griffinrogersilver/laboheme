@@ -85,6 +85,7 @@ func _ready() -> void:
 	test_save_slots()
 	test_action_providers()
 	test_journal_sections()
+	test_ui_components()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1545,3 +1546,18 @@ func test_journal_sections() -> void:
 	check(not src.contains("Commissions.") and not src.contains("Apprentice.") and not src.contains("Calendar."), "journal.gd doesn't reach into those systems")
 	Game.ui_lock = 0
 	Game.running = false
+
+
+## Polish: small UI components behave on their own.
+func test_ui_components() -> void:
+	var TS = load("res://scripts/ui/toast_stack.gd")
+	var stack = TS.new()
+	add_child(stack)
+	for i in TS.MAX_VISIBLE + 3:
+		stack.push("Notice %d" % i)
+	check(stack.get_child_count() == TS.MAX_VISIBLE, "toasts stop at %d visible" % TS.MAX_VISIBLE)
+	stack.queue_free()
+	var UK = load("res://scripts/ui/ui_kit.gd")
+	var sc: ScrollContainer = UK.scroll_text("[b]Hi[/b]", Vector2(200, 100))
+	check(sc.custom_minimum_size == Vector2(200, 100) and sc.get_child(0) is RichTextLabel, "scroll_text builds a scrolling text page")
+	sc.free()
