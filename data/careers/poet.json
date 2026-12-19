@@ -1,0 +1,177 @@
+{
+ "id": "poet",
+ "name": "Poet",
+ "skill": "poetry",
+ "start_money": 25,
+ "description": "Write verses anywhere inspiration strikes, recite in cafés for tips, sell poems to little reviews at the bookshop. Cheap to live, hard to get rich.",
+ "ranks": [
+  {
+   "title": "Scribbler",
+   "xp": 0,
+   "text": ""
+  },
+  {
+   "title": "Café versifier",
+   "xp": 60,
+   "text": "Strangers at the café ask you to recite again."
+  },
+  {
+   "title": "Published in a little review",
+   "xp": 150,
+   "text": "Your name in print, in a review with forty subscribers."
+  },
+  {
+   "title": "Parnassian hopeful",
+   "xp": 280,
+   "text": "The established poets notice you — and disapprove."
+  },
+  {
+   "title": "Poète maudit",
+   "xp": 450,
+   "text": "Cursed, celebrated, and broke."
+  },
+  {
+   "title": "Voice of a generation",
+   "xp": 680,
+   "text": "Students carry your poems in their pockets."
+  },
+  {
+   "title": "Symbolist master",
+   "xp": 960,
+   "text": "A whole school of poets calls you master."
+  },
+  {
+   "title": "Prince of Poets",
+   "xp": 1300,
+   "text": "The young poets of Paris elect you their prince."
+  },
+  {
+   "title": "Immortal of verse",
+   "xp": 1700,
+   "text": "Your lines are taught in lycées."
+  },
+  {
+   "title": "Legend",
+   "xp": 2200,
+   "text": "Paris names a street after you."
+  }
+ ],
+ "actions": [
+  {
+   "id": "write_verses",
+   "label": "Write verses",
+   "locations": [
+    "cafe",
+    "home",
+    "park",
+    "quay"
+   ],
+   "minutes": 120,
+   "needs": {
+    "inspiration": -18,
+    "energy": -8
+   },
+   "produce": {
+    "type": "poem",
+    "skill": "poetry",
+    "base_value": 14,
+    "era_bonus": {
+     "1872": 8
+    }
+   },
+   "xp": {
+    "poetry": 22
+   },
+   "career_xp": 18
+  },
+  {
+   "id": "recite",
+   "label": "Recite your poems to the café",
+   "location": "cafe",
+   "minutes": 60,
+   "needs": {
+    "social": 12,
+    "energy": -5
+   },
+   "earn": {
+    "base": 3,
+    "per_level": 1.2,
+    "skill": "poetry"
+   },
+   "earn_label": "in tips for your recital",
+   "rep": 0.5,
+   "xp": {
+    "poetry": 6,
+    "charm": 4
+   },
+   "career_xp": 12
+  },
+  {
+   "id": "criticism",
+   "label": "Write criticism for a little review",
+   "location": "bookshop",
+   "minutes": 150,
+   "needs": {
+    "energy": -10,
+    "inspiration": -4
+   },
+   "earn": {
+    "base": 8,
+    "per_level": 1.5,
+    "skill": "poetry"
+   },
+   "earn_label": "for your review",
+   "xp": {
+    "prose": 8,
+    "poetry": 4
+   },
+   "career_xp": 16,
+   "requires": {
+    "rank": 3
+   }
+  },
+  {
+   "id": "salon_verse",
+   "label": "Improvise verse for the salon",
+   "location": "salon",
+   "minutes": 90,
+   "needs": {
+    "social": 20,
+    "energy": -8
+   },
+   "earn": {
+    "base": 10,
+    "per_level": 2,
+    "skill": "poetry"
+   },
+   "earn_label": "from a delighted hostess",
+   "rep": 2,
+   "xp": {
+    "poetry": 10,
+    "charm": 6
+   },
+   "career_xp": 22,
+   "requires": {
+    "rank": 5
+   }
+  }
+ ],
+ "titles": {
+  "poem": [
+   "Ode to a Gas Lamp",
+   "Sonnet for an Empty Pocket",
+   "The Barges Dream of the Sea",
+   "Autumn Rain on Zinc Roofs",
+   "Ballad of the Night Omnibus",
+   "Litany of the Green Hour",
+   "Elegy for a Torn Shoe",
+   "Song of the Seine at Midnight",
+   "The Drowned Clock",
+   "Hymn to Cheap Wine",
+   "Lines Written on a Café Napkin",
+   "Saturnine Evening",
+   "The Chimney Sweep's Prayer",
+   "Rondeau of the Fifth Floor"
+  ]
+ }
+}
