@@ -164,6 +164,27 @@ static func judge_day() -> void:
 			Game.exhibitions.erase(id)
 
 
+## Day 56: rivals (rivalry 20+) in this show's era whose craft it accepts enter too.
+const RIVAL_TYPES := {"painting": ["painting"], "poetry": ["poem"], "music": ["song"], "prose": ["story", "manuscript"]}
+
+
+static func rival_entries(e: Dictionary, era_id: String) -> Array:
+	var out := []
+	for id in Game.rivalry:
+		if Relationships.rivalry(id) < 20:
+			continue
+		var n: Dictionary = Data.npcs.get(id, {})
+		if not n.get("eras", []).has(era_id) or n.get("character", "") == Game.character_id:
+			continue
+		var types: Array = RIVAL_TYPES.get(Relationships._rival_skill(id), [])
+		var fits := false
+		for t in types:
+			fits = fits or e["accepts"].has(t)
+		if fits:
+			out.append({"id": id, "name": n.get("name", id), "score": 50.0 + Relationships.rivalry(id) * 0.25 + randf_range(-10.0, 10.0)})
+	return out
+
+
 static func score(w: Dictionary) -> float:
 	return float(w["quality"]) + Game.reputation * 0.2 + Relationships.rivalry_bonus() + Critics.favor() * 2.0 + randf_range(-8.0, 8.0)
 
@@ -176,11 +197,20 @@ static func _judge(id: String, entry: Dictionary) -> void:
 		return
 	var s := score(w)
 	var jury := float(e["jury"])
+	var rivals := rival_entries(e, entry.get("era", Game.era_id))
+	var top_rival := {}
+	for r in rivals:
+		if top_rival.is_empty() or float(r["score"]) > float(top_rival["score"]):
+			top_rival = r
 	var pm := float(Data.era(entry.get("era", Game.era_id)).get("price_mult", 1.0))
 	var title := "Verdict: %s" % _cap(e["name"])
 	# A show with no jury (the Indépendants) hangs everything, however the dice fall.
 	if jury <= 0.0 or s >= jury:
 		var medal: bool = e.get("prize", 0) > 0 and s >= jury + MEDAL_MARGIN
+		# Only one medal: a rival who outscores you at medal level takes it.
+		var rival_medal: bool = medal and not top_rival.is_empty() and float(top_rival["score"]) > s
+		if rival_medal:
+			medal = false
 		var gain := float(e["rep"]) * (1.5 if medal else 1.0)
 		Game.reputation = minf(100.0, Game.reputation + gain)
 		Game.bump("exhibit_accepted")
@@ -201,6 +231,11 @@ static func _judge(id: String, entry: Dictionary) -> void:
 		else:
 			Game.works.append(w)
 			body += "\n\n“%s” comes home with you, worth more for having been seen." % w["title"]
+		if rival_medal:
+			body += "\n\nYour work deserved a medal, but %s's was judged better still, and the medal went to them." % top_rival["name"]
+			Game.rivalry[top_rival["id"]] = mini(100, Relationships.rivalry(top_rival["id"]) + 5)
+			Game.bump("rival_took_medal")
+		body += _rival_notes(rivals, s)
 		Game.log_event("Accepted at %s%s." % [e["name"], " (medal)" if medal else ""])
 		body += "\n\n" + Critics.review(w["type"], "medal" if medal else "accepted")
 		Events.story_card.emit(title, body)
@@ -209,8 +244,21 @@ static func _judge(id: String, entry: Dictionary) -> void:
 		Game.works.append(w)
 		Game.bump("exhibit_refused")
 		Game.log_event("Refused by %s." % e["name"])
-		var review := Critics.review(w["type"], "refused")
+		var review := Critics.review(w["type"], "refused") + _rival_notes(rivals, s)
 		Events.story_card.emit(title, "%s\n\n“%s” is returned to you.\n\n%s" % [e["refused"], w["title"], review])
+
+
+## Rivals you beat stoke the rivalry; a line for each rival in the show.
+static func _rival_notes(rivals: Array, mine: float) -> String:
+	var t := ""
+	for r in rivals:
+		if mine > float(r["score"]):
+			t += "\n\nYou outshone %s, who also entered. They won't forget it." % r["name"]
+			Game.rivalry[r["id"]] = mini(100, Relationships.rivalry(r["id"]) + 3)
+			Game.bump("beat_rival")
+		else:
+			t += "\n\n%s also entered, and the critics preferred their work." % r["name"]
+	return t
 
 
 ## One line per show in this era for the journal.
