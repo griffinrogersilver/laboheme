@@ -55,6 +55,7 @@ var relationships := {}
 var romance := {}              # npc id -> 0..100 (fictional adults only)
 var rivalry := {}              # npc id -> 0..100
 var partner := ""             # npc id of your partner, if any
+var rival_fame := {}            # npc id -> medals won against you, see Exhibitions (day 62)
 var season_base := {}           # counters at the start of the season, see SeasonReview (day 49)
 var critic_favor := {}          # era id -> -3..5, see Critics (day 47)
 var apprentice := {}            # {name, since, lessons, last_lesson}, see Apprentice (day 44)
@@ -175,6 +176,7 @@ func reset_state() -> void:
 	apprentice = {}
 	critic_favor = {}
 	season_base = {}
+	rival_fame = {}
 	last_hint_at = -1
 	talked_today = {}
 	counters = {}

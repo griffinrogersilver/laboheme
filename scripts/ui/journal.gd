@@ -186,7 +186,7 @@ func _people() -> String:
 		elif Relationships.romance(id) > 0:
 			s += "      ♥ romance %d\n" % Relationships.romance(id)
 		if Relationships.rivalry(id) > 0:
-			s += "      ⚔ rivalry %d — it sharpens your work\n" % Relationships.rivalry(id)
+			s += "      ⚔ rivalry %d — it sharpens your work%s\n" % [Relationships.rivalry(id), ("  " + "★".repeat(mini(5, Exhibitions.fame(id))) + " famous") if Exhibitions.fame(id) > 0 else ""]
 		var now := Schedules.location_at(n, Game.minute / 60)
 		var where := "asleep" if now == "off" else Data.location_name(now, Game.era_id)
 		s += "      now: %s · routine: %s\n" % [where, Schedules.describe(n)]
