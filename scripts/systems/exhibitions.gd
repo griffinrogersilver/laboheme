@@ -112,7 +112,8 @@ static func _judge(id: String, entry: Dictionary) -> void:
 	var jury := float(e["jury"])
 	var pm := float(Data.era(entry.get("era", Game.era_id)).get("price_mult", 1.0))
 	var title := "Verdict: %s" % e["name"].capitalize()
-	if s >= jury:
+	# A show with no jury (the Indépendants) hangs everything, however the dice fall.
+	if jury <= 0.0 or s >= jury:
 		var medal: bool = e.get("prize", 0) > 0 and s >= jury + MEDAL_MARGIN
 		var gain := float(e["rep"]) * (1.5 if medal else 1.0)
 		Game.reputation = minf(100.0, Game.reputation + gain)
