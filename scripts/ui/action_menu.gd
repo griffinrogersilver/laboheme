@@ -11,8 +11,12 @@ var loc_id := ""
 var _list: VBoxContainer
 
 
+## The action list grows with its contents up to this height, then scrolls (polish).
+const MAX_LIST_HEIGHT := 190.0
+
+
 func _panel_size() -> Vector2:
-	return Vector2(330, 200)
+	return Vector2(330, 60)
 
 
 func open_location(id: String) -> void:
@@ -37,7 +41,7 @@ func rebuild() -> void:
 			parts.append("%ss %s" % [t, Economy.demand_word(t)])
 		body.add_child(UiKit.label("Demand today: " + ", ".join(PackedStringArray(parts)), 7, UiKit.DIM))
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(318, 190)
+	scroll.custom_minimum_size = Vector2(318, MAX_LIST_HEIGHT)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	body.add_child(scroll)
 	_list = VBoxContainer.new()
@@ -66,6 +70,17 @@ func rebuild() -> void:
 			_list.add_child(UiKit.button("Sell %s's “%s” — %s ₣ (paid %s)" % [c["artist"], c["title"], Economy.fmt(c["value"]), Economy.fmt(c["bought"])],
 				func(): _sell_collection(jdx)))
 	body.add_child(UiKit.button("Leave", close_modal))
+	_fit(scroll)
+
+
+## Shrinks the list (and the panel) to what it holds, keeping the panel centred.
+func _fit(scroll: ScrollContainer) -> void:
+	var wanted := _list.get_combined_minimum_size().y
+	scroll.custom_minimum_size.y = clampf(wanted, 16.0, MAX_LIST_HEIGHT)
+	panel.reset_size()
+	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
 
 
 func _add_action(a: Dictionary) -> void:
