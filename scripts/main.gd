@@ -11,6 +11,7 @@ const StoryScript = preload("res://scripts/ui/story_card.gd")
 const JournalScript = preload("res://scripts/ui/journal.gd")
 const EraMenuScript = preload("res://scripts/ui/era_menu.gd")
 const TitleScript = preload("res://scripts/ui/title_screen.gd")
+const WeatherFxScript = preload("res://scripts/world/weather_fx.gd")
 
 var world
 var player
@@ -25,6 +26,10 @@ var title
 
 
 func _ready() -> void:
+	var fx_layer := CanvasLayer.new()
+	fx_layer.layer = 5
+	add_child(fx_layer)
+	fx_layer.add_child(WeatherFxScript.new())
 	var layer := CanvasLayer.new()
 	layer.layer = 10
 	add_child(layer)

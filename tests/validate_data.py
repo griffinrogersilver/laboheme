@@ -29,6 +29,7 @@ events = load("events.json") or []
 plots = {p: load(f"plots/{p}.json") for p in manifest.get("plots", [])}
 schedules = load("schedules.json") or {}
 furniture = load("furniture.json") or []
+weather = load("weather.json") or {}
 
 LOC_SLOTS = {"home", "cafe", "studio", "salon", "gallery", "bookshop", "market", "cabaret", "horloge", "park", "quay"}
 NEEDS = {"hunger", "energy", "social", "inspiration", "health"}
@@ -130,6 +131,16 @@ for f in furniture:
     for n_ in fx.get("daily", {}):
         if n_ not in NEEDS:
             errors.append(f"furniture {f['id']}: unknown need {n_}")
+for sname, weights in weather.get("seasons", {}).items():
+    for w in weights:
+        if w not in weather.get("types", {}):
+            errors.append(f"weather season {sname}: unknown type {w}")
+for wid, w in weather.get("types", {}).items():
+    for n_ in w.get("hourly", {}):
+        if n_ not in NEEDS:
+            errors.append(f"weather {wid}: unknown need {n_}")
+if set(weather.get("seasons", {})) != {"Spring", "Summer", "Autumn", "Winter"}:
+    errors.append("weather: need exactly the four seasons")
 for ev in events:
     for e in ev.get("eras", []):
         if e != "all" and e not in eras:

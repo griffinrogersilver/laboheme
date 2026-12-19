@@ -17,6 +17,7 @@ var events: Array = []
 var skills := {}
 var schedules := {}
 var furniture := {}
+var weather := {}
 var furniture_order: Array = []
 var load_errors: Array = []
 
@@ -37,6 +38,7 @@ func load_all() -> void:
 			era_order.append(e["id"])
 	skills = _as_dict(_load_json("res://data/skills.json"))
 	schedules = _as_dict(_load_json("res://data/schedules.json"))
+	weather = _as_dict(_load_json("res://data/weather.json"))
 	var furn = _load_json("res://data/furniture.json")
 	if furn != null:
 		for f in furn:

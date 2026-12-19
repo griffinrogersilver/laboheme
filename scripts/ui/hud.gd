@@ -5,6 +5,7 @@ const UiKit = preload("res://scripts/ui/ui_kit.gd")
 const Needs = preload("res://scripts/systems/needs_system.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
+const Weather = preload("res://scripts/systems/weather.gd")
 
 var _name: Label
 var _clock: Label
@@ -102,7 +103,7 @@ func refresh() -> void:
 		return
 	_name.text = "%s · %s %s" % [Game.display_name, Game.career_title(), "(" + Game.career_name() + ")"]
 	_clock.text = "Day %d  %s" % [Game.day, Game.clock_text()]
-	_era.text = Data.era(Game.era_id).get("short", Game.era_id)
+	_era.text = "%s · %s" % [Data.era(Game.era_id).get("short", Game.era_id), Weather.label()]
 	_money.text = "₣ %s" % Economy.fmt(Game.money)
 	_mood.text = Needs.mood_label()
 	_speed.text = "❚❚" if Game.speed == 0 else "▶".repeat(Game.speed)
