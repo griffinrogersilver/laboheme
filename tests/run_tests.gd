@@ -79,6 +79,7 @@ func _ready() -> void:
 	test_fx_toggle()
 	test_pad_rebind()
 	test_life_numbers()
+	test_lives_numbers()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1433,5 +1434,27 @@ func test_life_numbers() -> void:
 	var j = JournalScript.new()
 	check(j._life().contains("Life in numbers"), "the Life tab shows them")
 	j.free()
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 76: past lives keep their totals for comparison.
+func test_lives_numbers() -> void:
+	var real_path: String = Lives.path
+	Lives.path = "user://lives_numbers_test.json"
+	Lives.move_save = false
+	Game.new_game("custom", {"name": "Tallied", "career": "poet", "era": "1872"})
+	Game.bump("create_any", 7)
+	Game.bump("exhibit_medal")
+	var e := Lives.retire()
+	check(String(e["numbers"]) == "7 works made · 1 medal", "the record keeps the totals (%s)" % e["numbers"])
+	check(Lives.summary(e).contains("7 works made"), "the Past lives line shows them")
+	Game.new_game("custom", {"name": "Idle", "career": "poet", "era": "1872"})
+	var idle := Lives.retire()
+	check(String(idle["numbers"]) == "", "an empty life records no totals")
+	check(Lives.summary({"name": "Old", "days": 3}).contains("Old"), "records from before day 76 still show")
+	DirAccess.remove_absolute(Lives.path)
+	Lives.path = real_path
+	Lives.move_save = true
 	Game.ui_lock = 0
 	Game.running = false
