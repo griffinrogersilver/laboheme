@@ -7,6 +7,7 @@ const Economy = preload("res://scripts/systems/economy.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
 const Schedules = preload("res://scripts/systems/schedules.gd")
 const Relationships = preload("res://scripts/systems/relationships.gd")
+const Memoirs = preload("res://scripts/systems/memoirs.gd")
 
 var _text: RichTextLabel
 var _tab := "life"
@@ -25,7 +26,7 @@ func _build() -> void:
 	UiKit.clear(body)
 	var tabs := HBoxContainer.new()
 	body.add_child(tabs)
-	for t in [["life", "Life"], ["stories", "Stories"], ["works", "Works"], ["people", "People"], ["diary", "Diary"]]:
+	for t in [["life", "Life"], ["stories", "Stories"], ["works", "Works"], ["people", "People"], ["memoirs", "Memoirs"], ["diary", "Diary"]]:
 		var key: String = t[0]
 		var b := UiKit.button(t[1], func(): _switch(key))
 		b.disabled = key == _tab
@@ -66,6 +67,8 @@ func _content() -> String:
 			return _works()
 		"people":
 			return _people()
+		"memoirs":
+			return Memoirs.journal_text()
 		"diary":
 			return "[b]Diary[/b]\n" + "\n".join(PackedStringArray(Game.log_lines.duplicate()))
 	return _life()
