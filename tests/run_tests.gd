@@ -19,6 +19,7 @@ const Guide = preload("res://scripts/systems/guide.gd")
 const Critics = preload("res://scripts/systems/critics.gd")
 const Apprentice = preload("res://scripts/systems/apprentice.gd")
 const Lives = preload("res://scripts/systems/lives.gd")
+const SeasonReview = preload("res://scripts/systems/season_review.gd")
 
 var passed := 0
 var failed := 0
@@ -58,6 +59,7 @@ func _ready() -> void:
 	test_past_lives()
 	test_critic_memory()
 	test_loans()
+	test_season_review()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1023,5 +1025,34 @@ func test_loans() -> void:
 	check(Game.reputation > rep or Game.reputation >= 100.0, "lending brings fame")
 	Game.check_progress()
 	check(Game.memoirs.has("lender"), "a first loan is a memoir")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 49: a card sums up each season when the next begins.
+func test_season_review() -> void:
+	Game.new_game("custom", {"name": "Reviewer", "career": "poet", "era": "1872"})
+	SeasonReview.daily()
+	check(not Game.season_base.is_empty(), "the first morning takes a snapshot")
+	Game.bump("create_any", 4)
+	Game.bump("sell_any", 3)
+	Game.bump("earned", 25)
+	Game.bump("commission_done")
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.day = per
+	SeasonReview.daily()
+	check(Game.count("season_review") == 0, "no review in the middle of a season")
+	Game.day = per + 1
+	var text := SeasonReview.summary()
+	check(text.begins_with("Spring is over."), "the review names the season just ended (%s)" % text.left(20))
+	check(text.contains("4 works made, 3 sold, 25 ₣"), "it counts works and money")
+	check(text.contains("1 commission delivered"), "and commissions, in the singular")
+	SeasonReview.daily()
+	check(Game.count("season_review") == 1, "a review on the first day of summer")
+	check(SeasonReview.summary().contains("A quiet season"), "the next season starts from zero")
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(int(Game.season_base.get("create_any", -1)) == 4, "the snapshot survives save and load")
 	Game.ui_lock = 0
 	Game.running = false
