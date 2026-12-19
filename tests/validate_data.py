@@ -224,6 +224,13 @@ for cid in characters:
     if cid != "custom" and not any(p and p.get("character") == cid for p in plots.values()):
         errors.append(f"character {cid} has no plot")
 
+# Every test_* function in run_tests.gd must be called from _ready (days 27-34 were missed until day 35).
+import re
+_src = open(os.path.join(ROOT, "..", "tests", "run_tests.gd"), encoding="utf-8").read()
+_uncalled = sorted(set(re.findall(r"^func (test_\w+)\(", _src, re.M)) - set(re.findall(r"^\t(test_\w+)\(\)", _src, re.M)))
+for t in _uncalled:
+    errors.append(f"run_tests.gd: {t} is never called")
+
 if errors:
     print("DATA ERRORS:")
     for e in errors:
@@ -231,3 +238,4 @@ if errors:
     sys.exit(1)
 print(f"data OK: {len(eras)} eras, {len(careers)} careers, {len(characters)} characters, "
       f"{len(npcs)} npcs, {len(plots)} plots, {len(events)} events, {len(action_ids)} actions")
+

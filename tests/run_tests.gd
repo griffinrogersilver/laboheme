@@ -34,6 +34,13 @@ func _ready() -> void:
 	test_audio()
 	test_balance()
 	test_furniture()
+	test_weather()
+	test_relationships()
+	test_custom_story()
+	test_engine_balance()
+	test_market()
+	test_story_choices()
+	test_settings_and_input()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
