@@ -26,5 +26,6 @@
   {"id": "story_steps", "title": "Chapters of a life", "text": "Ten turning points in the stories of Paris.", "when": {"type": "total", "key": "plot_step", "value": 10}},
   {"id": "hung", "title": "Hung on the line", "text": "A jury looked at my work and said yes. Strangers walked past it all day.", "when": {"type": "total", "key": "exhibit_accepted", "value": 1}},
   {"id": "medal", "title": "A medal", "text": "They gave me a medal. I'll pretend it doesn't matter.", "when": {"type": "total", "key": "exhibit_medal", "value": 1}},
-  {"id": "refused", "title": "Refused", "text": "The jury said no. Manet, Monet and Cézanne heard the same word.", "when": {"type": "total", "key": "exhibit_refused", "value": 1}}
+  {"id": "refused", "title": "Refused", "text": "The jury said no. Manet, Monet and Cézanne heard the same word.", "when": {"type": "total", "key": "exhibit_refused", "value": 1}},
+  {"id": "commissioned", "title": "Made to order", "text": "Someone asked me for something specific, and I made it. Real work, real money.", "when": {"type": "total", "key": "commission_done", "value": 1}}
 ]

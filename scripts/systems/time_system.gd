@@ -7,6 +7,7 @@ const Economy = preload("res://scripts/systems/economy.gd")
 const RandomEvents = preload("res://scripts/systems/random_events.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
 const Exhibitions = preload("res://scripts/systems/exhibitions.gd")
+const Commissions = preload("res://scripts/systems/commissions.gd")
 
 const DAY_NAMES := ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 const EXHAUSTION_HOUR := 2
@@ -41,6 +42,7 @@ static func _new_day() -> void:
 	Weather.roll_daily()
 	Economy.daily_upkeep()
 	Exhibitions.judge_day()
+	Commissions.daily()
 	RandomEvents.roll_daily()
 	Events.day_started.emit(Game.day)
 
