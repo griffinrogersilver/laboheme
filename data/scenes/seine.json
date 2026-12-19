@@ -25,8 +25,8 @@
   "wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
-  "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
-  "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq"
+  "qqkkqqqqkkqqqqkkqqqqqqqqqqqqkkqqqqkkqqqqkkqqqqqq",
+  "qqqqqqtqqqqqtqqqqqqqqqqqqqqqqqqqtqqqqqtqqqqqtqqq"
  ],
  "legend": {
   ".": {
@@ -71,6 +71,16 @@
   },
   "=": {
    "tile": "floor"
+  },
+  "k": {
+   "tile": "quay",
+   "vary": "checker2",
+   "solid": true
+  },
+  "t": {
+   "tile": "quay",
+   "vary": "checker2",
+   "solid": true
   }
  },
  "slots": {
@@ -213,6 +223,96 @@
    "style": "haussmann",
    "shop": "horlogerie",
    "door": 1
+  }
+ ],
+ "props_note": "Pictures bigger than a tile (scripts/art/props.gd); x, y = top-left tile. Stalls (k) and tree trunks (t) are solid map characters under the picture.",
+ "props": [
+  {
+   "kind": "bridge",
+   "x": 20,
+   "y": 17
+  },
+  {
+   "kind": "bouquiniste",
+   "x": 2,
+   "y": 22
+  },
+  {
+   "kind": "bouquiniste",
+   "x": 8,
+   "y": 22
+  },
+  {
+   "kind": "bouquiniste",
+   "x": 14,
+   "y": 22
+  },
+  {
+   "kind": "bouquiniste",
+   "x": 28,
+   "y": 22
+  },
+  {
+   "kind": "bouquiniste",
+   "x": 34,
+   "y": 22
+  },
+  {
+   "kind": "bouquiniste",
+   "x": 40,
+   "y": 22
+  },
+  {
+   "kind": "plane_tree",
+   "x": 5,
+   "y": 21
+  },
+  {
+   "kind": "plane_tree",
+   "x": 11,
+   "y": 21
+  },
+  {
+   "kind": "plane_tree",
+   "x": 31,
+   "y": 21
+  },
+  {
+   "kind": "plane_tree",
+   "x": 37,
+   "y": 21
+  },
+  {
+   "kind": "plane_tree",
+   "x": 43,
+   "y": 21
+  },
+  {
+   "kind": "peniche",
+   "x": 4,
+   "y": 18
+  },
+  {
+   "kind": "peniche",
+   "x": 31,
+   "y": 19,
+   "variant": 1
+  },
+  {
+   "kind": "rowboat",
+   "x": 15,
+   "y": 20
+  },
+  {
+   "kind": "rowboat",
+   "x": 26,
+   "y": 18,
+   "variant": 1
+  },
+  {
+   "kind": "steps",
+   "x": 4,
+   "y": 17
   }
  ]
 }

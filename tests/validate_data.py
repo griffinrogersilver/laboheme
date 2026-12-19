@@ -365,6 +365,17 @@ for sid in _manifest.get("scenes", []):
     for ch in sc.get("solid_slots", []):
         if ch not in slots:
             errors.append(f"{where}: solid slot {ch!r} isn't a slot")
+    # Day 91: props are known kinds and stay inside the map.
+    _ptxt = open(os.path.join(ROOT, "..", "scripts", "art", "props.gd"), encoding="utf-8").read()
+    _psizes = {k: (int(a), int(b)) for k, a, b in re.findall(r'"(\w+)": Vector2i\((\d+), (\d+)\)', _ptxt.split("const SIZES")[1].split("}")[0])}
+    for i, pr in enumerate(sc.get("props", [])):
+        k = pr.get("kind")
+        if k not in _psizes:
+            errors.append(f"{where} prop {i}: unknown kind {k}")
+            continue
+        pw, ph = _psizes[k]
+        if pr.get("x", -1) < 0 or pr.get("y", -1) < 0 or pr["x"] + pw > len(rows[0]) or pr["y"] + ph > len(rows):
+            errors.append(f"{where} prop {i} ({k}): outside the map")
     # Day 90: façades sit on solid wall/roof tiles and stay inside the map.
     _fac = open(os.path.join(ROOT, "..", "scripts", "art", "facades.gd"), encoding="utf-8").read()
     _styles = set(re.findall(r'^\t"(\w+)": \[', _fac.split("const STYLE_WALLS")[1].split("}")[0], re.M))
