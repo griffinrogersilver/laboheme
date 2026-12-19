@@ -117,18 +117,19 @@ func _life() -> String:
 ## Day 74: lifetime totals, only the lines that have something in them.
 static func life_in_numbers() -> String:
 	var rows := [
-		["works made", Game.count("create_any")], ["works sold", Game.count("sell_any")],
-		["francs earned", Game.count("earned")], ["masterworks", Game.count("masterwork")],
-		["exhibitions entered", Game.count("exhibit_enter") + Game.count("loan")],
-		["accepted by a jury", Game.count("exhibit_accepted")], ["medals", Game.count("exhibit_medal")],
-		["rivals outshone", Game.count("beat_rival")], ["commissions delivered", Game.count("commission_done")],
-		["apprentices graduated", Game.count("apprentice_graduated")], ["eras visited", Game.count("travel")],
-		["memoir pages", Game.memoirs.size()],
+		["work made", "works made", Game.count("create_any")], ["work sold", "works sold", Game.count("sell_any")],
+		["franc earned", "francs earned", Game.count("earned")], ["masterwork", "masterworks", Game.count("masterwork")],
+		["exhibition entered", "exhibitions entered", Game.count("exhibit_enter") + Game.count("loan")],
+		["acceptance by a jury", "acceptances by a jury", Game.count("exhibit_accepted")], ["medal", "medals", Game.count("exhibit_medal")],
+		["rival outshone", "rivals outshone", Game.count("beat_rival")], ["commission delivered", "commissions delivered", Game.count("commission_done")],
+		["apprentice graduated", "apprentices graduated", Game.count("apprentice_graduated")], ["trip through the clock", "trips through the clock", Game.count("travel")],
+		["memoir page", "memoir pages", Game.memoirs.size()],
 	]
 	var parts := PackedStringArray()
 	for r in rows:
-		if int(r[1]) > 0:
-			parts.append("%d %s" % [int(r[1]), r[0]])
+		var n := int(r[2])
+		if n > 0:
+			parts.append("%d %s" % [n, r[0] if n == 1 else r[1]])
 	return "[b]Life in numbers[/b]  day %d\n%s" % [Game.day, " · ".join(parts) if not parts.is_empty() else "Nothing yet: every life starts somewhere."]
 
 

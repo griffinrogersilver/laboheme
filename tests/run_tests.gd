@@ -1428,7 +1428,7 @@ func test_life_numbers() -> void:
 	Game.bump("sell_any", 3)
 	Game.bump("exhibit_medal")
 	var t := JournalScript.life_in_numbers()
-	check(t.contains("5 works made · 3 works sold") and t.contains("1 medals"), "totals appear (%s)" % t)
+	check(t.contains("5 works made · 3 works sold") and t.contains("1 medal") and not t.contains("1 medals"), "totals appear, singular where it should be (%s)" % t)
 	check(not t.contains("commissions"), "empty totals are left out")
 	var j = JournalScript.new()
 	check(j._life().contains("Life in numbers"), "the Life tab shows them")
