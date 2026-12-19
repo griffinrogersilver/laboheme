@@ -20,7 +20,11 @@
    "Sit. The tea is from a year that hasn't happened yet.",
    "You look like someone who has misplaced an hour or two."
   ],
-  "schedule": "fixed"
+  "schedule": "fixed",
+  "home": {
+   "address": "Above the Café des Heures Perdues",
+   "door": "horloge"
+  }
  },
  {
   "id": "tictac",
@@ -45,7 +49,11 @@
    "Your little poems leak time, you know. Terribly untidy.",
    "Tick. Tock. I collect hours the way your friends collect debts."
   ],
-  "schedule": "fixed"
+  "schedule": "fixed",
+  "home": {
+   "address": "Inside the café clock, they say",
+   "door": "horloge"
+  }
  },
  {
   "id": "concierge",
@@ -68,7 +76,11 @@
    "The fourth-floor tenant has been crying again. Poets.",
    "A letter came for you. No, I didn't read it. Much."
   ],
-  "schedule": "fixed"
+  "schedule": "fixed",
+  "home": {
+   "address": "The concierge's lodge, by your door",
+   "door": "home"
+  }
  },
  {
   "id": "rimbaud",
@@ -93,7 +105,12 @@
    "One must be absolutely modern."
   ],
   "schedule": "bohemian",
-  "rival": true
+  "rival": true,
+  "home": {
+   "address": "A room on rue Monsieur-le-Prince",
+   "area": "Latin Quarter",
+   "exit": "south"
+  }
  },
  {
   "id": "verlaine",
@@ -119,7 +136,12 @@
    "Another glass of the green fairy? No. Well. Perhaps one."
   ],
   "schedule": "bohemian",
-  "rival": true
+  "rival": true,
+  "home": {
+   "address": "His in-laws' house, 14 rue Nicolet",
+   "area": "Montmartre",
+   "exit": "north"
+  }
  },
  {
   "id": "mathilde",
@@ -141,7 +163,12 @@
    "The baby is called Georges. Paul hardly sees him.",
    "My father's house is not an inn for vagabond poets."
   ],
-  "schedule": "worker"
+  "schedule": "worker",
+  "home": {
+   "address": "Her parents' house, 14 rue Nicolet",
+   "area": "Montmartre",
+   "exit": "north"
+  }
  },
  {
   "id": "banville",
@@ -165,7 +192,12 @@
    "Rhyme is the only harmony in verse."
   ],
   "schedule": "host",
-  "rival": true
+  "rival": true,
+  "home": {
+   "address": "10 rue de Buci",
+   "area": "Saint-Germain",
+   "exit": "south"
+  }
  },
  {
   "id": "carjat",
@@ -187,7 +219,12 @@
    "I photographed Baudelaire, you know. He never sat still either.",
    "Young poets have more fury than sense."
   ],
-  "schedule": "worker"
+  "schedule": "worker",
+  "home": {
+   "address": "His photography studio, 56 rue Laffitte",
+   "area": "Ninth arrondissement",
+   "exit": "north"
+  }
  },
  {
   "id": "nina",
@@ -210,7 +247,12 @@
    "Play something! Recite something! Do anything but be dull.",
    "Half the Commune ate at my table. Don't tell the police."
   ],
-  "schedule": "host"
+  "schedule": "host",
+  "home": {
+   "address": "Her house in the Batignolles",
+   "area": "Batignolles",
+   "exit": "west"
+  }
  },
  {
   "id": "rose",
@@ -234,7 +276,12 @@
    "You look hungry. You all look hungry."
   ],
   "schedule": "worker",
-  "romance": true
+  "romance": true,
+  "home": {
+   "address": "A room over a laundry, rue de la Huchette",
+   "area": "Latin Quarter",
+   "exit": "south"
+  }
  },
  {
   "id": "monet",
@@ -260,7 +307,12 @@
    "Shadows are not black. Look again."
   ],
   "schedule": "painter",
-  "rival": true
+  "rival": true,
+  "home": {
+   "address": "A rented house in Argenteuil, down the Seine",
+   "area": "Argenteuil",
+   "exit": "west"
+  }
  },
  {
   "id": "renoir",
@@ -284,7 +336,12 @@
    "Come dancing on Sunday!"
   ],
   "schedule": "painter",
-  "rival": true
+  "rival": true,
+  "home": {
+   "address": "35 rue Saint-Georges",
+   "area": "Ninth arrondissement",
+   "exit": "north"
+  }
  },
  {
   "id": "morisot",
@@ -308,7 +365,12 @@
    "Paint the air between things."
   ],
   "schedule": "stroller",
-  "rival": true
+  "rival": true,
+  "home": {
+   "address": "16 rue Guichard, Passy",
+   "area": "Passy",
+   "exit": "west"
+  }
  },
  {
   "id": "nadar",
@@ -330,7 +392,12 @@
    "I once photographed Paris from a balloon. Nothing scares me.",
    "Revolutionaries always need a good address."
   ],
-  "schedule": "worker"
+  "schedule": "worker",
+  "home": {
+   "address": "35 boulevard des Capucines, his old studio",
+   "area": "Grands Boulevards",
+   "exit": "north"
+  }
  },
  {
   "id": "leroy",
@@ -352,7 +419,12 @@
    "Impression! Yes, I received an impression.",
    "A critic's duty is to be amused."
   ],
-  "schedule": "writer"
+  "schedule": "writer",
+  "home": {
+   "address": "A flat near the Grands Boulevards",
+   "area": "Grands Boulevards",
+   "exit": "north"
+  }
  },
  {
   "id": "camille",
@@ -374,7 +446,12 @@
    "We moved to Argenteuil because rent was cheaper. It isn't.",
    "Claude paints me in every light. I am tired of standing in the sun."
   ],
-  "schedule": "worker"
+  "schedule": "worker",
+  "home": {
+   "address": "The house in Argenteuil, with Claude and little Jean",
+   "area": "Argenteuil",
+   "exit": "west"
+  }
  },
  {
   "id": "van_gogh",
@@ -400,7 +477,12 @@
    "The Japanese draw quickly, like lightning, because their nerves are finer."
   ],
   "schedule": "painter",
-  "rival": true
+  "rival": true,
+  "home": {
+   "address": "Theo's flat, 54 rue Lepic",
+   "area": "Montmartre",
+   "exit": "north"
+  }
  },
  {
   "id": "theo",
@@ -423,7 +505,12 @@
    "The public wants Salon pictures. I am trying to change that.",
    "Be kind to my brother. He is kinder than he seems."
   ],
-  "schedule": "worker"
+  "schedule": "worker",
+  "home": {
+   "address": "54 rue Lepic, third floor",
+   "area": "Montmartre",
+   "exit": "north"
+  }
  },
  {
   "id": "lautrec",
@@ -448,7 +535,12 @@
    "Another cognac and I'll sketch you for free."
   ],
   "schedule": "night_owl",
-  "rival": true
+  "rival": true,
+  "home": {
+   "address": "His studio, 27 rue Caulaincourt",
+   "area": "Montmartre",
+   "exit": "north"
+  }
  },
  {
   "id": "tanguy",
@@ -471,7 +563,12 @@
    "Cézanne leaves his canvases with me. Nobody buys them. One day!",
    "A man who lives on fifty centimes a day lives honestly."
   ],
-  "schedule": "worker"
+  "schedule": "worker",
+  "home": {
+   "address": "Behind his colour shop, 14 rue Clauzel",
+   "area": "Montmartre",
+   "exit": "north"
+  }
  },
  {
   "id": "agostina",
@@ -493,7 +590,12 @@
    "I modelled for Corot and Delacroix, you know.",
    "Vincent wants to cover my walls in Japanese prints. Why not?"
   ],
-  "schedule": "worker"
+  "schedule": "worker",
+  "home": {
+   "address": "Over Le Tambourin, 62 boulevard de Clichy",
+   "area": "Montmartre",
+   "exit": "north"
+  }
  },
  {
   "id": "bernard",
@@ -515,7 +617,12 @@
    "Vincent and I trade canvases. Neither of us can sell them."
   ],
   "schedule": "painter",
-  "rival": true
+  "rival": true,
+  "home": {
+   "address": "His parents' house in Asnières",
+   "area": "Asnières",
+   "exit": "west"
+  }
  },
  {
   "id": "stein",
@@ -540,7 +647,12 @@
    "You young men who served in the war — you are all a lost generation.",
    "Come on Saturday. Bring your pages, not your excuses."
   ],
-  "schedule": "host"
+  "schedule": "host",
+  "home": {
+   "address": "27 rue de Fleurus",
+   "area": "Luxembourg",
+   "exit": "south"
+  }
  },
  {
   "id": "toklas",
@@ -563,7 +675,12 @@
    "Have a cake. I baked it myself.",
    "Gertrude is working. Come back on Saturday."
   ],
-  "schedule": "host"
+  "schedule": "host",
+  "home": {
+   "address": "27 rue de Fleurus",
+   "area": "Luxembourg",
+   "exit": "south"
+  }
  },
  {
   "id": "hemingway",
@@ -588,7 +705,12 @@
    "The café is warm and the coffee is cheap. That's a working day."
   ],
   "schedule": "writer",
-  "rival": true
+  "rival": true,
+  "home": {
+   "address": "113 rue Notre-Dame-des-Champs, over a sawmill",
+   "area": "Montparnasse",
+   "exit": "south"
+  }
  },
  {
   "id": "fitzgerald",
@@ -613,7 +735,12 @@
    "There's a young man named Hemingway you simply must read."
   ],
   "schedule": "night_owl",
-  "rival": true
+  "rival": true,
+  "home": {
+   "address": "14 rue de Tilsitt, by the Étoile",
+   "area": "Étoile",
+   "exit": "west"
+  }
  },
  {
   "id": "zelda",
@@ -636,7 +763,12 @@
    "Paris is the only place where being bored is a crime."
   ],
   "schedule": "night_owl",
-  "rival": true
+  "rival": true,
+  "home": {
+   "address": "14 rue de Tilsitt, by the Étoile",
+   "area": "Étoile",
+   "exit": "west"
+  }
  },
  {
   "id": "sylvia",
@@ -658,7 +790,12 @@
    "I published Ulysses when nobody else dared.",
    "Writers come here for books and stay for the stove."
   ],
-  "schedule": "worker"
+  "schedule": "worker",
+  "home": {
+   "address": "Above Shakespeare and Company, 12 rue de l'Odéon",
+   "area": "Odéon",
+   "exit": "south"
+  }
  },
  {
   "id": "picasso",
@@ -682,7 +819,12 @@
    "Good artists copy. Never mind the rest of that saying."
   ],
   "schedule": "painter",
-  "rival": true
+  "rival": true,
+  "home": {
+   "address": "23 rue La Boétie",
+   "area": "Eighth arrondissement",
+   "exit": "west"
+  }
  },
  {
   "id": "jacques",
@@ -705,7 +847,12 @@
   ],
   "schedule": "night_owl",
   "romance": true,
-  "rival": true
+  "rival": true,
+  "home": {
+   "address": "A hotel room in Pigalle, paid by the week",
+   "area": "Pigalle",
+   "exit": "north"
+  }
  },
  {
   "id": "morrison",
@@ -731,7 +878,12 @@
    "Got a notebook? I always need another notebook."
   ],
   "schedule": "bohemian",
-  "rival": true
+  "rival": true,
+  "home": {
+   "address": "17–19 rue Beautreillis",
+   "area": "Marais",
+   "exit": "east"
+  }
  },
  {
   "id": "whitman",
@@ -753,7 +905,12 @@
    "There's a bed upstairs if you work an hour a day.",
    "This is a socialist utopia masquerading as a bookshop."
   ],
-  "schedule": "worker"
+  "schedule": "worker",
+  "home": {
+   "address": "Above Shakespeare and Company, 37 rue de la Bûcherie",
+   "area": "Latin Quarter",
+   "exit": "south"
+  }
  },
  {
   "id": "agnes_s",
@@ -777,7 +934,12 @@
   ],
   "schedule": "stroller",
   "romance": true,
-  "rival": true
+  "rival": true,
+  "home": {
+   "address": "A studio flat in the Marais",
+   "area": "Marais",
+   "exit": "east"
+  }
  },
  {
   "id": "malik",
@@ -800,7 +962,12 @@
   ],
   "schedule": "painter",
   "romance": true,
-  "rival": true
+  "rival": true,
+  "home": {
+   "address": "A chambre de bonne in Belleville",
+   "area": "Belleville",
+   "exit": "east"
+  }
  },
  {
   "id": "colette_g",
@@ -823,7 +990,12 @@
    "Your work is either a scandal or wallpaper. Choose."
   ],
   "schedule": "worker",
-  "romance": true
+  "romance": true,
+  "home": {
+   "address": "A flat on the Île Saint-Louis",
+   "area": "Île Saint-Louis",
+   "exit": "east"
+  }
  },
  {
   "id": "firmin",
@@ -846,7 +1018,12 @@
    "Artists! Come carry crates, it's honest money.",
    "Les Halles never sleeps. Neither do I."
   ],
-  "schedule": "worker"
+  "schedule": "worker",
+  "home": {
+   "address": "Rue Mouffetard, over the greengrocer's",
+   "area": "Mouffetard",
+   "exit": "south"
+  }
  },
  {
   "id": "celeste",
@@ -869,7 +1046,11 @@
    "The painters want me in the sunlight. I want to sit in the shade, for once.",
    "I wash their shirts and they paint my face. Fair trade?",
    "The river is different every morning. So am I."
-  ]
+  ],
+  "home": {
+   "address": "A boat moored by the quai",
+   "exit": "south"
+  }
  },
  {
   "id": "lucien",
@@ -893,7 +1074,12 @@
    "I sing other men's songs at night and write my own at dawn.",
    "Montmartre loves you for one evening. That's enough, isn't it?",
    "Buy me a drink and I'll tell you which singers are frauds."
-  ]
+  ],
+  "home": {
+   "address": "A room in Pigalle",
+   "area": "Pigalle",
+   "exit": "north"
+  }
  },
  {
   "id": "margot",
@@ -917,6 +1103,11 @@
    "Hold still — no, don't. Candid is better.",
    "I cut my hair, bought a Leica and never went home to Lyon.",
    "Everyone here is writing a novel. I'm photographing them doing it."
-  ]
+  ],
+  "home": {
+   "address": "Her aunt's flat, rue de Rivoli",
+   "area": "Rivoli",
+   "exit": "east"
+  }
  }
 ]

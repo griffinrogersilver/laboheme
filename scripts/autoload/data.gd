@@ -160,6 +160,11 @@ func is_outdoor(loc_id: String) -> bool:
 
 
 func location_name(loc_id: String, era_id: String) -> String:
+	# v3: a historical life's own address, in their own era
+	if loc_id == "home" and era_id == Game.native_era:
+		var ch: Dictionary = characters.get(Game.character_id, {})
+		if ch.has("home"):
+			return String(ch["home"].get("name", ""))
 	var e := era(era_id)
 	var names: Dictionary = e.get("location_names", {})
 	if names.has(loc_id):
