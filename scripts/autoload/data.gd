@@ -17,6 +17,7 @@ var events: Array = []
 var skills := {}
 var schedules := {}
 var furniture := {}
+var memoirs: Array = []        # day 36: lifetime milestones, see Memoirs
 var weather := {}
 var relationships_cfg := {}
 var furniture_order: Array = []
@@ -41,6 +42,9 @@ func load_all() -> void:
 	schedules = _as_dict(_load_json("res://data/schedules.json"))
 	weather = _as_dict(_load_json("res://data/weather.json"))
 	relationships_cfg = _as_dict(_load_json("res://data/relationships.json"))
+	var mem = _load_json("res://data/memoirs.json")
+	if mem is Array:
+		memoirs = mem
 	var furn = _load_json("res://data/furniture.json")
 	if furn != null:
 		for f in furn:
@@ -122,3 +126,10 @@ func location_name(loc_id: String, era_id: String) -> String:
 	if names.has(loc_id):
 		return names[loc_id]
 	return locations.get(loc_id, {}).get("name", loc_id)
+
+
+func memoir(id: String) -> Dictionary:
+	for m in memoirs:
+		if m["id"] == id:
+			return m
+	return {}

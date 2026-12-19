@@ -96,13 +96,13 @@ func _do(a: Dictionary) -> void:
 
 func _sell(i: int) -> void:
 	Economy.sell_work(i, loc_id)
-	Plots.check()
+	Game.check_progress()
 	rebuild()
 
 
 func _sell_collection(i: int) -> void:
 	Economy.sell_from_collection(i)
-	Plots.check()
+	Game.check_progress()
 	rebuild()
 
 

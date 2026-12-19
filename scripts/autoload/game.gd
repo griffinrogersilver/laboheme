@@ -11,6 +11,7 @@ const Plots = preload("res://scripts/systems/plots.gd")
 const RandomEvents = preload("res://scripts/systems/random_events.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const Relationships = preload("res://scripts/systems/relationships.gd")
+const Memoirs = preload("res://scripts/systems/memoirs.gd")
 
 const NEED_KEYS := ["hunger", "energy", "social", "inspiration", "health"]
 const SKILL_KEYS := ["painting", "poetry", "music", "prose", "commerce", "charm"]
@@ -53,6 +54,7 @@ var relationships := {}
 var romance := {}              # npc id -> 0..100 (fictional adults only)
 var rivalry := {}              # npc id -> 0..100
 var partner := ""             # npc id of your partner, if any
+var memoirs := {}              # memoir id -> {day, era}, see Memoirs (day 36)
 var last_seen := {}            # npc id -> day you last spent time together
 var talked_today := {}
 var counters := {}
@@ -68,7 +70,7 @@ func _ready() -> void:
 
 
 func _on_day_started(_d: int) -> void:
-	Plots.check()
+	check_progress()
 
 
 func _process(delta: float) -> void:
@@ -157,6 +159,7 @@ func reset_state() -> void:
 	rivalry = {}
 	partner = ""
 	last_seen = {}
+	memoirs = {}
 	talked_today = {}
 	counters = {}
 	flags = {}
@@ -193,6 +196,7 @@ func new_game(char_id: String, custom: Dictionary = {}) -> void:
 	for item in c.get("collection", []):
 		collection.append(item.duplicate())
 	Plots.init_for_character()
+	Memoirs.seed_starting()
 	log_event("%s arrives in Paris, %s." % [display_name, Data.era(era_id).get("name", era_id)])
 	running = true
 	Events.game_started.emit()
@@ -271,6 +275,12 @@ func career_name() -> String:
 	return Careers.display_name()
 
 
+## Stories first, then memoirs (a finished story step can itself be a milestone).
+func check_progress() -> void:
+	Plots.check()
+	Memoirs.check()
+
+
 # --- counters, flags, log --------------------------------------------------------------
 
 func bump(key: String, n: int = 1) -> void:
@@ -304,7 +314,7 @@ func action_blocker(a: Dictionary) -> String:
 
 func do_action(a: Dictionary) -> void:
 	Careers.perform(a)
-	Plots.check()
+	check_progress()
 	Events.stats_changed.emit()
 
 
@@ -336,7 +346,7 @@ func talk_to(npc_id: String) -> String:
 	if line == "":
 		var lines: Array = npc.get("lines", ["Bonjour."])
 		line = lines[randi() % lines.size()]
-	Plots.check()
+	check_progress()
 	return line
 
 
@@ -352,7 +362,7 @@ func travel_to_era(new_era: String) -> void:
 	advance_time(60)
 	Events.era_changed.emit(era_id)
 	Events.toast.emit("You arrive in %s." % Data.era(new_era).get("name", new_era))
-	Plots.check()
+	check_progress()
 
 
 # --- save/load --------------------------------------------------------------------

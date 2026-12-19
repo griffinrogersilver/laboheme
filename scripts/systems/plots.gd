@@ -8,7 +8,7 @@ extends RefCounted
 ##   skill {skill, level}   rank {rank}   money {amount}   rep {value}
 ##   rel {npc, value}       era {era}     best {work, min}  flag {flag}
 ##   days {value}           days elapsed since the step began
-##   home {level}           collection {count}     any {of: [conditions]}
+##   home {level}           collection {count}     any {of: [conditions]}   all {of: [conditions]}
 
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 
@@ -92,7 +92,13 @@ static func _satisfied(pid: String, step: Dictionary) -> bool:
 
 static func _cond_ok(pid: String, c: Dictionary) -> bool:
 	var st: Dictionary = Game.plot_state[pid]
-	var base: Dictionary = st.get("base", {})
+	return cond_met(c, st.get("base", {}), int(st.get("base_day", Game.day)))
+
+
+## Evaluates one condition. `base` holds counter values at the start of a story step, so
+## "counter" conditions measure progress since then; with an empty base they count all-time.
+## Shared by stories and memoirs (day 36).
+static func cond_met(c: Dictionary, base: Dictionary = {}, base_day: int = -1) -> bool:
 	match c.get("type", ""):
 		"counter":
 			return Game.count(c["key"]) - int(base.get(c["key"], 0)) >= int(c.get("delta", 1))
@@ -115,17 +121,22 @@ static func _cond_ok(pid: String, c: Dictionary) -> bool:
 		"flag":
 			return Game.has_flag(c["flag"])
 		"days":
-			return Game.day - int(st.get("base_day", Game.day)) >= int(c["value"])
+			return Game.day - (Game.day if base_day < 0 else base_day) >= int(c["value"])
 		"home":
 			return Game.home_level >= int(c["level"])
 		"collection":
 			return Game.collection.size() >= int(c["count"])
 		"any":
 			for sub in c.get("of", []):
-				if _cond_ok(pid, sub):
+				if cond_met(sub, base, base_day):
 					return true
 			return false
-	push_warning("Unknown plot condition: %s" % str(c))
+		"all":
+			for sub in c.get("of", []):
+				if not cond_met(sub, base, base_day):
+					return false
+			return true
+	push_warning("Unknown condition: %s" % str(c))
 	return false
 
 

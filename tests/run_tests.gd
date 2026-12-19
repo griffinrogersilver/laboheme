@@ -12,6 +12,7 @@ const Schedules = preload("res://scripts/systems/schedules.gd")
 const WorldScript = preload("res://scripts/world/world.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
 const Relationships = preload("res://scripts/systems/relationships.gd")
+const Memoirs = preload("res://scripts/systems/memoirs.gd")
 
 var passed := 0
 var failed := 0
@@ -41,6 +42,7 @@ func _ready() -> void:
 	test_market()
 	test_story_choices()
 	test_settings_and_input()
+	test_memoirs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -616,3 +618,44 @@ func test_settings_and_input() -> void:
 	sm.close_modal()
 	sm.queue_free()
 	Game.ui_lock = 0
+
+
+## Day 36: memoirs record lifetime milestones once, survive saving, and don't fire at birth.
+func test_memoirs() -> void:
+	check(Data.memoirs.size() >= 20, "at least 20 memoirs are defined (%d)" % Data.memoirs.size())
+	Game.new_game("custom", {"name": "Diarist", "career": "painter", "era": "1872"})
+	check(Game.memoirs.is_empty(), "a new bohemian starts with blank memoirs")
+	Economy.create_work("painting", "painting", 40.0)
+	Game.check_progress()
+	check(Game.memoirs.has("first_work"), "the first work is remembered")
+	Economy.sell_work(Game.works.size() - 1, "gallery")
+	Game.check_progress()
+	check(Game.memoirs.has("first_sale"), "the first sale is remembered")
+	check(int(Game.memoirs["first_sale"]["day"]) == Game.day, "a memoir records the day")
+	var before := Game.memoirs.size()
+	Game.check_progress()
+	Memoirs.record("first_sale")
+	check(Game.memoirs.size() == before, "a memoir is written only once")
+	Game.bump("visit_era:1872")
+	Game.bump("visit_era:1874")
+	Game.bump("visit_era:1887")
+	Game.bump("visit_era:1925")
+	Game.check_progress()
+	check(not Game.memoirs.has("all_eras"), "'all' needs every part (no 1971 yet)")
+	Game.bump("visit_era:1971")
+	Game.check_progress()
+	check(Game.memoirs.has("all_eras"), "visiting all five eras is remembered")
+	check(Memoirs.journal_text().contains("Paid for my art"), "the journal shows written memoirs")
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(Game.memoirs.has("first_sale") and int(Game.memoirs["first_sale"]["day"]) == int(d["memoirs"]["first_sale"]["day"]), "memoirs survive save and load")
+	Game.new_game("stein")
+	check(Game.memoirs.has("rank_5") and int(Game.memoirs["rank_5"]["day"]) == 0, "Stein's rank is written in as before Paris")
+	check(Memoirs.journal_text().contains("before Paris"), "the journal marks milestones from before Paris")
+	for m in Data.memoirs:
+		Plots.cond_met(m["when"])
+	check(Plots.cond_met({"type": "all", "of": []}), "an empty 'all' is true")
+	check(not Plots.cond_met({"type": "any", "of": []}), "an empty 'any' is false")
+	Game.ui_lock = 0
+	Game.running = false
