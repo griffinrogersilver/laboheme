@@ -398,3 +398,20 @@ by tests.
 - The balance simulator doesn't model opening stalls (two a season at most per era).
 
 **Verified:** 1811/1811 tests in Godot 4.8 on the target machine.
+
+## Checkpoint 14 — Day 56 (v1.8 in progress: rivals at the exhibitions)
+
+**Built**
+- *Day 55 (v1.7 release):* engine tests now run in the background through the *Test trigger*
+  editor plugin (`tools/run_tests_background.sh`); 1818/1818.
+- *Day 56:* rivals you've built a rivalry with (20+) enter the same shows when the show takes
+  their craft. Their score is 50 + rivalry/4 ± 10. There's only one medal, so a rival who
+  outscores you at medal level takes it (and the rivalry grows by 5). Outscoring a rival raises it
+  by 3, is named on the verdict card and has its own memoir ("Outshone").
+
+**Decisions**
+- A rival is never the character you are playing (Monet doesn't compete with Monet).
+- The rival's score doesn't depend on your quality, so rivalries make medals harder but never
+  block acceptance.
+
+**Verified:** 1827/1827 tests in Godot 4.8 on the target machine, run in the background.
