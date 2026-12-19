@@ -56,6 +56,7 @@ func _ready() -> void:
 	test_biography()
 	test_apprentice()
 	test_past_lives()
+	test_critic_memory()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -955,5 +956,35 @@ func test_past_lives() -> void:
 	DirAccess.remove_absolute(Lives.path)
 	Lives.path = real_path
 	Lives.move_save = true
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 47: critics remember you, era by era, and their favor nudges the jury.
+func test_critic_memory() -> void:
+	Game.new_game("custom", {"name": "Known", "career": "painter", "era": "1874"})
+	check(Critics.favor() == 0, "critics start neutral")
+	Critics.review("painting", "medal", 0.9)
+	Critics.review("painting", "accepted", 0.9)
+	check(Critics.favor() == 3, "praise builds favor (%d)" % Critics.favor())
+	check(Critics.review("painting", "accepted", 0.9).contains("old friend"), "a friendly critic says so")
+	check(Critics.favor("1887") == 0, "each era's critic has their own memory")
+	for i in 10:
+		Critics.review("painting", "medal", 0.9)
+	check(Critics.favor() == 5, "favor is capped")
+	var w := {"quality": 40, "type": "painting"}
+	seed(7)
+	var liked := Exhibitions.score(w)
+	Game.critic_favor["1874"] = 0
+	seed(7)
+	check(is_equal_approx(liked - Exhibitions.score(w), 10.0), "favor adds two jury points a step")
+	Game.critic_favor["1874"] = -3
+	Critics.review("painting", "refused", 0.99)
+	check(Critics.favor() == -3, "disfavor is floored")
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(Critics.favor() == -3, "favor survives save and load")
+	check(Lives.summary({"name": "A", "days": 1, "memoirs": 1}).contains("1 day ·") and Lives.summary({"name": "A", "days": 1, "memoirs": 1}).contains("1 memoir"), "singulars read naturally")
 	Game.ui_lock = 0
 	Game.running = false

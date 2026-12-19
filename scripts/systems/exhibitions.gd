@@ -100,7 +100,7 @@ static func judge_day() -> void:
 
 
 static func score(w: Dictionary) -> float:
-	return float(w["quality"]) + Game.reputation * 0.2 + Relationships.rivalry_bonus() + randf_range(-8.0, 8.0)
+	return float(w["quality"]) + Game.reputation * 0.2 + Relationships.rivalry_bonus() + Critics.favor() * 2.0 + randf_range(-8.0, 8.0)
 
 
 static func _judge(id: String, entry: Dictionary) -> void:

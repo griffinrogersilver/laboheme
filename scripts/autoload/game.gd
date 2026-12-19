@@ -55,6 +55,7 @@ var relationships := {}
 var romance := {}              # npc id -> 0..100 (fictional adults only)
 var rivalry := {}              # npc id -> 0..100
 var partner := ""             # npc id of your partner, if any
+var critic_favor := {}          # era id -> -3..5, see Critics (day 47)
 var apprentice := {}            # {name, since, lessons, last_lesson}, see Apprentice (day 44)
 var hints_seen := {}            # guide tip id -> true (per life), see Guide (day 39)
 var hints_enabled := true       # from the settings menu; not part of a save
@@ -171,6 +172,7 @@ func reset_state() -> void:
 	commissions = []
 	hints_seen = {}
 	apprentice = {}
+	critic_favor = {}
 	last_hint_at = -1
 	talked_today = {}
 	counters = {}
