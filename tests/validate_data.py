@@ -283,7 +283,7 @@ def _mem_cond(c, where):
         errors.append(f"{where}: counter '{c.get('key')}' is never bumped by the game")
 for m in _mem:
     where = f"memoir {m.get('id')}"
-    for k in ("id", "title", "text", "when"):
+    for k in ("id", "title", "text", "when", "bio"):
         if k not in m:
             errors.append(f"{where}: missing {k}")
     if m.get("id") in _seen:
@@ -291,6 +291,30 @@ for m in _mem:
     _seen.add(m.get("id"))
     if "when" in m:
         _mem_cond(m["when"], where)
+    # The biography says "they ...": a clause must agree with it (day 43 bug: "they was accepted").
+    if re.match(r"(was|has|is)\b", m.get("bio", "")):
+        errors.append(f"{where}: bio clause must agree with 'they' ({m.get('bio')})")
+
+# Day 44: apprentices need names in every era.
+_appr = load("apprentices.json") or {}
+for era_id in eras:
+    if not _appr.get("names", {}).get(era_id):
+        errors.append(f"apprentices: no names for era {era_id}")
+
+# Day 42: critics need a paper for every era, review lines for every outcome, and two %s slots.
+_crit = load("critics.json") or {}
+for era_id in eras:
+    if era_id not in _crit.get("eras", {}):
+        errors.append(f"critics: no paper for era {era_id}")
+for outcome in ("medal", "accepted", "refused", "scandal"):
+    lines = _crit.get("reviews", {}).get(outcome, [])
+    if not lines:
+        errors.append(f"critics: no review lines for {outcome}")
+    for ln in lines:
+        if ln.count("%s") != 2:
+            errors.append(f"critics: review line needs exactly two %s: {ln[:40]}")
+    if outcome not in _crit.get("demand", {}):
+        errors.append(f"critics: no demand shift for {outcome}")
 
 # Day 39: guide tips use story conditions (plus need_below on a real need).
 _guide = load("guide.json") or []

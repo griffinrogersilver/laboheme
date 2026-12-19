@@ -4,6 +4,7 @@ extends RefCounted
 ## checked with the stories (Game.check_progress), and shown in the journal's Memoirs tab.
 
 const Plots = preload("res://scripts/systems/plots.gd")
+const Careers = preload("res://scripts/systems/careers.gd")
 
 
 static func check() -> void:
@@ -38,11 +39,69 @@ static func unlocked_count() -> int:
 	return Game.memoirs.size()
 
 
-## Journal text: written memoirs in the order they happened, then how many remain.
-static func journal_text() -> String:
-	var s := "[b][color=#dcae5c]Memoirs[/color][/b]  %d of %d written\n\n" % [Game.memoirs.size(), Data.memoirs.size()]
+## Memoir ids in the order they happened ("before Paris" first).
+static func in_order() -> Array:
 	var ids: Array = Game.memoirs.keys()
 	ids.sort_custom(func(a, b): return int(Game.memoirs[a]["day"]) < int(Game.memoirs[b]["day"]))
+	return ids
+
+
+## "A life so far" (day 43): the memoirs read back as a short third-person biography,
+## one sentence per stretch of life spent in the same era.
+static func biography() -> String:
+	var name: String = Game.display_name
+	var s := "%s, %s, came to %s." % [name, Careers.display_name().to_lower(), Data.era(Game.native_era).get("name", Game.native_era)]
+	var ids := in_order()
+	var before := []
+	var runs := []          # [[era, [clauses]], ...]
+	for id in ids:
+		var at: Dictionary = Game.memoirs[id]
+		var clause: String = Data.memoir(id).get("bio", "")
+		if clause == "":
+			continue
+		if int(at["day"]) == 0:
+			before.append(clause)
+		elif runs.is_empty() or runs[-1][0] != at["era"]:
+			runs.append([at["era"], [clause]])
+		else:
+			runs[-1][1].append(clause)
+	if not before.is_empty():
+		s += " Before Paris, they had already %s." % _join(before)
+	for i in runs.size():
+		var era_name: String = Data.era(runs[i][0]).get("name", runs[i][0])
+		var opener := "In %s" % era_name if i == 0 else ("Back in %s" % era_name if _seen_before(runs, i) else "Then, in %s" % era_name)
+		s += " %s, they %s." % [opener, _join(runs[i][1])]
+	if runs.is_empty():
+		s += " The rest is still unwritten."
+	else:
+		s += " By day %d, the story was still going." % Game.day
+	return s
+
+
+static func _seen_before(runs: Array, i: int) -> bool:
+	for j in i:
+		if runs[j][0] == runs[i][0]:
+			return true
+	return false
+
+
+## "a", "a and b", "a, b and c" — at most five clauses, then "and much else".
+static func _join(parts: Array) -> String:
+	var p := parts.duplicate()
+	if p.size() > 5:
+		p = p.slice(0, 4)
+		p.append("much else besides")
+	if p.size() == 1:
+		return p[0]
+	return ", ".join(PackedStringArray(p.slice(0, p.size() - 1))) + " and " + String(p[-1])
+
+
+## Journal text: the biography, then written memoirs in the order they happened.
+static func journal_text() -> String:
+	var s := "[b][color=#dcae5c]Memoirs[/color][/b]  %d of %d written\n\n" % [Game.memoirs.size(), Data.memoirs.size()]
+	if not Game.memoirs.is_empty():
+		s += "[i]%s[/i]\n\n" % biography()
+	var ids := in_order()
 	if ids.is_empty():
 		s += "[i]Nothing yet. Live a little.[/i]\n"
 	for id in ids:

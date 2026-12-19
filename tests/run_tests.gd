@@ -16,6 +16,8 @@ const Memoirs = preload("res://scripts/systems/memoirs.gd")
 const Exhibitions = preload("res://scripts/systems/exhibitions.gd")
 const Commissions = preload("res://scripts/systems/commissions.gd")
 const Guide = preload("res://scripts/systems/guide.gd")
+const Critics = preload("res://scripts/systems/critics.gd")
+const Apprentice = preload("res://scripts/systems/apprentice.gd")
 
 var passed := 0
 var failed := 0
@@ -49,6 +51,9 @@ func _ready() -> void:
 	test_exhibitions()
 	test_commissions()
 	test_guide()
+	test_critics()
+	test_biography()
+	test_apprentice()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -837,5 +842,87 @@ func test_guide() -> void:
 	check(not Game.hints_seen.has("evicted"), "situational tips wait for their situation")
 	check(Game.hints_seen.has("journal") and Game.hints_seen.has("rent"), "timed tips appear in the first days")
 	check(Plots.cond_met({"type": "need_below", "need": "energy", "value": 101}), "need_below compares needs")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 42: reviews after exhibitions move demand; a refusal can become a succès de scandale.
+func test_critics() -> void:
+	Game.new_game("custom", {"name": "Reviewed", "career": "painter", "era": "1874"})
+	var base := Economy.demand("painting")
+	var t := Critics.review("painting", "medal", 0.9)
+	check(Economy.demand("painting") > base, "a rave raises demand")
+	check(t.contains("Louis Leroy") and t.contains("Le Charivari"), "1874's critic is Leroy in Le Charivari")
+	Game.market["painting"] = 1.0
+	Critics.review("painting", "refused", 0.99)
+	check(Economy.demand("painting") < 1.0, "being ignored lowers demand")
+	check(Game.count("scandal") == 0, "most refusals are just refusals")
+	Game.market["painting"] = 1.0
+	var rep := Game.reputation
+	Critics.review("painting", "refused", 0.0)
+	check(Game.count("scandal") == 1, "some refusals become a scandal")
+	check(Economy.demand("painting") > 1.0 and Game.reputation > rep, "a scandal sells")
+	Game.check_progress()
+	check(Game.memoirs.has("scandal"), "a scandal is a memoir")
+	for era in Data.era_order:
+		Game.era_id = era
+		check(Critics.review("poem", "accepted", 0.5).length() > 20, "%s has a critic" % era)
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 43: the memoirs read back as a biography, era by era.
+func test_biography() -> void:
+	Game.new_game("custom", {"name": "Biographer", "career": "painter", "era": "1872"})
+	check(not Memoirs.journal_text().contains("came to"), "no biography before anything happens")
+	Game.memoirs = {"first_work": {"day": 1, "era": "1872"}, "first_sale": {"day": 2, "era": "1872"},
+		"through_clock": {"day": 5, "era": "1925"}, "hung": {"day": 9, "era": "1872"}}
+	var b := Memoirs.biography()
+	var e1872: String = Data.era("1872")["name"]
+	check(b.begins_with("Biographer, painter, came to %s." % e1872), "it opens with who and where (%s)" % b.left(60))
+	check(b.contains("In %s, they made something of their own and sold a first work." % e1872), "clauses in the same era share a sentence")
+	check(b.contains("Then, in %s, they stepped through the café clock." % Data.era("1925")["name"]), "a new era starts a new sentence")
+	check(b.contains("Back in %s, they were accepted by a jury." % e1872), "returning to an era says so")
+	check(Memoirs.journal_text().contains("Biographer, painter"), "the Memoirs page opens with the biography")
+	check(Memoirs._join(["a", "b", "c", "d", "e", "f", "g"]).ends_with("and much else besides"), "long stretches are summarised")
+	check(Memoirs._join(["a"]) == "a" and Memoirs._join(["a", "b"]) == "a and b", "short lists read naturally")
+	Game.new_game("stein")
+	check(Memoirs.biography().contains("Before Paris, they had already"), "a historical life starts with what came before")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 44: apprentices — from rank 7, tuition while taught, graduation, leaving if neglected.
+func test_apprentice() -> void:
+	Game.new_game("custom", {"name": "Teacher", "career": "poet", "era": "1887"})
+	check(_find("home", "take_apprentice").is_empty(), "no apprentice before rank 7")
+	Game.career_rank = 7
+	var take := _find("home", "take_apprentice")
+	check(not take.is_empty() and Careers.action_blocker(take) == "", "rank 7 can take an apprentice")
+	Game.do_action(take)
+	check(Apprentice.has(), "the apprentice arrives")
+	check(Data.apprentices["names"]["1887"].has(Game.apprentice["name"]), "with a name from the era")
+	check(Game.memoirs.has("teacher"), "taking a student is a memoir")
+	var money := Game.money
+	Game.day += 1
+	Apprentice.daily()
+	check(Game.money > money, "tuition is paid while lessons are recent")
+	var xp := int(Game.skills_xp.get("poetry", 0))
+	for i in int(Data.apprentices["lessons_to_graduate"]):
+		var l := _find("home", "give_lesson")
+		check(not l.is_empty(), "a lesson is offered (%d)" % i)
+		Game.needs["energy"] = 100.0
+		Game.do_action(l)
+	check(int(Game.skills_xp.get("poetry", 0)) > xp, "teaching sharpens your own skill")
+	check(not Apprentice.has() and Game.count("apprentice_graduated") == 1, "ten lessons and they graduate")
+	check(Game.memoirs.has("graduate"), "graduation is a memoir")
+	Game.do_action(_find("home", "take_apprentice"))
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(Apprentice.has(), "an apprentice survives save and load")
+	Game.day += int(Data.apprentices["leaves_after_days"]) + 1
+	Apprentice.daily()
+	check(not Apprentice.has() and Game.count("apprentice_left") == 1, "a neglected apprentice leaves")
 	Game.ui_lock = 0
 	Game.running = false

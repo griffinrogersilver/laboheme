@@ -58,6 +58,8 @@ def _rival_types():
 
 
 RIVAL_TYPES = _rival_types()
+COMMISSIONS = J("commissions.json")
+EXHIBITIONS = J("exhibitions.json")
 
 
 class Life:
@@ -76,6 +78,9 @@ class Life:
         self.minute, self.day, self.evictions, self.home, self.arrears = 9 * 60, 1, 0, 1, 0
         self.earned = 0.0
         self.market = {}  # day-32 demand per work type (1.0 = normal)
+        self.commissions, self.entries = [], {}   # day 38 / day 37
+        self.comms_done = self.medals = self.accepted = self.refused = 0
+        self.wtype = next((a["produce"]["type"] for a in self.c["actions"] if a.get("produce")), None)
 
     # --- core mechanics --------------------------------------------------------------
     def need(self, k, d):
@@ -110,6 +115,8 @@ class Life:
         for w in self.collection:
             w["value"] *= 1 + eye + self.rng.uniform(-0.004, 0.006)
         self.rep = max(0, self.rep - 0.15)
+        self.exhibitions_day()
+        self.commissions_day()
         # Day-32 market: recovery toward 1.0, rivals selling their own work.
         for t in list(self.market):
             self.market[t] += (1.0 - self.market[t]) * MARKET_RECOVERY
@@ -126,6 +133,69 @@ class Life:
                 if self.arrears >= 2:
                     self.home, self.arrears = 0, 0
                     self.evictions += 1
+
+    # --- day 37: exhibitions (mirrors scripts/systems/exhibitions.gd) ---------------
+    def exhibitions_day(self):
+        for e in EXHIBITIONS:
+            if e["era"] != self.era["id"]:
+                continue
+            every, judge = e["every"], e["judge"] % e["every"]
+            entry = self.entries.get(e["id"])
+            if entry and self.day >= entry["day"]:
+                del self.entries[e["id"]]
+                w = entry["w"]
+                score = w["q"] + self.rep * 0.2 + self.rng.uniform(-8, 8)
+                if e["jury"] <= 0 or score >= e["jury"]:
+                    medal = e["prize"] > 0 and score >= e["jury"] + 25
+                    self.rep = min(100, self.rep + e["rep"] * (1.5 if medal else 1))
+                    self.accepted += 1
+                    if medal:
+                        self.medals += 1
+                        self.money += e["prize"] * self.pm
+                        self.earned += e["prize"] * self.pm
+                    if self.rng.random() < 0.6:
+                        self.money += w["value"] * 1.5
+                        self.earned += w["value"] * 1.5
+                    else:
+                        self.works.append(w)
+                else:
+                    self.rep = max(0, self.rep - 1)
+                    self.refused += 1
+                    self.works.append(w)
+            elif not entry and 1 <= (judge - self.day) % every <= 5:
+                ok = [w for w in self.works if w["type"] in e["accepts"]]
+                fee = e["fee"]
+                if ok and self.money >= fee:
+                    w = max(ok, key=lambda w: w["q"])
+                    self.works.remove(w)
+                    self.money -= fee
+                    d = self.day + 1
+                    while d % every != judge:
+                        d += 1
+                    self.entries[e["id"]] = {"w": w, "day": d}
+
+    # --- day 38: commissions (mirrors scripts/systems/commissions.gd) -----------------
+    def commissions_day(self):
+        for c in list(self.commissions):
+            if self.day > c["due"]:
+                self.commissions.remove(c)
+        if self.wtype and len(self.commissions) < COMMISSIONS["max_open"] and self.rng.random() < COMMISSIONS["daily_chance"]:
+            lvl = level(self.skills[self.c["skill"]])
+            min_q = max(15, min(90, 18 + lvl * 6 + self.rng.randint(-4, 6)))
+            fee = COMMISSIONS["base_fee"][self.wtype] * self.pm * (0.6 + min_q / 50)
+            lo, hi = COMMISSIONS["days_to_deliver"]
+            self.commissions.append({"min_q": min_q, "fee": fee, "due": self.day + self.rng.randint(lo, hi)})
+
+    def deliver_commissions(self):
+        for c in list(self.commissions):
+            ok = [w for w in self.works if w["type"] == self.wtype and w["q"] >= c["min_q"]]
+            if ok:
+                self.works.remove(min(ok, key=lambda w: w["q"]))
+                self.commissions.remove(c)
+                self.money += c["fee"]
+                self.earned += c["fee"]
+                self.rep = min(100, self.rep + 1.5)
+                self.comms_done += 1
 
     def add_cxp(self, n):
         self.cxp += n
@@ -146,10 +216,29 @@ class Life:
         v = INCOME_SCALE * p.get("base_value", 30) * (q / 50) * (1 + (self.rank - 1) * 0.18) * self.pm * (1 + self.rep / 150)
         self.works.append({"type": p["type"], "q": q, "value": v})
 
+    def held(self):
+        """Works a sensible player keeps back: the best of each type an open exhibition takes,
+        and the weakest work that meets each open commission."""
+        keep = []
+        for e in EXHIBITIONS:
+            if e["era"] == self.era["id"] and e["id"] not in self.entries and \
+                    (e["judge"] % e["every"] - self.day) % e["every"] <= 6:
+                ok = [w for w in self.works if w["type"] in e["accepts"] and w not in keep]
+                if ok:
+                    keep.append(max(ok, key=lambda w: w["q"]))
+        for c in self.commissions:
+            ok = [w for w in self.works if w["type"] == self.wtype and w["q"] >= c["min_q"] and w not in keep]
+            if ok:
+                keep.append(min(ok, key=lambda w: w["q"]))
+        return keep
+
     def sell_best(self, loc):
         buys = LOCS[loc].get("buys", {})
         sold = 0
+        keep = self.held()
         for w in list(self.works):
+            if w in keep:
+                continue
             if w["type"] in buys:
                 price = w["value"] * buys[w["type"]] * (1 + level(self.skills["charm"]) * 0.03 + level(self.skills["commerce"]) * 0.03)
                 price *= self.market.get(w["type"], 1.0)
@@ -268,6 +357,7 @@ class Life:
                 continue
             if self.needs["energy"] < 20:
                 break
+            self.deliver_commissions()
             if self.works and self.rng.random() < 0.5:
                 for loc in ("gallery", "bookshop", "cabaret", "cafe", "market"):
                     if self.sell_best(loc):
@@ -305,7 +395,7 @@ def main():
     days = int(sys.argv[2]) if len(sys.argv) > 2 else 30
     runs = int(sys.argv[3]) if len(sys.argv) > 3 else 20
     print(f"era {era}, {days} days, {runs} runs (₣ shown in era prices; rent {ERAS[era]['rent']}/week)")
-    print(f"{'career':8} {'money':>9} {'earned/day':>10} {'rank':>5} {'skill':>5} {'evicted%':>9}")
+    print(f"{'career':8} {'money':>9} {'earned/day':>10} {'rank':>5} {'skill':>5} {'evicted%':>9} {'comms':>6} {'shows':>6} {'medals':>6}")
     rows = {}
     for cid in CAREERS:
         lives = [simulate(cid, era, days, s) for s in range(runs)]
@@ -314,8 +404,11 @@ def main():
         r = statistics.mean(l.rank for l in lives)
         sk = statistics.mean(level(l.skills[l.c['skill']]) for l in lives)
         ev = sum(1 for l in lives if l.evictions) / len(lives)
+        cm = statistics.mean(l.comms_done for l in lives)
+        md = statistics.mean(l.medals for l in lives)
+        ac = statistics.mean(l.accepted for l in lives)
         rows[cid] = (m, e, r, sk, ev)
-        print(f"{cid:8} {m:9.0f} {e:10.1f} {r:5.1f} {sk:5.1f} {ev*100:8.0f}%")
+        print(f"{cid:8} {m:9.0f} {e:10.1f} {r:5.1f} {sk:5.1f} {ev*100:8.0f}% {cm:6.1f} {ac:6.1f} {md:6.2f}")
     return rows
 
 

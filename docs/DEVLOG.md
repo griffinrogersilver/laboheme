@@ -325,3 +325,33 @@ test captured 15 screens, including the furnished garret.
 **Found by Godot on the target machine:** the no-jury Indépendants could refuse a work (score
 noise below 0), and show names were title-cased by `String.capitalize()`. Both fixed, both pinned
 by tests.
+
+## Checkpoint 11 — Day 44 (v1.5 in progress: simulator, critics, biography, apprentices)
+
+**Built**
+- *Day 41:* `tools/balance_sim.py` models commissions and exhibitions, and its bot holds back the
+  work they need. Finding: painters almost never cleared a jury in their first month, so juried
+  bars came down 4–8 points (Nadar's 42 → 34, Salon 1872 62 → 56). A painter is now accepted 40–57%
+  of the time over 70 days. See BALANCE.md.
+- *Day 42, critics:* every exhibition verdict gets a review in the era's paper (*Le Charivari*'s
+  Louis Leroy in 1874, Félix Fénéon in *La Revue indépendante* in 1887…), moving demand for that
+  kind of work (+0.15 medal, +0.08 accepted, −0.05 refused). 15% of refusals become a succès de
+  scandale: +3 reputation and +0.12 demand.
+- *Day 43, a life so far:* the Memoirs page opens with a third-person biography written from the
+  memoirs, one sentence per stretch of life in an era ("Before Paris… In… Then, in… Back in…").
+- *Day 44, apprentices:* from rank 7 you can take on a student at home: tuition and standing
+  while lessons continue, +10 skill XP per lesson, graduation after ten (+5 reputation), and they
+  leave after a week of neglect.
+
+**Decisions**
+- The biography uses "they" for everyone and the validator rejects clauses that don't agree
+  with it. Godot caught "they was accepted by a jury" on its first run.
+- Reviews name real critics only where the record supports it (Leroy really did mock the 1874
+  show in *Le Charivari*; Fénéon really did write for *La Revue indépendante*); other eras use a
+  generic critic.
+
+**Compromises**
+- Apprentices are generic students with era-appropriate first names, not historical figures.
+- The balance bot doesn't take apprentices.
+
+**Verified:** 1769/1769 tests in Godot 4.8 on the target machine.
