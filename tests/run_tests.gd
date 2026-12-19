@@ -784,7 +784,10 @@ func test_commissions() -> void:
 	check(Game.relationship(late_npc) < r, "and costs the friendship")
 	for i in 10:
 		Commissions.offer()
-	check(Game.commissions.size() <= 10, "offers don't duplicate a person")
+	var askers := {}
+	for oc in Game.commissions:
+		askers[oc["npc"]] = true
+	check(askers.size() == Game.commissions.size(), "nobody has two open requests at once")
 	Game.commissions.clear()
 	Game.commissions.append({"id": "x", "npc": late_npc, "type": "painting", "min_q": 10, "fee": 5.0, "due": Game.day + 3, "what": "a test"})
 	Game.commissions.append({"id": "y", "npc": npc, "type": "painting", "min_q": 10, "fee": 5.0, "due": Game.day + 3, "what": "a test"})
