@@ -505,5 +505,24 @@
    ],
    "sag": 0.6
   }
- ]
+ ],
+ "exits_note": "Where people walk off the map towards their homes in other quarters (tile x, y).",
+ "exits": {
+  "north": [
+   12,
+   0
+  ],
+  "south": [
+   21,
+   23
+  ],
+  "east": [
+   47,
+   6
+  ],
+  "west": [
+   0,
+   6
+  ]
+ }
 }

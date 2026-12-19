@@ -89,6 +89,7 @@ func _ready() -> void:
 	test_state_fields()
 	test_scene_data()
 	test_history()
+	test_homes()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1742,4 +1743,26 @@ func test_history() -> void:
 	check(not H.triggered(georges), "Georges isn't born before his step")
 	Game.plot_state["verlaine"]["step"] = 2
 	check(H.triggered(georges), "Georges is born once the letters step is done")
+	Game.ui_lock = 0
+
+
+## v3: biographical homes.
+func test_homes() -> void:
+	Game.new_game("stein", {})
+	Game.ui_lock = 0
+	check(Data.location_name("home", "1925") == "27 rue de Fleurus", "Stein's home is 27 rue de Fleurus")
+	Game.new_game("hemingway", {})
+	Game.ui_lock = 0
+	check(Data.location_name("home", "1925").contains("Notre-Dame-des-Champs"), "Hemingway lives over the sawmill")
+	check(Data.location_name("home", "1872") == Data.era("1872").get("location_names", {}).get("home", "Home"), "away from your own era, home is the era's lodging")
+	Game.new_game("verlaine", {})
+	Game.ui_lock = 0
+	check(Data.location_name("home", "1872").contains("rue Nicolet"), "Verlaine lives with his in-laws on rue Nicolet")
+	check(String(Data.npcs["mathilde"]["home"]["address"]).contains("rue Nicolet"), "Mathilde lives at her parents' on rue Nicolet")
+	check(Schedules.describe(Data.npcs["morrison"]).contains("rue Beautreillis"), "the journal says where people live")
+	var count := 0
+	for id in Data.npcs:
+		if Data.npcs[id].has("home"):
+			count += 1
+	check(count == Data.npcs.size(), "every NPC has a home")
 	Game.ui_lock = 0

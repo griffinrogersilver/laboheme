@@ -151,16 +151,28 @@ func _update_routines() -> void:
 		if want == n.loc_id and not jumped:
 			continue
 		var haunt: String = data.get("haunt", "cafe")
-		var dest := spot_for(n.npc_id, haunt if want == "off" else want)
+		var dest := home_spot(n.npc_id) if want == "off" else spot_for(n.npc_id, want)
 		if jumped:
 			n.place_at(dest, want != "off")
 		elif want == "off":
 			n.walk_route(find_path(tile_of(n.position), dest), true)
 		else:
-			if n.loc_id == "off":
-				n.place_at(spot_for(n.npc_id, haunt), true)
+			if n.loc_id == "off":   # morning: they come in from home
+				n.place_at(home_spot(n.npc_id), true)
 			n.walk_route(find_path(tile_of(n.position), dest), false)
 		n.loc_id = want
+
+
+## v3: where an NPC goes at night — their own door if it's on this street, otherwise the
+## edge of the map towards their quarter (data/npcs.json "home", the scene's "exits").
+func home_spot(npc_id: String) -> Vector2i:
+	var home: Dictionary = Data.npcs.get(npc_id, {}).get("home", {})
+	if home.has("door") and spots.has(home["door"]):
+		return spot_for(npc_id, home["door"])
+	var ex: Array = scene.exits.get(home.get("exit", ""), [])
+	if ex.size() == 2:
+		return _nearest_walkable(Vector2i(int(ex[0]), int(ex[1])))
+	return spot_for(npc_id, Data.npcs.get(npc_id, {}).get("haunt", "cafe"))
 
 
 func tile_of(p: Vector2) -> Vector2i:
