@@ -1,0 +1,322 @@
+extends Node
+## Single source of truth for the running game. Systems in scripts/systems/ are
+## stateless helpers that read and write this node.
+
+const TimeSys = preload("res://scripts/systems/time_system.gd")
+const Needs = preload("res://scripts/systems/needs_system.gd")
+const Economy = preload("res://scripts/systems/economy.gd")
+const Leveling = preload("res://scripts/systems/leveling.gd")
+const Careers = preload("res://scripts/systems/careers.gd")
+const Plots = preload("res://scripts/systems/plots.gd")
+const RandomEvents = preload("res://scripts/systems/random_events.gd")
+const SaveLoad = preload("res://scripts/systems/save_load.gd")
+
+const NEED_KEYS := ["hunger", "energy", "social", "inspiration", "health"]
+const SKILL_KEYS := ["painting", "poetry", "music", "prose", "commerce", "charm"]
+const GAME_MINUTES_PER_SECOND := 2.0
+
+# --- identity ---
+var character_id := ""
+var display_name := ""
+var career_id := ""
+var era_id := ""
+var native_era := ""
+var look: Dictionary = {}
+
+# --- time ---
+var day := 1
+var minute := 8 * 60
+var speed := 1
+var running := false
+var ui_lock := 0
+var sleep_quality := 1.0
+var _minute_accum := 0.0
+
+# --- life ---
+var money := 0.0
+var needs := {}
+var skills_xp := {}
+var career_xp := 0
+var career_rank := 1
+var reputation := 0.0
+var home_level := 1
+var rent_arrears := 0
+var works: Array = []          # [{type,title,quality,value,era,day}]
+var collection: Array = []     # patron/vendor owned art [{title,artist,value,bought}]
+var stock := 0                 # vendor goods
+var chapters: Array = []       # writer chapter qualities in progress
+var relationships := {}
+var talked_today := {}
+var counters := {}
+var flags := {}
+var plot_state := {}           # plot_id -> {step:int, base:Dictionary, done:bool}
+var log_lines: Array = []
+
+
+func _ready() -> void:
+	_register_inputs()
+	reset_state()
+	Events.day_started.connect(_on_day_started)
+
+
+func _on_day_started(_d: int) -> void:
+	Plots.check()
+
+
+func _process(delta: float) -> void:
+	if not running or ui_lock > 0:
+		return
+	_minute_accum += delta * GAME_MINUTES_PER_SECOND * speed
+	if _minute_accum >= 1.0:
+		var m := int(_minute_accum)
+		_minute_accum -= m
+		advance_time(m)
+
+
+func _register_inputs() -> void:
+	var binds := {
+		"move_up": [KEY_W, KEY_UP], "move_down": [KEY_S, KEY_DOWN],
+		"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT],
+		"interact": [KEY_E, KEY_SPACE, KEY_ENTER], "journal": [KEY_J, KEY_TAB],
+		"speed_1": [KEY_1], "speed_2": [KEY_2], "speed_3": [KEY_3],
+		"pause": [KEY_P], "quick_save": [KEY_F5], "quick_load": [KEY_F9],
+		"ui_close": [KEY_ESCAPE],
+	}
+	for action in binds:
+		if not InputMap.has_action(action):
+			InputMap.add_action(action)
+		for k in binds[action]:
+			var ev := InputEventKey.new()
+			ev.physical_keycode = k
+			InputMap.action_add_event(action, ev)
+
+
+func reset_state() -> void:
+	character_id = ""
+	display_name = ""
+	career_id = ""
+	era_id = "1872"
+	native_era = "1872"
+	look = {}
+	day = 1
+	minute = 8 * 60
+	speed = 1
+	running = false
+	ui_lock = 0
+	money = 0.0
+	needs = {"hunger": 80.0, "energy": 85.0, "social": 60.0, "inspiration": 55.0, "health": 90.0}
+	skills_xp = {}
+	for s in SKILL_KEYS:
+		skills_xp[s] = 0
+	career_xp = 0
+	career_rank = 1
+	reputation = 0.0
+	home_level = 1
+	rent_arrears = 0
+	works = []
+	collection = []
+	stock = 0
+	chapters = []
+	relationships = {}
+	talked_today = {}
+	counters = {}
+	flags = {}
+	plot_state = {}
+	log_lines = []
+
+
+## Starts a new life. `custom` is used only for the player-invented bohemian.
+func new_game(char_id: String, custom: Dictionary = {}) -> void:
+	reset_state()
+	var c: Dictionary = Data.characters.get(char_id, {})
+	character_id = char_id
+	display_name = custom.get("name", c.get("name", "Anonyme"))
+	career_id = custom.get("career", c.get("career", "poet"))
+	era_id = custom.get("era", c.get("era", "1872"))
+	native_era = era_id
+	look = custom.get("look", c.get("look", {}))
+	var car := Data.career(career_id)
+	money = float(c.get("money", car.get("start_money", 40)))
+	if char_id == "custom":
+		money = float(car.get("start_money", 40)) * float(Data.era(era_id).get("price_mult", 1.0))
+	var start_skills: Dictionary = c.get("skills", {})
+	for s in start_skills:
+		skills_xp[s] = Leveling.xp_for_level(int(start_skills[s]))
+	var main_skill: String = car.get("skill", "")
+	if main_skill != "" and skills_xp.get(main_skill, 0) < Leveling.xp_for_level(2):
+		skills_xp[main_skill] = Leveling.xp_for_level(2)
+	career_rank = int(c.get("rank", 1))
+	career_xp = Careers.rank_threshold(career_id, career_rank)
+	reputation = float(c.get("reputation", 0))
+	home_level = int(c.get("home_level", 1))
+	for f in c.get("flags", []):
+		flags[f] = true
+	for item in c.get("collection", []):
+		collection.append(item.duplicate())
+	Plots.init_for_character()
+	log_event("%s arrives in Paris, %s." % [display_name, Data.era(era_id).get("name", era_id)])
+	running = true
+	Events.game_started.emit()
+	Events.era_changed.emit(era_id)
+	Events.stats_changed.emit()
+	Plots.announce_current()
+
+
+# --- time --------------------------------------------------------------------------
+
+func advance_time(minutes: int, sleeping: bool = false) -> void:
+	TimeSys.advance(minutes, sleeping)
+	Events.time_changed.emit()
+	Events.stats_changed.emit()
+
+
+## Jumps whole days ahead (hospital stays) without decaying needs.
+func skip_days(n: int) -> void:
+	for i in n:
+		TimeSys._new_day()
+	minute = 9 * 60
+	Events.time_changed.emit()
+	Events.stats_changed.emit()
+
+
+func clock_text() -> String:
+	return TimeSys.clock_text()
+
+
+# --- needs / mood -----------------------------------------------------------------
+
+func change_need(key: String, amount: float) -> void:
+	needs[key] = clampf(float(needs.get(key, 0.0)) + amount, 0.0, 100.0)
+
+
+func mood() -> float:
+	return Needs.mood()
+
+
+# --- money ------------------------------------------------------------------------
+
+func add_money(amount: float, reason: String = "") -> void:
+	money = maxf(0.0, money + amount)
+	if reason != "":
+		Events.toast.emit("%s%s ₣  %s" % ["+" if amount >= 0 else "", Economy.fmt(amount), reason])
+	Events.stats_changed.emit()
+
+
+# --- skills, career ----------------------------------------------------------------
+
+func skill_level(skill: String) -> int:
+	return Leveling.level_for_xp(int(skills_xp.get(skill, 0)))
+
+
+func add_skill_xp(skill: String, xp: int) -> void:
+	var before := skill_level(skill)
+	skills_xp[skill] = int(skills_xp.get(skill, 0)) + xp
+	var after := skill_level(skill)
+	if after > before:
+		Events.toast.emit("%s skill rose to level %d!" % [Data.skills.get(skill, {}).get("name", skill), after])
+		bump("skill_up:" + skill, after - before)
+
+
+func add_career_xp(xp: int) -> void:
+	Careers.add_xp(xp)
+
+
+func career_title() -> String:
+	return Careers.title()
+
+
+func career_name() -> String:
+	return Careers.display_name()
+
+
+# --- counters, flags, log --------------------------------------------------------------
+
+func bump(key: String, n: int = 1) -> void:
+	counters[key] = int(counters.get(key, 0)) + n
+
+
+func count(key: String) -> int:
+	return int(counters.get(key, 0))
+
+
+func set_flag(f: String) -> void:
+	flags[f] = true
+
+
+func has_flag(f: String) -> bool:
+	return flags.get(f, false)
+
+
+func log_event(text: String) -> void:
+	log_lines.append("Day %d — %s" % [day, text])
+	if log_lines.size() > 60:
+		log_lines.pop_front()
+
+
+# --- actions ----------------------------------------------------------------------
+
+## Returns "" if the action can be done now, otherwise a human-readable reason.
+func action_blocker(a: Dictionary) -> String:
+	return Careers.action_blocker(a)
+
+
+func do_action(a: Dictionary) -> void:
+	Careers.perform(a)
+	Plots.check()
+	Events.stats_changed.emit()
+
+
+func actions_at(loc_id: String) -> Array:
+	return Careers.actions_at(loc_id)
+
+
+# --- people -----------------------------------------------------------------------
+
+func relationship(npc_id: String) -> int:
+	return int(relationships.get(npc_id, 0))
+
+
+## Talking: returns the line the NPC says.
+func talk_to(npc_id: String) -> String:
+	var npc: Dictionary = Data.npcs.get(npc_id, {})
+	var gain := 1
+	if not talked_today.has(npc_id):
+		gain = 6 + int(skill_level("charm") / 2)
+		talked_today[npc_id] = true
+	relationships[npc_id] = clampi(relationship(npc_id) + gain, -100, 100)
+	change_need("social", 10)
+	add_skill_xp("charm", 3)
+	bump("talk:" + npc_id)
+	bump("talk_any")
+	advance_time(15)
+	var line := Plots.dialogue_override(npc_id)
+	if line == "":
+		var lines: Array = npc.get("lines", ["Bonjour."])
+		line = lines[randi() % lines.size()]
+	Plots.check()
+	return line
+
+
+# --- eras -------------------------------------------------------------------------
+
+func travel_to_era(new_era: String) -> void:
+	if new_era == era_id or not Data.eras.has(new_era):
+		return
+	era_id = new_era
+	bump("travel")
+	bump("visit_era:" + new_era)
+	log_event("Stepped through the clock into %s." % Data.era(new_era).get("name", new_era))
+	advance_time(60)
+	Events.era_changed.emit(era_id)
+	Events.toast.emit("You arrive in %s." % Data.era(new_era).get("name", new_era))
+	Plots.check()
+
+
+# --- save/load --------------------------------------------------------------------
+
+func save_game() -> bool:
+	return SaveLoad.save_game()
+
+
+func load_game() -> bool:
+	return SaveLoad.load_game()
