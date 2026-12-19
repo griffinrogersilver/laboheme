@@ -1,0 +1,130 @@
+extends Node
+## Root scene: builds the world, the player and every UI layer, and routes global input.
+
+const UiKit = preload("res://scripts/ui/ui_kit.gd")
+const WorldScript = preload("res://scripts/world/world.gd")
+const PlayerScript = preload("res://scripts/world/player.gd")
+const HudScript = preload("res://scripts/ui/hud.gd")
+const ActionMenuScript = preload("res://scripts/ui/action_menu.gd")
+const DialogueScript = preload("res://scripts/ui/dialogue_box.gd")
+const StoryScript = preload("res://scripts/ui/story_card.gd")
+const JournalScript = preload("res://scripts/ui/journal.gd")
+const EraMenuScript = preload("res://scripts/ui/era_menu.gd")
+const TitleScript = preload("res://scripts/ui/title_screen.gd")
+
+var world
+var player
+var ui_root: Control
+var hud
+var action_menu
+var dialogue
+var story
+var journal
+var era_menu
+var title
+
+
+func _ready() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 10
+	add_child(layer)
+	ui_root = Control.new()
+	ui_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	ui_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui_root.theme = UiKit.build_theme()
+	layer.add_child(ui_root)
+
+	hud = HudScript.new()
+	hud.visible = false
+	ui_root.add_child(hud)
+	action_menu = ActionMenuScript.new()
+	ui_root.add_child(action_menu)
+	dialogue = DialogueScript.new()
+	ui_root.add_child(dialogue)
+	journal = JournalScript.new()
+	ui_root.add_child(journal)
+	era_menu = EraMenuScript.new()
+	ui_root.add_child(era_menu)
+	title = TitleScript.new()
+	ui_root.add_child(title)
+	story = StoryScript.new()
+	ui_root.add_child(story)
+
+	Events.game_started.connect(_on_game_started)
+	Events.location_opened.connect(func(id): action_menu.open_location(id))
+	Events.dialogue_requested.connect(func(id): dialogue.talk(id))
+	action_menu.travel_requested.connect(func(): era_menu.open_menu())
+	Events.era_changed.connect(_on_era_changed)
+
+
+func _on_game_started() -> void:
+	title.visible = false
+	hud.visible = true
+	if world == null:
+		world = WorldScript.new()
+		add_child(world)
+		move_child(world, 0)
+		player = PlayerScript.new()
+		player.world = world
+		world.add_child(player)
+		player.setup_camera_limits(world.size_px())
+	world.rebuild()
+	player.refresh_look()
+	_place_player_at("home")
+	hud.refresh()
+
+
+func _on_era_changed(_e: String) -> void:
+	if player != null:
+		_place_player_at("horloge" if _arrived_by_clock() else "home")
+
+
+func _arrived_by_clock() -> bool:
+	return action_menu.loc_id == "horloge"
+
+
+func _place_player_at(loc_id: String) -> void:
+	var t: Vector2i = world.spots.get(loc_id, Vector2i(20, 6))
+	var p: Vector2i = world._nearest_walkable(t + Vector2i(0, 1))
+	player.position = Vector2(p * 16) + Vector2(8, 10)
+	player.camera.reset_smoothing()
+
+
+func _process(_delta: float) -> void:
+	if hud == null or not hud.visible or world == null:
+		return
+	if Game.ui_lock > 0:
+		hud.prompt.text = ""
+		return
+	var npc = world.npc_near(player.position)
+	if npc != null:
+		hud.prompt.text = "E — talk to %s" % Data.npcs.get(npc.npc_id, {}).get("name", "")
+		return
+	var loc: String = world.location_near(player.position)
+	hud.prompt.text = "E — %s" % Data.location_name(loc, Game.era_id) if loc != "" else ""
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not Game.running:
+		return
+	if event.is_action_pressed("quick_save"):
+		Game.save_game()
+	elif event.is_action_pressed("quick_load"):
+		Game.load_game()
+	if Game.ui_lock > 0:
+		return
+	if event.is_action_pressed("journal"):
+		journal.open_journal()
+	elif event.is_action_pressed("speed_1"):
+		_set_speed(1)
+	elif event.is_action_pressed("speed_2"):
+		_set_speed(2)
+	elif event.is_action_pressed("speed_3"):
+		_set_speed(4)
+	elif event.is_action_pressed("pause"):
+		_set_speed(0 if Game.speed > 0 else 1)
+
+
+func _set_speed(s: int) -> void:
+	Game.speed = s
+	hud.refresh()

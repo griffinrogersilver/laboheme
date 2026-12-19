@@ -1,0 +1,111 @@
+extends Node
+## Loads all game content from data/*.json. Content files are listed in
+## data/manifest.json so exported builds never depend on directory listing.
+
+var eras := {}
+var era_order: Array = []
+var characters := {}
+var character_order: Array = []
+var careers := {}
+var career_order: Array = []
+var plots := {}
+var plot_order: Array = []
+var npcs := {}
+var locations := {}
+var location_order: Array = []
+var events: Array = []
+var skills := {}
+var load_errors: Array = []
+
+
+func _ready() -> void:
+	load_all()
+
+
+func load_all() -> void:
+	load_errors.clear()
+	var manifest = _load_json("res://data/manifest.json")
+	if manifest == null:
+		return
+	var era_list = _load_json("res://data/eras.json")
+	if era_list != null:
+		for e in era_list:
+			eras[e["id"]] = e
+			era_order.append(e["id"])
+	skills = _as_dict(_load_json("res://data/skills.json"))
+	var loc_list = _load_json("res://data/locations.json")
+	if loc_list != null:
+		for l in loc_list:
+			locations[l["id"]] = l
+			location_order.append(l["id"])
+	for f in manifest.get("careers", []):
+		var c = _load_json("res://data/careers/%s.json" % f)
+		if c != null:
+			careers[c["id"]] = c
+			career_order.append(c["id"])
+	var char_list = _load_json("res://data/characters.json")
+	if char_list != null:
+		for c in char_list:
+			characters[c["id"]] = c
+			character_order.append(c["id"])
+	var npc_list = _load_json("res://data/npcs.json")
+	if npc_list != null:
+		for n in npc_list:
+			npcs[n["id"]] = n
+	var ev = _load_json("res://data/events.json")
+	if ev != null:
+		events = ev
+	for f in manifest.get("plots", []):
+		var p = _load_json("res://data/plots/%s.json" % f)
+		if p != null:
+			plots[p["id"]] = p
+			plot_order.append(p["id"])
+
+
+func _as_dict(v) -> Dictionary:
+	return v if v is Dictionary else {}
+
+
+func _load_json(path: String):
+	if not FileAccess.file_exists(path):
+		load_errors.append("Missing data file: " + path)
+		push_error("Missing data file: " + path)
+		return null
+	var text := FileAccess.get_file_as_string(path)
+	var json := JSON.new()
+	var err := json.parse(text)
+	if err != OK:
+		var msg := "JSON error in %s line %d: %s" % [path, json.get_error_line(), json.get_error_message()]
+		load_errors.append(msg)
+		push_error(msg)
+		return null
+	return json.data
+
+
+## Convenience lookups ---------------------------------------------------------------
+
+func era(id: String) -> Dictionary:
+	return eras.get(id, {})
+
+
+func career(id: String) -> Dictionary:
+	return careers.get(id, {})
+
+
+func npcs_in_era(era_id: String) -> Array:
+	var out := []
+	for id in npcs:
+		var n: Dictionary = npcs[id]
+		var n_eras: Array = n.get("eras", [])
+		if n_eras.has(era_id) or n_eras.has("all"):
+			out.append(n)
+	return out
+
+
+## Location display name for an era, e.g. "cafe" in 1872 → "Café du Rat Mort".
+func location_name(loc_id: String, era_id: String) -> String:
+	var e := era(era_id)
+	var names: Dictionary = e.get("location_names", {})
+	if names.has(loc_id):
+		return names[loc_id]
+	return locations.get(loc_id, {}).get("name", loc_id)
