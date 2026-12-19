@@ -296,11 +296,12 @@ Scenes become data so new places (countryside, Giverny) are added as files, not 
 | 95 | Time hub (top right): clock face with sun and moon, day, time of day, hours passed | 2 | `feature/time-hub` |
 | **96** | Sims 2-style hub (lower left): cycle Needs / Mood / Skills / Career / People / Money — **CHECKPOINT 24** | 4 | `feature/stat-hub` |
 | 97 | Effect icons on every action (needs, skills, money, fame: up and down) | 3 | `feature/effect-icons` |
-| 98 | The easel by the Seine: outdoor activity spots in the scene, not only doors | 3 | `feature/outdoor-spots` |
-| 99 | Biographical homes: where each character and NPC sleeps, from the record | 3 | `feature/bio-homes` |
-| **100** | Tests, smoke, report 96–100, release v3.0 — **CHECKPOINT 25** | 3 | `docs` |
+| 98 | **Real history** (requested mid-v3): dated history cards for every life — Stein sees the Germans enter Paris, Hemingway reports the Spanish Civil War, Brussels 1873 for Rimbaud and Verlaine, Monet's Water Lilies gift, Van Gogh's Arles — plus era events for everyone; `docs/HISTORY.md` | 4 | `feature/history` |
+| 99 | The easel by the Seine: outdoor activity spots in the scene, not only doors | 3 | `feature/outdoor-spots` |
+| 100 | Biographical homes: where each character and NPC sleeps, from the record | 3 | `feature/bio-homes` |
+| **101** | Tests, smoke, reports, release v3.0 — **CHECKPOINT 25** | 3 | `docs` |
 
-## v3.1+ — the lives (days 101 onward, estimate ~20 days)
+## v3.1+ — the lives (days 102 onward, estimate ~20 days)
 
 - **Accurate arcs for the existing lives**, with sources in `docs/HISTORY.md`. Rimbaud: Paris from
   September 1871, *Le Bateau ivre*, London with Verlaine (1872–73); in **Brussels, 10 July 1873,
@@ -308,7 +309,11 @@ Scenes become data so new places (countryside, Giverny) are added as files, not 
   poet's career ends at about twenty; Africa as an epilogue or end-game return. Verlaine: married
   to Mathilde Mauté, living with her parents on rue Nicolet, their son Georges born October 1871.
 - **New playable lives:** Simone de Beauvoir, Jean-Paul Sartre, Salvador Dalí, Pablo Picasso,
-  then more artists of 1872–1971, each with documented major events as story beats.
+  then more artists of 1872–1971, each with documented major events as story beats and their
+  own history cards (the occupation and liberation for Beauvoir and Sartre, Guernica in 1937 for
+  Picasso, and so on).
+- **History inside the eras, not only after:** more mid-story cards tied to plot steps, so the
+  wider world presses in while you play (the 1873 crash, the Dreyfus affair, May 1968).
 - **Countryside scenes:** Monet's Argenteuil and Giverny, rural France.
 - **Bob Dylan, post-game unlock:** a folk-singer life built only from his documented public
   career (e.g. his 1966 Paris Olympia concert). He is a living person, so no invented private life.
