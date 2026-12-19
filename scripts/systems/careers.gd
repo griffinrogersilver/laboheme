@@ -237,7 +237,7 @@ static func perform(a: Dictionary) -> void:
 		"run_stall":
 			var units := mini(Game.stock, 3 + Game.skill_level("commerce"))
 			Game.stock -= units
-			var unit_price := 3.2 * Economy.price_mult() * (1.0 + Game.skill_level("commerce") * 0.12 + Game.career_rank * 0.06)
+			var unit_price := Economy.INCOME_SCALE * 3.2 * Economy.price_mult() * (1.0 + Game.skill_level("commerce") * 0.12 + Game.career_rank * 0.06)
 			Game.advance_time(minutes)
 			minutes = 0
 			Game.add_money(units * unit_price, "from %d sales at your stall" % units)
@@ -279,7 +279,7 @@ static func perform(a: Dictionary) -> void:
 				total += float(q)
 			var avg := total / maxi(1, Game.chapters.size())
 			Game.chapters.clear()
-			var w := Economy.create_work("manuscript", "prose", 230.0, avg - 40.0)
+			var w := Economy.create_work("manuscript", "prose", 150.0, avg - 40.0)
 			Game.bump("novel")
 			message = "You write THE END on “%s”. It is %s." % [w["title"], Economy.quality_word(w["quality"])]
 
@@ -299,7 +299,7 @@ static func perform(a: Dictionary) -> void:
 
 	if a.has("earn"):
 		var e: Dictionary = a["earn"]
-		var amt := (float(e.get("base", 0.0)) + float(e.get("per_level", 0.0)) * Game.skill_level(e.get("skill", "charm"))) \
+		var amt := Economy.INCOME_SCALE * (float(e.get("base", 0.0)) + float(e.get("per_level", 0.0)) * Game.skill_level(e.get("skill", "charm"))) \
 			* Economy.price_mult() * (0.7 + Needs.mood() / 300.0) * randf_range(0.8, 1.2)
 		if is_evolved():
 			amt *= float(Data.career(Game.career_id).get("evolves", {}).get("earn_mult", 1.0))

@@ -1,0 +1,290 @@
+#!/usr/bin/env python3
+"""30-day balance simulation for every career, using the game's own JSON data.
+
+A simple bot lives each life: wakes at 07:00, eats when hungry, restores inspiration when it
+runs low, alternates making work and earning/selling, sleeps at home, pays weekly rent.
+The formulas mirror scripts/systems/*.gd (needs, quality, value, earn, XP curve).
+
+Usage: python3 tools/balance_sim.py [era] [days] [runs]
+Prints money, career rank, main-skill level and evictions per career, averaged over runs.
+Targets (docs/DEVLOG.md): every career solvent with rent paid, rank 3–6 by day 30, and no
+career earning more than ~3x another.
+"""
+import json, os, random, statistics, sys
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+J = lambda p: json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
+ERAS = {e["id"]: e for e in J("eras.json")}
+LOCS = {l["id"]: l for l in J("locations.json")}
+CAREERS = {c: J(f"careers/{c}.json") for c in J("manifest.json")["careers"]}
+
+AWAKE = {"hunger": -5.0, "energy": -4.5, "social": -2.5, "inspiration": -1.5}
+SLEEP = {"hunger": -2.0, "energy": 12.0, "social": -0.5, "inspiration": 0.5}
+HOME_RENT = [0.0, 1.0, 1.9, 3.4]
+HOME_SLEEP = [0.55, 0.85, 1.0, 1.15]
+INCOME_SCALE = float(os.environ.get("INCOME_SCALE", "0.3"))  # mirrors Economy.INCOME_SCALE
+
+
+def xp_for(level):
+    return 0 if level <= 1 else round(110 * (level - 1) ** 1.6)
+
+
+def level(xp):
+    l = 1
+    while l < 10 and xp >= xp_for(l + 1):
+        l += 1
+    return l
+
+
+class Life:
+    def __init__(self, career, era, rng):
+        self.c = CAREERS[career]
+        self.cid = career
+        self.era = ERAS[era]
+        self.pm = self.era.get("price_mult", 1.0)
+        self.rng = rng
+        self.money = self.c.get("start_money", 40) * self.pm
+        self.needs = dict(hunger=80, energy=85, social=60, inspiration=55, health=90)
+        self.skills = {s: 0 for s in ["painting", "poetry", "music", "prose", "commerce", "charm"]}
+        self.skills[self.c["skill"]] = xp_for(2)
+        self.rank, self.cxp, self.rep = 1, 0, 0.0
+        self.works, self.collection, self.stock, self.chapters = [], [], 0, []
+        self.minute, self.day, self.evictions, self.home, self.arrears = 9 * 60, 1, 0, 1, 0
+        self.earned = 0.0
+
+    # --- core mechanics --------------------------------------------------------------
+    def need(self, k, d):
+        self.needs[k] = max(0.0, min(100.0, self.needs[k] + d))
+
+    def mood(self):
+        return sum(self.needs.values()) / 5
+
+    def work_mult(self):
+        m = 0.6 + self.mood() / 250
+        return m * 0.6 if self.needs["inspiration"] < 15 else m
+
+    def advance(self, minutes, sleeping=False, q=1.0):
+        while minutes > 0:
+            step = min(30, minutes)
+            minutes -= step
+            h = step / 60
+            for k, r in (SLEEP if sleeping else AWAKE).items():
+                self.need(k, r * h * (q if (sleeping and k == "energy") else 1))
+            hh = 0.6 - (4 if self.needs["hunger"] < 15 else 0) - (2 if self.needs["energy"] < 10 else 0)
+            self.need("health", hh * h)
+            self.minute += step
+            if self.minute >= 1440:
+                self.minute -= 1440
+                self.new_day()
+
+    def new_day(self):
+        self.day += 1
+        inc = self.c.get("daily_income", 0) * self.rank
+        self.money += inc * self.pm
+        eye = 0.004 + level(self.skills["commerce"]) * 0.0015 + (0.004 if self.cid == "patron" else 0)
+        for w in self.collection:
+            w["value"] *= 1 + eye + self.rng.uniform(-0.004, 0.006)
+        self.rep = max(0, self.rep - 0.15)
+        if self.day % 7 == 1 and self.home > 0:
+            rent = self.era["rent"] * HOME_RENT[self.home]
+            if self.money >= rent:
+                self.money -= rent
+                self.arrears = 0
+            else:
+                self.arrears += 1
+                if self.arrears >= 2:
+                    self.home, self.arrears = 0, 0
+                    self.evictions += 1
+
+    def add_cxp(self, n):
+        self.cxp += n
+        ranks = self.c["ranks"]
+        while self.rank < len(ranks) and self.cxp >= ranks[self.rank]["xp"]:
+            self.rank += 1
+            self.rep = min(100, self.rep + 2)
+
+    def evolved(self):
+        ev = self.c.get("evolves")
+        return bool(ev) and (self.rank >= ev.get("rank", 99) or self.era["id"] in ev.get("eras", []))
+
+    def create(self, p):
+        lvl = level(self.skills[p.get("skill", "painting")])
+        bonus = p.get("bonus", 0) + p.get("era_bonus", {}).get(self.era["id"], 0)
+        q = (12 + lvl * 7.5 + self.rank * 1.5 + bonus) * self.work_mult() + self.rng.uniform(-8, 8)
+        q = max(1, min(100, q))
+        v = INCOME_SCALE * p.get("base_value", 30) * (q / 50) * (1 + (self.rank - 1) * 0.18) * self.pm * (1 + self.rep / 150)
+        self.works.append({"type": p["type"], "q": q, "value": v})
+
+    def sell_best(self, loc):
+        buys = LOCS[loc].get("buys", {})
+        sold = 0
+        for w in list(self.works):
+            if w["type"] in buys:
+                price = w["value"] * buys[w["type"]] * (1 + level(self.skills["charm"]) * 0.03 + level(self.skills["commerce"]) * 0.03)
+                self.money += price
+                self.earned += price
+                self.rep = min(100, self.rep + 0.5 + w["q"] / 40)
+                self.works.remove(w)
+                sold += 1
+                self.advance(20)
+        return sold
+
+    def can(self, a):
+        req = a.get("requires", {})
+        cost = a.get("cost", 0) * self.pm
+        if cost > self.money:
+            return False
+        if req.get("rank", 0) > self.rank:
+            return False
+        if "stock" in req and self.stock < req["stock"]:
+            return False
+        if "chapters" in req and len(self.chapters) < req["chapters"]:
+            return False
+        if "chapters_below" in req and len(self.chapters) >= req["chapters_below"]:
+            return False
+        for s, l in req.get("skill", {}).items():
+            if level(self.skills[s]) < l:
+                return False
+        if a.get("produce") and self.needs["energy"] < 8:
+            return False
+        return True
+
+    def do(self, a):
+        cost = a.get("cost", 0) * self.pm
+        self.money -= cost
+        sp = a.get("special", "")
+        mins = a.get("minutes", 0)
+        if sp == "buy_stock":
+            self.stock += 10
+        elif sp == "run_stall":
+            units = min(self.stock, 3 + level(self.skills["commerce"]))
+            self.stock -= units
+            amt = INCOME_SCALE * units * 3.2 * self.pm * (1 + level(self.skills["commerce"]) * 0.12 + self.rank * 0.06)
+            self.money += amt
+            self.earned += amt
+        elif sp in ("buy_cheap_art", "commission"):
+            mult = self.rng.uniform(0.6, 2.0) * (1 + level(self.skills["commerce"]) * 0.1) if sp == "buy_cheap_art" \
+                else self.rng.uniform(0.9, 1.7) * (1 + self.rank * 0.06)
+            self.collection.append({"value": cost * mult, "bought": cost})
+        elif sp == "write_chapter":
+            self.chapters.append(1)
+        elif sp == "finish_novel":
+            self.chapters = []
+            self.create({"type": "manuscript", "skill": "prose", "base_value": 150})
+        self.advance(mins)
+        for k, d in a.get("needs", {}).items():
+            self.need(k, d)
+        if a.get("produce"):
+            self.create(a["produce"])
+        if a.get("earn"):
+            e = a["earn"]
+            amt = INCOME_SCALE * (e.get("base", 0) + e.get("per_level", 0) * level(self.skills[e.get("skill", "charm")])) \
+                * self.pm * (0.7 + self.mood() / 300) * self.rng.uniform(0.8, 1.2)
+            if self.evolved():
+                amt *= self.c.get("evolves", {}).get("earn_mult", 1.0)
+            amt *= 1 + (self.rank - 1) * 0.12
+            self.money += amt
+            self.earned += amt
+        for s, x in a.get("xp", {}).items():
+            self.skills[s] += x
+        if a.get("career_xp"):
+            self.add_cxp(a["career_xp"])
+        self.rep = max(0, min(100, self.rep + a.get("rep", 0)))
+
+    # --- the bot ----------------------------------------------------------------------
+    def generic(self, loc, aid):
+        return next(a for a in LOCS[loc]["actions"] if a["id"] == aid)
+
+    def best_career_action(self):
+        acts = [a for a in self.c["actions"] if self.can(a)]
+        # A sensible patron spends only from a comfortable balance.
+        if self.cid == "patron":
+            reserve = 150 * self.pm
+            acts = [a for a in acts if a.get("cost", 0) == 0 or self.money - a["cost"] * self.pm > reserve]
+        if not acts:
+            return None
+        # Writers finish novels first; vendors restock when empty; everyone prefers
+        # creating when inspired and earning otherwise.
+        for a in acts:
+            if a.get("special") == "finish_novel":
+                return a
+        if self.cid == "vendor" and self.stock == 0:
+            for a in acts:
+                if a.get("special") == "buy_stock":
+                    return a
+        inspired = self.needs["inspiration"] >= 30
+        makers = [a for a in acts if a.get("produce") or a.get("special") in ("write_chapter",)]
+        earners = [a for a in acts if a.get("earn") or a.get("special") in ("run_stall", "host_salon")]
+        pool = makers if (inspired and makers) else (earners or acts)
+        return max(pool, key=lambda a: a.get("career_xp", 0) + (a.get("earn", {}).get("base", 0)))
+
+    def live_day(self):
+        while 7 * 60 <= self.minute < 23 * 60:
+            if self.needs["hunger"] < 45:
+                a = self.generic("market", "street_food")
+                if self.money >= a["cost"] * self.pm:
+                    self.do(a)
+                    continue
+                self.do(self.generic("market", "haul"))
+                continue
+            if self.needs["inspiration"] < 25:
+                self.do(self.generic("quay", "river"))
+                continue
+            if self.needs["social"] < 25:
+                self.do(self.generic("cafe", "regulars"))
+                continue
+            if self.needs["energy"] < 20:
+                break
+            if self.works and self.rng.random() < 0.5:
+                for loc in ("gallery", "bookshop", "cabaret", "cafe", "market"):
+                    if self.sell_best(loc):
+                        break
+                else:
+                    pass
+            if self.cid in ("vendor", "patron") and self.collection and self.rng.random() < 0.1:
+                c = max(self.collection, key=lambda c: c["value"] / c["bought"])
+                if c["value"] > c["bought"] * 1.2:
+                    self.collection.remove(c)
+                    self.money += c["value"]
+                    self.earned += c["value"]
+            a = self.best_career_action()
+            if a is None:
+                self.do(self.generic("market", "haul"))
+            else:
+                self.do(a)
+        # sleep until 07:00
+        mins = (7 * 60 - self.minute) % 1440 or 60
+        self.advance(mins, sleeping=True, q=HOME_SLEEP[self.home])
+        if self.home == 0 and self.money > 40 * self.pm + self.era["rent"] * 2:
+            self.money -= 40 * self.pm
+            self.home = 1
+
+
+def simulate(career, era, days, seed):
+    life = Life(career, era, random.Random(seed))
+    while life.day <= days:
+        life.live_day()
+    return life
+
+
+def main():
+    era = sys.argv[1] if len(sys.argv) > 1 else "1874"
+    days = int(sys.argv[2]) if len(sys.argv) > 2 else 30
+    runs = int(sys.argv[3]) if len(sys.argv) > 3 else 20
+    print(f"era {era}, {days} days, {runs} runs (₣ shown in era prices; rent {ERAS[era]['rent']}/week)")
+    print(f"{'career':8} {'money':>9} {'earned/day':>10} {'rank':>5} {'skill':>5} {'evicted':>7}")
+    rows = {}
+    for cid in CAREERS:
+        lives = [simulate(cid, era, days, s) for s in range(runs)]
+        m = statistics.mean(l.money + sum(c['value'] for c in l.collection) for l in lives)
+        e = statistics.mean(l.earned for l in lives) / days
+        r = statistics.mean(l.rank for l in lives)
+        sk = statistics.mean(level(l.skills[l.c['skill']]) for l in lives)
+        ev = statistics.mean(l.evictions for l in lives)
+        rows[cid] = (m, e, r, sk, ev)
+        print(f"{cid:8} {m:9.0f} {e:10.1f} {r:5.1f} {sk:5.1f} {ev:7.2f}")
+    return rows
+
+
+if __name__ == "__main__":
+    main()

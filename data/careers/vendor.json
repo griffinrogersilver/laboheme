@@ -12,47 +12,47 @@
   },
   {
    "title": "Porter-trader",
-   "xp": 60,
+   "xp": 150,
    "text": "The porters of Les Halles let you trade alongside them."
   },
   {
    "title": "Stallholder",
-   "xp": 150,
+   "xp": 400,
    "text": "You have a stall with your name painted on it."
   },
   {
    "title": "Bouquiniste",
-   "xp": 280,
+   "xp": 800,
    "text": "You hold a licence for a green box on the quays."
   },
   {
    "title": "Shopkeeper",
-   "xp": 450,
+   "xp": 1400,
    "text": "A real shop, with a bell over the door."
   },
   {
    "title": "Merchant",
-   "xp": 680,
+   "xp": 2200,
    "text": "You trade by the wagon-load."
   },
   {
    "title": "Art dealer",
-   "xp": 960,
+   "xp": 3300,
    "text": "Painters court you, critics fear you."
   },
   {
    "title": "Gallery owner",
-   "xp": 1300,
+   "xp": 4700,
    "text": "Your gallery sets the season's taste."
   },
   {
    "title": "Tastemaker",
-   "xp": 1700,
+   "xp": 6400,
    "text": "What you hang today, museums buy tomorrow."
   },
   {
    "title": "Legendary dealer",
-   "xp": 2200,
+   "xp": 8500,
    "text": "Historians will write about your eye."
   }
  ],
