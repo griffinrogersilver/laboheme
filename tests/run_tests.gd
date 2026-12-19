@@ -13,6 +13,7 @@ const WorldScript = preload("res://scripts/world/world.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
 const Relationships = preload("res://scripts/systems/relationships.gd")
 const Memoirs = preload("res://scripts/systems/memoirs.gd")
+const Exhibitions = preload("res://scripts/systems/exhibitions.gd")
 
 var passed := 0
 var failed := 0
@@ -43,6 +44,7 @@ func _ready() -> void:
 	test_story_choices()
 	test_settings_and_input()
 	test_memoirs()
+	test_exhibitions()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -657,5 +659,73 @@ func test_memoirs() -> void:
 		Plots.cond_met(m["when"])
 	check(Plots.cond_met({"type": "all", "of": []}), "an empty 'all' is true")
 	check(not Plots.cond_met({"type": "any", "of": []}), "an empty 'any' is false")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 37: juried exhibitions — submission window, jury verdicts, medals, refusals, saving.
+func test_exhibitions() -> void:
+	for era in Data.era_order:
+		Game.era_id = era
+		check(not Exhibitions.in_era().is_empty(), "%s has an exhibition" % era)
+	Game.new_game("custom", {"name": "Exhibitor", "career": "painter", "era": "1872"})
+	Game.money = 500.0
+	var salon := Exhibitions.find("salon_1872")
+	Game.day = Exhibitions.next_judge_day(salon) - 2
+	check(Exhibitions.window_open(salon), "submissions open two days before judging")
+	var act := {}
+	for a in Careers.actions_at("gallery"):
+		if a["id"] == "enter_salon_1872":
+			act = a
+	check(not act.is_empty(), "the gallery offers the Salon while submissions are open")
+	check(Careers.action_blocker(act).begins_with("Needs an unsold"), "you need a painting to submit")
+	Economy.create_work("painting", "painting", 40.0)
+	Game.works[-1]["quality"] = 95
+	Economy.create_work("painting", "painting", 40.0)
+	Game.works[-1]["quality"] = 20
+	check(Careers.action_blocker(act) == "", "a painting makes you eligible")
+	Game.do_action(act)
+	check(Game.exhibitions.has("salon_1872"), "the entry is recorded")
+	check(Game.works.size() == 1 and int(Game.works[0]["quality"]) == 20, "your best painting goes to the jury")
+	check(Careers.action_blocker(act) == "Already submitted", "one entry per show")
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(Game.exhibitions.has("salon_1872"), "a pending entry survives save and load")
+	Game.reputation = 50.0
+	var rep_before := Game.reputation
+	Game.day = int(Game.exhibitions["salon_1872"]["judge_day"])
+	Exhibitions.judge_day()
+	check(Game.exhibitions.is_empty(), "the jury sits on judging day")
+	check(Game.count("exhibit_accepted") == 1, "a fine painting is accepted")
+	check(Game.count("exhibit_medal") == 1, "an outstanding one wins a medal")
+	check(Game.reputation > rep_before, "acceptance brings fame")
+	# A weak painting is refused and comes back.
+	Game.reputation = 0.0
+	Game.day = Exhibitions.next_judge_day(salon) - 1
+	Game.works.clear()
+	Economy.create_work("painting", "painting", 40.0)
+	Game.works[-1]["quality"] = 1
+	Exhibitions.enter("salon_1872")
+	Game.day += 1
+	Exhibitions.judge_day()
+	check(Game.count("exhibit_refused") == 1, "a weak painting is refused")
+	check(Game.works.size() == 1, "a refused work is returned")
+	Game.check_progress()
+	check(Game.memoirs.has("hung") and Game.memoirs.has("medal") and Game.memoirs.has("refused"), "exhibitions write memoirs")
+	# The Indépendants have no jury: everything hangs.
+	Game.era_id = "1887"
+	var ind := Exhibitions.find("independants_1887")
+	Game.day = Exhibitions.next_judge_day(ind) - 1
+	Game.works[0]["quality"] = 1
+	Exhibitions.enter("independants_1887")
+	Game.day += 1
+	Exhibitions.judge_day()
+	check(Game.count("exhibit_accepted") == 2, "the Indépendants hang everything")
+	check(Game.count("exhibit_medal") == 1, "and give no medals")
+	Game.era_id = "1872"
+	Game.day = Exhibitions.next_judge_day(salon)
+	check(not Exhibitions.window_open(salon) or Exhibitions.next_judge_day(salon) - Game.day <= Exhibitions.WINDOW, "the window follows the cycle")
+	check(not Exhibitions.journal_lines().is_empty(), "the journal lists this era's shows")
 	Game.ui_lock = 0
 	Game.running = false
