@@ -17,6 +17,7 @@ once you befriend him. The game also has its own non-historical main plot, **The
 | ![Character select](docs/screenshots/02_characters.png) | ![Story card](docs/screenshots/04_story_card.png) |
 | ![Café menu](docs/screenshots/06_cafe_menu.png) | ![Journal](docs/screenshots/09_journal_stories.png) |
 | ![1925](docs/screenshots/10_era_1925.png) | ![The clock](docs/screenshots/14_era_clock.png) |
+| ![Furnished garret](docs/screenshots/15_home_furniture.png) | |
 
 ---
 
@@ -37,7 +38,7 @@ Godot copies found on this machine: `C:\Tools\godot\godot.exe` (used by the laun
 ### Controls
 
 `WASD`/arrows move · `E`/`Space` enter a door or talk · `J`/`Tab` journal · `1` `2` `3` game speed ·
-`P` pause · `F5` save · `F9` load · `Esc` close a menu.
+`P` pause · `M` mute · `F5` save · `F9` load · `Esc` close a menu.
 
 ---
 
@@ -50,8 +51,10 @@ Godot copies found on this machine: `C:\Tools\godot\godot.exe` (used by the laun
   your health and you wake up in the Hôtel-Dieu, two days and a quarter of your money later.
 - **Lodging:** weekly rent; miss it twice and the concierge evicts you (sleep on a park bench).
   Upgrade from garret → two-room flat → studio apartment for better sleep and higher rent.
-- **People:** 36 NPCs (27 historical) wander near their haunts. Talking builds friendship
+- **People:** 36 NPCs (27 historical) follow daily routines: they walk between the market, cafés, salons and cabarets, and sleep at night. The journal shows where everyone is right now. Talking builds friendship
   (stranger → acquaintance → friend → close friend → kindred spirit).
+- **Home furniture:** feather bed, easel, writing desk, piano, bookshelves and stove, each with a real effect. A garret holds 2, a flat 4, a studio apartment 6.
+- **Procedural sound:** a theme composed per era (musette waltz, piano, music hall, swing jazz, folk guitar), city ambience and sound effects. `M` mutes.
 - **22 random daily events**, many tied to an era (scars of the Commune, Japanese prints at
   Bing's, jazz until dawn, the demolition of Les Halles).
 
@@ -66,7 +69,7 @@ Godot copies found on this machine: `C:\Tools\godot\godot.exe` (used by the laun
 | **Patron of the Arts** | daily allowance; collection appreciates | host salons, commission portraits, fund artists |
 
 Six skills (painting, poetry, music, prose, commerce, charm) level 1–10 on a curve:
-L2 = 30 XP … L10 = 1003 XP. Reputation (0–100) raises prices and opens doors.
+L2 = 110 XP … L10 = 3700 XP. Balance is tuned with a 30-day simulation of every career (`tools/balance_sim.py`, results in [`docs/BALANCE.md`](docs/BALANCE.md)). Reputation (0–100) raises prices and opens doors.
 
 ### Five eras
 | Era | Feel | Example places |
@@ -108,7 +111,7 @@ scripts/systems/         time, needs, economy, leveling, careers, plots, random 
 scripts/world/           world map, player, NPCs
 scripts/ui/              HUD, action menu, dialogue, story cards, journal, era clock, title screen
 data/                    ALL content as JSON: eras, locations, careers/, characters, npcs, events, plots/
-tests/                   run_tests.gd (293 checks), visual_smoke.gd, validate_data.py
+tests/                   run_tests.gd (1422 checks), visual_smoke.gd, validate_data.py
 tools/                   Windows launchers, GitHub publisher, checkpoint re-creator
 docs/                    PLAN.md (day-by-day plan), DEVLOG.md (decisions & compromises), screenshots
 ```
