@@ -199,3 +199,12 @@ never played for spectacle. Dialogue is invented and clearly game fiction.
 | 53 | Balance simulator models apprentices and opening-day stalls (no retune needed) | 1 | `balance/sim-v17` |
 | 54 | Background testing (editor plugin + script); Past lives filters | 3 | `feature/test-trigger`, `feature/lives-filter` |
 | 55 | Tests on the target machine, report 51–55, release v1.7 | 3 | `docs` |
+
+## v1.8 schedule (days 56–60)
+
+| Day | Work | Est. hours | Branch |
+|---|---|---|---|
+| **56** | Rivals enter the same exhibitions; only one medal — **CHECKPOINT 14** | 2 | `feature/rival-entries` |
+| 57 | Patrons host a vernissage for an artist they fund | 2 | `feature/vernissage` |
+| 58–59 | Open | — | — |
+| 60 | Tests on the target machine (in the background), report 56–60, release v1.8 — **CHECKPOINT 15** | 3 | `docs` |
