@@ -8,7 +8,7 @@
   "############.############.############.ggggggggg",
   "############.############.############.ggggTgggg",
   "###0###a1a##.###2####3###.###4###a5a##.ggggggggg",
-  "..L.....Lsss..L.....L.....L.....L......gggbggggg",
+  "..L.....LsCs..L.....L.....L.....L......gggbggggg",
   "....................................s..gTggggggg",
   ".......................................gggggggTg",
   "rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.ggggPgggg",
@@ -16,17 +16,17 @@
   "############.############.############.ggggggggg",
   "############.############.############.gggTggggg",
   "###a6a######.####a7a#####.####a8a#####.ggggggggg",
-  "......ss......ss...sss..........sss....gggggggTg",
+  "......ss......Vs...sss..........sss....gggggggTg",
   ".......................................gTggggggg",
   "..L.....L.....L.....L.....L.....L......ggggggggg",
-  "qqqqqqqqqqQqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "qqqqqqqqqqQqqqqqqqqqqqqqqqqqqqEqqqqqqqqqqqqqqqqq",
   "wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
-  "wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwww=R==wwwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
   "qqkkqqqqkkqqqqkkqqqqqqqqqqqqkkqqqqkkqqqqkkqqqqqq",
-  "qqqqqqtqqqqqtqqqqqqqqqqqqqqqqqqqtqqqqqtqqqqqtqqq"
+  "qqqqqqtqqKqqtqqqqqqqqqqqqqqqqqqqtqqqqqtqqqqqtqqq"
  ],
  "legend": {
   ".": {
@@ -99,7 +99,12 @@
   "7": "cabaret",
   "8": "horloge",
   "P": "park",
-  "Q": "quay"
+  "Q": "quay",
+  "E": "easel",
+  "K": "bookstalls",
+  "C": "terrace",
+  "R": "bridge",
+  "V": "flowers"
  },
  "slot_tiles": {
   "P": {
@@ -109,6 +114,25 @@
   "Q": {
    "tile": "quay",
    "vary": "checker2"
+  },
+  "E": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "K": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "C": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "R": {
+   "tile": "floor"
+  },
+  "V": {
+   "tile": "street",
+   "vary": "street3"
   }
  },
  "solid_slots": [
@@ -120,7 +144,10 @@
   "5",
   "6",
   "7",
-  "8"
+  "8",
+  "E",
+  "C",
+  "V"
  ],
  "buildings_note": "Whole painted façades over the wall/roof tiles (scripts/art/facades.gd). x,y,w,h in tiles; door = tile offset from x of the door on the bottom row; shop = sign (see facades.gd SHOPS). Collision still comes from the map.",
  "buildings": [
@@ -348,6 +375,11 @@
    "kind": "morris_column",
    "x": 36,
    "y": 5
+  },
+  {
+   "kind": "easel",
+   "x": 30,
+   "y": 15
   }
  ],
  "garlands_note": "Fairy-light strings (scripts/world/fairy_lights.gd), tile units; sag in tiles.",

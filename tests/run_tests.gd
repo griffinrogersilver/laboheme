@@ -1633,6 +1633,19 @@ func test_scene_data() -> void:
 	var dusk: Color = DL.sky(19 * 60)
 	check(dusk.r > dusk.b, "golden hour on the quai is warm")
 	check(DL.sky(24 * 60 + 30).is_equal_approx(DL.sky(30)), "the light curve wraps at midnight")
+	# day 99: outdoor spots
+	for loc in ["easel", "bookstalls", "terrace", "bridge", "flowers"]:
+		check(spots.has(loc) and Data.is_outdoor(loc), "%s is an outdoor spot on the Seine" % loc)
+	var plein: Dictionary = {}
+	for a in Data.locations["easel"]["actions"]:
+		if a["id"] == "plein_air":
+			plein = a
+	var pfx: Array = load("res://scripts/ui/effects.gd").of(plein)
+	check(pfx[0]["key"] == "energy" and pfx[0]["delta"] < 0 and pfx[1]["key"] == "inspiration" and pfx[1]["delta"] > 0, "the easel tires you and feeds creativity")
+	var was_weather: String = Game.weather
+	Game.weather = "rain"
+	check(Weather.blocks(plein) != "", "no painting by the river in the rain")
+	Game.weather = was_weather
 	check(DL.lamps(23 * 60) == 1.0 and DL.lamps(13 * 60) == 0.0, "lamps burn at night, not at noon")
 	check(DL.lamps(19 * 60) > 0.0 and DL.lamps(19 * 60) < 1.0, "lamps fade up at dusk")
 	var NL = load("res://scripts/world/night_lights.gd").new()

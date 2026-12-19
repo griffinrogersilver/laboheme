@@ -154,6 +154,11 @@ func npcs_in_era(era_id: String) -> Array:
 
 
 ## Location display name for an era, e.g. "cafe" in 1872 → "Café du Rat Mort".
+## Open-air places (v3): you use them standing beside them, and rain can stop work there.
+func is_outdoor(loc_id: String) -> bool:
+	return bool(locations.get(loc_id, {}).get("outdoor", false))
+
+
 func location_name(loc_id: String, era_id: String) -> String:
 	var e := era(era_id)
 	var names: Dictionary = e.get("location_names", {})

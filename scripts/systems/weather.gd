@@ -4,7 +4,6 @@ extends RefCounted
 ## hour by hour, can stop outdoor work, and drives the on-screen rain, snow and fog.
 
 const SEASONS := ["Spring", "Summer", "Autumn", "Winter"]
-const OUTDOOR := ["park", "quay"]
 
 
 static func season() -> String:
@@ -72,10 +71,12 @@ static func outdoor_blocked() -> bool:
 static func blocks(a: Dictionary) -> String:
 	if not outdoor_blocked():
 		return ""
+	if a.get("weather", "") == "dry":
+		return "Not in this weather (%s)" % current().get("name", "")
 	if not (a.has("produce") or a.has("earn")):
 		return ""
 	var at: String = a.get("location", "")
-	if OUTDOOR.has(at):
+	if Data.is_outdoor(at):
 		return "Too wet or cold to work outdoors (%s)" % current().get("name", "")
 	return ""
 
