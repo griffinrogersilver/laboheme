@@ -83,3 +83,12 @@ Findings and changes:
 - After: a painter is accepted 40–57% of the time over 70 days (1872: 1.9 of 5 entries; 1874:
   5.7 of 10; 1925: 2.5 of 5). The official Salon remains a mid-game goal, as it was historically.
 - Commissions add about 2 (painter) to 8 (poet) deliveries a month. Evictions stay at 0–3% in every era.
+
+## Day 53 — apprentices and opening-day stalls in the simulator
+
+The simulator's bot now takes an apprentice at rank 7 (a lesson every other morning) and, as a
+vendor, works each show's opening day. Over 60 days (30 lives per career): no evictions in any
+career in 1874 or 1925. Income grows as expected: 1874 painter 35 ₣/day (writer 51), and 1925
+painter 77 ₣/day (writer 117). Poets win the most medals (about 1.4–2 per 60 days); painters
+about 0.2–0.9. Vendors' opening stalls add a few days of good takings each season without
+outrunning the creative careers. No changes to game numbers were needed.

@@ -60,6 +60,7 @@ def _rival_types():
 RIVAL_TYPES = _rival_types()
 COMMISSIONS = J("commissions.json")
 EXHIBITIONS = J("exhibitions.json")
+APPRENTICES = J("apprentices.json")
 
 
 class Life:
@@ -80,6 +81,8 @@ class Life:
         self.market = {}  # day-32 demand per work type (1.0 = normal)
         self.commissions, self.entries = [], {}   # day 38 / day 37
         self.comms_done = self.medals = self.accepted = self.refused = 0
+        self.apprentice = None       # day 44: lessons given, last lesson day
+        self.graduates = self.openings = 0
         self.wtype = next((a["produce"]["type"] for a in self.c["actions"] if a.get("produce")), None)
 
     # --- core mechanics --------------------------------------------------------------
@@ -117,6 +120,7 @@ class Life:
         self.rep = max(0, self.rep - 0.15)
         self.exhibitions_day()
         self.commissions_day()
+        self.apprentice_day()
         # Day-32 market: recovery toward 1.0, rivals selling their own work.
         for t in list(self.market):
             self.market[t] += (1.0 - self.market[t]) * MARKET_RECOVERY
@@ -174,6 +178,44 @@ class Life:
                         d += 1
                     self.entries[e["id"]] = {"w": w, "day": d}
 
+    # --- day 44: apprentices (mirrors scripts/systems/apprentice.gd) -------------------
+    # A sensible player takes one at rank 7 and gives a lesson every other morning.
+    def apprentice_day(self):
+        cfg = APPRENTICES
+        if self.apprentice is None:
+            if self.rank >= cfg["min_rank"] and self.home > 0:
+                self.apprentice = {"lessons": 0, "last": self.day}
+            return
+        if self.day % 2 == 0:
+            self.apprentice["lessons"] += 1
+            self.apprentice["last"] = self.day
+            self.skills[self.c["skill"]] += 10
+            self.advance(120)
+            if self.apprentice["lessons"] >= cfg["lessons_to_graduate"]:
+                self.rep = min(100, self.rep + 5)
+                self.graduates += 1
+                self.apprentice = None
+                return
+        self.money += cfg["tuition"] * self.pm
+        self.earned += cfg["tuition"] * self.pm
+        self.rep = min(100, self.rep + 0.3)
+
+    # --- day 52: vendors' opening-day stalls (mirrors Exhibitions.opening_stall) -------
+    def opening_day(self):
+        if self.cid != "vendor" or self.stock <= 0:
+            return
+        for e in EXHIBITIONS:
+            if e["era"] == self.era["id"] and self.day % e["every"] == e["judge"] % e["every"]:
+                com = level(self.skills["commerce"])
+                units = min(self.stock, 6 + com * 2)
+                price = INCOME_SCALE * 3.2 * self.pm * (1 + com * 0.12 + self.rank * 0.06) * 2
+                self.stock -= units
+                self.money += units * price
+                self.earned += units * price
+                self.rep = min(100, self.rep + 1)
+                self.openings += 1
+                self.advance(180)
+
     # --- day 38: commissions (mirrors scripts/systems/commissions.gd) -----------------
     def commissions_day(self):
         for c in list(self.commissions):
@@ -185,6 +227,11 @@ class Life:
             fee = COMMISSIONS["base_fee"][self.wtype] * self.pm * (0.6 + min_q / 50)
             lo, hi = COMMISSIONS["days_to_deliver"]
             self.commissions.append({"min_q": min_q, "fee": fee, "due": self.day + self.rng.randint(lo, hi)})
+
+    def opening_day_once(self):
+        if getattr(self, "_opened", -1) != self.day:
+            self._opened = self.day
+            self.opening_day()
 
     def deliver_commissions(self):
         for c in list(self.commissions):
@@ -358,6 +405,8 @@ class Life:
             if self.needs["energy"] < 20:
                 break
             self.deliver_commissions()
+            if self.minute < 10 * 60:
+                self.opening_day_once()
             if self.works and self.rng.random() < 0.5:
                 for loc in ("gallery", "bookshop", "cabaret", "cafe", "market"):
                     if self.sell_best(loc):
