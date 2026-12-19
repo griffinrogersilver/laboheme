@@ -43,6 +43,7 @@ to GitHub from the build session.
 | `bohemian-paris-day-92.bundle` | checkpoint (day 92: v3 street detail: façades, quay, street props) |
 | `bohemian-paris-day-96.bundle` | checkpoint (day 96: v3 light and HUD: night light, fairy lights, time hub, stat hub) |
 | `bohemian-paris-day-100.bundle` | checkpoint (day 100: v3: effect icons, real history, outdoor spots, homes) |
+| `bohemian-paris-v3.0.0.bundle` | release v3.0.0 (day 101) |
 | `bohemian-paris-latest.bundle` | everything, including the GitHub upload and the 5-day progress reports |
 
 Restore:
