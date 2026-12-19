@@ -192,8 +192,24 @@ for p in plots.values():
         errors.append(f"plot {p['id']}: unknown character {who}")
     if not p.get("steps"):
         errors.append(f"plot {p['id']}: no steps")
+    ids = [s.get("id") for s in p.get("steps", [])]
+    if len(ids) != len(set(ids)):
+        errors.append(f"plot {p['id']}: duplicate step ids {ids}")
     for s in p.get("steps", []):
         where = f"plot {p['id']}/{s.get('id')}"
+        if "choices" in s:
+            if len(s["choices"]) < 2:
+                errors.append(f"{where}: a choice needs at least two options")
+            for c in s["choices"]:
+                for k in ("id", "label", "text"):
+                    if k not in c:
+                        errors.append(f"{where}: choice missing {k}")
+                for npc_id in c.get("rewards", {}).get("relationships", {}):
+                    if npc_id not in npcs:
+                        errors.append(f"{where}: choice rewards unknown npc {npc_id}")
+            want = f"chose:{p['id']}:{s['id']}"
+            if not any(c.get("flag") == want for c in s.get("conditions", [])):
+                errors.append(f"{where}: choice step must wait for flag {want}")
         for k in ("id", "title", "objective", "conditions"):
             if k not in s:
                 errors.append(f"{where}: missing {k}")
@@ -208,6 +224,13 @@ for cid in characters:
     if cid != "custom" and not any(p and p.get("character") == cid for p in plots.values()):
         errors.append(f"character {cid} has no plot")
 
+# Every test_* function in run_tests.gd must be called from _ready (days 27-34 were missed until day 35).
+import re
+_src = open(os.path.join(ROOT, "..", "tests", "run_tests.gd"), encoding="utf-8").read()
+_uncalled = sorted(set(re.findall(r"^func (test_\w+)\(", _src, re.M)) - set(re.findall(r"^\t(test_\w+)\(\)", _src, re.M)))
+for t in _uncalled:
+    errors.append(f"run_tests.gd: {t} is never called")
+
 if errors:
     print("DATA ERRORS:")
     for e in errors:
@@ -215,3 +238,4 @@ if errors:
     sys.exit(1)
 print(f"data OK: {len(eras)} eras, {len(careers)} careers, {len(characters)} characters, "
       f"{len(npcs)} npcs, {len(plots)} plots, {len(events)} events, {len(action_ids)} actions")
+

@@ -2,6 +2,7 @@ extends Node
 ## Root scene: builds the world, the player and every UI layer, and routes global input.
 
 const UiKit = preload("res://scripts/ui/ui_kit.gd")
+const Plots = preload("res://scripts/systems/plots.gd")
 const WorldScript = preload("res://scripts/world/world.gd")
 const PlayerScript = preload("res://scripts/world/player.gd")
 const HudScript = preload("res://scripts/ui/hud.gd")
@@ -12,6 +13,7 @@ const JournalScript = preload("res://scripts/ui/journal.gd")
 const EraMenuScript = preload("res://scripts/ui/era_menu.gd")
 const TitleScript = preload("res://scripts/ui/title_screen.gd")
 const WeatherFxScript = preload("res://scripts/world/weather_fx.gd")
+const SettingsScript = preload("res://scripts/ui/settings_menu.gd")
 
 var world
 var player
@@ -23,6 +25,7 @@ var story
 var journal
 var era_menu
 var title
+var settings
 
 
 func _ready() -> void:
@@ -52,6 +55,9 @@ func _ready() -> void:
 	ui_root.add_child(era_menu)
 	title = TitleScript.new()
 	ui_root.add_child(title)
+	settings = SettingsScript.new()
+	settings.large_text_changed.connect(_on_large_text)
+	ui_root.add_child(settings)
 	story = StoryScript.new()
 	ui_root.add_child(story)
 
@@ -119,6 +125,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		Game.load_game()
 	if Game.ui_lock > 0:
 		return
+	if event.is_action_pressed("ui_close") or event.is_action_pressed("settings"):
+		settings.open_menu()
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("journal"):
 		journal.open_journal()
 	elif event.is_action_pressed("speed_1"):
@@ -134,3 +144,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _set_speed(s: int) -> void:
 	Game.speed = s
 	hud.refresh()
+
+
+func _on_large_text(on: bool) -> void:
+	ui_root.theme.default_font_size = 11 if on else 9

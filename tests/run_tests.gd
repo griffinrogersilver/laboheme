@@ -34,6 +34,13 @@ func _ready() -> void:
 	test_audio()
 	test_balance()
 	test_furniture()
+	test_weather()
+	test_relationships()
+	test_custom_story()
+	test_engine_balance()
+	test_market()
+	test_story_choices()
+	test_settings_and_input()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -346,12 +353,14 @@ func test_weather() -> void:
 		Weather.roll_daily()
 		check(Data.weather["seasons"]["Winter"].has(Game.weather), "winter weather is a winter type (%s)" % Game.weather)
 	Game.day = 1
+	Game.money = 100.0  # fifty winter days of heating above emptied the purse
 	Game.weather = "rain"
 	var plein: Dictionary = {}
 	for a in Careers.actions_at("park"):
 		if a["id"] == "plein_air":
 			plein = a
-	check(Careers.action_blocker(plein).begins_with("Too wet"), "rain stops plein-air painting")
+	check(not plein.is_empty(), "plein air is offered in the park (career %s)" % Game.career_id)
+	check(Careers.action_blocker(plein).begins_with("Too wet"), "rain stops plein-air painting (got '%s', ₣%d)" % [Careers.action_blocker(plein), int(Game.money)])
 	var studio: Dictionary = {}
 	for a in Careers.actions_at("studio"):
 		if a["id"] == "paint_canvas":
@@ -458,7 +467,7 @@ func test_engine_balance() -> void:
 			_bot_day()
 		var label := "%s after 14 days: ₣%d, rank %d" % [career, int(Game.money), Game.career_rank]
 		print("  balance: " + label)
-		check(Game.count("evicted") == 0, label + " — never evicted")
+		check(Game.count("evicted") == 0, label + " — never evicted (evicted %d times, home %d, %d works unsold)" % [Game.count("evicted"), Game.home_level, Game.works.size()])
 		check(Game.career_rank >= 2, label + " — made progress")
 		check(Game.money < start_money + 2500.0, label + " — not absurdly rich")
 		check(Game.count("hospital") == 0, label + " — stayed healthy")
@@ -541,7 +550,7 @@ func test_market() -> void:
 	Game.new_game("custom", {"name": "Seller", "career": "painter", "era": "1874"})
 	var w1 := Economy.create_work("painting", "painting", 30.0)
 	var p1 := Economy.sell_price(w1, "gallery")
-	for i in 5:
+	for i in 8:
 		Economy.create_work("painting", "painting", 30.0)
 		Economy.sell_work(Game.works.size() - 1, "gallery")
 	check(Economy.demand("painting") < 0.8, "selling many paintings saturates the market")
@@ -556,3 +565,54 @@ func test_market() -> void:
 	check(Economy.demand("song") >= Economy.DEMAND_MIN, "demand never falls below the floor")
 	Game.ui_lock = 0
 	Game.running = false
+
+
+func test_story_choices() -> void:
+	Game.new_game("monet")
+	var steps: Array = Data.plots["monet"]["steps"]
+	# Walk to the choice step.
+	var guard := 0
+	while Plots.current_step("monet").get("id", "") != "offer" and guard < 10:
+		guard += 1
+		for c in Plots.current_step("monet").get("conditions", []):
+			_force(c)
+		Plots.check()
+	check(Plots.current_step("monet").get("id", "") == "offer", "Monet reaches Durand-Ruel's offer")
+	check(Plots.pending_choices().size() == 1, "the offer is a pending decision")
+	var money := Game.money
+	var outcome := Plots.choose("monet", "offer", "sell_cheap")
+	check(outcome.contains("twelve canvases"), "the choice tells its outcome")
+	check(Game.money > money, "selling cheap brings money")
+	check(Game.has_flag("monet:sell_cheap"), "the choice is remembered")
+	check(Plots.current_step("monet").get("id", "") == "debts", "the story moves on after choosing")
+	check(Plots.pending_choices().is_empty(), "no decision left pending")
+	# Every choice step in every story is well formed.
+	for pid in Data.plots:
+		for st in Data.plots[pid]["steps"]:
+			if st.has("choices"):
+				check(st["choices"].size() >= 2, "%s/%s offers a real choice" % [pid, st["id"]])
+	Game.ui_lock = 0
+	Game.running = false
+
+
+func test_settings_and_input() -> void:
+	for bus in ["Music", "SFX", "Ambience"]:
+		check(AudioServer.get_bus_index(bus) >= 0, "audio bus %s exists" % bus)
+	check(Audio.music_player.bus == "Music", "music plays on the Music bus")
+	var has_pad := false
+	for ev in InputMap.action_get_events("interact"):
+		if ev is InputEventJoypadButton:
+			has_pad = true
+	check(has_pad, "a gamepad button can interact")
+	check(InputMap.has_action("settings"), "Start opens settings")
+	var SettingsScript = load("res://scripts/ui/settings_menu.gd")
+	var sm = SettingsScript.new()
+	add_child(sm)
+	sm.set_value("Music", 0.5)
+	check(absf(db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Music"))) - 0.5) < 0.01, "the music slider sets the bus volume")
+	var cfg := ConfigFile.new()
+	check(cfg.load("user://settings.cfg") == OK and absf(float(cfg.get_value("settings", "Music", 0.0)) - 0.5) < 0.01, "settings are saved")
+	sm.set_value("Music", 0.8)
+	sm.close_modal()
+	sm.queue_free()
+	Game.ui_lock = 0

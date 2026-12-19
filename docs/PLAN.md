@@ -149,3 +149,23 @@ never played for spectacle. Dialogue is invented and clearly game fiction.
 | **28** | Romance (fictional adults only) and rivalry, partner as muse, 3 new fictional characters — **CHECKPOINT 7** | 5 | `feature/relationships` |
 | 29 | A storyline of its own for the custom bohemian, shaped by their calling | 4 | `plot/custom-bohemian` |
 | 30 | In-engine balance test, tests on the target machine, progress report for days 26–30, release v1.2 | 3 | `feature/engine-balance-test`, `docs` |
+
+## v1.3 schedule (days 31–35)
+
+| Day | Work | Est. hours | Branch |
+|---|---|---|---|
+| 31 | Era-specific climate weights, climate notes in the journal | 2 | `feature/era-climate` |
+| **32** | Living art market: demand per work type, rival sales, recovery, collector crazes — **CHECKPOINT 8** | 3 | `feature/rival-market` |
+| 33 | Story choices with consequences in five historical stories | 4 | `feature/story-choices` |
+| 34 | Settings menu (audio buses, speed, large text, fullscreen) and gamepad support | 3 | `feature/settings` |
+| 35 | Export presets; tests on the target machine (fixes: test wiring, market retune, S3TC); report 31–35; release v1.3 | 4 | `feature/export`, `fix/*`, `balance/market-v13`, `docs` |
+
+## v1.4 schedule (days 36–40)
+
+| Day | Work | Est. hours | Branch |
+|---|---|---|---|
+| **36** | Memoirs: lifetime milestones in the journal — **CHECKPOINT 9** | 3 | `feature/memoirs` |
+| 37 | The annual Salon and exhibitions: submit a work by a deadline, jury verdict, Salon des Refusés | 4 | `feature/salon` |
+| 38 | Commissions board: NPC requests for a specific work by a deadline | 4 | `feature/commissions` |
+| 39 | First-day guide: contextual hints for new players, can be switched off in settings | 2 | `feature/guide` |
+| **40** | Tests on the target machine, report 36–40, release v1.4 — **CHECKPOINT 10** | 3 | `docs` |

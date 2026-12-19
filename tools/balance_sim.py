@@ -36,6 +36,30 @@ def level(xp):
     return l
 
 
+# Day-32 market constants (mirror scripts/systems/economy.gd); override with env vars to experiment.
+import os
+MARKET_RECOVERY = float(os.environ.get("MARKET_RECOVERY", "0.3"))
+MARKET_SALE_HIT = float(os.environ.get("MARKET_SALE_HIT", "0.04"))
+
+
+def _rival_types():
+    """Mirrors Relationships._rival_skill: the rival's role decides which market they flood."""
+    out = {}
+    pairs = [("paint", "painting"), ("poet", "poem"), ("sing", "song"), ("drum", "song"),
+             ("writ", "manuscript"), ("novel", "manuscript"), ("photo", "painting")]
+    for n in J("npcs.json"):
+        if not n.get("rival"):
+            continue
+        role = n.get("role", "").lower()
+        wt = next((w for k, w in pairs if k in role), "painting")
+        for e in n.get("eras", []):
+            out.setdefault(e, []).append(wt)
+    return out
+
+
+RIVAL_TYPES = _rival_types()
+
+
 class Life:
     def __init__(self, career, era, rng):
         self.c = CAREERS[career]
@@ -51,6 +75,7 @@ class Life:
         self.works, self.collection, self.stock, self.chapters = [], [], 0, []
         self.minute, self.day, self.evictions, self.home, self.arrears = 9 * 60, 1, 0, 1, 0
         self.earned = 0.0
+        self.market = {}  # day-32 demand per work type (1.0 = normal)
 
     # --- core mechanics --------------------------------------------------------------
     def need(self, k, d):
@@ -85,6 +110,12 @@ class Life:
         for w in self.collection:
             w["value"] *= 1 + eye + self.rng.uniform(-0.004, 0.006)
         self.rep = max(0, self.rep - 0.15)
+        # Day-32 market: recovery toward 1.0, rivals selling their own work.
+        for t in list(self.market):
+            self.market[t] += (1.0 - self.market[t]) * MARKET_RECOVERY
+        for t in RIVAL_TYPES.get(self.era["id"], []):
+            if self.rng.random() < 0.25:
+                self.market[t] = max(0.5, self.market.get(t, 1.0) - 0.02)
         if self.day % 7 == 1 and self.home > 0:
             rent = self.era["rent"] * HOME_RENT[self.home]
             if self.money >= rent:
@@ -121,6 +152,8 @@ class Life:
         for w in list(self.works):
             if w["type"] in buys:
                 price = w["value"] * buys[w["type"]] * (1 + level(self.skills["charm"]) * 0.03 + level(self.skills["commerce"]) * 0.03)
+                price *= self.market.get(w["type"], 1.0)
+                self.market[w["type"]] = max(0.5, self.market.get(w["type"], 1.0) - MARKET_SALE_HIT)
                 self.money += price
                 self.earned += price
                 self.rep = min(100, self.rep + 0.5 + w["q"] / 40)
@@ -272,7 +305,7 @@ def main():
     days = int(sys.argv[2]) if len(sys.argv) > 2 else 30
     runs = int(sys.argv[3]) if len(sys.argv) > 3 else 20
     print(f"era {era}, {days} days, {runs} runs (₣ shown in era prices; rent {ERAS[era]['rent']}/week)")
-    print(f"{'career':8} {'money':>9} {'earned/day':>10} {'rank':>5} {'skill':>5} {'evicted':>7}")
+    print(f"{'career':8} {'money':>9} {'earned/day':>10} {'rank':>5} {'skill':>5} {'evicted%':>9}")
     rows = {}
     for cid in CAREERS:
         lives = [simulate(cid, era, days, s) for s in range(runs)]
@@ -280,9 +313,9 @@ def main():
         e = statistics.mean(l.earned for l in lives) / days
         r = statistics.mean(l.rank for l in lives)
         sk = statistics.mean(level(l.skills[l.c['skill']]) for l in lives)
-        ev = statistics.mean(l.evictions for l in lives)
+        ev = sum(1 for l in lives if l.evictions) / len(lives)
         rows[cid] = (m, e, r, sk, ev)
-        print(f"{cid:8} {m:9.0f} {e:10.1f} {r:5.1f} {sk:5.1f} {ev:7.2f}")
+        print(f"{cid:8} {m:9.0f} {e:10.1f} {r:5.1f} {sk:5.1f} {ev*100:8.0f}%")
     return rows
 
 

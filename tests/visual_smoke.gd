@@ -83,6 +83,18 @@ func _ready() -> void:
 	main.action_menu.open_location("home")
 	await _shot("15_home_furniture")
 	main.action_menu.close_modal()
+	# Day 33: a story choice card.
+	Game.new_game("monet")
+	_close_cards()
+	for i in 4:
+		for c in main.Plots.current_step("monet").get("conditions", []):
+			if c.get("type", "") == "counter":
+				Game.bump(c["key"], int(c.get("delta", 1)))
+		main.Plots.check()
+		_close_cards()
+	Events.story_choice.emit("monet", "offer")
+	await _shot("18_story_choice")
+	_close_cards()
 	Game.set_flag("clock_unlocked")
 	main.era_menu.open_menu()
 	await _shot("14_era_clock")

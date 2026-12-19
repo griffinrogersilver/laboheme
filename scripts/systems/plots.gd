@@ -64,6 +64,8 @@ static func announce_current() -> void:
 		var step := current_step(pid)
 		if not step.is_empty():
 			Events.story_card.emit(Data.plots[pid]["title"] + " — " + step.get("title", ""), text(step, "intro"))
+			if not step.get("choices", []).is_empty():
+				Events.story_choice.emit(pid, step["id"])
 
 
 static func check() -> void:
@@ -176,30 +178,7 @@ static func _auto_label(c: Dictionary) -> String:
 
 static func _complete_step(pid: String, step: Dictionary) -> void:
 	var plot: Dictionary = Data.plots[pid]
-	var r: Dictionary = step.get("rewards", {})
-	if r.has("money"):
-		Game.money += float(r["money"])
-	if r.has("rep"):
-		Game.reputation = clampf(Game.reputation + float(r["rep"]), 0.0, 100.0)
-	var xp: Dictionary = r.get("xp", {})
-	for s in xp:
-		Game.add_skill_xp(s, int(xp[s]))
-	if r.has("career_xp"):
-		Game.add_career_xp(int(r["career_xp"]))
-	var nd: Dictionary = r.get("needs", {})
-	for k in nd:
-		Game.change_need(k, float(nd[k]))
-	for f in r.get("flags", []):
-		Game.set_flag(f)
-	if r.has("work"):
-		var w: Dictionary = r["work"].duplicate()
-		w["era"] = Game.era_id
-		w["day"] = Game.day
-		Game.works.append(w)
-	if r.get("clear_chapters", false):
-		Game.chapters.clear()
-	if r.has("unlock"):
-		SaveLoad.add_unlock(r["unlock"])
+	apply_rewards(step.get("rewards", {}))
 	Game.bump("plot_step")
 	Game.log_event("%s: %s" % [plot["title"], step.get("title", "")])
 
@@ -219,7 +198,73 @@ static func _complete_step(pid: String, step: Dictionary) -> void:
 			body += "\n\n"
 		body += "NEXT: " + nxt.get("title", "") + "\n" + text(nxt, "intro")
 		Events.story_card.emit(plot["title"] + " — " + step.get("title", ""), body)
+		if not nxt.get("choices", []).is_empty():
+			Events.story_choice.emit(pid, nxt["id"])
 	Events.plot_advanced.emit(pid, int(st["step"]))
+
+
+static func apply_rewards(r: Dictionary) -> void:
+	if r.has("money"):
+		Game.money = maxf(0.0, Game.money + float(r["money"]))
+	if r.has("rep"):
+		Game.reputation = clampf(Game.reputation + float(r["rep"]), 0.0, 100.0)
+	var xp: Dictionary = r.get("xp", {})
+	for s in xp:
+		Game.add_skill_xp(s, int(xp[s]))
+	if r.has("career_xp"):
+		Game.add_career_xp(int(r["career_xp"]))
+	var nd: Dictionary = r.get("needs", {})
+	for k in nd:
+		Game.change_need(k, float(nd[k]))
+	for f in r.get("flags", []):
+		Game.set_flag(f)
+	var rel: Dictionary = r.get("relationships", {})
+	for npc in rel:
+		Game.relationships[npc] = clampi(Game.relationship(npc) + int(rel[npc]), -100, 100)
+	if r.has("work"):
+		var w: Dictionary = r["work"].duplicate()
+		w["era"] = Game.era_id
+		w["day"] = Game.day
+		Game.works.append(w)
+	if r.get("clear_chapters", false):
+		Game.chapters.clear()
+	if r.has("unlock"):
+		SaveLoad.add_unlock(r["unlock"])
+
+
+## Story choices (day 33) ------------------------------------------------------------------------
+## A step with "choices" completes when one is picked: each choice has id, label, text (the
+## outcome), rewards and flags. Picking sets flag "<plot>:<choice id>" and "chose:<plot>:<step>".
+
+static func choice_flag(pid: String, step_id: String) -> String:
+	return "chose:%s:%s" % [pid, step_id]
+
+
+static func pending_choices() -> Array:
+	var out := []
+	for pid in Game.plot_state:
+		var step := current_step(pid)
+		if not step.get("choices", []).is_empty() and not Game.has_flag(choice_flag(pid, step["id"])):
+			out.append([pid, step])
+	return out
+
+
+static func choose(pid: String, step_id: String, choice_id: String) -> String:
+	var step := current_step(pid)
+	if step.get("id", "") != step_id:
+		return ""
+	for c in step.get("choices", []):
+		if c["id"] == choice_id:
+			apply_rewards(c.get("rewards", {}))
+			Game.set_flag("%s:%s" % [pid, choice_id])
+			Game.set_flag(choice_flag(pid, step_id))
+			Game.bump("choice")
+			Game.log_event("%s: chose “%s”." % [Data.plots[pid]["title"], c.get("label", choice_id)])
+			var outcome: String = c.get("text", "")
+			check()
+			Events.stats_changed.emit()
+			return outcome
+	return ""
 
 
 ## If a current step scripts a line for this NPC, the NPC says that instead.

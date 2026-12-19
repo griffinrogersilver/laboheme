@@ -109,6 +109,46 @@
    "outro": "Hemingway will put your phrase at the front of his first novel."
   },
   {
+   "id": "rivals",
+   "title": "Matisse or Picasso?",
+   "intro": "The two great painters on your walls have become rivals, and Paris expects you to take a side. Matisse's admirers say you have abandoned him for the young Spaniard.",
+   "objective": "Choose whom you champion.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:stein:rivals",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "picasso",
+     "label": "Champion Picasso",
+     "text": "You hang Picasso in the place of honour and talk of nothing else. Matisse's friends stop coming on Saturdays. (Historically, Stein grew closer to Picasso and cooler towards Matisse.)",
+     "rewards": {
+      "rep": 5,
+      "relationships": {
+       "picasso": 20
+      }
+     }
+    },
+    {
+     "id": "both",
+     "label": "Refuse to choose — both belong on the wall",
+     "text": "You keep both on the wall and both camps at the table. The evenings get louder. Nobody is quite satisfied, which is perhaps the point of a salon.",
+     "rewards": {
+      "xp": {
+       "charm": 40
+      },
+      "relationships": {
+       "picasso": 5
+      }
+     }
+    }
+   ],
+   "rewards": {}
+  },
+  {
    "id": "new",
    "title": "New painters",
    "intro": "Matisse and Picasso are famous now. Your eye wants something new.",

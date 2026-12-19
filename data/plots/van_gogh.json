@@ -186,6 +186,46 @@
    "outro": "Nothing sells. But painters remember the show."
   },
   {
+   "id": "theo_plea",
+   "title": "Theo's plea",
+   "intro": "Theo is exhausted by living with you, but he loves you. One evening he asks you to stay a little longer in Paris, where at least he can look after you.",
+   "objective": "Answer Theo.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:van_gogh:theo_plea",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "choices": [
+    {
+     "id": "stay",
+     "label": "Stay a little longer for Theo",
+     "text": "You stay through the winter. You paint the view from Theo's window, again and again, and argue less. (Historically, Vincent stayed until February 1888.)",
+     "rewards": {
+      "relationships": {
+       "theo": 20
+      },
+      "xp": {
+       "painting": 30
+      }
+     }
+    },
+    {
+     "id": "go",
+     "label": "Tell him you must go south",
+     "text": "Theo understands, of course. He always understands. He promises to keep sending the money. You start dreaming of yellow.",
+     "rewards": {
+      "needs": {
+       "inspiration": 30
+      },
+      "rep": 2
+     }
+    }
+   ]
+  },
+  {
    "id": "south",
    "title": "To the south",
    "intro": "Two years of Paris have worn you out: the wine, the arguments, the grey winter. You dream of Japanese light, and you will look for it in Provence.",

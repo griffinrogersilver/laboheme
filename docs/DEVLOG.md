@@ -254,3 +254,21 @@ test captured 15 screens, including the furnished garret.
   still passes, but long-run income is now a little below the day-23 tables for anyone who
   sells only one kind of work.
 - Not yet run on the target machine; that happens before the v1.3 release on day 35.
+
+### Notes — Day 35 (v1.3 release)
+
+- *Correction to checkpoint 8:* it said the in-engine bot "still passes" with the new market. It had
+  never run. `_ready()` in `tests/run_tests.gd` stopped calling tests after `test_furniture`, so the
+  weather, relationships, custom story, engine balance, market, choices and settings groups
+  (days 27–34) never executed. v1.2's 1501/1501 was accurate for what ran, but not complete. All
+  groups are wired in now, and `tests/validate_data.py` fails on any uncalled `test_*` function.
+- Once the tests ran, the bot found an 1872 painter evicted within 14 days. `tools/balance_sim.py`
+  now models the market. Over 100 lives with the shipped constants (−0.06 per sale, 15% recovery),
+  90% of 1872 painters were evicted. Retuned to −0.04 and 30% recovery, with painter values raised
+  (canvas 40, plein air 34): 0% evictions for every career in every era.
+- Windows export needs `rendering/textures/vram_compression/import_s3tc_bptc`. Enabled; the game
+  imports no textures. A full export wasn't completed from this session: the editor's Export
+  dialog stopped responding to remote input, and the export templates couldn't be confirmed.
+  The presets pass Godot's checks; building takes two clicks on the machine (see README).
+- After the fixes: **1649/1649** in Godot 4.8 on the target machine; visual smoke test clean
+  (18 screens, including the story-choice card).

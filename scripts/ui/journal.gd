@@ -39,6 +39,18 @@ func _build() -> void:
 	_text.add_theme_font_size_override("bold_font_size", 9)
 	body.add_child(_text)
 	_text.text = _content()
+	# Decisions still waiting in a story can be made from here (e.g. after loading a save).
+	if _tab == "stories":
+		for pending in Plots.pending_choices():
+			var pid: String = pending[0]
+			var sid: String = pending[1]["id"]
+			body.add_child(UiKit.button("Decide: %s — %s" % [Data.plots[pid]["title"], pending[1].get("title", "")],
+				func(): _decide(pid, sid)))
+
+
+func _decide(pid: String, sid: String) -> void:
+	close_modal()
+	Events.story_choice.emit(pid, sid)
 
 
 func _switch(key: String) -> void:
