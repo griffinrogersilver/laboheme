@@ -25,6 +25,7 @@ const JournalScript = preload("res://scripts/ui/journal.gd")
 const Collection = preload("res://scripts/systems/collection.gd")
 const Calendar = preload("res://scripts/systems/calendar.gd")
 const Keybinds = preload("res://scripts/systems/keybinds.gd")
+const WeatherFxScript = preload("res://scripts/world/weather_fx.gd")
 
 var passed := 0
 var failed := 0
@@ -75,6 +76,7 @@ func _ready() -> void:
 	test_calendar()
 	test_codas()
 	test_keybinds()
+	test_fx_toggle()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1373,3 +1375,21 @@ func test_keybinds() -> void:
 	Keybinds.rebind("journal", KEY_K)
 	check(Keybinds.help_text().contains("K journal"), "the help line follows a rebind")
 	Keybinds.reset()
+
+
+## Day 69: weather effects can be switched off without changing the weather itself.
+func test_fx_toggle() -> void:
+	Game.new_game("custom", {"name": "Calm", "career": "poet", "era": "1971"})
+	Game.weather = "rain"
+	var fx = WeatherFxScript.new()
+	add_child(fx)
+	fx._process(0.016)
+	check(fx.visible, "rain is drawn by default")
+	Game.weather_fx_enabled = false
+	fx._process(0.016)
+	check(not fx.visible, "switching effects off hides them")
+	check(Game.weather == "rain", "the weather itself is unchanged")
+	Game.weather_fx_enabled = true
+	fx.queue_free()
+	Game.ui_lock = 0
+	Game.running = false
