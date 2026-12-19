@@ -121,6 +121,11 @@ func _ready() -> void:
 	main.settings.open_controls()
 	await _shot("21_controls")
 	main.settings.close_modal()
+	# Day 77: the manual on the title screen.
+	main.title.visible = true
+	main.title.show_help()
+	await _shot("22_how_to_play")
+	main.title.visible = false
 
 	var f := FileAccess.open("res://screenshots/smoke_log.txt", FileAccess.WRITE)
 	f.store_string("\n".join(PackedStringArray(log_lines)) + "\nui_lock=%d\nDONE\n" % Game.ui_lock)

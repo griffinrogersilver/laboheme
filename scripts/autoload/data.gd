@@ -19,6 +19,7 @@ var schedules := {}
 var furniture := {}
 var apprentices := {}          # day 44: apprentice settings, see Apprentice
 var critics := {}              # day 42: reviews after exhibitions, see Critics
+var help: Array = []           # day 77: How to play sections, see Help
 var guide: Array = []          # day 39: first-day tips, see Guide
 var commissions := {}          # day 38: commission settings, see Commissions
 var exhibitions: Array = []    # day 37: juried shows per era, see Exhibitions
@@ -53,6 +54,9 @@ func load_all() -> void:
 	var crit = _load_json("res://data/critics.json")
 	if crit is Dictionary:
 		critics = crit
+	var hp = _load_json("res://data/help.json")
+	if hp is Array:
+		help = hp
 	var gd = _load_json("res://data/guide.json")
 	if gd is Array:
 		guide = gd
