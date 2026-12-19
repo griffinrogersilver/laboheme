@@ -266,6 +266,14 @@ func test_audio() -> void:
 	for s in ["click", "coin", "page", "levelup"]:
 		check(Audio.make_sfx(s).size() > 100, "sound effect %s exists" % s)
 	check(Audio.ambience(1.0).size() == Audio.RATE, "ambience has the right length")
+	# Day 26: themes are composed on a worker thread and picked up by poll_tasks().
+	Audio.request_theme("1971")
+	for i in 200:
+		Audio.poll_tasks()
+		if Audio._music_cache.has("1971"):
+			break
+		OS.delay_msec(20)
+	check(Audio._music_cache.has("1971"), "the 1971 theme is composed in the background")
 
 
 ## Day 23 balance targets (see docs/BALANCE.md): early wages are modest next to rent.
