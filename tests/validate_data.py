@@ -5,7 +5,7 @@ Checks JSON syntax and every cross-reference: careers, eras, NPC haunts, plot
 conditions (npcs, skills, action ids, condition types), and story actions.
 Usage: python3 tests/validate_data.py   (exit code 1 on any error)
 """
-import json, os, sys
+import json, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 errors = []
@@ -35,7 +35,7 @@ LOC_SLOTS = {"home", "cafe", "studio", "salon", "gallery", "bookshop", "market",
 NEEDS = {"hunger", "energy", "social", "inspiration", "health"}
 SPECIALS = {"", "sleep", "nap", "sleep_rough", "upgrade_home", "buy_stock", "run_stall", "buy_cheap_art",
             "commission", "host_salon", "fund_artist", "write_chapter", "finish_novel", "travel"}
-COND_TYPES = {"counter", "total", "skill", "rank", "money", "rep", "rel", "era", "best", "flag", "days", "home", "collection", "any"}
+COND_TYPES = {"counter", "total", "skill", "rank", "money", "rep", "rel", "era", "best", "flag", "days", "home", "collection", "any", "all"}
 WORK_TYPES = {"painting", "poem", "song", "manuscript", "story"}
 
 action_ids = set()
@@ -161,7 +161,7 @@ def check_cond(c, where):
     if t not in COND_TYPES:
         errors.append(f"{where}: unknown condition type {t}")
         return
-    if t == "any":
+    if t in ("any", "all"):
         for sub in c.get("of", []):
             check_cond(sub, where)
     if t in ("counter", "total"):
@@ -224,8 +224,37 @@ for cid in characters:
     if cid != "custom" and not any(p and p.get("character") == cid for p in plots.values()):
         errors.append(f"character {cid} has no plot")
 
+# Day 36: memoirs use story conditions; every counter key must be one the game actually bumps.
+_mem = load("memoirs.json") or []
+_bumped = set()
+for _root, _dirs, _files in os.walk(os.path.join(ROOT, "..", "scripts")):
+    for _f in _files:
+        if _f.endswith(".gd"):
+            _bumped |= set(re.findall(r'bump\("([a-z_:]+)', open(os.path.join(_root, _f), encoding="utf-8").read()))
+def _key_known(k):
+    return k in _bumped or any(b.endswith(":") and k.startswith(b) for b in _bumped)
+_seen = set()
+def _mem_cond(c, where):
+    t = c.get("type")
+    if t in ("any", "all"):
+        for sub in c.get("of", []):
+            _mem_cond(sub, where)
+        return
+    check_cond(c, where)
+    if t in ("counter", "total") and not _key_known(c.get("key", "")):
+        errors.append(f"{where}: counter '{c.get('key')}' is never bumped by the game")
+for m in _mem:
+    where = f"memoir {m.get('id')}"
+    for k in ("id", "title", "text", "when"):
+        if k not in m:
+            errors.append(f"{where}: missing {k}")
+    if m.get("id") in _seen:
+        errors.append(f"{where}: duplicate id")
+    _seen.add(m.get("id"))
+    if "when" in m:
+        _mem_cond(m["when"], where)
+
 # Every test_* function in run_tests.gd must be called from _ready (days 27-34 were missed until day 35).
-import re
 _src = open(os.path.join(ROOT, "..", "tests", "run_tests.gd"), encoding="utf-8").read()
 _uncalled = sorted(set(re.findall(r"^func (test_\w+)\(", _src, re.M)) - set(re.findall(r"^\t(test_\w+)\(\)", _src, re.M)))
 for t in _uncalled:
@@ -237,5 +266,5 @@ if errors:
         print("  -", e)
     sys.exit(1)
 print(f"data OK: {len(eras)} eras, {len(careers)} careers, {len(characters)} characters, "
-      f"{len(npcs)} npcs, {len(plots)} plots, {len(events)} events, {len(action_ids)} actions")
+      f"{len(npcs)} npcs, {len(plots)} plots, {len(events)} events, {len(action_ids)} actions, {len(_mem)} memoirs")
 
