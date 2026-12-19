@@ -1,0 +1,152 @@
+extends RefCounted
+## Exhibitions (day 37): each era has juried shows (data/exhibitions.json) judged once a season.
+## In the five days before judging you can submit your best unsold work of an accepted type.
+## On judging day the jury weighs quality, reputation, rivalry and luck: a medal (prize money
+## and more fame), acceptance (fame, and a buyer often follows), or refusal (the work comes back).
+
+const Economy = preload("res://scripts/systems/economy.gd")
+const Relationships = preload("res://scripts/systems/relationships.gd")
+
+const WINDOW := 5          # days before judging when submissions are open
+const MEDAL_MARGIN := 25   # points above the jury bar for a medal
+
+
+static func in_era() -> Array:
+	var out := []
+	for e in Data.exhibitions:
+		if e["era"] == Game.era_id:
+			out.append(e)
+	return out
+
+
+## The next judging day after today.
+static func next_judge_day(e: Dictionary) -> int:
+	var every := int(e.get("every", 14))
+	var d := Game.day + 1
+	while d % every != int(e["judge"]) % every:
+		d += 1
+	return d
+
+
+static func window_open(e: Dictionary) -> bool:
+	return next_judge_day(e) - Game.day <= WINDOW
+
+
+static func entered(e: Dictionary) -> bool:
+	return Game.exhibitions.has(e["id"])
+
+
+## Index of your best unsold work this show accepts, or -1.
+static func best_work(e: Dictionary) -> int:
+	var best := -1
+	for i in Game.works.size():
+		var w: Dictionary = Game.works[i]
+		if e["accepts"].has(w["type"]) and (best < 0 or int(w["quality"]) > int(Game.works[best]["quality"])):
+			best = i
+	return best
+
+
+## Actions offered at a location: one "Submit to ..." per open show.
+static func actions_at(loc_id: String) -> Array:
+	var out := []
+	for e in in_era():
+		if e["location"] != loc_id or not window_open(e):
+			continue
+		out.append({"id": "enter_" + e["id"], "label": "Submit to %s (judged day %d)" % [e["name"], next_judge_day(e)],
+			"location": loc_id, "minutes": 30, "cost": float(e.get("fee", 0)), "special": "enter_exhibition", "item": e["id"],
+			"hint": "Your best unsold %s goes before the jury." % " or ".join(PackedStringArray(e["accepts"]))})
+	return out
+
+
+static func blocker(a: Dictionary) -> String:
+	var e := find(a.get("item", ""))
+	if e.is_empty():
+		return "No such exhibition"
+	if entered(e):
+		return "Already submitted"
+	if not window_open(e):
+		return "Submissions are closed"
+	if best_work(e) < 0:
+		return "Needs an unsold %s" % " or ".join(PackedStringArray(e["accepts"]))
+	return ""
+
+
+static func find(id: String) -> Dictionary:
+	for e in Data.exhibitions:
+		if e["id"] == id:
+			return e
+	return {}
+
+
+static func enter(id: String) -> String:
+	var e := find(id)
+	var idx := best_work(e)
+	var w: Dictionary = Game.works[idx]
+	Game.works.remove_at(idx)
+	Game.exhibitions[id] = {"work": w, "judge_day": next_judge_day(e), "era": Game.era_id}
+	Game.bump("exhibit_enter")
+	Game.log_event("Submitted “%s” to %s." % [w["title"], e["name"]])
+	return "You hand over “%s” (quality %d). The jury sits on day %d." % [w["title"], int(w["quality"]), next_judge_day(e)]
+
+
+## Called each morning: judge every entry whose day has come.
+static func judge_day() -> void:
+	for id in Game.exhibitions.keys():
+		var entry: Dictionary = Game.exhibitions[id]
+		if Game.day >= int(entry["judge_day"]):
+			_judge(id, entry)
+			Game.exhibitions.erase(id)
+
+
+static func score(w: Dictionary) -> float:
+	return float(w["quality"]) + Game.reputation * 0.2 + Relationships.rivalry_bonus() + randf_range(-8.0, 8.0)
+
+
+static func _judge(id: String, entry: Dictionary) -> void:
+	var e := find(id)
+	var w: Dictionary = entry["work"]
+	if e.is_empty():
+		Game.works.append(w)
+		return
+	var s := score(w)
+	var jury := float(e["jury"])
+	var pm := float(Data.era(entry.get("era", Game.era_id)).get("price_mult", 1.0))
+	var title := "Verdict: %s" % e["name"].capitalize()
+	if s >= jury:
+		var medal: bool = e.get("prize", 0) > 0 and s >= jury + MEDAL_MARGIN
+		var gain := float(e["rep"]) * (1.5 if medal else 1.0)
+		Game.reputation = minf(100.0, Game.reputation + gain)
+		Game.bump("exhibit_accepted")
+		var body: String = e["accepted"]
+		if medal:
+			var prize := float(e["prize"]) * pm
+			Game.add_money(prize, "a medal at %s" % e["name"])
+			Game.bump("exhibit_medal")
+			body += "\n\n[b]A medal![/b] The jury awards you %s ₣." % Economy.fmt(prize)
+		# Being seen sells: a buyer often follows; otherwise the work comes home with new fame.
+		if randf() < 0.6:
+			var price := float(w.get("value", 10.0)) * 1.5
+			Game.add_money(price, "“%s”, sold at the exhibition" % w["title"])
+			Game.bump("sell_any")
+			body += "\n\nA visitor buys “%s” for %s ₣." % [w["title"], Economy.fmt(price)]
+		else:
+			Game.works.append(w)
+			body += "\n\n“%s” comes home with you, worth more for having been seen." % w["title"]
+		Game.log_event("Accepted at %s%s." % [e["name"], " (medal)" if medal else ""])
+		Events.story_card.emit(title, body)
+	else:
+		Game.reputation = maxf(0.0, Game.reputation - 1.0)
+		Game.works.append(w)
+		Game.bump("exhibit_refused")
+		Game.log_event("Refused by %s." % e["name"])
+		Events.story_card.emit(title, "%s\n\n“%s” is returned to you." % [e["refused"], w["title"]])
+
+
+## One line per show in this era for the journal.
+static func journal_lines() -> Array:
+	var out := []
+	for e in in_era():
+		var d := next_judge_day(e)
+		var state := "submitted" if entered(e) else ("open now" if window_open(e) else "opens day %d" % (d - WINDOW))
+		out.append("%s — %s; judged day %d (%s)" % [e["name"].capitalize(), " / ".join(PackedStringArray(e["accepts"])), d, state])
+	return out

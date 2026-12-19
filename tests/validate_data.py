@@ -224,6 +224,33 @@ for cid in characters:
     if cid != "custom" and not any(p and p.get("character") == cid for p in plots.values()):
         errors.append(f"character {cid} has no plot")
 
+# Day 37: exhibitions must sit in a real era and place, accept real work types, and be judgeable.
+_exh = load("exhibitions.json") or []
+_loc_ids = {l["id"] for l in (load("locations.json") or [])}
+_exh_ids = set()
+for e in _exh:
+    where = f"exhibition {e.get('id')}"
+    for k in ("id", "era", "name", "location", "accepts", "every", "judge", "jury", "fee", "prize", "rep", "accepted", "refused"):
+        if k not in e:
+            errors.append(f"{where}: missing {k}")
+    if e.get("id") in _exh_ids:
+        errors.append(f"{where}: duplicate id")
+    _exh_ids.add(e.get("id"))
+    if e.get("era") not in eras:
+        errors.append(f"{where}: unknown era {e.get('era')}")
+    if e.get("location") not in _loc_ids:
+        errors.append(f"{where}: unknown location {e.get('location')}")
+    for t in e.get("accepts", []):
+        if t not in WORK_TYPES:
+            errors.append(f"{where}: unknown work type {t}")
+    if not (0 <= int(e.get("judge", 0)) < int(e.get("every", 14))):
+        errors.append(f"{where}: judge day must be within the cycle")
+    if int(e.get("jury", 0)) > 0 and not e.get("refused"):
+        errors.append(f"{where}: a juried show needs refusal text")
+for era_id in eras:
+    if not any(e.get("era") == era_id for e in _exh):
+        errors.append(f"era {era_id} has no exhibition")
+
 # Day 36: memoirs use story conditions; every counter key must be one the game actually bumps.
 _mem = load("memoirs.json") or []
 _bumped = set()
@@ -266,5 +293,5 @@ if errors:
         print("  -", e)
     sys.exit(1)
 print(f"data OK: {len(eras)} eras, {len(careers)} careers, {len(characters)} characters, "
-      f"{len(npcs)} npcs, {len(plots)} plots, {len(events)} events, {len(action_ids)} actions, {len(_mem)} memoirs")
+      f"{len(npcs)} npcs, {len(plots)} plots, {len(events)} events, {len(action_ids)} actions, {len(_mem)} memoirs, {len(_exh)} exhibitions")
 

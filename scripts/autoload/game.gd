@@ -54,6 +54,7 @@ var relationships := {}
 var romance := {}              # npc id -> 0..100 (fictional adults only)
 var rivalry := {}              # npc id -> 0..100
 var partner := ""             # npc id of your partner, if any
+var exhibitions := {}          # exhibition id -> {work, judge_day, era}, see Exhibitions (day 37)
 var memoirs := {}              # memoir id -> {day, era}, see Memoirs (day 36)
 var last_seen := {}            # npc id -> day you last spent time together
 var talked_today := {}
@@ -160,6 +161,7 @@ func reset_state() -> void:
 	partner = ""
 	last_seen = {}
 	memoirs = {}
+	exhibitions = {}
 	talked_today = {}
 	counters = {}
 	flags = {}

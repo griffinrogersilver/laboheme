@@ -7,7 +7,7 @@ const FIELDS := [
 	"character_id", "display_name", "career_id", "era_id", "native_era", "look",
 	"day", "minute", "speed", "money", "needs", "skills_xp", "career_xp", "career_rank",
 	"reputation", "home_level", "furniture", "weather", "market", "rent_arrears", "works", "collection", "stock", "chapters",
-	"relationships", "romance", "rivalry", "partner", "last_seen", "memoirs", "talked_today", "counters", "flags", "plot_state", "log_lines",
+	"relationships", "romance", "rivalry", "partner", "last_seen", "memoirs", "exhibitions", "talked_today", "counters", "flags", "plot_state", "log_lines",
 ]
 const INT_FIELDS := ["day", "minute", "speed", "career_xp", "career_rank", "home_level", "rent_arrears", "stock"]
 
