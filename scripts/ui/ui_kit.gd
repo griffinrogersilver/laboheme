@@ -4,7 +4,7 @@ extends RefCounted
 const INK := Color(1.0, 0.93, 0.8)
 const GOLD := Color(0.86, 0.68, 0.36)
 const DIM := Color(0.62, 0.56, 0.5)
-const BG := Color(0.12, 0.09, 0.11, 0.95)
+const BG := Color(0.12, 0.09, 0.11, 1.0)   # opaque: text behind a panel must never show through (polish)
 
 const NEED_COLORS := {
 	"hunger": Color(0.85, 0.55, 0.25),

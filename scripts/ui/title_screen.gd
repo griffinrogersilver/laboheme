@@ -15,6 +15,10 @@ const LOOK_PRESETS := [
 	{"name": "Corduroy and long hair", "look": {"skin": "#e0b090", "hair": "#5a3a1a", "coat": "#7a5a3a", "pants": "#3a3a55"}},
 ]
 
+## Layout of the title screen's pages (polish). Content is centred above the skyline strip,
+## and every scrolling page (characters, past lives, How to play) uses the same height.
+const SKYLINE_TOP := 296
+const PAGE_HEIGHT := 214
 var _content: VBoxContainer
 var _name_edit: LineEdit
 var _career_opt: OptionButton
@@ -31,6 +35,7 @@ func _ready() -> void:
 	_add_skyline()
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.offset_bottom = -(360 - SKYLINE_TOP)   # content stays above the skyline strip
 	add_child(center)
 	_content = VBoxContainer.new()
 	_content.add_theme_constant_override("separation", 6)
@@ -43,7 +48,7 @@ func _add_skyline() -> void:
 	var pal: Dictionary = Data.era("1887").get("palette", {})
 	var strip := HBoxContainer.new()
 	strip.add_theme_constant_override("separation", 0)
-	strip.position = Vector2(0, 296)
+	strip.position = Vector2(0, SKYLINE_TOP)
 	add_child(strip)
 	for x in 40:
 		var col := VBoxContainer.new()
@@ -93,7 +98,7 @@ func show_slots() -> void:
 	for s in range(1, SaveLoad.SLOTS + 1):
 		if SaveLoad.has_slot(s):
 			_content.add_child(_big_button(SaveLoad.slot_info(s), SaveLoad.load_game.bind(s)))
-	_content.add_child(UiKit.button("Back", show_main))
+	_content.add_child(_back_button(show_main))
 	_focus_first.call_deferred()
 
 
@@ -102,7 +107,7 @@ func show_help() -> void:
 	UiKit.clear(_content)
 	_content.add_child(UiKit.label("How to play", 14, UiKit.GOLD))
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(600, 260)
+	scroll.custom_minimum_size = Vector2(600, PAGE_HEIGHT)
 	_content.add_child(scroll)
 	var t := RichTextLabel.new()
 	t.bbcode_enabled = true
@@ -112,7 +117,7 @@ func show_help() -> void:
 	t.add_theme_font_size_override("bold_font_size", 10)
 	t.text = Help.text()
 	scroll.add_child(t)
-	_content.add_child(UiKit.button("Back", show_main))
+	_content.add_child(_back_button(show_main))
 	_focus_first.call_deferred()
 
 
@@ -132,7 +137,7 @@ func show_past_lives(epilogue: Dictionary = {}) -> void:
 		row.add_child(UiKit.button("Era: %s" % (Data.era(_filter_era).get("name", _filter_era) if _filter_era != "" else "all"), _cycle_era, 8))
 		_content.add_child(row)
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(600, 260)
+	scroll.custom_minimum_size = Vector2(600, PAGE_HEIGHT)
 	_content.add_child(scroll)
 	var text := RichTextLabel.new()
 	text.bbcode_enabled = true
@@ -148,7 +153,7 @@ func show_past_lives(epilogue: Dictionary = {}) -> void:
 		parts.append("[i]No past lives match.[/i]")
 	text.text = "\n\n".join(parts)
 	scroll.add_child(text)
-	_content.add_child(UiKit.button("Back", show_main))
+	_content.add_child(_back_button(show_main))
 	_focus_first.call_deferred()
 
 
@@ -168,6 +173,14 @@ static func _next_value(values: Array, current: String) -> String:
 	return values[i + 1] if i + 1 < values.size() else ("" if current != "" or values.is_empty() else values[0])
 
 
+## The one Back button every title sub-page uses: compact, left-aligned.
+func _back_button(cb: Callable) -> Button:
+	var b := UiKit.button("Back", cb)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	b.custom_minimum_size = Vector2(90, 0)
+	return b
+
+
 func _big_button(text: String, cb: Callable) -> Button:
 	var b := UiKit.button(text, cb, 12)
 	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -179,7 +192,7 @@ func show_characters() -> void:
 	UiKit.clear(_content)
 	_content.add_child(UiKit.label("Whose life will you live?", 14, UiKit.GOLD))
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(600, 270)
+	scroll.custom_minimum_size = Vector2(600, PAGE_HEIGHT)
 	_content.add_child(scroll)
 	var grid := GridContainer.new()
 	grid.columns = 3
@@ -194,7 +207,7 @@ func show_characters() -> void:
 		var locked: bool = c.has("unlock") and not unlocked.has(c["unlock"])
 		grid.add_child(_card(id, c, locked))
 	grid.add_child(_custom_card())
-	_content.add_child(UiKit.button("Back", show_main))
+	_content.add_child(_back_button(show_main))
 	_focus_first.call_deferred()
 
 
