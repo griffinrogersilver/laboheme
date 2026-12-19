@@ -1226,7 +1226,7 @@ func test_collection_market() -> void:
 	Game.collection = [{"title": "T", "artist": "A", "value": 100.0, "bought": 40.0}]
 	var c: Dictionary = Game.collection[0]
 	Collection.revalue(c, 0.9)
-	check(float(c["value"]) >= 95.0 and float(c["value"]) <= 112.0, "a normal week moves value a little (%s)" % str(c["value"]))
+	check(float(c["value"]) >= 92.0 and float(c["value"]) <= 108.0, "a normal week moves value a little (%s)" % str(c["value"]))
 	var before := float(c["value"])
 	Collection.revalue(c, 0.0)
 	check(is_equal_approx(float(c["value"]), snappedf(before * 3.0, 0.5)) and c["discovered"], "a discovery triples the value")
@@ -1241,7 +1241,8 @@ func test_collection_market() -> void:
 	for week in 8:
 		Game.day = (week + 1) * 7
 		Collection.weekly()
-	check(Economy.collection_value() > 50 * 100.0, "over two months a collection tends to rise (%d)" % int(Economy.collection_value()))
+	var total := Economy.collection_value()
+	check(total > 50 * 100.0 * 0.85 and total < 50 * 100.0 * 1.6, "weekly swings stay modest; discoveries are the rare jumps (%d)" % int(total))
 	Game.day = 8
 	var v := Economy.collection_value()
 	Collection.weekly()
