@@ -6,6 +6,7 @@ const Careers = preload("res://scripts/systems/careers.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
 const Schedules = preload("res://scripts/systems/schedules.gd")
+const Relationships = preload("res://scripts/systems/relationships.gd")
 
 var _text: RichTextLabel
 var _tab := "life"
@@ -128,6 +129,12 @@ func _people() -> String:
 		var n: Dictionary = Data.npcs.get(id, {})
 		var star := "★ " if n.get("historical", false) else ""
 		s += "  %s%s — %s · friendship %d\n" % [star, n.get("name", id), n.get("role", ""), Game.relationship(id)]
+		if Game.partner == id:
+			s += "      ♥ your partner — your muse while you make time for each other\n"
+		elif Relationships.romance(id) > 0:
+			s += "      ♥ romance %d\n" % Relationships.romance(id)
+		if Relationships.rivalry(id) > 0:
+			s += "      ⚔ rivalry %d — it sharpens your work\n" % Relationships.rivalry(id)
 		var now := Schedules.location_at(n, Game.minute / 60)
 		var where := "asleep" if now == "off" else Data.location_name(now, Game.era_id)
 		s += "      now: %s · routine: %s\n" % [where, Schedules.describe(n)]

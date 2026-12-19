@@ -10,6 +10,7 @@ const Careers = preload("res://scripts/systems/careers.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
 const RandomEvents = preload("res://scripts/systems/random_events.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
+const Relationships = preload("res://scripts/systems/relationships.gd")
 
 const NEED_KEYS := ["hunger", "energy", "social", "inspiration", "health"]
 const SKILL_KEYS := ["painting", "poetry", "music", "prose", "commerce", "charm"]
@@ -48,6 +49,10 @@ var collection: Array = []     # patron/vendor owned art [{title,artist,value,bo
 var stock := 0                 # vendor goods
 var chapters: Array = []       # writer chapter qualities in progress
 var relationships := {}
+var romance := {}              # npc id -> 0..100 (fictional adults only)
+var rivalry := {}              # npc id -> 0..100
+var partner := ""             # npc id of your partner, if any
+var last_seen := {}            # npc id -> day you last spent time together
 var talked_today := {}
 var counters := {}
 var flags := {}
@@ -122,6 +127,10 @@ func reset_state() -> void:
 	stock = 0
 	chapters = []
 	relationships = {}
+	romance = {}
+	rivalry = {}
+	partner = ""
+	last_seen = {}
 	talked_today = {}
 	counters = {}
 	flags = {}
@@ -294,6 +303,7 @@ func talk_to(npc_id: String) -> String:
 	change_need("social", 10)
 	add_skill_xp("charm", 3)
 	bump("talk:" + npc_id)
+	Relationships.on_talk(npc_id)
 	bump("talk_any")
 	advance_time(15)
 	var line := Plots.dialogue_override(npc_id)

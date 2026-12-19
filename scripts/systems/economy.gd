@@ -2,6 +2,7 @@ extends RefCounted
 ## Money: works of art as goods, selling, weekly rent, stipends, collections.
 
 const Needs = preload("res://scripts/systems/needs_system.gd")
+const Relationships = preload("res://scripts/systems/relationships.gd")
 const HOME_NAMES := ["No fixed abode", "Attic garret", "Two-room flat", "Studio apartment"]
 const HOME_RENT_FACTOR := [0.0, 1.0, 1.9, 3.4]
 const HOME_SLEEP_QUALITY := [0.55, 0.85, 1.0, 1.15]
@@ -78,6 +79,7 @@ static func upgrade_cost() -> float:
 static func create_work(work_type: String, skill: String, base_value: float, bonus: float = 0.0) -> Dictionary:
 	var lvl := Game.skill_level(skill)
 	bonus += furniture_quality_bonus(skill)
+	bonus += Relationships.rivalry_bonus()
 	var q := (12.0 + lvl * 7.5 + Game.career_rank * 1.5 + bonus) * Needs.work_multiplier()
 	q += randf_range(-8.0, 8.0)
 	q = clampf(q, 1.0, 100.0)
@@ -208,6 +210,7 @@ static func daily_upkeep() -> void:
 			var daily: Dictionary = Data.furniture.get(id, {}).get("effects", {}).get("daily", {})
 			for k in daily:
 				Game.change_need(k, float(daily[k]))
+	Relationships.daily()
 	# Fame fades a little if you are idle.
 	Game.reputation = maxf(0.0, Game.reputation - 0.15)
 	# Rent is due every 7th day.
