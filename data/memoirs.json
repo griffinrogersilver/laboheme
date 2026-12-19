@@ -11,7 +11,7 @@
   {"id": "flat", "title": "Two rooms", "text": "A door between where I sleep and where I work. Luxury.", "when": {"type": "home", "level": 2}, "bio": "moved into two rooms"},
   {"id": "studio", "title": "Light from the north", "text": "A real studio apartment, tall windows, a view of the roofs.", "when": {"type": "home", "level": 3}, "bio": "took a studio apartment with north light"},
   {"id": "furnished", "title": "Making a home", "text": "Three pieces of furniture that are actually mine.", "when": {"type": "total", "key": "furniture", "value": 3}, "bio": "furnished a home"},
-  {"id": "evicted", "title": "The concierge's revenge", "text": "Thrown out with my things on the landing. I survived it.", "when": {"type": "total", "key": "evicted", "value": 1}, "bio": "was thrown out by the concierge"},
+  {"id": "evicted", "title": "The concierge's revenge", "text": "Thrown out with my things on the landing. I survived it.", "when": {"type": "total", "key": "evicted", "value": 1}, "bio": "were thrown out by the concierge"},
   {"id": "slept_rough", "title": "A bench by the Seine", "text": "A night on a park bench. Paris is beautiful at four in the morning, and very cold.", "when": {"type": "total", "key": "slept_rough", "value": 1}, "bio": "slept on a bench by the Seine"},
   {"id": "hospital", "title": "The Hôtel-Dieu", "text": "I pushed too hard and woke up in a hospital bed. Lesson noted, mostly.", "when": {"type": "total", "key": "hospital", "value": 1}, "bio": "collapsed and woke in the Hôtel-Dieu"},
   {"id": "through_clock", "title": "Through the clock", "text": "I stepped through the café clock and came out in another Paris.", "when": {"type": "total", "key": "travel", "value": 1}, "bio": "stepped through the café clock"},
@@ -24,9 +24,9 @@
   {"id": "collector", "title": "A collector's eye", "text": "Three works on my walls that I chose before anyone else did.", "when": {"type": "collection", "count": 3}, "bio": "built a small collection"},
   {"id": "patron", "title": "Paying it forward", "text": "I paid a young artist's rent so they could keep working.", "when": {"type": "total", "key": "fund_artist", "value": 1}, "bio": "paid a young artist's rent"},
   {"id": "story_steps", "title": "Chapters of a life", "text": "Ten turning points in the stories of Paris.", "when": {"type": "total", "key": "plot_step", "value": 10}, "bio": "lived through ten turning points"},
-  {"id": "hung", "title": "Hung on the line", "text": "A jury looked at my work and said yes. Strangers walked past it all day.", "when": {"type": "total", "key": "exhibit_accepted", "value": 1}, "bio": "was accepted by a jury"},
+  {"id": "hung", "title": "Hung on the line", "text": "A jury looked at my work and said yes. Strangers walked past it all day.", "when": {"type": "total", "key": "exhibit_accepted", "value": 1}, "bio": "were accepted by a jury"},
   {"id": "medal", "title": "A medal", "text": "They gave me a medal. I'll pretend it doesn't matter.", "when": {"type": "total", "key": "exhibit_medal", "value": 1}, "bio": "won a medal"},
-  {"id": "refused", "title": "Refused", "text": "The jury said no. Manet, Monet and Cézanne heard the same word.", "when": {"type": "total", "key": "exhibit_refused", "value": 1}, "bio": "was refused by a jury"},
+  {"id": "refused", "title": "Refused", "text": "The jury said no. Manet, Monet and Cézanne heard the same word.", "when": {"type": "total", "key": "exhibit_refused", "value": 1}, "bio": "were refused by a jury"},
   {"id": "commissioned", "title": "Made to order", "text": "Someone asked me for something specific, and I made it. Real work, real money.", "when": {"type": "total", "key": "commission_done", "value": 1}, "bio": "delivered a first commission"},
   {"id": "scandal", "title": "Succès de scandale", "text": "The critics hated it in print. Everyone came to see it anyway.", "when": {"type": "total", "key": "scandal", "value": 1}, "bio": "caused a scandal in the papers"}
 ]

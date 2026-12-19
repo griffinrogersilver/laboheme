@@ -291,6 +291,9 @@ for m in _mem:
     _seen.add(m.get("id"))
     if "when" in m:
         _mem_cond(m["when"], where)
+    # The biography says "they ...": a clause must agree with it (day 43 bug: "they was accepted").
+    if re.match(r"(was|has|is)\b", m.get("bio", "")):
+        errors.append(f"{where}: bio clause must agree with 'they' ({m.get('bio')})")
 
 # Day 42: critics need a paper for every era, review lines for every outcome, and two %s slots.
 _crit = load("critics.json") or {}
