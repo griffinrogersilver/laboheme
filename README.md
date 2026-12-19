@@ -1,0 +1,23 @@
+# Backups — git bundles
+
+Every bundle here is a complete, self-contained copy of the repository: all branches **and the
+annotated tags** (`checkpoint/day-04` … `checkpoint/day-20`, `v1.0.0`) that could not be pushed
+to GitHub from the build session.
+
+| File | Contains everything up to |
+|---|---|
+| `bohemian-paris-day-04.bundle` | checkpoint 1 (day 4) |
+| `bohemian-paris-day-08.bundle` | checkpoint 2 (day 8) |
+| `bohemian-paris-day-12.bundle` | checkpoint 3 (day 12) |
+| `bohemian-paris-day-16.bundle` | checkpoint 4 (day 16) |
+| `bohemian-paris-day-20.bundle` | checkpoint 5 (day 20, release 1.0) |
+| `bohemian-paris-latest.bundle` | everything, including the GitHub upload and the 5-day progress reports |
+
+Restore:
+
+```bash
+git clone bohemian-paris-latest.bundle bohemian-paris
+cd bohemian-paris && git fetch origin '+refs/tags/*:refs/tags/*'
+# or rebuild every checkpoint as its own folder:
+bash tools/recreate_checkpoints.sh ../bohemian-paris-day-20.bundle recreated
+```
