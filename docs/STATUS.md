@@ -1,6 +1,6 @@
 # Status — v1.6 released; v1.7 in progress (checkpoint day 52), 2026-12-19
 
-**Stopping point:** checkpoint 13 (day 52). v1.6 is released; days 51–52 of v1.7 (season income, opening-day stalls) are merged, tested (**1811/1811** in Godot 4.8 on the target machine) and saved locally and on GitHub. Nothing is half-done. Next: days 53–55, then the report for days 51–55 and v1.7.
+**Stopping point:** checkpoint 13 (day 52). v1.6 is released; days 51–52 of v1.7 (season income, opening-day stalls) are merged, tested (**1811/1811** in Godot 4.8 on the target machine) and saved locally and on GitHub. Day 53 (the balance simulator now models apprentices and opening stalls; no retune needed) is merged on top. Nothing is half-done. Next: days 54–55, then the report for days 51–55 and v1.7.
 
 | Item | State |
 |---|---|
