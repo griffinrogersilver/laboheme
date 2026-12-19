@@ -8,9 +8,9 @@ const Plots = preload("res://scripts/systems/plots.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
 const Keybinds = preload("res://scripts/systems/keybinds.gd")
 const ToastStack = preload("res://scripts/ui/toast_stack.gd")
+const TimeHub = preload("res://scripts/ui/time_hub.gd")
 
 var _name: Label
-var _clock: Label
 var _era: Label
 var _money: Label
 var _speed: Label
@@ -34,12 +34,11 @@ func _ready() -> void:
 	row.add_theme_constant_override("separation", 12)
 	top.add_child(row)
 	_name = UiKit.label("", 9, UiKit.GOLD)
-	_clock = UiKit.label("")
 	_era = UiKit.label("")
 	_money = UiKit.label("")
 	_mood = UiKit.label("")
 	_speed = UiKit.label("")
-	for l in [_name, _clock, _era, _money, _mood, _speed]:
+	for l in [_name, _era, _money, _mood, _speed]:
 		row.add_child(l)
 	_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
@@ -86,6 +85,8 @@ func _ready() -> void:
 	_help.position = Vector2(155, 348)
 	add_child(_help)
 
+	add_child(TimeHub.new())   # day 95: time, day and season live in the top-right hub
+
 	_toasts = ToastStack.new()
 	_toasts.position = Vector2(400, 230)
 	_toasts.size = Vector2(ToastStack.WIDTH, 60)
@@ -105,8 +106,7 @@ func refresh() -> void:
 	if Game.character_id == "" and Game.display_name == "":
 		return
 	_name.text = "%s · %s %s" % [Game.display_name, Game.career_title(), "(" + Game.career_name() + ")"]
-	_clock.text = "Day %d  %s" % [Game.day, Game.clock_text()]
-	_era.text = "%s · %s" % [Data.era(Game.era_id).get("short", Game.era_id), Weather.label()]
+	_era.text = String(Data.era(Game.era_id).get("short", Game.era_id))
 	_money.text = "₣ %s" % Economy.fmt(Game.money)
 	_mood.text = Needs.mood_label()
 	_speed.text = "❚❚" if Game.speed == 0 else "▶".repeat(Game.speed)

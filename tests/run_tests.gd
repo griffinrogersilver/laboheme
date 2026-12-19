@@ -1653,3 +1653,9 @@ func test_scene_data() -> void:
 	fl.setup(sc)
 	check(fl.bulb_count() > 100, "plenty of bulbs (%d)" % fl.bulb_count())
 	fl.free()
+	# day 95: time hub
+	var TH = load("res://scripts/ui/time_hub.gd")
+	check(is_equal_approx(TH.dial_angle(12 * 60), -PI / 2.0) and is_equal_approx(TH.dial_angle(0), -PI / 2.0), "noon and midnight sit at the top of the dial")
+	check(is_equal_approx(TH.dial_angle(15 * 60), 0.0), "three o'clock points right")
+	check(TH.is_moon(23 * 60) and not TH.is_moon(12 * 60), "the moon by night, the sun by day")
+	check(TH.part_of_day(7 * 60) == "Dawn" and TH.part_of_day(19 * 60) == "Evening" and TH.part_of_day(2 * 60) == "Night", "parts of the day are named")
