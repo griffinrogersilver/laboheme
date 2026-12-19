@@ -101,7 +101,7 @@ func _register_inputs() -> void:
 		"interact": [KEY_E, KEY_SPACE, KEY_ENTER], "journal": [KEY_J, KEY_TAB],
 		"speed_1": [KEY_1], "speed_2": [KEY_2], "speed_3": [KEY_3],
 		"pause": [KEY_P], "quick_save": [KEY_F5], "quick_load": [KEY_F9],
-		"ui_close": [KEY_ESCAPE],
+		"ui_close": [KEY_ESCAPE], "stat_hub": [KEY_H],
 	}
 	for action in binds:
 		if not InputMap.has_action(action):
@@ -117,6 +117,7 @@ func _register_inputs() -> void:
 		"move_left": JOY_BUTTON_DPAD_LEFT, "move_right": JOY_BUTTON_DPAD_RIGHT,
 		"interact": JOY_BUTTON_A, "journal": JOY_BUTTON_Y, "ui_close": JOY_BUTTON_B,
 		"speed_1": JOY_BUTTON_LEFT_SHOULDER, "speed_3": JOY_BUTTON_RIGHT_SHOULDER,
+		"stat_hub": JOY_BUTTON_X,
 	}
 	for action in pad:
 		var jb := InputEventJoypadButton.new()
