@@ -1,6 +1,6 @@
-# Status — v1.9 released (day 65), 2026-12-19
+# Status — v1.9 released; v2.0 in progress (checkpoint day 68), 2026-12-19
 
-**Stopping point:** v1.9 is complete, tested on the target machine (in the background) and published. Nothing is half-done.
+**Stopping point:** checkpoint 17 (day 68). v1.9 is released; days 66–68 of v2.0 (historical codas, key rebinding, a help line that follows the keys) are merged and tested (**1879/1879**, in the background). Nothing is half-done. Next: days 69–70 and v2.0.
 
 | Item | State |
 |---|---|
