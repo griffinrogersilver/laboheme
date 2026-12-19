@@ -117,6 +117,13 @@ class Life:
         eye = 0.004 + level(self.skills["commerce"]) * 0.0015 + (0.004 if self.cid == "patron" else 0)
         for w in self.collection:
             w["value"] *= 1 + eye + self.rng.uniform(-0.004, 0.006)
+            # Day 59/61: weekly swing and rare discovery (mirrors scripts/systems/collection.gd).
+            if self.day % 7 == 0:
+                if self.rng.random() < 0.02 and not w.get("discovered"):
+                    w["value"] *= 3
+                    w["discovered"] = True
+                else:
+                    w["value"] *= self.rng.uniform(0.92, 1.08)
         self.rep = max(0, self.rep - 0.15)
         self.exhibitions_day()
         self.commissions_day()
@@ -305,6 +312,9 @@ class Life:
             return False
         if req.get("rank", 0) > self.rank:
             return False
+        if a.get("special") == "vernissage" and (not getattr(self, "funded", False)
+                                                 or self.day - getattr(self, "last_vernissage", -99) < 7):
+            return False
         if "stock" in req and self.stock < req["stock"]:
             return False
         if "chapters" in req and len(self.chapters) < req["chapters"]:
@@ -335,6 +345,15 @@ class Life:
             mult = self.rng.uniform(0.6, 2.0) * (1 + level(self.skills["commerce"]) * 0.1) if sp == "buy_cheap_art" \
                 else self.rng.uniform(0.9, 1.7) * (1 + self.rank * 0.06)
             self.collection.append({"value": cost * mult, "bought": cost})
+        elif sp == "vernissage":
+            # Day 57: needs a funded artist and a week since the last one (checked in can()).
+            self.last_vernissage = self.day
+            sold = self.rng.randint(1, 2 + level(self.skills["charm"]) // 3)
+            cut = sold * 18 * self.pm * (1 + level(self.skills["commerce"]) * 0.1) / 3
+            self.money += cut
+            self.earned += cut
+        elif sp == "fund_artist":
+            self.funded = True
         elif sp == "write_chapter":
             self.chapters.append(1)
         elif sp == "finish_novel":

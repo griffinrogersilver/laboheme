@@ -23,6 +23,7 @@ const SeasonReview = preload("res://scripts/systems/season_review.gd")
 const TitleScript = preload("res://scripts/ui/title_screen.gd")
 const JournalScript = preload("res://scripts/ui/journal.gd")
 const Collection = preload("res://scripts/systems/collection.gd")
+const Calendar = preload("res://scripts/systems/calendar.gd")
 
 var passed := 0
 var failed := 0
@@ -69,6 +70,8 @@ func _ready() -> void:
 	test_vernissage()
 	test_works_advice()
 	test_collection_market()
+	test_rival_fame()
+	test_calendar()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1226,7 +1229,7 @@ func test_collection_market() -> void:
 	Game.collection = [{"title": "T", "artist": "A", "value": 100.0, "bought": 40.0}]
 	var c: Dictionary = Game.collection[0]
 	Collection.revalue(c, 0.9)
-	check(float(c["value"]) >= 95.0 and float(c["value"]) <= 112.0, "a normal week moves value a little (%s)" % str(c["value"]))
+	check(float(c["value"]) >= 92.0 and float(c["value"]) <= 108.0, "a normal week moves value a little (%s)" % str(c["value"]))
 	var before := float(c["value"])
 	Collection.revalue(c, 0.0)
 	check(is_equal_approx(float(c["value"]), snappedf(before * 3.0, 0.5)) and c["discovered"], "a discovery triples the value")
@@ -1241,13 +1244,82 @@ func test_collection_market() -> void:
 	for week in 8:
 		Game.day = (week + 1) * 7
 		Collection.weekly()
-	check(Economy.collection_value() > 50 * 100.0, "over two months a collection tends to rise (%d)" % int(Economy.collection_value()))
+	var total := Economy.collection_value()
+	check(total > 50 * 100.0 * 0.85 and total < 50 * 100.0 * 1.6, "weekly swings stay modest; discoveries are the rare jumps (%d)" % int(total))
 	Game.day = 8
 	var v := Economy.collection_value()
 	Collection.weekly()
 	check(is_equal_approx(Economy.collection_value(), v), "values only move on the seventh day")
 	var j = JournalScript.new()
 	check(j._works().contains("paid"), "the journal shows what the collection cost")
+	j.free()
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 62: rivals who take medals become famous and harder to beat.
+func test_rival_fame() -> void:
+	Game.new_game("custom", {"name": "Contender", "career": "painter", "era": "1874"})
+	var e := Exhibitions.find("capucines_1874")
+	Game.rivalry = {"renoir": 100}
+	check(Exhibitions.fame("renoir") == 0 and Exhibitions.fame_bonus("renoir") == 0.0, "rivals start unknown")
+	seed(3)
+	for i in 80:
+		Game.works.clear()
+		Economy.create_work("painting", "painting", 30.0)
+		Game.works[-1]["quality"] = 62
+		Game.day = Exhibitions.next_judge_day(e) - 1
+		Exhibitions.enter("capucines_1874")
+		Game.day += 1
+		Game.critic_favor = {}
+		Exhibitions.judge_day()
+	check(Exhibitions.fame("renoir") == Game.count("rival_took_medal") and Exhibitions.fame("renoir") > 0, "each medal a rival takes adds to their fame")
+	check(Exhibitions.fame_bonus("renoir") <= 10.0, "fame's edge is capped")
+	Game.rival_fame["renoir"] = 3
+	seed(5)
+	var famous: float = Exhibitions.rival_entries(e, "1874")[0]["score"]
+	Game.rival_fame["renoir"] = 0
+	seed(5)
+	var unknown: float = Exhibitions.rival_entries(e, "1874")[0]["score"]
+	check(is_equal_approx(famous - unknown, 6.0), "fame makes a rival stronger")
+	var j = JournalScript.new()
+	Game.rival_fame["renoir"] = 2
+	Game.relationships["renoir"] = 10
+	check(j._people().contains("★★ famous"), "the journal marks famous rivals")
+	j.free()
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(Exhibitions.fame("renoir") == 2, "fame survives save and load")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 63: the journal lists what's coming up, soonest first.
+func test_calendar() -> void:
+	Game.new_game("custom", {"name": "Planner", "career": "painter", "era": "1874"})
+	Game.day = 3
+	var items := Calendar.upcoming(20)
+	var texts := []
+	var last := -1
+	var ordered := true
+	for it in items:
+		texts.append(it[1])
+		ordered = ordered and int(it[0]) >= last and int(it[0]) >= Game.day
+		last = int(it[0])
+	check(ordered, "upcoming dates are in order and not in the past")
+	check(texts.has("rent is due") and int(items[texts.find("rent is due")][0]) == 8, "rent falls on day 8")
+	check(texts.has("a new season begins") and int(items[texts.find("a new season begins")][0]) == 15, "the season turns on day 15")
+	var any_show := false
+	for t in texts:
+		any_show = any_show or String(t).contains("Nadar")
+	check(any_show, "this era's shows are listed")
+	Game.commissions = [{"id": "q", "npc": "renoir", "type": "painting", "min_q": 10, "fee": 5.0, "due": 6, "what": "x"}]
+	check(Calendar.journal_text().contains("Renoir's commission is due"), "commission deadlines are listed")
+	Game.commissions = []
+	check(Calendar.upcoming(2).size() == 2, "the list is capped")
+	var j = JournalScript.new()
+	check(j._life().contains("Upcoming"), "the Life tab shows what's coming")
 	j.free()
 	Game.ui_lock = 0
 	Game.running = false

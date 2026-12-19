@@ -11,6 +11,7 @@ const Memoirs = preload("res://scripts/systems/memoirs.gd")
 const Exhibitions = preload("res://scripts/systems/exhibitions.gd")
 const Commissions = preload("res://scripts/systems/commissions.gd")
 const Apprentice = preload("res://scripts/systems/apprentice.gd")
+const Calendar = preload("res://scripts/systems/calendar.gd")
 
 var _text: RichTextLabel
 var _tab := "life"
@@ -83,6 +84,7 @@ func _life() -> String:
 	s += "Climate: %s\n" % Data.era(Game.era_id).get("climate_note", "")
 	s += "Bohemian level %d · Reputation %d (%s)\n" % [Leveling.bohemian_level(), int(Game.reputation), Leveling.reputation_title()]
 	s += "Money ₣ %s · Lodging: %s (rent %s ₣/week)\n\n" % [Economy.fmt(Game.money), Economy.home_name(), Economy.fmt(Economy.weekly_rent())]
+	s += Calendar.journal_text()
 	var ranks: Array = Data.career(Game.career_id).get("ranks", [])
 	s += "[b]Career[/b]  rank %d/%d  %d%% to next rank\n" % [Game.career_rank, ranks.size(), int(Careers.rank_progress() * 100)]
 	if Game.career_rank < ranks.size():
@@ -186,7 +188,7 @@ func _people() -> String:
 		elif Relationships.romance(id) > 0:
 			s += "      ♥ romance %d\n" % Relationships.romance(id)
 		if Relationships.rivalry(id) > 0:
-			s += "      ⚔ rivalry %d — it sharpens your work\n" % Relationships.rivalry(id)
+			s += "      ⚔ rivalry %d — it sharpens your work%s\n" % [Relationships.rivalry(id), ("  " + "★".repeat(mini(5, Exhibitions.fame(id))) + " famous") if Exhibitions.fame(id) > 0 else ""]
 		var now := Schedules.location_at(n, Game.minute / 60)
 		var where := "asleep" if now == "off" else Data.location_name(now, Game.era_id)
 		s += "      now: %s · routine: %s\n" % [where, Schedules.describe(n)]

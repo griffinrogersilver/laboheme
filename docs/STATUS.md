@@ -1,6 +1,6 @@
-# Status — v1.8 released (day 60), 2026-12-19
+# Status — v1.8 released; v1.9 in progress (checkpoint day 64), 2026-12-19
 
-**Stopping point:** v1.8 is complete, tested on the target machine (in the background) and published. Nothing is half-done.
+**Stopping point:** checkpoint 16 (day 64). v1.8 is released; days 61–63 of v1.9 (collection market fix, famous rivals, Upcoming dates) are merged and tested (**1863/1863**, in the background). Nothing is half-done. Next: day 65, the report for days 61–65 and v1.9.
 
 | Item | State |
 |---|---|

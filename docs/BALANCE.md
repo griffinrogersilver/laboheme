@@ -92,3 +92,15 @@ career in 1874 or 1925. Income grows as expected: 1874 painter 35 ₣/day (write
 painter 77 ₣/day (writer 117). Poets win the most medals (about 1.4–2 per 60 days); painters
 about 0.2–0.9. Vendors' opening stalls add a few days of good takings each season without
 outrunning the creative careers. No changes to game numbers were needed.
+
+## Day 61 — the collection market was counted twice
+
+Adding the day-59 weekly collection change to the simulator showed it overlapping the daily
+appreciation that `Economy.daily_upkeep` already applied (0.4–1.4% a day by commerce skill). With
+both, a collection's value roughly doubled the intended rate. The weekly change is now an even
+swing (−8%…+8%); the trend stays with the daily appreciation, and discoveries (2% a week, ×3,
+once per canvas) remain the rare jump.
+
+The simulator also models patrons' vernissages (weekly once an artist is funded). Over 60 days:
+patrons end with 1000 ₣ (1872) / 2300 ₣ (1925) in money plus collection, vendors 700 / 1600, and
+no career is evicted in either era.
