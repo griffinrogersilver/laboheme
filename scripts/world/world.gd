@@ -16,6 +16,11 @@ var palette: Dictionary = {}
 var _lit := false   # windows glow from dusk to dawn
 const Facades := preload("res://scripts/art/facades.gd")
 const Props := preload("res://scripts/art/props.gd")
+const Daylight := preload("res://scripts/world/daylight.gd")
+const NightLights := preload("res://scripts/world/night_lights.gd")
+const FairyLights := preload("res://scripts/world/fairy_lights.gd")
+var night_lights: Node2D
+var fairy_lights: CanvasLayer
 var scene: RefCounted          # SceneMap for the current scene
 var spots := {}           # loc_id -> Vector2i tile
 var npc_nodes: Array = []
@@ -31,6 +36,12 @@ func _ready() -> void:
 	_light = CanvasModulate.new()
 	add_child(_light)
 	scene = SceneMap.load_scene(DEFAULT_SCENE)
+	night_lights = NightLights.new()
+	add_child(night_lights)
+	night_lights.setup(scene)
+	fairy_lights = FairyLights.new()
+	add_child(fairy_lights)
+	fairy_lights.setup(scene, global_position)
 	spots = scene.spots()
 	Events.era_changed.connect(_on_era_changed)
 	Events.time_changed.connect(_update_light)
@@ -233,17 +244,9 @@ func npc_near(p: Vector2) -> Node2D:
 
 func _update_light() -> void:
 	var m := Game.minute
-	var c := Color(1, 1, 1)
-	if m < 5 * 60 or m >= 22 * 60:
-		c = Color(0.42, 0.45, 0.72)
-	elif m < 7 * 60:
-		c = Color(0.42, 0.45, 0.72).lerp(Color(1, 0.85, 0.75), (m - 5 * 60) / 120.0)
-	elif m < 9 * 60:
-		c = Color(1, 0.85, 0.75).lerp(Color(1, 1, 1), (m - 7 * 60) / 120.0)
-	elif m >= 18 * 60 and m < 20 * 60:
-		c = Color(1, 1, 1).lerp(Color(1, 0.78, 0.6), (m - 18 * 60) / 120.0)
-	elif m >= 20 * 60:
-		c = Color(1, 0.78, 0.6).lerp(Color(0.42, 0.45, 0.72), (m - 20 * 60) / 120.0)
+	var c := Daylight.sky(m)
+	night_lights.set_amount(Daylight.lamps(m))
+	fairy_lights.set_amount(Daylight.lamps(m))
 	var lit := m >= 19 * 60 or m < 6 * 60
 	if lit != _lit:
 		_lit = lit

@@ -584,3 +584,26 @@ test clean (22 screens).
 
 **Verified:** offline data validator. Godot tests for days 89–92 are waiting until the game
 that's open in the editor is closed (running them would stop it).
+
+## Checkpoint 24 — Day 96 (v3 light and HUD: night light, fairy lights, time hub, stat hub)
+
+**Built**
+- Day 93 `scripts/world/daylight.gd`: the day's light as keyframes — Van Gogh ultramarine night,
+  rose dawn, golden hour at 19:00, violet dusk — and `lamps(minute)`, the glow curve.
+  `scripts/world/night_lights.gd` puts warm light pools on every lamp, shop sign and terrace.
+- Day 94 `scripts/world/fairy_lights.gd`: strings of bulbs over the three terraces, lamp to lamp
+  along the quai and between the plane trees, on their own layer so the night tint doesn't dim
+  them; a slow twinkle. Strings are the scene's `garlands` list.
+- Day 95 `scripts/ui/time_hub.gd`, top right: a sky dial where the sun or moon travels round,
+  the time, weekday and day, part of the day, season and weather. The clock left the top bar.
+- Day 96 `scripts/ui/stat_hub.gd` + `stat_pages.gd`, lower left: one page at a time — Needs,
+  Mood, Skills, Career, People, Money — cycled with H, the gamepad X button or the arrows,
+  with a mood medallion. It replaces the needs panel.
+
+**Decisions**
+- Every look is a constant or keyframe table at the top of its file (light colours, bulb
+  colours, hub sizes), so restyling doesn't mean reading code.
+- Stat pages are plain functions returning rows; a new page is one function and one list entry.
+
+**Verified:** offline data validator. Godot tests for days 89–96 wait until the game that's
+open in the editor is closed.

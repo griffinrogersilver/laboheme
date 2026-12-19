@@ -388,6 +388,12 @@ for sid in _manifest.get("scenes", []):
             for x, ch in enumerate(r):
                 if ch in sc.get("solid_slots", []) and not any((nx, ny) in _seen for nx, ny in ((x, y + 1), (x, y - 1), (x + 1, y), (x - 1, y))):
                     errors.append(f"{where}: door {ch!r} has no open step beside it")
+    # Day 94: fairy-light strings stay inside the map.
+    for i, g in enumerate(sc.get("garlands", [])):
+        for end in ("from", "to"):
+            pt = g.get(end, [])
+            if len(pt) != 2 or not (0 <= pt[0] <= len(rows[0]) and 0 <= pt[1] <= len(rows)):
+                errors.append(f"{where} garland {i}: bad {end} point {pt}")
     # Day 91: props are known kinds and stay inside the map.
     _ptxt = open(os.path.join(ROOT, "..", "scripts", "art", "props.gd"), encoding="utf-8").read()
     _psizes = {k: (int(a), int(b)) for k, a, b in re.findall(r'"(\w+)": Vector2i\((\d+), (\d+)\)', _ptxt.split("const SIZES")[1].split("}")[0])}
