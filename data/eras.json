@@ -1,42 +1,237 @@
 [
   {
-    "id": "1872", "name": "Paris 1872 — Les Poètes Maudits", "short": "1872", "tagline": "Verse and rebellion after the Commune",
+    "id": "1872",
+    "name": "Paris 1872 — Les Poètes Maudits",
+    "short": "1872",
+    "tagline": "Verse and rebellion after the Commune",
     "description": "A year after the Commune was crushed, Paris is rebuilding. Poets meet in back rooms and fight about the future of verse.",
-    "price_mult": 1.0, "rent": 18,
-    "palette": {"street": "#6b6560", "quay": "#8f8574", "wall": "#b8a888", "roof": "#55606e", "grass": "#4f6a3a", "tree": "#2f4a28", "water": "#3a5070", "accent": "#7a2a2a", "door": "#3a2418", "floor": "#6a4a2a", "lamp": "#ffd890", "tint": "#f0e4d0"},
-    "location_names": {"home": "Your garret", "cafe": "Café du Rat Mort", "studio": "Shared atelier, rue Campagne-Première", "salon": "Salon of Nina de Villard", "gallery": "Durand-Ruel, rue Laffitte", "bookshop": "Lemerre, Passage Choiseul", "market": "Les Halles", "cabaret": "L'Eldorado café-concert", "horloge": "Café des Heures Perdues", "park": "Jardin du Luxembourg", "quay": "Bouquinistes, Quai Voltaire"},
-    "struggling_artists": ["a hungry engraver from Belleville", "a Breton landscape painter", "a Communard sculptor living under a false name"]
+    "price_mult": 1.0,
+    "rent": 18,
+    "palette": {
+      "street": "#6b6560",
+      "quay": "#8f8574",
+      "wall": "#b8a888",
+      "roof": "#55606e",
+      "grass": "#4f6a3a",
+      "tree": "#2f4a28",
+      "water": "#3a5070",
+      "accent": "#7a2a2a",
+      "door": "#3a2418",
+      "floor": "#6a4a2a",
+      "lamp": "#ffd890",
+      "tint": "#f0e4d0"
+    },
+    "location_names": {
+      "home": "Your garret",
+      "cafe": "Café du Rat Mort",
+      "studio": "Shared atelier, rue Campagne-Première",
+      "salon": "Salon of Nina de Villard",
+      "gallery": "Durand-Ruel, rue Laffitte",
+      "bookshop": "Lemerre, Passage Choiseul",
+      "market": "Les Halles",
+      "cabaret": "L'Eldorado café-concert",
+      "horloge": "Café des Heures Perdues",
+      "park": "Jardin du Luxembourg",
+      "quay": "Bouquinistes, Quai Voltaire"
+    },
+    "struggling_artists": [
+      "a hungry engraver from Belleville",
+      "a Breton landscape painter",
+      "a Communard sculptor living under a false name"
+    ],
+    "climate": {
+      "fog": 1.8,
+      "rain": 1.3,
+      "clear": 0.8
+    },
+    "climate_note": "Coal smoke and gaslight: fog and drizzle"
   },
   {
-    "id": "1874", "name": "Paris 1874 — L'Impression", "short": "1874", "tagline": "Light, rejection and the first independent show",
+    "id": "1874",
+    "name": "Paris 1874 — L'Impression",
+    "short": "1874",
+    "tagline": "Light, rejection and the first independent show",
     "description": "The official Salon keeps rejecting the young painters of light. They plan an exhibition of their own.",
-    "price_mult": 1.05, "rent": 20,
-    "palette": {"street": "#77706a", "quay": "#a09682", "wall": "#d8c8a8", "roof": "#5a6a80", "grass": "#6a9a4a", "tree": "#3a6a30", "water": "#5a80b0", "accent": "#3a6a9a", "door": "#4a2e1e", "floor": "#7a5a3a", "lamp": "#ffe0a0", "tint": "#fff4e8"},
-    "location_names": {"home": "Lodgings in Batignolles", "cafe": "Café Guerbois", "studio": "Studio, rue Saint-Pétersbourg", "salon": "Madame Charpentier's salon", "gallery": "Nadar's studio, 35 bd des Capucines", "bookshop": "Librairie Charpentier", "market": "Les Halles", "cabaret": "Folies Bergère", "horloge": "Café des Heures Perdues", "park": "Parc Monceau", "quay": "Quai du Louvre"},
-    "struggling_artists": ["Alfred Sisley", "Camille Pissarro", "Armand Guillaumin"]
+    "price_mult": 1.05,
+    "rent": 20,
+    "palette": {
+      "street": "#77706a",
+      "quay": "#a09682",
+      "wall": "#d8c8a8",
+      "roof": "#5a6a80",
+      "grass": "#6a9a4a",
+      "tree": "#3a6a30",
+      "water": "#5a80b0",
+      "accent": "#3a6a9a",
+      "door": "#4a2e1e",
+      "floor": "#7a5a3a",
+      "lamp": "#ffe0a0",
+      "tint": "#fff4e8"
+    },
+    "location_names": {
+      "home": "Lodgings in Batignolles",
+      "cafe": "Café Guerbois",
+      "studio": "Studio, rue Saint-Pétersbourg",
+      "salon": "Madame Charpentier's salon",
+      "gallery": "Nadar's studio, 35 bd des Capucines",
+      "bookshop": "Librairie Charpentier",
+      "market": "Les Halles",
+      "cabaret": "Folies Bergère",
+      "horloge": "Café des Heures Perdues",
+      "park": "Parc Monceau",
+      "quay": "Quai du Louvre"
+    },
+    "struggling_artists": [
+      "Alfred Sisley",
+      "Camille Pissarro",
+      "Armand Guillaumin"
+    ],
+    "climate": {
+      "clear": 1.4,
+      "fog": 1.2,
+      "cloudy": 0.8
+    },
+    "climate_note": "Bright, changeable light — a painter's weather"
   },
   {
-    "id": "1887", "name": "Paris 1887 — Montmartre", "short": "1887", "tagline": "Windmills, cabarets and colour",
+    "id": "1887",
+    "name": "Paris 1887 — Montmartre",
+    "short": "1887",
+    "tagline": "Windmills, cabarets and colour",
     "description": "Montmartre is still half village: windmills, vineyards, cheap rooms and the cabarets of the boulevard de Clichy.",
-    "price_mult": 1.1, "rent": 22,
-    "palette": {"street": "#7a7068", "quay": "#a89a80", "wall": "#e0c890", "roof": "#6a5a70", "grass": "#7aa040", "tree": "#3f7a2a", "water": "#4a70a8", "accent": "#c09020", "door": "#5a3018", "floor": "#8a6a3a", "lamp": "#fff0a0", "tint": "#fff0dc"},
-    "location_names": {"home": "Room on rue Lepic", "cafe": "Café du Tambourin", "studio": "Atelier Cormon", "salon": "Mallarmé's Tuesdays, rue de Rome", "gallery": "Boussod, Valadon & Cie", "bookshop": "Léon Vanier, Quai Saint-Michel", "market": "Père Tanguy's colour shop & market", "cabaret": "Le Chat Noir", "horloge": "Café des Heures Perdues", "park": "The maquis of Montmartre", "quay": "Quai Saint-Michel"},
-    "struggling_artists": ["Émile Bernard", "Louis Anquetin", "Paul Signac"]
+    "price_mult": 1.1,
+    "rent": 22,
+    "palette": {
+      "street": "#7a7068",
+      "quay": "#a89a80",
+      "wall": "#e0c890",
+      "roof": "#6a5a70",
+      "grass": "#7aa040",
+      "tree": "#3f7a2a",
+      "water": "#4a70a8",
+      "accent": "#c09020",
+      "door": "#5a3018",
+      "floor": "#8a6a3a",
+      "lamp": "#fff0a0",
+      "tint": "#fff0dc"
+    },
+    "location_names": {
+      "home": "Room on rue Lepic",
+      "cafe": "Café du Tambourin",
+      "studio": "Atelier Cormon",
+      "salon": "Mallarmé's Tuesdays, rue de Rome",
+      "gallery": "Boussod, Valadon & Cie",
+      "bookshop": "Léon Vanier, Quai Saint-Michel",
+      "market": "Père Tanguy's colour shop & market",
+      "cabaret": "Le Chat Noir",
+      "horloge": "Café des Heures Perdues",
+      "park": "The maquis of Montmartre",
+      "quay": "Quai Saint-Michel"
+    },
+    "struggling_artists": [
+      "Émile Bernard",
+      "Louis Anquetin",
+      "Paul Signac"
+    ],
+    "climate": {
+      "snow": 1.5,
+      "storm": 1.2,
+      "heat": 0.8
+    },
+    "climate_note": "Cold snaps on the Butte, storms over the windmills"
   },
   {
-    "id": "1925", "name": "Paris 1925 — Les Années Folles", "short": "1925", "tagline": "Jazz, expatriates and the Lost Generation",
+    "id": "1925",
+    "name": "Paris 1925 — Les Années Folles",
+    "short": "1925",
+    "tagline": "Jazz, expatriates and the Lost Generation",
     "description": "The dollar is strong and Montparnasse is full of Americans. Jazz plays until dawn.",
-    "price_mult": 2.4, "rent": 50,
-    "palette": {"street": "#5f5d5c", "quay": "#9a9080", "wall": "#cfc6b8", "roof": "#4a5060", "grass": "#5a8a4a", "tree": "#2f5a2a", "water": "#3a6080", "accent": "#b02040", "door": "#2a2a2a", "floor": "#6a5040", "lamp": "#fff6d0", "tint": "#f4f0ff"},
-    "location_names": {"home": "Flat on rue du Cardinal-Lemoine", "cafe": "Le Dôme, Montparnasse", "studio": "La Ruche studios", "salon": "27 rue de Fleurus", "gallery": "Galerie Paul Rosenberg", "bookshop": "Shakespeare and Company", "market": "Marché d'Aligre", "cabaret": "Le Boeuf sur le Toit", "horloge": "Café des Heures Perdues", "park": "Jardin du Luxembourg", "quay": "Quai des Grands-Augustins"},
-    "struggling_artists": ["a Japanese painter from Montparnasse", "a young Catalan painter", "a sculptor from La Ruche"]
+    "price_mult": 2.4,
+    "rent": 50,
+    "palette": {
+      "street": "#5f5d5c",
+      "quay": "#9a9080",
+      "wall": "#cfc6b8",
+      "roof": "#4a5060",
+      "grass": "#5a8a4a",
+      "tree": "#2f5a2a",
+      "water": "#3a6080",
+      "accent": "#b02040",
+      "door": "#2a2a2a",
+      "floor": "#6a5040",
+      "lamp": "#fff6d0",
+      "tint": "#f4f0ff"
+    },
+    "location_names": {
+      "home": "Flat on rue du Cardinal-Lemoine",
+      "cafe": "Le Dôme, Montparnasse",
+      "studio": "La Ruche studios",
+      "salon": "27 rue de Fleurus",
+      "gallery": "Galerie Paul Rosenberg",
+      "bookshop": "Shakespeare and Company",
+      "market": "Marché d'Aligre",
+      "cabaret": "Le Boeuf sur le Toit",
+      "horloge": "Café des Heures Perdues",
+      "park": "Jardin du Luxembourg",
+      "quay": "Quai des Grands-Augustins"
+    },
+    "struggling_artists": [
+      "a Japanese painter from Montparnasse",
+      "a young Catalan painter",
+      "a sculptor from La Ruche"
+    ],
+    "climate": {
+      "heat": 1.8,
+      "clear": 1.2,
+      "snow": 0.7
+    },
+    "climate_note": "Long hot summers on the café terraces"
   },
   {
-    "id": "1971", "name": "Paris 1971 — Le Marais", "short": "1971", "tagline": "Long hair, protest posters and rock 'n' roll",
+    "id": "1971",
+    "name": "Paris 1971 — Le Marais",
+    "short": "1971",
+    "tagline": "Long hair, protest posters and rock 'n' roll",
     "description": "Three years after May '68. The Marais is crumbling and cheap; rock clubs run all night on the Left Bank.",
-    "price_mult": 6.0, "rent": 110,
-    "palette": {"street": "#5a5a5e", "quay": "#9a9488", "wall": "#c8bca8", "roof": "#4a5870", "grass": "#6a9a3a", "tree": "#3a7030", "water": "#4a6a7a", "accent": "#d06a20", "door": "#3a2a3a", "floor": "#7a5a40", "lamp": "#ffe8b0", "tint": "#fff8f0"},
-    "location_names": {"home": "Flat in the Marais", "cafe": "Café de Flore", "studio": "Cité internationale des arts", "salon": "Literary salon, Île Saint-Louis", "gallery": "Gallery on rue de Seine", "bookshop": "Shakespeare and Company, rue de la Bûcherie", "market": "Marché des Enfants Rouges", "cabaret": "Rock'n'Roll Circus", "horloge": "Café des Heures Perdues", "park": "Place des Vosges", "quay": "Quai de Bourbon"},
-    "struggling_artists": ["a poster artist from the Beaux-Arts", "an American hitchhiker who paints", "a street photographer"]
+    "price_mult": 6.0,
+    "rent": 110,
+    "palette": {
+      "street": "#5a5a5e",
+      "quay": "#9a9488",
+      "wall": "#c8bca8",
+      "roof": "#4a5870",
+      "grass": "#6a9a3a",
+      "tree": "#3a7030",
+      "water": "#4a6a7a",
+      "accent": "#d06a20",
+      "door": "#3a2a3a",
+      "floor": "#7a5a40",
+      "lamp": "#ffe8b0",
+      "tint": "#fff8f0"
+    },
+    "location_names": {
+      "home": "Flat in the Marais",
+      "cafe": "Café de Flore",
+      "studio": "Cité internationale des arts",
+      "salon": "Literary salon, Île Saint-Louis",
+      "gallery": "Gallery on rue de Seine",
+      "bookshop": "Shakespeare and Company, rue de la Bûcherie",
+      "market": "Marché des Enfants Rouges",
+      "cabaret": "Rock'n'Roll Circus",
+      "horloge": "Café des Heures Perdues",
+      "park": "Place des Vosges",
+      "quay": "Quai de Bourbon"
+    },
+    "struggling_artists": [
+      "a poster artist from the Beaux-Arts",
+      "an American hitchhiker who paints",
+      "a street photographer"
+    ],
+    "climate": {
+      "rain": 1.3,
+      "cloudy": 1.3,
+      "heat": 1.2
+    },
+    "climate_note": "Grey drizzle and sudden heat"
   }
 ]
