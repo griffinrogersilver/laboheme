@@ -1,0 +1,163 @@
+{
+ "id": "rimbaud",
+ "title": "A Season in Paris",
+ "character": "rimbaud",
+ "ending_title": "A Season in Hell",
+ "summary": "1871–1872: the boy from Charleville storms literary Paris with a poem about a drunken boat.",
+ "steps": [
+  {
+   "id": "arrive",
+   "title": "Come, dear great soul",
+   "intro": "Paul Verlaine has answered your letters and sent the train fare: “Come, dear great soul, we call you, we wait for you.” You arrive with no luggage and a hundred-line poem about a drunken boat.",
+   "objective": "Meet Paul Verlaine at the café.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:verlaine",
+     "delta": 1,
+     "label": "Talk to Verlaine"
+    }
+   ],
+   "dialogue": {
+    "verlaine": "You're the boy from Charleville? You're younger than your poems. My wife's parents have a room for you... please, try to be polite to them."
+   },
+   "rewards": {
+    "xp": {
+     "poetry": 10
+    },
+    "money": 5
+   },
+   "outro": "Verlaine takes you to his in-laws' house on rue Nicolet. Within weeks you have scandalised the family and been shown the door. Verlaine's friends pass you from attic to attic."
+  },
+  {
+   "id": "boat",
+   "title": "The Drunken Boat",
+   "intro": "Verlaine's friends want to hear the boy genius.",
+   "objective": "Recite “Le Bateau ivre” to the poets at the café.",
+   "actions": [
+    {
+     "id": "rb_bateau",
+     "label": "Recite “Le Bateau ivre” to the poets",
+     "location": "cafe",
+     "minutes": 60,
+     "once": true,
+     "needs": {
+      "social": 15
+     },
+     "rep": 5,
+     "xp": {
+      "poetry": 15
+     },
+     "story": {
+      "title": "Le Bateau ivre",
+      "body": "The room goes quiet: a hundred lines of sea and delirium from a boy who has never seen the sea. Some poets applaud. Some never forgive you."
+     }
+    }
+   ],
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:rb_bateau",
+     "delta": 1,
+     "label": "Recite the poem"
+    }
+   ],
+   "rewards": {
+    "career_xp": 30
+   },
+   "outro": "Paris now knows your name, and has opinions about it."
+  },
+  {
+   "id": "zutistes",
+   "title": "The Zutistes",
+   "intro": "In a room at the Hôtel des Étrangers, a group of rebel poets — the Cercle Zutique — keep an album of parodies and insults aimed at famous poets. You are its youngest and fiercest contributor.",
+   "objective": "Write three poems and recite twice at the café.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "create:poem",
+     "delta": 3,
+     "label": "Write poems"
+    },
+    {
+     "type": "counter",
+     "key": "action:recite",
+     "delta": 2,
+     "label": "Recite at the café"
+    }
+   ],
+   "rewards": {
+    "rep": 4,
+    "career_xp": 40
+   },
+   "outro": "The album fills with your mockery. The respectable poets begin to hate you. Good."
+  },
+  {
+   "id": "bonshommes",
+   "title": "The Vilains Bonshommes",
+   "intro": "March 1872. At the monthly dinner of the Vilains Bonshommes a dull poet reads on and on; you punctuate every line with a loud “Merde!”. When the photographer Étienne Carjat throws you out, you lunge at him with Verlaine's sword-cane and graze his hand. You are banned from the dinners.",
+   "objective": "Face Étienne Carjat at the gallery, and keep working until Poetry reaches level 5.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:carjat",
+     "delta": 1,
+     "label": "Talk to Carjat"
+    },
+    {
+     "type": "skill",
+     "skill": "poetry",
+     "level": 5
+    }
+   ],
+   "dialogue": {
+    "carjat": "You came at me with a sword-cane, you little savage. Lucky for you I already took your photograph. That face will outlive us both."
+   },
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "Carjat's portrait of you — the tousled hair, the far-away eyes — will become one of the most famous photographs of any poet."
+  },
+  {
+   "id": "seer",
+   "title": "The Seer",
+   "intro": "You write a sonnet that gives every vowel a colour: A black, E white, I red, U green, O blue. You are inventing a new way of seeing.",
+   "objective": "Create a poem of quality 55 or more.",
+   "conditions": [
+    {
+     "type": "best",
+     "work": "poem",
+     "min": 55
+    }
+   ],
+   "rewards": {
+    "rep": 6,
+    "xp": {
+     "poetry": 30
+    }
+   },
+   "outro": "The poem is “Voyelles”. Generations of students will argue about it."
+  },
+  {
+   "id": "leave",
+   "title": "Leaving Paris",
+   "intro": "Paris is too small. Verlaine is miserable at home. Soon the two of you will walk out of the city together.",
+   "objective": "Become close friends with Verlaine (40) and let three days pass.",
+   "conditions": [
+    {
+     "type": "rel",
+     "npc": "verlaine",
+     "value": 40
+    },
+    {
+     "type": "days",
+     "value": 3
+    }
+   ],
+   "rewards": {
+    "rep": 5
+   },
+   "outro": "July 1872: you and Verlaine leave for Brussels, then London. A year later, in a Brussels hotel, after a drunken quarrel, Verlaine fires a revolver and wounds you in the wrist; he is sentenced to two years in prison. That same year you print “Une Saison en enfer”. Then, at about twenty, you stop writing poetry altogether. You become a trader in Aden and Harar, and die in Marseille in 1891, aged 37 — while “Illuminations”, published through Verlaine's efforts, makes you a legend you never cared to be."
+  }
+ ]
+}
