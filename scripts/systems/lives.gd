@@ -1,0 +1,52 @@
+extends RefCounted
+## Past lives (day 46): retiring ends a life. Its biography becomes the epilogue, and a short
+## record is kept in user://lives.json, shown as "Past lives" on the title screen (newest first,
+## at most 30). The save is kept as user://save_retired.json rather than deleted.
+
+const SaveLoad = preload("res://scripts/systems/save_load.gd")
+const Memoirs = preload("res://scripts/systems/memoirs.gd")
+const Careers = preload("res://scripts/systems/careers.gd")
+
+const MAX_LIVES := 30
+static var path := "user://lives.json"
+static var retired_save_path := "user://save_retired.json"
+static var move_save := true   # tests switch this off so they never touch your real save
+
+
+static func all() -> Array:
+	if not FileAccess.file_exists(path):
+		return []
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return parsed if parsed is Array else []
+
+
+## Ends the current life: records it, sets the save aside, stops the game. Returns the record.
+static func retire() -> Dictionary:
+	var entry := {
+		"name": Game.display_name, "character": Game.character_id, "career": Careers.display_name(),
+		"title": Careers.title(), "era": Game.native_era, "days": Game.day, "reputation": int(Game.reputation),
+		"money": int(Game.money), "memoirs": Game.memoirs.size(), "biography": Memoirs.biography(),
+		"ended": Time.get_date_string_from_system(),
+	}
+	var lives := all()
+	lives.push_front(entry)
+	if lives.size() > MAX_LIVES:
+		lives = lives.slice(0, MAX_LIVES)
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify(lives, "  "))
+		f.close()
+	if move_save and FileAccess.file_exists(SaveLoad.SAVE_PATH):
+		DirAccess.rename_absolute(SaveLoad.SAVE_PATH, retired_save_path)
+	Game.log_event("Retired after %d days." % Game.day)
+	Game.running = false
+	Game.ui_lock = 0
+	Events.game_over.emit("retired")
+	return entry
+
+
+## Title-screen text for one past life.
+static func summary(e: Dictionary) -> String:
+	return "[b]%s[/b] — %s, %s · %d days · reputation %d · %d memoirs\n[i]%s[/i]" % [
+		e.get("name", "?"), e.get("title", ""), e.get("career", ""), int(e.get("days", 0)),
+		int(e.get("reputation", 0)), int(e.get("memoirs", 0)), e.get("biography", "")]

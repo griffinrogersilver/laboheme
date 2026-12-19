@@ -2,8 +2,11 @@ extends "res://scripts/ui/modal.gd"
 ## Settings and pause menu (Esc / gamepad Start): volumes per bus, default speed, large text,
 ## fullscreen, save / load / quit. Persisted in user://settings.cfg.
 
+const Lives = preload("res://scripts/systems/lives.gd")
 const PATH := "user://settings.cfg"
 const BUSES := ["Music", "SFX", "Ambience"]
+
+var _retire_armed := false
 
 signal large_text_changed(on: bool)
 
@@ -81,6 +84,7 @@ func open_menu() -> void:
 	var row2 := HBoxContainer.new()
 	if Game.running:
 		row2.add_child(UiKit.button("Save game", func(): Game.save_game(), 8))
+		row2.add_child(UiKit.button("Really retire? Press again" if _retire_armed else "Retire…", _retire, 8))
 	row2.add_child(UiKit.button("Load game", _load, 8))
 	row2.add_child(UiKit.button("Quit", func(): get_tree().quit(), 8))
 	body.add_child(row2)
@@ -105,6 +109,17 @@ func set_value(key: String, v) -> void:
 	save_settings()
 	if key == "speed":
 		open_menu()
+
+
+## Day 46: retiring ends this life; the button asks once more before it does.
+func _retire() -> void:
+	if not _retire_armed:
+		_retire_armed = true
+		open_menu()
+		return
+	_retire_armed = false
+	close_modal()
+	Lives.retire()
 
 
 func _load() -> void:

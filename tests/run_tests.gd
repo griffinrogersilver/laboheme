@@ -18,6 +18,7 @@ const Commissions = preload("res://scripts/systems/commissions.gd")
 const Guide = preload("res://scripts/systems/guide.gd")
 const Critics = preload("res://scripts/systems/critics.gd")
 const Apprentice = preload("res://scripts/systems/apprentice.gd")
+const Lives = preload("res://scripts/systems/lives.gd")
 
 var passed := 0
 var failed := 0
@@ -54,6 +55,7 @@ func _ready() -> void:
 	test_critics()
 	test_biography()
 	test_apprentice()
+	test_past_lives()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -924,5 +926,34 @@ func test_apprentice() -> void:
 	Game.day += int(Data.apprentices["leaves_after_days"]) + 1
 	Apprentice.daily()
 	check(not Apprentice.has() and Game.count("apprentice_left") == 1, "a neglected apprentice leaves")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 46: retiring ends a life and keeps it among the past lives (never touching the real save).
+func test_past_lives() -> void:
+	var real_path: String = Lives.path
+	Lives.path = "user://lives_test.json"
+	Lives.move_save = false
+	if FileAccess.file_exists(Lives.path):
+		DirAccess.remove_absolute(Lives.path)
+	check(Lives.all().is_empty(), "no past lives to begin with")
+	Game.new_game("custom", {"name": "Retiree", "career": "painter", "era": "1925"})
+	Game.memoirs = {"first_work": {"day": 2, "era": "1925"}}
+	Game.day = 12
+	var e := Lives.retire()
+	check(not Game.running, "retiring ends the life")
+	check(Lives.all().size() == 1 and Lives.all()[0]["name"] == "Retiree", "the life is remembered")
+	check(String(e["biography"]).contains("made something of their own"), "with its biography as the epilogue")
+	check(int(e["days"]) == 12 and int(e["memoirs"]) == 1, "and its days and memoirs")
+	check(Lives.summary(e).contains("Retiree"), "the title screen can show it")
+	for i in Lives.MAX_LIVES + 3:
+		Game.new_game("custom", {"name": "Life %d" % i, "career": "poet", "era": "1872"})
+		Lives.retire()
+	check(Lives.all().size() == Lives.MAX_LIVES, "at most %d past lives are kept" % Lives.MAX_LIVES)
+	check(Lives.all()[0]["name"] == "Life %d" % (Lives.MAX_LIVES + 2), "newest first")
+	DirAccess.remove_absolute(Lives.path)
+	Lives.path = real_path
+	Lives.move_save = true
 	Game.ui_lock = 0
 	Game.running = false
