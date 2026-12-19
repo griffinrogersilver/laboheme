@@ -140,11 +140,14 @@ func _works() -> String:
 	for w in Game.works:
 		s += "  “%s” — %s, quality %d, worth ~%s ₣ (%s)\n" % [w["title"], w["type"], int(w["quality"]), Economy.fmt(w["value"]), w["era"]]
 		s += "      [color=#9a8a70]%s[/color]\n" % work_advice(w)
-	s += "\n[b]Collection[/b]  value %s ₣\n" % Economy.fmt(Economy.collection_value())
+	var paid := 0.0
+	for c in Game.collection:
+		paid += float(c.get("bought", 0.0))
+	s += "\n[b]Collection[/b]  value %s ₣ (paid %s ₣)\n" % [Economy.fmt(Economy.collection_value()), Economy.fmt(paid)]
 	if Game.collection.is_empty():
 		s += "  (none)\n"
 	for c in Game.collection:
-		s += "  %s — “%s”: %s ₣ (paid %s)\n" % [c["artist"], c["title"], Economy.fmt(c["value"]), Economy.fmt(c["bought"])]
+		s += "  %s — “%s”: %s ₣ (paid %s)%s\n" % [c["artist"], c["title"], Economy.fmt(c["value"]), Economy.fmt(c["bought"]), "  ★ discovered" if c.get("discovered", false) else ""]
 	s += "\nSold so far: %d works · Earned %d ₣" % [Game.count("sell_any"), Game.count("earned")]
 	return s
 

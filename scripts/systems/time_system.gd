@@ -10,6 +10,7 @@ const Exhibitions = preload("res://scripts/systems/exhibitions.gd")
 const Commissions = preload("res://scripts/systems/commissions.gd")
 const Apprentice = preload("res://scripts/systems/apprentice.gd")
 const SeasonReview = preload("res://scripts/systems/season_review.gd")
+const Collection = preload("res://scripts/systems/collection.gd")
 
 const DAY_NAMES := ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 const EXHAUSTION_HOUR := 2
@@ -47,6 +48,7 @@ static func _new_day() -> void:
 	Commissions.daily()
 	Apprentice.daily()
 	SeasonReview.daily()
+	Collection.weekly()
 	RandomEvents.roll_daily()
 	Events.day_started.emit(Game.day)
 

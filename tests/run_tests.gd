@@ -22,6 +22,7 @@ const Lives = preload("res://scripts/systems/lives.gd")
 const SeasonReview = preload("res://scripts/systems/season_review.gd")
 const TitleScript = preload("res://scripts/ui/title_screen.gd")
 const JournalScript = preload("res://scripts/ui/journal.gd")
+const Collection = preload("res://scripts/systems/collection.gd")
 
 var passed := 0
 var failed := 0
@@ -67,6 +68,7 @@ func _ready() -> void:
 	test_rival_entries()
 	test_vernissage()
 	test_works_advice()
+	test_collection_market()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1214,5 +1216,38 @@ func test_works_advice() -> void:
 	Game.commissions = [{"id": "z", "npc": "renoir", "type": "painting", "min_q": 0, "fee": 5.0, "due": Game.day + 3, "what": "a test"}]
 	check(JournalScript.work_advice(w).contains("commission"), "a matching commission is mentioned")
 	Game.commissions = []
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 59: collected canvases drift in value weekly; sometimes an artist is discovered.
+func test_collection_market() -> void:
+	Game.new_game("stein")
+	Game.collection = [{"title": "T", "artist": "A", "value": 100.0, "bought": 40.0}]
+	var c: Dictionary = Game.collection[0]
+	Collection.revalue(c, 0.9)
+	check(float(c["value"]) >= 95.0 and float(c["value"]) <= 112.0, "a normal week moves value a little (%s)" % str(c["value"]))
+	var before := float(c["value"])
+	Collection.revalue(c, 0.0)
+	check(is_equal_approx(float(c["value"]), snappedf(before * 3.0, 0.5)) and c["discovered"], "a discovery triples the value")
+	Collection.revalue(c, 0.0)
+	check(float(c["value"]) < before * 3.0 * 1.2, "an artist is only discovered once")
+	Game.check_progress()
+	check(Game.memoirs.has("good_eye"), "a discovery is a memoir")
+	seed(11)
+	Game.collection = []
+	for i in 50:
+		Game.collection.append({"title": "T%d" % i, "artist": "A", "value": 100.0, "bought": 50.0})
+	for week in 8:
+		Game.day = (week + 1) * 7
+		Collection.weekly()
+	check(Economy.collection_value() > 50 * 100.0, "over two months a collection tends to rise (%d)" % int(Economy.collection_value()))
+	Game.day = 8
+	var v := Economy.collection_value()
+	Collection.weekly()
+	check(is_equal_approx(Economy.collection_value(), v), "values only move on the seventh day")
+	var j = JournalScript.new()
+	check(j._works().contains("paid"), "the journal shows what the collection cost")
+	j.free()
 	Game.ui_lock = 0
 	Game.running = false
