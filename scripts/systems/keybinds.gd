@@ -75,3 +75,10 @@ static func from_dict(d: Dictionary) -> void:
 static func reset() -> void:
 	for a in REBINDABLE:
 		rebind(a, int(DEFAULTS[a]))
+
+
+## The HUD's help line, built from the current keys (day 68).
+static func help_text() -> String:
+	return "%s%s%s%s move · %s interact · %s journal · 1-3 speed · %s pause · M mute · Esc settings · F5/F9 save/load" % [
+		label("move_up"), label("move_left"), label("move_down"), label("move_right"),
+		label("interact"), label("journal"), label("pause")]

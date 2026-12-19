@@ -1369,3 +1369,7 @@ func test_keybinds() -> void:
 	check(Keybinds.primary("move_down") == KEY_I, "saved keys load back")
 	Keybinds.reset()
 	check(Keybinds.label("journal") == "J", "keys have readable names")
+	check(Keybinds.help_text().begins_with("WASD move · E interact · J journal"), "the help line shows the default keys")
+	Keybinds.rebind("journal", KEY_K)
+	check(Keybinds.help_text().contains("K journal"), "the help line follows a rebind")
+	Keybinds.reset()

@@ -6,6 +6,7 @@ const Needs = preload("res://scripts/systems/needs_system.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
+const Keybinds = preload("res://scripts/systems/keybinds.gd")
 
 var _name: Label
 var _clock: Label
@@ -17,6 +18,7 @@ var _bars := {}
 var _objectives: Label
 var prompt: Label
 var _toasts: VBoxContainer
+var _help: Label
 
 
 func _ready() -> void:
@@ -77,11 +79,11 @@ func _ready() -> void:
 	prompt.position = Vector2(140, 300)
 	add_child(prompt)
 
-	var help := UiKit.label("WASD move · E interact · J journal · 1-3 speed · P pause · M mute · Esc settings · F5/F9 save/load", 6, Color(0.85, 0.8, 0.7))
-	help.add_theme_color_override("font_outline_color", Color(0, 0, 0))
-	help.add_theme_constant_override("outline_size", 3)
-	help.position = Vector2(155, 348)
-	add_child(help)
+	_help = UiKit.label(Keybinds.help_text(), 6, Color(0.85, 0.8, 0.7))
+	_help.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	_help.add_theme_constant_override("outline_size", 3)
+	_help.position = Vector2(155, 348)
+	add_child(_help)
 
 	_toasts = VBoxContainer.new()
 	_toasts.position = Vector2(400, 230)
@@ -99,6 +101,8 @@ func _ready() -> void:
 
 
 func refresh() -> void:
+	if _help != null:
+		_help.text = Keybinds.help_text()
 	if Game.character_id == "" and Game.display_name == "":
 		return
 	_name.text = "%s · %s %s" % [Game.display_name, Game.career_title(), "(" + Game.career_name() + ")"]
