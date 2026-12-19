@@ -1,0 +1,110 @@
+{
+ "id": "seine",
+ "name": "The quai and the boulevard",
+ "note": "Rows of the map; each character is explained in the legend. Digits and P/Q are doors or places (see slots).",
+ "map": [
+  "rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.ggggggggg",
+  "rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.gTgggggTg",
+  "############.############.############.ggggggggg",
+  "############.############.############.ggggTgggg",
+  "###0###a1a##.###2####3###.###4###a5a##.ggggggggg",
+  "..L.....L.....L.....L.....L.....L......gggbggggg",
+  ".......................................gTggggggg",
+  ".......................................gggggggTg",
+  "rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.ggggPgggg",
+  "rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.gggggbggg",
+  "############.############.############.ggggggggg",
+  "############.############.############.gggTggggg",
+  "###a6a######.####a7a#####.####a8a#####.ggggggggg",
+  ".......................................gggggggTg",
+  ".......................................gTggggggg",
+  "..L.....L.....L.....L.....L.....L......ggggggggg",
+  "qqqqqqqqqqQqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
+  "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq"
+ ],
+ "legend": {
+  ".": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "a": {
+   "tile": "awning",
+   "solid": true
+  },
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  "T": {
+   "tile": "tree",
+   "solid": true
+  },
+  "b": {
+   "tile": "bench"
+  },
+  "L": {
+   "tile": "lamp"
+  },
+  "q": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "w": {
+   "tile": "water",
+   "vary": "water3",
+   "solid": true
+  },
+  "=": {
+   "tile": "floor"
+  }
+ },
+ "slots": {
+  "0": "home",
+  "1": "cafe",
+  "2": "studio",
+  "3": "salon",
+  "4": "gallery",
+  "5": "bookshop",
+  "6": "market",
+  "7": "cabaret",
+  "8": "horloge",
+  "P": "park",
+  "Q": "quay"
+ },
+ "slot_tiles": {
+  "P": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  "Q": {
+   "tile": "quay",
+   "vary": "checker2"
+  }
+ },
+ "solid_slots": [
+  "0",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8"
+ ]
+}
