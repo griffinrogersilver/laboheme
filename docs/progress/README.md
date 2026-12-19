@@ -1,0 +1,23 @@
+# Progress reports — every 5 days
+
+Each report covers five planned development days: what was done, the decisions made, the compromises accepted, and every branch with its commit. Every branch listed is on GitHub at https://github.com/griffinrogersilver/laboheme.
+
+> The days are planned units of work from [`docs/PLAN.md`](../PLAN.md). The build ran in one continuous session, and commit dates are real, not back-dated. Separately, a checkpoint was made every 4 days (`checkpoints/day-04/08/12/16/20`) to meet the 4-day recovery point objective; see [`docs/DEVLOG.md`](../DEVLOG.md).
+
+| Report | Days | Theme | Branches |
+|---|---|---|---|
+| [Days 1–5](days-01-05.md) | 01-05 | Foundation: plan, engine, world, time, needs, location menus | 3 |
+| [Days 6–10](days-06-10.md) | 06-10 | Economy, leveling and all six careers | 8 |
+| [Days 11–15](days-11-15.md) | 11-15 | Eras, people and the first four stories | 7 |
+| [Days 16–20](days-16-20.md) | 16-20 | The last stories, the original plot, release, testing on your machine, GitHub | 13 |
+
+## Long-lived branches
+
+| Branch | Role |
+|---|---|
+| `main` | releases and checkpoints only |
+| `develop` | integration branch; every feature merges here |
+| `docs` | plan, devlog, README and these reports |
+| `checkpoints/day-NN` | the state at the end of each 4-day checkpoint |
+| `release/v1.0.0` | the 1.0 release |
+| `backups` | git bundles of every checkpoint (these include the tags) |
