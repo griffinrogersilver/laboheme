@@ -77,7 +77,7 @@ func _ready() -> void:
 	prompt.position = Vector2(140, 300)
 	add_child(prompt)
 
-	var help := UiKit.label("WASD move · E interact · J journal · 1-3 speed · P pause · M mute · F5 save · F9 load", 6, Color(0.85, 0.8, 0.7))
+	var help := UiKit.label("WASD move · E interact · J journal · 1-3 speed · P pause · M mute · Esc settings · F5/F9 save/load", 6, Color(0.85, 0.8, 0.7))
 	help.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	help.add_theme_constant_override("outline_size", 3)
 	help.position = Vector2(155, 348)
