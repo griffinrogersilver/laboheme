@@ -1643,3 +1643,13 @@ func test_scene_data() -> void:
 			none_visible = false
 	check(none_visible, "no glow by day")
 	NL.free()
+	# day 94: fairy lights
+	var FL = load("res://scripts/world/fairy_lights.gd")
+	check(sc.garlands.size() >= 8, "fairy lights hang over terraces and along the quai (%d strings)" % sc.garlands.size())
+	var bulbs: Array = FL.bulbs_for({"from": [0, 0], "to": [4, 0], "sag": 0.5})
+	var mid: Vector2 = bulbs[bulbs.size() / 2]
+	check(bulbs.size() >= 8 and mid.y > 4.0 and is_equal_approx(bulbs[0].y, 0.0), "a string of lights sags in the middle")
+	var fl = FL.new()
+	fl.setup(sc)
+	check(fl.bulb_count() > 100, "plenty of bulbs (%d)" % fl.bulb_count())
+	fl.free()
