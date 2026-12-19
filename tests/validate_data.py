@@ -295,6 +295,12 @@ for m in _mem:
     if re.match(r"(was|has|is)\b", m.get("bio", "")):
         errors.append(f"{where}: bio clause must agree with 'they' ({m.get('bio')})")
 
+# Day 44: apprentices need names in every era.
+_appr = load("apprentices.json") or {}
+for era_id in eras:
+    if not _appr.get("names", {}).get(era_id):
+        errors.append(f"apprentices: no names for era {era_id}")
+
 # Day 42: critics need a paper for every era, review lines for every outcome, and two %s slots.
 _crit = load("critics.json") or {}
 for era_id in eras:
