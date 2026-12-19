@@ -584,3 +584,26 @@ func test_story_choices() -> void:
 				check(st["choices"].size() >= 2, "%s/%s offers a real choice" % [pid, st["id"]])
 	Game.ui_lock = 0
 	Game.running = false
+
+
+func test_settings_and_input() -> void:
+	for bus in ["Music", "SFX", "Ambience"]:
+		check(AudioServer.get_bus_index(bus) >= 0, "audio bus %s exists" % bus)
+	check(Audio.music_player.bus == "Music", "music plays on the Music bus")
+	var has_pad := false
+	for ev in InputMap.action_get_events("interact"):
+		if ev is InputEventJoypadButton:
+			has_pad = true
+	check(has_pad, "a gamepad button can interact")
+	check(InputMap.has_action("settings"), "Start opens settings")
+	var SettingsScript = load("res://scripts/ui/settings_menu.gd")
+	var sm = SettingsScript.new()
+	add_child(sm)
+	sm.set_value("Music", 0.5)
+	check(absf(db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Music"))) - 0.5) < 0.01, "the music slider sets the bus volume")
+	var cfg := ConfigFile.new()
+	check(cfg.load("user://settings.cfg") == OK and absf(float(cfg.get_value("settings", "Music", 0.0)) - 0.5) < 0.01, "settings are saved")
+	sm.set_value("Music", 0.8)
+	sm.close_modal()
+	sm.queue_free()
+	Game.ui_lock = 0

@@ -97,6 +97,30 @@ func _register_inputs() -> void:
 			var ev := InputEventKey.new()
 			ev.physical_keycode = k
 			InputMap.action_add_event(action, ev)
+	# Gamepad (day 34): left stick and d-pad move, A interact, Y journal, B back, Start settings,
+	# shoulders change speed.
+	var pad := {
+		"move_up": JOY_BUTTON_DPAD_UP, "move_down": JOY_BUTTON_DPAD_DOWN,
+		"move_left": JOY_BUTTON_DPAD_LEFT, "move_right": JOY_BUTTON_DPAD_RIGHT,
+		"interact": JOY_BUTTON_A, "journal": JOY_BUTTON_Y, "ui_close": JOY_BUTTON_B,
+		"speed_1": JOY_BUTTON_LEFT_SHOULDER, "speed_3": JOY_BUTTON_RIGHT_SHOULDER,
+	}
+	for action in pad:
+		var jb := InputEventJoypadButton.new()
+		jb.button_index = pad[action]
+		InputMap.action_add_event(action, jb)
+	var axes := {"move_left": [JOY_AXIS_LEFT_X, -1.0], "move_right": [JOY_AXIS_LEFT_X, 1.0],
+		"move_up": [JOY_AXIS_LEFT_Y, -1.0], "move_down": [JOY_AXIS_LEFT_Y, 1.0]}
+	for action in axes:
+		var jm := InputEventJoypadMotion.new()
+		jm.axis = axes[action][0]
+		jm.axis_value = axes[action][1]
+		InputMap.action_add_event(action, jm)
+	if not InputMap.has_action("settings"):
+		InputMap.add_action("settings")
+		var st := InputEventJoypadButton.new()
+		st.button_index = JOY_BUTTON_START
+		InputMap.action_add_event("settings", st)
 
 
 func reset_state() -> void:

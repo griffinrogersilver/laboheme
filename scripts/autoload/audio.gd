@@ -40,14 +40,22 @@ var _prefetch_started := false
 
 
 func _ready() -> void:
+	for bus in ["Music", "SFX", "Ambience"]:
+		if AudioServer.get_bus_index(bus) < 0:
+			AudioServer.add_bus()
+			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
+			AudioServer.set_bus_send(AudioServer.bus_count - 1, "Master")
 	music_player = AudioStreamPlayer.new()
+	music_player.bus = "Music"
 	music_player.volume_db = MUSIC_DB
 	add_child(music_player)
 	ambience_player = AudioStreamPlayer.new()
+	ambience_player.bus = "Ambience"
 	ambience_player.volume_db = AMBIENCE_DB
 	add_child(ambience_player)
 	for i in 4:
 		var p := AudioStreamPlayer.new()
+		p.bus = "SFX"
 		p.volume_db = -8.0
 		add_child(p)
 		_sfx_players.append(p)

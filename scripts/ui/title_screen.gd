@@ -70,6 +70,7 @@ func show_main() -> void:
 		_content.add_child(_big_button("Continue your life", func(): SaveLoad.load_game()))
 	_content.add_child(_big_button("Begin a new life", show_characters))
 	_content.add_child(_big_button("Quit", func(): get_tree().quit()))
+	_focus_first.call_deferred()
 	if not Data.load_errors.is_empty():
 		_content.add_child(UiKit.wrap_label("Data errors:\n" + "\n".join(PackedStringArray(Data.load_errors)), 7, 400))
 
@@ -101,6 +102,7 @@ func show_characters() -> void:
 		grid.add_child(_card(id, c, locked))
 	grid.add_child(_custom_card())
 	_content.add_child(UiKit.button("Back", show_main))
+	_focus_first.call_deferred()
 
 
 func _card(id: String, c: Dictionary, locked: bool) -> PanelContainer:
@@ -191,3 +193,14 @@ func _start_custom() -> void:
 
 func _start(id: String, custom: Dictionary) -> void:
 	Game.new_game(id, custom)
+
+
+## Keyboard/gamepad focus on the first enabled button (day 34).
+func _focus_first() -> void:
+	var stack: Array = [_content]
+	while not stack.is_empty():
+		var n = stack.pop_front()
+		if n is BaseButton and n.is_visible_in_tree() and not n.disabled:
+			n.grab_focus()
+			return
+		stack.append_array(n.get_children())
