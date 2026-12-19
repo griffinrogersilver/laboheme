@@ -5,6 +5,9 @@ const Needs = preload("res://scripts/systems/needs_system.gd")
 const HOME_NAMES := ["No fixed abode", "Attic garret", "Two-room flat", "Studio apartment"]
 const HOME_RENT_FACTOR := [0.0, 1.0, 1.9, 3.4]
 const HOME_SLEEP_QUALITY := [0.55, 0.85, 1.0, 1.15]
+## Global income dial, tuned by tools/balance_sim.py (day 23): with 0.3 a new painter in 1872
+## earns ~16 ₣/day against 18 ₣/week rent, and no career earns more than ~2.5x another.
+const INCOME_SCALE := 0.3
 
 
 static func fmt(amount: float) -> String:
@@ -41,7 +44,7 @@ static func create_work(work_type: String, skill: String, base_value: float, bon
 	var q := (12.0 + lvl * 7.5 + Game.career_rank * 1.5 + bonus) * Needs.work_multiplier()
 	q += randf_range(-8.0, 8.0)
 	q = clampf(q, 1.0, 100.0)
-	var value := base_value * (q / 50.0) * (1.0 + (Game.career_rank - 1) * 0.18) \
+	var value := INCOME_SCALE * base_value * (q / 50.0) * (1.0 + (Game.career_rank - 1) * 0.18) \
 		* price_mult() * (1.0 + Game.reputation / 150.0)
 	var w := {
 		"type": work_type,

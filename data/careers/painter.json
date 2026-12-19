@@ -12,47 +12,47 @@
   },
   {
    "title": "Art student",
-   "xp": 60,
+   "xp": 150,
    "text": "The masters let you sit at the back of the atelier."
   },
   {
    "title": "Copyist at the Louvre",
-   "xp": 150,
+   "xp": 400,
    "text": "You copy old masters for a few francs and learn their secrets."
   },
   {
    "title": "Plein-air painter",
-   "xp": 280,
+   "xp": 800,
    "text": "You carry your easel out into the light."
   },
   {
    "title": "Exhibited painter",
-   "xp": 450,
+   "xp": 1400,
    "text": "Your canvases hang in public at last, even if the critics laugh."
   },
   {
    "title": "Recognised painter",
-   "xp": 680,
+   "xp": 2200,
    "text": "Dealers know your name."
   },
   {
    "title": "Leader of the avant-garde",
-   "xp": 960,
+   "xp": 3300,
    "text": "Younger painters copy your brushwork."
   },
   {
    "title": "Celebrated master",
-   "xp": 1300,
+   "xp": 4700,
    "text": "Collectors queue at your studio door."
   },
   {
    "title": "Living legend",
-   "xp": 1700,
+   "xp": 6400,
    "text": "Your early sketches sell for small fortunes."
   },
   {
    "title": "Immortal of the museums",
-   "xp": 2200,
+   "xp": 8500,
    "text": "Your paintings belong to the ages now."
   }
  ],

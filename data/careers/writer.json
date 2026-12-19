@@ -12,47 +12,47 @@
   },
   {
    "title": "Copy boy",
-   "xp": 60,
+   "xp": 150,
    "text": "An editor lets you rewrite other people's copy."
   },
   {
    "title": "Columnist",
-   "xp": 150,
+   "xp": 400,
    "text": "You have a column, a byline and a deadline."
   },
   {
    "title": "Short-story writer",
-   "xp": 280,
+   "xp": 800,
    "text": "Magazines pay for your stories."
   },
   {
    "title": "Published novelist",
-   "xp": 450,
+   "xp": 1400,
    "text": "There is a book with your name on its spine."
   },
   {
    "title": "Respected novelist",
-   "xp": 680,
+   "xp": 2200,
    "text": "Critics take you seriously."
   },
   {
    "title": "Literary lion",
-   "xp": 960,
+   "xp": 3300,
    "text": "Young writers come to you for advice you never follow yourself."
   },
   {
    "title": "Great writer",
-   "xp": 1300,
+   "xp": 4700,
    "text": "Your books are translated."
   },
   {
    "title": "Nobel hopeful",
-   "xp": 1700,
+   "xp": 6400,
    "text": "The Swedes are said to be reading you."
   },
   {
    "title": "Immortal",
-   "xp": 2200,
+   "xp": 8500,
    "text": "Your sentences are quoted by people who never read your books."
   }
  ],
@@ -129,7 +129,7 @@
    "produce": {
     "type": "story",
     "skill": "prose",
-    "base_value": 45
+    "base_value": 30
    },
    "xp": {
     "prose": 18

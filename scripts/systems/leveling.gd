@@ -1,6 +1,7 @@
 extends RefCounted
-## Skill XP curve. Levels 1–10. Cumulative XP for level L = 30 * (L-1)^1.6
-##   L2: 30   L3: 91   L4: 174   L5: 278   L6: 395   L7: 527   L8: 671   L9: 827   L10: 1003
+## Skill XP curve. Levels 1–10. Cumulative XP for level L = 110 * (L-1)^1.6
+##   L2: 110  L3: 333  L4: 638  L5: 1011  L6: 1445  L7: 1934  L8: 2475  L9: 3064  L10: 3700
+## Tuned on day 23 so a focused life reaches level ~6 in its main skill after 30 days.
 
 const MAX_LEVEL := 10
 
@@ -8,7 +9,7 @@ const MAX_LEVEL := 10
 static func xp_for_level(level: int) -> int:
 	if level <= 1:
 		return 0
-	return int(round(30.0 * pow(level - 1, 1.6)))
+	return int(round(110.0 * pow(level - 1, 1.6)))
 
 
 static func level_for_xp(xp: int) -> int:

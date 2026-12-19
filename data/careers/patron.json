@@ -3,7 +3,7 @@
  "name": "Patron of the Arts",
  "skill": "charm",
  "start_money": 400,
- "daily_income": 5,
+ "daily_income": 10,
  "description": "Live on an allowance, host salons, commission portraits and buy canvases from unknowns. Your collection appreciates over time; your reputation grows with every artist you help.",
  "ranks": [
   {
@@ -13,47 +13,47 @@
   },
   {
    "title": "Collector",
-   "xp": 60,
+   "xp": 150,
    "text": "Your walls begin to fill."
   },
   {
    "title": "Hostess / Host",
-   "xp": 150,
+   "xp": 400,
    "text": "People ask to be invited on your evenings."
   },
   {
    "title": "Benefactor",
-   "xp": 280,
+   "xp": 800,
    "text": "Starving painters thank you by name."
   },
   {
    "title": "Patron of note",
-   "xp": 450,
+   "xp": 1400,
    "text": "Your patronage is a recommendation in itself."
   },
   {
    "title": "Arbiter of taste",
-   "xp": 680,
+   "xp": 2200,
    "text": "When you praise a painter, prices rise."
   },
   {
    "title": "Kingmaker",
-   "xp": 960,
+   "xp": 3300,
    "text": "You make careers with a word."
   },
   {
    "title": "Legend of the salons",
-   "xp": 1300,
+   "xp": 4700,
    "text": "Every memoir of the age mentions your evenings."
   },
   {
    "title": "Muse of an era",
-   "xp": 1700,
+   "xp": 6400,
    "text": "An era is named after the people you gathered."
   },
   {
    "title": "Immortal patron",
-   "xp": 2200,
+   "xp": 8500,
    "text": "The museum wing bears your name."
   }
  ],
@@ -63,7 +63,7 @@
    "label": "Host your salon",
    "location": "salon",
    "minutes": 240,
-   "cost": 30,
+   "cost": 15,
    "special": "host_salon",
    "needs": {
     "social": 35,
@@ -81,7 +81,7 @@
    "label": "Commission a portrait",
    "location": "studio",
    "minutes": 90,
-   "cost": 60,
+   "cost": 40,
    "special": "commission",
    "xp": {
     "commerce": 8,

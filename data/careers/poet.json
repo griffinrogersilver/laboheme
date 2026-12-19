@@ -12,47 +12,47 @@
   },
   {
    "title": "Café versifier",
-   "xp": 60,
+   "xp": 150,
    "text": "Strangers at the café ask you to recite again."
   },
   {
    "title": "Published in a little review",
-   "xp": 150,
+   "xp": 400,
    "text": "Your name in print, in a review with forty subscribers."
   },
   {
    "title": "Parnassian hopeful",
-   "xp": 280,
+   "xp": 800,
    "text": "The established poets notice you — and disapprove."
   },
   {
    "title": "Poète maudit",
-   "xp": 450,
+   "xp": 1400,
    "text": "Cursed, celebrated, and broke."
   },
   {
    "title": "Voice of a generation",
-   "xp": 680,
+   "xp": 2200,
    "text": "Students carry your poems in their pockets."
   },
   {
    "title": "Symbolist master",
-   "xp": 960,
+   "xp": 3300,
    "text": "A whole school of poets calls you master."
   },
   {
    "title": "Prince of Poets",
-   "xp": 1300,
+   "xp": 4700,
    "text": "The young poets of Paris elect you their prince."
   },
   {
    "title": "Immortal of verse",
-   "xp": 1700,
+   "xp": 6400,
    "text": "Your lines are taught in lycées."
   },
   {
    "title": "Legend",
-   "xp": 2200,
+   "xp": 8500,
    "text": "Paris names a street after you."
   }
  ],

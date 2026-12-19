@@ -29,6 +29,7 @@ func _ready() -> void:
 	test_save_roundtrip()
 	test_schedules_and_routes()
 	test_audio()
+	test_balance()
 	print("=== %d passed, %d failed ===" % [passed, failed])
 	get_tree().quit(1 if failed > 0 else 0)
 
@@ -256,3 +257,22 @@ func test_audio() -> void:
 	for s in ["click", "coin", "page", "levelup"]:
 		check(Audio.make_sfx(s).size() > 100, "sound effect %s exists" % s)
 	check(Audio.ambience(1.0).size() == Audio.RATE, "ambience has the right length")
+
+
+## Day 23 balance targets (see docs/BALANCE.md): early wages are modest next to rent.
+func test_balance() -> void:
+	Game.new_game("custom", {"name": "Wage", "career": "poet", "era": "1872"})
+	for k in Game.NEED_KEYS:
+		Game.needs[k] = 80.0
+	var before := Game.money
+	var recite: Dictionary = {}
+	for a in Careers.actions_at("cafe"):
+		if a["id"] == "recite":
+			recite = a
+	Game.do_action(recite)
+	var earned := Game.money - before
+	check(earned > 0.3 and earned < 6.0, "a new poet's recital earns a few francs (%.1f)" % earned)
+	check(Leveling.xp_for_level(10) == 3700, "level 10 needs 3700 XP")
+	check(Careers.rank_threshold("painter", 10) == 8500, "rank 10 needs 8500 career XP")
+	Game.ui_lock = 0
+	Game.running = false
