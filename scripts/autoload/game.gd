@@ -43,6 +43,7 @@ var reputation := 0.0
 var home_level := 1
 var furniture: Array = []      # ids from data/furniture.json
 var weather := "clear"        # id from data/weather.json, rolled each morning
+var market := {}               # work type -> demand (0.5..1.3), see Economy
 var rent_arrears := 0
 var works: Array = []          # [{type,title,quality,value,era,day}]
 var collection: Array = []     # patron/vendor owned art [{title,artist,value,bought}]
@@ -121,6 +122,7 @@ func reset_state() -> void:
 	home_level = 1
 	furniture = []
 	weather = "clear"
+	market = {}
 	rent_arrears = 0
 	works = []
 	collection = []
