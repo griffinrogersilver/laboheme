@@ -1,0 +1,142 @@
+{
+ "id": "monet",
+ "title": "Impression, Sunrise",
+ "character": "monet",
+ "ending_title": "Water Lilies",
+ "summary": "1874: rejected by the Salon, Monet and his friends hold their own exhibition — and get a name they never asked for.",
+ "steps": [
+  {
+   "id": "rejected",
+   "title": "Rejected again",
+   "intro": "The jury of the official Salon has no time for your quick, broken brushstrokes. You and your friends — Renoir, Degas, Pissarro, Sisley, Berthe Morisot — talk of a society of your own.",
+   "objective": "Talk to Renoir (at the studio) and Berthe Morisot (in the park).",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:renoir",
+     "delta": 1,
+     "label": "Talk to Renoir"
+    },
+    {
+     "type": "counter",
+     "key": "talk:morisot",
+     "delta": 1,
+     "label": "Talk to Morisot"
+    }
+   ],
+   "dialogue": {
+    "renoir": "A society of our own! No jury, no medals. Nadar says we can use his old studio on the boulevard des Capucines.",
+    "morisot": "I'll exhibit with you, whatever my family says. Manet won't — he still wants the Salon to love him."
+   },
+   "rewards": {
+    "rep": 2
+   },
+   "outro": "The Société anonyme des artistes peintres, sculpteurs et graveurs is born."
+  },
+  {
+   "id": "light",
+   "title": "Paint the light",
+   "intro": "Get out of the studio. The river is changing colour every minute.",
+   "objective": "Paint two canvases en plein air.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:plein_air",
+     "delta": 2,
+     "label": "Paint en plein air"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 20
+    }
+   },
+   "outro": "Your canvas of Le Havre at dawn — a red sun in blue mist — still needs a title."
+  },
+  {
+   "id": "nadar",
+   "title": "Nadar's studio",
+   "intro": "April 1874. The new society opens its exhibition in Nadar's former studio at 35 boulevard des Capucines: around thirty artists and more than 160 works.",
+   "objective": "With at least two unsold paintings, hang your canvases at Nadar's studio (the gallery).",
+   "actions": [
+    {
+     "id": "mo_hang",
+     "label": "Hang your canvases, including the Le Havre dawn",
+     "location": "gallery",
+     "minutes": 120,
+     "once": true,
+     "requires": {
+      "works": {
+       "painting": 2
+      }
+     },
+     "rep": 4,
+     "story": {
+      "title": "Opening day",
+      "body": "The catalogue editor asks for the title of the misty harbour at dawn. “Put Impression,” you tell him. “Impression, Sunrise.”"
+     }
+    }
+   ],
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:mo_hang",
+     "delta": 1,
+     "label": "Hang your canvases"
+    }
+   ],
+   "rewards": {
+    "career_xp": 40
+   },
+   "outro": "Crowds come, mostly to laugh."
+  },
+  {
+   "id": "impressionists",
+   "title": "Impressionists!",
+   "intro": "In Le Charivari the critic Louis Leroy mocks the show in a satirical piece titled “The Exhibition of the Impressionists”. The insult sticks — and you decide to wear it.",
+   "objective": "Confront Louis Leroy at the café and sell two paintings.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:leroy",
+     "delta": 1,
+     "label": "Talk to Leroy"
+    },
+    {
+     "type": "counter",
+     "key": "sell:painting",
+     "delta": 2,
+     "label": "Sell paintings"
+    }
+   ],
+   "dialogue": {
+    "leroy": "Impression! I was sure of it. Since I was impressed, there had to be some impression in it. Wallpaper in its embryonic state is more finished than that seascape!"
+   },
+   "rewards": {
+    "rep": 8
+   },
+   "outro": "Within a few years the painters call themselves Impressionists without irony."
+  },
+  {
+   "id": "debts",
+   "title": "Debts in Argenteuil",
+   "intro": "The exhibition was a financial failure. In the recession your dealer, Durand-Ruel, has stopped buying. Camille and little Jean need food.",
+   "objective": "Save 150 ₣ and reach Painting level 6.",
+   "conditions": [
+    {
+     "type": "money",
+     "amount": 150
+    },
+    {
+     "type": "skill",
+     "skill": "painting",
+     "level": 6
+    }
+   ],
+   "rewards": {
+    "rep": 5
+   },
+   "outro": "The group shows together eight times until 1886, and “Impressionist” becomes a badge of honour. The poverty lasts for years; Camille dies in 1879. Success finally comes in the 1880s and 1890s. You settle at Giverny, dig a water-lily pond and paint it for the last thirty years of your life. The great Water Lilies panels you give to France are installed in the Orangerie in 1927, the year after your death."
+  }
+ ]
+}
