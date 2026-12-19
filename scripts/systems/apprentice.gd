@@ -5,6 +5,17 @@ extends RefCounted
 
 const Economy = preload("res://scripts/systems/economy.gd")
 
+## Action provider (see action_providers.gd).
+const HANDLES := ["take_apprentice", "give_lesson"]
+
+
+static func blocker(_a: Dictionary) -> String:
+	return ""   # only offered when possible (see actions_at)
+
+
+static func perform(a: Dictionary) -> String:
+	return take() if a.get("special", "") == "take_apprentice" else lesson()
+
 
 static func cfg() -> Dictionary:
 	return Data.apprentices

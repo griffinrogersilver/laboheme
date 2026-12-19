@@ -83,6 +83,7 @@ func _ready() -> void:
 	test_lives_numbers()
 	test_help()
 	test_save_slots()
+	test_action_providers()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1508,3 +1509,18 @@ func test_save_slots() -> void:
 	SaveLoad.slot = 1
 	Game.ui_lock = 0
 	Game.running = false
+
+
+## Decoupling pass: every provider declares what it handles, and careers.gd routes to it.
+func test_action_providers() -> void:
+	var AP = load("res://scripts/systems/action_providers.gd")
+	var seen := {}
+	for p in AP.PROVIDERS:
+		check(not p.HANDLES.is_empty(), "%s declares the actions it owns" % p.resource_path.get_file())
+		for sp in p.HANDLES:
+			check(not seen.has(sp), "%s is owned by one system only" % sp)
+			seen[sp] = true
+	check(AP.handles({"special": "deliver_commission"}) and not AP.handles({"special": "sleep"}), "routing by special")
+	check(AP.blocker({"special": "sleep"}) == "" and AP.perform({"special": "sleep"}) == "", "unowned actions pass through")
+	var src := FileAccess.get_file_as_string("res://scripts/systems/careers.gd")
+	check(not src.contains("Exhibitions.") and not src.contains("Commissions.") and not src.contains("Apprentice."), "careers.gd doesn't reach into the provider systems")

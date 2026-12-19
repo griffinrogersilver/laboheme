@@ -6,6 +6,13 @@ extends RefCounted
 
 const Economy = preload("res://scripts/systems/economy.gd")
 
+## Action provider (see action_providers.gd).
+const HANDLES := ["deliver_commission"]
+
+
+static func perform(a: Dictionary) -> String:
+	return deliver(a.get("item", ""))
+
 
 ## The kind of work this career makes, or "" (vendors and patrons aren't commissioned).
 static func work_type() -> String:
