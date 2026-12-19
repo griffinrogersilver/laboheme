@@ -1,0 +1,192 @@
+extends Control
+## Title screen, character selection and the "your own bohemian" creator.
+
+const UiKit = preload("res://scripts/ui/ui_kit.gd")
+const SaveLoad = preload("res://scripts/systems/save_load.gd")
+
+const LOOK_PRESETS := [
+	{"name": "Dark coat, top hat", "look": {"skin": "#e8b896", "hair": "#3a2418", "coat": "#2a2a3a", "hat": "#1a1a22"}},
+	{"name": "Painter's smock, beret", "look": {"skin": "#d8a07a", "hair": "#6a4020", "coat": "#5a7aa0", "hat": "#2a2030", "beard": true}},
+	{"name": "Green velvet dress", "look": {"skin": "#f0c8a8", "hair": "#8a3a20", "coat": "#2f5a40", "dress": true}},
+	{"name": "Red waistcoat, cap", "look": {"skin": "#b07850", "hair": "#1a1010", "coat": "#8a2a2a", "hat": "#4a3a2a"}},
+	{"name": "Plum gown, chignon", "look": {"skin": "#8a5a3a", "hair": "#141010", "coat": "#5a2a5a", "dress": true}},
+	{"name": "Corduroy and long hair", "look": {"skin": "#e0b090", "hair": "#5a3a1a", "coat": "#7a5a3a", "pants": "#3a3a55"}},
+]
+
+var _content: VBoxContainer
+var _name_edit: LineEdit
+var _career_opt: OptionButton
+var _era_opt: OptionButton
+var _look_opt: OptionButton
+
+
+func _ready() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	var bg := ColorRect.new()
+	bg.color = Color(0.07, 0.06, 0.09)
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+	_add_skyline()
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(center)
+	_content = VBoxContainer.new()
+	_content.add_theme_constant_override("separation", 6)
+	center.add_child(_content)
+	show_main()
+
+
+func _add_skyline() -> void:
+	# A strip of rooftops and the Seine drawn with the game's own tiles.
+	var pal: Dictionary = Data.era("1887").get("palette", {})
+	var strip := HBoxContainer.new()
+	strip.add_theme_constant_override("separation", 0)
+	strip.position = Vector2(0, 296)
+	add_child(strip)
+	for x in 40:
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", 0)
+		strip.add_child(col)
+		var kinds := ["roof", "wall", "door" if x % 7 == 3 else "wall", "water"]
+		for k in kinds:
+			var tr := TextureRect.new()
+			tr.texture = Pixel.tile(k, pal, x % 2)
+			tr.custom_minimum_size = Vector2(16, 16)
+			tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			col.add_child(tr)
+
+
+func show_main() -> void:
+	UiKit.clear(_content)
+	var title := UiKit.label("BOHEMIAN PARIS", 28, UiKit.GOLD)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_content.add_child(title)
+	var sub := UiKit.label("a life among poets, painters and dreamers · 1872 – 1971", 9, UiKit.DIM)
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_content.add_child(sub)
+	_content.add_child(Control.new())
+	if SaveLoad.has_save():
+		_content.add_child(_big_button("Continue your life", func(): SaveLoad.load_game()))
+	_content.add_child(_big_button("Begin a new life", show_characters))
+	_content.add_child(_big_button("Quit", func(): get_tree().quit()))
+	if not Data.load_errors.is_empty():
+		_content.add_child(UiKit.wrap_label("Data errors:\n" + "\n".join(PackedStringArray(Data.load_errors)), 7, 400))
+
+
+func _big_button(text: String, cb: Callable) -> Button:
+	var b := UiKit.button(text, cb, 12)
+	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.custom_minimum_size = Vector2(220, 22)
+	return b
+
+
+func show_characters() -> void:
+	UiKit.clear(_content)
+	_content.add_child(UiKit.label("Whose life will you live?", 14, UiKit.GOLD))
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(600, 270)
+	_content.add_child(scroll)
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 6)
+	scroll.add_child(grid)
+	var unlocked := SaveLoad.unlocks()
+	for id in Data.character_order:
+		var c: Dictionary = Data.characters[id]
+		if c.get("hidden", false):
+			continue
+		var locked: bool = c.has("unlock") and not unlocked.has(c["unlock"])
+		grid.add_child(_card(id, c, locked))
+	grid.add_child(_custom_card())
+	_content.add_child(UiKit.button("Back", show_main))
+
+
+func _card(id: String, c: Dictionary, locked: bool) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.custom_minimum_size = Vector2(194, 92)
+	var row := HBoxContainer.new()
+	p.add_child(row)
+	var portrait := TextureRect.new()
+	portrait.texture = Pixel.character_frames(c.get("look", {}))[0]
+	portrait.custom_minimum_size = Vector2(40, 40)
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	if locked:
+		portrait.modulate = Color(0.1, 0.1, 0.1)
+	row.add_child(portrait)
+	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(col)
+	col.add_child(UiKit.label(c.get("name", id), 10, UiKit.GOLD))
+	var career_name: String = Data.career(c.get("career", "")).get("name", "")
+	col.add_child(UiKit.label("%s · %s" % [Data.era(c.get("era", "")).get("short", ""), career_name], 7, UiKit.DIM))
+	var blurb: String = c.get("unlock_hint", "Locked") if locked else c.get("blurb", "")
+	col.add_child(UiKit.wrap_label(blurb, 6, 140))
+	var b := UiKit.button("Live this life", func(): _start(id, {}), 8)
+	b.disabled = locked
+	col.add_child(b)
+	return p
+
+
+func _custom_card() -> PanelContainer:
+	var p := PanelContainer.new()
+	p.custom_minimum_size = Vector2(194, 92)
+	var col := VBoxContainer.new()
+	p.add_child(col)
+	col.add_child(UiKit.label("Your own bohemian", 10, UiKit.GOLD))
+	col.add_child(UiKit.wrap_label("An unknown arrival with a cardboard suitcase. Choose a calling, an era and a face. History won't tell your story; the Lost Hours will.", 6, 180))
+	col.add_child(UiKit.button("Create…", show_custom, 8))
+	return p
+
+
+func show_custom() -> void:
+	UiKit.clear(_content)
+	_content.add_child(UiKit.label("Your own bohemian", 14, UiKit.GOLD))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 8)
+	_content.add_child(grid)
+	grid.add_child(UiKit.label("Name"))
+	_name_edit = LineEdit.new()
+	_name_edit.text = "Lucien Morel"
+	_name_edit.custom_minimum_size = Vector2(200, 16)
+	grid.add_child(_name_edit)
+	grid.add_child(UiKit.label("Calling"))
+	_career_opt = OptionButton.new()
+	for cid in Data.career_order:
+		_career_opt.add_item(Data.career(cid).get("name", cid))
+	grid.add_child(_career_opt)
+	grid.add_child(UiKit.label("Era"))
+	_era_opt = OptionButton.new()
+	for eid in Data.era_order:
+		_era_opt.add_item(Data.era(eid).get("name", eid))
+	grid.add_child(_era_opt)
+	grid.add_child(UiKit.label("Look"))
+	_look_opt = OptionButton.new()
+	for lp in LOOK_PRESETS:
+		_look_opt.add_item(lp["name"])
+	grid.add_child(_look_opt)
+	var desc := UiKit.wrap_label("", 7, 330)
+	_content.add_child(desc)
+	_career_opt.item_selected.connect(func(i): desc.text = Data.career(Data.career_order[i]).get("description", ""))
+	desc.text = Data.career(Data.career_order[0]).get("description", "")
+	var row := HBoxContainer.new()
+	_content.add_child(row)
+	row.add_child(UiKit.button("Begin", _start_custom, 11))
+	row.add_child(UiKit.button("Back", show_characters, 11))
+
+
+func _start_custom() -> void:
+	var custom := {
+		"name": _name_edit.text.strip_edges() if _name_edit.text.strip_edges() != "" else "Anonyme",
+		"career": Data.career_order[_career_opt.selected],
+		"era": Data.era_order[_era_opt.selected],
+		"look": LOOK_PRESETS[_look_opt.selected]["look"],
+	}
+	_start("custom", custom)
+
+
+func _start(id: String, custom: Dictionary) -> void:
+	Game.new_game(id, custom)
