@@ -119,6 +119,7 @@ No binary art assets: every tile and sprite is drawn at runtime from palette str
 
 ## How it was built
 
+- **Progress reports every 5 days:** [`docs/progress/`](docs/progress/README.md): what was done, the decisions made and the branches, for days 1–5, 6–10, 11–15 and 16–20.
 - **Plan first:** [`docs/PLAN.md`](docs/PLAN.md) — 20 development days with hour estimates (~102 h),
   architecture, branch map and the checkpoint protocol.
 - **One branch per system or story** (`feature/*`, `career/*`, `plot/*`, `fix/*`, `docs`), each merged
