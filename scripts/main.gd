@@ -29,7 +29,7 @@ func _ready() -> void:
 	layer.layer = 10
 	add_child(layer)
 	ui_root = Control.new()
-	ui_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	ui_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ui_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui_root.theme = UiKit.build_theme()
 	layer.add_child(ui_root)
