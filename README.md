@@ -33,6 +33,7 @@ to GitHub from the build session.
 | `bohemian-paris-v2.0.0.bundle` | release v2.0.0 (day 70) |
 | `bohemian-paris-day-72.bundle` | checkpoint (day 72: gamepad rebinding) |
 | `bohemian-paris-v2.1.0.bundle` | release v2.1.0 (day 75) |
+| `bohemian-paris-day-76.bundle` | checkpoint (day 76: comparable past lives) |
 | `bohemian-paris-latest.bundle` | everything, including the GitHub upload and the 5-day progress reports |
 
 Restore:
