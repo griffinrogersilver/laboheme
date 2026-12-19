@@ -1,0 +1,109 @@
+# Architecture: how Bohemian Paris fits together, and how to change it
+
+The game is built from small parts that talk through a few narrow seams, so you can change
+or replace one part without taking the others apart. This page is the map.
+
+## The shape
+
+```
+data/*.json ──► Data (autoload) ──► systems (scripts/systems/*.gd, static, no UI)
+                                          │  read/write
+                                          ▼
+                                     Game (autoload): all state of the current life
+                                          │  emit
+                                          ▼
+                                     Events (autoload): signal bus
+                                          │  listen
+                                          ▼
+                     UI (scripts/ui) and world (scripts/world): draw and take input
+```
+
+**Five rules keep it decoupled**
+1. **Content is data.** Characters, careers, actions, places, people, stories, exhibitions,
+   memoirs, tips and help text live in `data/`. Most changes never touch code.
+2. **Systems never touch the UI.** They change `Game` and emit on `Events`; screens listen.
+   A system can be tested without a single node on screen.
+3. **UI never holds game state.** Screens read `Game` and call systems, so any screen can be
+   rebuilt or replaced freely.
+4. **One owner per concern.** Colours and panel styles are in `ui_kit.gd`, name tags in
+   `name_tag.gd`, keys in `keybinds.gd`, saving in `save_load.gd`, the condition language in
+   `plots.gd` (`cond_met`), actions added by other systems in `action_providers.gd`.
+5. **Every rule has a test.** `tests/run_tests.gd` (engine), `tests/validate_data.py`
+   (content), `tests/visual_smoke.gd` (screens).
+
+## Component map
+
+| Area | File | Owns | Uses |
+|---|---|---|---|
+| Content loading | `autoload/data.gd` | every `data/*.json`, lookups | — |
+| State | `autoload/game.gd` | the current life: needs, money, skills, counters, flags…; input map; `check_progress()` | systems |
+| Signals | `autoload/events.gd` | the signal bus | — |
+| Art and sound | `autoload/pixel.gd`, `autoload/audio.gd` | generated sprites, tiles, music, sound effects | — |
+| Time | `systems/time_system.gd` | clock, the **morning routine** (below) | many |
+| Needs | `systems/needs_system.gd` | needs decay and consequences | weather |
+| Money | `systems/economy.gd` | prices, demand, selling, rent, collections | relationships |
+| Actions | `systems/careers.gd` | doing an action: costs, blockers, effects, ranks | action providers |
+| Action providers | `systems/action_providers.gd` | registry of systems that add their own actions to places | exhibitions, commissions, apprentice |
+| Stories | `systems/plots.gd` | quest steps, rewards, choices, **`cond_met`** (the shared condition language) | — |
+| Milestones | `systems/memoirs.gd` | memoirs and the biography | plots, careers |
+| Shows | `systems/exhibitions.gd`, `critics.gd` | juried shows, loans, opening stalls; reviews and critic favour | economy, relationships |
+| People | `systems/relationships.gd`, `schedules.gd`, `commissions.gd`, `apprentice.gd` | romance and rivalry, routines, requests, students | economy |
+| World state | `systems/weather.gd`, `random_events.gd`, `collection.gd`, `season_review.gd`, `calendar.gd` | weather, daily events, the collection market, season card, Upcoming | — |
+| Player helpers | `systems/guide.gd`, `help.gd`, `keybinds.gd`, `lives.gd`, `leveling.gd` | tips, manual, bindings, past lives, XP curve | — |
+| Saving | `systems/save_load.gd` | `FIELDS` (what is saved), three slots | Game |
+| World | `world/world.gd`, `npc.gd`, `player.gd`, `weather_fx.gd`, `name_tag.gd` | the map, people walking, weather effects, labels | systems (read only) |
+| Screens | `ui/*.gd` (`modal.gd` is the base for every overlay; `ui_kit.gd` the theme) | HUD, menus, journal, cards, settings, title | systems (call) |
+| Tooling | `addons/test_trigger`, `tools/*.sh`, `tools/balance_sim.py` | background tests, checkpoints, balance | — |
+
+**The morning routine** (`time_system._new_day`), in order: weather, upkeep (rent, stipends,
+market), exhibition verdicts, commissions, apprentice, season review, collection market,
+random event. A new daily system is one line here.
+
+## How do I…
+
+**…change a number** (prices, rent, XP, chances)? It's almost always in `data/` (careers, eras,
+exhibitions, commissions, apprentices, critics, weather). Check the effect with
+`python3 tools/balance_sim.py 1872 30 40`.
+
+**…add a character?** Add an entry to `data/characters.json` (with a `coda` line if they're
+historical), optionally a story in `data/plots/`, and list it in `data/manifest.json`.
+`python3 tests/validate_data.py` tells you what's missing.
+
+**…add an action at a place?** Add it to the career file (`data/careers/*.json`) or
+`data/locations.json`. Use an existing `special`, or none, and it just works.
+
+**…add a story step or choice?** Edit `data/plots/<story>.json`. Conditions use the shared
+language: `counter`, `total`, `skill`, `rank`, `money`, `rep`, `rel`, `era`, `flag`, `days`,
+`home`, `collection`, `need_below`, `any`, `all`.
+
+**…add a memoir, tip, exhibition or help section?** One entry in `data/memoirs.json`,
+`guide.json`, `exhibitions.json` or `help.json`. The validator checks counters, eras, places
+and placeholders.
+
+**…restyle the game?** Colours and panel styles are in `scripts/ui/ui_kit.gd`, world labels
+in `scripts/world/name_tag.gd`, and title-screen layout constants at the top of
+`title_screen.gd`.
+
+**…add a whole new system** (say, a newspaper you can write for)?
+1. Write `scripts/systems/<name>.gd` with static functions only.
+2. If it adds actions at places, give it `HANDLES`, `actions_at`, `blocker` and `perform`, and
+   add it to `action_providers.gd` (one line).
+3. If it runs every morning, add one line to `time_system._new_day`.
+4. If it keeps state, add a `var` in `game.gd`, reset it in `reset_state()`, and add its name to
+   `FIELDS` in `save_load.gd`.
+5. Add a `test_<name>()` to `tests/run_tests.gd` and call it from `_ready()` (the validator
+   refuses uncalled tests).
+
+**…remove a system?** Undo those same lines; nothing else refers to it.
+
+## Testing and safety nets
+
+| Check | Command | Needs |
+|---|---|---|
+| Content | `python3 tests/validate_data.py` | Python only |
+| Engine tests | `bash tools/run_tests_background.sh tests` | the Godot editor open with the project (Test trigger plugin enabled) |
+| Every screen | `bash tools/run_tests_background.sh smoke` (screenshots in `screenshots/`) | same |
+| Balance | `python3 tools/balance_sim.py <era> <days> <lives>` | Python only |
+| Restore any checkpoint | `bash tools/recreate_checkpoints.sh <bundle> <dir>` | git |
+
+Tests never touch a player's files: they redirect `SaveLoad.prefix` and `Lives.path`.

@@ -1,6 +1,6 @@
-# Status — v2.3 released (day 84), 2026-12-19
+# Status — v2.3.1 released (day 84), 2026-12-19
 
-**Stopping point:** v2.3 is complete, polished, tested on the target machine (in the background) and published. It's the "finished product" baseline to change from. Nothing is half-done.
+**Stopping point:** v2.3.1 is complete, polished, tested on the target machine (in the background) and published. It's the "finished product" baseline to change from. Nothing is half-done.
 
 | Item | State |
 |---|---|
