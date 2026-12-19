@@ -57,6 +57,7 @@ func _ready() -> void:
 	test_apprentice()
 	test_past_lives()
 	test_critic_memory()
+	test_loans()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -986,5 +987,41 @@ func test_critic_memory() -> void:
 	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
 	check(Critics.favor() == -3, "favor survives save and load")
 	check(Lives.summary({"name": "A", "days": 1, "memoirs": 1}).contains("1 day ·") and Lives.summary({"name": "A", "days": 1, "memoirs": 1}).contains("1 memoir"), "singulars read naturally")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 48: collectors lend a canvas to a show; it always hangs and comes home worth more.
+func test_loans() -> void:
+	Game.new_game("stein")
+	var e := Exhibitions.find("automne_1925")
+	Game.day = Exhibitions.next_judge_day(e) - 2
+	Game.collection.append({"title": "Small", "artist": "A", "value": 10.0, "bought": 5.0})
+	Game.collection.append({"title": "Big", "artist": "B", "value": 900.0, "bought": 100.0})
+	var n := Game.collection.size()
+	var lend := {}
+	for a in Careers.actions_at("gallery"):
+		if a["id"] == "lend_automne_1925":
+			lend = a
+	check(not lend.is_empty() and Careers.action_blocker(lend) == "", "a collector can lend to the Salon d'Automne")
+	Game.do_action(lend)
+	check(Game.collection.size() == n - 1, "the canvas leaves your walls")
+	var top := 0.0
+	for c in Game.collection:
+		top = maxf(top, float(c["value"]))
+	check(top < 900.0, "your most valuable canvas is the one lent")
+	check(Careers.action_blocker(lend) == "Already submitted", "one loan per show")
+	var rep := Game.reputation
+	Game.day = int(Game.exhibitions["automne_1925"]["judge_day"])
+	Exhibitions.judge_day()
+	check(Game.collection.size() == n, "the loan comes home")
+	var big := {}
+	for c in Game.collection:
+		if c["title"] == "Big":
+			big = c
+	check(float(big["value"]) > 900.0, "worth more for having been seen")
+	check(Game.reputation > rep or Game.reputation >= 100.0, "lending brings fame")
+	Game.check_progress()
+	check(Game.memoirs.has("lender"), "a first loan is a memoir")
 	Game.ui_lock = 0
 	Game.running = false

@@ -30,5 +30,6 @@
   {"id": "commissioned", "title": "Made to order", "text": "Someone asked me for something specific, and I made it. Real work, real money.", "when": {"type": "total", "key": "commission_done", "value": 1}, "bio": "delivered a first commission"},
   {"id": "scandal", "title": "Succès de scandale", "text": "The critics hated it in print. Everyone came to see it anyway.", "when": {"type": "total", "key": "scandal", "value": 1}, "bio": "caused a scandal in the papers"},
   {"id": "teacher", "title": "A student of my own", "text": "Someone wanted to learn from me. I pretended I knew what I was doing; it turned out I did.", "when": {"type": "total", "key": "apprentice", "value": 1}, "bio": "took on an apprentice"},
-  {"id": "graduate", "title": "They don't need me any more", "text": "My apprentice graduated. The best compliment a teacher can get.", "when": {"type": "total", "key": "apprentice_graduated", "value": 1}, "bio": "saw an apprentice graduate"}
+  {"id": "graduate", "title": "They don't need me any more", "text": "My apprentice graduated. The best compliment a teacher can get.", "when": {"type": "total", "key": "apprentice_graduated", "value": 1}, "bio": "saw an apprentice graduate"},
+  {"id": "lender", "title": "Lent by the collector", "text": "A painting from my walls hung in a show with my name on the card.", "when": {"type": "total", "key": "loan_shown", "value": 1}, "bio": "lent a painting to an exhibition"}
 ]
