@@ -23,6 +23,7 @@ const SeasonReview = preload("res://scripts/systems/season_review.gd")
 const TitleScript = preload("res://scripts/ui/title_screen.gd")
 const JournalScript = preload("res://scripts/ui/journal.gd")
 const Collection = preload("res://scripts/systems/collection.gd")
+const Calendar = preload("res://scripts/systems/calendar.gd")
 
 var passed := 0
 var failed := 0
@@ -70,6 +71,7 @@ func _ready() -> void:
 	test_works_advice()
 	test_collection_market()
 	test_rival_fame()
+	test_calendar()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1289,5 +1291,35 @@ func test_rival_fame() -> void:
 	Game.reset_state()
 	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
 	check(Exhibitions.fame("renoir") == 2, "fame survives save and load")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 63: the journal lists what's coming up, soonest first.
+func test_calendar() -> void:
+	Game.new_game("custom", {"name": "Planner", "career": "painter", "era": "1874"})
+	Game.day = 3
+	var items := Calendar.upcoming(20)
+	var texts := []
+	var last := -1
+	var ordered := true
+	for it in items:
+		texts.append(it[1])
+		ordered = ordered and int(it[0]) >= last and int(it[0]) >= Game.day
+		last = int(it[0])
+	check(ordered, "upcoming dates are in order and not in the past")
+	check(texts.has("rent is due") and int(items[texts.find("rent is due")][0]) == 8, "rent falls on day 8")
+	check(texts.has("a new season begins") and int(items[texts.find("a new season begins")][0]) == 15, "the season turns on day 15")
+	var any_show := false
+	for t in texts:
+		any_show = any_show or String(t).contains("Nadar")
+	check(any_show, "this era's shows are listed")
+	Game.commissions = [{"id": "q", "npc": "renoir", "type": "painting", "min_q": 10, "fee": 5.0, "due": 6, "what": "x"}]
+	check(Calendar.journal_text().contains("Renoir's commission is due"), "commission deadlines are listed")
+	Game.commissions = []
+	check(Calendar.upcoming(2).size() == 2, "the list is capped")
+	var j = JournalScript.new()
+	check(j._life().contains("Upcoming"), "the Life tab shows what's coming")
+	j.free()
 	Game.ui_lock = 0
 	Game.running = false
