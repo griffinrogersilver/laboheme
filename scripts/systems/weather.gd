@@ -20,8 +20,18 @@ static func label() -> String:
 	return "%s · %s" % [season(), current().get("name", Game.weather)]
 
 
+## The season's weather odds, multiplied by the era's climate (data/eras.json "climate").
+static func climate_weights() -> Dictionary:
+	var base: Dictionary = Data.weather.get("seasons", {}).get(season(), {})
+	var climate: Dictionary = Data.era(Game.era_id).get("climate", {})
+	var out := {}
+	for k in base:
+		out[k] = float(base[k]) * float(climate.get(k, 1.0))
+	return out
+
+
 static func roll_daily() -> void:
-	var weights: Dictionary = Data.weather.get("seasons", {}).get(season(), {})
+	var weights := climate_weights()
 	var total := 0.0
 	for k in weights:
 		total += float(weights[k])

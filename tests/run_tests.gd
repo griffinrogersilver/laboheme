@@ -371,6 +371,15 @@ func test_weather() -> void:
 	Game.reset_state()
 	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
 	check(Game.weather == "snow", "weather survives save and load")
+	# Day 31: era climates shift the odds.
+	Game.day = 1
+	Game.era_id = "1872"
+	var fog1872: float = Weather.climate_weights().get("fog", 0.0)
+	Game.era_id = "1925"
+	var fog1925: float = Weather.climate_weights().get("fog", 0.0)
+	check(fog1872 > fog1925, "1872 is foggier than 1925")
+	Game.day = 15
+	check(Weather.climate_weights().get("heat", 0.0) > 2.0, "1925 summers are hot")
 	Game.ui_lock = 0
 	Game.running = false
 
