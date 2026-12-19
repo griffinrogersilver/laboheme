@@ -109,6 +109,14 @@ func _ready() -> void:
 	main.era_menu.open_menu()
 	await _shot("14_era_clock")
 	main.era_menu.close_modal()
+	# Day 46: the epilogue screen, shown with a record built here (never retiring for real,
+	# which would write user://lives.json and set the player's save aside).
+	main.title.visible = true
+	main.title.show_past_lives({"name": Game.display_name, "title": "Copyist at the Louvre", "career": "Painter",
+		"days": Game.day, "reputation": int(Game.reputation), "memoirs": Game.memoirs.size(),
+		"biography": main.Memoirs.biography()})
+	await _shot("20_epilogue")
+	main.title.visible = false
 
 	var f := FileAccess.open("res://screenshots/smoke_log.txt", FileAccess.WRITE)
 	f.store_string("\n".join(PackedStringArray(log_lines)) + "\nui_lock=%d\nDONE\n" % Game.ui_lock)
