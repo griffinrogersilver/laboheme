@@ -162,12 +162,14 @@ static func _judge(id: String, entry: Dictionary) -> void:
 			var prize := float(e["prize"]) * pm
 			Game.add_money(prize, "a medal at %s" % e["name"])
 			Game.bump("exhibit_medal")
+			Game.bump("earned_prize", int(prize))
 			body += "\n\n[b]A medal![/b] The jury awards you %s ₣." % Economy.fmt(prize)
 		# Being seen sells: a buyer often follows; otherwise the work comes home with new fame.
 		if randf() < 0.6:
 			var price := float(w.get("value", 10.0)) * 1.5
 			Game.add_money(price, "“%s”, sold at the exhibition" % w["title"])
 			Game.bump("sell_any")
+			Game.bump("earned", int(price))
 			body += "\n\nA visitor buys “%s” for %s ₣." % [w["title"], Economy.fmt(price)]
 		else:
 			Game.works.append(w)
