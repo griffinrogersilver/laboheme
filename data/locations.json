@@ -1,0 +1,98 @@
+[
+  {
+    "id": "home", "name": "Home", "description": "Four walls, a bed, a window over the rooftops. The concierge watches every coming and going.",
+    "buys": {},
+    "actions": [
+      {"id": "sleep", "label": "Sleep until morning", "special": "sleep", "requires": {"home": true}, "hint": "Restores energy. Better lodgings mean better sleep."},
+      {"id": "nap", "label": "Take a nap", "special": "nap", "minutes": 120, "requires": {"home": true}},
+      {"id": "cook", "label": "Cook bread and soup", "minutes": 45, "cost": 1.5, "needs": {"hunger": 40}, "requires": {"home": true}},
+      {"id": "wash", "label": "Wash at the basin and tidy up", "minutes": 30, "needs": {"health": 4, "energy": 3}, "requires": {"home": true}},
+      {"id": "daydream", "label": "Stare out over the rooftops", "minutes": 60, "needs": {"inspiration": 14}, "requires": {"home": true}},
+      {"id": "upgrade", "label": "Rent better lodgings", "special": "upgrade_home", "minutes": 60, "hint": "Raises weekly rent but improves sleep. If homeless, rents a garret again."}
+    ]
+  },
+  {
+    "id": "cafe", "name": "The Café", "description": "Zinc counter, smoke, arguments. Half of Paris's art was invented at tables like these.",
+    "buys": {"poem": 0.45},
+    "actions": [
+      {"id": "coffee", "label": "Coffee and a croissant", "minutes": 20, "cost": 1, "needs": {"hunger": 18, "energy": 10}},
+      {"id": "meal", "label": "Plat du jour", "minutes": 45, "cost": 2.5, "needs": {"hunger": 50, "health": 2}},
+      {"id": "wine", "label": "A glass of red with strangers", "minutes": 40, "cost": 1, "needs": {"social": 16, "inspiration": 8, "health": -2}, "xp": {"charm": 4}},
+      {"id": "regulars", "label": "Argue about art with the regulars", "minutes": 60, "needs": {"social": 22, "inspiration": 6, "energy": -4}, "xp": {"charm": 6}},
+      {"id": "papers", "label": "Read the newspapers", "minutes": 30, "needs": {"inspiration": 5}, "xp": {"prose": 3}}
+    ]
+  },
+  {
+    "id": "studio", "name": "The Studio", "description": "North light, turpentine, canvases stacked against every wall.",
+    "buys": {},
+    "actions": [
+      {"id": "model", "label": "Sit as a model for a painting class", "minutes": 180, "needs": {"energy": -12, "social": 6}, "earn": {"base": 5, "per_level": 0.5, "skill": "charm"}, "earn_label": "for modelling"},
+      {"id": "watch_painters", "label": "Watch the painters at work", "minutes": 60, "needs": {"inspiration": 10}, "xp": {"painting": 4}}
+    ]
+  },
+  {
+    "id": "salon", "name": "The Salon", "description": "Silk, candlelight and the people who decide who matters.",
+    "buys": {},
+    "actions": [
+      {"id": "attend_salon", "label": "Attend the evening salon", "minutes": 150, "needs": {"social": 30, "inspiration": 12, "energy": -8}, "xp": {"charm": 8}, "rep": 1, "requires": {"skill": {"charm": 2}}, "hint": "Needs Charm level 2 to be let in."},
+      {"id": "gossip", "label": "Gossip in the hallway", "minutes": 30, "needs": {"social": 10}, "xp": {"charm": 3}}
+    ]
+  },
+  {
+    "id": "gallery", "name": "The Gallery", "description": "Gilt frames, a dealer with a pince-nez and very definite opinions.",
+    "buys": {"painting": 1.0}, "buys_collection": true,
+    "actions": [
+      {"id": "look_paintings", "label": "Study the paintings on show", "minutes": 60, "needs": {"inspiration": 14}, "xp": {"painting": 5, "commerce": 2}}
+    ]
+  },
+  {
+    "id": "bookshop", "name": "Bookshop & Publisher", "description": "Books stacked to the ceiling, and a back office where manuscripts go to live or die.",
+    "buys": {"poem": 1.0, "manuscript": 1.0, "story": 1.0},
+    "actions": [
+      {"id": "borrow", "label": "Borrow a book and read", "minutes": 90, "needs": {"inspiration": 12}, "xp": {"prose": 6, "poetry": 3}},
+      {"id": "proofread", "label": "Proofread galleys for the publisher", "minutes": 180, "needs": {"energy": -10}, "earn": {"base": 6, "per_level": 0.8, "skill": "prose"}, "earn_label": "for proofreading", "xp": {"prose": 4}}
+    ]
+  },
+  {
+    "id": "market", "name": "The Market", "description": "Cabbages, fishwives, porters and pickpockets.",
+    "buys": {"painting": 0.55},
+    "actions": [
+      {"id": "street_food", "label": "Eat at a market stall", "minutes": 25, "cost": 1, "needs": {"hunger": 35}},
+      {"id": "haul", "label": "Haul crates for the porters", "minutes": 180, "needs": {"energy": -22, "hunger": -8, "health": 1}, "earn": {"base": 7, "per_level": 0.3, "skill": "commerce"}, "earn_label": "for hauling crates", "xp": {"commerce": 2}, "hint": "Hard, honest work. Anyone can do it."},
+      {"id": "haggle", "label": "Haggle for fun", "minutes": 40, "needs": {"social": 8}, "xp": {"commerce": 5}}
+    ]
+  },
+  {
+    "id": "cabaret", "name": "The Cabaret", "description": "Smoke, songs and laughter until the small hours.",
+    "buys": {"song": 1.0},
+    "actions": [
+      {"id": "watch_show", "label": "Watch the show", "minutes": 120, "cost": 3, "needs": {"social": 20, "inspiration": 16, "energy": -6}, "xp": {"music": 5}},
+      {"id": "wash_glasses", "label": "Wash glasses behind the bar", "minutes": 240, "needs": {"energy": -18, "social": 6}, "earn": {"base": 8, "per_level": 0.3, "skill": "charm"}, "earn_label": "for a night behind the bar"}
+    ]
+  },
+  {
+    "id": "horloge", "name": "Café des Heures Perdues", "description": "A café whose clock never shows the same year twice. Nobody remembers it being built.",
+    "buys": {},
+    "actions": [
+      {"id": "ondine_tea", "label": "Tea with Ondine", "minutes": 30, "cost": 0.5, "needs": {"social": 10, "inspiration": 10, "hunger": 6}},
+      {"id": "travel", "label": "Step through the great clock…", "special": "travel", "requires": {"flag": "clock_unlocked", "flag_hint": "The clock's door is locked"}}
+    ]
+  },
+  {
+    "id": "park", "name": "The Park", "description": "Gravel paths, chestnut trees, nannies, chess players and lovers.",
+    "buys": {},
+    "actions": [
+      {"id": "stroll", "label": "Take a long stroll", "minutes": 60, "needs": {"inspiration": 12, "health": 4, "energy": -4}},
+      {"id": "people_watch", "label": "Watch people from a bench", "minutes": 45, "needs": {"inspiration": 8, "social": 4}},
+      {"id": "sleep_rough", "label": "Sleep on a bench", "special": "sleep_rough", "requires": {"homeless": true}, "hint": "Cold, damp, but free."}
+    ]
+  },
+  {
+    "id": "quay", "name": "The Seine", "description": "Green boxes of second-hand books along the parapet, barges drifting below.",
+    "buys": {},
+    "actions": [
+      {"id": "browse", "label": "Browse the bouquinistes' boxes", "minutes": 45, "needs": {"inspiration": 10}, "xp": {"prose": 3, "poetry": 2}},
+      {"id": "river", "label": "Sit by the river", "minutes": 60, "needs": {"inspiration": 16, "energy": 4}}
+    ]
+  }
+]

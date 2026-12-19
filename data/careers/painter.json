@@ -1,0 +1,199 @@
+{
+ "id": "painter",
+ "name": "Painter",
+ "skill": "painting",
+ "start_money": 35,
+ "description": "Sketch everywhere, paint canvases in the studio or en plein air, and sell them to galleries — or to the market for less. Quality depends on skill, mood and inspiration.",
+ "ranks": [
+  {
+   "title": "Dauber",
+   "xp": 0,
+   "text": ""
+  },
+  {
+   "title": "Art student",
+   "xp": 60,
+   "text": "The masters let you sit at the back of the atelier."
+  },
+  {
+   "title": "Copyist at the Louvre",
+   "xp": 150,
+   "text": "You copy old masters for a few francs and learn their secrets."
+  },
+  {
+   "title": "Plein-air painter",
+   "xp": 280,
+   "text": "You carry your easel out into the light."
+  },
+  {
+   "title": "Exhibited painter",
+   "xp": 450,
+   "text": "Your canvases hang in public at last, even if the critics laugh."
+  },
+  {
+   "title": "Recognised painter",
+   "xp": 680,
+   "text": "Dealers know your name."
+  },
+  {
+   "title": "Leader of the avant-garde",
+   "xp": 960,
+   "text": "Younger painters copy your brushwork."
+  },
+  {
+   "title": "Celebrated master",
+   "xp": 1300,
+   "text": "Collectors queue at your studio door."
+  },
+  {
+   "title": "Living legend",
+   "xp": 1700,
+   "text": "Your early sketches sell for small fortunes."
+  },
+  {
+   "title": "Immortal of the museums",
+   "xp": 2200,
+   "text": "Your paintings belong to the ages now."
+  }
+ ],
+ "actions": [
+  {
+   "id": "sketch",
+   "label": "Sketch in your notebook",
+   "locations": [
+    "park",
+    "quay",
+    "cafe",
+    "studio"
+   ],
+   "minutes": 60,
+   "needs": {
+    "inspiration": -4,
+    "energy": -4
+   },
+   "xp": {
+    "painting": 8
+   },
+   "career_xp": 6
+  },
+  {
+   "id": "paint_canvas",
+   "label": "Paint a canvas",
+   "location": "studio",
+   "minutes": 240,
+   "cost": 3,
+   "needs": {
+    "energy": -18,
+    "inspiration": -22,
+    "hunger": -6
+   },
+   "produce": {
+    "type": "painting",
+    "skill": "painting",
+    "base_value": 30
+   },
+   "xp": {
+    "painting": 28
+   },
+   "career_xp": 24,
+   "hint": "Paints cost money. Sell finished canvases at the gallery."
+  },
+  {
+   "id": "plein_air",
+   "label": "Paint en plein air",
+   "locations": [
+    "park",
+    "quay"
+   ],
+   "minutes": 180,
+   "cost": 2,
+   "needs": {
+    "energy": -14,
+    "inspiration": -14,
+    "health": 2
+   },
+   "produce": {
+    "type": "painting",
+    "skill": "painting",
+    "base_value": 26,
+    "era_bonus": {
+     "1874": 12,
+     "1887": 8
+    }
+   },
+   "xp": {
+    "painting": 24
+   },
+   "career_xp": 20,
+   "hint": "Outdoor light. Especially good among the Impressionists of 1874."
+  },
+  {
+   "id": "cafe_portraits",
+   "label": "Draw portraits of café customers",
+   "location": "cafe",
+   "minutes": 120,
+   "needs": {
+    "energy": -8,
+    "social": 10
+   },
+   "earn": {
+    "base": 6,
+    "per_level": 1.8,
+    "skill": "painting"
+   },
+   "earn_label": "for café portraits",
+   "xp": {
+    "painting": 10,
+    "charm": 3
+   },
+   "career_xp": 14,
+   "requires": {
+    "rank": 3
+   }
+  },
+  {
+   "id": "teach_painting",
+   "label": "Teach a painting class",
+   "location": "studio",
+   "minutes": 180,
+   "needs": {
+    "energy": -12,
+    "social": 14
+   },
+   "earn": {
+    "base": 22,
+    "per_level": 3,
+    "skill": "painting"
+   },
+   "earn_label": "from your students",
+   "xp": {
+    "charm": 6
+   },
+   "career_xp": 22,
+   "rep": 1,
+   "requires": {
+    "rank": 6
+   }
+  }
+ ],
+ "titles": {
+  "painting": [
+   "Chestnut Trees in Bloom",
+   "Rooftops in the Rain",
+   "The Laundry Boat",
+   "Portrait of a Concierge",
+   "Still Life with Onions",
+   "The Boulevard at Dusk",
+   "Barges at Bercy",
+   "Gas Lamps in Fog",
+   "Self-Portrait with Pipe",
+   "The Concierge's Cat",
+   "Smoke over Saint-Lazare",
+   "The Green Shutters",
+   "The Red Umbrella",
+   "Morning Market",
+   "Poppies near the Fortifications",
+   "Snow on the Butte"
+  ]
+ }
+}

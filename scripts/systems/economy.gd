@@ -1,0 +1,189 @@
+extends RefCounted
+## Money: works of art as goods, selling, weekly rent, stipends, collections.
+
+const Needs = preload("res://scripts/systems/needs_system.gd")
+const HOME_NAMES := ["No fixed abode", "Attic garret", "Two-room flat", "Studio apartment"]
+const HOME_RENT_FACTOR := [0.0, 1.0, 1.9, 3.4]
+const HOME_SLEEP_QUALITY := [0.55, 0.85, 1.0, 1.15]
+
+
+static func fmt(amount: float) -> String:
+	return str(int(round(absf(amount)))) if absf(amount) >= 1.0 or amount == 0.0 else "%.1f" % absf(amount)
+
+
+static func price_mult() -> float:
+	return float(Data.era(Game.era_id).get("price_mult", 1.0))
+
+
+static func weekly_rent() -> float:
+	var base := float(Data.era(Game.era_id).get("rent", 20))
+	return base * HOME_RENT_FACTOR[Game.home_level]
+
+
+static func home_name() -> String:
+	return HOME_NAMES[Game.home_level]
+
+
+static func sleep_quality() -> float:
+	return HOME_SLEEP_QUALITY[Game.home_level]
+
+
+static func upgrade_cost() -> float:
+	var costs := [40.0, 120.0, 300.0]
+	if Game.home_level >= 3:
+		return -1.0
+	return float(costs[Game.home_level]) * price_mult()
+
+
+## Creates a work of the given type using the player's skill, mood and inspiration.
+static func create_work(work_type: String, skill: String, base_value: float, bonus: float = 0.0) -> Dictionary:
+	var lvl := Game.skill_level(skill)
+	var q := (12.0 + lvl * 7.5 + Game.career_rank * 1.5 + bonus) * Needs.work_multiplier()
+	q += randf_range(-8.0, 8.0)
+	q = clampf(q, 1.0, 100.0)
+	var value := base_value * (q / 50.0) * (1.0 + (Game.career_rank - 1) * 0.18) \
+		* price_mult() * (1.0 + Game.reputation / 150.0)
+	var w := {
+		"type": work_type,
+		"title": _title_for(work_type),
+		"quality": int(q),
+		"value": snappedf(value, 0.5),
+		"era": Game.era_id,
+		"day": Game.day,
+	}
+	Game.works.append(w)
+	Game.bump("create:" + work_type)
+	Game.bump("create_any")
+	if int(q) >= 70:
+		Game.bump("masterwork")
+	var best_key := "best:" + work_type
+	if int(q) > Game.count(best_key):
+		Game.counters[best_key] = int(q)
+	return w
+
+
+static func _title_for(work_type: String) -> String:
+	var titles: Array = []
+	for cid in Data.careers:
+		var t: Dictionary = Data.careers[cid].get("titles", {})
+		if t.has(work_type):
+			titles = t[work_type]
+			break
+	if titles.is_empty():
+		return "Untitled"
+	var base: String = titles[randi() % titles.size()]
+	var n := Game.count("create:" + work_type)
+	if n >= titles.size():
+		base += " No. %d" % (n / titles.size() + 1)
+	return base
+
+
+static func quality_word(q: int) -> String:
+	if q >= 85:
+		return "a masterpiece"
+	if q >= 65:
+		return "excellent"
+	if q >= 45:
+		return "accomplished"
+	if q >= 25:
+		return "promising"
+	return "clumsy"
+
+
+static func sell_price(w: Dictionary, loc_id: String) -> float:
+	var loc: Dictionary = Data.locations.get(loc_id, {})
+	var factor := float(loc.get("buys", {}).get(w["type"], 0.0))
+	var charm_bonus := 1.0 + Game.skill_level("charm") * 0.03 + Game.skill_level("commerce") * 0.03
+	return snappedf(float(w["value"]) * factor * charm_bonus, 0.5)
+
+
+static func sellable_here(loc_id: String) -> Array:
+	var out := []
+	var buys: Dictionary = Data.locations.get(loc_id, {}).get("buys", {})
+	for i in Game.works.size():
+		var w: Dictionary = Game.works[i]
+		if buys.has(w["type"]):
+			out.append(i)
+	return out
+
+
+static func sell_work(index: int, loc_id: String) -> void:
+	if index < 0 or index >= Game.works.size():
+		return
+	var w: Dictionary = Game.works[index]
+	var price := sell_price(w, loc_id)
+	Game.works.remove_at(index)
+	Game.add_money(price, "for “%s”" % w["title"])
+	Game.reputation = minf(100.0, Game.reputation + 0.5 + w["quality"] / 40.0)
+	Game.bump("sell:" + w["type"])
+	Game.bump("sell_any")
+	Game.bump("earned", int(price))
+	Game.log_event("Sold “%s” for %s ₣." % [w["title"], fmt(price)])
+	Game.advance_time(20)
+
+
+## Patron / dealer collections ----------------------------------------------------------
+
+static func buy_for_collection(title: String, artist: String, price: float) -> void:
+	Game.money -= price
+	Game.collection.append({"title": title, "artist": artist, "value": price, "bought": price})
+	Game.bump("collect")
+
+
+static func collection_value() -> float:
+	var total := 0.0
+	for c in Game.collection:
+		total += float(c["value"])
+	return total
+
+
+static func sell_from_collection(index: int) -> void:
+	if index < 0 or index >= Game.collection.size():
+		return
+	var c: Dictionary = Game.collection[index]
+	Game.collection.remove_at(index)
+	Game.add_money(c["value"], "selling %s's “%s”" % [c["artist"], c["title"]])
+	Game.bump("sell:collection")
+	Game.bump("earned", int(c["value"]))
+	Game.advance_time(30)
+
+
+## Daily upkeep at midnight ---------------------------------------------------------------
+
+static func daily_upkeep() -> void:
+	# Stipends (family money, allowances, journalism retainers).
+	var stipend := float(Data.characters.get(Game.character_id, {}).get("daily_income", 0.0))
+	stipend += float(Data.career(Game.career_id).get("daily_income", 0.0)) * Game.career_rank
+	if stipend > 0.0:
+		Game.money += stipend * price_mult()
+	# Art appreciates; patrons' eyes make it appreciate faster.
+	var eye := 0.004 + Game.skill_level("commerce") * 0.0015
+	if Game.career_id == "patron":
+		eye += 0.004
+	for c in Game.collection:
+		c["value"] = snappedf(float(c["value"]) * (1.0 + eye + randf_range(-0.004, 0.006)), 0.5)
+	# Fame fades a little if you are idle.
+	Game.reputation = maxf(0.0, Game.reputation - 0.15)
+	# Rent is due every 7th day.
+	if Game.day % 7 == 1 and Game.day > 1 and Game.home_level > 0:
+		_collect_rent()
+
+
+static func _collect_rent() -> void:
+	var rent := weekly_rent()
+	if Game.money >= rent:
+		Game.money -= rent
+		Game.rent_arrears = 0
+		Events.toast.emit("Rent paid: %s ₣ to the concierge." % fmt(rent))
+		Game.log_event("Paid %s ₣ rent." % fmt(rent))
+	else:
+		Game.rent_arrears += 1
+		if Game.rent_arrears >= 2:
+			Game.home_level = 0
+			Game.rent_arrears = 0
+			Game.bump("evicted")
+			Game.log_event("Evicted by the concierge.")
+			Events.story_card.emit("Evicted!", "The concierge has had enough. Your few belongings are on the landing and the lock has been changed.\n\nYou can sleep rough on a park bench, or save up and rent a garret again at your old door.")
+		else:
+			Events.toast.emit("You cannot pay the rent (%s ₣). The concierge glares. Next time, eviction." % fmt(rent))
+			Game.log_event("Missed the rent.")
