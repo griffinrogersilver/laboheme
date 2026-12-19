@@ -384,3 +384,13 @@ static func _era_bonus(p: Dictionary) -> float:
 	var bonus := float(p.get("bonus", 0.0))
 	var eb: Dictionary = p.get("era_bonus", {})
 	return bonus + float(eb.get(Game.era_id, 0.0))
+
+
+## Journal section (see scripts/ui/journal_sections.gd): career-specific progress.
+static func journal_section() -> String:
+	match Game.career_id:
+		"writer":
+			return "Novel in progress: %d/8 chapters" % Game.chapters.size()
+		"vendor":
+			return "Stock: %d crates" % Game.stock
+	return ""

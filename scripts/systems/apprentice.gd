@@ -78,6 +78,11 @@ static func daily() -> void:
 	Game.reputation = minf(100.0, Game.reputation + 0.3)
 
 
+## Journal section (see scripts/ui/journal_sections.gd).
+static func journal_section() -> String:
+	return journal_line()
+
+
 static func journal_line() -> String:
 	if not has():
 		return ""

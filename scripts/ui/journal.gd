@@ -9,9 +9,7 @@ const Schedules = preload("res://scripts/systems/schedules.gd")
 const Relationships = preload("res://scripts/systems/relationships.gd")
 const Memoirs = preload("res://scripts/systems/memoirs.gd")
 const Exhibitions = preload("res://scripts/systems/exhibitions.gd")
-const Commissions = preload("res://scripts/systems/commissions.gd")
-const Apprentice = preload("res://scripts/systems/apprentice.gd")
-const Calendar = preload("res://scripts/systems/calendar.gd")
+const JournalSections = preload("res://scripts/ui/journal_sections.gd")
 
 var _text: RichTextLabel
 var _tab := "life"
@@ -84,7 +82,9 @@ func _life() -> String:
 	s += "Climate: %s\n" % Data.era(Game.era_id).get("climate_note", "")
 	s += "Bohemian level %d · Reputation %d (%s)\n" % [Leveling.bohemian_level(), int(Game.reputation), Leveling.reputation_title()]
 	s += "Money ₣ %s · Lodging: %s (rent %s ₣/week)\n\n" % [Economy.fmt(Game.money), Economy.home_name(), Economy.fmt(Economy.weekly_rent())]
-	s += Calendar.journal_text()
+	var top := JournalSections.render(JournalSections.TOP)
+	if top != "":
+		s += top + "\n\n"
 	var ranks: Array = Data.career(Game.career_id).get("ranks", [])
 	s += "[b]Career[/b]  rank %d/%d  %d%% to next rank\n" % [Game.career_rank, ranks.size(), int(Careers.rank_progress() * 100)]
 	if Game.career_rank < ranks.size():
@@ -98,18 +98,9 @@ func _life() -> String:
 	s += "\n[b]Needs[/b]  "
 	for k in Game.NEED_KEYS:
 		s += "%s %d  " % [k.capitalize(), int(Game.needs[k])]
-	if Apprentice.has():
-		s += "\n\n" + Apprentice.journal_line()
-	var asks := Commissions.journal_lines()
-	if not asks.is_empty():
-		s += "\n\n[b]Commissions[/b]\n" + "\n".join(PackedStringArray(asks))
-	var shows := Exhibitions.journal_lines()
-	if not shows.is_empty():
-		s += "\n\n[b]Exhibitions[/b]\n" + "\n".join(PackedStringArray(shows))
-	if Game.career_id == "writer":
-		s += "\n\nNovel in progress: %d/8 chapters" % Game.chapters.size()
-	if Game.career_id == "vendor":
-		s += "\n\nStock: %d crates" % Game.stock
+	var bottom := JournalSections.render(JournalSections.BOTTOM)
+	if bottom != "":
+		s += "\n\n" + bottom
 	s += "\n\n" + life_in_numbers()
 	return s
 
