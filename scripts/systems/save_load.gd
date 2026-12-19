@@ -36,9 +36,9 @@ static func from_dict(d: Dictionary) -> void:
 		Game.counters[k] = int(Game.counters[k])
 	for k in Game.skills_xp.keys():
 		Game.skills_xp[k] = int(Game.skills_xp[k])
-	for d in [Game.relationships, Game.romance, Game.rivalry, Game.last_seen]:
-		for k in d.keys():
-			d[k] = int(d[k])
+	for table in [Game.relationships, Game.romance, Game.rivalry, Game.last_seen]:
+		for k in table.keys():
+			table[k] = int(table[k])
 	for pid in Game.plot_state.keys():
 		var st: Dictionary = Game.plot_state[pid]
 		st["step"] = int(st.get("step", 0))
