@@ -183,3 +183,35 @@ test captured 15 screens, including the furnished garret.
   in an open editor. This is noted for the user.
 - Godot tags still can't be pushed from the build session. Checkpoints are branches on GitHub;
   the tags are in the local clone and the bundles.
+
+## Checkpoint 7 — Day 28 (v1.2 in progress: threaded music, weather, relationships)
+
+**Built**
+- *Day 26:* era themes are composed on `WorkerThreadPool` and handed over under a mutex. Each
+  fades in over 1.5 s, and the other four eras are pre-composed one at a time in the background.
+  Tasks are awaited on exit. This removes the v1.1 first-entry hitch.
+- *Day 27:* four seasons of 14 days, with palettes (autumn grass and leaves, snowy winters,
+  greener summers) repainted when the season turns. Weather is rolled each morning from
+  per-season weights: clear, overcast, rain, storm, fog, snow, heatwave. Weather changes needs
+  each hour. Rain, storms and snow stop outdoor *paid or creative* work (plein-air painting,
+  busking); studio work still goes ahead. Winter heating costs a little unless you own a stove.
+  Screen-space rain, snow, fog and lightning; the HUD shows season and weather.
+- *Day 28:* the second relationship axis. **Rivalry** with creative NPCs: arguing costs a little
+  friendship but adds inspiration and XP, and the fiercest rivalry adds up to +5 quality to all
+  your work, cooling by 1 a day. **Romance** with fictional adults only: flirt (needs friendship
+  25 and charm helps), walks by the Seine (romance 40+), declare (70+). A partner is a muse
+  (+8 social, +3 inspiration daily) and drifts away after 4 days of neglect. Three new fictional
+  characters (Céleste 1874, Lucien 1887, Margot 1925), so every era has someone.
+
+**Decisions**
+- **No romance with real historical figures.** It's enforced in data, by the validator and by a
+  test. Real people can be friends and rivals in art, because those relationships are documented
+  in their lives; invented love affairs with them would be fabrications about real people.
+- Weather blocks only outdoor work that earns or creates, not walks or sitting by the river: bad
+  weather changes how you plan your day rather than locking you out of places.
+- Seasons repaint tiles without respawning NPCs, so people don't jump when the season turns.
+
+**Compromises**
+- These features have tests but have not yet been run on the target machine; that happens on
+  day 30, before the v1.2 release. The checkpoint is saved now to keep the 4-day recovery point.
+- Weather affects all eras alike: no era-specific climate.
