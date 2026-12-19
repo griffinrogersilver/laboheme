@@ -1,18 +1,18 @@
-# Status — v1.1 checkpoint (day 24), 2026-12-19
+# Status — v1.2 released (day 30), 2026-12-19
 
-**Stopping point:** v1.1 features are complete, tested on the target machine and published.
+**Stopping point:** v1.2 is complete, tested on the target machine and published. Nothing is half-done.
 
 | Item | State |
 |---|---|
-| Game | v1.1: NPC routines, procedural audio, balance pass, home furniture. 1422/1422 tests passed in Godot 4.8 on the target machine; visual smoke test clean (15 screens) |
-| GitHub | https://github.com/griffinrogersilver/laboheme: all branches, `checkpoints/day-04` … `day-24`, `backups` branch with bundles (tags inside) |
+| Game | v1.2: threaded music, seasons and weather, romance and rivalry, custom-bohemian storyline, in-engine balance bot. **1501/1501 tests passed** in Godot 4.8 on the target machine; visual smoke test clean (17 screens) |
+| GitHub | https://github.com/griffinrogersilver/laboheme: all branches, `checkpoints/day-04` … `day-28`, `release/v1.0.0`, `v1.1.0`, `v1.2.0`, `backups` branch with bundles (tags inside) |
 | Local | `C:\dev\bohemian-paris` (origin = laboheme), `C:\dev\bohemian-paris-backups` (bundles) |
-| Docs | PLAN (v1.0 + v1.1 schedule), DEVLOG (checkpoints 1–6), BALANCE, progress reports every 5 days |
-| Waiting on the user | `git push origin --tags` from their machine; the VS Code "Trust this folder?" prompt, then `tools\open_vscode.bat` |
+| Docs | PLAN (v1.0–v1.2 schedules), DEVLOG (checkpoints 1–7 + notes), BALANCE, progress reports for days 1–30 |
+| Waiting on the user | `git push origin --tags` from their machine (optional); the VS Code "Trust this folder?" prompt, then `tools\open_vscode.bat` |
 
-## Ideas for v1.2
-- Generate era themes on a worker thread to remove the first-entry hitch.
-- Seasons and weather (rain, snow) with visual and needs effects.
-- Romance and rivalry as a second relationship axis.
-- More story steps for the custom bohemian between Lost Hours beats.
-- A Godot-native balance test that runs the bot inside the engine.
+## Next (v1.3, days 31–35 → checkpoint day 32, report 31–35)
+- Era-specific climate (more fog in 1872, heat in 1925 summers).
+- Rival NPCs who create and sell their own work in the same market.
+- Dialogue choices with consequences inside historical stories.
+- Controller support and a settings menu (volume, speed, text size).
+- An export preset and a Windows ARM64 build in `export/`.
