@@ -365,6 +365,30 @@ for sid in _manifest.get("scenes", []):
     for ch in sc.get("solid_slots", []):
         if ch not in slots:
             errors.append(f"{where}: solid slot {ch!r} isn't a slot")
+    # Day 90: façades sit on solid wall/roof tiles and stay inside the map.
+    _fac = open(os.path.join(ROOT, "..", "scripts", "art", "facades.gd"), encoding="utf-8").read()
+    _styles = set(re.findall(r'^\t"(\w+)": \[', _fac.split("const STYLE_WALLS")[1].split("}")[0], re.M))
+    _shops = set(re.findall(r'"(\w*)": \[', _fac.split("const SHOPS")[1].split("}")[0]))
+    for i, b in enumerate(sc.get("buildings", [])):
+        bw = f"{where} building {i}"
+        x, y, w, h = (int(b.get(k, -1)) for k in ("x", "y", "w", "h"))
+        if x < 0 or y < 0 or w < 1 or h < 1 or x + w > len(rows[0]) or y + h > len(rows):
+            errors.append(f"{bw}: outside the map")
+            continue
+        if b.get("style") not in _styles:
+            errors.append(f"{bw}: unknown style {b.get('style')}")
+        if b.get("shop", "") not in _shops:
+            errors.append(f"{bw}: unknown shop {b.get('shop')}")
+        for yy in range(y, y + h):
+            for xx in range(x, x + w):
+                ch = rows[yy][xx]
+                if not (legend.get(ch, {}).get("solid") or ch in sc.get("solid_slots", [])):
+                    errors.append(f"{bw}: covers walkable tile {ch!r} at {xx},{yy}")
+                    break
+        if "door" in b:
+            ch = rows[y + h - 1][x + int(b["door"])]
+            if ch not in slots:
+                errors.append(f"{bw}: door isn't on a door slot ({ch!r})")
 
 # Every test_* function in run_tests.gd must be called from _ready (days 27-34 were missed until day 35).
 _src = open(os.path.join(ROOT, "..", "tests", "run_tests.gd"), encoding="utf-8").read()

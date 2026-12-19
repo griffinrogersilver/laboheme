@@ -1592,3 +1592,21 @@ func test_scene_data() -> void:
 	check(sc.is_solid(spots["home"]) and not sc.is_solid(spots["quay"]), "doors block, the quay is walkable")
 	check(sc.is_solid(Vector2i(-1, 0)), "outside the map blocks")
 	check(sc.tile_at(spots["home"].x, spots["home"].y)[0] == "door", "doors draw as doors")
+	# day 90: painted façades
+	var F = load("res://scripts/art/facades.gd")
+	check(sc.buildings.size() >= 8, "the Seine has a row of façades (%d)" % sc.buildings.size())
+	var pal: Dictionary = Data.era("1872").get("palette", {})
+	var styles := {}
+	for b in sc.buildings:
+		var tex: Texture2D = F.building(b, pal, false)
+		check(tex.get_width() == int(b["w"]) * 16 and tex.get_height() == int(b["h"]) * 16, "façade %s is its size" % b["style"])
+		styles[b["style"]] = true
+	check(styles.size() >= 5, "1800s and 1920s styles mix on the street (%d)" % styles.size())
+	var day: Image = F.building(sc.buildings[0], pal, false).get_image()
+	var night: Image = F.building(sc.buildings[0], pal, true).get_image()
+	var diff := 0
+	for y in day.get_height():
+		for x in day.get_width():
+			if day.get_pixel(x, y) != night.get_pixel(x, y):
+				diff += 1
+	check(diff > 0, "windows light up at night")
