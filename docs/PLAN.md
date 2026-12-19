@@ -187,5 +187,5 @@ never played for spectacle. Dialogue is invented and clearly game fiction.
 | 46 | Past lives: retire from Settings, the biography as an epilogue, "Past lives" on the title screen | 3 | `feature/past-lives`, `feature/smoke-epilogue` |
 | 47 | Critics remember you: per-era favor that nudges juries and colors reviews | 2 | `feature/critic-memory` |
 | **48** | Collectors lend a canvas to exhibitions — **CHECKPOINT 12** | 2 | `feature/loans` |
-| 49 | Open | — | — |
+| 49 | The season in review: a card summing up each season | 2 | `feature/season-review` |
 | 50 | Tests on the target machine, report 46–50, release v1.6 | 3 | `docs` |
