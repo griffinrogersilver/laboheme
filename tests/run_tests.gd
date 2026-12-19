@@ -77,6 +77,7 @@ func _ready() -> void:
 	test_codas()
 	test_keybinds()
 	test_fx_toggle()
+	test_pad_rebind()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1393,3 +1394,26 @@ func test_fx_toggle() -> void:
 	fx.queue_free()
 	Game.ui_lock = 0
 	Game.running = false
+
+
+## Day 71: gamepad buttons can be rebound too; clashes swap; B, Start and the d-pad are reserved.
+func test_pad_rebind() -> void:
+	Keybinds.reset_pad()
+	check(Keybinds.pad_button("interact") == JOY_BUTTON_A and Keybinds.pad_label("interact") == "A", "A interacts by default")
+	check(Keybinds.rebind_pad("interact", JOY_BUTTON_X) == "" and Keybinds.pad_label("interact") == "X", "X can take over")
+	Keybinds.rebind_pad("journal", JOY_BUTTON_X)
+	check(Keybinds.pad_label("journal") == "X" and Keybinds.pad_label("interact") == "Y", "a clash swaps the buttons")
+	check(Keybinds.rebind_pad("journal", JOY_BUTTON_B) != "", "B is reserved for back")
+	check(Keybinds.rebind_pad("journal", JOY_BUTTON_START) != "", "Start is reserved for settings")
+	check(Keybinds.rebind_pad("ui_close", JOY_BUTTON_X) != "", "only listed actions can be rebound")
+	var stick := false
+	for ev in InputMap.action_get_events("interact"):
+		stick = stick or (ev is InputEventKey)
+	check(stick, "the keyboard keys are untouched")
+	var d := Keybinds.pad_to_dict()
+	check(d.size() == 2, "only changed buttons are saved")
+	Keybinds.reset_pad()
+	check(Keybinds.pad_to_dict().is_empty() and Keybinds.pad_label("journal") == "Y", "defaults restore the pad")
+	Keybinds.pad_from_dict(d)
+	check(Keybinds.pad_label("journal") == "X", "saved buttons load back")
+	Keybinds.reset_pad()

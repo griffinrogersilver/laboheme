@@ -229,3 +229,12 @@ never played for spectacle. Dialogue is invented and clearly game fiction.
 | **68** | Controls screenshot; the HUD help line follows rebinds — **CHECKPOINT 17** | 1 | `feature/smoke-controls`, `fix/help-line` |
 | 69 | Settings toggle for weather effects | 1 | `feature/fx-toggle` |
 | 70 | Tests, report 66–70, release v2.0 | 2 | `docs` |
+
+## v2.1 schedule (days 71–75)
+
+| Day | Work | Est. hours | Branch |
+|---|---|---|---|
+| 71 | Gamepad button rebinding | 2 | `feature/pad-rebind` |
+| **72** | Controls screenshot with the gamepad section — **CHECKPOINT 18** | 1 | `docs` |
+| 73–74 | Open | — | — |
+| 75 | Tests, report 71–75, release v2.1 | 2 | `docs` |
