@@ -134,7 +134,7 @@ func _rebuild_labels() -> void:
 	_labels.clear()
 	for loc_id in spots:
 		var t: Vector2i = spots[loc_id]
-		var below := loc_id == "park" or loc_id == "quay"
+		var below: bool = loc_id == "park" or loc_id == "quay"
 		var door := Vector2(t.x * T + T / 2.0, t.y * T + T / 2.0)
 		var l := NameTag.place(Data.location_name(loc_id, Game.era_id), door, below)
 		add_child(l)
