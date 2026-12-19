@@ -19,6 +19,7 @@ once you befriend him. The game also has its own non-historical main plot, **The
 | ![1925](docs/screenshots/10_era_1925.png) | ![The clock](docs/screenshots/14_era_clock.png) |
 | ![Furnished garret](docs/screenshots/15_home_furniture.png) | ![Winter snow](docs/screenshots/16_winter_snow.png) |
 | ![A story choice](docs/screenshots/18_story_choice.png) | ![Memoirs](docs/screenshots/19_memoirs.png) |
+| ![Epilogue](docs/screenshots/20_epilogue.png) | ![Controls](docs/screenshots/21_controls.png) |
 
 ---
 
@@ -43,7 +44,7 @@ Godot copies found on this machine: `C:\Tools\godot\godot.exe` (used by the laun
 
 `WASD`/arrows move · `E`/`Space` enter a door or talk · `J`/`Tab` journal · `1` `2` `3` game speed ·
 `P` pause · `M` mute · `F5` save · `F9` load · `Esc` close a menu, or open **Settings** (volumes, speed,
-large text, fullscreen).
+large text, fullscreen, hints, weather effects, and **Controls…** to rebind the main keys).
 
 **Gamepad:** left stick / D-pad move · A interact · B back · Y journal · Start settings; every menu
 can be driven by focus.
@@ -68,7 +69,7 @@ can be driven by focus.
 - **Memoirs:** a journal page of your life's milestones (first sale, a medal, eviction, every Paris), each dated and placed in its era, opening with your life so far written as a short biography.
 - **Patronage:** fund an artist, host their vernissage, and watch your collection's value rise and fall (now and then an unknown is discovered).
 - **Apprentices:** from career rank 7, take on a student who pays tuition while you teach.
-- **Endings and past lives:** retire from Settings to close a life; its biography becomes the epilogue, and the title screen keeps your past lives, which you can narrow by career and era.
+- **Endings and past lives:** retire from Settings to close a life; its biography becomes the epilogue (historical lives close with what became of the real person), and the title screen keeps your past lives, which you can narrow by career and era.
 - **Upcoming:** the journal lists the next dates that matter: rent, shows, deadlines.
 - **The season in review:** each new season opens with a summary of the last one: works, sales, fees and prizes.
 - **Opening days:** vendors sell to the crowd outside a show on its opening day.
@@ -134,7 +135,7 @@ scripts/systems/         time, needs, economy, leveling, careers, plots, random 
 scripts/world/           world map, player, NPCs
 scripts/ui/              HUD, action menu, dialogue, story cards, journal, era clock, title screen
 data/                    ALL content as JSON: eras, locations, careers/, characters, npcs, events, plots/
-tests/                   run_tests.gd (1863 checks, incl. an in-engine balance bot), visual_smoke.gd, validate_data.py
+tests/                   run_tests.gd (1882 checks, incl. an in-engine balance bot), visual_smoke.gd, validate_data.py
 tools/                   Windows launchers, GitHub publisher, checkpoint re-creator
 docs/                    PLAN.md (day-by-day plan), DEVLOG.md (decisions & compromises), screenshots
 ```
@@ -145,7 +146,7 @@ No binary art assets: every tile and sprite is drawn at runtime from palette str
 
 ## How it was built
 
-- **Progress reports every 5 days:** [`docs/progress/`](docs/progress/README.md): what was done, the decisions made and the branches, for days 1–5, 6–10, 11–15, 16–20, 21–25, 26–30, 31–35, 36–40, 41–45, 46–50, 51–55, 56–60 and 61–65.
+- **Progress reports every 5 days:** [`docs/progress/`](docs/progress/README.md): what was done, the decisions made and the branches, for days 1–5, 6–10, 11–15, 16–20, 21–25, 26–30, 31–35, 36–40, 41–45, 46–50, 51–55, 56–60, 61–65 and 66–70.
 - **Plan first:** [`docs/PLAN.md`](docs/PLAN.md) — 20 development days with hour estimates (~102 h),
   architecture, branch map and the checkpoint protocol.
 - **One branch per system or story** (`feature/*`, `career/*`, `plot/*`, `fix/*`, `docs`), each merged
@@ -154,14 +155,14 @@ No binary art assets: every tile and sprite is drawn at runtime from palette str
   decisions and compromises, and a `git bundle` backup in `C:\dev\bohemian-paris-backups\`.
   Recovery point objective: exactly 4 development days.
 - **Verified in Godot 4.8 on this machine** before every release: v1.0 293/293, v1.1 1422/1422,
-  v1.2 1501/1501, v1.3 1649/1649, v1.4 1721/1721, v1.5 1769/1769, v1.6 1802/1802, v1.7 1818/1818, v1.8 1850/1850, v1.9 **1863/1863** (v1.3 found that 7 test groups had never been wired in; see the
+  v1.2 1501/1501, v1.3 1649/1649, v1.4 1721/1721, v1.5 1769/1769, v1.6 1802/1802, v1.7 1818/1818, v1.8 1850/1850, v1.9 1863/1863, v2.0 **1882/1882** (v1.3 found that 7 test groups had never been wired in; see the
   [days 31–35 report](docs/progress/days-31-35.md)). The visual smoke test drives every screen and
   captured the screenshots above.
 
 ### GitHub
 Repository: **https://github.com/griffinrogersilver/laboheme** (private, isolated from other projects).
-It holds every branch. Each 4-day checkpoint is also a branch (`checkpoints/day-04` … `checkpoints/day-64`,
-plus `release/v1.0.0` … `release/v1.9.0`), because the build session could not push git tags. The annotated
+It holds every branch. Each 4-day checkpoint is also a branch (`checkpoints/day-04` … `checkpoints/day-68`,
+plus `release/v1.0.0` … `release/v2.0.0`), because the build session could not push git tags. The annotated
 `checkpoint/day-NN` tags live in the local clone and the bundles. To push them as well, run
 `git push origin --tags` from `C:\dev\bohemian-paris` with your own GitHub credentials.
 `tools/publish_to_github.sh` can publish a fresh copy under another name.
@@ -176,7 +177,7 @@ early-1920s Paris lives in "1925").
 
 ## Recreate every 4-day checkpoint
 
-This script rebuilds the project exactly as it stood at the end of **every 4-day checkpoint: day 4, 8, 12, … 64** (and each later one automatically).
+This script rebuilds the project exactly as it stood at the end of **every 4-day checkpoint: day 4, 8, 12, … 68** (and each later one automatically).
 Each checkpoint goes in its own folder, and a full clone keeps every branch. Run it from Git Bash,
 WSL or any shell with git. The source can be GitHub or a backup bundle:
 
@@ -184,7 +185,7 @@ WSL or any shell with git. The source can be GitHub or a backup bundle:
 # from GitHub (after publishing):
 bash tools/recreate_checkpoints.sh https://github.com/griffinrogersilver/laboheme.git recreated
 # or entirely offline, from the latest backup bundle:
-bash tools/recreate_checkpoints.sh C:/dev/bohemian-paris-backups/bohemian-paris-day-64.bundle recreated
+bash tools/recreate_checkpoints.sh C:/dev/bohemian-paris-backups/bohemian-paris-day-68.bundle recreated
 # or restore only up to an earlier checkpoint, from its own bundle:
 bash tools/recreate_checkpoints.sh C:/dev/bohemian-paris-backups/bohemian-paris-day-12.bundle recreated-12
 ```
