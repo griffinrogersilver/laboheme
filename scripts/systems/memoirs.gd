@@ -73,7 +73,7 @@ static func biography() -> String:
 		s += " %s, they %s." % [opener, _join(runs[i][1])]
 	if runs.is_empty():
 		s += " The rest is still unwritten."
-	else:
+	elif Game.day > 1:
 		s += " By day %d, the story was still going." % Game.day
 	return s
 
