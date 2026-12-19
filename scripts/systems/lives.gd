@@ -6,6 +6,7 @@ extends RefCounted
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const Memoirs = preload("res://scripts/systems/memoirs.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
+const JournalScript = preload("res://scripts/ui/journal.gd")
 
 const MAX_LIVES := 30
 static var path := "user://lives.json"
@@ -29,6 +30,8 @@ static func retire() -> Dictionary:
 		"ended": Time.get_date_string_from_system(),
 		# Day 66: historical characters close with what became of the real person.
 		"coda": String(Data.characters.get(Game.character_id, {}).get("coda", "")),
+		# Day 76: the lifetime totals, so past lives can be compared.
+		"numbers": JournalScript.numbers_line(),
 	}
 	var lives := all()
 	lives.push_front(entry)
@@ -73,4 +76,5 @@ static func summary(e: Dictionary) -> String:
 	return "[b]%s[/b] — %s, %s · %d %s · reputation %d · %d %s\n[i]%s[/i]" % [
 		e.get("name", "?"), e.get("title", ""), e.get("career", ""), days, "day" if days == 1 else "days",
 		int(e.get("reputation", 0)), mem, "memoir" if mem == 1 else "memoirs", e.get("biography", "")] + \
-		("\n[color=#9a8a70]%s[/color]" % e["coda"] if String(e.get("coda", "")) != "" else "")
+		("\n[color=#9a8a70]%s[/color]" % e["coda"] if String(e.get("coda", "")) != "" else "") + \
+		("\n[color=#b8a888]%s[/color]" % e["numbers"] if String(e.get("numbers", "")) != "" else "")
