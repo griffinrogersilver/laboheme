@@ -206,5 +206,6 @@ never played for spectacle. Dialogue is invented and clearly game fiction.
 |---|---|---|---|
 | **56** | Rivals enter the same exhibitions; only one medal — **CHECKPOINT 14** | 2 | `feature/rival-entries` |
 | 57 | Patrons host a vernissage for an artist they fund | 2 | `feature/vernissage` |
-| 58–59 | Open | — | — |
+| 58 | Works tab advice: best buyer today, open shows and commissions each work fits | 2 | `feature/works-advice` |
+| 59 | The collection's market: weekly drift and rare discoveries | 2 | `feature/collection-market` |
 | 60 | Tests on the target machine (in the background), report 56–60, release v1.8 — **CHECKPOINT 15** | 3 | `docs` |
