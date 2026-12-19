@@ -1674,4 +1674,21 @@ func test_scene_data() -> void:
 	check(hub.page == 0, "the stat hub wraps round to Needs")
 	hub.free()
 	check(InputMap.has_action("stat_hub"), "H cycles the stat hub")
+	# day 97: effect icons
+	var FX = load("res://scripts/ui/effects.gd")
+	var easel: Array = FX.of({"needs": {"energy": -12, "inspiration": 20}, "xp": {"painting": 10}, "cost": 2})
+	var keys: Array = easel.map(func(e): return e["key"])
+	check(keys == ["energy", "inspiration", "money", "painting"], "an easel shows energy, creativity, money and painting (%s)" % str(keys))
+	check(easel[0]["delta"] < 0 and easel[1]["delta"] > 0, "tiring lowers energy, painting raises creativity")
+	check(FX.of({"special": "sleep"})[0]["key"] == "energy", "sleep shows energy rising")
+	check(FX.steps("hunger", 40) == 3 and FX.steps("hunger", 5) == 1, "big changes get three arrows")
+	for k in FX.ICONS:
+		var rows: Array = FX.ICONS[k]
+		check(rows.size() == 7 and rows.all(func(r): return String(r).length() == 7), "icon %s is 7×7" % k)
+	var no_fx := 0
+	for loc in Data.locations:
+		for a in Careers.actions_at(loc):
+			if FX.of(a).is_empty() and not a.has("special"):
+				no_fx += 1
+	check(no_fx == 0, "every ordinary action shows at least one effect (%d without)" % no_fx)
 	check(TH.part_of_day(7 * 60) == "Dawn" and TH.part_of_day(19 * 60) == "Evening" and TH.part_of_day(2 * 60) == "Night", "parts of the day are named")
