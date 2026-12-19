@@ -60,6 +60,7 @@ func _ready() -> void:
 	test_critic_memory()
 	test_loans()
 	test_season_review()
+	test_opening_stall()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1059,5 +1060,40 @@ func test_season_review() -> void:
 	Game.reset_state()
 	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
 	check(int(Game.season_base.get("create_any", -1)) == 4, "the snapshot survives save and load")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 52: vendors sell to the crowd on a show's opening day — once per show, at double price.
+func test_opening_stall() -> void:
+	Game.new_game("custom", {"name": "Hawker", "career": "vendor", "era": "1874"})
+	var e := Exhibitions.find("capucines_1874")
+	Game.stock = 30
+	Game.day = Exhibitions.next_judge_day(e) - 1
+	var found := false
+	for a in Careers.actions_at("gallery"):
+		found = found or a["id"] == "opening_capucines_1874"
+	check(not found, "no opening stall the day before")
+	Game.day += 1
+	var act := {}
+	for a in Careers.actions_at("gallery"):
+		if a["id"] == "opening_capucines_1874":
+			act = a
+	check(not act.is_empty() and Careers.action_blocker(act) == "", "the opening day offers a stall")
+	var money := Game.money
+	Game.do_action(act)
+	check(Game.money > money and Game.stock < 30, "the crowd buys")
+	var again := false
+	for a in Careers.actions_at("gallery"):
+		again = again or a["id"] == "opening_capucines_1874"
+	check(not again, "one opening stall per show")
+	check(Game.memoirs.has("opening"), "a first opening is a memoir")
+	Game.new_game("custom", {"name": "Painter", "career": "painter", "era": "1874"})
+	Game.stock = 10
+	Game.day = Exhibitions.next_judge_day(e)
+	var painter_stall := false
+	for a in Careers.actions_at("gallery"):
+		painter_stall = painter_stall or a["id"].begins_with("opening_")
+	check(not painter_stall, "only vendors run opening stalls")
 	Game.ui_lock = 0
 	Game.running = false
