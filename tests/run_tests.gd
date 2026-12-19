@@ -63,6 +63,7 @@ func _ready() -> void:
 	test_season_review()
 	test_opening_stall()
 	test_lives_filter()
+	test_rival_entries()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1122,5 +1123,46 @@ func test_lives_filter() -> void:
 	DirAccess.remove_absolute(Lives.path)
 	Lives.path = real_path
 	Lives.move_save = true
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 56: rivals enter the same shows; only one medal, and beating a rival stokes the rivalry.
+func test_rival_entries() -> void:
+	Game.new_game("custom", {"name": "Contender", "career": "painter", "era": "1874"})
+	var e := Exhibitions.find("capucines_1874")
+	Game.rivalry = {"renoir": 100, "morisot": 10, "rimbaud": 90}
+	var entries := Exhibitions.rival_entries(e, "1874")
+	var ids := []
+	for r in entries:
+		ids.append(r["id"])
+	check(ids == ["renoir"], "only keen rivals of this era and craft enter (%s)" % str(ids))
+	check(Exhibitions.rival_entries(Exhibitions.find("parnasse_1872"), "1872").size() == 1, "a poet rival enters the poetry call")
+	Game.new_game("monet")
+	Game.rivalry = {"monet": 100}
+	check(Exhibitions.rival_entries(e, "1874").is_empty(), "you never compete against yourself")
+	Game.new_game("custom", {"name": "Contender", "career": "painter", "era": "1874"})
+	Game.rivalry = {"renoir": 100}
+	Game.reputation = 0.0
+	seed(3)
+	for i in 80:
+		Game.works.clear()
+		Economy.create_work("painting", "painting", 30.0)
+		Game.works[-1]["quality"] = 62
+		Game.day = Exhibitions.next_judge_day(e) - 1
+		Exhibitions.enter("capucines_1874")
+		Game.day += 1
+		Game.critic_favor = {}
+		Game.rivalry["renoir"] = 100
+		Exhibitions.judge_day()
+	check(Game.count("rival_took_medal") > 0, "a rival sometimes takes the medal (%d)" % Game.count("rival_took_medal"))
+	check(Game.count("exhibit_medal") > 0, "and sometimes you win it anyway (%d)" % Game.count("exhibit_medal"))
+	check(Game.count("beat_rival") > 0, "beating a rival is counted")
+	Game.check_progress()
+	check(Game.memoirs.has("outshone"), "outshining a rival is a memoir")
+	Game.rivalry["renoir"] = 40
+	var notes := Exhibitions._rival_notes([{"id": "renoir", "name": "Renoir", "score": 10.0}], 50.0)
+	check(notes.contains("outshone Renoir") and Relationships.rivalry("renoir") == 43, "beating a rival raises the rivalry")
+	check(Exhibitions._rival_notes([{"id": "renoir", "name": "Renoir", "score": 90.0}], 50.0).contains("preferred their work"), "losing to a rival is noted")
 	Game.ui_lock = 0
 	Game.running = false
