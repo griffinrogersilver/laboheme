@@ -1,0 +1,203 @@
+{
+ "id": "van_gogh",
+ "title": "Colour in Montmartre",
+ "character": "van_gogh",
+ "ending_title": "The Yellow House",
+ "summary": "1886–1888: two years in Paris turn a painter of dark peasant scenes into a painter of pure colour.",
+ "steps": [
+  {
+   "id": "theo",
+   "title": "Theo's flat",
+   "intro": "You arrived in Paris unannounced and sent Theo a note in black chalk: meet me at the Louvre. Now you share his flat in Montmartre and fill it with canvases and mess.",
+   "objective": "Talk to Theo at the gallery.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:theo",
+     "delta": 1,
+     "label": "Talk to Theo"
+    }
+   ],
+   "dialogue": {
+    "theo": "Vincent, you can stay — but please, try not to argue with every painter in Paris. And look at the new painting. Everyone here is painting light."
+   },
+   "rewards": {
+    "money": 10
+   },
+   "outro": "Theo's allowance arrives every day. You spend it on paint before bread."
+  },
+  {
+   "id": "cormon",
+   "title": "Atelier Cormon",
+   "intro": "You join Fernand Cormon's studio to draw from plaster casts and models. The young painters there are wild.",
+   "objective": "Work at Cormon's studio three times and meet Toulouse-Lautrec at the cabaret.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit:studio",
+     "delta": 3,
+     "label": "Studio sessions"
+    },
+    {
+     "type": "counter",
+     "key": "talk:lautrec",
+     "delta": 1,
+     "label": "Meet Lautrec"
+    }
+   ],
+   "dialogue": {
+    "lautrec": "So you're the Dutchman who paints like he's angry at the canvas. Good. Come to the Chat Noir — I'll introduce you to everyone worth knowing."
+   },
+   "rewards": {
+    "xp": {
+     "painting": 15
+    }
+   },
+   "outro": "Lautrec, Bernard and Anquetin become your friends and sparring partners."
+  },
+  {
+   "id": "colour",
+   "title": "Colour!",
+   "intro": "The browns of Holland fall away. You paint flowers, windmills and yourself, again and again, in pure bright colour.",
+   "objective": "Paint three canvases, one of quality 45 or more.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "create:painting",
+     "delta": 3,
+     "label": "Paint canvases"
+    },
+    {
+     "type": "best",
+     "work": "painting",
+     "min": 45
+    }
+   ],
+   "rewards": {
+    "rep": 3,
+    "career_xp": 40
+   },
+   "outro": "Theo writes home that Vincent's palette has become unrecognisable."
+  },
+  {
+   "id": "tanguy",
+   "title": "Père Tanguy",
+   "intro": "A kindly colour merchant who sells paint on credit and takes canvases as payment. His shop is full of unsold Cézannes.",
+   "objective": "Befriend Père Tanguy (25) at the market and trade him a canvas.",
+   "actions": [
+    {
+     "id": "vg_trade",
+     "label": "Trade a canvas to Père Tanguy for paint",
+     "location": "market",
+     "minutes": 30,
+     "once": true,
+     "requires": {
+      "works": {
+       "painting": 1
+      }
+     },
+     "consume_work": "painting",
+     "xp": {
+      "painting": 10
+     },
+     "story": {
+      "title": "Portrait of Père Tanguy",
+      "body": "You paint him seated before a wall of Japanese prints, hands folded, calm as a Buddha. He hangs it in his shop and refuses to sell it."
+     }
+    }
+   ],
+   "conditions": [
+    {
+     "type": "rel",
+     "npc": "tanguy",
+     "value": 25
+    },
+    {
+     "type": "counter",
+     "key": "action:vg_trade",
+     "delta": 1,
+     "label": "Trade a canvas"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 20
+    }
+   },
+   "outro": "Paint on credit: the most precious thing in Paris."
+  },
+  {
+   "id": "tambourin",
+   "title": "Prints at the Tambourin",
+   "intro": "Agostina Segatori's café on the boulevard de Clichy has tambourine-shaped tables and empty walls.",
+   "objective": "Befriend Agostina (15) and hang your Japanese prints at the Café du Tambourin.",
+   "actions": [
+    {
+     "id": "vg_prints",
+     "label": "Hang your Japanese prints at the Tambourin",
+     "location": "cafe",
+     "minutes": 120,
+     "once": true,
+     "rep": 4,
+     "story": {
+      "title": "An exhibition of crépons",
+      "body": "You cover the walls with the Japanese woodblock prints you buy by the hundred at Bing's. Hardly anyone buys one, but painters come to look."
+     }
+    }
+   ],
+   "conditions": [
+    {
+     "type": "rel",
+     "npc": "agostina",
+     "value": 15
+    },
+    {
+     "type": "counter",
+     "key": "action:vg_prints",
+     "delta": 1,
+     "label": "Hang the prints"
+    }
+   ],
+   "rewards": {
+    "career_xp": 30
+   },
+   "outro": "Japan, you decide, is wherever the light is strong. Perhaps the south of France."
+  },
+  {
+   "id": "petit",
+   "title": "Painters of the Petit Boulevard",
+   "intro": "You organise a show with Bernard, Anquetin and Toulouse-Lautrec in a big working-class restaurant, calling yourselves painters of the “Petit Boulevard”, as opposed to the established Impressionists of the grand boulevards.",
+   "objective": "Reach reputation 15 and talk to Émile Bernard at the studio.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 15
+    },
+    {
+     "type": "counter",
+     "key": "talk:bernard",
+     "delta": 1,
+     "label": "Talk to Bernard"
+    }
+   ],
+   "rewards": {
+    "rep": 4
+   },
+   "outro": "Nothing sells. But painters remember the show."
+  },
+  {
+   "id": "south",
+   "title": "To the south",
+   "intro": "Two years of Paris have worn you out: the wine, the arguments, the grey winter. You dream of Japanese light, and you will look for it in Provence.",
+   "objective": "Let three days pass.",
+   "conditions": [
+    {
+     "type": "days",
+     "value": 3
+    }
+   ],
+   "rewards": {},
+   "outro": "In February 1888 you take the train to Arles. There, in less than two years, you paint the Sunflowers, the Yellow House, the Night Café and the Starry Night. Your health breaks down: a crisis in December 1888, then a year at the asylum of Saint-Rémy. You die at Auvers-sur-Oise in July 1890, aged 37, having sold very few paintings. Theo dies six months later. His widow, Jo van Gogh-Bonger, devotes her life to making your work known — and the world finally looks."
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "id": "verlaine",
+ "title": "Songs Without Words",
+ "character": "verlaine",
+ "ending_title": "Prince of Poets",
+ "summary": "1872: a gentle poet torn between his young family and the wild boy from Charleville.",
+ "steps": [
+  {
+   "id": "clerk",
+   "title": "A clerk no more",
+   "intro": "After the Commune you lost your post at the Hôtel de Ville. Your wife Mathilde is not yet twenty, your son Georges is a baby, and you live in your in-laws' house on rue Nicolet. You must earn by your pen.",
+   "objective": "Earn 25 ₣ from recitals, reviews or sales.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "earned",
+     "delta": 25,
+     "label": "Francs earned"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "poetry": 10
+    }
+   },
+   "outro": "It isn't much. Your mother still slips you money."
+  },
+  {
+   "id": "letters",
+   "title": "Letters from Charleville",
+   "intro": "The extraordinary boy whose poems you invited to Paris is here.",
+   "objective": "Meet Arthur Rimbaud at the café.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:rimbaud",
+     "delta": 1,
+     "label": "Talk to Rimbaud"
+    }
+   ],
+   "dialogue": {
+    "rimbaud": "So you're Verlaine. Your poems are good. You're a bit of a bourgeois, though, aren't you?"
+   },
+   "rewards": {
+    "needs": {
+     "inspiration": 25
+    }
+   },
+   "outro": "He is seventeen and frightening. You cannot stop thinking about what he says."
+  },
+  {
+   "id": "torn",
+   "title": "Home or the café",
+   "intro": "Mathilde wants a husband who comes home. Rimbaud wants a fellow seer who drinks until dawn. You are pulled in two.",
+   "objective": "Choose: an evening at home with Mathilde, or a night out with Rimbaud.",
+   "actions": [
+    {
+     "id": "vl_home",
+     "label": "Spend the evening with Mathilde and Georges",
+     "location": "home",
+     "minutes": 180,
+     "once": true,
+     "set_flags": [
+      "vl_chose_home"
+     ],
+     "needs": {
+      "social": 20,
+      "health": 5
+     },
+     "story": {
+      "title": "A quiet evening",
+      "body": "You rock Georges to sleep. Mathilde smiles for the first time in weeks. You promise to change, and tonight you mean it."
+     }
+    },
+    {
+     "id": "vl_out",
+     "label": "Drink the green hour with Rimbaud",
+     "location": "cafe",
+     "minutes": 240,
+     "once": true,
+     "set_flags": [
+      "vl_chose_out"
+     ],
+     "needs": {
+      "social": 25,
+      "inspiration": 25,
+      "health": -8
+     },
+     "story": {
+      "title": "The green hour",
+      "body": "Absinthe, argument and poetry until the lamps go out. Rimbaud says that love must be reinvented. You walk home at dawn feeling like a criminal and a genius."
+     }
+    }
+   ],
+   "conditions": [
+    {
+     "type": "any",
+     "label": "Make your choice",
+     "of": [
+      {
+       "type": "flag",
+       "flag": "vl_chose_home"
+      },
+      {
+       "type": "flag",
+       "flag": "vl_chose_out"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "career_xp": 30
+   },
+   "outro": "History records that you could not keep either promise for long."
+  },
+  {
+   "id": "romances",
+   "title": "Romances sans paroles",
+   "intro": "The poems come now as pure music: rain on the town, weeping in the heart.",
+   "objective": "Create a poem of quality 50 or more.",
+   "conditions": [
+    {
+     "type": "best",
+     "work": "poem",
+     "min": 50
+    }
+   ],
+   "rewards": {
+    "rep": 5
+   },
+   "outro": "You will publish these poems in 1874 as “Romances sans paroles” — songs without words."
+  },
+  {
+   "id": "ruin",
+   "title": "Friendship and ruin",
+   "intro": "Mathilde's family is losing patience. Rimbaud is restless.",
+   "objective": "Become close friends with Rimbaud (40) and reach Charm level 4.",
+   "conditions": [
+    {
+     "type": "rel",
+     "npc": "rimbaud",
+     "value": 40
+    },
+    {
+     "type": "skill",
+     "skill": "charm",
+     "level": 4
+    }
+   ],
+   "rewards": {
+    "rep": 5
+   },
+   "outro": "In July 1872 you leave Mathilde and follow Rimbaud to Brussels and London. In 1873, in Brussels, you shoot him in the wrist during a quarrel and are sentenced to two years in prison at Mons. There you write some of your finest poems and return to the Catholic faith. Years of poverty and drink follow — but in 1894 the young poets of Paris elect you their Prince of Poets. You die in 1896 in the Latin Quarter."
+  }
+ ]
+}

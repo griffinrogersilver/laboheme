@@ -1,0 +1,136 @@
+{
+ "id": "hemingway",
+ "title": "A Moveable Feast",
+ "character": "hemingway",
+ "ending_title": "A Moveable Feast",
+ "summary": "The early 1920s: poor, hungry and happy in Paris, learning to write one true sentence.",
+ "steps": [
+  {
+   "id": "poor",
+   "title": "Poor and happy",
+   "intro": "You live with your wife Hadley in a cold flat on rue du Cardinal-Lemoine. You write dispatches for the Toronto Star and work in cafés because they are warmer than home.",
+   "objective": "File three newspaper columns at the bookshop.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:column",
+     "delta": 3,
+     "label": "File columns"
+    }
+   ],
+   "rewards": {
+    "money": 10
+   },
+   "outro": "Journalism pays the rent. It also, you suspect, is ruining your prose."
+  },
+  {
+   "id": "sylvia",
+   "title": "Shakespeare and Company",
+   "intro": "On rue de l'Odéon there is a lending library and bookshop run by an American, Sylvia Beach.",
+   "objective": "Talk to Sylvia Beach and borrow a book.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:sylvia",
+     "delta": 1,
+     "label": "Talk to Sylvia Beach"
+    },
+    {
+     "type": "counter",
+     "key": "action:borrow",
+     "delta": 1,
+     "label": "Borrow a book"
+    }
+   ],
+   "dialogue": {
+    "sylvia": "Take the Turgenev and the Tolstoy, and pay the deposit when you have the money. Everyone here is broke except the books."
+   },
+   "rewards": {
+    "xp": {
+     "prose": 15
+    }
+   },
+   "outro": "You read the Russians all winter."
+  },
+  {
+   "id": "fleurus",
+   "title": "Rue de Fleurus",
+   "intro": "Sherwood Anderson's letter gets you into Gertrude Stein's studio.",
+   "objective": "Become friends with Gertrude Stein (20) at her salon.",
+   "conditions": [
+    {
+     "type": "rel",
+     "npc": "stein",
+     "value": 20
+    }
+   ],
+   "dialogue": {
+    "stein": "Your stories are good, but there is too much description, and not good description. Cut it. And quit the newspaper."
+   },
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "She teaches you repetition and rhythm. You will spend years claiming you taught yourself."
+  },
+  {
+   "id": "suitcase",
+   "title": "The suitcase at the Gare de Lyon",
+   "intro": "You are writing hard: stories, poems, the start of a novel.",
+   "objective": "Write three chapters.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "chapter",
+     "delta": 3,
+     "label": "Write chapters"
+    }
+   ],
+   "rewards": {
+    "clear_chapters": true,
+    "needs": {
+     "inspiration": -20
+    }
+   },
+   "outro": "December 1922. Hadley packs all your manuscripts — originals and carbon copies — into a valise to bring them to you in Switzerland. At the Gare de Lyon she leaves it for a moment, and it is gone. Nearly everything you have written is lost, including your draft chapters. You will have to start again: shorter, harder, truer."
+  },
+  {
+   "id": "dingo",
+   "title": "The Dingo Bar",
+   "intro": "A famous novelist wants to meet you.",
+   "objective": "Meet F. Scott Fitzgerald at the cabaret.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:fitzgerald",
+     "delta": 1,
+     "label": "Talk to Fitzgerald"
+    }
+   ],
+   "dialogue": {
+    "fitzgerald": "You're Hemingway? I've read your stories. You must let me send them to Max Perkins at Scribner's. Have a champagne. Have two."
+   },
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "He is generous, charming and drunk by midnight. You like him and judge him at the same time."
+  },
+  {
+   "id": "sun",
+   "title": "The Sun Also Rises",
+   "intro": "A summer trip to Pamplona for the bulls gives you your novel: Americans and English adrift in Paris and Spain.",
+   "objective": "Write eight chapters and finish the novel at home.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "novel",
+     "delta": 1,
+     "label": "Finish a novel"
+    }
+   ],
+   "rewards": {
+    "rep": 10
+   },
+   "outro": "“The Sun Also Rises” appears in 1926 and makes you famous. You leave Hadley, marry again, and go on to war, Spain, Cuba and the Nobel Prize in 1954. Near the end of your life you write a memoir of these Paris years, published after your death as “A Moveable Feast”."
+  }
+ ]
+}
