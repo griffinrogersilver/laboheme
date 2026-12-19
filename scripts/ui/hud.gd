@@ -7,6 +7,7 @@ const Economy = preload("res://scripts/systems/economy.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
 const Keybinds = preload("res://scripts/systems/keybinds.gd")
+const ToastStack = preload("res://scripts/ui/toast_stack.gd")
 
 var _name: Label
 var _clock: Label
@@ -17,7 +18,7 @@ var _mood: Label
 var _bars := {}
 var _objectives: Label
 var prompt: Label
-var _toasts: VBoxContainer
+var _toasts
 var _help: Label
 
 
@@ -85,11 +86,9 @@ func _ready() -> void:
 	_help.position = Vector2(155, 348)
 	add_child(_help)
 
-	_toasts = VBoxContainer.new()
+	_toasts = ToastStack.new()
 	_toasts.position = Vector2(400, 230)
-	_toasts.size = Vector2(236, 60)
-	_toasts.alignment = BoxContainer.ALIGNMENT_END
-	_toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_toasts.size = Vector2(ToastStack.WIDTH, 60)
 	add_child(_toasts)
 
 	Events.stats_changed.connect(refresh)
@@ -118,15 +117,4 @@ func refresh() -> void:
 
 
 func show_toast(text: String) -> void:
-	var l := UiKit.wrap_label(text, 7, 236)
-	l.add_theme_color_override("font_outline_color", Color(0, 0, 0))
-	l.add_theme_constant_override("outline_size", 3)
-	_toasts.add_child(l)
-	while _toasts.get_child_count() > 5:
-		var old := _toasts.get_child(0)
-		_toasts.remove_child(old)
-		old.queue_free()
-	var tw := l.create_tween()
-	tw.tween_interval(4.0)
-	tw.tween_property(l, "modulate:a", 0.0, 1.0)
-	tw.tween_callback(l.queue_free)
+	_toasts.push(text)
