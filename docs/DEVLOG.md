@@ -380,3 +380,21 @@ by tests.
 - Day 49 is left open in the plan.
 
 **Verified:** 1794/1794 tests in Godot 4.8 on the target machine; smoke test clean (20 screens).
+
+## Checkpoint 13 — Day 52 (v1.7 in progress: season income, opening-day stalls)
+
+**Built**
+- *Day 49 (released in v1.6):* the season in review. *Day 51:* it now counts commission fees and
+  medal prizes as well (new `earned_commission` / `earned_prize` counters; sales at exhibitions
+  now count toward `earned`).
+- *Day 52:* on a show's judging day, its opening, vendors can sell to the crowd outside: up to
+  6 + 2×commerce units at twice the stall price, once per show, plus a little fame.
+
+**Decisions**
+- Opening stalls are vendors only, and once per show and day (recorded as a flag), so they're an
+  event to plan for, not a repeatable money button.
+
+**Compromises**
+- The balance simulator doesn't model opening stalls (two a season at most per era).
+
+**Verified:** 1811/1811 tests in Godot 4.8 on the target machine.
