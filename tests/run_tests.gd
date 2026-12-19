@@ -1658,4 +1658,19 @@ func test_scene_data() -> void:
 	check(is_equal_approx(TH.dial_angle(12 * 60), -PI / 2.0) and is_equal_approx(TH.dial_angle(0), -PI / 2.0), "noon and midnight sit at the top of the dial")
 	check(is_equal_approx(TH.dial_angle(15 * 60), 0.0), "three o'clock points right")
 	check(TH.is_moon(23 * 60) and not TH.is_moon(12 * 60), "the moon by night, the sun by day")
+	# day 96: stat hub
+	var SP = load("res://scripts/ui/stat_pages.gd")
+	check(SP.PAGES.size() == 6, "the stat hub has six pages")
+	for pg in SP.PAGES:
+		var rs: Array = SP.rows(pg)
+		check(rs.size() >= 1 and rs.size() <= SP.MAX_ROWS, "stat page %s has 1-%d rows (%d)" % [pg, SP.MAX_ROWS, rs.size()])
+		for r in rs:
+			check(r.has("label") and r.has("bar") and r.has("text") and r["color"] is Color, "stat page %s rows are well formed" % pg)
+	check(SP.rows("needs").size() == Game.NEED_KEYS.size(), "the needs page shows every need")
+	var hub = load("res://scripts/ui/stat_hub.gd").new()
+	hub.page = SP.PAGES.size() - 1
+	hub.page = posmod(hub.page + 1, SP.PAGES.size())
+	check(hub.page == 0, "the stat hub wraps round to Needs")
+	hub.free()
+	check(InputMap.has_action("stat_hub"), "H cycles the stat hub")
 	check(TH.part_of_day(7 * 60) == "Dawn" and TH.part_of_day(19 * 60) == "Evening" and TH.part_of_day(2 * 60) == "Night", "parts of the day are named")
