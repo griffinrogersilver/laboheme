@@ -365,6 +365,29 @@ for sid in _manifest.get("scenes", []):
     for ch in sc.get("solid_slots", []):
         if ch not in slots:
             errors.append(f"{where}: solid slot {ch!r} isn't a slot")
+    # Day 92: props mustn't cut the street apart — every walkable tile and every door's step is reachable.
+    def _walk(x, y):
+        if not (0 <= y < len(rows) and 0 <= x < len(rows[0])):
+            return False
+        ch = rows[y][x]
+        if ch in slots:
+            return ch not in sc.get("solid_slots", [])
+        return not legend.get(ch, {}).get("solid")
+    _open = [(x, y) for y in range(len(rows)) for x in range(len(rows[0])) if _walk(x, y)]
+    if _open:
+        _seen, _todo = {_open[0]}, [_open[0]]
+        while _todo:
+            cx, cy = _todo.pop()
+            for nx, ny in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
+                if (nx, ny) not in _seen and _walk(nx, ny):
+                    _seen.add((nx, ny)); _todo.append((nx, ny))
+        _cut = [t for t in _open if t not in _seen]
+        if _cut:
+            errors.append(f"{where}: {len(_cut)} walkable tiles can't be reached, e.g. {_cut[0]}")
+        for y, r in enumerate(rows):
+            for x, ch in enumerate(r):
+                if ch in sc.get("solid_slots", []) and not any((nx, ny) in _seen for nx, ny in ((x, y + 1), (x, y - 1), (x + 1, y), (x - 1, y))):
+                    errors.append(f"{where}: door {ch!r} has no open step beside it")
     # Day 91: props are known kinds and stay inside the map.
     _ptxt = open(os.path.join(ROOT, "..", "scripts", "art", "props.gd"), encoding="utf-8").read()
     _psizes = {k: (int(a), int(b)) for k, a, b in re.findall(r'"(\w+)": Vector2i\((\d+), (\d+)\)', _ptxt.split("const SIZES")[1].split("}")[0])}
