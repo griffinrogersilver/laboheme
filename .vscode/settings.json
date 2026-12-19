@@ -1,0 +1,7 @@
+{
+  "files.exclude": { ".godot": true, "**/*.import": true },
+  "editor.insertSpaces": false,
+  "editor.detectIndentation": false,
+  "[gdscript]": { "editor.tabSize": 4 },
+  "godotTools.editorPath.godot4": "C:\\Tools\\godot\\godot.exe"
+}

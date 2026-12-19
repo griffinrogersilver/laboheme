@@ -3,3 +3,4 @@
 export/
 /backups/
 *.tmp
+test_output.txt
