@@ -15,6 +15,7 @@ const Relationships = preload("res://scripts/systems/relationships.gd")
 const Memoirs = preload("res://scripts/systems/memoirs.gd")
 const Exhibitions = preload("res://scripts/systems/exhibitions.gd")
 const Commissions = preload("res://scripts/systems/commissions.gd")
+const Guide = preload("res://scripts/systems/guide.gd")
 
 var passed := 0
 var failed := 0
@@ -47,6 +48,7 @@ func _ready() -> void:
 	test_memoirs()
 	test_exhibitions()
 	test_commissions()
+	test_guide()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -796,5 +798,43 @@ func test_commissions() -> void:
 		Commissions.daily()
 	check(Game.commissions.size() <= int(Data.commissions["max_open"]), "no more than %d open at once" % int(Data.commissions["max_open"]))
 	check(not Commissions.journal_lines().is_empty(), "the journal lists open commissions")
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 39: the first-day guide shows each tip once, spaced out, and can be switched off.
+func test_guide() -> void:
+	Game.hints_enabled = true
+	Game.new_game("custom", {"name": "Newcomer", "career": "poet", "era": "1872"})
+	Game.check_progress()
+	check(Game.hints_seen.has("welcome"), "a newcomer is welcomed")
+	Game.needs["hunger"] = 10.0
+	Game.check_progress()
+	check(not Game.hints_seen.has("hungry"), "tips are spaced out")
+	Game.last_hint_at = -1
+	Game.check_progress()
+	check(Game.hints_seen.has("hungry"), "hunger brings the food tip")
+	var seen := Game.hints_seen.size()
+	Game.hints_enabled = false
+	Game.last_hint_at = -1
+	Game.needs["energy"] = 5.0
+	Game.check_progress()
+	check(Game.hints_seen.size() == seen, "no tips when hints are off")
+	Game.hints_enabled = true
+	Game.last_hint_at = -1
+	Game.check_progress()
+	check(Game.hints_seen.has("tired"), "tips resume when switched back on")
+	var d := SaveLoad.to_dict()
+	Game.reset_state()
+	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
+	check(Game.hints_seen.has("tired"), "seen tips survive save and load")
+	Game.running = true
+	for i in 40:
+		Game.last_hint_at = -1
+		Game.day += 1
+		Game.check_progress()
+	check(not Game.hints_seen.has("evicted"), "situational tips wait for their situation")
+	check(Game.hints_seen.has("journal") and Game.hints_seen.has("rent"), "timed tips appear in the first days")
+	check(Plots.cond_met({"type": "need_below", "need": "energy", "value": 101}), "need_below compares needs")
 	Game.ui_lock = 0
 	Game.running = false

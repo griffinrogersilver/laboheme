@@ -9,6 +9,7 @@ extends RefCounted
 ##   rel {npc, value}       era {era}     best {work, min}  flag {flag}
 ##   days {value}           days elapsed since the step began
 ##   home {level}           collection {count}     any {of: [conditions]}   all {of: [conditions]}
+##   need_below {need, value}  (day 39, used by the guide)
 
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 
@@ -126,6 +127,8 @@ static func cond_met(c: Dictionary, base: Dictionary = {}, base_day: int = -1) -
 			return Game.home_level >= int(c["level"])
 		"collection":
 			return Game.collection.size() >= int(c["count"])
+		"need_below":
+			return float(Game.needs.get(c["need"], 100.0)) < float(c["value"])
 		"any":
 			for sub in c.get("of", []):
 				if cond_met(sub, base, base_day):

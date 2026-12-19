@@ -12,6 +12,7 @@ const RandomEvents = preload("res://scripts/systems/random_events.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const Relationships = preload("res://scripts/systems/relationships.gd")
 const Memoirs = preload("res://scripts/systems/memoirs.gd")
+const Guide = preload("res://scripts/systems/guide.gd")
 
 const NEED_KEYS := ["hunger", "energy", "social", "inspiration", "health"]
 const SKILL_KEYS := ["painting", "poetry", "music", "prose", "commerce", "charm"]
@@ -54,6 +55,9 @@ var relationships := {}
 var romance := {}              # npc id -> 0..100 (fictional adults only)
 var rivalry := {}              # npc id -> 0..100
 var partner := ""             # npc id of your partner, if any
+var hints_seen := {}            # guide tip id -> true (per life), see Guide (day 39)
+var hints_enabled := true       # from the settings menu; not part of a save
+var last_hint_at := -1          # day*1440+minute of the last tip shown
 var commissions: Array = []    # open requests {id, npc, type, min_q, fee, due, what}, see Commissions (day 38)
 var exhibitions := {}          # exhibition id -> {work, judge_day, era}, see Exhibitions (day 37)
 var memoirs := {}              # memoir id -> {day, era}, see Memoirs (day 36)
@@ -164,6 +168,8 @@ func reset_state() -> void:
 	memoirs = {}
 	exhibitions = {}
 	commissions = []
+	hints_seen = {}
+	last_hint_at = -1
 	talked_today = {}
 	counters = {}
 	flags = {}
@@ -283,6 +289,7 @@ func career_name() -> String:
 func check_progress() -> void:
 	Plots.check()
 	Memoirs.check()
+	Guide.check()
 
 
 # --- counters, flags, log --------------------------------------------------------------

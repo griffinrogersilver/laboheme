@@ -7,7 +7,7 @@ const BUSES := ["Music", "SFX", "Ambience"]
 
 signal large_text_changed(on: bool)
 
-var values := {"Music": 0.8, "SFX": 0.8, "Ambience": 0.7, "speed": 1, "large_text": false, "fullscreen": false}
+var values := {"Music": 0.8, "SFX": 0.8, "Ambience": 0.7, "speed": 1, "large_text": false, "fullscreen": false, "hints": true}
 
 
 func _panel_size() -> Vector2:
@@ -43,6 +43,7 @@ func apply_all() -> void:
 	if not Game.running:
 		Game.speed = int(values["speed"])
 	large_text_changed.emit(bool(values["large_text"]))
+	Game.hints_enabled = bool(values["hints"])
 	var mode := DisplayServer.WINDOW_MODE_FULLSCREEN if values["fullscreen"] else DisplayServer.WINDOW_MODE_WINDOWED
 	if DisplayServer.get_name() != "headless" and DisplayServer.window_get_mode() != mode:
 		DisplayServer.window_set_mode(mode)
@@ -76,6 +77,7 @@ func open_menu() -> void:
 	body.add_child(speed_row)
 	body.add_child(_toggle("Large text", "large_text"))
 	body.add_child(_toggle("Fullscreen", "fullscreen"))
+	body.add_child(_toggle("Hints for new players", "hints"))
 	var row2 := HBoxContainer.new()
 	if Game.running:
 		row2.add_child(UiKit.button("Save game", func(): Game.save_game(), 8))

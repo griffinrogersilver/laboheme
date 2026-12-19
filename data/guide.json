@@ -1,0 +1,14 @@
+[
+  {"id": "welcome", "text": "Walk up to a door and press E (or A on a gamepad) to go inside. Your lodgings are home: sleep there.", "when": {"type": "rank", "rank": 1}},
+  {"id": "journal", "text": "Press J for your journal: your stories and what they ask of you, people, works and memoirs.", "when": {"type": "days", "value": 1}},
+  {"id": "hungry", "text": "You're getting hungry. The market sells cheap street food; the café does a proper plat du jour.", "when": {"type": "need_below", "need": "hunger", "value": 40}},
+  {"id": "tired", "text": "Energy is low. Sleep at home, or nap. Stay up past 2 a.m. and you'll pass out wherever you are.", "when": {"type": "need_below", "need": "energy", "value": 25}},
+  {"id": "uninspired", "text": "Low inspiration makes weak work. Walk by the river, read the papers or argue at the café.", "when": {"type": "need_below", "need": "inspiration", "value": 25}},
+  {"id": "first_work", "text": "You've made something. Sell paintings at the gallery, poems and stories at the bookshop, songs at the cabaret — or keep your best for an exhibition.", "when": {"type": "total", "key": "create_any", "value": 1}},
+  {"id": "rent", "text": "Rent is due every seventh day. Miss it twice and the concierge throws you out.", "when": {"type": "days", "value": 4}},
+  {"id": "market", "text": "Buyers tire of seeing the same thing: every sale lowers demand a little. Menus show today's demand.", "when": {"type": "total", "key": "sell_any", "value": 3}},
+  {"id": "commission", "text": "Someone wants a commission. Make a good enough work and deliver it at the café before the deadline.", "when": {"type": "total", "key": "commission_offer", "value": 1}},
+  {"id": "exhibition", "text": "Exhibitions take submissions for five days before judging. The journal shows when each one opens.", "when": {"type": "days", "value": 6}},
+  {"id": "evicted", "text": "Out on the street? Sleep on a park bench, save up, then rent a garret again from your old door.", "when": {"type": "total", "key": "evicted", "value": 1}},
+  {"id": "clock", "text": "The clock in the Café des Heures Perdues can take you to another Paris. Your work and money come with you.", "when": {"type": "flag", "flag": "clock_unlocked"}}
+]
