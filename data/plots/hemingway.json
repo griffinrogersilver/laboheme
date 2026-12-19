@@ -24,6 +24,45 @@
    "outro": "Journalism pays the rent. It also, you suspect, is ruining your prose."
   },
   {
+   "id": "star",
+   "title": "The newspaper or the novel?",
+   "intro": "The Toronto Star wants more dispatches: steady money and travel. But every column takes the words you need for fiction. Gertrude Stein told you to quit.",
+   "objective": "Choose between journalism and fiction.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:hemingway:star",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "keep_job",
+     "label": "Keep the newspaper job for now",
+     "text": "The cheques keep coming. You write fiction at night, tired, in the cold flat. It's slower, but the rent is paid.",
+     "rewards": {
+      "money": 30,
+      "career_xp": 20
+     }
+    },
+    {
+     "id": "quit",
+     "label": "Quit journalism and write fiction full-time",
+     "text": "You quit. Money gets very tight and the work gets very good. (Historically, Hemingway gave up journalism in 1924 to concentrate on fiction.)",
+     "rewards": {
+      "xp": {
+       "prose": 60
+      },
+      "needs": {
+       "inspiration": 30
+      },
+      "money": -10
+     }
+    }
+   ],
+   "rewards": {}
+  },
+  {
    "id": "sylvia",
    "title": "Shakespeare and Company",
    "intro": "On rue de l'Odéon there is a lending library and bookshop run by an American, Sylvia Beach.",

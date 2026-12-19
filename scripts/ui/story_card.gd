@@ -1,9 +1,15 @@
 extends "res://scripts/ui/modal.gd"
-## Queued narrative cards: plot beats, promotions, random events.
+## Queued narrative cards: plot beats, promotions, random events, and story choices.
+## A choice card has one button per option and no Continue: the story waits for a decision.
+
+const Plots = preload("res://scripts/systems/plots.gd")
 
 var _queue: Array = []
 var _title: Label
 var _text: Label
+var _continue: Button
+var _choices: VBoxContainer
+var _choosing := false
 
 
 func _panel_size() -> Vector2:
@@ -17,8 +23,12 @@ func _ready() -> void:
 	body.add_child(_title)
 	_text = UiKit.wrap_label("", 9, 364)
 	body.add_child(_text)
-	body.add_child(UiKit.button("Continue", _next))
+	_choices = VBoxContainer.new()
+	body.add_child(_choices)
+	_continue = UiKit.button("Continue", _next)
+	body.add_child(_continue)
 	Events.story_card.connect(push)
+	Events.story_choice.connect(push_choice)
 
 
 func push(title: String, text: String) -> void:
@@ -27,14 +37,45 @@ func push(title: String, text: String) -> void:
 		_show_next()
 
 
+func push_choice(plot_id: String, step_id: String) -> void:
+	_queue.append(["__choice__", plot_id, step_id])
+	if not is_open:
+		_show_next()
+
+
 func _show_next() -> void:
+	UiKit.clear(_choices)
+	_choosing = false
 	if _queue.is_empty():
 		close_modal()
 		return
 	var item: Array = _queue.pop_front()
-	_title.text = item[0]
-	_text.text = item[1]
+	if item[0] == "__choice__":
+		var step := Plots.current_step(item[1])
+		if step.get("id", "") != item[2] or Game.has_flag(Plots.choice_flag(item[1], item[2])):
+			_show_next()  # already decided (or the story moved on)
+			return
+		_title.text = "%s — %s" % [Data.plots[item[1]]["title"], step.get("title", "")]
+		_text.text = Plots.text(step, "objective")
+		for c in step.get("choices", []):
+			var pid: String = item[1]
+			var sid: String = item[2]
+			var cid: String = c["id"]
+			_choices.add_child(UiKit.button("➤ " + c.get("label", cid), func(): _choose(pid, sid, cid)))
+		_continue.visible = false
+		_choosing = true
+	else:
+		_title.text = item[0]
+		_text.text = item[1]
+		_continue.visible = true
 	open_modal()
+
+
+func _choose(pid: String, sid: String, cid: String) -> void:
+	var outcome := Plots.choose(pid, sid, cid)
+	if outcome != "":
+		_queue.push_front(["Your choice", outcome])
+	_show_next()
 
 
 func _next() -> void:
@@ -42,6 +83,12 @@ func _next() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_open and (event.is_action_pressed("ui_close") or event.is_action_pressed("interact")):
+	if not is_open:
+		return
+	if _choosing:
+		if event.is_action_pressed("ui_close") or event.is_action_pressed("interact"):
+			get_viewport().set_input_as_handled()  # a decision can't be skipped
+		return
+	if event.is_action_pressed("ui_close") or event.is_action_pressed("interact"):
 		_next()
 		get_viewport().set_input_as_handled()

@@ -2,6 +2,7 @@ extends Node
 ## Root scene: builds the world, the player and every UI layer, and routes global input.
 
 const UiKit = preload("res://scripts/ui/ui_kit.gd")
+const Plots = preload("res://scripts/systems/plots.gd")
 const WorldScript = preload("res://scripts/world/world.gd")
 const PlayerScript = preload("res://scripts/world/player.gd")
 const HudScript = preload("res://scripts/ui/hud.gd")
