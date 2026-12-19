@@ -86,6 +86,7 @@ func _ready() -> void:
 	test_action_providers()
 	test_journal_sections()
 	test_ui_components()
+	test_state_fields()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1561,3 +1562,19 @@ func test_ui_components() -> void:
 	var sc: ScrollContainer = UK.scroll_text("[b]Hi[/b]", Vector2(200, 100))
 	check(sc.custom_minimum_size == Vector2(200, 100) and sc.get_child(0) is RichTextLabel, "scroll_text builds a scrolling text page")
 	sc.free()
+
+
+## Guard rail: every variable in game.gd is either saved (FIELDS) or declared runtime-only, and
+## everything saved is reset for a new life.
+func test_state_fields() -> void:
+	var listed: Array = SaveLoad.FIELDS + SaveLoad.RUNTIME_ONLY
+	for p in Game.get_script().get_script_property_list():
+		if p["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			check(listed.has(p["name"]), "Game.%s is saved or declared runtime-only" % p["name"])
+	for f in SaveLoad.FIELDS:
+		check(f in Game, "saved field %s exists on Game" % f)
+	var src := FileAccess.get_file_as_string("res://scripts/autoload/game.gd")
+	var body := src.substr(src.find("func reset_state()"))
+	body = body.substr(0, body.find("\nfunc ", 10))
+	for f in SaveLoad.FIELDS:
+		check(body.contains("\t%s = " % f), "reset_state() resets %s" % f)
