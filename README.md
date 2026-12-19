@@ -24,6 +24,8 @@ once you befriend him. The game also has its own non-historical main plot, **The
 
 ---
 
+
+> **Changing the game?** Start with [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): what each part does, how they connect, and where to make each kind of change.
 ## Quick start (Windows)
 
 | What | How |
