@@ -1,6 +1,7 @@
 extends Control
 ## Title screen, character selection and the "your own bohemian" creator.
 
+const Lives = preload("res://scripts/systems/lives.gd")
 const UiKit = preload("res://scripts/ui/ui_kit.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 
@@ -69,10 +70,36 @@ func show_main() -> void:
 	if SaveLoad.has_save():
 		_content.add_child(_big_button("Continue your life", func(): SaveLoad.load_game()))
 	_content.add_child(_big_button("Begin a new life", show_characters))
+	if not Lives.all().is_empty():
+		_content.add_child(_big_button("Past lives", show_past_lives))
 	_content.add_child(_big_button("Quit", func(): get_tree().quit()))
 	_focus_first.call_deferred()
 	if not Data.load_errors.is_empty():
 		_content.add_child(UiKit.wrap_label("Data errors:\n" + "\n".join(PackedStringArray(Data.load_errors)), 7, 400))
+
+
+## Day 46: the lives you've ended, newest first; `epilogue` shows one just ended.
+func show_past_lives(epilogue: Dictionary = {}) -> void:
+	UiKit.clear(_content)
+	var head := "Epilogue" if not epilogue.is_empty() else "Past lives"
+	_content.add_child(UiKit.label(head, 14, UiKit.GOLD))
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(600, 260)
+	_content.add_child(scroll)
+	var text := RichTextLabel.new()
+	text.bbcode_enabled = true
+	text.fit_content = true
+	text.custom_minimum_size = Vector2(590, 0)
+	text.add_theme_font_size_override("normal_font_size", 9)
+	text.add_theme_font_size_override("bold_font_size", 10)
+	text.add_theme_font_size_override("italics_font_size", 9)
+	var parts := PackedStringArray()
+	for e in ([epilogue] if not epilogue.is_empty() else Lives.all()):
+		parts.append(Lives.summary(e))
+	text.text = "\n\n".join(parts)
+	scroll.add_child(text)
+	_content.add_child(UiKit.button("Back", show_main))
+	_focus_first.call_deferred()
 
 
 func _big_button(text: String, cb: Callable) -> Button:

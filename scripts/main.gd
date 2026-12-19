@@ -11,6 +11,7 @@ const DialogueScript = preload("res://scripts/ui/dialogue_box.gd")
 const StoryScript = preload("res://scripts/ui/story_card.gd")
 const JournalScript = preload("res://scripts/ui/journal.gd")
 const EraMenuScript = preload("res://scripts/ui/era_menu.gd")
+const Lives = preload("res://scripts/systems/lives.gd")
 const TitleScript = preload("res://scripts/ui/title_screen.gd")
 const WeatherFxScript = preload("res://scripts/world/weather_fx.gd")
 const SettingsScript = preload("res://scripts/ui/settings_menu.gd")
@@ -62,6 +63,7 @@ func _ready() -> void:
 	ui_root.add_child(story)
 
 	Events.game_started.connect(_on_game_started)
+	Events.game_over.connect(_on_game_over)
 	Events.location_opened.connect(func(id): action_menu.open_location(id))
 	Events.dialogue_requested.connect(func(id): dialogue.talk(id))
 	action_menu.travel_requested.connect(func(): era_menu.open_menu())
@@ -84,6 +86,14 @@ func _on_game_started() -> void:
 	player.refresh_look()
 	_place_player_at("home")
 	hud.refresh()
+
+
+## Day 46: a retired life returns to the title screen, which shows its epilogue.
+func _on_game_over(_reason: String) -> void:
+	hud.visible = false
+	title.visible = true
+	var lives: Array = Lives.all()
+	title.show_past_lives(lives[0] if not lives.is_empty() else {})
 
 
 func _on_era_changed(_e: String) -> void:
