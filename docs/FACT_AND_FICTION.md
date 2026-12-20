@@ -1,0 +1,390 @@
+# Fact and Fiction in *Bohemian Paris*
+
+*Bohemian Paris* is a game, not a textbook, but it tries to be honest about the difference.
+This guide is for players who want to know what really happened, and where the game invents,
+fills gaps or rearranges things.
+
+Each point below is one of three kinds:
+
+- **Fact:** generally accepted by historians and standard references (biographies, museum
+  records, encyclopaedias). Sources for the facts are listed in [HISTORY.md](HISTORY.md).
+- **Interpretation:** the sources disagree, are vague or are silent, so the game picks one
+  version or fills in a plausible detail.
+- **Fiction:** invented for the game.
+
+A rule of thumb: dates, addresses, works of art and the big events in each life are facts.
+How a day feels, who you talk to in a café and almost everything *you* do are fiction.
+
+---
+
+## 1. The big inventions
+
+These are the game's own rules. None of them happened.
+
+| What the game does | What's real |
+|---|---|
+| **The clock at the Café des Heures Perdues** lets you travel between eras, and Ondine, its keeper, runs her own storyline (*The Lost Hours*). | Fiction. The café, Ondine and time travel are invented. |
+| **Each era is one street by the Seine.** In 1925, Le Dôme, Shakespeare and Company and 27 rue de Fleurus all sit on the same quay. | Interpretation. The places are real and correctly named for each era, but they were spread across Paris: Le Dôme in Montparnasse, Shakespeare and Company on rue de l'Odéon, Gertrude Stein near the Luxembourg Gardens. |
+| **The other quarters and villages** (Montparnasse, the Latin Quarter, Les Halles, Montmartre, Argenteuil, Auvers, Giverny) each fit on one screen. | Interpretation. The buildings and landmarks are real, but distances are squeezed and every façade faces you. Some neighbours are closer together than in life. |
+| **People from different eras can meet you**, because you can travel. | Fiction. Within one era, though, the people you meet really were in Paris at that time. |
+| **Money, skills, needs, careers and reputation** are game numbers. | Fiction. Prices are scaled to feel right for each era, not copied from real price lists. |
+| **Le Jeu des Bohèmes, the café card game.** | Fiction. The game is invented; the artists on the cards are real, and their one-line biographies are factual. |
+| **Your choices.** Some story moments let you choose differently from the real person. | The history itself never changes. Every such choice tells you what really happened (see section 4). |
+| **Time is compressed.** Each life's story takes weeks or months of game time. | Interpretation. Some lives gather moments from neighbouring years into one era (see section 3). |
+| **The cards after a story ends** arrive together, as "the years pass". | The events on them are facts. Only their arrival together is a convenience. |
+| **The guest stories *Left Bank* (1925), *Contact Sheets* (1947), *The Lost Hours* and the custom bohemian's life.** | Fiction. Their guides (Ruth Ames, Odile Marchal, Ondine) and plots are invented, set among real places and dated events. |
+
+---
+
+## 2. The lives you can play
+
+All the historical lives are real people. Only the custom bohemian is invented.
+
+<!-- GENERATED:lives -->
+| Life | Era | Real or invented |
+|---|---|---|
+| Arthur Rimbaud | 1872 | Real person |
+| Paul Verlaine | 1872 | Real person |
+| Claude Monet | 1874 | Real person |
+| Vincent van Gogh | 1887 | Real person |
+| Henri de Toulouse-Lautrec | 1887 | Real person |
+| Suzanne Valadon | 1887 | Real person |
+| Paul Cézanne | 1872 | Real person |
+| Erik Satie | 1887 | Real person |
+| Gertrude Stein | 1925 | Real person |
+| Ernest Hemingway | 1925 | Real person |
+| F. Scott Fitzgerald | 1925 | Real person |
+| Josephine Baker | 1925 | Real person |
+| Pablo Picasso | 1925 | Real person |
+| Salvador Dalí | 1929 | Real person |
+| Simone de Beauvoir | 1947 | Real person |
+| Jean-Paul Sartre | 1947 | Real person |
+| Jim Morrison | 1971 | Real person |
+| Your own bohemian | 1872 | Invented (you make this one) |
+<!-- /GENERATED:lives -->
+
+---
+
+## 3. Life by life: where the game bends the story
+
+Each life's major events, dates and works follow the record. What's listed here is where the
+game rearranges, compresses or fills in.
+
+- **Arthur Rimbaud and Paul Verlaine (1872).** Rimbaud reached Paris in September 1871, and the
+  two left together in July 1872; the game fits that year into its 1872 era. Their conversations
+  with you are invented. The shooting in Brussels (10 July 1873), Rimbaud's abandonment of poetry
+  and Verlaine's last years appear as dated cards. *Fact:* Verlaine shot Rimbaud, not the
+  other way round.
+- **Claude Monet (1874).** The first independent exhibition at Nadar's old studio (April 1874)
+  and Monet's Argenteuil years are fact. His debts and Durand-Ruel's support are fact in outline;
+  exact sums in the game are invented.
+- **Vincent van Gogh (1887).** Van Gogh lived in Paris from March 1886 to February 1888; the game
+  places his Paris years in its 1887 era. Cormon's studio, Père Tanguy, the Tambourin and his
+  turn to colour are fact.
+- **Henri de Toulouse-Lautrec, Suzanne Valadon and Erik Satie (1887).** Real addresses and
+  friendships. *Interpretation:* when Degas first praised Valadon (around 1890 or as late as
+  1894; the game says "a few years later"), and when Satie began playing at the Chat Noir (late
+  1887 or 1888; the game doesn't say). Satie's Gymnopédies date from 1888 and his story ends
+  there, just past the era.
+- **Paul Cézanne (1872).** His son's birth (4 January 1872), the move to Auvers, painting beside
+  Pissarro, Dr Gachet and *The Hanged Man's House* (1873) are fact. The game leaves out the year
+  he married Hortense Fiquet, because sources give 1882 or 1886. Pissarro's advice in the
+  game is paraphrased, not a quotation.
+- **Gertrude Stein, Ernest Hemingway and F. Scott Fitzgerald (1925).** These stories gather
+  moments from roughly 1922 to 1926 into the 1925 era. For example, Hadley Hemingway lost the
+  suitcase of manuscripts at the Gare de Lyon in December 1922. Hemingway and Fitzgerald met at the
+  Dingo Bar in spring 1925. *The Sun Also Rises* came out in October 1926. Stein's step about
+  her *Autobiography of Alice B. Toklas* looks ahead to a book written in 1932. The "lost
+  generation" remark is fact as Hemingway reported it; whether Stein took it from a garage
+  owner, as the story goes, rests on her word and his.
+- **Josephine Baker (1925).** Her arrival at Cherbourg, opening night of *La Revue nègre* on
+  2 October 1925, the Folies Bergère and Chez Joséphine are fact. *Interpretation:* the year of
+  the famous banana skirt (1926 or 1927), which the game doesn't give.
+- **Pablo Picasso (1925) and Salvador Dalí (1929).** Works, addresses and exhibitions follow
+  the catalogues. Picasso lent work to the Surrealists' 1925 show but never joined them; the
+  game keeps him independent.
+- **Simone de Beauvoir and Jean-Paul Sartre (1947).** These stories run a little past 1947.
+  Beauvoir's American trip (January–May 1947) is fact, but *The Second Sex* came in 1949.
+  Sartre's *Dirty Hands* opened in April 1948, and the RDR began in February 1948.
+- **Jim Morrison (1971).** He lived in Paris from March 1971 and died there on 3 July 1971, at
+  17–19 rue Beautreillis. The game sticks to the date and place given in the official record.
+  The circumstances of his death have been argued over ever since, and the game doesn't take
+  sides. The guest story *The Poet on Sabbatical*, in which you befriend him and jam by the
+  river, is fiction.
+- **Bob Dylan** is not in the game. He is a living person, and the game includes only people
+  who have died, plus invented characters.
+
+---
+
+## 4. Choices that let you depart from history
+
+When a story offers a choice, the game tells you what the real person did. Whatever you
+pick, the history cards that follow are the real ones.
+
+<!-- GENERATED:choices -->
+| Story | Moment | What really happened |
+|---|---|---|
+| La Revue nègre | 2 October 1925 | Baker danced it on opening night and became a star overnight. |
+| La Revue nègre | The Folies Bergère | She starred at the Folies Bergère from 1926. |
+| A Year at the Flore | America | Beauvoir toured the United States from January to May 1947 and wrote it up as "America Day by Day". |
+| The Hanged Man's House | A letter to Aix | Cézanne hid his family from his father until 1878. |
+| The Andalusian Dog | Cadaqués | Gala left Éluard for Dalí in 1929; they were together for the rest of her life. |
+| The Andalusian Dog | Your father's letter | This is what happened in December 1929. |
+| A Moveable Feast | The newspaper or the novel? | Hemingway gave up journalism in 1924 to concentrate on fiction. |
+| Le Mirliton | An invitation | Lautrec showed eleven works with Les XX in 1888. |
+| Impression, Sunrise | Durand-Ruel's offer | Monet often sold cheaply and borrowed from friends like Manet to survive these years. |
+| Upstairs at La Boétie | The Surrealists | Picasso's work was in "La Peinture surréaliste" in November 1925, though he never joined the movement. |
+| The Existentialist | On the radio | "La Tribune des Temps modernes" began on 20 October 1947 by attacking de Gaulle's RPF; it was cancelled after six weeks. |
+| The Existentialist | Neither Moscow nor Washington | Sartre co-founded the Rassemblement démocratique révolutionnaire in February 1948. It fell apart within a year and a half. |
+| Gymnopédiste | A title | Satie introduced himself this way, just before writing the Gymnopédies. |
+| Saturdays at Rue de Fleurus | Matisse or Picasso? | Stein grew closer to Picasso and cooler towards Matisse. |
+| Maria | Suzanne | Lautrec encouraged her and gave her the name. |
+| Colour in Montmartre | Theo's plea | Vincent stayed until February 1888. |
+<!-- /GENERATED:choices -->
+
+---
+
+## 5. Places: real, adjusted and invented
+
+**Real, and correctly dated:**
+- **Cafés and clubs:** Le Dôme (1898), La Rotonde (1911), Le Select (1923), La Coupole (opened
+  December 1927, so not in 1925), the Jockey (1923–1932), the Closerie des Lilas, the Café de
+  Flore, Les Deux Magots and Le Tabou.
+- **Shops, galleries and studios:** Shakespeare and Company, the Galerie Maeght (1945), the
+  Grande Chaumière and Saint-Eustache.
+- **Les Halles:** Baltard's market, until it moved to Rungis in 1969, with the pavilions torn
+  down from 1971.
+- **The Panthéon:** a church in the 1870s, and a mausoleum from Victor Hugo's funeral in 1885.
+- **The Eiffel Tower:** rising in 1887, and lit up with CITROËN from 1925 to 1934.
+- **Street furniture:**
+  - Wallace fountains, from 1872.
+  - Guimard's Métro entrances, from 1900.
+  - War memorials after 1918.
+  - Rodin's *Balzac* at Vavin, from 1939.
+- **Hemingway and Verlaine on the Left Bank:**
+  - Hemingway's flat above a dance hall at 74 rue du Cardinal-Lemoine (1922–23).
+  - The hotel at 39 rue Descartes, where Verlaine died in 1896 and where Hemingway rented a room
+    to write.
+
+**Adjusted (interpretation):**
+- **The bal musette under no. 74:** the record shows it in 1922–23. The game assumes it was
+  still there in 1925 and 1929.
+- **"Café des Amateurs":** this is Hemingway's name for a café on the Contrescarpe. The game
+  uses it only in the 1920s.
+- **The Panthéon** stands on the place de la Contrescarpe in the game; in life it is a few
+  streets up the hill.
+- **Saint-Eustache** is drawn much smaller than it is.
+- **The memorial at Giverny** stands for the memorials nearly every French village put up after
+  1918. It is not a copy of Giverny's own.
+- **The posters** are period-style pictures, not copies of real ones. Their captions describe
+  real campaigns: the 1872 national loan, Chéret's music-hall posters, the 1916 war-loan poster
+  "On les aura!", the 1925 Exposition, and ration notices in 1947.
+
+**Invented:**
+- The Café des Heures Perdues.
+- The inn at Argenteuil.
+- The onion-soup bistro in Les Halles and the wine merchant's bar.
+- The landlady of the hotel on rue Descartes.
+
+---
+
+## 6. People you meet
+
+Real people say lines written for the game. Their lines draw on their known views, letters
+and memoirs, but they are not quotations unless the game says so.
+
+### Invented people
+
+<!-- GENERATED:invented -->
+| Name | Who they are in the game | Eras | Where |
+|---|---|---|---|
+| Agnès | Student, poster artist from May '68 | 1971 | Paris |
+| Barnabé | Gardener in the maquis | 1874, 1887 | Montmartre |
+| Bastien | Fort des Halles (market porter) | 1872, 1874, 1887, 1925, 1929, 1947 | Les Halles |
+| Colette Garnier | Gallerist on rue de Seine | 1971 | Paris |
+| Céleste | Laundress and painters' model | 1874 | Paris |
+| Dédé | Accordionist at the bal musette | 1925, 1929 | The Latin Quarter |
+| Fernande | Waitress at the Moulin de la Galette | 1874, 1887 | Montmartre |
+| Gaspard | Gardener at Giverny | 1925, 1929 | Giverny |
+| Gaston | Waiter at the Flore | 1947 | Paris |
+| Hélène | Architecture student | 1971 | Les Halles |
+| Jacques | Jazz drummer | 1925 | Paris |
+| Lili | Singer in the cellars | 1947 | Paris |
+| Lisette | Artists' model | 1925, 1929, 1947 | Montparnasse |
+| Lucien | Cabaret singer and part-time poet | 1887 | Paris |
+| Madame Pipelet | The concierge | all | Paris |
+| Madame Rose | Owner of the café | 1872, 1874 | Paris |
+| Madame Simone | Greengrocer on rue Mouffetard | 1872, 1874, 1887, 1925, 1929, 1947, 1971 | The Latin Quarter |
+| Malik | Street photographer | 1971 | Paris |
+| Marc | Student | 1971 | The Latin Quarter |
+| Marcel | Waiter at La Coupole | 1929 | Paris |
+| Margot | Flapper and street photographer | 1925 | Paris |
+| Monsieur Tic-Tac | A grey gentleman with a pocket watch | all | Paris |
+| Mère Josette | Keeps the onion-soup bistro | 1872, 1874, 1887, 1925, 1929, 1947, 1971 | Les Halles |
+| Mère Lucas | Keeper of the riverside inn | 1872, 1874 | Argenteuil |
+| Odile Marchal | Young photographer | 1947 | Paris |
+| Old Firmin | Market porter | 1874, 1887 | Paris |
+| Ondine | Keeper of the Café des Heures Perdues | all | Paris |
+| Ruth Ames | Young American writer | 1925 | Paris |
+| Émile | Waiter at Le Select | 1925, 1929, 1947 | Montparnasse |
+<!-- /GENERATED:invented -->
+
+### Real people
+
+<!-- GENERATED:real -->
+| Name | In the game | Eras |
+|---|---|---|
+| Agostina Segatori | Owner of the Café du Tambourin | 1887 |
+| Albert Camus | Novelist; The Plague (1947) | 1947 |
+| Alberto Giacometti | Sculptor | 1947 |
+| Alexander Calder | Sculptor, from New York | 1929 |
+| Alice B. Toklas | Gertrude Stein's partner | 1925 |
+| André Breton | Leader of the Surrealists | 1929 |
+| Arthur Rimbaud | Poet from Charleville, 17 | 1872 |
+| Berthe Morisot | Painter | 1874 |
+| Blanche Hoschedé-Monet | Painter; Monet's stepdaughter | 1925, 1929 |
+| Boris Vian | Trumpeter, novelist, engineer | 1947 |
+| Camille Doncieux | Monet's wife and favourite model | 1874 |
+| Camille Goemans | Art dealer | 1929 |
+| Camille Pissarro | Painter, from Pontoise | 1872, 1874 |
+| Charles-François Daubigny | Landscape painter | 1872, 1874 |
+| Claude Monet | Painter of light | 1874 |
+| Claude Monet | Painter, eighty-five | 1925 |
+| Dr Paul Gachet | Doctor and amateur etcher | 1872, 1874 |
+| Ernest Hemingway | Young American writer | 1925 |
+| F. Scott Fitzgerald | Novelist | 1925 |
+| Gala | Wife of the poet Paul Éluard | 1929 |
+| George Whitman | Owner of Shakespeare and Company | 1971 |
+| Georges Clemenceau | Former prime minister, Monet's friend | 1925 |
+| Gertrude Stein | Writer and collector | 1925 |
+| Henri de Toulouse-Lautrec | Painter of the cabarets | 1887 |
+| Jean Cocteau | Poet, film-maker | 1947 |
+| Jean-Paul Sartre | Philosopher and novelist | 1947 |
+| Jim Morrison | American singer and poet, on sabbatical | 1971 |
+| Joan Miró | Catalan painter | 1929 |
+| Juliette Gréco | The muse of Le Tabou | 1947 |
+| Kiki de Montparnasse | Singer, model, painter | 1929 |
+| Louis Leroy | Critic for Le Charivari | 1874 |
+| Luis Buñuel | Film-maker | 1929 |
+| Man Ray | American photographer and painter | 1929 |
+| Mathilde Mauté | Verlaine's young wife | 1872 |
+| Nadar | Photographer, balloonist, host of the exhibition | 1874 |
+| Nina de Villard | Pianist and salon hostess | 1872 |
+| Pablo Picasso | Painter | 1925 |
+| Paul Cézanne | Painter from Aix | 1872, 1874 |
+| Paul Verlaine | Poet, 27 | 1872 |
+| Paul Éluard | Surrealist poet | 1929 |
+| Pierre-Auguste Renoir | Painter, Monet's friend | 1874 |
+| Père Tanguy | Colour merchant, friend to painters | 1887 |
+| Salvador Dalí | Young Catalan painter | 1929 |
+| Simone de Beauvoir | Novelist and philosopher | 1947 |
+| Suzanne Valadon | Model and painter | 1887 |
+| Sylvia Beach | Owner of Shakespeare and Company | 1925 |
+| Theo van Gogh | Art dealer at Boussod, Valadon | 1887 |
+| Théodore de Banville | Established Parnassian poet | 1872 |
+| Tsuguharu Foujita | Painter, from Tokyo | 1925, 1929 |
+| Vincent van Gogh | Dutch painter | 1887 |
+| Zelda Fitzgerald | Writer, dancer, Scott's wife | 1925 |
+| Émile Bernard | Young painter | 1887 |
+| Émile Zola | Novelist | 1872 |
+| Étienne Carjat | Photographer and caricaturist | 1872 |
+<!-- /GENERATED:real -->
+
+---
+
+## 7. Where the sources disagree
+
+The game avoids choosing where it can, and says so:
+
+- When the cabaret on rue des Saules got André Gill's rabbit sign and became the "Lapin à Gill"
+  (1875 or 1880).
+- When Degas first praised Valadon's drawings (about 1890, or 1894).
+- When Satie started at the Chat Noir (late 1887 or 1888).
+- The year of Josephine Baker's banana skirt (1926 or 1927).
+- The year Cézanne married Hortense Fiquet (1882 or 1886).
+- Some addresses (Juliette Gréco's and Paul Éluard's in 1947 and 1929, Buñuel's room): the game
+  gives only the quarter.
+- Details dropped altogether because they couldn't be confirmed:
+  - When the tin cups came off the Wallace fountains.
+  - When Au Pied de Cochon opened.
+  - Who bought *The Hanged Man's House* in 1874.
+
+---
+
+## 8. Glossary
+
+**Années folles.** "The crazy years": the 1920s in France, the decade of jazz, short skirts,
+Art Deco and the expatriates of Montparnasse.
+
+**Art Deco.** The style named after the 1925 Exposition internationale des Arts décoratifs in
+Paris: geometric, streamlined, luxurious.
+
+**Bal musette.** A working-class dance hall with an accordion band, dancing the java and the
+valse musette. Many were in the Latin Quarter and around the Bastille.
+
+**Belle Époque.** Roughly 1871–1914: the peaceful, prosperous years between the Franco-Prussian
+War and the First World War. Looking back, people saw it as a golden age.
+
+**Bouquinistes.** Secondhand booksellers whose green boxes line the quays of the Seine.
+
+**Butte.** "The hill": Montmartre. Its slopes still had windmills, vineyards and shacks in the
+1870s and 1880s.
+
+**Commune (Paris Commune).** The revolutionary government of Paris from 18 March to 28 May 1871,
+which began on Montmartre. It was crushed in "Bloody Week", and the city was still scarred in
+1872.
+
+**Croquis session.** An open drawing class with a live model and no teacher, paid by the
+session, as at the Académie de la Grande Chaumière.
+
+**Existentialism.** The philosophy of Sartre and Beauvoir, fashionable in Saint-Germain after
+1945: we are free, and responsible for what we make of ourselves.
+
+**Fiacre.** A horse-drawn cab for hire.
+
+**Forts des Halles.** The licensed porters of the Les Halles market, known for their strength,
+their wide reinforced hats and the city medal they wore.
+
+**Guimard entrance.** The green cast-iron, Art Nouveau Métro entrances designed by Hector
+Guimard between 1900 and 1913.
+
+**Gymnopédiste.** Satie's invented title for himself, after his *Gymnopédies* (1888).
+
+**Impressionists.** The painters who held their own exhibition in April 1874 outside the
+official Salon: Monet, Renoir, Pissarro, Degas, Cézanne, Morisot and others. A critic named them
+after Monet's *Impression, Sunrise*.
+
+**Impériale.** The open top deck of a horse omnibus. It was cheaper than the seats inside, and
+open to the rain.
+
+**Les Halles.** Paris's central food market, the "belly of Paris" in Zola's phrase, housed in
+Baltard's iron-and-glass pavilions until 1969.
+
+**Liberation.** The freeing of Paris from German occupation, 19–25 August 1944.
+
+**Lost Generation.** The generation that came of age in the First World War. The phrase came to
+mean the American writers in 1920s Paris: Hemingway used Gertrude Stein's remark as the
+epigraph to *The Sun Also Rises*.
+
+**May '68.** The student revolt and general strike of May 1968, which began in the Latin
+Quarter. Students tore up the cobbles for barricades.
+
+**Occupation.** German rule over Paris, June 1940 to August 1944.
+
+**Salon.** The official, juried annual art exhibition in Paris. Being rejected by it pushed the
+Impressionists to show on their own.
+
+**Vespasienne.** A public urinal behind a curved iron screen, named after the Roman emperor
+Vespasian.
+
+**Wallace fountain.** A green cast-iron drinking fountain with four caryatids, given to Paris by
+Sir Richard Wallace. The first went up in 1872.
+
+**Zutistes.** The bohemian poets' circle that Rimbaud and Verlaine belonged to in 1871–72; their
+group album, the *Album zutique*, survives.
+
+---
+
+*This guide is kept up to date with the game: the tables in sections 2, 4 and 6 are generated
+from the game's data by `tools/fact_fiction.py`, and the tests fail if they fall behind. If you
+find a mistake, the sources are in [HISTORY.md](HISTORY.md).*

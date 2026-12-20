@@ -373,6 +373,12 @@ for _n in _npc_list:
         errors.append(f"npc {_n['id']}: id used twice")
     _seen_ids.add(_n["id"])
 
+# Day 131: the player's fact-and-fiction guide keeps up with the data.
+import subprocess as _sp
+_ff = _sp.run([sys.executable, os.path.join(ROOT, "..", "tools", "fact_fiction.py"), "--check"], capture_output=True, text=True)
+if _ff.returncode != 0:
+    errors.append(_ff.stdout.strip() or _ff.stderr.strip() or "docs/FACT_AND_FICTION.md check failed")
+
 # Day 89: scenes — rectangular maps, every character explained, doors lead to real places.
 _manifest = load("manifest.json") or {}
 for sid in _manifest.get("scenes", []):
