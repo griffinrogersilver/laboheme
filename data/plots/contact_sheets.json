@@ -1,0 +1,237 @@
+{
+ "id": "contact_sheets",
+ "title": "Contact Sheets",
+ "character": "any",
+ "exclude_characters": [],
+ "ending_title": "Contact Sheets",
+ "summary": "Guest story, 1947: a young photographer with a borrowed camera wants to photograph Paris two years after the Liberation. Show her the city.",
+ "steps": [
+  {
+   "id": "flore",
+   "title": "A borrowed camera",
+   "intro": "At the Café de Flore a young woman is loading film into a camera with the care of someone who can't afford to waste a frame.",
+   "objective": "In 1947 Paris, find the photographer at the Café de Flore and talk to her.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:odile",
+     "delta": 1,
+     "label": "Talk to the photographer"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 10
+    }
+   },
+   "outro": "Her name is Odile Marchal. The Rolleiflex belongs to her uncle; she has twelve rolls of film and wants the whole city on them.",
+   "dialogue": {
+    "odile": "Twelve rolls. Twelve exposures each. That's a hundred and forty-four chances. Will you show me where to point it?"
+   }
+  },
+  {
+   "id": "halles",
+   "title": "Les Halles at dawn",
+   "intro": "\"Everybody photographs Saint-Germain,\" says Odile. \"I want the people who feed it.\"",
+   "objective": "Go up to Les Halles with Odile before dawn.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:cs_halles",
+     "delta": 1,
+     "label": "Photographs at Les Halles"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 12
+    }
+   },
+   "outro": "Porters in their wide hats, steam from the soup bowls, a queue at the bakery for the bread ration.",
+   "actions": [
+    {
+     "id": "cs_halles",
+     "label": "Help Odile photograph the porters at dawn",
+     "location": "halles_market",
+     "minutes": 120,
+     "once": true,
+     "requires": {
+      "eras": [
+       "1947"
+      ]
+     },
+     "needs": {
+      "energy": -8,
+      "inspiration": 10
+     },
+     "story": {
+      "title": "Four in the morning",
+      "body": "A porter poses with a side of beef on his shoulder and grins. A market woman tells Odile she was here when the Germans left, and she'll be here when the rest of us are gone."
+     },
+     "xp": {
+      "painting": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "contrescarpe",
+   "title": "Students",
+   "intro": "\"The Latin Quarter,\" says Odile. \"My brother should have been a student there. The war took his years.\"",
+   "objective": "Photograph the students on the place de la Contrescarpe.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:cs_students",
+     "delta": 1,
+     "label": "Photographs on the Contrescarpe"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 8
+    }
+   },
+   "outro": "Young men in demob coats, girls in their brothers' jackets, arguing as if arguing were food.",
+   "actions": [
+    {
+     "id": "cs_students",
+     "label": "Photograph the students on the Contrescarpe",
+     "location": "contrescarpe_cafe",
+     "minutes": 90,
+     "once": true,
+     "requires": {
+      "eras": [
+       "1947"
+      ]
+     },
+     "needs": {
+      "social": 10,
+      "energy": -4
+     },
+     "story": {
+      "title": "Place de la Contrescarpe",
+      "body": "They are reading Camus and Sartre and arguing about both. One of them asks Odile what the photograph is for. \"For later,\" she says."
+     }
+    }
+   ]
+  },
+  {
+   "id": "coupole",
+   "title": "The old Montparnasse",
+   "intro": "\"My mother danced at La Coupole before the war,\" says Odile. \"Is it still there?\"",
+   "objective": "Take Odile to Montparnasse and photograph La Coupole.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:cs_coupole",
+     "delta": 1,
+     "label": "Photographs at La Coupole"
+    }
+   ],
+   "rewards": {
+    "rep": 2
+   },
+   "outro": "Rodin's Balzac stands on the carrefour, put up there in the summer of 1939. Odile photographs it from below, scowling in the rain.",
+   "actions": [
+    {
+     "id": "cs_coupole",
+     "label": "Photograph La Coupole and the carrefour Vavin",
+     "location": "coupole",
+     "minutes": 90,
+     "once": true,
+     "requires": {
+      "eras": [
+       "1947"
+      ]
+     },
+     "needs": {
+      "social": 8,
+      "inspiration": 8
+     },
+     "story": {
+      "title": "La Coupole",
+      "body": "The painted pillars are still there, a little shabbier. Odile photographs an old waiter who says he remembers everyone, and won't say who."
+     },
+     "cost": 2
+    }
+   ]
+  },
+  {
+   "id": "tabou",
+   "title": "The cellar",
+   "intro": "Everyone is talking about a cellar on rue Dauphine where they play jazz all night.",
+   "objective": "Go down into Le Tabou with Odile.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:cs_tabou",
+     "delta": 1,
+     "label": "A night at Le Tabou"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 12
+    }
+   },
+   "outro": "Odile uses her last roll in the dark, with almost no light. Most of the frames will be black. Some won't.",
+   "actions": [
+    {
+     "id": "cs_tabou",
+     "label": "Take Odile down into the jazz cellar",
+     "location": "cabaret",
+     "minutes": 150,
+     "once": true,
+     "requires": {
+      "eras": [
+       "1947"
+      ]
+     },
+     "needs": {
+      "social": 16,
+      "energy": -12
+     },
+     "story": {
+      "title": "Rue Dauphine",
+      "body": "Smoke, a trumpet, dancers in a space the size of a kitchen. Odile braces the camera on your shoulder and holds her breath."
+     },
+     "xp": {
+      "music": 4
+     },
+     "cost": 2
+    }
+   ]
+  },
+  {
+   "id": "prints",
+   "title": "Contact sheets",
+   "intro": "A week later Odile has her contact sheets: a hundred and forty-four tiny squares of Paris.",
+   "objective": "Make something of your own, then find Odile and look at the contact sheets together.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "create_any",
+     "delta": 1,
+     "label": "Create a work"
+    },
+    {
+     "type": "counter",
+     "key": "talk:odile",
+     "delta": 1,
+     "label": "Look at the contact sheets"
+    }
+   ],
+   "rewards": {
+    "rep": 3,
+    "needs": {
+     "inspiration": 15
+    }
+   },
+   "outro": "She circles eleven frames in red pencil. One is of you, not looking.",
+   "dialogue": {
+    "odile": "Look — eleven good ones. Out of a hundred and forty-four, that's a good year. Show me yours."
+   }
+  }
+ ]
+}
