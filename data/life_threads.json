@@ -28,6 +28,12 @@
    },
    "when": [
     {
+     "flag": "rimbaud:letters",
+     "set": {
+      "drift": 2
+     }
+    },
+    {
      "flag": "rimbaud:mathilde",
      "set": {
       "drift": 4
@@ -108,7 +114,21 @@
    "pressure": "Your creditors in Argenteuil are losing patience.",
    "pay_label": "Pay your creditors",
    "clear_title": "Square, for a week",
-   "clear_text": "For one week you owe nobody. You write to Manet anyway, to say thank you for last time."
+   "clear_text": "For one week you owe nobody. You write to Manet anyway, to say thank you for last time.",
+   "when": [
+    {
+     "flag": "monet:manet",
+     "set": {
+      "interest": 0.02
+     }
+    },
+    {
+     "flag": "monet:credit",
+     "set": {
+      "interest": 0.08
+     }
+    }
+   ]
   },
   {
    "kind": "bond",

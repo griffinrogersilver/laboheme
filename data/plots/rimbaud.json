@@ -139,6 +139,91 @@
    "outro": "The poem is “Voyelles”. Generations of students will argue about it."
   },
   {
+   "id": "campagne",
+   "title": "Rue Campagne-Première",
+   "intro": "Verlaine's in-laws have thrown you out; Banville's spare room didn't last either. Verlaine finds you an attic room on rue Campagne-Première, at the edge of Montparnasse.",
+   "objective": "Write in your attic room.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:rb_attic",
+     "delta": 1,
+     "label": "Write in the attic"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "poetry": 10
+    }
+   },
+   "outro": "A bed, a table, a window full of roofs. You sleep in the day and write at night.",
+   "actions": [
+    {
+     "id": "rb_attic",
+     "label": "Write all night in the attic on rue Campagne-Première",
+     "location": "home",
+     "minutes": 240,
+     "once": true,
+     "needs": {
+      "energy": -12,
+      "inspiration": -6
+     },
+     "story": {
+      "title": "The attic",
+      "body": "Dawn over the roofs, the sparrows starting up, the poem nearly right. You blow out the candle and sleep until the afternoon."
+     },
+     "xp": {
+      "poetry": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "charleville",
+   "title": "Back to Charleville",
+   "intro": "Mathilde has left Verlaine and will only come back if you leave Paris. In March he asks you to go home to your mother for a while.",
+   "objective": "Spend three days in exile, and decide how.",
+   "conditions": [
+    {
+     "type": "days",
+     "value": 3
+    },
+    {
+     "type": "flag",
+     "flag": "chose:rimbaud:charleville",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": -8
+    }
+   },
+   "outro": "In May he sends for you, and you come back to Paris.",
+   "choices": [
+    {
+     "id": "letters",
+     "label": "Write Verlaine furious, loving letters every day",
+     "text": "He answers every one, and begs you to come back. (They did correspond through the spring of 1872.)",
+     "rewards": {
+      "needs": {
+       "social": 6
+      }
+     }
+    },
+    {
+     "id": "poems",
+     "label": "Write poems instead: new, short, songlike ones",
+     "text": "'Larme', 'La Rivière de Cassis', 'Comédie de la soif': plain little songs, nothing like the Drunken Boat. (He wrote these in spring 1872.)",
+     "rewards": {
+      "xp": {
+       "poetry": 15
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "leave",
    "title": "Leaving Paris",
    "intro": "Paris is too small. Verlaine is miserable at home. Soon the two of you will walk out of the city together.",

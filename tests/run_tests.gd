@@ -133,6 +133,7 @@ func _ready() -> void:
 	test_chapter_choices()
 	test_deeper_1()
 	test_deeper_2()
+	test_deeper_3()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -677,7 +678,7 @@ func test_story_choices() -> void:
 	check(Game.money > money, "selling cheap brings money")
 	check(Game.has_flag("monet:sell_cheap"), "the choice is remembered")
 	check(Plots.current_step("monet").get("id", "") == "debts", "the story moves on after choosing")
-	check(Plots.pending_choices().is_empty(), "no decision left pending")
+	check(Plots.pending_choices().size() == 1, "the debts bring the next decision (day 161)")
 	# Every choice step in every story is well formed.
 	for pid in Data.plots:
 		for st in Data.plots[pid]["steps"]:
@@ -2731,7 +2732,11 @@ func test_lasting_choices() -> void:
 	Game.set_flag("monet:hold_out")
 	var line: String = Game.talk_to("camille")
 	Game.ui_lock = 0
-	check(Data.npcs["camille"]["lines_if"][1]["lines"].has(line) or Plots.dialogue_override("camille") != "", "Camille remembers you refused to sell")
+	var held: Array = []
+	for v in Data.npcs["camille"]["lines_if"]:
+		if v["flag"] == "monet:hold_out":
+			held = v["lines"]
+	check(held.has(line) or Plots.dialogue_override("camille") != "", "Camille remembers you refused to sell")
 
 
 ## Day 153: Rimbaud and Kiki get choices that last.
@@ -2832,3 +2837,19 @@ func test_deeper_2() -> void:
 		if t.get("kind", "") == "debt":
 			rate = float(t["interest"])
 	check(is_equal_approx(rate, 0.02), "keeping your own money slows the rent debt")
+
+
+## Day 161: deeper first stories (Rimbaud, Monet).
+func test_deeper_3() -> void:
+	var ids: Array = Data.plots["rimbaud"]["steps"].map(func(st): return st["id"])
+	check(ids.find("charleville") == ids.find("leave") - 1, "Charleville comes just before leaving Paris")
+	var LT = load("res://scripts/systems/life_threads.gd")
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	Game.set_flag("monet:manet")
+	var rate := -1.0
+	for t in LT.threads():
+		if t.get("kind", "") == "debt":
+			rate = float(t["interest"])
+	check(is_equal_approx(rate, 0.02), "Manet's loan slows the Argenteuil debts")
+	check(Data.plots["monet"]["steps"].any(func(st): return st["id"] == "boat"), "Monet paints from his studio boat")
