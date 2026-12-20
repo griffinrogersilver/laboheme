@@ -85,7 +85,8 @@
    "vary": "street3"
   },
   "M": {
-   "tile": "floor"
+   "tile": "street",
+   "vary": "street3"
   },
   "E": {
    "tile": "street",
