@@ -47,6 +47,7 @@ to GitHub from the build session.
 | `bohemian-paris-day-104.bundle` | checkpoint (day 104: v3.1: Saint-Germain 1947, Beauvoir, Sartre, Picasso) |
 | `bohemian-paris-day-108.bundle` | checkpoint (day 108: v3.1 ready: 1929 and Dalí, the café card game, history during play) |
 | `bohemian-paris-day-112.bundle` | checkpoint (day 112: v3.2: trains to the country, Argenteuil, Giverny) |
+| `bohemian-paris-day-116.bundle` | checkpoint (day 116: v3.2: Montmartre and Auvers-sur-Oise) |
 | `bohemian-paris-latest.bundle` | everything, including the GitHub upload and the 5-day progress reports |
 
 Restore:
