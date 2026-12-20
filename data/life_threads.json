@@ -327,7 +327,21 @@
     "title": "The bottle",
     "text": "Maurice got out again. André finds him at dawn in a bar on the rue Lepic.",
     "inspiration": 6
-   }
+   },
+   "when": [
+    {
+     "flag": "valadon_1925:lock",
+     "set": {
+      "drift": 3
+     }
+    },
+    {
+     "flag": "valadon_1925:free",
+     "set": {
+      "drift": 1
+     }
+    }
+   ]
   }
  ],
  "satie": [

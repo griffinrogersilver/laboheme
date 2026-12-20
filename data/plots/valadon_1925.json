@@ -69,6 +69,11 @@
      "key": "talk:utrillo",
      "delta": 1,
      "label": "Talk to Maurice"
+    },
+    {
+     "type": "flag",
+     "flag": "chose:valadon_1925:maurice",
+     "label": "Make your choice"
     }
    ],
    "rewards": {
@@ -76,7 +81,27 @@
      "social": 4
     }
    },
-   "outro": "He drinks. You lock him in to keep him painting, and he paints Montmartre from postcards."
+   "outro": "He drinks. You lock him in to keep him painting, and he paints Montmartre from postcards.",
+   "choices": [
+    {
+     "id": "lock",
+     "label": "Lock Maurice in so he paints",
+     "text": "The key turns. He shouts, then paints. (Valadon and Utter did confine Utrillo to keep him from drink.)",
+     "rewards": {
+      "money": 15
+     }
+    },
+    {
+     "id": "free",
+     "label": "Leave the door open",
+     "text": "He goes out. He comes back three days later with no money and no shoes.",
+     "rewards": {
+      "needs": {
+       "social": 4
+      }
+     }
+    }
+   ]
   },
   {
    "id": "blue",

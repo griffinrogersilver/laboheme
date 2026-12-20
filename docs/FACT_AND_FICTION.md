@@ -222,7 +222,7 @@ pick, the history cards that follow are the real ones.
 what they say, a later chapter's opening changes to match, and a few life threads change for
 good. Telling Cézanne's father halves the allowance (this follows what really happened in 1878,
 only earlier); Theo forgives you more slowly or quickly depending on whether you stayed; Gala
-stays closer if you spoke up. History itself still doesn't change: the cards say what happened.
+stays closer if you spoke up. History itself still doesn't change: the cards say what happened. Later chapters have choices too (day 157): old Monet can slash a panel that isn't right, as he really did destroy many canvases; Valadon can lock Maurice in to keep him from drink, as the family did, or leave the door open.
 
 ## 5. Places: real, adjusted and invented
 
