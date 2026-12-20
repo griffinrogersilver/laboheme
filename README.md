@@ -26,6 +26,9 @@ Josephine Baker (1925). A new guest story for any life, **Left Bank** (1925): sh
 the Dôme, a room under the roofs on rue Descartes, the bal musette and onion soup at dawn —
 and **Contact Sheets** (1947): photograph post-war Paris with a young photographer.
 
+**What's true?** [docs/FACT_AND_FICTION.md](docs/FACT_AND_FICTION.md) is a players' guide to what in the game
+is historical fact, what is interpretation where the sources disagree, and what is invented, with a glossary.
+
 **New in v3.1:** two more eras — Montparnasse 1929 and Saint-Germain-des-Prés 1947 — and four
 more lives: **Picasso, Dalí, Simone de Beauvoir and Jean-Paul Sartre**. Since then, **Toulouse-Lautrec**, **Erik Satie**
 and **Suzanne Valadon** (1887) and **Josephine Baker** (1925). A betting card game at

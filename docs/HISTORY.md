@@ -1,5 +1,7 @@
 # History in the game
 
+*For players: [FACT_AND_FICTION.md](FACT_AND_FICTION.md) summarises what's fact, interpretation and fiction. This file is the working record with sources.*
+
 Every life runs into the real history around it. Cards live in `data/history/<character>.json`
 (and `world.json` for everyone) and are shown by `scripts/systems/history.gd` as dated story
 cards after the plot step they follow, or after the life's story ends. Where a card offers a
