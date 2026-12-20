@@ -113,6 +113,7 @@ func _ready() -> void:
 	test_cezanne()
 	test_colette()
 	test_iron_tower()
+	test_after_the_fire()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2369,3 +2370,19 @@ func test_iron_tower() -> void:
 			Game.do_action(a)
 	Game.ui_lock = 0
 	check(found and Plots.current_step("iron_tower").get("id", "") == "galette", "the protest, then Sunday at the Moulin de la Galette")
+
+
+## Day 135: the 1872 guest story After the Fire.
+func test_after_the_fire() -> void:
+	Game.new_game("verlaine", {})
+	Game.ui_lock = 0
+	check(Plots.current_step("after_the_fire").get("id", "") == "stall", "anyone can start After the Fire")
+	Game.talk_to("jeanne_fabre")
+	Game.ui_lock = 0
+	var found := false
+	for a in Careers.actions_at("bridge"):
+		if a["id"] == "af_ruins":
+			found = true
+			Game.do_action(a)
+	Game.ui_lock = 0
+	check(found and Plots.current_step("after_the_fire").get("id", "") == "bread", "the ruins from the bridge, then bread from Les Halles")
