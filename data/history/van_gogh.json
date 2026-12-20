@@ -2,6 +2,17 @@
  "id": "van_gogh",
  "cards": [
   {
+   "id": "vg_1887",
+   "date": "1887",
+   "year": 1887,
+   "title": "Japonaiserie",
+   "text": "You copy Hiroshige's woodblock prints in oil, in colours louder than the originals, and paint Père Tanguy in front of a wall of Japanese prints.",
+   "after": {
+    "plot": "van_gogh",
+    "step": "tanguy"
+   }
+  },
+  {
    "id": "vg_1888",
    "date": "February 1888",
    "year": 1888,

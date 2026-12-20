@@ -2,6 +2,17 @@
  "id": "rimbaud",
  "cards": [
   {
+   "id": "rim_1872",
+   "date": "Spring 1872",
+   "year": 1872,
+   "title": "A Corner of the Table",
+   "text": "Henri Fantin-Latour paints a group of poets around a dinner table and hangs it at the Salon. You sit at the end, chin on your hand, beside Verlaine. Several of the others never forgive the company.",
+   "after": {
+    "plot": "rimbaud",
+    "step": "zutistes"
+   }
+  },
+  {
    "id": "rim_1873",
    "date": "10 July 1873",
    "year": 1873,

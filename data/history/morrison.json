@@ -2,6 +2,17 @@
  "id": "morrison",
  "cards": [
   {
+   "id": "mor_1971a",
+   "date": "April 1971",
+   "year": 1971,
+   "title": "L.A. Woman",
+   "text": "Back in America, the Doors' new album comes out without you there to promote it. You've told the band you need time to write poems in Paris.",
+   "after": {
+    "plot": "morrison",
+    "step": "rimbaud"
+   }
+  },
+  {
    "id": "mor_1971",
    "date": "3 July 1971",
    "year": 1971,
