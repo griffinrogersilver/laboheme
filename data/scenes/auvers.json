@@ -14,9 +14,9 @@
   "ggrrrrrrrrvvvvvggrrrrrggggrrrrrrggggggggrrrrrrgg",
   "gg########vvvvvgg#####gggg######gggggggg######gg",
   "gg########vvvvvgg#####gggg######gggggggg######gg",
-  "gg####D###vvvvvgg##Z##gggg######gggggggg###T##gg",
+  "gg####D###vvvvvgg##Z##gggg##Y###gggggggg###T##gg",
   "................................................",
-  "............................Y...................",
+  "................................................",
   "ggggrrrrrrrrrrggvvvvvvvvggrrrrrggggggggggggggggg",
   "ggggrrrrrrrrrrggvvvvvvvvggrrrrrgggggggtggggggggg",
   "gggg##########ggvvvvvvvvgg#####ggtgggggggggggggg",
@@ -82,9 +82,6 @@
   "T": "country_station"
  },
  "slot_tiles": {
-  "Y": {
-   "tile": "path"
-  },
   "F": {
    "tile": "wheat"
   },
@@ -100,7 +97,8 @@
   "D",
   "Z",
   "B",
-  "T"
+  "T",
+  "Y"
  ],
  "buildings": [
   {

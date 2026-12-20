@@ -1195,7 +1195,6 @@
  {
   "id": "hanged_man",
   "name": "The Hanged Man's House",
-  "outdoor": true,
   "description": "A cottage at a bend in the lane, wedged between banks and roofs. Cézanne paints it in 1873.",
   "buys": {},
   "actions": [
