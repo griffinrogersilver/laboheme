@@ -159,6 +159,12 @@ func npcs_in_era(era_id: String) -> Array:
 
 ## Location display name for an era, e.g. "cafe" in 1872 → "Café du Rat Mort".
 ## Open-air places (v3): you use them standing beside them, and rain can stop work there.
+## Day 122: a place that only existed in some eras ("eras" on the location; absent = always).
+func location_open(loc_id: String, era_id: String) -> bool:
+	var eras: Array = locations.get(loc_id, {}).get("eras", [])
+	return eras.is_empty() or eras.has(era_id)
+
+
 func is_outdoor(loc_id: String) -> bool:
 	return bool(locations.get(loc_id, {}).get("outdoor", false))
 
