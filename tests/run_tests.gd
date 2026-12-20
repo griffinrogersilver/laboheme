@@ -105,6 +105,7 @@ func _ready() -> void:
 	test_street_detail()
 	test_montparnasse()
 	test_les_halles()
+	test_latin_quarter()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2201,5 +2202,30 @@ func test_les_halles() -> void:
 	names = w.people_here().map(func(d): return d["id"])
 	check(not names.has("bastien") and names.has("helene_halles"), "no porters left in 1971; a student watches the demolition")
 	check(w.note_near(Vector2(10 * 16 + 8, 12 * 16 + 8)).contains("Rungis"), "and the caption says why")
+	w.queue_free()
+	Game.scene_id = "seine"
+
+
+## Day 124: the Latin Quarter, across the bridge in every era.
+func test_latin_quarter() -> void:
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	Game.new_game("hemingway", {})
+	Game.ui_lock = 0
+	var to: Array = ST.actions_at("bridge").map(func(a): return a["to"])
+	check(to.has("latin_quarter"), "from the bridge you can walk up to the Latin Quarter")
+	check(Data.location_open("bal_musette", "1925") and not Data.location_open("bal_musette", "1872"), "the bal musette under no. 74 in the 1920s")
+	check(Data.location_name("contrescarpe_cafe", "1925") == "Café des Amateurs", "Hemingway's Café des Amateurs in 1925")
+	check(Data.location_name("pantheon", "1872").contains("Sainte-Geneviève"), "still Sainte-Geneviève in 1872")
+	Game.scene_id = "latin_quarter"
+	var World = load("res://scripts/world/world.gd")
+	var w = World.new()
+	add_child(w)
+	w.load_scene("latin_quarter")
+	check(w.note_near(Vector2(14 * 16 + 8, 6 * 16 + 8)).contains("1922"), "no. 74 remembers the Hemingways")
+	check(w.note_near(Vector2(33 * 16 + 8, 6 * 16 + 8)).contains("Verlaine"), "and rue Descartes remembers Verlaine")
+	var names: Array = w.people_here().map(func(d): return d["id"])
+	check(names.has("dede") and not names.has("marc_etudiant"), "the accordionist in 1925, no May '68 student")
+	Game.era_id = "1887"
+	check(not w.note_near(Vector2(14 * 16 + 8, 6 * 16 + 8)).contains("Hemingway"), "nobody has heard of Hemingway in 1887")
 	w.queue_free()
 	Game.scene_id = "seine"

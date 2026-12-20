@@ -1714,5 +1714,169 @@
   "actions": [],
   "outdoor": true,
   "map_label": false
+ },
+ {
+  "id": "bal_musette",
+  "name": "The bal musette",
+  "description": "A workmen's dance hall on the ground floor of no. 74 rue du Cardinal-Lemoine: an accordion, a zinc bar, sawdust on the floor.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "bal_dance",
+    "label": "Dance to the accordion",
+    "minutes": 90,
+    "needs": {
+     "social": 16,
+     "energy": -10
+    },
+    "xp": {
+     "music": 4
+    },
+    "cost": 1
+   },
+   {
+    "id": "bal_listen",
+    "label": "Listen to the accordion from the bar",
+    "minutes": 45,
+    "needs": {
+     "social": 6,
+     "inspiration": 8
+    },
+    "xp": {
+     "music": 4
+    }
+   }
+  ],
+  "eras": [
+   "1925",
+   "1929"
+  ]
+ },
+ {
+  "id": "contrescarpe_cafe",
+  "name": "The café on the Contrescarpe",
+  "description": "A crowded café on the little square at the top of rue Mouffetard, full of the quarter's regulars.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "cc_coffee",
+    "label": "A coffee at the window",
+    "minutes": 40,
+    "needs": {
+     "social": 6,
+     "inspiration": 4
+    },
+    "cost": 1
+   },
+   {
+    "id": "cc_regulars",
+    "label": "Listen to the regulars",
+    "minutes": 60,
+    "needs": {
+     "social": 10,
+     "inspiration": 6
+    },
+    "xp": {
+     "prose": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "hotel_descartes",
+  "name": "The hotel on rue Descartes",
+  "description": "A tall, narrow hotel. A room on the top floor costs little, has a fireplace and a view over the roofs.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "descartes_write",
+    "label": "Rent the top-floor room for a day's writing",
+    "minutes": 240,
+    "needs": {
+     "energy": -8,
+     "inspiration": -6
+    },
+    "xp": {
+     "prose": 18
+    },
+    "cost": 1
+   }
+  ],
+  "eras": [
+   "1887",
+   "1925",
+   "1929",
+   "1947",
+   "1971"
+  ]
+ },
+ {
+  "id": "pantheon",
+  "name": "The Panthéon",
+  "description": "The great neoclassical church-turned-temple on the Montagne Sainte-Geneviève.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "pantheon_crypt",
+    "label": "Walk through the crypt",
+    "minutes": 60,
+    "needs": {
+     "inspiration": 12
+    }
+   },
+   {
+    "id": "pantheon_sketch",
+    "label": "Draw the dome from the square",
+    "minutes": 90,
+    "needs": {
+     "energy": -4,
+     "inspiration": 6
+    },
+    "xp": {
+     "painting": 10
+    },
+    "weather": "dry"
+   }
+  ]
+ },
+ {
+  "id": "mouffetard",
+  "name": "Rue Mouffetard",
+  "description": "The old market street running down the hill from the Contrescarpe: barrows, stalls and shouting from morning to noon.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "mouff_buy",
+    "label": "Buy bread, cheese and fruit at the stalls",
+    "minutes": 30,
+    "needs": {
+     "hunger": 22
+    },
+    "cost": 1
+   },
+   {
+    "id": "mouff_sketch",
+    "label": "Sketch the market street",
+    "minutes": 90,
+    "needs": {
+     "energy": -4,
+     "inspiration": 8
+    },
+    "xp": {
+     "painting": 10
+    },
+    "weather": "dry"
+   }
+  ],
+  "outdoor": true
+ },
+ {
+  "id": "quarter_stop",
+  "name": "Rue du Cardinal-Lemoine",
+  "description": "The street down to the river.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
  }
 ]
