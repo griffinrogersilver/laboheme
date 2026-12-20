@@ -36,6 +36,10 @@ static func init_for_character() -> void:
 
 ## Step text that may vary by calling: `<key>_by_career` overrides `<key>` for your career.
 static func text(step: Dictionary, key: String) -> String:
+	# Day 152: earlier choices change later text ("intro_if": [{"flag": "pid:choice", "text": ...}]).
+	for v in step.get(key + "_if", []):
+		if Game.has_flag(String(v.get("flag", ""))):
+			return String(v.get("text", ""))
 	var by: Dictionary = step.get(key + "_by_career", {})
 	if by.has(Game.career_id):
 		return by[Game.career_id]

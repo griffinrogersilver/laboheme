@@ -179,6 +179,14 @@
    "eras": [
     "1872",
     "1874"
+   ],
+   "when": [
+    {
+     "flag": "cezanne:tell",
+     "set": {
+      "amount": 15
+     }
+    }
    ]
   },
   {
@@ -223,7 +231,15 @@
     "title": "Almost unbearable",
     "text": "Theo has written to your sister that living with you is almost unbearable. You can read it on his face.",
     "inspiration": 6
-   }
+   },
+   "when": [
+    {
+     "flag": "van_gogh:stay",
+     "set": {
+      "drift": 1
+     }
+    }
+   ]
   },
   {
    "kind": "allowance",
@@ -344,7 +360,15 @@
     "title": "Pauline",
     "text": "Hadley says you're never home, and her new friend from Vogue, Pauline, comes round more and more.",
     "inspiration": 6
-   }
+   },
+   "when": [
+    {
+     "flag": "hemingway:quit",
+     "set": {
+      "muse": 6
+     }
+    }
+   ]
   },
   {
    "kind": "allowance",
@@ -444,6 +468,14 @@
      "at": 70,
      "title": "Together",
      "text": "She tells you she won't leave you. She doesn't."
+    }
+   ],
+   "when": [
+    {
+     "flag": "dali:gala",
+     "set": {
+      "drift": 1
+     }
     }
    ]
   }

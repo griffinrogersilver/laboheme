@@ -452,7 +452,23 @@
    "address": "The house in Argenteuil, with Claude and little Jean",
    "area": "Argenteuil",
    "exit": "west"
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "monet:sell_cheap",
+    "lines": [
+     "We ate well tonight. Don't look so sad about it.",
+     "Twelve pictures for a dinner. Jean won't remember the pictures."
+    ]
+   },
+   {
+    "flag": "monet:hold_out",
+    "lines": [
+     "Hunger sharpens the eye, you said. It doesn't fill Jean's plate.",
+     "The baker asked again today, Claude."
+    ]
+   }
+  ]
  },
  {
   "id": "van_gogh",
@@ -511,7 +527,23 @@
    "address": "54 rue Lepic, third floor",
    "area": "Montmartre",
    "exit": "north"
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "van_gogh:stay",
+    "lines": [
+     "You stayed. I know what it cost you. Thank you, Vincent.",
+     "The flat is quieter with you painting instead of shouting."
+    ]
+   },
+   {
+    "flag": "van_gogh:go",
+    "lines": [
+     "Write to me from the south. Every week, Vincent.",
+     "I'll send the money on the first, as always."
+    ]
+   }
+  ]
  },
  {
   "id": "lautrec",
@@ -542,7 +574,23 @@
    "area": "Montmartre",
    "exit": "north"
   },
-  "character": "lautrec"
+  "character": "lautrec",
+  "lines_if": [
+   {
+    "flag": "valadon:show",
+    "lines": [
+     "Suzanne! Brought me any drawings?",
+     "You draw like a man, Suzanne, which is to say: you draw. Show Degas."
+    ]
+   },
+   {
+    "flag": "valadon:hide",
+    "lines": [
+     "You hide your drawings from me. Why?",
+     "I know you draw, Maria. The whole house knows."
+    ]
+   }
+  ]
  },
  {
   "id": "tanguy",
@@ -770,7 +818,23 @@
    "address": "14 rue de Tilsitt, by the Étoile",
    "area": "Étoile",
    "exit": "west"
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "fitzgerald:go",
+    "lines": [
+     "Remember Juan-les-Pins? Let's go back and never be sober.",
+     "The sea at midnight, Scott. Nothing in Paris is as good."
+    ]
+   },
+   {
+    "flag": "fitzgerald:stay",
+    "lines": [
+     "You wrote all month while I swam alone. Was it worth it?",
+     "Read me the new chapter. Am I in it again?"
+    ]
+   }
+  ]
  },
  {
   "id": "sylvia",
@@ -827,7 +891,23 @@
    "area": "Eighth arrondissement",
    "exit": "west"
   },
-  "character": "picasso"
+  "character": "picasso",
+  "lines_if": [
+   {
+    "flag": "stein:picasso",
+    "lines": [
+     "Gertrude hangs me over the sofa. Matisse can sulk.",
+     "She's the only one in Paris who understood me first."
+    ]
+   },
+   {
+    "flag": "stein:both",
+    "lines": [
+     "Gertrude can't choose between us. Fine, as long as I'm the higher picture.",
+     "Matisse and me on one wall. Someone will get hurt."
+    ]
+   }
+  ]
  },
  {
   "id": "jacques",
@@ -1155,7 +1235,29 @@
     "If they arrest me, they arrest Voltaire. They won't.",
     "Three thousand pages on Flaubert, and I'm not done."
    ]
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "beauvoir:go",
+    "lines": [
+     "Write from Chicago. Tell me everything.",
+     "America will be good for you. Just come back."
+    ],
+    "eras": [
+     "1947"
+    ]
+   },
+   {
+    "flag": "beauvoir:stay",
+    "lines": [
+     "You stayed? Good. The review needs you.",
+     "The Flore without you is only a café."
+    ],
+    "eras": [
+     "1947"
+    ]
+   }
+  ]
  },
  {
   "id": "beauvoir",
@@ -1501,7 +1603,23 @@
    "address": "With Paul Éluard, north of Paris",
    "area": "",
    "exit": "north"
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "dali:gala",
+    "lines": [
+     "Paul will go back to Paris alone. I'm staying.",
+     "You're afraid of me, little Dalí. Good."
+    ]
+   },
+   {
+    "flag": "dali:paint",
+    "lines": [
+     "You hide in your studio. I'm still here.",
+     "Paint, then. I'll wait."
+    ]
+   }
+  ]
  },
  {
   "id": "eluard",
@@ -1997,7 +2115,16 @@
   "home": {
    "address": "Pontoise, up the river",
    "exit": "west"
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "cezanne:tell",
+    "lines": [
+     "You told your father? Brave. Brave and poorer.",
+     "Half an allowance is still an allowance, Paul. Paint."
+    ]
+   }
+  ]
  },
  {
   "id": "foujita",
@@ -2628,7 +2755,23 @@
    "address": "113 rue Notre-Dame-des-Champs",
    "area": "Montparnasse",
    "exit": "south"
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "hemingway:quit",
+    "lines": [
+     "We'll manage on my money, Tatie. Just make it good.",
+     "No more cables to Toronto. I like you better this way."
+    ]
+   },
+   {
+    "flag": "hemingway:keep_job",
+    "lines": [
+     "Another dispatch for the Star? Come to bed.",
+     "The paper pays the rent. The stories pay you."
+    ]
+   }
+  ]
  },
  {
   "id": "olga",

@@ -162,3 +162,17 @@ reach then. A typo, or a person from the wrong era, fails the check with the ste
 | Restore any checkpoint | `bash tools/recreate_checkpoints.sh <bundle> <dir>` | git |
 
 Tests never touch a player's files: they redirect `SaveLoad.prefix` and `Lives.path`.
+
+
+### Recipe: later chapters and lasting choices (days 149–152)
+
+- **Later chapter:** a plot with `"character"`, `"after": "<first story id>"` and its own `"era"`.
+  `Plots._shows_now` hides it until the first story is done; finishing that story announces it.
+  The validator checks the chapter's conditions against its own era.
+- **Threads by era:** a life thread runs only in the life's own era unless it lists `"eras"`;
+  one that starts in a later era sets itself up on its first day there.
+- **NPCs by era:** `"homes_by_era"` (read through `Data.npc_home`) and `"lines_by_era"`.
+- **Lasting choices:** a choice sets the flag `"<plot>:<choice>"`. Three hooks read it:
+  `"intro_if"` / `"outro_if"` / `"objective_if"` on a step (`Plots.text`), `"lines_if"` on an NPC
+  (`Game.talk_to`), and `"when"` on a life thread (`LifeThreads._after_choices`). The validator
+  rejects flags that name no real choice.

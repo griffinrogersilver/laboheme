@@ -371,6 +371,9 @@ func talk_to(npc_id: String) -> String:
 	var line := Plots.dialogue_override(npc_id)
 	if line == "":
 		var lines: Array = npc.get("lines_by_era", {}).get(era_id, npc.get("lines", ["Bonjour."]))   # day 151
+		for v in npc.get("lines_if", []):   # day 152: people remember what you chose
+			if has_flag(String(v.get("flag", ""))) and (not v.has("eras") or v["eras"].has(era_id)):
+				lines = v["lines"]
 		line = lines[randi() % lines.size()]
 	check_progress()
 	return line
