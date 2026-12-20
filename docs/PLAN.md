@@ -307,6 +307,8 @@ Progress: day 102 era 1947 (Saint-Germain-des-Prés); day 103 Beauvoir and Sartr
 Picasso in 1925 — checkpoint 26. Next: day 105 a 1929 era (Montparnasse and the Surrealists)
 for **Salvador Dalí** (*Un Chien Andalou*, Gala), day 106 history inside the eras (mid-story
 cards), day 107 countryside scenes, day 108 checkpoint 27 and v3.1 release.
+Day 106 became **Le Jeu des Bohèmes**, the café card game (requested 2026-12-19); history
+inside the eras moves to day 107 and the countryside to v3.2.
 
 
 - **Accurate arcs for the existing lives**, with sources in `docs/HISTORY.md`. Rimbaud: Paris from

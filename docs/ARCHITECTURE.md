@@ -51,8 +51,10 @@ data/*.json ──► Data (autoload) ──► systems (scripts/systems/*.gd, s
 | People | `systems/relationships.gd`, `schedules.gd`, `commissions.gd`, `apprentice.gd` | romance and rivalry, routines, requests, students | economy |
 | World state | `systems/weather.gd`, `random_events.gd`, `collection.gd`, `season_review.gd`, `calendar.gd` | weather, daily events, the collection market, season card, Upcoming | — |
 | Player helpers | `systems/guide.gd`, `help.gd`, `keybinds.gd`, `lives.gd`, `leveling.gd` | tips, manual, bindings, past lives, XP curve | — |
+| Real history | `systems/history.gd` | dated history cards from `data/history/` after plot steps, at story ends or on era days | plots |
+| Café card game | `systems/card_game.gd` (rules, also an action provider and a journal section), `ui/card_table.gd` (the table), `ui/card_view.gd` (one drawn card) | Le Jeu des Bohèmes: deck, betting, bataille, the artists you've met | careers (for each card's lesson) |
 | Saving | `systems/save_load.gd` | `FIELDS` (what is saved), three slots | Game |
-| World | `world/world.gd`, `npc.gd`, `player.gd`, `weather_fx.gd`, `name_tag.gd` | the map, people walking, weather effects, labels | systems (read only) |
+| World | `world/world.gd`, `scene_map.gd`, `daylight.gd`, `night_lights.gd`, `fairy_lights.gd`, `npc.gd`, `player.gd`, `weather_fx.gd`, `name_tag.gd`; art in `art/facades.gd`, `art/props.gd` | the scene from `data/scenes/`, light over the day, people walking home, weather effects, labels | systems (read only) |
 | Screens | `ui/*.gd` (`modal.gd` is the base for every overlay; `ui_kit.gd` the theme and widgets such as `scroll_text`) | HUD, menus, journal, cards, settings, title | systems (call) |
 | Journal sections | `ui/journal_sections.gd` | registry of systems that add a block to the Life tab (`journal_section()`) | calendar, apprentice, commissions, exhibitions, careers |
 | Notices | `ui/toast_stack.gd` | the toast stack (limit, timing, backing) | — |
@@ -78,6 +80,14 @@ historical), optionally a story in `data/plots/`, and list it in `data/manifest.
 **…add a story step or choice?** Edit `data/plots/<story>.json`. Conditions use the shared
 language: `counter`, `total`, `skill`, `rank`, `money`, `rep`, `rel`, `era`, `flag`, `days`,
 `home`, `collection`, `need_below`, `any`, `all`.
+
+**…change the café card game?** Everything you'd want to tune is in `data/cards.json`: the
+artists on the face cards (name, years, a one-line bio, their pixel look), which career each
+suit teaches, and the rules (ante, raises, the own-art bonus, how often the house folds). Swap
+an artist by editing one entry; the validator checks that every suit has J, Q, K and A and
+that the deck still teaches all six careers.
+
+**…add a history card?** One entry in `data/history/<life>.json` (see docs/HISTORY.md).
 
 **…add a memoir, tip, exhibition or help section?** One entry in `data/memoirs.json`,
 `guide.json`, `exhibitions.json` or `help.json`. The validator checks counters, eras, places
