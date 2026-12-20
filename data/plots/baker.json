@@ -114,6 +114,12 @@
      "career_xp": 10,
      "counter": "jb_colin"
     }
+   ],
+   "intro_if": [
+    {
+     "flag": "baker:refuse",
+     "text": "A young poster artist, Paul Colin, wants to draw you anyway, Charleston and all."
+    }
    ]
   },
   {
@@ -185,7 +191,17 @@
    "rewards": {
     "rep": 5
    },
-   "outro": "Chez Joséphine opens in 1926 on rue Fontaine. You dance there after the show every night."
+   "outro": "Chez Joséphine opens in 1926 on rue Fontaine. You dance there after the show every night.",
+   "intro_if": [
+    {
+     "flag": "baker:sign",
+     "text": "You're headlining the Folies Bergère, and your manager, Pepito Abatino, says you should have your own club."
+    },
+    {
+     "flag": "baker:tour",
+     "text": "Back from Berlin, your manager, Pepito Abatino, says Paris is where you belong, and you should have your own club."
+    }
+   ]
   }
  ]
 }

@@ -178,7 +178,13 @@
    "rewards": {
     "rep": 5
    },
-   "outro": "In 1933 you publish “The Autobiography of Alice B. Toklas” — your own life, told in Alice's voice. It becomes a bestseller and makes you famous across America; you tour the United States in 1934–35. You and Alice survive the Second World War in the French countryside. You die in 1946; Alice lives on in Paris for another twenty years."
+   "outro": "In 1933 you publish “The Autobiography of Alice B. Toklas” — your own life, told in Alice's voice. It becomes a bestseller and makes you famous across America; you tour the United States in 1934–35. You and Alice survive the Second World War in the French countryside. You die in 1946; Alice lives on in Paris for another twenty years.",
+   "outro_if": [
+    {
+     "flag": "stein:picasso",
+     "text": "In 1933 you publish “The Autobiography of Alice B. Toklas”, your own life in Alice's voice, with Picasso as its hero. It becomes a bestseller and makes you famous across America, and Matisse, Braque and others answer it in print in 1935 with a “Testimony against Gertrude Stein”. You tour the United States in 1934–35, survive the war in the French countryside with Alice, and die in 1946; Alice lives on in Paris for another twenty years."
+    }
+   ]
   }
  ]
 }

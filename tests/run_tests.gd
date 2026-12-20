@@ -128,6 +128,7 @@ func _ready() -> void:
 	test_later_chapters_3()
 	test_lasting_choices()
 	test_lasting_choices_2()
+	test_lasting_choices_3()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2752,3 +2753,16 @@ func test_lasting_choices_2() -> void:
 		if st["id"] == "leave":
 			step = st
 	check(Plots.text(step, "outro").begins_with("You told him to go home"), "the ending remembers you sent him home")
+
+
+## Day 154: openings and endings that follow earlier choices (Satie, Baker, Stein).
+func test_lasting_choices_3() -> void:
+	Game.new_game("satie", {})
+	Game.ui_lock = 0
+	var step: Dictionary = {}
+	for st in Data.plots["satie"]["steps"]:
+		if st["id"] == "gymnopedies":
+			step = st
+	check(Plots.text(step, "intro").begins_with("Three slow dances"), "no choice yet: the plain opening")
+	Game.set_flag("satie:gymno")
+	check(Plots.text(step, "intro").contains("gymnopédiste"), "call yourself a gymnopédiste, then write some")
