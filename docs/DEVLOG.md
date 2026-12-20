@@ -820,3 +820,9 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 - Day 159: owner's answers recorded (docs/QUESTIONS.md); v3.2.0 published as release/v3.2.0; deeper first stories batch 1 (Verlaine, Renoir, Colette); .uid files back from the target machine.
 
 **Verified:** 4889/4889 in CI and in the Godot editor on the target machine; smoke run clean (38 screens).
+## Checkpoint 41 — Day 164 (fuller first stories, thirteen lives)
+
+**Built**
+- Days 161–163: fuller first stories for Rimbaud, Monet, Lautrec, Cézanne, Satie, Valadon, Van Gogh and Stein, each with a new choice that lasts; progress report 159–163.
+
+**Verified:** 4962/4962 in Godot on the target machine and in CI.
