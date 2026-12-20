@@ -97,6 +97,19 @@ scene needs a `country_station` slot for the train back. The validator checks al
 `scripts/systems/scene_travel.gd` offers the train automatically. NPCs who only live in a
 scene get `"scene_only": true` so they don't also walk the streets of Paris.
 
+**…add street detail with a caption?** Add a prop to the scene's `props`:
+`{"kind", "x", "y", "variant", "eras", "solid", "note" or "notes": {era: text}}`. `eras` limits
+when it's there; `solid: true` blocks its footprint in those eras only (the validator walks
+every era to check nothing gets cut off); the caption shows in the box above the needs when
+you stand beside it. New pictures go in `scripts/art/street_props.gd` (size in `SIZES`, one
+painter function); `props.gd` hands it any kind it doesn't know.
+
+**…have a place exist only in some eras** (a café that opened in 1927)? Give the location
+`"eras": [...]` in `data/locations.json`. Outside those eras it has no label and no door
+(`Data.location_open`); give the building an era-limited twin without a door. A Paris
+quarter is a scene like any other: `reach.from` is the Seine place you leave from (`station`
+for the Métro, `quay` to walk), `return_at` the place you come back from.
+
 **…add a history card?** One entry in `data/history/<life>.json` (see docs/HISTORY.md).
 
 **…add a memoir, tip, exhibition or help section?** One entry in `data/memoirs.json`,
