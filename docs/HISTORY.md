@@ -318,6 +318,14 @@ Dumas fils among the signers; "inutile et monstrueuse"), the tower's completion 
 and Hugo's burial in the Panthéon (1885) are standard facts. Riveting teams and Eiffel's safety
 rails are described in general terms. Théo Barrault is invented.
 
+## After the Fire (day 135)
+
+Looked up 19 December 2026: the law of March 1872 on transporting condemned Communards to New
+Caledonia, the first convoy (the *Danaé*, 3 May 1872), about 3,800 deported in twenty convoys
+1872–1878, and the amnesty voted in 1880 (paris.fr, "Les 150 ans de la Commune"; Lissagaray);
+the Hôtel de Ville burned on 24 May 1871; the Tuileries ruins stood for twelve years (American
+University, Mapping the Impressionist Imprint). Jeanne and Gabriel Fabre are invented.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:

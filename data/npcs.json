@@ -2425,5 +2425,32 @@
    "area": "Grenelle",
    "exit": "west"
   }
+ },
+ {
+  "id": "jeanne_fabre",
+  "name": "Jeanne Fabre",
+  "role": "Bouquiniste on the quay",
+  "eras": [
+   "1872"
+  ],
+  "haunt": "quay",
+  "historical": false,
+  "look": {
+   "skin": "#ecc8a8",
+   "hair": "#4a2a1a",
+   "coat": "#3a4a3a"
+  },
+  "lines": [
+   "A sou for the sermons, two for the novels, and the poetry I'll give away if you look sad enough.",
+   "Half these books came from libraries that burned. The other half from people who needed bread.",
+   "My brother used to read on this quay all afternoon. I keep his corner free.",
+   "Everybody in Paris has someone they don't talk about this year."
+  ],
+  "schedule": "worker",
+  "home": {
+   "address": "Two rooms in Belleville with her mother",
+   "area": "Belleville",
+   "exit": "east"
+  }
  }
 ]
