@@ -160,6 +160,16 @@ people. Facts checked against these, with the less certain ones looked up on 19 
 Where a source was unsure (Gréco's and Éluard's 1947/1929 addresses, Buñuel's room), the game
 gives the quarter only.
 
+## The café card deck (data/cards.json)
+
+The face cards' one-line bios, checked against standard references (Musée d'Orsay for Morisot,
+Monet and Van Gogh; Fondation Josephine Baker; the Académie française and Légion d'honneur
+records for Anna de Noailles, the first woman made commander, 1931; Michael Dregni, *Django*
+(2004); Carolyn Burke, *No Regrets: The Life of Edith Piaf* (2011), for Louis Leplée finding her
+near the Étoile in 1935; Robert Orledge, *Satie the Composer* (1990); Graham Robb, *Victor Hugo*
+(1997)). Everyone on a card has died. The deck itself is invented: Ondine's deck from the
+Café des Heures Perdues, which is why every era's café can play it.
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.
