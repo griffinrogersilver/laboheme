@@ -2638,6 +2638,9 @@ func test_later_chapters_2() -> void:
 	check(Plots.current_step("valadon_1925").get("id", "") == "cortot", "Valadon's chapter opens in 1925")
 	var to: Array = ST.actions_at("station").map(func(a): return a["to"])
 	check(to.has("montmartre"), "Montmartre is reachable in 1925")
+	for a in ST.actions_at("station"):
+		if a["to"] == "montmartre":
+			check(String(a["label"]).begins_with("Métro"), "by Métro in 1925, not the omnibus")
 	check(Data.location_name("maquis", "1925") == "12 rue Cortot", "the maquis slot is rue Cortot in 1925")
 	var walk: Dictionary = {}
 	for a in Careers.actions_at("maquis"):

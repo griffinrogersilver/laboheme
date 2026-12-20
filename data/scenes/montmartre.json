@@ -347,10 +347,10 @@
   }
  ],
  "reach": {
-  "label": "Up to Montmartre",
+  "label": "Omnibus up to Montmartre",
   "from": "station",
   "return_at": "omnibus",
-  "back_label": "Go back down to the Seine",
+  "back_label": "Take the omnibus back down to the Seine",
   "eras": [
    "1874",
    "1887",
@@ -358,6 +358,12 @@
   ],
   "fare": 0.3,
   "minutes": 40,
-  "hint": "Up the hill to the windmills, the dance hall at the Moulin de la Galette and the lanes at the top of the Butte."
+  "hint": "Up the hill to the windmills, the dance hall at the Moulin de la Galette and the lanes at the top of the Butte.",
+  "by_era": {
+   "1925": {
+    "label": "Métro up to Montmartre",
+    "back_label": "Take the Métro back down to the Seine"
+   }
+  }
  }
 }
