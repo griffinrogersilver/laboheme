@@ -119,6 +119,7 @@ func _ready() -> void:
 	test_the_hanging()
 	test_montparnasse_1971()
 	test_marais()
+	test_flaneur()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2462,3 +2463,17 @@ func test_marais() -> void:
 	var m = SceneMap.load_scene("marais")
 	check(m.note_near(Vector2i(17, 5), "1887").contains("1885"), "in 1887 no. 6 remembers Hugo's funeral")
 	check(m.note_near(Vector2i(44, 15), "1971").contains("American singer"), "in 1971 Morrison is round the corner")
+
+
+## Day 142: reading street captions counts towards the flâneur memoirs, each caption once.
+func test_flaneur() -> void:
+	var SN = load("res://scripts/systems/street_notes.gd")
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	check(SN.read("A Wallace fountain.") and not SN.read("A Wallace fountain."), "a caption counts once")
+	for i in 9:
+		SN.read("caption %d" % i)
+	check(Game.count("captions_read") == 10, "ten captions read")
+	Memoirs.check()
+	check(Game.memoirs.has("flaneur"), "the Flâneur memoir")
+	Game.ui_lock = 0

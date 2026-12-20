@@ -433,5 +433,58 @@
    "value": 1
   },
   "bio": "bought a painter before the world discovered them"
+ },
+ {
+  "id": "flaneur",
+  "title": "Flâneur",
+  "text": "I learned to read the streets. Every fountain, kiosk and torn poster has a story, if you stop.",
+  "when": {
+   "type": "total",
+   "key": "captions_read",
+   "value": 10
+  },
+  "bio": "walked Paris reading its streets"
+ },
+ {
+  "id": "streets_remember",
+  "title": "The streets remember",
+  "text": "Forty corners of Paris told me what had happened on them. I could write the city's history from its walls.",
+  "when": {
+   "type": "total",
+   "key": "captions_read",
+   "value": 40
+  },
+  "bio": "knew the history in every stone"
+ },
+ {
+  "id": "every_quarter",
+  "title": "Every quarter",
+  "text": "Montparnasse, Les Halles, the Latin Quarter, the Marais: I've walked them all, and they all feel like home.",
+  "when": {
+   "type": "all",
+   "of": [
+    {
+     "type": "total",
+     "key": "visit_scene:montparnasse",
+     "value": 1
+    },
+    {
+     "type": "total",
+     "key": "visit_scene:les_halles",
+     "value": 1
+    },
+    {
+     "type": "total",
+     "key": "visit_scene:latin_quarter",
+     "value": 1
+    },
+    {
+     "type": "total",
+     "key": "visit_scene:marais",
+     "value": 1
+    }
+   ]
+  },
+  "bio": "knew every quarter of Paris"
  }
 ]
