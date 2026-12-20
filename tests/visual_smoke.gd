@@ -127,6 +127,18 @@ func _ready() -> void:
 	await _shot("22_how_to_play")
 	main.title.visible = false
 
+	# v3.1: a hand of Le Jeu des Bohèmes, with two artists on the table
+	Game.money = 200.0
+	main.card_table.open_table()
+	main.card_table.deal()
+	main.card_table._mine = {"suit": "music", "value": 12, "face": "piaf"}
+	main.card_table._theirs = {"suit": "painting", "value": 13, "face": "monet"}
+	main.card_table._my_view.show_card(main.card_table._mine, true)
+	await _shot("23_card_table_bet")
+	main.card_table.call_hand()
+	await _shot("24_card_table_result")
+	main.card_table.close_modal()
+
 	var f := FileAccess.open("res://screenshots/smoke_log.txt", FileAccess.WRITE)
 	f.store_string("\n".join(PackedStringArray(log_lines)) + "\nui_lock=%d\nDONE\n" % Game.ui_lock)
 	f.close()

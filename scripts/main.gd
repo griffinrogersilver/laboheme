@@ -9,6 +9,7 @@ const HudScript = preload("res://scripts/ui/hud.gd")
 const ActionMenuScript = preload("res://scripts/ui/action_menu.gd")
 const DialogueScript = preload("res://scripts/ui/dialogue_box.gd")
 const StoryScript = preload("res://scripts/ui/story_card.gd")
+const CardTableScript = preload("res://scripts/ui/card_table.gd")
 const History = preload("res://scripts/systems/history.gd")
 const JournalScript = preload("res://scripts/ui/journal.gd")
 const EraMenuScript = preload("res://scripts/ui/era_menu.gd")
@@ -25,6 +26,7 @@ var hud
 var action_menu
 var dialogue
 var story
+var card_table
 var journal
 var era_menu
 var title
@@ -61,6 +63,8 @@ func _ready() -> void:
 	settings = SettingsScript.new()
 	settings.large_text_changed.connect(_on_large_text)
 	ui_root.add_child(settings)
+	card_table = CardTableScript.new()   # v3.1: the café card game
+	ui_root.add_child(card_table)
 	story = StoryScript.new()
 	ui_root.add_child(story)
 

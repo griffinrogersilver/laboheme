@@ -1,0 +1,290 @@
+{
+ "_doc": "Le Jeu des Bohèmes, the café card game (scripts/systems/card_game.gd). Four suits, one per art and career; ranks 2-10 plus four famous artists as Jack, Queen, King and Ace; two jokers for the patron and the dealer. Every artist here has died; bios are checked facts (docs/HISTORY.md).",
+ "name": "Le Jeu des Bohèmes",
+ "intro": "Ondine's deck, from the Café des Heures Perdues: it turns up on café tables in every era, which is why Picasso can deal you a hand in 1872. Ante up, look at your card, then fold, call or raise. Highest card takes the pot; a tie is a bataille. A card from your own art counts one higher.",
+ "rules": {
+  "ante": 1.0,
+  "max_raise_antes": 3,
+  "minutes_per_hand": 10,
+  "home_bonus": 1,
+  "dealer_fold_below": 7,
+  "dealer_fold_chance": 0.6,
+  "max_batailles": 3
+ },
+ "suits": [
+  {
+   "id": "painting",
+   "name": "Painting",
+   "career": "painter",
+   "color": "#b04030"
+  },
+  {
+   "id": "poetry",
+   "name": "Poetry",
+   "career": "poet",
+   "color": "#3a5a9a"
+  },
+  {
+   "id": "music",
+   "name": "Music",
+   "career": "bard",
+   "color": "#2a7a4a"
+  },
+  {
+   "id": "letters",
+   "name": "Letters",
+   "career": "writer",
+   "color": "#8a6a20"
+  }
+ ],
+ "faces": {
+  "painting": [
+   {
+    "rank": "J",
+    "id": "van_gogh",
+    "name": "Vincent van Gogh",
+    "years": "1853–1890",
+    "bio": "Two years in Paris, 1886–88, turned his dark Dutch palette into colour.",
+    "look": {
+     "skin": "#e8b890",
+     "hair": "#c0602a",
+     "coat": "#3a5a9a",
+     "hat": "#d8c060",
+     "beard": true
+    }
+   },
+   {
+    "rank": "Q",
+    "id": "morisot",
+    "name": "Berthe Morisot",
+    "years": "1841–1895",
+    "bio": "A founder of Impressionism: she showed in the first exhibition of 1874 and in all but one of the seven after it.",
+    "look": {
+     "skin": "#f0d0b8",
+     "hair": "#3a2a20",
+     "coat": "#2a2a3a",
+     "dress": true
+    }
+   },
+   {
+    "rank": "K",
+    "id": "monet",
+    "name": "Claude Monet",
+    "years": "1840–1926",
+    "bio": "His \"Impression, Sunrise\" gave Impressionism its name in 1874.",
+    "look": {
+     "skin": "#e0b090",
+     "hair": "#2a1a12",
+     "coat": "#6a4a30",
+     "hat": "#3a2a1a",
+     "beard": true
+    }
+   },
+   {
+    "rank": "A",
+    "id": "picasso",
+    "name": "Pablo Picasso",
+    "years": "1881–1973",
+    "bio": "Came from Barcelona in 1900; Cubism was born in his Montmartre studio at the Bateau-Lavoir.",
+    "look": {
+     "skin": "#d8a070",
+     "hair": "#1a1010",
+     "coat": "#2a2a3a",
+     "shirt": "#e0e0f0"
+    }
+   }
+  ],
+  "poetry": [
+   {
+    "rank": "J",
+    "id": "rimbaud",
+    "name": "Arthur Rimbaud",
+    "years": "1854–1891",
+    "bio": "Wrote all his poetry before he was twenty-one, then left for Africa.",
+    "look": {
+     "skin": "#f0caa8",
+     "hair": "#8a5a30",
+     "coat": "#2a3048",
+     "shirt": "#d8d0c0",
+     "pants": "#3a3a40"
+    }
+   },
+   {
+    "rank": "Q",
+    "id": "noailles",
+    "name": "Anna de Noailles",
+    "years": "1876–1933",
+    "bio": "The most celebrated woman poet of the Belle Époque, and in 1931 the first woman made a commander of the Légion d'honneur.",
+    "look": {
+     "skin": "#e8c8a8",
+     "hair": "#1a1010",
+     "coat": "#5a2a4a",
+     "dress": true
+    }
+   },
+   {
+    "rank": "K",
+    "id": "verlaine",
+    "name": "Paul Verlaine",
+    "years": "1844–1896",
+    "bio": "Elected \"Prince of Poets\" in 1894; his verse is famous for its music.",
+    "look": {
+     "skin": "#e8b896",
+     "hair": "#3a2418",
+     "coat": "#1e1e26",
+     "hat": "#141418",
+     "beard": true
+    }
+   },
+   {
+    "rank": "A",
+    "id": "baudelaire",
+    "name": "Charles Baudelaire",
+    "years": "1821–1867",
+    "bio": "\"Les Fleurs du mal\" (1857) was prosecuted for obscenity and changed poetry for good.",
+    "look": {
+     "skin": "#e8c8b0",
+     "hair": "#4a4a4a",
+     "coat": "#1a1a1a"
+    }
+   }
+  ],
+  "music": [
+   {
+    "rank": "J",
+    "id": "django",
+    "name": "Django Reinhardt",
+    "years": "1910–1953",
+    "bio": "Played jazz guitar with two working fingers on his left hand after a caravan fire; founded the Quintette du Hot Club de France.",
+    "look": {
+     "skin": "#c89870",
+     "hair": "#101010",
+     "coat": "#4a3a2a"
+    }
+   },
+   {
+    "rank": "Q",
+    "id": "piaf",
+    "name": "Édith Piaf",
+    "years": "1915–1963",
+    "bio": "Was singing on a street corner near the Étoile when the cabaret owner Louis Leplée heard her in 1935.",
+    "look": {
+     "skin": "#f0d8c8",
+     "hair": "#3a2010",
+     "coat": "#101010",
+     "dress": true
+    }
+   },
+   {
+    "rank": "K",
+    "id": "satie",
+    "name": "Erik Satie",
+    "years": "1866–1925",
+    "bio": "Played piano at the Chat Noir cabaret in Montmartre and wrote the Gymnopédies in 1888.",
+    "look": {
+     "skin": "#e8c8b0",
+     "hair": "#5a5a5a",
+     "coat": "#3a3a3a",
+     "beard": true
+    }
+   },
+   {
+    "rank": "A",
+    "id": "baker",
+    "name": "Josephine Baker",
+    "years": "1906–1975",
+    "bio": "Took Paris by storm in La Revue nègre in 1925; in the Second World War she worked for the French Resistance.",
+    "look": {
+     "skin": "#8a5a3a",
+     "hair": "#101010",
+     "coat": "#d0a040",
+     "dress": true
+    }
+   }
+  ],
+  "letters": [
+   {
+    "rank": "J",
+    "id": "fitzgerald",
+    "name": "F. Scott Fitzgerald",
+    "years": "1896–1940",
+    "bio": "Published The Great Gatsby in 1925, the spring he met Hemingway in Paris.",
+    "look": {
+     "skin": "#f0c8a8",
+     "hair": "#c8a060",
+     "coat": "#8a8070",
+     "shirt": "#f0f0f0"
+    }
+   },
+   {
+    "rank": "Q",
+    "id": "colette",
+    "name": "Colette",
+    "years": "1873–1954",
+    "bio": "Wrote the Claudine novels and Gigi, and spent her last years above the gardens of the Palais-Royal.",
+    "look": {
+     "skin": "#f0d0b8",
+     "hair": "#8a4a2a",
+     "coat": "#6a4a3a",
+     "dress": true
+    }
+   },
+   {
+    "rank": "K",
+    "id": "hemingway",
+    "name": "Ernest Hemingway",
+    "years": "1899–1961",
+    "bio": "Learned to write in Paris cafés in the 1920s; A Moveable Feast remembers it.",
+    "look": {
+     "skin": "#e0b090",
+     "hair": "#2a1a12",
+     "coat": "#6a5a40",
+     "beard": true
+    }
+   },
+   {
+    "rank": "A",
+    "id": "hugo",
+    "name": "Victor Hugo",
+    "years": "1802–1885",
+    "bio": "Les Misérables (1862); some two million people followed his funeral through Paris.",
+    "look": {
+     "skin": "#e8c8b0",
+     "hair": "#d0d0d0",
+     "coat": "#1a1a1a",
+     "beard": true
+    }
+   }
+  ]
+ },
+ "jokers": [
+  {
+   "id": "joker_patron",
+   "career": "patron",
+   "name": "Gertrude Stein",
+   "years": "1874–1946",
+   "title": "The Patron",
+   "bio": "Collected Cézanne, Matisse and Picasso when few would, and welcomed the young writers of the 1920s on Saturday evenings at 27 rue de Fleurus.",
+   "look": {
+    "skin": "#e8c0a0",
+    "hair": "#3a2a20",
+    "coat": "#6a4a30",
+    "dress": true
+   }
+  },
+  {
+   "id": "joker_dealer",
+   "career": "vendor",
+   "name": "Paul Durand-Ruel",
+   "years": "1831–1922",
+   "title": "The Dealer",
+   "bio": "The dealer who backed the Impressionists for years before they sold, nearly going bankrupt twice, and opened America to them in 1886.",
+   "look": {
+    "skin": "#e8c8b0",
+    "hair": "#c0c0c0",
+    "coat": "#2a2a3a",
+    "beard": true
+   }
+  }
+ ]
+}

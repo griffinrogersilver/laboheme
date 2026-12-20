@@ -160,6 +160,25 @@ people. Facts checked against these, with the less certain ones looked up on 19 
 Where a source was unsure (Gréco's and Éluard's 1947/1929 addresses, Buñuel's room), the game
 gives the quarter only.
 
+## The café card deck (data/cards.json)
+
+The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:
+
+- Anna de Noailles: the first woman made a commander of the Légion d'honneur, on 11 January
+  1931 (annadenoailles.org; Encyclopedia of World Biography).
+- Édith Piaf: found in October 1935 by Louis Leplée, owner of Le Gerny's, singing at the corner
+  of rue Troyon and avenue Mac-Mahon, near the Étoile (paris.fr Piaf walk; Encyclopædia
+  Universalis).
+- Berthe Morisot: in seven of the eight Impressionist exhibitions, missing only 1879 after her
+  daughter's birth (National Gallery, London; Musée d'Orsay).
+
+The others (Van Gogh's Paris years, Monet's *Impression, Sunrise*, Rimbaud, Verlaine,
+Baudelaire's 1857 trial, Django Reinhardt's hand, Satie at the Chat Noir, Josephine Baker in
+*La Revue nègre* and the Resistance, Colette at the Palais-Royal, Hugo's funeral, Stein and
+Durand-Ruel) are standard facts found in any reference. Everyone on a card has died. The deck
+itself is invented: Ondine's deck from the Café des Heures Perdues, which is why every era's
+café can play it.
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.

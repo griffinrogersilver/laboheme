@@ -14,6 +14,7 @@ const BOTTOM := [
 	preload("res://scripts/systems/commissions.gd"),
 	preload("res://scripts/systems/exhibitions.gd"),
 	preload("res://scripts/systems/careers.gd"),
+	preload("res://scripts/systems/card_game.gd"),
 ]
 
 
