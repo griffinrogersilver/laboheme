@@ -25,6 +25,7 @@ locations = {l["id"]: l for l in (load("locations.json") or [])}
 careers = {c: load(f"careers/{c}.json") for c in manifest.get("careers", [])}
 characters = {c["id"]: c for c in (load("characters.json") or [])}
 npcs = {n["id"]: n for n in (load("npcs.json") or [])}
+_npc_list = load("npcs.json") or []
 events = load("events.json") or []
 plots = {p: load(f"plots/{p}.json") for p in manifest.get("plots", [])}
 schedules = load("schedules.json") or {}
@@ -351,6 +352,14 @@ for _pf in ("props.gd", "street_props.gd"):
     for _k, _w, _h in re.findall(r'"(\w+)": Vector2i\((\d+), (\d+)\)', _src.split("const SIZES")[1].split("}")[0]):
         _PROP_SIZES[_k] = (int(_w), int(_h))
 
+_locs_by_id = {l['id']: l for l in (load('locations.json') or [])}
+# Day 122: no two people share an id.
+_seen_ids = set()
+for _n in _npc_list:
+    if _n["id"] in _seen_ids:
+        errors.append(f"npc {_n['id']}: id used twice")
+    _seen_ids.add(_n["id"])
+
 # Day 89: scenes — rectangular maps, every character explained, doors lead to real places.
 _manifest = load("manifest.json") or {}
 for sid in _manifest.get("scenes", []):
@@ -378,6 +387,9 @@ for sid in _manifest.get("scenes", []):
             errors.append(f"{where}: resident {r.get('npc')} isn't an NPC")
         if r.get("at") not in slots.values():
             errors.append(f"{where}: resident {r.get('npc')} is at {r.get('at')}, not a place in this scene")
+        _open_eras = _locs_by_id.get(r.get("at"), {}).get("eras")
+        if _open_eras and any(e not in _open_eras for e in r.get("eras", [])):
+            errors.append(f"{where}: resident {r.get('npc')} is at {r.get('at')} in an era it didn't exist")
         for e in r.get("eras", []):
             if e not in eras:
                 errors.append(f"{where}: resident {r.get('npc')} has unknown era {e}")

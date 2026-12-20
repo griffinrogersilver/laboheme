@@ -103,6 +103,7 @@ func _ready() -> void:
 	test_lautrec()
 	test_satie()
 	test_street_detail()
+	test_montparnasse()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1969,7 +1970,7 @@ func test_giverny() -> void:
 	Game.new_game("stein", {})
 	Game.ui_lock = 0
 	var to: Array = ST.actions_at("station").map(func(a): return a["to"])
-	check(to == ["giverny"], "from 1925 Paris the train goes to Giverny (%s)" % str(to))
+	check(to.has("giverny") and not to.has("argenteuil"), "from 1925 Paris the train goes to Giverny (%s)" % str(to))
 	Game.era_id = "1887"
 	check(ST.actions_at("station").filter(func(a): return a["to"] == "giverny").is_empty(), "no Giverny train in 1887: the water garden comes later")
 	Game.era_id = "1925"
@@ -2145,3 +2146,33 @@ func test_street_detail() -> void:
 	for kind in ["wallace_fountain", "kiosk", "vespasienne", "metro_entrance", "poster_wall", "fiacre", "horse_omnibus", "motorcar", "eiffel", "war_memorial", "pavilion", "cart", "crates", "hoarding", "crane", "statue"]:
 		var tex = Props.texture(kind, {}, 0)
 		check(tex != null and tex.get_width() == Props.size_of(kind).x * 16, "%s is painted at its size" % kind)
+
+
+## Day 122: Montparnasse by Métro in the 1920s and 1947, with places that came and went.
+func test_montparnasse() -> void:
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	Game.new_game("hemingway", {})
+	Game.ui_lock = 0
+	var to: Array = ST.actions_at("station").map(func(a): return a["to"])
+	check(to.has("montparnasse"), "in 1925 the Métro goes to Vavin")
+	Game.era_id = "1874"
+	to = ST.actions_at("station").map(func(a): return a["to"])
+	check(not to.has("montparnasse"), "but not in 1874, before the cafés")
+	check(not Data.location_open("coupole", "1925") and Data.location_open("coupole", "1929"), "La Coupole opens in December 1927")
+	check(Data.location_open("jockey", "1925") and not Data.location_open("jockey", "1947"), "the Jockey is gone by 1947")
+	check(Data.location_open("dome", "1925"), "places without eras are always open")
+	var SceneMap = load("res://scripts/world/scene_map.gd")
+	var m = SceneMap.load_scene("montparnasse")
+	check(m.solid_prop_at(Vector2i(24, 20), "1947") and not m.solid_prop_at(Vector2i(24, 20), "1925"), "Rodin's Balzac stands at Vavin only from 1939")
+	Game.era_id = "1925"
+	Game.scene_id = "montparnasse"
+	var World = load("res://scripts/world/world.gd")
+	var w = World.new()
+	add_child(w)
+	w.load_scene("montparnasse")
+	check(w.location_near(Vector2(4 * 16 + 8, 5 * 16 + 8)) == "", "no door into La Coupole in 1925")
+	check(w.location_near(Vector2(14 * 16 + 8, 5 * 16 + 8)) == "dome", "but the Dôme is open")
+	var names: Array = w.people_here().map(func(d): return d["id"])
+	check(names.has("foujita") and not names.has("calder"), "Foujita in 1925; Calder only arrives in 1926")
+	w.queue_free()
+	Game.scene_id = "seine"

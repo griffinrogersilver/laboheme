@@ -1964,5 +1964,118 @@
    "address": "Pontoise, up the river",
    "exit": "west"
   }
+ },
+ {
+  "id": "foujita",
+  "name": "Tsuguharu Foujita",
+  "role": "Painter, from Tokyo",
+  "eras": [
+   "1925",
+   "1929"
+  ],
+  "haunt": "dome",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#e8cfa8",
+   "hair": "#111111",
+   "coat": "#c8b8a0"
+  },
+  "lines": [
+   "I came from Tokyo in 1913, the year before the war. I have stayed ever since.",
+   "My white grounds — everyone asks how I make them so milky. I don't tell.",
+   "The fringe, the round glasses, the earring: in Montparnasse you must be known from across the boulevard.",
+   "Kiki has posed for me. My big nude of her at the 1922 Salon d'Automne made my name."
+  ],
+  "schedule": "painter",
+  "home": {
+   "address": "A studio near the carrefour Vavin",
+   "exit": "east"
+  }
+ },
+ {
+  "id": "calder",
+  "name": "Alexander Calder",
+  "role": "Sculptor, from New York",
+  "eras": [
+   "1929"
+  ],
+  "haunt": "coupole",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#e8c0a0",
+   "hair": "#8a7a6a",
+   "coat": "#a03a2a"
+  },
+  "lines": [
+   "I came over from New York in 1926 with a few tools and a lot of wire.",
+   "Wire is just a line you can pick up. I draw in the air with it.",
+   "My circus is wire, cork and cloth. I perform it in my studio for whoever turns up.",
+   "A sculpture doesn't have to stand still. I'm working on that."
+  ],
+  "schedule": "bohemian",
+  "home": {
+   "address": "A studio in Montparnasse",
+   "exit": "west"
+  }
+ },
+ {
+  "id": "emile_select",
+  "name": "Émile",
+  "role": "Waiter at Le Select",
+  "eras": [
+   "1925",
+   "1929",
+   "1947"
+  ],
+  "haunt": "select",
+  "historical": false,
+  "scene_only": true,
+  "look": {
+   "skin": "#e0b898",
+   "hair": "#2a2a2a",
+   "coat": "#1a1a1a"
+  },
+  "lines": [
+   "A demi? A café crème? The Americans want cocktails now — we learn.",
+   "Monsieur, the Dôme is across the boulevard. But our chairs are warmer.",
+   "Every great painter in Paris has owed me for a drink at least once.",
+   "Sit as long as you like. A café is a waiting room for genius — and for the bill."
+  ],
+  "schedule": "host",
+  "home": {
+   "address": "A room above Le Select",
+   "door": "select"
+  }
+ },
+ {
+  "id": "lisette",
+  "name": "Lisette",
+  "role": "Artists' model",
+  "eras": [
+   "1925",
+   "1929",
+   "1947"
+  ],
+  "haunt": "grande_chaumiere",
+  "historical": false,
+  "scene_only": true,
+  "look": {
+   "skin": "#f0d0b8",
+   "hair": "#8a3a2a",
+   "coat": "#6a3a5a"
+  },
+  "lines": [
+   "Forty minutes still, five to stretch. My back knows every clock in Montparnasse.",
+   "At the Grande Chaumière the croquis sessions are open to anyone with a few sous. No teacher, no questions.",
+   "Painters think they're looking at me. I'm looking at them, too.",
+   "Pose for a sculptor and you stand. Pose for a painter and at least you can lie down."
+  ],
+  "schedule": "worker",
+  "home": {
+   "address": "A room in rue de la Gaîté",
+   "exit": "west"
+  }
  }
 ]

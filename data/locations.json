@@ -1313,5 +1313,223 @@
     "weather": "dry"
    }
   ]
+ },
+ {
+  "id": "dome",
+  "name": "Le Dôme",
+  "description": "Le Dôme, here since 1898 on the corner of rue Delambre. Painters, poets and expatriates from every country argue at its tables.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "dome_coffee",
+    "label": "A café crème on the terrace",
+    "minutes": 45,
+    "needs": {
+     "social": 8,
+     "hunger": 6
+    },
+    "cost": 1
+   },
+   {
+    "id": "dome_watch",
+    "label": "Watch Montparnasse go by",
+    "minutes": 60,
+    "needs": {
+     "inspiration": 12
+    }
+   },
+   {
+    "id": "dome_write",
+    "label": "Write at a back table",
+    "minutes": 120,
+    "needs": {
+     "energy": -6,
+     "inspiration": -4
+    },
+    "xp": {
+     "prose": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "rotonde",
+  "name": "La Rotonde",
+  "description": "La Rotonde, opened in 1911 across the boulevard from the Dôme. Its first owner, Libion, let painters sit all day over one coffee.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "rotonde_sketch",
+    "label": "Sketch the regulars at La Rotonde",
+    "minutes": 90,
+    "needs": {
+     "energy": -4,
+     "inspiration": 6
+    },
+    "xp": {
+     "painting": 10
+    }
+   },
+   {
+    "id": "rotonde_supper",
+    "label": "Supper at the counter",
+    "minutes": 45,
+    "needs": {
+     "hunger": 25,
+     "social": 6
+    },
+    "cost": 2
+   }
+  ]
+ },
+ {
+  "id": "select",
+  "name": "Le Select",
+  "description": "Le Select, opened in 1923: smaller and smokier than its neighbours, and open late.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "select_late",
+    "label": "A late drink at Le Select",
+    "minutes": 60,
+    "needs": {
+     "social": 14,
+     "energy": -4
+    },
+    "cost": 1
+   },
+   {
+    "id": "select_argue",
+    "label": "Argue about art until closing",
+    "minutes": 90,
+    "needs": {
+     "social": 10,
+     "inspiration": 8
+    },
+    "xp": {
+     "charm": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "coupole",
+  "name": "La Coupole",
+  "description": "La Coupole, opened in December 1927 on the site of a wood and coal depot: a vast brasserie whose pillars were painted by Montparnasse artists.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "coupole_dinner",
+    "label": "Dinner under the painted pillars",
+    "minutes": 90,
+    "needs": {
+     "hunger": 35,
+     "social": 10
+    },
+    "cost": 4
+   },
+   {
+    "id": "coupole_dance",
+    "label": "Dance in the basement dance hall",
+    "minutes": 120,
+    "needs": {
+     "social": 18,
+     "energy": -12
+    },
+    "xp": {
+     "music": 4
+    }
+   }
+  ],
+  "eras": [
+   "1929",
+   "1947"
+  ]
+ },
+ {
+  "id": "jockey",
+  "name": "The Jockey",
+  "description": "The Jockey, opened in November 1923 on the corner of rue Campagne-Première: the first nightclub in Montparnasse, its walls painted with cowboys by Hilaire Hiler.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "jockey_jazz",
+    "label": "Hear the band at the Jockey",
+    "minutes": 120,
+    "needs": {
+     "social": 14,
+     "inspiration": 12,
+     "energy": -8
+    },
+    "xp": {
+     "music": 8
+    },
+    "cost": 2
+   }
+  ],
+  "eras": [
+   "1925",
+   "1929"
+  ]
+ },
+ {
+  "id": "closerie",
+  "name": "La Closerie des Lilas",
+  "description": "La Closerie des Lilas, an old inn from 1847 at the quiet end of the boulevard, beside the statue of Marshal Ney. A place to work.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "closerie_write",
+    "label": "Write at the Closerie des Lilas",
+    "minutes": 120,
+    "needs": {
+     "energy": -6,
+     "inspiration": -4
+    },
+    "xp": {
+     "prose": 14
+    }
+   },
+   {
+    "id": "closerie_coffee",
+    "label": "A coffee under the trees",
+    "minutes": 40,
+    "needs": {
+     "social": 4,
+     "inspiration": 6
+    },
+    "cost": 1
+   }
+  ]
+ },
+ {
+  "id": "grande_chaumiere",
+  "name": "Académie de la Grande Chaumière",
+  "description": "The Académie de la Grande Chaumière, open since 1904: for a few sous anyone can join the croquis sessions and draw from the model.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "chaumiere_croquis",
+    "label": "Draw from the model at a croquis session",
+    "minutes": 120,
+    "needs": {
+     "energy": -6,
+     "inspiration": 4
+    },
+    "xp": {
+     "painting": 16
+    },
+    "cost": 1
+   }
+  ]
+ },
+ {
+  "id": "vavin",
+  "name": "Vavin Métro station",
+  "description": "The Métro at the carrefour Vavin, back to the river.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
  }
 ]

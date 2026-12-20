@@ -1,0 +1,452 @@
+{
+ "id": "montparnasse",
+ "name": "Montparnasse",
+ "note": "The carrefour Vavin, where the boulevard du Montparnasse crosses the boulevard Raspail: the cafés of the Lost Generation.",
+ "map": [
+  "rrrrrrrrr.rrrrrrrrr....rrrrrrrrr.rrrrrrrrrrrrrrr",
+  "rrrrrrrrr.rrrrrrrrr....rrrrrrrrr.rrrrrrrrrrrrrrr",
+  "#########.#########....#########.###############",
+  "#########.#########....#########.###############",
+  "####C####.####D####....#########.###J###########",
+  "...L...........L...........L...........L........",
+  "................................................",
+  ".T...T...T...T...T.......T...T...T...T...T...T..",
+  "................................................",
+  "................................................",
+  ".T...T...T...T...T.......T...T...T...T...T...T..",
+  "................................................",
+  "rrrrrrrrr.rrrrrrrrr....rrrrrrrrr.rrrrrrrrrrrrrrr",
+  "rrrrrrrrr.rrrrrrrrr....rrrrrrrrr.rrrrrrrrrrrrrrr",
+  "#########.#########....#########.###############",
+  "#########.#########....#########.###############",
+  "####S####.####R####....####A####.###########K###",
+  "......L...........L...........L...........L.....",
+  "................................................",
+  "ggggggggggggggggggg.V..ggggggggggggggggggggggggg",
+  "ggggggggggggTgggggg....ggggggggggbgggggggggggTgg",
+  "ggTgggggggggggggggg....gggbggggggggTgggggggggggg",
+  "gggggggTggggggbgggg....gggggggggggggggggTggggggg",
+  "ggggggggggggggggggg....ggggggggggggggggggggggggg"
+ ],
+ "legend": {
+  ".": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "T": {
+   "tile": "tree",
+   "solid": true
+  },
+  "L": {
+   "tile": "lamp"
+  },
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  "b": {
+   "tile": "bench"
+  }
+ },
+ "slots": {
+  "C": "coupole",
+  "D": "dome",
+  "J": "jockey",
+  "S": "select",
+  "R": "rotonde",
+  "A": "grande_chaumiere",
+  "K": "closerie",
+  "V": "vavin"
+ },
+ "slot_tiles": {
+  "V": {
+   "tile": "street",
+   "vary": "street3"
+  }
+ },
+ "solid_slots": [
+  "C",
+  "D",
+  "J",
+  "S",
+  "R",
+  "A",
+  "K"
+ ],
+ "buildings": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 9,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 61,
+   "eras": [
+    "1925"
+   ]
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "w": 9,
+   "h": 5,
+   "style": "deco",
+   "shop": "coupole",
+   "door": 4,
+   "seed": 61,
+   "eras": [
+    "1929",
+    "1947"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "w": 9,
+   "h": 5,
+   "style": "cafe",
+   "shop": "dome",
+   "door": 4,
+   "seed": 62
+  },
+  {
+   "x": 23,
+   "y": 0,
+   "w": 9,
+   "h": 5,
+   "style": "haussmann",
+   "shop": "",
+   "seed": 63
+  },
+  {
+   "x": 33,
+   "y": 0,
+   "w": 8,
+   "h": 5,
+   "style": "plaster",
+   "shop": "jockey",
+   "door": 3,
+   "seed": 64,
+   "wall": "#c8b898",
+   "eras": [
+    "1925",
+    "1929"
+   ]
+  },
+  {
+   "x": 33,
+   "y": 0,
+   "w": 8,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 64,
+   "eras": [
+    "1947"
+   ]
+  },
+  {
+   "x": 41,
+   "y": 0,
+   "w": 7,
+   "h": 5,
+   "style": "haussmann",
+   "shop": "tabac",
+   "seed": 65
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "w": 9,
+   "h": 5,
+   "style": "cafe",
+   "shop": "select",
+   "door": 4,
+   "seed": 66
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "w": 9,
+   "h": 5,
+   "style": "cafe",
+   "shop": "rotonde",
+   "door": 4,
+   "seed": 67
+  },
+  {
+   "x": 23,
+   "y": 12,
+   "w": 9,
+   "h": 5,
+   "style": "atelier",
+   "shop": "academie",
+   "door": 4,
+   "seed": 68
+  },
+  {
+   "x": 33,
+   "y": 12,
+   "w": 6,
+   "h": 5,
+   "style": "plaster",
+   "shop": "boulangerie",
+   "seed": 69
+  },
+  {
+   "x": 39,
+   "y": 12,
+   "w": 9,
+   "h": 5,
+   "style": "timber",
+   "shop": "closerie",
+   "door": 5,
+   "seed": 70
+  }
+ ],
+ "props": [
+  {
+   "kind": "terrace",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "kind": "terrace",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "kind": "terrace",
+   "x": 1,
+   "y": 5,
+   "eras": [
+    "1929",
+    "1947"
+   ]
+  },
+  {
+   "kind": "terrace",
+   "x": 5,
+   "y": 5,
+   "eras": [
+    "1929",
+    "1947"
+   ]
+  },
+  {
+   "kind": "terrace",
+   "x": 1,
+   "y": 17
+  },
+  {
+   "kind": "terrace",
+   "x": 11,
+   "y": 17
+  },
+  {
+   "kind": "terrace",
+   "x": 15,
+   "y": 17
+  },
+  {
+   "kind": "terrace",
+   "x": 40,
+   "y": 17
+  },
+  {
+   "kind": "metro_entrance",
+   "x": 16,
+   "y": 19,
+   "solid": true,
+   "note": "The Métro at Vavin: the quickest way back to the river."
+  },
+  {
+   "kind": "kiosk",
+   "x": 8,
+   "y": 19,
+   "solid": true,
+   "notes": {
+    "1925": "A kiosk with the Chicago Tribune's Paris edition and the New York Herald: half the terrace reads English.",
+    "1929": "A kiosk. In October, the American papers bring news of the crash on Wall Street; within months many Americans have sailed home.",
+    "1947": "A kiosk: Combat, Le Monde, Les Temps modernes. The talk is all of existentialism, in Saint-Germain and here."
+   }
+  },
+  {
+   "kind": "statue",
+   "x": 24,
+   "y": 19,
+   "eras": [
+    "1947"
+   ],
+   "solid": true,
+   "note": "Rodin's Balzac, cast in bronze at last and put up here in July 1939, forty years after critics mocked the plaster."
+  },
+  {
+   "kind": "wallace_fountain",
+   "x": 30,
+   "y": 19,
+   "solid": true,
+   "note": "A Wallace fountain: free water at the carrefour."
+  },
+  {
+   "kind": "motorcar",
+   "x": 26,
+   "y": 8,
+   "eras": [
+    "1925",
+    "1929"
+   ],
+   "solid": true,
+   "note": "A taxi waiting outside the cafés for the Americans."
+  },
+  {
+   "kind": "motorcar",
+   "x": 26,
+   "y": 8,
+   "variant": 1,
+   "eras": [
+    "1947"
+   ],
+   "solid": true,
+   "note": "A black Traction Avant. Hardly anyone can get the petrol to drive."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 28,
+   "y": 14,
+   "variant": 2,
+   "eras": [
+    "1925"
+   ],
+   "note": "Posters for the 1925 Exposition des Arts Décoratifs, over a torn war-loan poster from 1916: 'On les aura!'"
+  },
+  {
+   "kind": "poster_wall",
+   "x": 28,
+   "y": 14,
+   "variant": 3,
+   "eras": [
+    "1929"
+   ],
+   "note": "A bill for the Bal Bullier and the new talking pictures, in the bold geometric style of the day."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 28,
+   "y": 14,
+   "variant": 4,
+   "eras": [
+    "1947"
+   ],
+   "note": "Torn posters from the Liberation, and an exhibition bill for the Salon de Mai."
+  }
+ ],
+ "garlands": [
+  {
+   "from": [
+    11.1,
+    5.1
+   ],
+   "to": [
+    17.9,
+    5.1
+   ],
+   "sag": 0.3
+  },
+  {
+   "from": [
+    1.1,
+    17.1
+   ],
+   "to": [
+    3.9,
+    17.1
+   ],
+   "sag": 0.3
+  },
+  {
+   "from": [
+    11.1,
+    17.1
+   ],
+   "to": [
+    17.9,
+    17.1
+   ],
+   "sag": 0.3
+  }
+ ],
+ "exits": {
+  "west": [
+   0,
+   8
+  ],
+  "east": [
+   47,
+   8
+  ]
+ },
+ "residents": [
+  {
+   "npc": "foujita",
+   "at": "dome",
+   "eras": [
+    "1925",
+    "1929"
+   ],
+   "home": "vavin"
+  },
+  {
+   "npc": "calder",
+   "at": "coupole",
+   "eras": [
+    "1929"
+   ],
+   "home": "vavin"
+  },
+  {
+   "npc": "emile_select",
+   "at": "select",
+   "eras": [
+    "1925",
+    "1929",
+    "1947"
+   ],
+   "home": "select"
+  },
+  {
+   "npc": "lisette",
+   "at": "grande_chaumiere",
+   "eras": [
+    "1925",
+    "1929",
+    "1947"
+   ],
+   "home": "vavin"
+  }
+ ],
+ "reach": {
+  "label": "Métro to Vavin, Montparnasse",
+  "from": "station",
+  "return_at": "vavin",
+  "back_label": "Take the Métro back to the Seine",
+  "eras": [
+   "1925",
+   "1929",
+   "1947"
+  ],
+  "fare": 0.3,
+  "minutes": 30,
+  "hint": "The cafés of the carrefour Vavin — the Dôme, the Rotonde, the Select — and the Closerie des Lilas down the boulevard."
+ }
+}
