@@ -28,3 +28,4 @@ questions"). Each has the default I've gone ahead with; nothing waits on an answ
 | Notifications | Only on problems. | Push only when tests fail or something blocks. |
 
 | 8 | 159 | ~~**Godot can't be opened from the cloud.**~~ **Closed:** the owner opened the editor at 08:50 PT; in-engine tests 4889/4889 and smoke (38 screens) passed on the PC. It's a portable `C:\Tools\godot\godot.exe`, not an installed app, so the computer-use tools don't list it, and any computer-use step would wait for your approval anyway. | CI keeps running every engine test headless. When you next open Godot yourself, the queued smoke run fires; or pin Godot to the Start menu so it shows up as an app. |
+| 9 | 169 | **Montmartre 1925 map** (owner's focus item 3) needs maps that change by era, which the engine doesn't have yet. | Deferred, with a full plan in docs/PLAN-montmartre-1925.md; it's the next task. No answer needed unless you'd rather skip it. |
