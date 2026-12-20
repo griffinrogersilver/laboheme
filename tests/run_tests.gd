@@ -134,6 +134,7 @@ func _ready() -> void:
 	test_deeper_1()
 	test_deeper_2()
 	test_deeper_3()
+	test_deeper_4()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2853,3 +2854,20 @@ func test_deeper_3() -> void:
 			rate = float(t["interest"])
 	check(is_equal_approx(rate, 0.02), "Manet's loan slows the Argenteuil debts")
 	check(Data.plots["monet"]["steps"].any(func(st): return st["id"] == "boat"), "Monet paints from his studio boat")
+
+
+## Day 162: deeper first stories (Lautrec, Cézanne, Satie).
+func test_deeper_4() -> void:
+	var LT = load("res://scripts/systems/life_threads.gd")
+	Game.new_game("lautrec", {})
+	Game.ui_lock = 0
+	Game.set_flag("lautrec:truth")
+	var needs_letter := true
+	for t in LT.threads():
+		if t.get("kind", "") == "allowance":
+			needs_letter = bool(t["needs_letter"])
+	check(not needs_letter, "tell your mother the truth and the money comes without letters")
+	var last: Dictionary = Data.plots["lautrec"]["steps"][-1]
+	check(last["id"] == "moulin" and String(last["outro"]).contains("Malromé"), "Lautrec's story ends with what came next")
+	var sat: Array = Data.plots["satie"]["steps"].map(func(st): return st["id"])
+	check(sat.find("latour") == sat.find("gymnopedies") - 1, "the poem comes just before the Gymnopédies")
