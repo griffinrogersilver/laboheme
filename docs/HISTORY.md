@@ -237,6 +237,30 @@ Auberge du Clou and Debussy, Valadon (1893), Arcueil (1898), *Parade* (1917), hi
 1 July 1925 (looked up 19 December 2026: EBSCO; Larousse; Clef Notes, Illinois Public Media).
 When he started at the Chat Noir (late 1887 or 1888) differs between sources; the game doesn't say.
 
+## Street detail, Montparnasse and Les Halles (days 122–123)
+
+Captions on street furniture, era by era (looked up 19 December 2026):
+- Wallace fountains: the first installed in August 1872, boulevard de la Villette (paris.fr;
+  Wallace Collection). Guimard's Métro entrances, 1900–1913 (Wikipedia). Faivre's "On les
+  aura!", the 2nd National Defence Loan, 1916 (Library of Congress). The Citroën lights on the
+  Eiffel Tower, 4 July 1925 to 1934 (toureiffel.paris; Stellantis/Citroën press, 2025). Work on
+  the tower began in January 1887; artists' protest in *Le Temps*, February 1887.
+- Montparnasse: Le Dôme 1898, La Rotonde 1911, Le Select 1923, La Coupole 20 December 1927 with
+  its basement dance hall from December 1928, the Closerie des Lilas 1847 (Wikipedia; Christie's;
+  Sortir à Paris). The Jockey, November 1923 at 146 boulevard du Montparnasse, moved across the
+  boulevard in 1932 (Reid Hall, Columbia University). Rodin's *Balzac* at the carrefour Vavin,
+  July 1939 (Larousse; the Met). Foujita came in 1913; Calder in 1926.
+- Les Halles: Baltard's pavilions finished between the 1850s and 1874; the market moved to Rungis
+  in March 1969; demolition began in 1971 (Larousse; Wikipedia; Paris Zigzag). The forts des
+  Halles and their wide hats; onion soup at dawn. Zola thought of *Le Ventre de Paris* (1873)
+  while walking through Les Halles with Paul Alexis in 1872 (Vizetelly's introduction).
+- Dropped rather than guessed: when the tin cups were taken off the Wallace fountains; when
+  Au Pied de Cochon opened; a Guimard entrance at Vavin in particular.
+- Liberties: each quarter is compressed onto one screen (the Closerie sits closer to Vavin
+  than it is; the Coupole faces the Select across the boulevard, as in life, but every façade
+  faces the viewer); Saint-Eustache is drawn small; Hélène, Bastien, Mère Josette, Émile and
+  Lisette are invented.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:

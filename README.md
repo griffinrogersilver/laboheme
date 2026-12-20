@@ -15,7 +15,13 @@ once you befriend him. The game also has its own non-historical main plot, **The
 **Coming in v3.2 (on `main`):** take the train from the Seine to **Argenteuil**, Monet's village of
 poppy fields and regattas (1872, 1874), or to **Giverny**, his water-lily garden (1925, 1929), or take the omnibus up to **Montmartre**'s
 windmills and dance halls (1874, 1887), or to **Auvers-sur-Oise**, where Cézanne paints beside
-Pissarro (1872, 1874).
+Pissarro (1872, 1874). Take the Métro to **Montparnasse** — the Dôme, the Rotonde, the Select, La
+Coupole, the Jockey (1925, 1929, 1947) — or walk up to **Les Halles**, Baltard's market, in every
+era until its pavilions come down in 1971. The streets change with the era too: Wallace
+fountains, kiosks, Guimard's Métro, Chéret's posters, a torn 1916 war-loan poster in 1925, the
+Eiffel Tower rising in 1887 and spelling CITROËN in lights in the 1920s — stand beside one to
+read what it is. New lives: Toulouse-Lautrec, Suzanne Valadon and Erik Satie (1887), Josephine
+Baker (1925).
 
 **New in v3.1:** two more eras — Montparnasse 1929 and Saint-Germain-des-Prés 1947 — and four
 more lives: **Picasso, Dalí, Simone de Beauvoir and Jean-Paul Sartre**. Since then, **Toulouse-Lautrec**, **Erik Satie**
