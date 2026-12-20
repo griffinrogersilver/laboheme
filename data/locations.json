@@ -1142,5 +1142,177 @@
   "description": "The horse omnibus back down to the boulevards.",
   "buys": {},
   "actions": []
+ },
+ {
+  "id": "gachet_house",
+  "name": "Dr Gachet's house",
+  "description": "A tall house on the slope with terraced gardens, bought by the doctor in 1872. In the attic, a printing press.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "gachet_etch",
+    "label": "Make an etching on Dr Gachet's press",
+    "minutes": 120,
+    "needs": {
+     "inspiration": 8,
+     "energy": -6
+    },
+    "xp": {
+     "painting": 10
+    }
+   },
+   {
+    "id": "gachet_consult",
+    "label": "Ask the doctor about your nerves",
+    "minutes": 30,
+    "cost": 1,
+    "needs": {
+     "health": 8,
+     "social": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "cezanne_lodging",
+  "name": "Cézanne's lodging",
+  "description": "A house on rue Rémy where Cézanne lives with Hortense and their baby son Paul.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "cezanne_apples",
+    "label": "Look at Cézanne's still lifes drying by the window",
+    "minutes": 30,
+    "needs": {
+     "inspiration": 10
+    },
+    "xp": {
+     "painting": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "hanged_man",
+  "name": "The Hanged Man's House",
+  "outdoor": true,
+  "description": "A cottage at a bend in the lane, wedged between banks and roofs. Cézanne paints it in 1873.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "paint_lane",
+    "label": "Paint the lane beside Cézanne",
+    "minutes": 150,
+    "needs": {
+     "energy": -10,
+     "inspiration": 12
+    },
+    "xp": {
+     "painting": 14
+    },
+    "weather": "dry",
+    "hint": "Cézanne works slowly, a patch at a time; Pissarro has taught him to lighten his palette."
+   }
+  ]
+ },
+ {
+  "id": "daubigny_studio",
+  "name": "Daubigny's house and studio",
+  "description": "The old landscape painter's house, its walls painted by his family and friends.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "daubigny_visit",
+    "label": "Call on Daubigny",
+    "minutes": 45,
+    "needs": {
+     "social": 10,
+     "inspiration": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "wheat_fields",
+  "name": "The wheat fields",
+  "outdoor": true,
+  "description": "The plateau above the village: wheat to the horizon, crows over it.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "wheat_walk",
+    "label": "Walk across the plateau",
+    "minutes": 45,
+    "needs": {
+     "inspiration": 12,
+     "energy": -4
+    },
+    "weather": "dry"
+   },
+   {
+    "id": "wheat_paint",
+    "label": "Paint the fields beside Pissarro",
+    "minutes": 120,
+    "needs": {
+     "energy": -8,
+     "inspiration": 12
+    },
+    "xp": {
+     "painting": 12
+    },
+    "weather": "dry"
+   }
+  ]
+ },
+ {
+  "id": "auvers_church",
+  "name": "The church of Auvers",
+  "outdoor": true,
+  "description": "A grey stone church on its rise above the village.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "church_sit",
+    "label": "Sit in the cool of the church",
+    "minutes": 30,
+    "needs": {
+     "energy": 4,
+     "inspiration": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "oise_bank",
+  "name": "The bank of the Oise",
+  "outdoor": true,
+  "description": "The towpath by the river, where Daubigny's studio-boat, the Botin, is moored.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "oise_paint",
+    "label": "Paint the river from the bank",
+    "minutes": 120,
+    "needs": {
+     "energy": -8,
+     "inspiration": 12
+    },
+    "xp": {
+     "painting": 10
+    },
+    "weather": "dry"
+   },
+   {
+    "id": "botin_ride",
+    "label": "Go out on the Botin with Daubigny",
+    "minutes": 90,
+    "needs": {
+     "social": 10,
+     "inspiration": 14,
+     "energy": -4
+    },
+    "weather": "dry"
+   }
+  ]
  }
 ]

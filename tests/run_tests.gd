@@ -98,6 +98,7 @@ func _ready() -> void:
 	test_scene_travel()
 	test_giverny()
 	test_montmartre()
+	test_auvers()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2033,5 +2034,30 @@ func test_montmartre() -> void:
 	check(not who.has("lautrec") and who.has("fernande"), "in 1874 the painters haven't arrived yet")
 	w.queue_free()
 	Game.era_id = "1887"
+	Game.scene_id = "seine"
+	Game.ui_lock = 0
+
+
+## v3.2: Auvers-sur-Oise in Cézanne's years (1872, 1874).
+func test_auvers() -> void:
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	Game.new_game("rimbaud", {})
+	Game.ui_lock = 0
+	var auvers: Array = ST.actions_at("station").filter(func(a): return a["to"] == "auvers")
+	check(auvers.size() == 1 and String(auvers[0]["label"]).contains("Gare du Nord"), "in 1872 a train from the Gare du Nord goes to Auvers")
+	Game.era_id = "1887"
+	check(ST.actions_at("station").filter(func(a): return a["to"] == "auvers").is_empty(), "no Auvers in 1887: Cézanne had long gone")
+	Game.era_id = "1872"
+	var World = load("res://scripts/world/world.gd")
+	var w = World.new()
+	add_child(w)
+	w.load_scene("auvers")
+	var who: Array = w.people_here().map(func(n): return n["id"])
+	for id in ["cezanne", "gachet", "daubigny", "pissarro"]:
+		check(who.has(id), "%s is at Auvers" % id)
+	check(w.want_for(Data.npcs["cezanne"], 10) == "hanged_man", "Cézanne paints at the Hanged Man's House by day")
+	w.load_scene("seine")
+	check(not w.people_here().map(func(n): return n["id"]).has("cezanne"), "Cézanne stays in Auvers")
+	w.queue_free()
 	Game.scene_id = "seine"
 	Game.ui_lock = 0
