@@ -523,7 +523,16 @@
    "x": 34,
    "y": 21,
    "solid": true,
-   "note": "A kiosk for the night workers: the first editions arrive while the market is still at work."
+   "note": "A kiosk for the night workers: the first editions arrive while the market is still at work.",
+   "glow": [
+    [
+     1.0,
+     1.0,
+     "#ffd890",
+     48,
+     0.5
+    ]
+   ]
   },
   {
    "kind": "poster_wall",

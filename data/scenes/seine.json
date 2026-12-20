@@ -420,7 +420,16 @@
     "1929": "A newspaper kiosk: Le Petit Parisien, L'Intransigeant, Paris-Soir. In October, news of the crash in New York.",
     "1947": "A newspaper kiosk: Le Monde, Combat, France-Soir — papers born in the Resistance or just after it — and L'Humanité.",
     "1971": "A newspaper kiosk: Le Monde, France-Soir, Le Figaro, Le Canard enchaîné."
-   }
+   },
+   "glow": [
+    [
+     1.0,
+     1.0,
+     "#ffd890",
+     48,
+     0.5
+    ]
+   ]
   },
   {
    "kind": "vespasienne",
@@ -445,7 +454,23 @@
     "1929": "A Guimard Métro entrance. Below, a ticket in first or second class, and the stale warm wind of the tunnels.",
     "1947": "A Guimard Métro entrance. Through the Occupation, with no petrol, the Métro carried nearly everyone.",
     "1971": "A Guimard Métro entrance. Art Nouveau is out of fashion; few people look twice at the ironwork."
-   }
+   },
+   "glow": [
+    [
+     0.15,
+     0.1,
+     "#ff9a50",
+     40,
+     0.8
+    ],
+    [
+     1.85,
+     0.1,
+     "#ff9a50",
+     40,
+     0.8
+    ]
+   ]
   },
   {
    "kind": "fiacre",
@@ -556,7 +581,23 @@
    "notes": {
     "1925": "Since 4 July 1925 the Eiffel Tower spells CITROËN at night, in a quarter of a million light bulbs.",
     "1929": "The Eiffel Tower still spells CITROËN in lights every night, as it has since 1925."
-   }
+   },
+   "glow": [
+    [
+     1.5,
+     2.2,
+     "#ffe070",
+     72,
+     1.0
+    ],
+    [
+     1.5,
+     3.3,
+     "#ffe070",
+     72,
+     1.0
+    ]
+   ]
   },
   {
    "kind": "eiffel",

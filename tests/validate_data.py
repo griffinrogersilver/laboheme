@@ -424,6 +424,11 @@ for sid in _manifest.get("scenes", []):
         for n in [pr.get("note", "")] + list(pr.get("notes", {}).values()):
             if len(n) > 170:
                 errors.append(f"{where}: prop {pr.get('kind')} caption over 170 characters: {n[:40]}")
+    # Day 127: night glows are [dx, dy, "#colour", size, strength].
+    for pr in sc.get("props", []):
+        for g in pr.get("glow", []):
+            if len(g) != 5 or not str(g[2]).startswith("#") or not (0 < float(g[3]) <= 256) or not (0 < float(g[4]) <= 2):
+                errors.append(f"{where}: bad glow on {pr.get('kind')}: {g}")
     # Day 125: a caption is only useful if you can stand beside it.
     def _open_tile(x, y):
         if not (0 <= y < len(rows) and 0 <= x < len(rows[0])):

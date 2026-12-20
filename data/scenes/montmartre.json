@@ -239,7 +239,16 @@
    "notes": {
     "1874": "A kiosk: Le Figaro, Le Temps, Le Petit Journal. One paper mocks the painters showing at Nadar's.",
     "1887": "A kiosk: Le Figaro, Le Matin, Gil Blas — and the Chat Noir's own weekly paper."
-   }
+   },
+   "glow": [
+    [
+     1.0,
+     1.0,
+     "#ffd890",
+     48,
+     0.5
+    ]
+   ]
   }
  ],
  "garlands": [

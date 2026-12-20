@@ -30,6 +30,11 @@ func setup(scene: RefCounted) -> void:
 	for p in scene.props:
 		if p["kind"] == "terrace":
 			_add(Vector2((int(p["x"]) + 1.5) * T, int(p["y"]) * T + 8), TERRACE)
+		# Day 127: props that light up at night, in the eras they're there:
+		# "glow": [[dx, dy, colour, size, strength], ...] with dx, dy in tiles from the prop's corner.
+		if p.has("glow") and scene.prop_in_era(p, Game.era_id):
+			for g in p["glow"]:
+				_add(Vector2((int(p["x"]) + float(g[0])) * T, (int(p["y"]) + float(g[1])) * T), [Color(String(g[2])), float(g[3]), float(g[4])])
 
 
 func count() -> int:
