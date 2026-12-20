@@ -1,5 +1,7 @@
 # Plan: a proper Montmartre map for 1925
 
+**Done on day 170** (`scene/montmartre-1925`): `maps_by_era` in scene files, the 1925 Butte with avenue Junot and the finished Sacré-Cœur, validator checks per era, tests and a smoke screenshot. Kept as a record.
+
 Owner's request (day 159): a real 1920s map of the Butte instead of reusing the 1880s one.
 Deferred on day 169 because it needs an engine change that couldn't be finished and tested
 before the end of that work block. Today 1925 reuses the 1880s map with era names, blurbs and

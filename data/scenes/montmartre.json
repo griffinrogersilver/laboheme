@@ -1,7 +1,7 @@
 {
  "id": "montmartre",
  "name": "Montmartre",
- "note": "The Butte: windmills, the Moulin de la Galette, the cabaret on rue des Saules, the maquis gardens; in 1887 the Sacré-Cœur going up.",
+ "note": "The Butte: windmills, the Moulin de la Galette, the cabaret on rue des Saules, the maquis gardens; in 1887 the Sacré-Cœur going up; by 1925 avenue Junot and its villas where the maquis was, and the basilica finished.",
  "map": [
   "gg.gggggggggg..rrrrrrrrrrgggggggggggkkkkkkkkkkkk",
   "gg.gggggggggg..rrrrrrrrrrg.gggggggggkkkkkkkkkkkk",
@@ -259,6 +259,25 @@
     "1925"
    ],
    "note": "Posters for the Salon d'Automne and the Indépendants, and a bill for the Lapin Agile, where the painters still drink on rue des Saules."
+  },
+  {
+   "kind": "sacre_coeur",
+   "x": 37,
+   "y": 0,
+   "eras": [
+    "1925"
+   ],
+   "solid": true,
+   "note": "The Sacré-Cœur, finished at last and consecrated in 1919, after the war delayed it. Its white stone whitens with every rain."
+  },
+  {
+   "kind": "house_number",
+   "x": 13,
+   "y": 21,
+   "eras": [
+    "1925"
+   ],
+   "note": "12 rue Cortot. Valadon, Utrillo and Utter live and paint here, round a garden at the back."
   }
  ],
  "garlands": [
@@ -364,6 +383,151 @@
     "label": "Métro up to Montmartre",
     "back_label": "Take the Métro back down to the Seine"
    }
+  }
+ },
+ "maps_by_era": {
+  "1925": {
+   "map": [
+    "gg.gggggggggg..rrrrrrrrrrgggggggggggkkkkkkkkkkkk",
+    "gg.gggggggggg..rrrrrrrrrrg.gggggggggkkkkkkkkkkkk",
+    "gg.gggggggggg..##########g.gggggggggkkkkkkkkkkkk",
+    "gg.gmMmgggmmm..##########g.gggggggggkkkkkkkkkkkk",
+    "gg.gggggggggg..#####G####g.gggggggggkkkkkkkkkkkk",
+    "gg.gggggggggg..dxxxddxxxdddgggggggggkkkkkkkkkkkk",
+    "gg.gggggggggg..ddddddddddddggggggggggggggSgggggg",
+    "................................................",
+    "................................................",
+    "rrrrrrgrrrrrgrrrrrrgggrrrrrrggggrrrrrrvvvvgggggg",
+    "rrrrrrgrrrrrgrrrrrrgggrrrrrrggggrrrrrrvvvvgggggg",
+    "######g#####g######ggg######gggg######vvvvgggggg",
+    "######g#####g######ggg######gggg######vvvvgggggg",
+    "######g#####g######ggg###V##gggg###L##vvvvgggggg",
+    "................................................",
+    "................................................",
+    "rrrrrr.rrrrrrrrrrr.rrr..rrrrrr.rrrrrrrrrrr.rrrrr",
+    "rrrrrr.rrrrrrrrrrr.rrr..rrrrrr.rrrrrrrrrrr.rrrrr",
+    "######.###########.###..######.###########.#####",
+    "######.###########.###..######.###########.#####",
+    "######.###########.###..######.###########.#####",
+    "................................................",
+    "vvvvvv.vvvvvKvvvvv.vvv.Ovvvvvv.vvvvvtvvvvv.vvvvv",
+    "vvtvvv.vvvvvvvvvvv.vvv..vvvvvv.vvvvvvvvvvv.vvvvv"
+   ],
+   "buildings": [
+    {
+     "x": 15,
+     "y": 0,
+     "w": 10,
+     "h": 5,
+     "style": "timber",
+     "shop": "bal",
+     "door": 5,
+     "seed": 31
+    },
+    {
+     "x": 0,
+     "y": 9,
+     "w": 6,
+     "h": 5,
+     "style": "plaster",
+     "shop": "",
+     "seed": 32
+    },
+    {
+     "x": 7,
+     "y": 9,
+     "w": 5,
+     "h": 5,
+     "style": "timber",
+     "shop": "",
+     "seed": 33
+    },
+    {
+     "x": 13,
+     "y": 9,
+     "w": 6,
+     "h": 5,
+     "style": "plaster",
+     "shop": "",
+     "seed": 34
+    },
+    {
+     "x": 22,
+     "y": 9,
+     "w": 6,
+     "h": 5,
+     "style": "atelier",
+     "shop": "",
+     "door": 3,
+     "seed": 35
+    },
+    {
+     "x": 32,
+     "y": 9,
+     "w": 6,
+     "h": 5,
+     "style": "plaster",
+     "shop": "",
+     "door": 3,
+     "wall": "#d8a8a8",
+     "seed": 36
+    },
+    {
+     "x": 0,
+     "y": 16,
+     "w": 6,
+     "h": 5,
+     "style": "plaster",
+     "shop": "",
+     "seed": 41
+    },
+    {
+     "x": 7,
+     "y": 16,
+     "w": 11,
+     "h": 5,
+     "style": "atelier",
+     "shop": "",
+     "seed": 42
+    },
+    {
+     "x": 19,
+     "y": 16,
+     "w": 3,
+     "h": 5,
+     "style": "plaster",
+     "shop": "",
+     "seed": 43
+    },
+    {
+     "x": 24,
+     "y": 16,
+     "w": 6,
+     "h": 5,
+     "style": "plaster",
+     "shop": "",
+     "wall": "#e8e0d0",
+     "seed": 44
+    },
+    {
+     "x": 31,
+     "y": 16,
+     "w": 11,
+     "h": 5,
+     "style": "atelier",
+     "shop": "",
+     "seed": 45
+    },
+    {
+     "x": 43,
+     "y": 16,
+     "w": 5,
+     "h": 5,
+     "style": "plaster",
+     "shop": "",
+     "seed": 46
+    }
+   ]
   }
  }
 }

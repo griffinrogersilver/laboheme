@@ -139,6 +139,7 @@ func _ready() -> void:
 	test_deeper_6()
 	test_deeper_7()
 	test_kerlan()
+	test_montmartre_1925_map()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2933,3 +2934,26 @@ func test_kerlan() -> void:
 		if t.get("npc", "") == "yann":
 			drift = int(t["drift"])
 	check(drift == 3, "singing in English for the big label strains things with Yann")
+
+
+## Day 170: Montmartre has its own layout in 1925; other eras keep the old one.
+func test_montmartre_1925_map() -> void:
+	var SceneMap = load("res://scripts/world/scene_map.gd")
+	Game.era_id = "1887"
+	var old = SceneMap.load_scene("montmartre")
+	check(old.char_at(Vector2i(0, 16)) == "v", "in 1887 the maquis gardens run down the slope")
+	Game.era_id = "1925"
+	var m = SceneMap.load_scene("montmartre")
+	check(m.char_at(Vector2i(0, 16)) == "r" and m.char_at(Vector2i(10, 21)) == ".", "in 1925 villas and avenue Junot stand where the maquis was")
+	check(m.spots().values().has("maquis") or m.spots().has("maquis") or m.rows[22].contains("K"), "rue Cortot's garden is still there to walk into")
+	check(m.width() == old.width() and m.height() == old.height(), "same size, so everyone still finds their way")
+	check(m.props.any(func(p): return p.get("kind", "") == "sacre_coeur" and SceneMap.prop_in_era(p, "1925")), "the Sacré-Cœur stands finished in 1925")
+	var World = load("res://scripts/world/world.gd")
+	var w = World.new()
+	add_child(w)
+	Game.era_id = "1887"
+	w.load_scene("montmartre")
+	Game.era_id = "1925"
+	w._on_era_changed("1925")
+	check(w.scene.char_at(Vector2i(0, 16)) == "r", "changing era redraws the Butte")
+	w.queue_free()

@@ -176,3 +176,10 @@ Tests never touch a player's files: they redirect `SaveLoad.prefix` and `Lives.p
   `"intro_if"` / `"outro_if"` / `"objective_if"` on a step (`Plots.text`), `"lines_if"` on an NPC
   (`Game.talk_to`), and `"when"` on a life thread (`LifeThreads._after_choices`). The validator
   rejects flags that name no real choice.
+
+### Recipe: a quarter that looks different in one era (day 170)
+
+Add `"maps_by_era": {"<era>": {"map": [...], "buildings": [...]}}` to the scene file. The map must
+be the same size and keep every door character, so residents, actions and travel still work.
+`SceneMap.load_scene` applies it for `Game.era_id`; the world reloads the map when the era changes.
+The validator checks each era's layout as a scene of its own.
