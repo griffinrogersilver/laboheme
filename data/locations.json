@@ -2010,5 +2010,299 @@
   "actions": [],
   "outdoor": true,
   "map_label": false
+ },
+ {
+  "id": "stage",
+  "name": "The stage",
+  "description": "Boards, lights, and a house full of people waiting for you.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "stage_perform",
+    "label": "Perform under the lights",
+    "minutes": 120,
+    "needs": {
+     "energy": -16,
+     "social": 14,
+     "inspiration": -6
+    },
+    "xp": {
+     "music": 16
+    },
+    "career_xp": 14,
+    "earn": {
+     "base": 16,
+     "per_level": 1.2,
+     "skill": "music"
+    },
+    "earn_label": "for a night on stage"
+   },
+   {
+    "id": "stage_soundcheck",
+    "label": "Try the new song on the empty stage",
+    "minutes": 60,
+    "needs": {
+     "inspiration": 8,
+     "energy": -4
+    },
+    "xp": {
+     "music": 8
+    }
+   }
+  ],
+  "era_names": {
+   "1872": "The café-concert stage",
+   "1874": "The café-concert stage",
+   "1887": "The cabaret stage",
+   "1925": "The music-hall stage",
+   "1929": "The music-hall stage",
+   "1947": "The club stage",
+   "1971": "The club stage"
+  },
+  "life_names": {
+   "satie": "Le Chat Noir's stage",
+   "satie:1925": "The Théâtre des Champs-Élysées",
+   "baker": {
+    "": "The Théâtre des Champs-Élysées",
+    "baker:folies": "The Folies Bergère"
+   },
+   "kiki": "The stage at the Jockey",
+   "kerlan": {
+    "": "The Contrescarpe cellar",
+    "kerlan:hootenanny": "The American Center stage",
+    "kerlan:label": "Bobino's stage"
+   },
+   "morrison": "The Rock'n'Roll Circus"
+  }
+ },
+ {
+  "id": "wings",
+  "name": "The wings",
+  "description": "Dark, crowded, smelling of greasepaint and dust. Everyone who matters stands here sooner or later.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "wings_gossip",
+    "label": "Trade gossip in the wings",
+    "minutes": 45,
+    "needs": {
+     "social": 14
+    },
+    "xp": {
+     "charm": 6
+    }
+   },
+   {
+    "id": "wings_watch",
+    "label": "Watch another act from the wings",
+    "minutes": 60,
+    "needs": {
+     "inspiration": 12
+    },
+    "xp": {
+     "music": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "dressing_room",
+  "name": "The dressing room",
+  "description": "A mirror ringed with bulbs, a chair, flowers from someone you don't remember.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "dressing_rest",
+    "label": "Rest before the show",
+    "minutes": 90,
+    "needs": {
+     "energy": 18
+    }
+   },
+   {
+    "id": "dressing_costume",
+    "label": "Work on a costume",
+    "minutes": 90,
+    "needs": {
+     "inspiration": 6,
+     "energy": -4
+    },
+    "xp": {
+     "charm": 8
+    },
+    "rep": 1
+   }
+  ]
+ },
+ {
+  "id": "rehearsal_room",
+  "name": "The rehearsal room",
+  "description": "An upright piano, a mirror, and a floor scuffed by years of dancers.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "rehearse_song",
+    "label": "Write a new song at the piano",
+    "minutes": 120,
+    "needs": {
+     "inspiration": -12,
+     "energy": -8
+    },
+    "produce": {
+     "type": "song",
+     "skill": "music",
+     "base_value": 22
+    },
+    "xp": {
+     "music": 14
+    }
+   },
+   {
+    "id": "rehearse_routine",
+    "label": "Rehearse your routine",
+    "minutes": 90,
+    "needs": {
+     "energy": -12
+    },
+    "xp": {
+     "music": 10
+    },
+    "career_xp": 8
+   }
+  ]
+ },
+ {
+  "id": "stage_door",
+  "name": "The stage door",
+  "description": "A doorman, a bulb over the door, and a few admirers waiting in the rain.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
+ },
+ {
+  "id": "press_room",
+  "name": "The press room",
+  "description": "Iron presses thumping in rows; the floor shakes with them.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "press_watch",
+    "label": "Watch your pages come off the press",
+    "minutes": 60,
+    "needs": {
+     "inspiration": 14,
+     "social": 4
+    },
+    "rep": 1
+   },
+   {
+    "id": "press_job",
+    "label": "Take a night's work feeding the press",
+    "minutes": 240,
+    "needs": {
+     "energy": -20
+    },
+    "earn": {
+     "base": 12,
+     "per_level": 0.2,
+     "skill": "prose"
+    },
+    "earn_label": "for a night at the press"
+   }
+  ]
+ },
+ {
+  "id": "composing_room",
+  "name": "The composing room",
+  "description": "Type cases, compositors' sticks, and men who read backwards faster than you read forwards.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "compose_correct",
+    "label": "Correct proofs with the compositors",
+    "minutes": 90,
+    "needs": {
+     "inspiration": -6,
+     "energy": -6
+    },
+    "xp": {
+     "prose": 12,
+     "poetry": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "editor_office",
+  "name": "The editor's office",
+  "description": "Manuscripts stacked to the ceiling, and an editor who has read too many of them.",
+  "buys": {
+   "poem": 1.1,
+   "manuscript": 1.15,
+   "story": 1.1
+  },
+  "actions": [
+   {
+    "id": "editor_pitch",
+    "label": "Pitch your next book to the editor",
+    "minutes": 60,
+    "needs": {
+     "social": 8,
+     "energy": -4
+    },
+    "xp": {
+     "charm": 8,
+     "prose": 4
+    },
+    "career_xp": 10
+   }
+  ],
+  "era_names": {
+   "1872": "Lemerre's office",
+   "1874": "Lemerre's office",
+   "1887": "Vanier's back office",
+   "1925": "A small press office",
+   "1929": "A small press office",
+   "1947": "Gallimard's offices",
+   "1971": "A publisher's office"
+  },
+  "life_names": {
+   "verlaine": "Alphonse Lemerre's office, passage Choiseul",
+   "rimbaud": "Alphonse Lemerre's office, passage Choiseul",
+   "hemingway": "Three Mountains Press, quai d'Anjou",
+   "beauvoir": "Gallimard",
+   "sartre": "Gallimard"
+  }
+ },
+ {
+  "id": "proof_room",
+  "name": "The proof room",
+  "description": "Long tables, green lamps, and galleys hanging from wires like washing.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "proof_read",
+    "label": "Read your galleys under the lamp",
+    "minutes": 120,
+    "needs": {
+     "inspiration": 8,
+     "energy": -6
+    },
+    "xp": {
+     "prose": 10,
+     "poetry": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "printworks_door",
+  "name": "The works' door",
+  "description": "A side street and the smell of ink.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
  }
 ]
