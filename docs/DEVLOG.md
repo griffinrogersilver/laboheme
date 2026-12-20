@@ -794,3 +794,13 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 - The owner's direction: depth, not more artists (docs/LIFE_DEPTH.md).
 
 **Verified:** 4713/4713 engine tests in CI (headless Godot 4.8); data validator clean.
+## Checkpoint 38 — Day 152 (later chapters, lasting choices)
+
+**Built**
+- Days 149–151: later chapters for Cézanne (1874), Monet (1925), Valadon (1925), Colette and Picasso (1947), Renoir and Verlaine (1887), Beauvoir and Sartre (1971); Montmartre in 1925; life threads by era; NPC homes and lines by era.
+- Day 152: lasting choices (dialogue, chapter openings, life threads); docs/QUESTIONS.md.
+
+**Decisions**
+- Questions go to docs/QUESTIONS.md with the default taken (owner's instruction).
+
+**Verified:** 4869/4869 engine tests in CI (headless Godot 4.8); data validator clean.
