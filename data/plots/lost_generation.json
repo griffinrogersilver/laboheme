@@ -1,0 +1,188 @@
+{
+ "id": "lost_generation",
+ "title": "Left Bank",
+ "character": "any",
+ "exclude_characters": [],
+ "ending_title": "Left Bank",
+ "summary": "Guest story, 1925: a young American arrives at Shakespeare and Company with a letter of introduction and a suitcase of blank notebooks. Show her the Left Bank.",
+ "steps": [
+  {
+   "id": "letter",
+   "title": "A letter of introduction",
+   "intro": "Sylvia Beach's bookshop is where every American in Paris turns up sooner or later, usually with a letter for someone.",
+   "objective": "In 1925 Paris, find the young American at Shakespeare and Company and talk to her.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:ruth",
+     "delta": 1,
+     "label": "Talk to the American"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 10
+    }
+   },
+   "outro": "Her name is Ruth Ames. She has six months' money and wants to write. She asks you to show her where it's done.",
+   "dialogue": {
+    "ruth": "You're the one they said knows the cafés? Good. My father thinks I'm studying French. I am — in a manner of speaking."
+   }
+  },
+  {
+   "id": "vavin",
+   "title": "The carrefour Vavin",
+   "intro": "\"Everyone says the Dôme,\" says Ruth. \"Is it really where everyone goes?\"",
+   "objective": "Take Ruth to Montparnasse and point out the regulars at Le Dôme.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:lg_dome",
+     "delta": 1,
+     "label": "An evening at the Dôme"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "She fills four pages of a notebook before the coffee goes cold.",
+   "actions": [
+    {
+     "id": "lg_dome",
+     "label": "Point out the famous faces to Ruth",
+     "location": "dome",
+     "minutes": 90,
+     "once": true,
+     "requires": {
+      "eras": [
+       "1925"
+      ]
+     },
+     "needs": {
+      "social": 14,
+      "energy": -4
+     },
+     "story": {
+      "title": "Le Dôme",
+      "body": "Painters at one table, poets at the next, a Swede, two Japanese, a table of Americans arguing about money. Ruth writes it all down. \"Nobody at home would believe this,\" she says."
+     },
+     "cost": 1
+    }
+   ]
+  },
+  {
+   "id": "room",
+   "title": "A room to write in",
+   "intro": "\"You can't write in a café all day,\" Ruth says. \"Can you?\" Up by the Contrescarpe there's a cheap hotel with rooms under the roof.",
+   "objective": "Help Ruth take a room at the hotel on rue Descartes.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:lg_room",
+     "delta": 1,
+     "label": "A top-floor room"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "prose": 10
+    }
+   },
+   "outro": "A bed, a table, a fireplace that smokes, and the whole of the Left Bank out of the window.",
+   "actions": [
+    {
+     "id": "lg_room",
+     "label": "Help Ruth rent a room under the roof",
+     "location": "hotel_descartes",
+     "minutes": 60,
+     "once": true,
+     "requires": {
+      "eras": [
+       "1925"
+      ]
+     },
+     "needs": {
+      "social": 8
+     },
+     "story": {
+      "title": "Rue Descartes",
+      "body": "The landlady says a poet died in this hotel thirty years ago, and a young American wrote upstairs only the other year. Ruth takes the room on the spot."
+     },
+     "cost": 1
+    }
+   ]
+  },
+  {
+   "id": "bal",
+   "title": "The bal musette",
+   "intro": "Saturday night under no. 74 rue du Cardinal-Lemoine: an accordion, a zinc bar, sawdust on the floor.",
+   "objective": "Dance at the bal musette.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:bal_dance",
+     "delta": 1,
+     "label": "A dance at the bal musette"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 10
+    }
+   },
+   "outro": "Ruth dances with a plumber, a taxi driver and a sergeant. She says it's research."
+  },
+  {
+   "id": "dawn",
+   "title": "Onion soup at dawn",
+   "intro": "\"I'm not going to bed,\" says Ruth. \"Where does Paris go at four in the morning?\"",
+   "objective": "Have onion soup at dawn in Les Halles.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:soupe_bowl",
+     "delta": 1,
+     "label": "Onion soup at Les Halles"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 15
+    }
+   },
+   "outro": "Porters in wide hats, carts of cabbages, the sky going grey over Saint-Eustache. Ruth is very quiet, and very happy."
+  },
+  {
+   "id": "pages",
+   "title": "Pages",
+   "intro": "A week later Ruth knocks on your door with a sheaf of pages, the ink hardly dry.",
+   "objective": "Make something of your own, then find Ruth and trade work.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "create_any",
+     "delta": 1,
+     "label": "Create a work"
+    },
+    {
+     "type": "counter",
+     "key": "talk:ruth",
+     "delta": 1,
+     "label": "Trade work with Ruth"
+    }
+   ],
+   "rewards": {
+    "rep": 3,
+    "xp": {
+     "prose": 10
+    }
+   },
+   "outro": "Her story is about a girl who comes to Paris and finds out she was never going to go home.",
+   "dialogue": {
+    "ruth": "Read it, and be honest. Then I'll be honest about yours. That's the deal in this town, isn't it?"
+   }
+  }
+ ]
+}

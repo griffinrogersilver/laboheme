@@ -46,7 +46,15 @@ def check_action(a, where):
     if "id" not in a or "label" not in a:
         errors.append(f"{where}: action missing id/label: {a}")
     locs = [a["location"]] if "location" in a else a.get("locations", [])
+    _all_locs = {l["id"]: l for l in (load("locations.json") or [])}
     for l in locs:
+        # Day 126: story actions may happen anywhere you can go, in the eras the place existed.
+        if where.startswith("plot ") and l in _all_locs:
+            _open = _all_locs[l].get("eras")
+            for e in a.get("requires", {}).get("eras", []):
+                if _open and e not in _open:
+                    errors.append(f"{where}/{a.get('id')}: {l} didn't exist in {e}")
+            continue
         if l not in LOC_SLOTS:
             errors.append(f"{where}/{a.get('id')}: unknown location {l}")
     if a.get("special", "") not in SPECIALS:
