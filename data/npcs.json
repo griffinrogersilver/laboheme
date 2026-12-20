@@ -2314,5 +2314,32 @@
    "area": "Latin Quarter",
    "exit": "south"
   }
+ },
+ {
+  "id": "odile",
+  "name": "Odile Marchal",
+  "role": "Young photographer",
+  "eras": [
+   "1947"
+  ],
+  "haunt": "cafe",
+  "historical": false,
+  "look": {
+   "skin": "#f0d0b0",
+   "hair": "#2a1a10",
+   "coat": "#6a4a3a"
+  },
+  "lines": [
+   "Twelve exposures a roll. You learn to wait for the right one.",
+   "During the Occupation you didn't point a camera at anything. Now I want to point it at everything.",
+   "Film is still hard to find. My uncle knows a man who knows a man.",
+   "A photograph is a way of saying: this happened, and I was there."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "A maid's room on rue de Buci",
+   "area": "Saint-Germain",
+   "exit": "south"
+  }
  }
 ]

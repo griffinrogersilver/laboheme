@@ -109,6 +109,7 @@ func _ready() -> void:
 	test_village_detail()
 	test_left_bank_story()
 	test_prop_glow()
+	test_contact_sheets()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2290,3 +2291,21 @@ func test_prop_glow() -> void:
 	lights.setup(m)
 	check(lights.count() == old + 2, "the Citroën lights are gone by 1947; the Métro lamps remain")
 	lights.queue_free()
+
+
+## Day 129: the 1947 guest story Contact Sheets crosses Les Halles, the Latin Quarter and Montparnasse.
+func test_contact_sheets() -> void:
+	Game.new_game("beauvoir", {})
+	Game.ui_lock = 0
+	check(Plots.current_step("contact_sheets").get("id", "") == "flore", "anyone can start Contact Sheets")
+	Game.talk_to("odile")
+	Game.ui_lock = 0
+	var found := false
+	for a in Careers.actions_at("halles_market"):
+		if a["id"] == "cs_halles":
+			found = true
+			check(Careers.action_blocker(a) == "", "the dawn shoot is open in 1947")
+			Game.do_action(a)
+	Game.ui_lock = 0
+	check(found, "Odile's dawn shoot is offered at Les Halles")
+	check(Plots.current_step("contact_sheets").get("id", "") == "contrescarpe", "then the students on the Contrescarpe")
