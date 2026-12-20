@@ -13,6 +13,17 @@
    }
   },
   {
+   "id": "mon_1874b",
+   "date": "Summer 1874",
+   "year": 1874,
+   "title": "Argenteuil",
+   "text": "Manet comes to stay near your house at Argenteuil and paints you working in your floating studio-boat, and your family in the garden. Renoir sets up his easel beside him and paints Camille and Jean too.",
+   "after": {
+    "plot": "monet",
+    "step": "impressionists"
+   }
+  },
+  {
    "id": "mon_1879",
    "date": "5 September 1879",
    "year": 1879,

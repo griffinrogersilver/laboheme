@@ -160,6 +160,16 @@ people. Facts checked against these, with the less certain ones looked up on 19 
 Where a source was unsure (Gréco's and Éluard's 1947/1929 addresses, Buñuel's room), the game
 gives the quarter only.
 
+## History during play (day 107)
+
+Cards that arrive mid-story or on a given day of an era: Fantin-Latour's *Un coin de table*
+(Rimbaud), Manet and Renoir at Argenteuil (Monet), the Hiroshige copies (Van Gogh), Pamplona
+(Hemingway), *L.A. Woman* (Morrison); and for everyone in an era, the German occupation until
+1873, the new Opéra, the Opéra-Comique fire (25 May 1887, 84 dead) and General Boulanger at the
+Gare de Lyon, *La Revue nègre*, the 1947 strikes, and the Beaubourg competition (Piano and
+Rogers chosen in July 1971; Centre Pompidou). The fire and Beaubourg were looked up on
+19 December 2026; the rest are standard facts.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:

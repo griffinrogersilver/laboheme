@@ -2,6 +2,17 @@
  "id": "hemingway",
  "cards": [
   {
+   "id": "hem_1925",
+   "date": "July 1925",
+   "year": 1925,
+   "title": "Pamplona",
+   "text": "You go to the bull-fights at the fiesta of San Fermín with Hadley, Lady Duff Twysden, Harold Loeb and others. The quarrels of that week become the plot of your first novel, written in the weeks that follow.",
+   "after": {
+    "plot": "hemingway",
+    "step": "dingo"
+   }
+  },
+  {
    "id": "hem_1926",
    "date": "October 1926",
    "year": 1926,
