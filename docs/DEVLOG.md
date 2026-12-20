@@ -813,3 +813,10 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 
 **Verified:** engine tests all passing in CI (headless Godot 4.8); data validator clean.
 **Note:** the Windows bridge is not connected this session; GitHub holds everything.
+## Checkpoint 40 — Day 160 (owner's interview; v3.2.0 published; deeper stories begin)
+
+**Built**
+- Day 157: choices inside later chapters (Monet 1925, Valadon 1925). Day 158: report 154–158.
+- Day 159: owner's answers recorded (docs/QUESTIONS.md); v3.2.0 published as release/v3.2.0; deeper first stories batch 1 (Verlaine, Renoir, Colette); .uid files back from the target machine.
+
+**Verified:** 4889/4889 in CI and in the Godot editor on the target machine; smoke run clean (38 screens).
