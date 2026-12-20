@@ -1,0 +1,14 @@
+# Questions for the owner
+
+Questions saved instead of asked (owner's instruction, day 152: "be more autonomous … save
+questions"). Each has the default I've gone ahead with; nothing waits on an answer.
+
+| # | Day | Question | What I did meanwhile |
+|---|---|---|---|
+| 1 | 152 | **Publish a release?** v3.1.0 and v3.2.0 are both ready on `main`. Publishing is your call. | Nothing published. To publish: `git push origin main:release/v3.2.0` (includes everything in v3.1). |
+| 2 | 152 | **Later chapters: one more era per life, or more?** Each life now has at most one later chapter (Monet 1925, Cézanne 1874, Renoir and Verlaine 1887, Valadon 1925, Colette and Picasso 1947, Beauvoir and Sartre 1971). Some could have a third (e.g. Picasso 1971 would be wrong, he left Paris; Colette 1947 is her last). | Stopped at one per life; none of the others has a documented Paris life in another of the game's eras without a stretch. |
+| 3 | 152 | **Lives with no later chapter** (Rimbaud, Van Gogh, Lautrec, Satie, Stein, Hemingway, Fitzgerald, Dalí, Kiki, Baker, Morrison) either died before the next era or left Paris. Should they get a deeper first story instead (more steps, more choices)? | Next work: more choices with lasting effects inside those first stories. |
+| 4 | 152 | **Bob Dylan post-game career** from the v3 brief stays out: CLAUDE.md says living people stay out. Want a fictional 1960s folk singer instead? | Left out; no substitute built. |
+| 5 | 152 | **Paloma Picasso and Sylvie Le Bon de Beauvoir** are alive, so they don't appear (Paloma's 1949 birth is mentioned only as "a daughter"). OK? | Kept out. |
+| 6 | 152 | **Montmartre in 1925** reuses the maquis corner of the map as 12 rue Cortot. A dedicated 1925 map of the Butte (avenue Junot, the Lapin Agile, the vineyard planted 1933 is too late) would be more accurate. Worth a pass? | Reused the existing map with era names, descriptions and props. |
+| 7 | 152 | **Windows editor** has been closed since day 141. When you next open Godot, a smoke run is queued and the `.uid` files for three new scripts will be generated; I'll bring them back into the repo. | CI (headless Godot 4.8) runs every test on every push meanwhile. |

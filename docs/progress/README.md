@@ -36,6 +36,7 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 134–138](days-134-138.md) | 134-138 | A guest story for every era: The Iron Tower, After the Fire, Biguine, The Hanging | 4 |
 | [Days 139–143](days-139-143.md) | 139-143 | Montparnasse in 1971; v3.2 notes; the Marais; flâneur memoirs | 4 |
 | [Days 144–148](days-144-148.md) | 144-148 | Kiki, Renoir; life threads — the turn towards depth | 4 |
+| [Days 149–153](days-149-153.md) | 149-153 | Later chapters for ten lives; choices that last | 5 |
 
 ## Long-lived branches
 
@@ -61,3 +62,4 @@ Each report covers five planned development days: what was done, the decisions m
 | `release/v2.3.0` | the 2.3 release |
 | `release/v2.4.0` | the 2.4 release |
 | `backups` | git bundles of every checkpoint (these include the tags) |
+
