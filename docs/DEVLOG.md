@@ -804,3 +804,12 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 - Questions go to docs/QUESTIONS.md with the default taken (owner's instruction).
 
 **Verified:** 4869/4869 engine tests in CI (headless Godot 4.8); data validator clean.
+## Checkpoint 39 — Day 156 (choices remembered across the stories)
+
+**Built**
+- Day 153: Rimbaud (walk out with Verlaine, or send him home to Mathilde) and Kiki (how it ends with Man Ray) get choices with lasting effects; Van Gogh remembers Lautrec's Brussels choice.
+- Day 154: Satie, Baker and Stein's later steps follow earlier choices.
+- Day 155: Van Gogh, Hemingway, Fitzgerald, Dalí and Picasso likewise.
+
+**Verified:** engine tests all passing in CI (headless Godot 4.8); data validator clean.
+**Note:** the Windows bridge is not connected this session; GitHub holds everything.
