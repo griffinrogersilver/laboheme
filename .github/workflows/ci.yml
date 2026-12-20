@@ -5,6 +5,8 @@
 #
 # On a release (push a release/vX.Y.Z branch, as this project already does, or a vX.Y.Z tag):
 # also export both Windows presets and attach the zips to a GitHub release.
+# To test the builds without publishing: Actions tab > CI > Run workflow. The zips appear
+# under Artifacts on the run page; no release is created and nothing goes to itch.io.
 #
 # Optional itch.io upload (Settings > Secrets and variables > Actions):
 #   Secret    BUTLER_API_KEY   from https://itch.io/user/settings/api-keys
@@ -72,7 +74,8 @@ jobs:
 
   release:
     needs: test
-    if: startsWith(github.ref, 'refs/heads/release/v') || startsWith(github.ref, 'refs/tags/v')
+    # Runs on releases, and on a manual run from the Actions tab (build only, nothing published).
+    if: startsWith(github.ref, 'refs/heads/release/v') || startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     env:
       BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
@@ -83,6 +86,7 @@ jobs:
         id: ver
         run: |
           REF="${GITHUB_REF_NAME#release/}"
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then REF="dev-${GITHUB_SHA::7}"; fi
           echo "tag=${REF}" >> "$GITHUB_OUTPUT"
           echo "num=${REF#v}" >> "$GITHUB_OUTPUT"
 
@@ -122,8 +126,14 @@ jobs:
           (cd windows-x86_64 && zip -qr "../BohemianParis-${{ steps.ver.outputs.tag }}-windows-x86_64.zip" .)
           (cd windows-arm64  && zip -qr "../BohemianParis-${{ steps.ver.outputs.tag }}-windows-arm64.zip" .)
 
+      - name: Keep the builds (downloadable from the run page)
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-builds
+          path: export/*.zip
+
       - name: Push to itch.io
-        if: env.BUTLER_API_KEY != '' && vars.ITCH_USER != ''
+        if: github.event_name != 'workflow_dispatch' && env.BUTLER_API_KEY != '' && vars.ITCH_USER != ''
         run: |
           set -e
           wget -q https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default -O /tmp/butler.zip
@@ -133,6 +143,7 @@ jobs:
           /tmp/butler/butler push export/windows-arm64  "$T:windows-arm64" --userversion "${{ steps.ver.outputs.num }}"
 
       - name: Create GitHub release
+        if: github.event_name != 'workflow_dispatch'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.ver.outputs.tag }}
