@@ -395,6 +395,12 @@ for _cid, _ts in (load("life_threads.json") or {}).items():
         for _w in _t.get("when", []):
             _check_choice_flag(f"life_threads {_cid}", _w.get("flag", ""))
 
+# Day 167: a step with a choice says so in its objective.
+for _pid, _p in plots.items():
+    for _s in _p.get("steps", []):
+        if _s.get("choices") and not any(w in _s.get("objective", "").lower() for w in ("decide", "choose", "choice")):
+            errors.append(f"plot {_pid}/{_s['id']}: a step with a choice should say 'decide' in its objective")
+
 # Day 149: a later chapter follows a story of the same life.
 for _pid, _p in plots.items():
     if _p.get("after"):

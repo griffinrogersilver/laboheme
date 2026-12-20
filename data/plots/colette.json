@@ -122,7 +122,7 @@
    "id": "maurice",
    "title": "A pearl merchant",
    "intro": "At a friend's house you meet a quiet, clever man sixteen years younger than you, who deals in pearls and reads everything.",
-   "objective": "Get to know Maurice Goudeket.",
+   "objective": "Get to know Maurice Goudeket, and decide how fast to let him in.",
    "conditions": [
     {
      "type": "counter",
