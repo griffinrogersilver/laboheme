@@ -772,3 +772,14 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 - Day 139: Montparnasse in 1971, with the Tour Montparnasse going up.
 
 **Verified:** 4521/4521 tests in Godot 4.8 on the target machine; smoke test clean; CI green.
+## Checkpoint 36 — Day 144 (the Marais, flâneur memoirs)
+
+**Built**
+- Day 141: the Marais in every era.
+- Day 142: flâneur memoirs for reading the streets and walking every quarter.
+- Day 143: progress report days 139–143; the v3.2.0 notes brought up to date.
+
+**Decisions**
+- With the editor closed on the target machine, engine tests ran in CI before each merge.
+
+**Verified:** 4628/4628 engine tests in CI (headless Godot 4.8); data validator clean.
