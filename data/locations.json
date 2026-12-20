@@ -1118,6 +1118,13 @@
     "needs": {
      "inspiration": 10,
      "energy": -2
+    },
+    "requires": {
+     "eras": [
+      "1872",
+      "1874",
+      "1887"
+     ]
     }
    },
    {
@@ -1131,7 +1138,14 @@
     "xp": {
      "painting": 10
     },
-    "weather": "dry"
+    "weather": "dry",
+    "requires": {
+     "eras": [
+      "1872",
+      "1874",
+      "1887"
+     ]
+    }
    }
   ]
  },

@@ -414,6 +414,16 @@ café can play it.
   Fine Arts Museums of San Francisco, "Late Monet"); cataract operation 1923, death 5 December
   1926, Orangerie opened May 1927 (Musée de l'Orangerie).
 
+## Day 150: later chapters (2)
+
+- Valadon at 12 rue Cortot 1912–1926 and *La Chambre bleue* (1923) (Centre Pompidou; Musée de
+  Montmartre catalogue "à l'atelier de la rue Cortot, 1912-1926").
+- Colette: Académie Goncourt May 1945, president 1949, arthritis, Goudeket and the Œuvres
+  complètes 1948–1950, state funeral 1954 (Encyclopædia Universalis; Encyclopedia.com).
+- Picasso: Gilot at Grands-Augustins from May 1946, Claude born May 1947, Madoura at Vallauris
+  1946–47 (Musée national Picasso-Paris; Centre Pompidou).
+- Montmartre in 1925: Sacré-Cœur consecrated 1919; Métro under the Butte (line A, 1910–1912).
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.

@@ -2353,7 +2353,8 @@
   "name": "Maurice Goudeket",
   "role": "Pearl dealer and reader",
   "eras": [
-   "1925"
+   "1925",
+   "1947"
   ],
   "haunt": "park",
   "historical": true,
@@ -2623,6 +2624,85 @@
   "home": {
    "address": "23 rue La Boétie",
    "area": "Eighth arrondissement",
+   "exit": "north"
+  }
+ },
+ {
+  "id": "utrillo",
+  "name": "Maurice Utrillo",
+  "role": "Valadon's son, painter of Montmartre streets",
+  "eras": [
+   "1925"
+  ],
+  "haunt": "studio",
+  "historical": true,
+  "look": {
+   "skin": "#e8cdb8",
+   "hair": "#3a2a1a",
+   "coat": "#3a3a32"
+  },
+  "lines": [
+   "I paint the streets from postcards now. They sell better than the streets.",
+   "Maman locks the door. I paint what I can see from the window.",
+   "The white walls. Everyone wants my white walls."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "12 rue Cortot",
+   "area": "Montmartre",
+   "exit": "north"
+  }
+ },
+ {
+  "id": "utter",
+  "name": "André Utter",
+  "role": "Painter, Valadon's husband, who sells the family's pictures",
+  "eras": [
+   "1925"
+  ],
+  "haunt": "studio",
+  "historical": true,
+  "look": {
+   "skin": "#ecd2bc",
+   "hair": "#2a1a10",
+   "coat": "#4a3a2a"
+  },
+  "lines": [
+   "Bernheim-Jeune wants six more Utrillos by the spring.",
+   "Your mother paints better than all of us, Maurice. Don't tell her I said so.",
+   "Money comes in the front door and goes out the back."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "12 rue Cortot",
+   "area": "Montmartre",
+   "exit": "north"
+  }
+ },
+ {
+  "id": "francoise",
+  "name": "Françoise Gilot",
+  "role": "A young painter, living with Picasso at the rue des Grands-Augustins",
+  "eras": [
+   "1947"
+  ],
+  "haunt": "studio",
+  "historical": true,
+  "look": {
+   "skin": "#f0d8c8",
+   "hair": "#3a2418",
+   "coat": "#5a6a7a",
+   "dress": true
+  },
+  "lines": [
+   "I'm a painter too, you know. Not only a model.",
+   "He wants a child. I want to paint. We'll see who gets their way.",
+   "In the summer we'll go south, to the sea."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "7 rue des Grands-Augustins",
+   "area": "Sixth arrondissement",
    "exit": "north"
   }
  }
