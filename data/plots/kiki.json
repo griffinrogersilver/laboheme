@@ -54,6 +54,11 @@
      "key": "talk:man_ray",
      "delta": 1,
      "label": "Talk to Man Ray"
+    },
+    {
+     "type": "flag",
+     "flag": "chose:kiki:man_ray",
+     "label": "Make your choice"
     }
    ],
    "rewards": {
@@ -64,7 +69,30 @@
    "outro": "Eight years, hundreds of photographs. It's over. You keep the friends, and the name.",
    "dialogue": {
     "man_ray": "You'll be fine, Kiki. You were always the one everybody came to see. Even in my pictures."
-   }
+   },
+   "choices": [
+    {
+     "id": "scene",
+     "label": "Have it out with him, loudly, at the Jockey",
+     "text": "Glasses fly. Montparnasse talks about nothing else for a week. (Kiki and Man Ray parted in 1929; accounts of how differ.)",
+     "rewards": {
+      "rep": 1,
+      "needs": {
+       "social": -6
+      }
+     }
+    },
+    {
+     "id": "grace",
+     "label": "Let him go, and keep the friendship",
+     "text": "You kiss him on both cheeks and go and sing. (Kiki and Man Ray parted in 1929; accounts of how differ.)",
+     "rewards": {
+      "needs": {
+       "inspiration": 6
+      }
+     }
+    }
+   ]
   },
   {
    "id": "paint",

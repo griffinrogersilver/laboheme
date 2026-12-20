@@ -25,7 +25,15 @@
     "title": "Back to Mathilde",
     "text": "Verlaine has gone back to Mathilde and the baby, for a while. Paris is dull without him, and you let everyone know it.",
     "inspiration": 6
-   }
+   },
+   "when": [
+    {
+     "flag": "rimbaud:mathilde",
+     "set": {
+      "drift": 4
+     }
+    }
+   ]
   }
  ],
  "verlaine": [
@@ -545,7 +553,21 @@
    "drift_after": 3,
    "drift": 2,
    "muse_at": 60,
-   "muse": 4
+   "muse": 4,
+   "when": [
+    {
+     "flag": "kiki:grace",
+     "set": {
+      "drift": 1
+     }
+    },
+    {
+     "flag": "kiki:scene",
+     "set": {
+      "drift": 4
+     }
+    }
+   ]
   },
   {
    "kind": "debt",

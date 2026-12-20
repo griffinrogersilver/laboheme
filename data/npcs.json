@@ -141,7 +141,23 @@
    "address": "His in-laws' house, 14 rue Nicolet",
    "area": "Montmartre",
    "exit": "north"
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "rimbaud:go",
+    "lines": [
+     "Brussels, London, anywhere. I'll write to Mathilde from the road.",
+     "We'll be free, Arthur. Free as the vowels."
+    ]
+   },
+   {
+    "flag": "rimbaud:mathilde",
+    "lines": [
+     "You sent me home. I hate you for it, and you were right.",
+     "Mathilde cries. The baby cries. I think of you."
+    ]
+   }
+  ]
  },
  {
   "id": "mathilde",
@@ -168,7 +184,23 @@
    "address": "Her parents' house, 14 rue Nicolet",
    "area": "Montmartre",
    "exit": "north"
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "rimbaud:mathilde",
+    "lines": [
+     "Paul came home. I don't know what you said to him, but thank you.",
+     "He's gentler this week. It won't last."
+    ]
+   },
+   {
+    "flag": "rimbaud:go",
+    "lines": [
+     "Get out of my house. You've taken everything.",
+     "Paul went out for medicine and never came back."
+    ]
+   }
+  ]
  },
  {
   "id": "banville",
@@ -499,7 +531,29 @@
    "address": "Theo's flat, 54 rue Lepic",
    "area": "Montmartre",
    "exit": "north"
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "lautrec:send",
+    "lines": [
+     "Brussels liked your pictures? Good. They'll like them here next.",
+     "You should send to Les XX every year, Henri."
+    ],
+    "eras": [
+     "1887"
+    ]
+   },
+   {
+    "flag": "lautrec:stay",
+    "lines": [
+     "You kept everything for Paris? Paris doesn't deserve it.",
+     "Send to Brussels next year. They look properly there."
+    ],
+    "eras": [
+     "1887"
+    ]
+   }
+  ]
  },
  {
   "id": "theo",
@@ -1671,7 +1725,23 @@
    "address": "31 bis rue Campagne-Première",
    "area": "Montparnasse",
    "exit": "south"
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "kiki:scene",
+    "lines": [
+     "You threw a glass at me in front of all Montparnasse. Fair enough.",
+     "Lee says you have a good arm."
+    ]
+   },
+   {
+    "flag": "kiki:grace",
+    "lines": [
+     "Come and sit for me sometime. As a friend.",
+     "You were always the best thing in the photographs, Kiki."
+    ]
+   }
+  ]
  },
  {
   "id": "kiki",
