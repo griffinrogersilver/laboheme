@@ -97,6 +97,7 @@ func _ready() -> void:
 	test_history_in_eras()
 	test_scene_travel()
 	test_giverny()
+	test_montmartre()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1988,5 +1989,49 @@ func test_giverny() -> void:
 	var spots: Dictionary = load("res://scripts/world/scene_map.gd").load_scene("giverny").spots()
 	for loc in ["giverny_house", "monet_atelier", "clos_normand", "lily_pond", "japanese_bridge", "hotel_baudy", "country_station"]:
 		check(spots.has(loc), "Giverny has %s" % loc)
+	Game.scene_id = "seine"
+	Game.ui_lock = 0
+
+
+## v3.2: Montmartre (1874, 1887), reached by omnibus.
+func test_montmartre() -> void:
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	Game.new_game("van_gogh", {})
+	Game.ui_lock = 0
+	var to: Array = ST.actions_at("station").map(func(a): return a["to"])
+	check(to.has("montmartre"), "in 1887 an omnibus goes up to Montmartre")
+	var bus: Dictionary = {}
+	for a in ST.actions_at("station"):
+		if a["to"] == "montmartre":
+			bus = a
+	check(String(bus["label"]).begins_with("Omnibus"), "it's an omnibus, not a train")
+	var got := []
+	var cb := func(sid, at): got.append(at)
+	Events.scene_changed.connect(cb)
+	ST.perform(bus)
+	check(got == ["omnibus"], "you get off at the omnibus stop")
+	var back: Array = ST.actions_at("omnibus")
+	check(back.size() == 1 and String(back[0]["label"]).contains("omnibus"), "and take the omnibus back down")
+	ST.perform(back[0])
+	Events.scene_changed.disconnect(cb)
+	check(got[1] == "station" and Game.scene_id == "seine", "back on the Seine at the station")
+	check(Data.location_name("lapin", "1874").contains("Assassins") and Data.location_name("lapin", "1887").contains("Gill"), "the cabaret changes its name after André Gill's sign")
+	var sc: Dictionary = Data.scenes["montmartre"]
+	var scaffold_eras: Array = []
+	for pr in sc["props"]:
+		if pr["kind"] == "scaffold":
+			scaffold_eras = pr.get("eras", [])
+	check(scaffold_eras == ["1887"], "the Sacré-Cœur scaffolding stands only after building began in 1875")
+	var World = load("res://scripts/world/world.gd")
+	var w = World.new()
+	add_child(w)
+	w.load_scene("montmartre")
+	var who: Array = w.people_here().map(func(n): return n["id"])
+	check(who.has("valadon") and who.has("lautrec") and not who.has("van_gogh"), "Valadon and Lautrec on the Butte; you don't meet yourself (%s)" % str(who))
+	Game.era_id = "1874"
+	who = w.people_here().map(func(n): return n["id"])
+	check(not who.has("lautrec") and who.has("fernande"), "in 1874 the painters haven't arrived yet")
+	w.queue_free()
+	Game.era_id = "1887"
 	Game.scene_id = "seine"
 	Game.ui_lock = 0

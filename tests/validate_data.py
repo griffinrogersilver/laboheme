@@ -65,7 +65,7 @@ def check_action(a, where):
 
 for e in eras.values():
     for k in e.get("location_names", {}):
-        if k not in LOC_SLOTS:
+        if k not in LOC_SLOTS and k not in {l["id"] for l in (load("locations.json") or [])}:
             errors.append(f"era {e['id']}: unknown location name key {k}")
 for l in locations.values():
     for a in l.get("actions", []):
@@ -375,8 +375,12 @@ for sid in _manifest.get("scenes", []):
             if e not in eras:
                 errors.append(f"{where}: resident {r.get('npc')} has unknown era {e}")
     if sid != "seine":
-        if "country_station" not in slots.values():
-            errors.append(f"{where}: a country scene needs a country_station to get back")
+        _ret = sc.get("reach", {}).get("return_at", "country_station")
+        if _ret not in slots.values():
+            errors.append(f"{where}: needs a {_ret} place to get back to Paris")
+        _from = sc.get("reach", {}).get("from", "station")
+        if _from not in (load("scenes/seine.json") or {}).get("slots", {}).values():
+            errors.append(f"{where}: you leave Paris from {_from}, which isn't on the Seine")
         for e in sc.get("reach", {}).get("eras", []):
             if e not in eras:
                 errors.append(f"{where}: reachable in unknown era {e}")

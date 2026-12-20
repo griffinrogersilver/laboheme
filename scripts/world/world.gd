@@ -96,8 +96,12 @@ func _draw() -> void:
 			var t: Array = scene.tile_at(x, y)
 			draw_texture(Pixel.tile(t[0], palette, t[1]), Vector2(x * T, y * T))
 	for b in scene.buildings:
+		if b.has("eras") and not b["eras"].has(Game.era_id):
+			continue
 		draw_texture(Facades.building(b, palette, _lit), Vector2(int(b["x"]) * T, int(b["y"]) * T))
 	for p in scene.props:
+		if p.has("eras") and not p["eras"].has(Game.era_id):
+			continue   # v3.2: e.g. the Sacré-Cœur's scaffolding only from 1875
 		draw_texture(Props.texture(p["kind"], palette, int(p.get("variant", 0))), Vector2(int(p["x"]) * T, int(p["y"]) * T))
 
 
