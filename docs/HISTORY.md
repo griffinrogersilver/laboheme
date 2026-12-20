@@ -341,6 +341,11 @@ for Cézanne, day 130); Louis Leroy's "L'Exposition des impressionnistes" in *Le
 in summer 1874 (above). "Some thirty painters" and the red walls are standard descriptions.
 Jules and his master are invented.
 
+## Montparnasse in 1971 (day 139)
+
+The Dôme, Rotonde, Select, Coupole, Closerie and Grande Chaumière were all still open in 1971;
+the Tour Montparnasse was built 1969–1973 (210 m). Émile and Lisette, invented, stay on.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:
