@@ -261,6 +261,21 @@ Captions on street furniture, era by era (looked up 19 December 2026):
   faces the viewer); Saint-Eustache is drawn small; Hélène, Bastien, Mère Josette, Émile and
   Lisette are invented.
 
+## The Latin Quarter (day 124)
+
+Looked up 19 December 2026: the Hemingways at 74 rue du Cardinal-Lemoine, January 1922 to
+August 1923, above a bal musette (Lonely Planet; Paris Insider's Guide, quoting the plaque);
+his writing room at 39 rue Descartes, the hotel where Verlaine died in January 1896
+(World in Paris; Sortir à Paris); Joyce at 71 (Lonely Planet; Fodor's). The Panthéon a
+mausoleum for good with Victor Hugo's funeral in 1885, followed by some two million people
+(Historical Marker Database; Apollo); before that it changed between church and temple with
+the regimes (Hérodote). After May 1968, rue des Écoles, rue Saint-Jacques and the boulevard
+Saint-Michel were asphalted (Time); Paris notes that such conversions stayed marginal
+(paris.fr), so the caption names only those streets.
+- Liberties: the bal musette is assumed still open in 1925 and 1929; Hemingway's Café des
+  Amateurs is given its name in the 1920s only; the Panthéon stands on the square, which in
+  life is a few streets up the hill.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:
