@@ -373,6 +373,11 @@ for _n in _npc_list:
         errors.append(f"npc {_n['id']}: id used twice")
     _seen_ids.add(_n["id"])
 
+# Day 135: a guest story's own era is a real one.
+for _pid, _p in plots.items():
+    if _p.get("era") and _p["era"] not in eras:
+        errors.append(f"plot {_pid}: unknown era {_p['era']}")
+
 # Day 131: the player's fact-and-fiction guide keeps up with the data.
 import subprocess as _sp
 _ff = _sp.run([sys.executable, os.path.join(ROOT, "..", "tools", "fact_fiction.py"), "--check"], capture_output=True, text=True)
