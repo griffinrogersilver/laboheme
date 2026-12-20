@@ -130,6 +130,7 @@ func _ready() -> void:
 	test_lasting_choices_2()
 	test_lasting_choices_3()
 	test_lasting_choices_4()
+	test_chapter_choices()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2779,3 +2780,21 @@ func test_lasting_choices_4() -> void:
 			step = st
 	Game.set_flag("van_gogh:stay")
 	check(Plots.text(step, "intro").begins_with("You kept your promise to Theo"), "staying with Theo changes how Paris ends")
+
+
+## Day 157: choices inside later chapters (Monet 1925, Valadon 1925).
+func test_chapter_choices() -> void:
+	var LT = load("res://scripts/systems/life_threads.gd")
+	Game.new_game("valadon", {})
+	Game.ui_lock = 0
+	Game.era_id = "1925"
+	Game.plot_state["valadon_1925"]["step"] = 2
+	check(Plots.current_step("valadon_1925").get("id", "") == "maurice", "at the Maurice step")
+	Plots.choose("valadon_1925", "maurice", "free")
+	Game.ui_lock = 0
+	var drift := -1
+	for t in LT.threads():
+		if t.get("npc", "") == "utrillo":
+			drift = int(t["drift"])
+	check(drift == 1, "leave the door open and Maurice stays closer")
+	check(Game.has_flag("valadon_1925:free"), "the choice is remembered")
