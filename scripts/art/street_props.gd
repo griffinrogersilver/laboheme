@@ -328,26 +328,36 @@ static func _war_memorial(img: Image, variant: int) -> void:
 static func _pavilion(img: Image, variant: int) -> void:
 	var w := img.get_width()
 	var h := img.get_height()
-	var iron := Color(0.22, 0.26, 0.26)
-	var glass := Color(0.55, 0.65, 0.68)
+	var iron := Color(0.22, 0.27, 0.27)
+	var glass := Color(0.58, 0.68, 0.72)
+	var wall := Color(0.70, 0.58, 0.46)
+	var gone := Color(0, 0, 0, 0)
 	if variant == 1:
-		glass = Color(0, 0, 0, 0)
-	_rect(img, 0, 22, w, 4, iron)                         # the lower roof
-	_rect(img, 2, 26, w - 4, h - 26, Color(0.62, 0.50, 0.40) if variant == 0 else Color(0, 0, 0, 0))
-	_rect(img, 16, 4, w - 32, 18, glass)                  # the lantern
+		glass = gone
+		wall = gone
+	_rect(img, 16, 2, w - 32, 3, iron)
+	_rect(img, 16, 5, w - 32, 14, glass)              # the raised lantern
 	for x in range(16, w - 16, 6):
-		_rect(img, x, 4, 1, 18, iron)
-	_rect(img, 14, 2, w - 28, 3, iron)
-	_rect(img, 0, 18, w, 2, iron)
-	_rect(img, 2, 20, w - 4, 2, glass.darkened(0.2) if variant == 0 else Color(0, 0, 0, 0))
-	for x in range(2, w - 2, 12):
-		_rect(img, x, 22, 2, h - 22, iron)                 # cast-iron columns
-	if variant == 0:
-		for x in range(8, w - 8, 12):
-			_rect(img, x, 32, 6, h - 32, Color(0.18, 0.14, 0.12))   # the arcades open to the street
-	else:
+		_rect(img, x, 5, 1, 14, iron)
+	_rect(img, 0, 19, w, 2, iron)
+	_rect(img, 2, 21, w - 4, 6, glass.darkened(0.15) if variant == 0 else gone)   # the low glass roof
+	for x in range(2, w - 2, 8):
+		_rect(img, x, 21, 1, 6, iron)
+	_rect(img, 0, 27, w, 3, iron)                       # the gutter
+	_rect(img, 2, 30, w - 4, h - 32, wall)              # brick base and glass louvres above it
+	for x in range(2, w - 2, 16):
+		_rect(img, x, 30, 2, h - 30, iron)               # cast-iron columns
+		if variant == 0:
+			_rect(img, x + 4, 32, 8, 10, glass.darkened(0.3))       # louvred windows
+			for k in 4:
+				_rect(img, x + 4, 33 + k * 2, 8, 1, iron)
+			_rect(img, x + 5, 48, 6, h - 50, Color(0.38, 0.28, 0.2))  # arched opening, lamplit
+			_rect(img, x + 6, 46, 4, 2, Color(0.38, 0.28, 0.2))
+	_rect(img, 0, 44, w, 2, iron)
+	_rect(img, 0, h - 2, w, 2, iron.darkened(0.3))
+	if variant == 1:
 		for k in 10:
-			_rect(img, 20 + k * 9, 26 + (k * 7) % 30, 6, 2, iron.lightened(0.2))   # fallen girders
+			_rect(img, 20 + k * 9, 32 + (k * 7) % 30, 6, 2, iron.lightened(0.2))   # fallen girders
 
 
 ## A barrow of vegetables.
