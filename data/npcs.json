@@ -1878,7 +1878,8 @@
   "home": {
    "address": "66 rue Rémy",
    "door": "cezanne_lodging"
-  }
+  },
+  "character": "cezanne"
  },
  {
   "id": "gachet",

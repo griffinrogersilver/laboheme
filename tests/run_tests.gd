@@ -110,6 +110,7 @@ func _ready() -> void:
 	test_left_bank_story()
 	test_prop_glow()
 	test_contact_sheets()
+	test_cezanne()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2309,3 +2310,25 @@ func test_contact_sheets() -> void:
 	Game.ui_lock = 0
 	check(found, "Odile's dawn shoot is offered at Les Halles")
 	check(Plots.current_step("contact_sheets").get("id", "") == "contrescarpe", "then the students on the Contrescarpe")
+
+
+## Day 130: Paul Cézanne (1872), out to Auvers beside Pissarro; you don't meet yourself there.
+func test_cezanne() -> void:
+	Game.new_game("cezanne", {})
+	Game.ui_lock = 0
+	check(Game.era_id == "1872" and Game.career_id == "painter", "Cézanne starts as a painter in 1872")
+	check(Plots.current_step("cezanne").get("id", "") == "letter", "his story opens with the letter to Aix")
+	Game.scene_id = "auvers"
+	var World = load("res://scripts/world/world.gd")
+	var w = World.new()
+	add_child(w)
+	w.load_scene("auvers")
+	var names: Array = w.people_here().map(func(d): return d["id"])
+	check(names.has("pissarro") and not names.has("cezanne"), "in Auvers you meet Pissarro, not yourself")
+	w.queue_free()
+	Game.scene_id = "seine"
+	var H = load("res://scripts/systems/history.gd")
+	Game.plot_state["cezanne"]["done"] = true
+	var ids: Array = H.due().map(func(c): return c["id"])
+	check(ids.has("cz_1874") and ids.has("cz_1906"), "the 1874 show and his death in Aix follow his story")
+	Game.ui_lock = 0
