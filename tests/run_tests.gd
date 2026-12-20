@@ -112,6 +112,7 @@ func _ready() -> void:
 	test_contact_sheets()
 	test_cezanne()
 	test_colette()
+	test_iron_tower()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2352,3 +2353,19 @@ func test_colette() -> void:
 	var ids: Array = H.due().map(func(c): return c["id"])
 	check(ids.has("co_1935") and ids.has("co_1954"), "marriage to Maurice and the Palais-Royal follow")
 	Game.ui_lock = 0
+
+
+## Day 134: the 1887 guest story The Iron Tower.
+func test_iron_tower() -> void:
+	Game.new_game("satie", {})
+	Game.ui_lock = 0
+	check(Plots.current_step("iron_tower").get("id", "") == "quay", "anyone can start The Iron Tower")
+	Game.talk_to("theo_barrault")
+	Game.ui_lock = 0
+	var found := false
+	for a in Careers.actions_at("cafe"):
+		if a["id"] == "it_protest":
+			found = true
+			Game.do_action(a)
+	Game.ui_lock = 0
+	check(found and Plots.current_step("iron_tower").get("id", "") == "galette", "the protest, then Sunday at the Moulin de la Galette")

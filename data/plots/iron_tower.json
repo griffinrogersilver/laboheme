@@ -1,0 +1,182 @@
+{
+ "id": "iron_tower",
+ "title": "The Iron Tower",
+ "character": "any",
+ "exclude_characters": [],
+ "ending_title": "Three Hundred Metres",
+ "summary": "Guest story, 1887: a young riveter from the Eiffel Tower site wants to see the Paris that hates his tower. Show him.",
+ "steps": [
+  {
+   "id": "quay",
+   "title": "Four iron stumps",
+   "intro": "Across the river, on the Champ de Mars, four great iron feet are rising out of the mud. A young man on the quay is watching them with his cap pushed back.",
+   "objective": "In 1887 Paris, find the young riveter on the quay and talk to him.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:theo_barrault",
+     "delta": 1,
+     "label": "Talk to the riveter"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 8
+    }
+   },
+   "outro": "His name is Théo Barrault. He heats and hammers rivets on Monsieur Eiffel's tower, and he's proud of every one.",
+   "dialogue": {
+    "theo_barrault": "See the north pier? I put rivets in that. Thousands of them. They say it'll be the tallest thing ever built. You'll come and look when it's done?"
+   }
+  },
+  {
+   "id": "protest",
+   "title": "The protest",
+   "intro": "\"Everybody important hates it,\" says Théo. \"The newspaper said so.\"",
+   "objective": "Read the artists' protest with Théo at the café.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:it_protest",
+     "delta": 1,
+     "label": "Read the protest"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 8
+    }
+   },
+   "outro": "Théo listens to every word, then laughs. \"They'll get used to it.\"",
+   "actions": [
+    {
+     "id": "it_protest",
+     "label": "Read the artists' protest aloud to Théo",
+     "location": "cafe",
+     "minutes": 40,
+     "once": true,
+     "requires": {
+      "eras": [
+       "1887"
+      ]
+     },
+     "needs": {
+      "social": 8
+     },
+     "story": {
+      "title": "Le Temps, February 1887",
+      "body": "Writers, painters, sculptors and architects sign their names against \"the useless and monstrous Eiffel Tower\". You read the list aloud — Garnier of the Opéra, Gounod, Maupassant, Dumas. Théo whistles. \"All that fuss over my rivets.\""
+     },
+     "cost": 1
+    }
+   ]
+  },
+  {
+   "id": "galette",
+   "title": "Sunday",
+   "intro": "On Sunday the site is silent. \"Take me somewhere they dance,\" says Théo.",
+   "objective": "Dance at the Moulin de la Galette in Montmartre.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:galette_dance",
+     "delta": 1,
+     "label": "A Sunday at the Moulin de la Galette"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 12
+    }
+   },
+   "outro": "From the top of the Butte you can see the four piers, tiny, far away across the city. Théo points them out to everyone."
+  },
+  {
+   "id": "halles",
+   "title": "After the night shift",
+   "intro": "Some nights the riveting goes on by lamplight. At dawn the men walk to Les Halles for soup.",
+   "objective": "Have onion soup at dawn in Les Halles.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:soupe_bowl",
+     "delta": 1,
+     "label": "Onion soup at Les Halles"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "hunger": 10,
+     "social": 8
+    }
+   },
+   "outro": "The porters ask Théo if he's afraid of heights. He says not yet."
+  },
+  {
+   "id": "pantheon",
+   "title": "From the hill",
+   "intro": "\"I want to see it from far off,\" says Théo, \"the way everyone will.\"",
+   "objective": "Take Théo up the Montagne Sainte-Geneviève to the Panthéon.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:it_pantheon",
+     "delta": 1,
+     "label": "From the Panthéon"
+    }
+   ],
+   "rewards": {
+    "rep": 2
+   },
+   "outro": "He measures the tower against the sky with his thumb. \"Three hundred metres,\" he says. \"You'll see.\"",
+   "actions": [
+    {
+     "id": "it_pantheon",
+     "label": "Look across Paris from the Panthéon with Théo",
+     "location": "pantheon",
+     "minutes": 60,
+     "once": true,
+     "requires": {
+      "eras": [
+       "1887"
+      ]
+     },
+     "needs": {
+      "inspiration": 14
+     },
+     "story": {
+      "title": "Montagne Sainte-Geneviève",
+      "body": "Victor Hugo has lain in the crypt below for two years. Up here the wind is cold, and across the roofs the tower is only a stump. Théo isn't looking at what's there; he's looking at what will be."
+     }
+    }
+   ]
+  },
+  {
+   "id": "drawing",
+   "title": "The tower on paper",
+   "intro": "Théo has been drawing the tower as it will be, on the back of a delivery note.",
+   "objective": "Make something of your own, then trade it with Théo.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "create_any",
+     "delta": 1,
+     "label": "Create a work"
+    },
+    {
+     "type": "counter",
+     "key": "talk:theo_barrault",
+     "delta": 1,
+     "label": "Trade with Théo"
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "In March 1889 the tower is finished, the tallest structure on Earth. Somewhere in it are Théo's rivets.",
+   "dialogue": {
+    "theo_barrault": "It's not art like yours. It's just how it'll look. Will you trade? I'll keep yours in my tool box."
+   }
+  }
+ ]
+}

@@ -32,7 +32,7 @@ These are the game's own rules. None of them happened.
 | **Your choices.** Some story moments let you choose differently from the real person. | The history itself never changes. Every such choice tells you what really happened (see section 4). |
 | **Time is compressed.** Each life's story takes weeks or months of game time. | Interpretation. Some lives gather moments from neighbouring years into one era (see section 3). |
 | **The cards after a story ends** arrive together, as "the years pass". | The events on them are facts. Only their arrival together is a convenience. |
-| **The guest stories *Left Bank* (1925), *Contact Sheets* (1947), *The Lost Hours* and the custom bohemian's life.** | Fiction. Their guides (Ruth Ames, Odile Marchal, Ondine) and plots are invented, set among real places and dated events. |
+| **The guest stories *The Iron Tower* (1887), *Left Bank* (1925), *Contact Sheets* (1947), *The Lost Hours* and the custom bohemian's life.** | Fiction. Their guides (Théo Barrault, Ruth Ames, Odile Marchal, Ondine) and plots are invented, set among real places and dated events. The artists' protest against the Eiffel Tower (*Le Temps*, February 1887) that Théo hears read aloud is real. |
 
 ---
 
@@ -231,6 +231,7 @@ and memoirs, but they are not quotations unless the game says so.
 | Old Firmin | Market porter | 1874, 1887 | Paris |
 | Ondine | Keeper of the Café des Heures Perdues | all | Paris |
 | Ruth Ames | Young American writer | 1925 | Paris |
+| Théo Barrault | Riveter on the Eiffel Tower | 1887 | Paris |
 | Émile | Waiter at Le Select | 1925, 1929, 1947 | Montparnasse |
 <!-- /GENERATED:invented -->
 
