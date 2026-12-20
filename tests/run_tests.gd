@@ -3026,3 +3026,14 @@ func test_life_places() -> void:
 	check(Data.location_name("stage", "1925") == "The Théâtre des Champs-Élysées", "Satie's 1925 stage is where Relâche opened")
 	Game.era_id = "1887"
 	check(Data.location_name("stage", "1887") == "Le Chat Noir's stage", "and in 1887 it's the Chat Noir")
+	# the academy for painters (and Valadon, who posed there), Drouot for patrons, dealers, Monet and Renoir
+	Game.new_game("van_gogh", {})
+	Game.ui_lock = 0
+	check(ST.reachable("academy") and not ST.reachable("salesroom"), "Van Gogh can walk to the academy, not to Drouot")
+	check(Data.location_name("critique_room", "1887") == "Cormon's Saturday critique", "and it's Cormon's studio")
+	Game.new_game("stein", {})
+	Game.ui_lock = 0
+	check(ST.reachable("salesroom") and not ST.reachable("academy"), "Stein goes to the auction rooms")
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	check(ST.reachable("salesroom") and ST.reachable("academy"), "Monet can go to both: he sold at Drouot in 1875")

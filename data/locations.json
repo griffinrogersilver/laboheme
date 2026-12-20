@@ -2304,5 +2304,208 @@
   "actions": [],
   "outdoor": true,
   "map_label": false
+ },
+ {
+  "id": "life_room",
+  "name": "The life room",
+  "description": "A model on a stand by the stove, twenty easels round her, and the smell of turpentine and wet wool.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "academy_life",
+    "label": "Draw from the model",
+    "minutes": 180,
+    "cost": 1,
+    "needs": {
+     "energy": -10,
+     "inspiration": -4
+    },
+    "xp": {
+     "painting": 16
+    },
+    "career_xp": 10
+   },
+   {
+    "id": "academy_pose",
+    "label": "Pose for the class",
+    "minutes": 180,
+    "needs": {
+     "energy": -12,
+     "social": 6
+    },
+    "earn": {
+     "base": 10,
+     "per_level": 0.2,
+     "skill": "charm"
+    },
+    "earn_label": "for a sitting",
+    "xp": {
+     "painting": 4
+    }
+   }
+  ],
+  "era_names": {
+   "1872": "The life room, Académie Suisse",
+   "1874": "The life room, Académie Suisse",
+   "1887": "Cormon's life room",
+   "1925": "The life room, Grande Chaumière",
+   "1929": "The life room, Grande Chaumière",
+   "1947": "The life room, Grande Chaumière",
+   "1971": "The life room"
+  },
+  "life_names": {
+   "valadon": "The model's stand",
+   "cezanne": "The life room, Académie Suisse"
+  }
+ },
+ {
+  "id": "cast_room",
+  "name": "The cast room",
+  "description": "Plaster gods and athletes, and students drawing them for the fiftieth time.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "academy_casts",
+    "label": "Draw from the plaster casts",
+    "minutes": 120,
+    "needs": {
+     "energy": -6,
+     "inspiration": -2
+    },
+    "xp": {
+     "painting": 12
+    }
+   }
+  ]
+ },
+ {
+  "id": "critique_room",
+  "name": "The critique",
+  "description": "Saturday morning: the master walks along the easels and says a word or two at each.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "academy_critique",
+    "label": "Put a canvas up for the master's critique",
+    "minutes": 60,
+    "needs": {
+     "social": 6,
+     "inspiration": 6
+    },
+    "xp": {
+     "painting": 10
+    },
+    "rep": 1,
+    "requires": {
+     "works": {
+      "painting": 1
+     }
+    }
+   }
+  ],
+  "era_names": {
+   "1887": "Cormon's Saturday critique"
+  },
+  "life_names": {
+   "van_gogh": "Cormon's Saturday critique",
+   "lautrec": "Cormon's Saturday critique"
+  }
+ },
+ {
+  "id": "academy_door",
+  "name": "The academy door",
+  "description": "A courtyard, a porter, and students smoking on the step.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
+ },
+ {
+  "id": "auction_floor",
+  "name": "The sale room",
+  "description": "Rows of chairs, an auctioneer with an ivory hammer, and dealers pretending not to bid.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "drouot_bid",
+    "label": "Bid on a canvas nobody wants",
+    "minutes": 90,
+    "cost": 20,
+    "special": "buy_cheap_art",
+    "xp": {
+     "commerce": 10
+    },
+    "career_xp": 12
+   },
+   {
+    "id": "drouot_watch",
+    "label": "Watch the sale and learn the prices",
+    "minutes": 90,
+    "needs": {
+     "inspiration": 4
+    },
+    "xp": {
+     "commerce": 10
+    }
+   }
+  ],
+  "life_names": {
+   "monet": "The sale room at Drouot",
+   "renoir": "The sale room at Drouot"
+  }
+ },
+ {
+  "id": "viewing_room",
+  "name": "The viewing",
+  "description": "Tomorrow's lots on the walls and tables, open to anyone who walks in.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "drouot_view",
+    "label": "Look over tomorrow's lots",
+    "minutes": 60,
+    "needs": {
+     "inspiration": 8
+    },
+    "xp": {
+     "commerce": 6,
+     "painting": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "valuers",
+  "name": "The valuers' office",
+  "description": "Experts with loupes who can price anything, and will, for a fee.",
+  "buys": {
+   "painting": 0.85
+  },
+  "actions": [
+   {
+    "id": "drouot_appraise",
+    "label": "Help the valuers with a probate",
+    "minutes": 120,
+    "earn": {
+     "base": 8,
+     "per_level": 1.2,
+     "skill": "commerce"
+    },
+    "earn_label": "for valuations",
+    "xp": {
+     "commerce": 10
+    },
+    "career_xp": 10
+   }
+  ]
+ },
+ {
+  "id": "drouot_door",
+  "name": "Rue Drouot",
+  "description": "The street, and porters in red-collared jackets carrying furniture out to the carts.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
  }
 ]
