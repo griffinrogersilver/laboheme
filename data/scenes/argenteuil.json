@@ -206,12 +206,20 @@
   {
    "kind": "bridge",
    "x": 30,
-   "y": 16
+   "y": 16,
+   "notes": {
+    "1872": "The road bridge, blown up by retreating French troops in 1870 and now being rebuilt. Monet paints it among the scaffolding.",
+    "1874": "The rebuilt road bridge. This year Monet paints it again and again, from the river and from the bank."
+   }
   },
   {
    "kind": "rail_bridge",
    "x": 42,
-   "y": 16
+   "y": 16,
+   "notes": {
+    "1872": "The railway bridge, also destroyed in the war, rising again on new piers. Its iron is forged at the works here in Argenteuil.",
+    "1874": "The new railway bridge. Monet paints the trains steaming across it, high over the river."
+   }
   },
   {
    "kind": "poplar",
@@ -242,6 +250,24 @@
    "kind": "poplar",
    "x": 46,
    "y": 12
+  },
+  {
+   "kind": "poster_wall",
+   "x": 22,
+   "y": 10,
+   "eras": [
+    "1872"
+   ],
+   "note": "Bills for the national loan of 1872: France is raising billions to pay Germany and end the occupation."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 22,
+   "y": 10,
+   "eras": [
+    "1874"
+   ],
+   "note": "Bills for the Argenteuil regattas and a Sunday ball at the inn."
   }
  ],
  "garlands": [

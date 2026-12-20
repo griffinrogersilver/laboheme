@@ -276,6 +276,18 @@ Saint-Michel were asphalted (Time); Paris notes that such conversions stayed mar
   Amateurs is given its name in the 1920s only; the Panthéon stands on the square, which in
   life is a few streets up the hill.
 
+## Street detail in Montmartre and the villages (day 125)
+
+Looked up 19 December 2026: Argenteuil's road and railway bridges were both blown up by
+retreating French troops in 1870–71 and were being rebuilt when Monet arrived; he painted the
+road bridge under repair in 1872 and the rebuilt bridges repeatedly in 1873–74, and the railway
+bridge's iron was forged locally (Christie's; Smarthistory; Musée d'Orsay). Monet's Water Lilies
+opened at the Orangerie on 17 May 1927, a few months after his death (Wikipedia; EBSCO).
+Montmartre's captions (the Commune beginning over the cannons on the Butte on 18 March 1871,
+the basilica voted in 1873 and begun in 1875, Le Chat Noir opened in 1881 per paris.fr) are
+common knowledge checked against those sources. Giverny's memorial stands for the near-universal
+village memorials of the 1920s, not a surveyed copy of Giverny's own.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:

@@ -323,7 +323,7 @@
   {
    "kind": "poster_wall",
    "x": 28,
-   "y": 14,
+   "y": 15,
    "variant": 2,
    "eras": [
     "1925"
@@ -333,7 +333,7 @@
   {
    "kind": "poster_wall",
    "x": 28,
-   "y": 14,
+   "y": 15,
    "variant": 3,
    "eras": [
     "1929"
@@ -343,7 +343,7 @@
   {
    "kind": "poster_wall",
    "x": 28,
-   "y": 14,
+   "y": 15,
    "variant": 4,
    "eras": [
     "1947"

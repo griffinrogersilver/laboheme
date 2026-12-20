@@ -166,12 +166,14 @@
   {
    "kind": "church",
    "x": 30,
-   "y": 0
+   "y": 0,
+   "note": "The church of Notre-Dame d'Auvers, high on its slope above the village street."
   },
   {
    "kind": "boat_studio",
    "x": 13,
-   "y": 20
+   "y": 20,
+   "note": "Daubigny's floating studio, the Botin: he paints the Oise from the middle of the river."
   },
   {
    "kind": "poplar",
@@ -192,6 +194,31 @@
    "kind": "poplar",
    "x": 1,
    "y": 15
+  },
+  {
+   "kind": "poster_wall",
+   "x": 2,
+   "y": 9,
+   "eras": [
+    "1872"
+   ],
+   "note": "Bills for the national loan of 1872 have reached even the villages along the Oise."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 2,
+   "y": 9,
+   "eras": [
+    "1874"
+   ],
+   "note": "Bills for the market at Pontoise and a sale of farm land."
+  },
+  {
+   "kind": "cart",
+   "x": 20,
+   "y": 13,
+   "solid": true,
+   "note": "A farm cart on its way down to the river road."
   }
  ],
  "garlands": [],

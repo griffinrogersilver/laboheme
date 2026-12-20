@@ -106,6 +106,7 @@ func _ready() -> void:
 	test_montparnasse()
 	test_les_halles()
 	test_latin_quarter()
+	test_village_detail()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2229,3 +2230,17 @@ func test_latin_quarter() -> void:
 	check(not w.note_near(Vector2(14 * 16 + 8, 6 * 16 + 8)).contains("Hemingway"), "nobody has heard of Hemingway in 1887")
 	w.queue_free()
 	Game.scene_id = "seine"
+
+
+## Day 125: Montmartre and the villages get their own era-by-era captions.
+func test_village_detail() -> void:
+	var SceneMap = load("res://scripts/world/scene_map.gd")
+	var ar = SceneMap.load_scene("argenteuil")
+	check(ar.note_near(Vector2i(31, 15), "1872").contains("being rebuilt"), "Argenteuil's road bridge under repair in 1872")
+	check(ar.note_near(Vector2i(31, 15), "1874").contains("again and again"), "and painted over and over in 1874")
+	var mm = SceneMap.load_scene("montmartre")
+	check(mm.note_near(Vector2i(39, 6), "1874").contains("Commune"), "Montmartre remembers 18 March 1871")
+	check(mm.note_near(Vector2i(8, 14), "1887").contains("Chat Noir"), "posters for Le Chat Noir in 1887")
+	var gv = SceneMap.load_scene("giverny")
+	check(gv.note_near(Vector2i(31, 3), "1929").contains("Orangerie"), "Giverny hears of the Orangerie in 1929")
+	check(gv.solid_prop_at(Vector2i(33, 7), "1925"), "the war memorial stands in the way")
