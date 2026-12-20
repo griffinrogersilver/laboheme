@@ -54,6 +54,7 @@ to GitHub from the build session.
 | `bohemian-paris-day-132.bundle` | checkpoint (day 132: Contact Sheets, Cézanne, the fact-and-fiction guide) |
 | `bohemian-paris-day-136.bundle` | checkpoint (day 136: Colette, The Iron Tower, After the Fire) |
 | `bohemian-paris-day-140.bundle` | checkpoint (day 140: Biguine, The Hanging, Montparnasse in 1971) |
+| `bohemian-paris-day-144.bundle` | checkpoint (day 144: the Marais, flâneur memoirs) |
 | `bohemian-paris-latest.bundle` | everything, including the GitHub upload and the 5-day progress reports |
 
 Restore:
