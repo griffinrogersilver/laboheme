@@ -95,7 +95,7 @@ for ch in characters.values():
         if s not in skills:
             errors.append(f"character {ch['id']}: unknown skill {s}")
 for n in npcs.values():
-    if n.get("haunt") not in LOC_SLOTS:
+    if n.get("haunt") not in LOC_SLOTS and not n.get("scene_only"):
         errors.append(f"npc {n['id']}: unknown haunt {n.get('haunt')}")
     for e in n.get("eras", []):
         if e != "all" and e not in eras:
@@ -365,6 +365,21 @@ for sid in _manifest.get("scenes", []):
     for ch in sc.get("solid_slots", []):
         if ch not in slots:
             errors.append(f"{where}: solid slot {ch!r} isn't a slot")
+    # v3.2: residents live at a place in this scene, in real eras; scene_only NPCs aren't in Paris.
+    for r in sc.get("residents", []):
+        if r.get("npc") not in npcs:
+            errors.append(f"{where}: resident {r.get('npc')} isn't an NPC")
+        if r.get("at") not in slots.values():
+            errors.append(f"{where}: resident {r.get('npc')} is at {r.get('at')}, not a place in this scene")
+        for e in r.get("eras", []):
+            if e not in eras:
+                errors.append(f"{where}: resident {r.get('npc')} has unknown era {e}")
+    if sid != "seine":
+        if "country_station" not in slots.values():
+            errors.append(f"{where}: a country scene needs a country_station to get back")
+        for e in sc.get("reach", {}).get("eras", []):
+            if e not in eras:
+                errors.append(f"{where}: reachable in unknown era {e}")
     # Day 92: props mustn't cut the street apart — every walkable tile and every door's step is reachable.
     def _walk(x, y):
         if not (0 <= y < len(rows) and 0 <= x < len(rows[0])):
@@ -477,8 +492,11 @@ for nid, n in npcs.items():
     h = n.get("home", {})
     if not h.get("address"):
         errors.append(f"npc {nid}: no home address")
-    if "door" in h and h["door"] not in _seine.get("slots", {}).values():
-        errors.append(f"npc {nid}: home door {h['door']} isn't on the street")
+    _all_slots = set()
+    for _sid in _manifest.get("scenes", []):
+        _all_slots |= set((load(f"scenes/{_sid}.json") or {}).get("slots", {}).values())
+    if "door" in h and h["door"] not in _all_slots:
+        errors.append(f"npc {nid}: home door {h['door']} isn't in any scene")
     if "door" not in h and h.get("exit") not in _exits:
         errors.append(f"npc {nid}: home exit {h.get('exit')} isn't one of {sorted(_exits)}")
 for cid, c in characters.items():

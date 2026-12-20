@@ -74,6 +74,7 @@ func _ready() -> void:
 	Events.dialogue_requested.connect(func(id): dialogue.talk(id))
 	action_menu.travel_requested.connect(func(): era_menu.open_menu())
 	Events.era_changed.connect(_on_era_changed)
+	Events.scene_changed.connect(_on_scene_changed)
 	# v3: real history arrives as plots advance and days pass.
 	Events.plot_advanced.connect(func(_p, _s): History.deliver())
 	Events.day_started.connect(func(_d): History.deliver())
@@ -91,6 +92,8 @@ func _on_game_started() -> void:
 		world.player = player
 		world.add_child(player)
 		player.setup_camera_limits(world.size_px())
+	world.load_scene(Game.scene_id)
+	player.setup_camera_limits(world.size_px())
 	world.rebuild()
 	player.refresh_look()
 	_place_player_at("home")
@@ -107,7 +110,20 @@ func _on_game_over(_reason: String) -> void:
 
 func _on_era_changed(_e: String) -> void:
 	if player != null:
-		_place_player_at("horloge" if _arrived_by_clock() else "home")
+		world.load_scene(Game.scene_id)   # a loaded save may be in the country
+		if Game.scene_id != "seine":
+			_place_player_at("country_station")
+		else:
+			_place_player_at("horloge" if _arrived_by_clock() else "home")
+
+
+## v3.2: you took the train. The world switches scene, then you step off at the station.
+func _on_scene_changed(scene_id: String, arrive_at: String) -> void:
+	if world == null:
+		return
+	world.load_scene(scene_id)
+	player.setup_camera_limits(world.size_px())
+	_place_player_at(arrive_at)
 
 
 func _arrived_by_clock() -> bool:

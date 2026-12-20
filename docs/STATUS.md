@@ -10,4 +10,5 @@ It is ready but not published: publishing is the owner's call (see below). Nothi
 | Testing | `tools/run_tests_background.sh tests` / `smoke` with the editor open, or CI on every push |
 | GitHub | https://github.com/griffinrogersilver/laboheme: `checkpoints/day-04` … `day-108`, `release/v1.0.0` … `v3.0.0`, `backups` branch with bundles |
 | Waiting on the owner | Publish v3.1.0: `git push origin main:release/v3.1.0` |
-| Next (v3.2) | Countryside scenes (Argenteuil, Giverny), more lives, more history during play |
+| Since v3.1 (v3.2, on `main`) | Trains to the country: Argenteuil (1872, 1874) and Giverny (1925, 1929), each with its people and places; 3330/3330 tests |
+| Next | More scenes and lives; v3.2 release when the owner wants it |

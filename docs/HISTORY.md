@@ -170,6 +170,21 @@ Gare de Lyon, *La Revue nègre*, the 1947 strikes, and the Beaubourg competition
 Rogers chosen in July 1971; Centre Pompidou). The fire and Beaubourg were looked up on
 19 December 2026; the rest are standard facts.
 
+## The countryside (days 109–111)
+
+- **Argenteuil** (eras 1872 and 1874): Monet lived there from late 1871 to 1878 — first the
+  Maison Aubry, then from 1874 the pink house with green shutters; his floating studio-boat;
+  the regattas, the road bridge and the railway bridge he painted; the poppy fields. Renoir
+  painted beside him in the summer of 1874. The inn and its keeper are invented.
+- **Giverny** (eras 1925 and 1929): Monet's house from 1883, the water garden dug from 1893,
+  the big studio of 1915 where he painted the water-lily panels that went to the Orangerie in
+  1927; his cataract operation in 1923; Clemenceau's visits; Blanche Hoschedé-Monet keeping the
+  house; the Hôtel Baudy. Monet's six full-time gardeners and the one who washed the lilies from
+  a boat, and the road he paid to have tarred against the dust, were looked up on 19 December
+  2026 (MoMA; Fondation Monet history). The gardener Gaspard is invented.
+- Giverny is not offered in 1887, though Monet lived there then: the water garden that is the
+  heart of the scene didn't exist yet.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:

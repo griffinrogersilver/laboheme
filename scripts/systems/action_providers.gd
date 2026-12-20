@@ -13,6 +13,7 @@ const PROVIDERS := [
 	preload("res://scripts/systems/commissions.gd"),
 	preload("res://scripts/systems/apprentice.gd"),
 	preload("res://scripts/systems/card_game.gd"),
+	preload("res://scripts/systems/scene_travel.gd"),
 ]
 
 

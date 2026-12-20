@@ -6,7 +6,7 @@ const UNLOCK_PATH := "user://unlocks.json"
 const FIELDS := [
 	"character_id", "display_name", "career_id", "era_id", "native_era", "look",
 	"day", "minute", "speed", "money", "needs", "skills_xp", "career_xp", "career_rank",
-	"reputation", "home_level", "furniture", "weather", "market", "rent_arrears", "works", "collection", "stock", "chapters",
+	"reputation", "home_level", "furniture", "weather", "scene_id", "market", "rent_arrears", "works", "collection", "stock", "chapters",
 	"relationships", "romance", "rivalry", "partner", "last_seen", "memoirs", "exhibitions", "commissions", "hints_seen", "apprentice", "critic_favor", "season_base", "rival_fame", "talked_today", "counters", "flags", "plot_state", "log_lines",
 ]
 ## Game variables that are deliberately NOT saved (runtime only). Every other `var` in game.gd

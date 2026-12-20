@@ -325,3 +325,15 @@ inside the eras moves to day 107 and the countryside to v3.2.
 - **Countryside scenes:** Monet's Argenteuil and Giverny, rural France.
 - **Bob Dylan, post-game unlock:** a folk-singer life built only from his documented public
   career (e.g. his 1966 Paris Olympia concert). He is a living person, so no invented private life.
+
+## v3.2 — the countryside (days 109–112)
+
+| Day | Work | Branch |
+|---|---|---|
+| 109 | Scenes you can travel between: `Game.scene_id`, a station on the Seine, trains (`scene_travel.gd`), residents per scene | `feature/scene-travel` |
+| 110 | Argenteuil (1872, 1874) | `feature/scene-travel` |
+| 111 | Giverny (1925, 1929) | `feature/giverny` |
+| **112** | Docs, checkpoint 28 — **CHECKPOINT 28** | `docs-v32-scenes` |
+
+Next: more lives and scenes (Montmartre's Moulin de la Galette, Auvers-sur-Oise for Van Gogh's
+last weeks), and Monet's own story linked to Argenteuil.
