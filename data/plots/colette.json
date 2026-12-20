@@ -83,6 +83,42 @@
    "outro": "You still know every trick of the trade, and every sore muscle behind it."
   },
   {
+   "id": "lea",
+   "title": "Léa",
+   "intro": "The stage version of Chéri needs a Léa, and who knows her better than you?",
+   "objective": "Play Léa on stage.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:co_lea",
+     "delta": 1,
+     "label": "Play Léa"
+    }
+   ],
+   "rewards": {
+    "rep": 3,
+    "money": 20
+   },
+   "outro": "You first played her after the hundredth performance in 1922. The critics come to see the author more than the play, and you give them both.",
+   "actions": [
+    {
+     "id": "co_lea",
+     "label": "Play Léa in Chéri on stage",
+     "location": "cabaret",
+     "minutes": 180,
+     "once": true,
+     "needs": {
+      "energy": -12,
+      "social": 10
+     },
+     "story": {
+      "title": "Chéri, the play",
+      "body": "Fifty years old, in a pink dressing gown, telling a boy of twenty-five to go home to his wife. The house is silent at the end, and then it isn't."
+     }
+    }
+   ]
+  },
+  {
    "id": "maurice",
    "title": "A pearl merchant",
    "intro": "At a friend's house you meet a quiet, clever man sixteen years younger than you, who deals in pearls and reads everything.",
@@ -93,6 +129,11 @@
      "key": "talk:goudeket",
      "delta": 2,
      "label": "Talk to Maurice"
+    },
+    {
+     "type": "flag",
+     "flag": "chose:colette:maurice",
+     "label": "Make your choice"
     }
    ],
    "rewards": {
@@ -104,7 +145,29 @@
    "outro": "He makes you laugh, and he isn't afraid of you. That is rarer than pearls.",
    "dialogue": {
     "goudeket": "I've read everything you've written. That's not flattery — it's a confession. Shall we walk?"
-   }
+   },
+   "choices": [
+    {
+     "id": "slow",
+     "label": "Take it slowly. You've married twice already",
+     "text": "He's patient. (They lived together for ten years and married in 1935.)",
+     "rewards": {
+      "needs": {
+       "inspiration": 6
+      }
+     }
+    },
+    {
+     "id": "leap",
+     "label": "Leap. You're too old to be careful",
+     "text": "You take him south with you the next summer. (They lived together for ten years and married in 1935.)",
+     "rewards": {
+      "needs": {
+       "social": 10
+      }
+     }
+    }
+   ]
   },
   {
    "id": "cheri",

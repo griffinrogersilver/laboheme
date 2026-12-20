@@ -131,6 +131,7 @@ func _ready() -> void:
 	test_lasting_choices_3()
 	test_lasting_choices_4()
 	test_chapter_choices()
+	test_deeper_1()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2798,3 +2799,18 @@ func test_chapter_choices() -> void:
 			drift = int(t["drift"])
 	check(drift == 1, "leave the door open and Maurice stays closer")
 	check(Game.has_flag("valadon_1925:free"), "the choice is remembered")
+
+
+## Day 159: deeper first stories (Verlaine, Renoir, Colette).
+func test_deeper_1() -> void:
+	var ids := func(pid: String) -> Array:
+		return Data.plots[pid]["steps"].map(func(st): return st["id"])
+	check(ids.call("verlaine").has("corner") and ids.call("verlaine").has("periigueux"), "Verlaine sits for Fantin-Latour and Mathilde leaves him")
+	check(ids.call("renoir").has("drouot"), "Renoir prepares for the Drouot auction")
+	check(ids.call("colette").has("lea"), "Colette plays Léa")
+	Game.new_game("renoir", {})
+	Game.ui_lock = 0
+	Game.plot_state["renoir"]["step"] = 1
+	Plots.choose("renoir", "show", "sell")
+	Game.ui_lock = 0
+	check(Game.has_flag("renoir:sell"), "selling La Loge is remembered")

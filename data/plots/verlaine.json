@@ -49,6 +49,41 @@
    "outro": "He is seventeen and frightening. You cannot stop thinking about what he says."
   },
   {
+   "id": "corner",
+   "title": "A corner of the table",
+   "intro": "Henri Fantin-Latour is painting a group portrait of poets for the Salon: men in black around the end of a dinner table.",
+   "objective": "Sit for Fantin-Latour.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:vl_fantin",
+     "delta": 1,
+     "label": "Sit for the painting"
+    }
+   ],
+   "rewards": {
+    "rep": 2
+   },
+   "outro": "Un coin de table hangs at the Salon of 1872: you and Rimbaud side by side at the left end, the only portrait of the two of you together.",
+   "actions": [
+    {
+     "id": "vl_fantin",
+     "label": "Sit for Fantin-Latour's group portrait",
+     "location": "studio",
+     "minutes": 120,
+     "once": true,
+     "needs": {
+      "social": 8,
+      "energy": -4
+     },
+     "story": {
+      "title": "Un coin de table",
+      "body": "Rimbaud slouches with his chin on his hand and won't keep still. Fantin paints him anyway. One poet refused to be in the picture with him, so there's a pot of flowers where he would have sat."
+     }
+    }
+   ]
+  },
+  {
    "id": "torn",
    "title": "Home or the café",
    "intro": "Mathilde wants a husband who comes home. Rimbaud wants a fellow seer who drinks until dawn. You are pulled in two.",
@@ -112,6 +147,31 @@
     "career_xp": 30
    },
    "outro": "History records that you could not keep either promise for long."
+  },
+  {
+   "id": "periigueux",
+   "title": "January 1872",
+   "intro": "One night you come home drunk and the shouting turns into blows.",
+   "objective": "Let two days pass.",
+   "conditions": [
+    {
+     "type": "days",
+     "value": 2
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": -10,
+     "inspiration": -6
+    }
+   },
+   "outro": "Mathilde takes the baby and leaves for the country with her father. Her family talks of a legal separation. She comes back only when you promise to send Rimbaud away, and in March he goes home to Charleville.",
+   "outro_if": [
+    {
+     "flag": "vl_chose_home",
+     "text": "Even the evenings at home didn't save it. Mathilde takes the baby and leaves for the country with her father; her family talks of a separation. She comes back only when you promise to send Rimbaud away, and in March he goes home to Charleville."
+    }
+   ]
   },
   {
    "id": "romances",
