@@ -32,6 +32,7 @@ const SHOPS := {
 	"boulangerie": ["PAIN", "#c9a04a"], "librairie": ["LIVRES", "#2f4f3a"], "tabac": ["TABAC", "#8a2424"],
 	"fleuriste": ["FLEURS", "#6a3a5a"], "cafe": ["CAFE", "#7a2a1e"], "bistro": ["BISTRO", "#2a3a5a"],
 	"galerie": ["GALERIE", "#1e1e22"], "bal": ["BAL", "#4a1e4a"], "horlogerie": ["HEURES", "#3a3020"],
+	"gare": ["GARE", "#2a3a6a"], "auberge": ["AUBERGE", "#5a3a1e"], "hotel": ["HOTEL", "#3a4a2a"],
 	"atelier": ["", ""], "": ["", ""],
 }
 
@@ -52,6 +53,10 @@ static func building(spec: Dictionary, pal: Dictionary, lit: bool) -> ImageTextu
 	var walls: Array = STYLE_WALLS.get(style, STYLE_WALLS["haussmann"])
 	var wall := Color(walls[rng.randi() % walls.size()]).lerp(Color(pal.get("wall", "#c8b89a")), 0.15)
 	var shutter := Color(SHUTTERS[rng.randi() % SHUTTERS.size()])
+	if spec.has("wall"):      # v3.2: a known house's own colours (Monet's pink walls, green shutters)
+		wall = Color(spec["wall"])
+	if spec.has("shutter"):
+		shutter = Color(spec["shutter"])
 	var roof_h := 22 if style != "deco" else 12
 	var shop_h := 22
 	_fill(img, 0, roof_h, w, h - roof_h, wall, rng, 0.05)

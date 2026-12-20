@@ -600,5 +600,191 @@
    }
   ],
   "map_label": false
+ },
+ {
+  "id": "station",
+  "name": "Trains to the country",
+  "description": "A cab to the Gare Saint-Lazare, and from there the trains along the Seine to the villages where the painters go.",
+  "buys": {},
+  "actions": []
+ },
+ {
+  "id": "country_station",
+  "name": "The station",
+  "outdoor": true,
+  "description": "A little country station: a platform, a bench, a stationmaster who knows everyone.",
+  "buys": {},
+  "actions": []
+ },
+ {
+  "id": "monet_house",
+  "name": "The Monets' house",
+  "description": "The pink house with green shutters, the garden full of dahlias, little Jean's toys on the lawn.",
+  "buys": {},
+  "map_label": true,
+  "actions": [
+   {
+    "id": "monet_tea",
+    "label": "Take tea with Camille and Claude",
+    "minutes": 60,
+    "needs": {
+     "social": 12,
+     "hunger": 10
+    }
+   },
+   {
+    "id": "dahlias",
+    "label": "Admire the dahlias in the garden",
+    "minutes": 30,
+    "needs": {
+     "inspiration": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "boat_studio",
+  "name": "Monet's studio-boat",
+  "outdoor": true,
+  "description": "A boat with a wooden cabin, moored by the bank: Monet paints the river from the middle of it.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "boat_paint",
+    "label": "Paint the river from the studio-boat",
+    "minutes": 120,
+    "needs": {
+     "energy": -8,
+     "inspiration": 16
+    },
+    "xp": {
+     "painting": 12
+    },
+    "weather": "dry",
+    "hint": "Monet built it to paint the water at its own level."
+   },
+   {
+    "id": "boat_row",
+    "label": "Row the studio-boat along the bank",
+    "minutes": 60,
+    "needs": {
+     "energy": -6,
+     "social": 4,
+     "inspiration": 8
+    },
+    "weather": "dry"
+   }
+  ]
+ },
+ {
+  "id": "poppies",
+  "name": "The poppy fields",
+  "outdoor": true,
+  "description": "Red poppies in the long grass on the slope above the village.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "poppy_walk",
+    "label": "Walk through the poppy fields",
+    "minutes": 45,
+    "needs": {
+     "inspiration": 14,
+     "energy": -3
+    },
+    "weather": "dry"
+   },
+   {
+    "id": "poppy_picnic",
+    "label": "Picnic among the poppies",
+    "minutes": 90,
+    "cost": 1,
+    "needs": {
+     "hunger": 25,
+     "social": 6
+    },
+    "weather": "dry"
+   }
+  ]
+ },
+ {
+  "id": "riverbank",
+  "name": "The riverbank",
+  "outdoor": true,
+  "description": "The towpath and the moorings: Sunday rowers, racing yachts, the road bridge.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "regatta",
+    "label": "Watch the sailing boats race",
+    "minutes": 60,
+    "needs": {
+     "inspiration": 10,
+     "social": 6
+    }
+   },
+   {
+    "id": "paint_sails",
+    "label": "Paint the sailing boats",
+    "minutes": 120,
+    "needs": {
+     "energy": -8,
+     "inspiration": 12
+    },
+    "xp": {
+     "painting": 10
+    },
+    "weather": "dry"
+   },
+   {
+    "id": "swim_seine",
+    "label": "Swim in the Seine",
+    "minutes": 30,
+    "needs": {
+     "health": 4,
+     "energy": -4
+    },
+    "weather": "dry"
+   }
+  ]
+ },
+ {
+  "id": "argenteuil_inn",
+  "name": "The riverside inn",
+  "description": "Fried fish, white wine, and a terrace over the towpath.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "inn_lunch",
+    "label": "Lunch at the inn: fried fish and white wine",
+    "minutes": 60,
+    "cost": 2,
+    "needs": {
+     "hunger": 40,
+     "social": 4
+    }
+   },
+   {
+    "id": "inn_terrace",
+    "label": "A glass on the inn's terrace",
+    "minutes": 30,
+    "cost": 1,
+    "needs": {
+     "social": 8,
+     "inspiration": 3
+    }
+   },
+   {
+    "id": "inn_write",
+    "label": "Write by the window over the river",
+    "minutes": 90,
+    "needs": {
+     "inspiration": -6
+    },
+    "xp": {
+     "poetry": 6,
+     "prose": 6
+    }
+   }
+  ]
  }
 ]

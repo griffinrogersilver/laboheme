@@ -18,6 +18,11 @@ const SIZES := {   # kind -> size in tiles
 	"market_stall": Vector2i(2, 1),
 	"morris_column": Vector2i(1, 2),
 	"easel": Vector2i(1, 2),
+	"station_sign": Vector2i(1, 1),
+	"poplar": Vector2i(1, 3),
+	"boat_studio": Vector2i(3, 2),
+	"sailboat": Vector2i(2, 2),
+	"rail_bridge": Vector2i(3, 6),
 }
 const IRON := Color(0.11, 0.11, 0.13)
 const STONE := Color(0.78, 0.74, 0.64)
@@ -48,6 +53,11 @@ static func texture(kind: String, pal: Dictionary, variant: int = 0) -> ImageTex
 		"flower_stall": _flower_stall(img, rng)
 		"market_stall": _market_stall(img, Color(pal.get("accent", "#a03030")), rng)
 		"morris_column": _morris_column(img, rng)
+		"station_sign": _paint_station_sign(img)
+		"poplar": _poplar(img, Color(pal.get("tree", "#2f5a2a")), rng)
+		"boat_studio": _boat_studio(img)
+		"sailboat": _sailboat(img, variant)
+		"rail_bridge": _rail_bridge(img)
 		"easel": _easel(img, Color(pal.get("water", "#3a5a80")), rng)
 		_: img.fill(Color(1, 0, 1))
 	var tex := ImageTexture.create_from_image(img)
@@ -248,3 +258,72 @@ static func _easel(img: Image, river: Color, rng: RandomNumberGenerator) -> void
 	_rect(img, 11, 26, 4, 3, Color(0.7, 0.6, 0.45))   # paint box on the ground
 	img.set_pixel(12, 26, Color(0.8, 0.2, 0.2))
 	img.set_pixel(13, 26, Color(0.2, 0.4, 0.8))
+
+
+## v3.2: the cab stand for the Gare Saint-Lazare — a blue enamel sign with a little train.
+static func _paint_station_sign(img: Image) -> void:
+	_rect(img, 7, 6, 2, 10, IRON)
+	_rect(img, 1, 0, 14, 7, Color(0.15, 0.25, 0.55))
+	_rect(img, 2, 1, 12, 5, Color(0.2, 0.32, 0.65))
+	_rect(img, 4, 2, 6, 2, Color(0.95, 0.95, 0.9))       # carriage
+	_rect(img, 10, 2, 2, 2, Color(0.95, 0.95, 0.9))      # engine
+	img.set_pixel(5, 4, Color(0.95, 0.95, 0.9))
+	img.set_pixel(9, 4, Color(0.95, 0.95, 0.9))
+	img.set_pixel(11, 1, Color(0.85, 0.85, 0.85))       # smoke
+
+
+## v3.2: a Lombardy poplar, tall and thin, as on the banks at Argenteuil.
+static func _poplar(img: Image, leaf: Color, rng: RandomNumberGenerator) -> void:
+	_rect(img, 7, 40, 2, 8, Color(0.4, 0.3, 0.2))
+	for y in range(2, 42):
+		var half := 1.0 + 5.0 * sin(PI * float(y - 2) / 40.0)
+		for x in range(int(8 - half), int(8 + half)):
+			var c := leaf if rng.randf() > 0.2 else leaf.lightened(0.2)
+			if x < 8 - half + 1:
+				c = leaf.darkened(0.25)
+			img.set_pixel(clampi(x, 0, 15), y, c)
+
+
+## v3.2: Monet's floating studio — a rowing boat with a little wooden cabin and a striped awning.
+static func _boat_studio(img: Image) -> void:
+	var hull := Color(0.2, 0.32, 0.25)
+	for y in range(18, 28):
+		var inset := maxi(0, y - 23) * 2
+		_rect(img, 2 + inset, y, 44 - inset * 2, 1, hull)
+	_rect(img, 2, 18, 44, 2, Color(0.82, 0.78, 0.68))        # gunwale
+	_rect(img, 12, 6, 22, 12, Color(0.5, 0.36, 0.22))         # cabin
+	_rect(img, 10, 4, 26, 3, Color(0.25, 0.4, 0.3))           # roof
+	for x in range(10, 36, 4):
+		_rect(img, x, 7, 2, 2, Color(0.92, 0.9, 0.84))         # awning fringe
+	_rect(img, 16, 9, 6, 5, Color(0.6, 0.72, 0.85))           # window
+	_rect(img, 25, 10, 5, 8, Color(0.3, 0.2, 0.12))           # door
+	_rect(img, 38, 12, 1, 7, Color(0.55, 0.4, 0.25))          # an easel on deck
+	_rect(img, 36, 11, 5, 4, Color(0.95, 0.93, 0.86))
+
+
+## v3.2: a racing sailboat of the Argenteuil regattas.
+static func _sailboat(img: Image, variant: int) -> void:
+	var hull: Color = [Color(0.92, 0.92, 0.9), Color(0.25, 0.3, 0.5), Color(0.6, 0.25, 0.2)][variant % 3]
+	_rect(img, 4, 24, 24, 4, hull)
+	_rect(img, 7, 28, 18, 1, hull.darkened(0.3))
+	_rect(img, 15, 2, 1, 22, Color(0.4, 0.3, 0.2))           # mast
+	for y in range(3, 22):                                    # mainsail
+		var w := int(float(y - 2) * 0.55)
+		_rect(img, 16, y, w, 1, Color(0.97, 0.96, 0.92))
+	for y in range(8, 22):                                    # jib
+		var w2 := int(float(y - 7) * 0.4)
+		_rect(img, 14 - w2, y, w2, 1, Color(0.95, 0.93, 0.88))
+
+
+## v3.2: the iron railway bridge across the Seine, on stone piers.
+static func _rail_bridge(img: Image) -> void:
+	var iron := Color(0.32, 0.34, 0.36)
+	_rect(img, 4, 0, 40, 96, Color(0, 0, 0, 0))
+	_rect(img, 6, 0, 36, 96, iron)
+	_rect(img, 8, 0, 32, 96, Color(0.45, 0.46, 0.48))
+	for y in range(0, 96, 8):
+		_rect(img, 6, y, 36, 1, iron.darkened(0.3))
+	_rect(img, 22, 0, 4, 96, Color(0.3, 0.25, 0.2))           # the track
+	for y in range(30, 96, 32):                               # stone piers
+		_rect(img, 2, y, 44, 8, Color(0.7, 0.66, 0.58))
+		_rect(img, 2, y + 7, 44, 1, Color(0.5, 0.46, 0.4))

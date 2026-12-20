@@ -159,6 +159,19 @@ func tile(kind: String, pal: Dictionary, variant: int = 0) -> ImageTexture:
 			_bench(img)
 		"floor":
 			_floor(img, Color(pal.get("floor", "#7a5a3a")))
+		"path":   # v3.2: a country lane of packed earth
+			_speckle(img, Color(pal.get("quay", "#9a8f80")).lerp(Color(0.62, 0.5, 0.34), 0.55), rng, 0.1)
+		"poppies":   # v3.2: Monet's poppy fields
+			_speckle(img, Color(pal.get("grass", "#4f7a3a")).lerp(Color(0.6, 0.62, 0.3), 0.3), rng, 0.14)
+			for i in 6 + variant * 2:
+				var px := rng.randi_range(1, 14)
+				var py := rng.randi_range(1, 14)
+				img.set_pixel(px, py, Color(0.86, 0.16, 0.12))
+				img.set_pixel(px, py - 1, Color(0.7, 0.1, 0.08))
+		"flowers":   # v3.2: a cottage flowerbed
+			_speckle(img, Color(pal.get("grass", "#4f7a3a")), rng, 0.12)
+			for i in 9:
+				img.set_pixel(rng.randi_range(1, 14), rng.randi_range(1, 14), Color.from_hsv(rng.randf(), 0.55, 0.95))
 		_:
 			img.fill(Color(1, 0, 1))
 	var tex := ImageTexture.create_from_image(img)

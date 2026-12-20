@@ -45,6 +45,7 @@ var reputation := 0.0
 var home_level := 1
 var furniture: Array = []      # ids from data/furniture.json
 var weather := "clear"        # id from data/weather.json, rolled each morning
+var scene_id := "seine"       # v3.2: which scene you are in (data/scenes/), see SceneTravel
 var market := {}               # work type -> demand (0.5..1.3), see Economy
 var rent_arrears := 0
 var works: Array = []          # [{type,title,quality,value,era,day}]
@@ -143,6 +144,7 @@ func reset_state() -> void:
 	career_id = ""
 	era_id = "1872"
 	native_era = "1872"
+	scene_id = "seine"
 	look = {}
 	day = 1
 	minute = 9 * 60
