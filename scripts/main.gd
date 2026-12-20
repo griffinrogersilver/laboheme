@@ -5,6 +5,7 @@ const UiKit = preload("res://scripts/ui/ui_kit.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
 const WorldScript = preload("res://scripts/world/world.gd")
 const PlayerScript = preload("res://scripts/world/player.gd")
+const StreetNotes = preload("res://scripts/systems/street_notes.gd")
 const HudScript = preload("res://scripts/ui/hud.gd")
 const ActionMenuScript = preload("res://scripts/ui/action_menu.gd")
 const DialogueScript = preload("res://scripts/ui/dialogue_box.gd")
@@ -145,7 +146,10 @@ func _process(_delta: float) -> void:
 		hud.prompt.text = ""
 		hud.show_note("")
 		return
-	hud.show_note(world.note_near(player.position))
+	var note: String = world.note_near(player.position)
+	hud.show_note(note)
+	if note != "":
+		StreetNotes.read(note)
 	var npc = world.npc_near(player.position)
 	if npc != null:
 		hud.prompt.text = "E — talk to %s" % Data.npcs.get(npc.npc_id, {}).get("name", "")
