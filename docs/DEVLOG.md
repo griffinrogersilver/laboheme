@@ -694,3 +694,16 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 - "Don't meet yourself" now lives in `world.people_here()`, so it holds in every scene.
 
 **Verified:** 3668/3668 tests in Godot 4.8 on the target machine; smoke test clean (29 screens).
+
+## Checkpoint 30 — Day 120 (v3.2 lives: Valadon, Josephine Baker, Toulouse-Lautrec)
+
+**Built**
+- Day 117: Suzanne Valadon, playable in 1887.
+- Day 118: Josephine Baker, playable in 1925.
+- Day 119: Toulouse-Lautrec, playable in 1887 — his story sends him up to Montmartre to find
+  Valadon; on the Butte you never meet yourself.
+
+**Decisions**
+- Contested dates are avoided rather than guessed (Valadon and Degas; the banana skirt).
+
+**Verified:** 3698/3698 tests in Godot 4.8 on the target machine; smoke test clean.
