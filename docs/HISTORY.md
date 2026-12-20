@@ -204,6 +204,20 @@ studio-boat, the *Botin*, and had resigned from the Salon jury in 1870 over Mone
 Looked up on 19 December 2026 (Art Institute of Chicago; Musée d'Orsay; Yokohama Museum of Art;
 National Gallery of Art). Van Gogh's weeks in Auvers (1890) fall outside the game's eras.
 
+## Suzanne Valadon and Josephine Baker (days 117–118)
+
+- **Valadon** (1887): the circus fall, modelling as "Maria" for Puvis de Chavannes, Renoir and
+  Lautrec, the name "Suzanne" from Lautrec, Degas's "You are one of us" (dated about 1890 by
+  some sources, 1894 by others, so the game says "a few years later"), five drawings at the
+  Salon of the Société Nationale des Beaux-Arts in 1894 with Bartholomé's support, and etching
+  on Degas's press (Aware Women Artists; LRB; Time). Satie, Mousis, rue Cortot and her funeral
+  are standard facts.
+- **Baker** (1925): landing at Cherbourg on 22 September 1925; *La Revue nègre* at the Théâtre
+  des Champs-Élysées on 2 October; the Folies Bergère from 1926 (sources date the banana skirt
+  1926 or 1927, so the game gives no year); Chez Joséphine on rue Fontaine, 1926, with Pepito
+  Abatino; French citizenship by marrying Jean Lion in 1937; the Resistance; the Panthéon on
+  30 November 2021 (France 24; paris.fr; ministère des Armées; PBS). Looked up 19 December 2026.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:

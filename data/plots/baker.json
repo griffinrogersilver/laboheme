@@ -1,0 +1,191 @@
+{
+ "id": "baker",
+ "title": "La Revue nègre",
+ "character": "baker",
+ "ending_title": "J'ai deux amours",
+ "summary": "1925: a nineteen-year-old dancer from St. Louis arrives in Paris and becomes, in one night, the most talked-about performer in the city.",
+ "steps": [
+  {
+   "id": "cherbourg",
+   "title": "Cherbourg",
+   "intro": "You landed at Cherbourg on 22 September with the company of La Revue nègre. Opening night at the Théâtre des Champs-Élysées is in ten days.",
+   "objective": "Rehearse with the company twice at the theatre.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "jb_rehearse",
+     "delta": 2,
+     "label": "Rehearsals"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "music": 10
+    }
+   },
+   "outro": "The French producers watch you and start rewriting the show around you.",
+   "actions": [
+    {
+     "id": "jb_rehearse",
+     "label": "Rehearse with the Revue nègre company",
+     "location": "cabaret",
+     "minutes": 180,
+     "needs": {
+      "energy": -12,
+      "social": 6
+     },
+     "xp": {
+      "music": 10,
+      "charm": 4
+     },
+     "career_xp": 10,
+     "counter": "jb_rehearse"
+    }
+   ]
+  },
+  {
+   "id": "opening",
+   "title": "2 October 1925",
+   "intro": "The producers want a new finale: the \"danse sauvage\", with the dancer Joe Alex. It's daring, and it plays on everything Paris imagines about Africa.",
+   "objective": "Decide about the new number.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:baker:opening",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "choices": [
+    {
+     "id": "dance",
+     "label": "Dance it — and make it your own",
+     "text": "The house goes wild; some walk out. By morning everyone in Paris is talking about you. (Historically, Baker danced it on opening night and became a star overnight.)",
+     "rewards": {
+      "rep": 10,
+      "needs": {
+       "social": 20,
+       "energy": -15
+      }
+     }
+    },
+    {
+     "id": "refuse",
+     "label": "Refuse it",
+     "text": "You argue for the Charleston instead. (Historically, she danced the danse sauvage on 2 October 1925 and Paris never forgot it.)",
+     "rewards": {
+      "xp": {
+       "music": 15
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "poster",
+   "title": "The poster",
+   "intro": "A young poster artist, Paul Colin, wants to draw you for the revue.",
+   "objective": "Sit for Paul Colin at the studio.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "jb_colin",
+     "delta": 1,
+     "label": "Sit for Colin"
+    }
+   ],
+   "rewards": {
+    "rep": 4
+   },
+   "outro": "His poster goes up all over Paris and makes you both famous.",
+   "actions": [
+    {
+     "id": "jb_colin",
+     "label": "Sit for Paul Colin's poster",
+     "location": "studio",
+     "minutes": 120,
+     "needs": {
+      "energy": -4,
+      "social": 6
+     },
+     "xp": {
+      "charm": 4
+     },
+     "career_xp": 10,
+     "counter": "jb_colin"
+    }
+   ]
+  },
+  {
+   "id": "talk",
+   "title": "The talk of Paris",
+   "intro": "Painters want to draw you, writers want to meet you, couturiers want to dress you.",
+   "objective": "Reach a reputation of 30.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 30,
+     "label": "Reputation 30"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 15
+    }
+   },
+   "outro": "You learn French, fast, and start to answer back in it."
+  },
+  {
+   "id": "folies",
+   "title": "The Folies Bergère",
+   "intro": "When the revue's run ends, the Folies Bergère, the grandest music hall in Paris, offers you top billing.",
+   "objective": "Decide whether to sign.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:baker:folies",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "choices": [
+    {
+     "id": "sign",
+     "label": "Sign with the Folies Bergère",
+     "text": "You headline the Folies the following year; the skirt of bananas becomes the most famous costume in the world. (Historically, she starred at the Folies Bergère from 1926.)",
+     "rewards": {
+      "rep": 8,
+      "money": 80
+     }
+    },
+    {
+     "id": "tour",
+     "label": "Go on tour with the revue instead",
+     "text": "Berlin is calling too. (Historically, after a run in Berlin she returned to headline the Folies Bergère.)",
+     "rewards": {
+      "xp": {
+       "music": 20
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "club",
+   "title": "Chez Joséphine",
+   "intro": "Your manager, Pepito Abatino, says you should have your own club.",
+   "objective": "Save 300 ₣ to open it.",
+   "conditions": [
+    {
+     "type": "money",
+     "amount": 300,
+     "label": "300 ₣"
+    }
+   ],
+   "rewards": {
+    "rep": 5
+   },
+   "outro": "Chez Joséphine opens in 1926 on rue Fontaine. You dance there after the show every night."
+  }
+ ]
+}
