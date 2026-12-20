@@ -33,6 +33,7 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 119–123](days-119-123.md) | 119-123 | Lautrec, Satie; street detail by era; Montparnasse; Les Halles | 4 |
 | [Days 124–128](days-124-128.md) | 124-128 | The Latin Quarter; village street detail; Left Bank; night lights | 4 |
 | [Days 129–133](days-129-133.md) | 129-133 | Contact Sheets; Cézanne; the fact-and-fiction guide; Colette | 4 |
+| [Days 134–138](days-134-138.md) | 134-138 | A guest story for every era: The Iron Tower, After the Fire, Biguine, The Hanging | 4 |
 
 ## Long-lived branches
 
