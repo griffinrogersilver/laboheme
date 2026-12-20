@@ -57,6 +57,11 @@
      "key": "action:rn_hang",
      "delta": 1,
      "label": "Hang the show"
+    },
+    {
+     "type": "flag",
+     "flag": "chose:renoir:show",
+     "label": "Make your choice"
     }
    ],
    "rewards": {
@@ -86,6 +91,27 @@
       "eras": [
        "1874"
       ]
+     }
+    }
+   ],
+   "choices": [
+    {
+     "id": "sell",
+     "label": "Sell La Loge to père Martin for 425 francs",
+     "text": "It's your rent, and you need it. (This is what happened: the small dealer père Martin bought it for 425 francs.)",
+     "rewards": {
+      "money": 40
+     }
+    },
+    {
+     "id": "keep",
+     "label": "Keep La Loge and hope for a better offer",
+     "text": "You hold out. The rent doesn't wait. (Historically Renoir sold it to père Martin for 425 francs, the price of his rent.)",
+     "rewards": {
+      "rep": 1,
+      "needs": {
+       "inspiration": 4
+      }
      }
     }
    ]
@@ -149,6 +175,40 @@
     }
    },
    "outro": "You'll come back. One day you'll paint all of it — the whole crowd, the light through the leaves."
+  },
+  {
+   "id": "drouot",
+   "title": "The auction",
+   "intro": "Next spring you, Monet, Sisley and Berthe Morisot will put seventy pictures up for auction at the Hôtel Drouot. You start getting yours ready.",
+   "objective": "Prepare your pictures for the sale.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:rn_drouot",
+     "delta": 1,
+     "label": "Prepare for the sale"
+    }
+   ],
+   "rewards": {
+    "money": 10
+   },
+   "outro": "March 1875: the room jeers, someone calls the police, and twenty of your pictures go for an average of about a hundred francs. One buyer, the customs official Victor Chocquet, comes to see you afterwards and asks you to paint his wife.",
+   "actions": [
+    {
+     "id": "rn_drouot",
+     "label": "Choose and frame your pictures for the Drouot sale",
+     "location": "gallery",
+     "minutes": 120,
+     "once": true,
+     "needs": {
+      "energy": -6
+     },
+     "story": {
+      "title": "Hôtel Drouot",
+      "body": "Twenty canvases, framed as cheaply as you dare. Monet says prices don't matter; being seen does. You aren't sure you believe him."
+     }
+    }
+   ]
   },
   {
    "id": "pleasure",

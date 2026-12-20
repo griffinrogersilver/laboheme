@@ -26,3 +26,5 @@ questions"). Each has the default I've gone ahead with; nothing waits on an answ
 | Balance | Not answered. | Default: tune with the 30-day simulator toward a steady challenge. |
 | Working while away | Scheduled follow-up runs in the chat, about every 30–45 minutes, for about 5 hours. | Each run commits, tests in CI, merges, syncs. |
 | Notifications | Only on problems. | Push only when tests fail or something blocks. |
+
+| 8 | 159 | **Godot can't be opened from the cloud.** It's a portable `C:\Tools\godot\godot.exe`, not an installed app, so the computer-use tools don't list it, and any computer-use step would wait for your approval anyway. | CI keeps running every engine test headless. When you next open Godot yourself, the queued smoke run fires; or pin Godot to the Start menu so it shows up as an app. |

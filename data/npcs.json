@@ -187,6 +187,13 @@
   },
   "lines_if": [
    {
+    "flag": "vl_chose_home",
+    "lines": [
+     "You stayed home last night. Georges slept through.",
+     "Don't go out tonight, Paul. Please."
+    ]
+   },
+   {
     "flag": "rimbaud:mathilde",
     "lines": [
      "Paul came home. I don't know what you said to him, but thank you.",
@@ -344,7 +351,23 @@
    "address": "A rented house in Argenteuil, down the Seine",
    "area": "Argenteuil",
    "exit": "west"
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "renoir:sell",
+    "lines": [
+     "Four hundred and twenty-five francs for La Loge? Martin robbed you. Still, the rent's paid.",
+     "Père Martin will sell it on for three times that. That's the trade."
+    ]
+   },
+   {
+    "flag": "renoir:keep",
+    "lines": [
+     "You kept La Loge? Brave. Come and eat with us, then.",
+     "Someone will pay properly one day, Auguste."
+    ]
+   }
+  ]
  },
  {
   "id": "renoir",
@@ -2610,7 +2633,29 @@
    "address": "A flat in the 16th arrondissement",
    "area": "Passy",
    "exit": "west"
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "colette:slow",
+    "lines": [
+     "No hurry. I deal in pearls; I know how long good things take.",
+     "Dinner on Thursday? And Friday, if Thursday goes well."
+    ],
+    "eras": [
+     "1925"
+    ]
+   },
+   {
+    "flag": "colette:leap",
+    "lines": [
+     "The south, then. I've already bought the tickets.",
+     "You leap, I catch. It seems to work."
+    ],
+    "eras": [
+     "1925"
+    ]
+   }
+  ]
  },
  {
   "id": "colette",
