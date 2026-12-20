@@ -98,6 +98,51 @@
    ]
   },
   {
+   "id": "zola",
+   "title": "Émile",
+   "intro": "Émile Zola has been your friend since school in Aix. He's in Paris, writing a novel a year, and he knows you better than anyone.",
+   "objective": "Talk to Zola, and decide what to tell him.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:zola",
+     "delta": 1,
+     "label": "Talk to Zola"
+    },
+    {
+     "type": "flag",
+     "flag": "chose:cezanne:zola",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 8
+    }
+   },
+   "outro": "He listens, as he always has. One day he'll put a painter very like you in a novel, and you won't forgive him.",
+   "choices": [
+    {
+     "id": "confide",
+     "label": "Tell Émile about Hortense and the baby",
+     "text": "He promises to keep the secret, and to help if he's needed. (Zola knew, and later sent Hortense money when Cézanne's father cut the allowance.)",
+     "rewards": {
+      "needs": {
+       "inspiration": 6
+      }
+     }
+    },
+    {
+     "id": "silent",
+     "label": "Keep it even from Émile",
+     "text": "You talk about painting instead. (In fact Zola knew, and later helped Hortense.)",
+     "rewards": {
+      "rep": 1
+     }
+    }
+   ]
+  },
+  {
    "id": "gachet",
    "title": "Dr Gachet",
    "intro": "The doctor in the big house on the hill paints, etches and collects. He has heard of you.",
@@ -179,6 +224,45 @@
       "body": "Rooftops, a lane falling away, the bare trees. It takes weeks. When it's done you can't tell whether it's finished, so you stop."
      },
      "once": true
+    }
+   ]
+  },
+  {
+   "id": "etching",
+   "title": "The etching press",
+   "intro": "Dr Gachet has an etching press in his attic and wants all his painter friends to try it.",
+   "objective": "Make an etching at Dr Gachet's.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:cz_etch",
+     "delta": 1,
+     "label": "Make an etching"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 8
+    }
+   },
+   "outro": "You make a few plates, one of them a portrait of your friend Guillaumin. Then you go back to paint, which you prefer.",
+   "actions": [
+    {
+     "id": "cz_etch",
+     "label": "Make an etching on Dr Gachet's press",
+     "location": "gachet_house",
+     "minutes": 120,
+     "once": true,
+     "needs": {
+      "inspiration": -4
+     },
+     "story": {
+      "title": "Eau-forte",
+      "body": "The acid bites, the press groans, and the print comes out reversed. Gachet is delighted. You are suspicious."
+     },
+     "xp": {
+      "painting": 8
+     }
     }
    ]
   },

@@ -176,6 +176,78 @@
    "outro": "Music that stays behind the picture, not in front of it. You remember that."
   },
   {
+   "id": "salis",
+   "title": "Rodolphe Salis",
+   "intro": "Salis, the owner of the Chat Noir, pays badly and treats his pianists like waiters.",
+   "objective": "Decide whether to stay at the Chat Noir.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:satie:salis",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "outro": "Before long you're playing down the hill at the Auberge du Clou, where you'll meet a young composer called Debussy.",
+   "choices": [
+    {
+     "id": "quarrel",
+     "label": "Quarrel with Salis and walk out",
+     "text": "You slam the door with dignity and a top hat. (Satie did fall out with Salis and moved to the Auberge du Clou.)",
+     "rewards": {
+      "needs": {
+       "inspiration": 6
+      },
+      "money": -5
+     }
+    },
+    {
+     "id": "stay",
+     "label": "Swallow your pride a little longer",
+     "text": "The pay doesn't improve. (Satie did fall out with Salis and moved to the Auberge du Clou.)",
+     "rewards": {
+      "money": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "latour",
+   "title": "Les Antiques",
+   "intro": "Your friend the poet Contamine de Latour shows you a poem about ancient dancers, slow and grave.",
+   "objective": "Read your friend's poem.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:es_latour",
+     "delta": 1,
+     "label": "Read the poem"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "Some lines of it will go at the head of the first Gymnopédie when it's printed.",
+   "actions": [
+    {
+     "id": "es_latour",
+     "label": "Read Contamine de Latour's poem over a glass",
+     "location": "cafe",
+     "minutes": 60,
+     "once": true,
+     "needs": {
+      "social": 6
+     },
+     "story": {
+      "title": "Les Antiques",
+      "body": "Amber shadows, slanting light, dancers moving slowly. You hum something under your breath, and keep humming it all the way home."
+     }
+    }
+   ]
+  },
+  {
    "id": "gymnopedies",
    "title": "Gymnopédies",
    "intro": "Three slow dances, so plain they seem to float. You've been circling them for months.",

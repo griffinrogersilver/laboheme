@@ -288,7 +288,15 @@
    "needs_letter": true,
    "letter_label": "Write to your mother",
    "no_letter": "Your mother is waiting for a letter. The money can wait too.",
-   "letter_done": "You write your mother a long, affectionate letter and leave out the cabarets."
+   "letter_done": "You write your mother a long, affectionate letter and leave out the cabarets.",
+   "when": [
+    {
+     "flag": "lautrec:truth",
+     "set": {
+      "needs_letter": false
+     }
+    }
+   ]
   },
   {
    "kind": "bond",
