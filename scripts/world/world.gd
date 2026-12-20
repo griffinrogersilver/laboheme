@@ -218,7 +218,7 @@ func home_spot(npc_id: String) -> Vector2i:
 	for r in scene.residents:   # v3.2: in the country, residents go home to their place there
 		if r["npc"] == npc_id and r.has("home") and spots.has(r["home"]):
 			return spot_for(npc_id, r["home"])
-	var home: Dictionary = Data.npcs.get(npc_id, {}).get("home", {})
+	var home: Dictionary = Data.npc_home(npc_id)
 	if home.has("door") and spots.has(home["door"]):
 		return spot_for(npc_id, home["door"])
 	var ex: Array = scene.exits.get(home.get("exit", ""), [])

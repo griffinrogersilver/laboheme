@@ -1,0 +1,154 @@
+{
+ "id": "verlaine_1887",
+ "title": "My Hospitals",
+ "character": "verlaine",
+ "after": "verlaine",
+ "era": "1887",
+ "ending_title": "The Prince of Poets",
+ "summary": "Later chapter, 1887: penniless, sick and suddenly famous, Verlaine holds court from hospital beds while the young poets call him master.",
+ "steps": [
+  {
+   "id": "arrive",
+   "title": "Fifteen years on",
+   "intro": "Your mother died in January 1886, and her money died with her. Your leg is ulcerated and you drink.",
+   "objective": "Travel to 1887 through the clock at the Café des Heures Perdues.",
+   "conditions": [
+    {
+     "type": "total",
+     "key": "plot_done:verlaine",
+     "value": 1,
+     "label": "Finish your first story"
+    },
+    {
+     "type": "era",
+     "era": "1887",
+     "label": "Be in 1887"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "The young Decadents read Les Poètes maudits and come looking for you."
+  },
+  {
+   "id": "vanier",
+   "title": "Vanier",
+   "intro": "Léon Vanier publishes the young poets from his shop on the quai Saint-Michel, and you most of all.",
+   "objective": "Talk to Vanier.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:vanier",
+     "delta": 1,
+     "label": "Talk to Vanier"
+    }
+   ],
+   "rewards": {
+    "money": 10
+   },
+   "outro": "An advance for the portraits in Les Hommes d'aujourd'hui. It won't last the week."
+  },
+  {
+   "id": "hospital",
+   "title": "Broussais",
+   "intro": "When there's nothing left, there's the public hospital: a clean bed, soup and paper.",
+   "objective": "Check into the Hôpital Broussais.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:ve87_hospital",
+     "delta": 1,
+     "label": "Check in"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "energy": 20
+    }
+   },
+   "outro": "You hold court from the bed in your nightcap, and the young poets come every day to hear you.",
+   "actions": [
+    {
+     "id": "ve87_hospital",
+     "label": "Check yourself into the Hôpital Broussais",
+     "location": "home",
+     "minutes": 240,
+     "requires": {
+      "eras": [
+       "1887"
+      ]
+     },
+     "needs": {
+      "energy": 20,
+      "hunger": 20,
+      "social": 10
+     },
+     "once": true,
+     "story": {
+      "title": "Mes hôpitaux",
+      "body": "A number on the bed, white curtains, the sun at last. You write on hospital paper all day and recite to the students all evening."
+     }
+    }
+   ]
+  },
+  {
+   "id": "rimbaud",
+   "title": "Illuminations",
+   "intro": "Last year La Vogue published Rimbaud's prose poems, with you as their editor. You think he's dead.",
+   "objective": "Write verse three times.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "ve87_write",
+     "delta": 3,
+     "label": "Days writing"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "poetry": 15
+    }
+   },
+   "outro": "He isn't dead. He's selling coffee and guns in Harar, and has never asked what became of the poems.",
+   "actions": [
+    {
+     "id": "ve87_write",
+     "label": "Write the poems for Amour",
+     "location": "bookshop",
+     "minutes": 120,
+     "requires": {
+      "eras": [
+       "1887"
+      ]
+     },
+     "needs": {
+      "inspiration": -6,
+      "energy": -4
+     },
+     "xp": {
+      "poetry": 12
+     },
+     "counter": "ve87_write"
+    }
+   ]
+  },
+  {
+   "id": "prince",
+   "title": "The master",
+   "intro": "The young men buy your books by the dozen.",
+   "objective": "Reach reputation 14.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 14
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "Amour comes out in 1888, Parallèlement in 1889. In 1894 the young poets elect you Prince of Poets. You die in January 1896, in a rented room on the rue Descartes."
+  }
+ ]
+}

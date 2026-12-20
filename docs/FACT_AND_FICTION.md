@@ -168,6 +168,27 @@ Some lives go on into a later era of the game once their first story is finished
   ceramics became central to his work; he joined the Communist Party in 1944. *Interpretation:*
   the conversations and the number of drawings are invented.
 
+- **Renoir, "The Large Bathers" (1887).** *Fact:* he worked on *Les Grandes Baigneuses* from
+  1884 to 1887 in a hard, drawn manner after his Italian journey; it was shown at Georges Petit's
+  Exposition internationale in May–June 1887, met criticism and stayed unsold for two years.
+  Aline Charigot bore their son Pierre in 1885 and married Renoir in 1890. *Interpretation:* the
+  conversations and the "fresco gone cold" remark are invented.
+- **Verlaine, "My Hospitals" (1887).** *Fact:* his mother died in January 1886; from 1886 he went
+  in and out of Paris hospitals, Broussais among them, wrote there and received young admirers;
+  Léon Vanier, quai Saint-Michel, was his publisher; *Illuminations* appeared in *La Vogue* in
+  1886 while Rimbaud was in Africa; he was elected Prince of Poets in 1894 and died in 1896.
+  *Interpretation:* Vanier's advance and the timing of the poems are simplified.
+- **Beauvoir, "The 343" (1971).** *Fact:* she wrote the appeal of the 343, published in *Le Nouvel
+  Observateur* on 5 April 1971; Gisèle Halimi founded Choisir that year; the Veil law legalised
+  abortion in January 1975. *Interpretation:* the scenes of writing and campaigning are invented.
+- **Sartre, "The Family Idiot" (1971).** *Fact:* he edited *La Cause du peuple* from 1970 and
+  handed it out in the street; the first volumes of *L'Idiot de la famille* appeared in 1971; he
+  was nearly blind by 1973 and died in April 1980. *Interpretation:* the street scene is a
+  composite.
+- **Life threads in later chapters.** A thread runs only in the era where it was true: Monet's
+  Argenteuil debts and Camille stay in 1874; Blanche keeps house at Giverny in 1925; Françoise
+  Gilot in 1947, Utrillo in 1925 and Aline in 1887 are new bonds. Their numbers are game rules.
+
 ## 4. Choices that let you depart from history
 
 When a story offers a choice, the game tells you what the real person did. Whatever you
@@ -300,6 +321,7 @@ unless the game says so.
 | Alberto Giacometti | Sculptor | 1947 |
 | Alexander Calder | Sculptor, from New York | 1929 |
 | Alice B. Toklas | Gertrude Stein's partner | 1925 |
+| Aline Charigot | Renoir's companion and model, mother of his son Pierre | 1887 |
 | André Breton | Leader of the Surrealists | 1929 |
 | André Utter | Painter, Valadon's husband, who sells the family's pictures | 1925 |
 | Arthur Rimbaud | Poet from Charleville, 17 | 1872 |
@@ -324,13 +346,14 @@ unless the game says so.
 | Hadley Hemingway | Ernest's wife | 1925 |
 | Henri de Toulouse-Lautrec | Painter of the cabarets | 1887 |
 | Jean Cocteau | Poet, film-maker | 1947 |
-| Jean-Paul Sartre | Philosopher and novelist | 1947 |
+| Jean-Paul Sartre | Philosopher and novelist | 1947, 1971 |
 | Jim Morrison | American singer and poet, on sabbatical | 1971 |
 | Joan Miró | Catalan painter | 1929 |
 | Juliette Gréco | The muse of Le Tabou | 1947 |
 | Kiki de Montparnasse | Singer, model, painter | 1929 |
 | Louis Leroy | Critic for Le Charivari | 1874 |
 | Luis Buñuel | Film-maker | 1929 |
+| Léon Vanier | Bookseller and publisher of the young poets, quai Saint-Michel | 1887 |
 | Man Ray | American photographer and painter | 1929 |
 | Mathilde Mauté | Verlaine's young wife | 1872 |
 | Maurice Goudeket | Pearl dealer and reader | 1925, 1947 |
@@ -345,7 +368,7 @@ unless the game says so.
 | Pierre-Auguste Renoir | Painter, Monet's friend | 1874 |
 | Père Tanguy | Colour merchant, friend to painters | 1887 |
 | Salvador Dalí | Young Catalan painter | 1929 |
-| Simone de Beauvoir | Novelist and philosopher | 1947 |
+| Simone de Beauvoir | Novelist and philosopher | 1947, 1971 |
 | Suzanne Valadon | Model and painter | 1887 |
 | Sylvia Beach | Owner of Shakespeare and Company | 1925 |
 | Theo van Gogh | Art dealer at Boussod, Valadon | 1887 |

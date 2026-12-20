@@ -125,6 +125,7 @@ func _ready() -> void:
 	test_life_threads()
 	test_later_chapters()
 	test_later_chapters_2()
+	test_later_chapters_3()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2666,3 +2667,35 @@ func test_later_chapters_2() -> void:
 	Game.new_game("picasso", {})
 	Game.ui_lock = 0
 	check(Game.plot_state.has("picasso_1947") and not Plots._shows_now("picasso_1947"), "Picasso's 1947 chapter waits for 1925")
+
+
+## Day 151: life threads keep to their eras; Renoir, Verlaine, Beauvoir and Sartre go on.
+func test_later_chapters_3() -> void:
+	var LT = load("res://scripts/systems/life_threads.gd")
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	var kinds: Array = LT.threads().map(func(t): return t.get("npc", t.get("from", "")))
+	check(kinds.has("camille") and not kinds.has("blanche"), "in 1874 Monet has Camille, not Blanche")
+	Game.era_id = "1925"
+	kinds = LT.threads().map(func(t): return t.get("npc", t.get("from", "")))
+	check(not kinds.has("camille") and kinds.has("blanche"), "in 1925 Camille is long dead; Blanche keeps house")
+	check(not LT.threads().any(func(t): return t.get("kind", "") == "debt"), "no Argenteuil debts at Giverny")
+	LT.daily()
+	check(Game.relationship("blanche") >= 70, "a thread that starts in a later chapter sets itself up")
+	Game.new_game("verlaine", {})
+	Game.ui_lock = 0
+	Game.era_id = "1887"
+	check(LT.threads().is_empty(), "in 1887 his mother is dead and Rimbaud is in Africa")
+	Game.plot_state["verlaine"]["done"] = true
+	Game.bump("plot_done:verlaine")
+	Plots.check()
+	Game.ui_lock = 0
+	check(Plots.current_step("verlaine_1887").get("id", "") == "vanier", "Verlaine's 1887 chapter opens with Vanier")
+	Game.new_game("beauvoir", {})
+	Game.ui_lock = 0
+	Game.era_id = "1971"
+	check(Data.npc_home("sartre").get("address", "") == "222 boulevard Raspail", "Sartre lives on boulevard Raspail by 1971")
+	var line: String = Game.talk_to("sartre")
+	Game.ui_lock = 0
+	check(not Data.npcs["sartre"]["lines"].has(line), "and doesn't talk as if it were 1947")
+	check(LT.threads().size() == 1, "the bond with Sartre carries on into 1971")

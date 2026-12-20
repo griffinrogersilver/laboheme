@@ -1,0 +1,154 @@
+{
+ "id": "beauvoir_1971",
+ "title": "The 343",
+ "character": "beauvoir",
+ "after": "beauvoir",
+ "era": "1971",
+ "ending_title": "All Said and Done",
+ "summary": "Later chapter, 1971: at sixty-three, Beauvoir puts her name to a manifesto that breaks the law, and fights for the right to choose.",
+ "steps": [
+  {
+   "id": "arrive",
+   "title": "Twenty-four years on",
+   "intro": "The Second Sex made you famous and hated. The young women of the movement now come to you.",
+   "objective": "Travel to 1971 through the clock at the Café des Heures Perdues.",
+   "conditions": [
+    {
+     "type": "total",
+     "key": "plot_done:beauvoir",
+     "value": 1,
+     "label": "Finish your first story"
+    },
+    {
+     "type": "era",
+     "era": "1971",
+     "label": "Be in 1971"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "Your book on old age came out last year. Nobody wanted to read about that either."
+  },
+  {
+   "id": "manifesto",
+   "title": "The appeal",
+   "intro": "Three hundred and forty-three women are ready to declare, in print, that they have had an abortion, which is still a crime.",
+   "objective": "Write the appeal.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:be71_appeal",
+     "delta": 1,
+     "label": "Write the appeal"
+    }
+   ],
+   "rewards": {
+    "rep": 4
+   },
+   "outro": "On 5 April 1971 Le Nouvel Observateur publishes it with every name. You wrote it.",
+   "actions": [
+    {
+     "id": "be71_appeal",
+     "label": "Write the appeal of the 343",
+     "location": "home",
+     "minutes": 150,
+     "requires": {
+      "eras": [
+       "1971"
+      ]
+     },
+     "needs": {
+      "inspiration": -8,
+      "energy": -6
+     },
+     "once": true,
+     "story": {
+      "title": "Un appel de 343 femmes",
+      "body": "A short text, and the names underneath: actresses, writers, typists, students. If they prosecute one, they must prosecute all of you."
+     },
+     "xp": {
+      "prose": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "sartre",
+   "title": "Sartre",
+   "intro": "Sartre works on Flaubert in the mornings and for the Maoists in the afternoons.",
+   "objective": "Talk to Sartre.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:sartre",
+     "delta": 1,
+     "label": "Talk to Sartre"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 10
+    }
+   },
+   "outro": "You sold their banned paper in the street with him last year. The police didn't dare arrest you."
+  },
+  {
+   "id": "choisir",
+   "title": "Choisir",
+   "intro": "The lawyer Gisèle Halimi founds an association to defend the signatories: Choisir.",
+   "objective": "Spend three days on the cause.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "be71_cause",
+     "delta": 3,
+     "label": "Days for the cause"
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "Meetings, letters, marches. It takes four more years.",
+   "actions": [
+    {
+     "id": "be71_cause",
+     "label": "Work for Choisir: letters, meetings, marches",
+     "location": "cafe",
+     "minutes": 120,
+     "requires": {
+      "eras": [
+       "1971"
+      ]
+     },
+     "needs": {
+      "social": 8,
+      "energy": -8
+     },
+     "xp": {
+      "prose": 6
+     },
+     "counter": "be71_cause"
+    }
+   ]
+  },
+  {
+   "id": "law",
+   "title": "The law",
+   "intro": "You keep writing: memoirs, interviews, the last volume of your life.",
+   "objective": "Reach reputation 20.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 20
+    }
+   ],
+   "rewards": {
+    "rep": 4
+   },
+   "outro": "In January 1975 the Veil law makes abortion legal in France. Your last volume of memoirs, All Said and Done, appears in 1972; you outlive Sartre by six years and are buried beside him."
+  }
+ ]
+}

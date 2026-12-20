@@ -20,8 +20,12 @@ const HANDLES := ["life_letter", "life_pay"]
 const PRICE_ROUND := 0.5
 
 
+## Day 151: a thread runs only in the eras where it was true: by default the life's own era;
+## `"eras": [...]` carries it into a later chapter (or starts one there).
 static func threads() -> Array:
-	return Data.life_threads.get(Game.character_id, [])
+	var native: String = String(Data.characters.get(Game.character_id, {}).get("era", Game.era_id))
+	return Data.life_threads.get(Game.character_id, []).filter(
+		func(t): return t.get("eras", [native]).has(Game.era_id))
 
 
 static func _key(t: Dictionary) -> String:
@@ -31,19 +35,26 @@ static func _key(t: Dictionary) -> String:
 ## New life: bonds start where the real friendship stood; debts start owed.
 static func init() -> void:
 	for t in threads():
-		match String(t.get("kind", "")):
-			"bond":
-				var npc: String = t["npc"]
-				Game.relationships[npc] = maxi(Game.relationship(npc), int(t.get("start", 0)))
-				Game.last_seen[npc] = Game.day
-			"debt":
-				Game.counters["debt:" + _key(t)] = int(t.get("start", 0))
-			"allowance":
-				Game.counters["letters:" + _key(t)] = 1   # the first payment is already promised
+		_init_one(t)
+
+
+static func _init_one(t: Dictionary) -> void:
+	Game.flags["thread_init:" + _key(t)] = true
+	match String(t.get("kind", "")):
+		"bond":
+			var npc: String = t["npc"]
+			Game.relationships[npc] = maxi(Game.relationship(npc), int(t.get("start", 0)))
+			Game.last_seen[npc] = Game.day
+		"debt":
+			Game.counters["debt:" + _key(t)] = int(t.get("start", 0))
+		"allowance":
+			Game.counters["letters:" + _key(t)] = 1   # the first payment is already promised
 
 
 static func daily() -> void:
 	for t in threads():
+		if not Game.has_flag("thread_init:" + _key(t)):
+			_init_one(t)   # a thread that starts in a later chapter
 		match String(t.get("kind", "")):
 			"bond":
 				_bond_daily(t)
