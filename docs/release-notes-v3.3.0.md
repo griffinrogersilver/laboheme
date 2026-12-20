@@ -6,7 +6,7 @@ the water lilies he promised France; **Cézanne** at the first independent exhib
 **Renoir**'s *Large Bathers* and **Verlaine** in his hospitals, both in 1887; **Valadon** at 12
 rue Cortot in 1925; **Colette** at her window over the Palais-Royal and **Picasso** at the
 Grands-Augustins in 1947; **Beauvoir**'s appeal of the 343 and **Sartre**'s Flaubert in 1971.
-Montmartre now opens in 1925, by Métro.
+Montmartre now opens in 1925, by Métro, with its own map: avenue Junot and its villas where the maquis was, 12 rue Cortot's garden, and the Sacré-Cœur finished.
 
 **Life threads.** Each life carries the pressures that shaped it: a bond with the person who
 mattered most, which drifts if you stay away; money from home that only comes if you write; debts
