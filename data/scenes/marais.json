@@ -1,0 +1,410 @@
+{
+ "id": "marais",
+ "name": "The Marais",
+ "note": "The place des Vosges and its arcades, Victor Hugo's house, and rue des Rosiers.",
+ "map": [
+  "....rrrrrrrrr.rrrrrrrrr..rrrrrrrrr..rrrrrrrrr...",
+  "....rrrrrrrrr.rrrrrrrrr..rrrrrrrrr..rrrrrrrrr...",
+  "....#########.#########..#########..#########...",
+  "....#########.#########..#########..#########...",
+  "....#########.####H####..#########..#########...",
+  "...L...........L...........L...........L........",
+  "................................................",
+  "..........TggggggggggggggggggggggggggT..........",
+  "..........gggggggggggggggggggggggggggg..........",
+  "..........ggggggTgggbggggggbgggTgggggg..........",
+  "..........ggggggggggggggVggggggggggggg..........",
+  "..........gggggggggggggggggggggggggggg..........",
+  "..........ggggggTgggbggggggbgggTgggggg..........",
+  "..........gggggggggggggggggggggggggggg..........",
+  "..........TggggggggggggggggggggggggggT..........",
+  "................................................",
+  "......L.................L.................L.....",
+  "rrrrrrrr.rrrrrrrr.rrrrrrrr.rrrrrrrr.rrrrrrrrrrrr",
+  "rrrrrrrr.rrrrrrrr.rrrrrrrr.rrrrrrrr.rrrrrrrrrrrr",
+  "########.########.########.########.############",
+  "########.########.########.########.############",
+  "................................................",
+  ".Q......................R.......................",
+  "................................................"
+ ],
+ "legend": {
+  ".": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "T": {
+   "tile": "tree",
+   "solid": true
+  },
+  "L": {
+   "tile": "lamp"
+  },
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  "b": {
+   "tile": "bench"
+  }
+ },
+ "slots": {
+  "H": "maison_hugo",
+  "V": "place_vosges",
+  "R": "rue_rosiers",
+  "Q": "marais_stop"
+ },
+ "slot_tiles": {
+  "V": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  "R": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "Q": {
+   "tile": "street",
+   "vary": "street3"
+  }
+ },
+ "solid_slots": [
+  "H"
+ ],
+ "buildings": [
+  {
+   "x": 4,
+   "y": 0,
+   "w": 9,
+   "h": 5,
+   "style": "atelier",
+   "shop": "",
+   "seed": 101,
+   "wall": "#b06a50"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "w": 9,
+   "h": 5,
+   "style": "atelier",
+   "shop": "",
+   "door": 4,
+   "seed": 102,
+   "wall": "#b06a50"
+  },
+  {
+   "x": 25,
+   "y": 0,
+   "w": 9,
+   "h": 5,
+   "style": "atelier",
+   "shop": "",
+   "seed": 103,
+   "wall": "#b06a50"
+  },
+  {
+   "x": 36,
+   "y": 0,
+   "w": 9,
+   "h": 5,
+   "style": "atelier",
+   "shop": "",
+   "seed": 104,
+   "wall": "#b06a50"
+  },
+  {
+   "x": 0,
+   "y": 17,
+   "w": 8,
+   "h": 4,
+   "style": "plaster",
+   "shop": "boulangerie",
+   "seed": 105
+  },
+  {
+   "x": 9,
+   "y": 17,
+   "w": 8,
+   "h": 4,
+   "style": "timber",
+   "shop": "",
+   "seed": 106
+  },
+  {
+   "x": 18,
+   "y": 17,
+   "w": 8,
+   "h": 4,
+   "style": "plaster",
+   "shop": "",
+   "seed": 107
+  },
+  {
+   "x": 27,
+   "y": 17,
+   "w": 8,
+   "h": 4,
+   "style": "timber",
+   "shop": "vins",
+   "seed": 108
+  },
+  {
+   "x": 36,
+   "y": 17,
+   "w": 12,
+   "h": 4,
+   "style": "haussmann",
+   "shop": "librairie",
+   "seed": 109
+  }
+ ],
+ "props": [
+  {
+   "kind": "house_number",
+   "x": 17,
+   "y": 4,
+   "notes": {
+    "1872": "No. 6. Victor Hugo lived here from 1832 to 1848. Back from exile since 1870, he is the most famous man in France.",
+    "1874": "No. 6. Victor Hugo lived here from 1832 to 1848, before his exile.",
+    "1887": "No. 6, where Victor Hugo lived from 1832 to 1848. He died in 1885; two million people followed his coffin.",
+    "1925": "No. 6: the Maison de Victor Hugo, his flat from 1832 to 1848, a museum since 30 June 1903.",
+    "1929": "No. 6: the Maison de Victor Hugo, a museum since 1903.",
+    "1947": "No. 6: the Maison de Victor Hugo, a museum since 1903.",
+    "1971": "No. 6: the Maison de Victor Hugo, a museum since 1903."
+   }
+  },
+  {
+   "kind": "statue",
+   "x": 24,
+   "y": 8,
+   "solid": true,
+   "note": "Louis XIII on horseback, in the middle of the place des Vosges, the oldest planned square in Paris."
+  },
+  {
+   "kind": "wallace_fountain",
+   "x": 12,
+   "y": 15,
+   "solid": true,
+   "note": "A Wallace fountain at the corner of the square."
+  },
+  {
+   "kind": "kiosk",
+   "x": 33,
+   "y": 15,
+   "solid": true,
+   "notes": {
+    "1872": "A kiosk: Le Figaro, Le Temps, Le Petit Journal.",
+    "1874": "A kiosk: Le Figaro, Le Temps, Le Petit Journal.",
+    "1887": "A kiosk: Le Figaro, Le Matin, Gil Blas.",
+    "1925": "A kiosk: Le Petit Parisien, Le Matin, L'Intransigeant.",
+    "1929": "A kiosk: Le Petit Parisien, Paris-Soir, and papers in Yiddish for rue des Rosiers.",
+    "1947": "A kiosk: Le Monde, Combat, France-Soir.",
+    "1971": "A kiosk: Le Monde, Le Nouvel Observateur, Charlie Hebdo."
+   }
+  },
+  {
+   "kind": "house_number",
+   "x": 44,
+   "y": 16,
+   "eras": [
+    "1971"
+   ],
+   "note": "Round the corner on rue Beautreillis, an American singer has taken a flat this spring and lives quietly, writing poems."
+  },
+  {
+   "kind": "scaffold",
+   "x": 37,
+   "y": 17,
+   "eras": [
+    "1971"
+   ],
+   "note": "Scaffolding on an old hôtel particulier. Since 1964 the Marais has been protected, and its crumbling mansions are slowly being restored."
+  },
+  {
+   "kind": "market_stall",
+   "x": 6,
+   "y": 22,
+   "solid": true,
+   "note": "A barrow on rue des Rosiers, the old Jewish street of the Marais, the Pletzl."
+  },
+  {
+   "kind": "market_stall",
+   "x": 34,
+   "y": 22,
+   "solid": true,
+   "note": "Bread, pickles and pastries on rue des Rosiers."
+  },
+  {
+   "kind": "fiacre",
+   "x": 28,
+   "y": 22,
+   "eras": [
+    "1872",
+    "1874",
+    "1887"
+   ],
+   "solid": true,
+   "note": "A fiacre picking its way down the narrow street."
+  },
+  {
+   "kind": "motorcar",
+   "x": 28,
+   "y": 23,
+   "eras": [
+    "1925",
+    "1929"
+   ],
+   "solid": true,
+   "note": "A delivery van squeezed into the old street."
+  },
+  {
+   "kind": "motorcar",
+   "x": 28,
+   "y": 23,
+   "variant": 1,
+   "eras": [
+    "1947"
+   ],
+   "solid": true,
+   "note": "A black Traction Avant."
+  },
+  {
+   "kind": "motorcar",
+   "x": 28,
+   "y": 23,
+   "variant": 2,
+   "eras": [
+    "1971"
+   ],
+   "solid": true,
+   "note": "A 2CV parked half on the pavement, as everyone does here."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 19,
+   "y": 19,
+   "eras": [
+    "1872",
+    "1874"
+   ],
+   "note": "Bills for lodgings and sales: the old mansions of the Marais are workshops and tenements now."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 19,
+   "y": 19,
+   "variant": 1,
+   "eras": [
+    "1887"
+   ],
+   "note": "Chéret's bright posters, pasted on a crumbling seventeenth-century wall."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 19,
+   "y": 19,
+   "variant": 2,
+   "eras": [
+    "1925"
+   ],
+   "note": "Posters for the 1925 Exposition des Arts Décoratifs, over a torn war-loan poster from 1916."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 19,
+   "y": 19,
+   "variant": 3,
+   "eras": [
+    "1929"
+   ],
+   "note": "Posters for trains, liners and the talking pictures."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 19,
+   "y": 19,
+   "variant": 4,
+   "eras": [
+    "1947"
+   ],
+   "note": "Torn posters from the Liberation. Many of the families who lived on these streets before the war did not come back."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 19,
+   "y": 19,
+   "variant": 5,
+   "eras": [
+    "1971"
+   ],
+   "note": "Concert and film posters on a mansion wall waiting to be restored."
+  }
+ ],
+ "garlands": [],
+ "exits": {
+  "west": [
+   0,
+   15
+  ],
+  "east": [
+   47,
+   15
+  ],
+  "south": [
+   24,
+   23
+  ]
+ },
+ "residents": [
+  {
+   "npc": "madame_bonnet",
+   "at": "place_vosges",
+   "eras": [
+    "1872",
+    "1874",
+    "1887",
+    "1925",
+    "1929",
+    "1947",
+    "1971"
+   ],
+   "home": "marais_stop"
+  },
+  {
+   "npc": "pierre_archi",
+   "at": "place_vosges",
+   "eras": [
+    "1971"
+   ],
+   "home": "marais_stop"
+  }
+ ],
+ "reach": {
+  "label": "Walk along the river to the Marais",
+  "from": "quay",
+  "return_at": "marais_stop",
+  "back_label": "Walk back to the river",
+  "eras": [
+   "1872",
+   "1874",
+   "1887",
+   "1925",
+   "1929",
+   "1947",
+   "1971"
+  ],
+  "fare": 0,
+  "minutes": 25,
+  "hint": "The place des Vosges under its arcades, Victor Hugo's house, and rue des Rosiers."
+ }
+}

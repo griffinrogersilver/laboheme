@@ -118,6 +118,7 @@ func _ready() -> void:
 	test_biguine()
 	test_the_hanging()
 	test_montparnasse_1971()
+	test_marais()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2447,3 +2448,17 @@ func test_montparnasse_1971() -> void:
 	var SceneMap = load("res://scripts/world/scene_map.gd")
 	var m = SceneMap.load_scene("montparnasse")
 	check(m.note_near(Vector2i(45, 17), "1971").contains("Tour Montparnasse"), "the tower going up")
+
+
+## Day 141: the Marais in every era; Hugo's house a museum only from 1903.
+func test_marais() -> void:
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	Game.new_game("rimbaud", {})
+	Game.ui_lock = 0
+	var to: Array = ST.actions_at("quay").map(func(a): return a["to"])
+	check(to.has("marais"), "you can walk to the Marais from the quay")
+	check(not Data.location_open("maison_hugo", "1887") and Data.location_open("maison_hugo", "1925"), "Hugo's house opens as a museum in 1903")
+	var SceneMap = load("res://scripts/world/scene_map.gd")
+	var m = SceneMap.load_scene("marais")
+	check(m.note_near(Vector2i(17, 5), "1887").contains("1885"), "in 1887 no. 6 remembers Hugo's funeral")
+	check(m.note_near(Vector2i(44, 15), "1971").contains("American singer"), "in 1971 Morrison is round the corner")
