@@ -19,6 +19,7 @@ var schedules := {}
 var furniture := {}
 var apprentices := {}          # day 44: apprentice settings, see Apprentice
 var critics := {}              # day 42: reviews after exhibitions, see Critics
+var cards := {}                # v3.1: Le Jeu des Bohèmes, see scripts/systems/card_game.gd
 var history := {}              # v3: history id -> {cards}, see scripts/systems/history.gd
 var scenes := {}               # day 89: scene id -> map data, see scripts/world/scene_map.gd
 var help: Array = []           # day 77: How to play sections, see Help
@@ -56,6 +57,9 @@ func load_all() -> void:
 	var crit = _load_json("res://data/critics.json")
 	if crit is Dictionary:
 		critics = crit
+	var cd = _load_json("res://data/cards.json")
+	if cd is Dictionary:
+		cards = cd
 	for hid in manifest.get("history", []):
 		var hd = _load_json("res://data/history/%s.json" % hid)
 		if hd is Dictionary:
