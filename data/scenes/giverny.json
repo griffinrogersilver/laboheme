@@ -170,6 +170,43 @@
    "kind": "willow",
    "x": 33,
    "y": 20
+  },
+  {
+   "kind": "war_memorial",
+   "x": 33,
+   "y": 7,
+   "solid": true,
+   "note": "Like almost every village in France, Giverny has its memorial to the men of the parish killed in 1914–1918."
+  },
+  {
+   "kind": "motorcar",
+   "x": 31,
+   "y": 11,
+   "solid": true,
+   "notes": {
+    "1925": "A taxi up from Vernon station, bringing visitors who hope for a glimpse of the old painter's garden.",
+    "1929": "A taxi up from Vernon. Since Monet's death in December 1926, his stepdaughter Blanche keeps the house and garden going."
+   }
+  },
+  {
+   "kind": "poster_wall",
+   "x": 32,
+   "y": 2,
+   "variant": 2,
+   "eras": [
+    "1925"
+   ],
+   "note": "Posters for the 1925 Exposition des Arts Décoratifs in Paris, and for a fête in Vernon."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 32,
+   "y": 2,
+   "variant": 3,
+   "eras": [
+    "1929"
+   ],
+   "note": "A notice from Paris: since May 1927 Monet's great Water Lilies hang in two oval rooms at the Orangerie."
   }
  ],
  "garlands": [],
