@@ -110,6 +110,10 @@ painter function); `props.gd` hands it any kind it doesn't know.
 quarter is a scene like any other: `reach.from` is the Seine place you leave from (`station`
 for the Métro, `quay` to walk), `return_at` the place you come back from.
 
+**…send a story out of Paris?** A step's `actions` can be at any place in any scene
+(`"location": "dome"`); give them `requires.eras` so they're greyed out in other eras. The
+validator checks the place existed in those eras.
+
 **…add a history card?** One entry in `data/history/<life>.json` (see docs/HISTORY.md).
 
 **…add a memoir, tip, exhibition or help section?** One entry in `data/memoirs.json`,
