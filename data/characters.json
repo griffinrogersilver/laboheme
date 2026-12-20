@@ -398,6 +398,32 @@
   }
  },
  {
+  "id": "kiki",
+  "name": "Kiki de Montparnasse",
+  "career": "bard",
+  "era": "1929",
+  "rank": 4,
+  "money": 20,
+  "reputation": 20,
+  "skills": {
+   "music": 4,
+   "charm": 5,
+   "painting": 2
+  },
+  "look": {
+   "skin": "#f0d0c0",
+   "hair": "#101010",
+   "coat": "#8a2a3a",
+   "dress": true
+  },
+  "blurb": "Alice Prin from Châtillon-sur-Seine, twenty-eight, the most famous face in Montparnasse: singer at the Jockey, model for half the painters on the boulevard, a painter yourself. Eight years with Man Ray are coming to an end.",
+  "coda": "The real Kiki de Montparnasse sang, painted, acted and wrote, and her tomb calls her what Montparnasse did: Queen of Montparnasse.",
+  "home": {
+   "name": "A room in Montparnasse",
+   "note": "Paints, a mirror for the make-up, a gramophone, and never quite enough for the rent."
+  }
+ },
+ {
   "id": "dali",
   "name": "Salvador Dalí",
   "career": "painter",

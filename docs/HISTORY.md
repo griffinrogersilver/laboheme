@@ -355,6 +355,16 @@ Patrimoine). Hugo's return in 1870, his funeral in 1885, Louis XIII's statue, ru
 as the Pletzl and Morrison on rue Beautreillis in 1971 are standard facts. Left out: the date
 of the Jewish martyr's memorial, which I couldn't confirm. Madame Bonnet and Pierre are invented.
 
+## Kiki de Montparnasse (day 145)
+
+Looked up 19 December 2026: born 2 October 1901; with Man Ray 1921–1929; the Jockey from 1923;
+the sold-out 1927 show at the Galerie au Sacre du Printemps; crowned Queen of Montparnasse at a
+gala at Bobino in 1929, aged 28, by Henri Broca; memoirs with Foujita's preface (1928 or 1929 —
+sources differ) and the 1930 English edition with Hemingway's introduction; her cabaret Babel
+(1937); her death on 29 April 1953 and the inscription on her grave at Thiais (Met, Leonard A.
+Lauder Research Center; Wikipedia; paris.fr; Artnet; The Spectator). Her arrest and
+internment later in life are left out.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:

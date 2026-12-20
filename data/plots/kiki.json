@@ -1,0 +1,144 @@
+{
+ "id": "kiki",
+ "title": "Queen of Montparnasse",
+ "character": "kiki",
+ "ending_title": "Queen of Montparnasse",
+ "summary": "1929: the most famous model in Montparnasse sings, paints, writes her memoirs, and is crowned.",
+ "steps": [
+  {
+   "id": "jockey",
+   "title": "The Jockey",
+   "intro": "Since the Jockey opened, the room goes quiet when you stand up to sing. Then it goes very loud.",
+   "objective": "Sing at the Jockey in Montparnasse.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:kk_sing",
+     "delta": 1,
+     "label": "A night singing at the Jockey"
+    }
+   ],
+   "rewards": {
+    "rep": 2
+   },
+   "outro": "Painters, poets, sailors and millionaires all know the words, and none of them sing them as well as you.",
+   "actions": [
+    {
+     "id": "kk_sing",
+     "label": "Sing your music-hall songs at the Jockey",
+     "location": "jockey",
+     "minutes": 120,
+     "once": true,
+     "needs": {
+      "social": 16,
+      "energy": -8
+     },
+     "story": {
+      "title": "The Jockey",
+      "body": "You sing the old soldiers' songs and the cheeky ones, hands on hips, and pass the hat round afterwards. The hat comes back heavy."
+     },
+     "xp": {
+      "music": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "man_ray",
+   "title": "Eight years",
+   "intro": "Man Ray has a new assistant, a young American photographer called Lee Miller. You've seen how he looks at her.",
+   "objective": "Talk to Man Ray.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:man_ray",
+     "delta": 1,
+     "label": "Talk to Man Ray"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "Eight years, hundreds of photographs. It's over. You keep the friends, and the name.",
+   "dialogue": {
+    "man_ray": "You'll be fine, Kiki. You were always the one everybody came to see. Even in my pictures."
+   }
+  },
+  {
+   "id": "paint",
+   "title": "Your own pictures",
+   "intro": "Two years ago your paintings sold out at the Galerie au Sacre du Printemps. You haven't stopped painting since.",
+   "objective": "Paint two pictures.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "create_any",
+     "delta": 2,
+     "label": "Works made"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 12
+    }
+   },
+   "outro": "Bright, naive, funny: circus people, sailors, yourself. Nobody else paints like you."
+  },
+  {
+   "id": "memoirs",
+   "title": "Souvenirs",
+   "intro": "A publisher wants your memories: Châtillon, the hungry years, the studios, the Jockey.",
+   "objective": "Write your memoirs at home.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:kk_memoirs",
+     "delta": 1,
+     "label": "Write your memoirs"
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "Foujita writes the preface. Later an English edition comes out with an introduction by Hemingway.",
+   "actions": [
+    {
+     "id": "kk_memoirs",
+     "label": "Write down your memories",
+     "location": "home",
+     "minutes": 180,
+     "once": true,
+     "needs": {
+      "energy": -6,
+      "inspiration": -6
+     },
+     "story": {
+      "title": "Souvenirs",
+      "body": "You write the way you talk: straight out, no fuss, very funny and sometimes very sad. The book is full of names everyone knows and stories they'd rather you hadn't told."
+     },
+     "xp": {
+      "prose": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "crowned",
+   "title": "The crowning",
+   "intro": "There's to be a charity gala at the Bobino music hall, on rue de la Gaîté, and Montparnasse is going to elect a queen.",
+   "objective": "Reach reputation 30.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 30
+    }
+   ],
+   "rewards": {
+    "rep": 5
+   },
+   "outro": "At twenty-eight you're crowned Queen of Montparnasse. You still can't pay the rent."
+  }
+ ]
+}

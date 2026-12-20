@@ -34,7 +34,8 @@
     "iron_tower",
     "after_the_fire",
     "biguine",
-    "the_hanging"
+    "the_hanging",
+    "kiki"
   ],
   "scenes": [
     "seine",
@@ -66,6 +67,7 @@
     "satie",
     "cezanne",
     "colette",
+    "kiki",
     "world"
   ]
 }

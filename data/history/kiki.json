@@ -1,0 +1,35 @@
+{
+ "id": "kiki",
+ "cards": [
+  {
+   "id": "kk_1930",
+   "date": "1930",
+   "year": 1930,
+   "title": "In English",
+   "text": "Your memoirs come out in English in New York, with an introduction by Ernest Hemingway.",
+   "after": {
+    "plot_done": "kiki"
+   }
+  },
+  {
+   "id": "kk_1937",
+   "date": "1937",
+   "year": 1937,
+   "title": "Babel",
+   "text": "You open a cabaret of your own in Montparnasse, called Babel. It doesn't last, but the singing does.",
+   "after": {
+    "plot_done": "kiki"
+   }
+  },
+  {
+   "id": "kk_1953",
+   "date": "29 April 1953",
+   "year": 1953,
+   "title": "Thiais",
+   "text": "You die in Paris, aged 51. Your grave reads: Kiki, 1901–1953, singer, actress, painter, Queen of Montparnasse.",
+   "after": {
+    "plot_done": "kiki"
+   }
+  }
+ ]
+}
