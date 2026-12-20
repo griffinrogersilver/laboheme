@@ -737,3 +737,17 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 - Guest-story guides are invented; real people stay in captions and history cards.
 
 **Verified:** 4302/4302 tests in Godot 4.8 on the target machine; smoke test clean (37 screens).
+## Checkpoint 33 — Day 132 (Contact Sheets, Cézanne, the fact-and-fiction guide)
+
+**Built**
+- Day 129: Contact Sheets, a 1947 guest story through Les Halles, the Latin Quarter, La Coupole and Le Tabou.
+- Day 130: Paul Cézanne playable in 1872: Auvers, Pissarro, Gachet, The Hanged Man's House.
+- Day 131: docs/FACT_AND_FICTION.md, a players' guide to fact, interpretation and fiction with a
+  glossary; its tables are generated from the data and checked by the validator; a Fact and
+  fiction page in How to play.
+
+**Decisions**
+- The owner allows interpreting where sources are vague, provided every interpretation is
+  listed in the players' guide (recorded in CLAUDE.md).
+
+**Verified:** 4342/4342 tests in Godot 4.8 on the target machine; smoke test clean (37 screens); CI green.
