@@ -1684,7 +1684,8 @@
   "home": {
    "address": "The pink house at Giverny",
    "door": "giverny_house"
-  }
+  },
+  "character": "monet"
  },
  {
   "id": "blanche",

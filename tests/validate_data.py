@@ -373,6 +373,17 @@ for _n in _npc_list:
         errors.append(f"npc {_n['id']}: id used twice")
     _seen_ids.add(_n["id"])
 
+# Day 149: a later chapter follows a story of the same life.
+for _pid, _p in plots.items():
+    if _p.get("after"):
+        _a = plots.get(_p["after"])
+        if not _a:
+            errors.append(f"plot {_pid}: comes after unknown story {_p['after']}")
+        elif _a.get("character") != _p.get("character"):
+            errors.append(f"plot {_pid}: a later chapter must belong to the same life as {_p['after']}")
+        if not _p.get("era"):
+            errors.append(f"plot {_pid}: a later chapter needs its own era")
+
 # Day 135: a guest story's own era is a real one.
 for _pid, _p in plots.items():
     if _p.get("era") and _p["era"] not in eras:
@@ -708,6 +719,8 @@ def _cond_ok(c, eras_):
 for pid, pl in plots.items():
     who = (pl or {}).get("character", "any")
     eras_ = {characters[who]["era"]} if who in characters else set(eras)
+    if (pl or {}).get("era"):
+        eras_ = {pl["era"]}   # day 149: a later chapter or guest story set in its own era
     for st in (pl or {}).get("steps", []):
         for c in st.get("conditions", []):
             for msg in _cond_ok(c, eras_):
