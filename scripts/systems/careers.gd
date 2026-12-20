@@ -258,6 +258,8 @@ static func perform(a: Dictionary) -> void:
 			Game.bump("slept_rough")
 			minutes = 0
 		"upgrade_home":
+			if Economy.upgrade_cost() < 0.0:   # day 174: already in the best rooms
+				return
 			var uc := Economy.upgrade_cost()
 			Game.money -= uc
 			Game.home_level += 1
