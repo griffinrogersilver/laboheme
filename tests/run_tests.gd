@@ -2264,6 +2264,9 @@ func test_left_bank_story() -> void:
 	check(found, "the story's action is offered at the Dôme, out in Montparnasse")
 	check(Plots.current_step("lost_generation").get("id", "") == "room", "and then a room on rue Descartes")
 	Game.era_id = "1929"
-	var later: Array = Careers.actions_at("hotel_descartes").map(func(a): return a["id"])
-	check(not later.has("lg_room"), "the 1925 story action isn't offered in 1929")
+	var room: Dictionary = {}
+	for a in Careers.actions_at("hotel_descartes"):
+		if a["id"] == "lg_room":
+			room = a
+	check(Careers.action_blocker(room) == "Not in this era", "the 1925 story action is greyed out in 1929")
 	Game.era_id = "1925"
