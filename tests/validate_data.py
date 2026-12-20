@@ -342,6 +342,8 @@ for h in _guide:
 
 # Day 66: every historical character closes with a coda; invented ones don't.
 for cid, ch in characters.items():
+    if not 0 <= int(ch.get("home_level", 1)) <= 3:
+        errors.append(f"character {cid}: home_level must be 0–3 (garret to studio apartment)")
     if ch.get("invented"):
         # day 169: an invented life says so in its blurb and its coda
         if "invented" not in ch.get("blurb", "").lower() or " is invented" not in ch.get("coda", ""):

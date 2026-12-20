@@ -6,6 +6,8 @@ extends RefCounted
 ## first option at every decision. Anything it can only meet by forcing a counter is a dead end.
 
 const Plots := preload("res://scripts/systems/plots.gd")
+const Economy := preload("res://scripts/systems/economy.gd")
+const SPECIALS := {"chapter": "write_chapter", "novel": "finish_novel"}
 
 const MAX_DAYS := 160
 const SLOW_DAYS := 30   # a single step that takes longer than this is reported as slow
@@ -44,7 +46,7 @@ static func run(char_id: String) -> Dictionary:
 				_force_all(step)   # move on, so the rest of the story is still tested
 				continue
 			for c in step.get("conditions", []):
-				if not Plots.cond_met(c):
+				if not Plots._cond_ok(pid, c):
 					_try(c, report, key)
 		for pid in mine:
 			if Game.plot_state[pid].get("done", false) and not report["plots"].has(pid):
@@ -74,7 +76,14 @@ static func _try(c: Dictionary, report: Dictionary, where: String) -> void:
 	match c.get("type", ""):
 		"counter":
 			var key: String = c["key"]
-			if key.begins_with("talk:"):
+			if key.begins_with("sell") or key == "earned":
+				if not _sell():
+					_work()
+			elif key.begins_with("submit:"):
+				_do_special("enter_exhibition", key.substr(7))
+			elif SPECIALS.has(key):
+				_do_special(SPECIALS[key], "")
+			elif key.begins_with("talk:"):
 				Game.talk_to(key.substr(5))
 			elif key.begins_with("visit_scene:") or key.begins_with("visit:"):
 				Game.bump(key)   # walking there is the world's job; the scene itself is validated
@@ -89,6 +98,14 @@ static func _try(c: Dictionary, report: Dictionary, where: String) -> void:
 			Game.talk_to(c["npc"])
 		"days", "total":
 			pass
+		"any":
+			_try(c["of"][0], report, where)
+		"all":
+			for sub in c["of"]:
+				_try(sub, report, where)
+		"collection":
+			_do_special("buy_cheap_art", "")
+			_do_special("patron_buy", "")
 		"flag":
 			if not String(c["flag"]).begins_with("chose:"):
 				_do_action_setting(c["flag"])
@@ -107,6 +124,25 @@ static func _do_action_for(key: String) -> bool:
 				_perform(a)
 				return true
 	return false
+
+
+static func _sell() -> bool:
+	for loc in Data.locations:
+		var here: Array = Economy.sellable_here(loc)
+		if not here.is_empty():
+			Economy.sell_work(int(here[0]), loc)
+			Game.ui_lock = 0
+			return true
+	return false
+
+
+static func _do_special(special: String, item: String) -> void:
+	for loc in Data.locations:
+		for a in Game.actions_at(loc):
+			if a.get("special", "") == special or a.get("id", "") == special:
+				if item == "" or a.get("item", "") == item:
+					_perform(a)
+					return
 
 
 static func _do_action_setting(flag: String) -> void:
@@ -141,8 +177,9 @@ static func _perform(a: Dictionary) -> void:
 			Game.money += 100.0   # the bot isn't testing money here
 			for k in Game.needs:
 				Game.needs[k] = 90.0
-	Game.do_action(a)
-	Game.ui_lock = 0
+	if Game.action_blocker(a) == "":
+		Game.do_action(a)
+		Game.ui_lock = 0
 
 
 static func _force_all(step: Dictionary) -> void:
@@ -168,3 +205,8 @@ static func _force_all(step: Dictionary) -> void:
 				Game.bump("best:" + c["work"], int(c["min"]))
 			"era":
 				Game.travel_to_era(c["era"])
+			"any":
+				_force_all({"conditions": [c["of"][0]]})
+			"collection":
+				for i in int(c["count"]):
+					Game.collection.append({"id": "bot_%d" % i})
