@@ -2571,5 +2571,58 @@
    "address": "A studio on rue de Turenne",
    "exit": "east"
   }
+ },
+ {
+  "id": "hadley",
+  "name": "Hadley Hemingway",
+  "role": "Ernest's wife",
+  "eras": [
+   "1925"
+  ],
+  "haunt": "park",
+  "historical": true,
+  "look": {
+   "skin": "#f0d0b8",
+   "hair": "#a05a2a",
+   "coat": "#5a6a4a"
+  },
+  "lines": [
+   "Bumby's asleep, so we have an hour. Let's walk to the Luxembourg.",
+   "We're poor, but we're poor in Paris. That's different.",
+   "Tatie works best in the mornings. I take the baby out so it's quiet."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "113 rue Notre-Dame-des-Champs",
+   "area": "Montparnasse",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "olga",
+  "name": "Olga Khokhlova",
+  "role": "Picasso's wife, once a Ballets Russes dancer",
+  "eras": [
+   "1925"
+  ],
+  "haunt": "gallery",
+  "historical": true,
+  "look": {
+   "skin": "#f0d8c8",
+   "hair": "#1a1a1a",
+   "coat": "#2a2a3a",
+   "dress": true
+  },
+  "lines": [
+   "I danced for Diaghilev. Now I give dinners.",
+   "Pablo lives upstairs in his studio. I live downstairs with Paulo and the guests.",
+   "In Russia we knew how to be elegant. Paris has forgotten."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "23 rue La Boétie",
+   "area": "Eighth arrondissement",
+   "exit": "north"
+  }
  }
 ]

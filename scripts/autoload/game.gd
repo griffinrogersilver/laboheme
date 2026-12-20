@@ -7,6 +7,7 @@ const Needs = preload("res://scripts/systems/needs_system.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
 const Leveling = preload("res://scripts/systems/leveling.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
+const LifeThreads = preload("res://scripts/systems/life_threads.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
 const RandomEvents = preload("res://scripts/systems/random_events.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
@@ -219,6 +220,7 @@ func new_game(char_id: String, custom: Dictionary = {}) -> void:
 	for item in c.get("collection", []):
 		collection.append(item.duplicate())
 	Plots.init_for_character()
+	LifeThreads.init()   # day 147: the bonds, allowances and debts of this life
 	Memoirs.seed_starting()
 	log_event("%s arrives in Paris, %s." % [display_name, Data.era(era_id).get("name", era_id)])
 	running = true

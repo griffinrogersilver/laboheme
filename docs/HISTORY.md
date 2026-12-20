@@ -374,6 +374,18 @@ of his exhibits); painting beside Monet at Argenteuil in summer 1874, joined by 
 His porcelain-painting start, the boating party at Chatou (1880–81) and his death at Cagnes on
 3 December 1919 are standard facts. The number of works he showed in 1874 differs by source.
 
+## Life threads (day 147)
+
+Bonds, allowances and debts per life (data/life_threads.json; see docs/LIFE_DEPTH.md). The
+episodes they paraphrase are standard biography: Rimbaud's return to Charleville in spring 1872
+while Verlaine tried to reconcile with Mathilde; Verlaine's mother's money; Monet's debts and
+loans from Manet at Argenteuil; Cézanne's allowance from his father, who didn't know about his
+family until 1878; Pissarro's "our Cézanne" (letter of September 1872, Art Institute of
+Chicago); Theo and Vincent at 54 rue Lepic and Theo's letter to their sister in 1887 about how
+hard it was; Lautrec's mother's support and his 1887 pastel of Van Gogh; Hadley's trust fund
+and Pauline Pfeiffer of Vogue in 1925; Fitzgerald's advances from Scribner's; Picasso and Olga
+at 23 rue La Boétie. Hadley and Olga join the game as people you can meet in 1925.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:
