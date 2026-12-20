@@ -135,6 +135,7 @@ func _ready() -> void:
 	test_deeper_2()
 	test_deeper_3()
 	test_deeper_4()
+	test_deeper_5()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2872,3 +2873,16 @@ func test_deeper_4() -> void:
 	check(last["id"] == "moulin" and String(last["outro"]).contains("Malromé"), "Lautrec's story ends with what came next")
 	var sat: Array = Data.plots["satie"]["steps"].map(func(st): return st["id"])
 	check(sat.find("latour") == sat.find("gymnopedies") - 1, "the poem comes just before the Gymnopédies")
+
+
+## Day 163: deeper first stories (Valadon, Van Gogh, Stein).
+func test_deeper_5() -> void:
+	var has := func(pid: String, sid: String) -> bool:
+		return Data.plots[pid]["steps"].any(func(st): return st["id"] == sid)
+	check(has.call("valadon", "bathers") and has.call("van_gogh", "tanguy_portrait") and has.call("stein", "composition"), "new scenes for Valadon, Van Gogh and Stein")
+	Game.new_game("van_gogh", {})
+	Game.ui_lock = 0
+	Game.set_flag("van_gogh:leave")
+	var line: String = Game.talk_to("agostina")
+	Game.ui_lock = 0
+	check(line.contains("kind one") or Plots.dialogue_override("agostina") != "", "Agostina remembers you left her the pictures")
