@@ -208,6 +208,15 @@ func _ready() -> void:
 	main.player.position = Vector2(Vector2i(40, 4) * 16) + Vector2(8, 10)
 	main.player.camera.reset_smoothing()
 	await _shot("37_citroen_night_1925")
+	Game.scene_id = "marais"
+	Game.era_id = "1887"
+	Game.minute = 15 * 60
+	Events.scene_changed.emit("marais", "marais_stop")
+	main.world._on_era_changed("1887")
+	Events.time_changed.emit()
+	main.player.position = Vector2(Vector2i(18, 6) * 16) + Vector2(8, 10)
+	main.player.camera.reset_smoothing()
+	await _shot("38_marais_1887")
 	Game.scene_id = "latin_quarter"
 	Game.era_id = "1925"
 	Game.minute = 11 * 60

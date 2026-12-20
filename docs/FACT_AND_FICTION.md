@@ -166,6 +166,8 @@ pick, the history cards that follow are the real ones.
   - Guimard's Métro entrances, from 1900.
   - War memorials after 1918.
   - Rodin's *Balzac* at Vavin, from 1939.
+- **The Marais:** Victor Hugo's flat at 6 place des Vosges (1832–1848), a museum since 1903;
+  rue des Rosiers, the old Jewish quarter; the Marais protected from 1964.
 - **Hemingway and Verlaine on the Left Bank:**
   - Hemingway's flat above a dance hall at 74 rue du Cardinal-Lemoine (1922–23).
   - The hotel at 39 rue Descartes, where Verlaine died in 1896 and where Hemingway rented a room
@@ -220,6 +222,7 @@ and memoirs, but they are not quotations unless the game says so.
 | Lisette | Artists' model | 1925, 1929, 1947, 1971 | Montparnasse |
 | Lucien | Cabaret singer and part-time poet | 1887 | Paris |
 | Léon Dorval | Trumpeter from Martinique | 1929 | Montparnasse |
+| Madame Bonnet | Concierge on the place des Vosges | 1872, 1874, 1887, 1925, 1929, 1947, 1971 | The Marais |
 | Madame Pipelet | The concierge | all | Paris |
 | Madame Rose | Owner of the café | 1872, 1874 | Paris |
 | Madame Simone | Greengrocer on rue Mouffetard | 1872, 1874, 1887, 1925, 1929, 1947, 1971 | The Latin Quarter |
@@ -233,6 +236,7 @@ and memoirs, but they are not quotations unless the game says so.
 | Odile Marchal | Young photographer | 1947 | Paris |
 | Old Firmin | Market porter | 1874, 1887 | Paris |
 | Ondine | Keeper of the Café des Heures Perdues | all | Paris |
+| Pierre | Architect restoring the old mansions | 1971 | The Marais |
 | Ruth Ames | Young American writer | 1925 | Paris |
 | Théo Barrault | Riveter on the Eiffel Tower | 1887 | Paris |
 | Émile | Waiter at Le Select | 1925, 1929, 1947, 1971 | Montparnasse |

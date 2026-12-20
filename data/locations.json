@@ -1879,5 +1879,122 @@
   "actions": [],
   "outdoor": true,
   "map_label": false
+ },
+ {
+  "id": "maison_hugo",
+  "name": "Maison de Victor Hugo",
+  "description": "Victor Hugo's flat on the place des Vosges, where he lived from 1832 to 1848; a museum since 1903, full of his furniture and his own strange, dark drawings.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "hugo_visit",
+    "label": "Visit Hugo's rooms",
+    "minutes": 60,
+    "needs": {
+     "inspiration": 14
+    },
+    "xp": {
+     "prose": 4
+    }
+   },
+   {
+    "id": "hugo_drawings",
+    "label": "Study Hugo's ink drawings",
+    "minutes": 90,
+    "needs": {
+     "inspiration": 10,
+     "energy": -2
+    },
+    "xp": {
+     "painting": 8
+    }
+   }
+  ],
+  "eras": [
+   "1925",
+   "1929",
+   "1947",
+   "1971"
+  ]
+ },
+ {
+  "id": "place_vosges",
+  "name": "Place des Vosges",
+  "description": "The oldest planned square in Paris: red brick and stone houses on stone arcades, lime trees, gravel and fountains.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "vosges_arcades",
+    "label": "Walk under the arcades",
+    "minutes": 40,
+    "needs": {
+     "inspiration": 10,
+     "energy": -2
+    }
+   },
+   {
+    "id": "vosges_sketch",
+    "label": "Sketch the square from a bench",
+    "minutes": 90,
+    "needs": {
+     "energy": -4,
+     "inspiration": 6
+    },
+    "xp": {
+     "painting": 10
+    },
+    "weather": "dry"
+   },
+   {
+    "id": "vosges_read",
+    "label": "Read on a bench under the limes",
+    "minutes": 60,
+    "needs": {
+     "inspiration": 8,
+     "energy": 4
+    },
+    "xp": {
+     "prose": 4
+    },
+    "weather": "dry"
+   }
+  ],
+  "outdoor": true
+ },
+ {
+  "id": "rue_rosiers",
+  "name": "Rue des Rosiers",
+  "description": "The narrow street at the heart of the Pletzl, the Marais's old Jewish quarter: bakeries, delicatessens, synagogues and Yiddish signs.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "rosiers_bread",
+    "label": "Buy bread and pastries from a bakery",
+    "minutes": 30,
+    "needs": {
+     "hunger": 22
+    },
+    "cost": 1
+   },
+   {
+    "id": "rosiers_walk",
+    "label": "Wander the side streets of the Pletzl",
+    "minutes": 40,
+    "needs": {
+     "inspiration": 8,
+     "social": 4
+    }
+   }
+  ],
+  "outdoor": true
+ },
+ {
+  "id": "marais_stop",
+  "name": "Rue Saint-Antoine",
+  "description": "The street back down to the river.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
  }
 ]
