@@ -91,6 +91,41 @@
    ]
   },
   {
+   "id": "pope",
+   "title": "The pope of existentialism",
+   "intro": "The papers call you the pope of existentialism. Journalists follow you from the Flore to the Pont-Royal, and girls in black ask you to sign their copies of Nausea.",
+   "objective": "Decide what to do with the journalists.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:sartre:pope",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "outro": "You move your writing table from the Flore to the bar of the Pont-Royal, which helps for a week.",
+   "choices": [
+    {
+     "id": "talk",
+     "label": "Answer them. Ideas should be argued in public",
+     "text": "The interviews multiply, and so do the misquotations. (Sartre was hounded by the press in 1945–47.)",
+     "rewards": {
+      "rep": 2
+     }
+    },
+    {
+     "id": "refuse",
+     "label": "Refuse them all and write",
+     "text": "They write about you anyway, with more invention. (Sartre was hounded by the press in 1945–47.)",
+     "rewards": {
+      "xp": {
+       "prose": 10
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "radio",
    "title": "On the radio",
    "intro": "Radio France offers Les Temps modernes a weekly broadcast. The general election is near, and General de Gaulle's new movement is gathering crowds.",

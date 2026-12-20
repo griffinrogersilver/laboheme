@@ -251,6 +251,14 @@ Some lives go on into a later era of the game once their first story is finished
 - **Picasso:** Jacques Doucet bought *Les Demoiselles d'Avignon* in 1924, on Breton's advice, for
   25,000 francs in instalments, and hung it at his house in Neuilly; it went to the Museum of Modern
   Art in 1939. *Interpretation:* the choice to hold out is the game's.
+- **Dalí:** the Vicomte and Vicomtesse de Noailles, who bought *Le Jeu lugubre* and paid for
+  Buñuel's *L'Âge d'or*, were his first great patrons; he was famously shy before Gala.
+  *Interpretation:* the dinner and the choice are the game's.
+- **Beauvoir:** Le Tabou, the jazz cellar on rue Dauphine, opened in 1947, with Boris Vian on
+  trumpet and Juliette Gréco among the regulars; Beauvoir went and wrote about the cellars.
+  *Interpretation:* the choice is the game's.
+- **Sartre:** the press called him the pope of existentialism and hounded him; he moved his writing
+  from the Flore to the bar of the Pont-Royal hotel. *Interpretation:* the choice is the game's.
 
 ## 4. Choices that let you depart from history
 

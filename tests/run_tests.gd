@@ -137,6 +137,7 @@ func _ready() -> void:
 	test_deeper_4()
 	test_deeper_5()
 	test_deeper_6()
+	test_deeper_7()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2903,3 +2904,15 @@ func test_deeper_6() -> void:
 		if t.get("npc", "") == "zelda":
 			drift = int(t["drift"])
 	check(drift == 3, "doubting Zelda's dancing strains the marriage")
+
+
+## Day 165: deeper first stories (Dalí, Beauvoir, Sartre). Every life now has fuller scenes.
+func test_deeper_7() -> void:
+	var has := func(pid: String, sid: String) -> bool:
+		return Data.plots[pid]["steps"].any(func(st): return st["id"] == sid)
+	check(has.call("dali", "noailles") and has.call("beauvoir", "tabou") and has.call("sartre", "pope"), "new scenes for Dalí, Beauvoir and Sartre")
+	var step: Dictionary = Data.plots["dali"]["steps"].filter(func(st): return st["id"] == "goemans")[0]
+	Game.new_game("dali", {})
+	Game.ui_lock = 0
+	Game.set_flag("dali:shy")
+	check(Plots.text(step, "intro").contains("shy young Catalan"), "Goemans's show opens with how you behaved at the Noailles'")

@@ -166,6 +166,70 @@
    ]
   },
   {
+   "id": "tabou",
+   "title": "Le Tabou",
+   "intro": "In a cellar on rue Dauphine the young crowd of Saint-Germain dances to jazz until dawn. Boris Vian plays the trumpet; a girl called Juliette Gréco sits on the stairs in black.",
+   "objective": "Go down to the Tabou, and decide how long to stay.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:sb_tabou",
+     "delta": 1,
+     "label": "Go to the Tabou"
+    },
+    {
+     "type": "flag",
+     "flag": "chose:beauvoir:tabou",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 12
+    }
+   },
+   "outro": "The newspapers call these children existentialists. Most of them have never read a word of yours.",
+   "actions": [
+    {
+     "id": "sb_tabou",
+     "label": "Go down to the Tabou cellar on rue Dauphine",
+     "location": "cafe",
+     "minutes": 150,
+     "once": true,
+     "needs": {
+      "social": 12,
+      "energy": -8
+     },
+     "story": {
+      "title": "Le Tabou",
+      "body": "Smoke, a trumpet, bodies jammed between stone walls. Someone recognises you and shouts your name over the band."
+     }
+    }
+   ],
+   "choices": [
+    {
+     "id": "dance",
+     "label": "Stay and dance until dawn",
+     "text": "You haven't danced like that since the Liberation. (Beauvoir did go to the cellars of Saint-Germain, and wrote about them.)",
+     "rewards": {
+      "needs": {
+       "inspiration": 8
+      }
+     }
+    },
+    {
+     "id": "work",
+     "label": "Have one drink, then go home and write",
+     "text": "The pages don't wait. (Beauvoir did go to the cellars of Saint-Germain, and wrote about them.)",
+     "rewards": {
+      "xp": {
+       "prose": 10
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "review",
    "title": "Les Temps modernes",
    "intro": "The monthly you founded with Sartre and Merleau-Ponty meets in Sartre's study on rue Bonaparte and argues about everything.",
