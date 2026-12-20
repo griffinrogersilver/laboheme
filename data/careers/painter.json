@@ -90,7 +90,7 @@
    "produce": {
     "type": "painting",
     "skill": "painting",
-    "base_value": 40
+    "base_value": 54
    },
    "xp": {
     "painting": 28
@@ -115,7 +115,7 @@
    "produce": {
     "type": "painting",
     "skill": "painting",
-    "base_value": 34,
+    "base_value": 46,
     "era_bonus": {
      "1874": 12,
      "1887": 8
