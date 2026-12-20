@@ -117,3 +117,24 @@ the medal bar sits 25 above the jury, so a rival only takes the medal in a narro
 rivalry's +2.5 to your own score roughly pays for itself. That's the intent: rivals add drama and
 the occasional sting, not a wall. No numbers changed. (One 1874 painter in 40 was evicted over
 70 days, which is noise at this sample size.)
+
+## Day 166 — painters caught up a little
+
+The simulator (`python3 tools/balance_sim.py <era> 30 10`) showed painters ending a month with about
+a third of a writer's money in every era (1872: 252 vs 760; 1925: 483 vs 1692; 1971: 1427 vs
+4605), while nobody was ever evicted. Painters should be the poorest of the artists, as they
+were, but not so far behind that the career feels like a trap.
+
+Change: the base value of a finished painting rises from 40 to 54 (studio) and from 34 to 46 (en
+plein air). Nothing else changes.
+
+```
+30 days, 10 runs      before        after        writer
+1872 painter           252 ₣  →     400 ₣         760 ₣
+1925 painter           483 ₣  →     789 ₣        1692 ₣
+1971 painter          1427 ₣  →    2190 ₣        4605 ₣
+```
+
+Evictions stay at 0% in every era and career. The bot plays efficiently; a real player sells less
+often and spends more, so the margin over rent is smaller in play than here. Life threads (debts,
+allowances) are not modelled in the simulator; their sums are small next to these totals.
