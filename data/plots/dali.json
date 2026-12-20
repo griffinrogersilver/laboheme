@@ -172,6 +172,16 @@
      "career_xp": 12,
      "counter": "dali_jeu"
     }
+   ],
+   "intro_if": [
+    {
+     "flag": "dali:gala",
+     "text": "Gala has stayed in Cadaqués with you, and you paint as if she were watching. A canvas full of strange figures, a staircase and a man in soiled trousers. Breton is fascinated; Georges Bataille writes about it; the Surrealists argue over what it means."
+    },
+    {
+     "flag": "dali:paint",
+     "text": "You've hidden in your studio all summer. A canvas full of strange figures, a staircase and a man in soiled trousers. Breton is fascinated; Georges Bataille writes about it; the Surrealists argue over what it means."
+    }
    ]
   },
   {

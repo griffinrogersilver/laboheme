@@ -130,7 +130,17 @@
      "inspiration": -20
     }
    },
-   "outro": "December 1922. Hadley packs all your manuscripts — originals and carbon copies — into a valise to bring them to you in Switzerland. At the Gare de Lyon she leaves it for a moment, and it is gone. Nearly everything you have written is lost, including your draft chapters. You will have to start again: shorter, harder, truer."
+   "outro": "December 1922. Hadley packs all your manuscripts — originals and carbon copies — into a valise to bring them to you in Switzerland. At the Gare de Lyon she leaves it for a moment, and it is gone. Nearly everything you have written is lost, including your draft chapters. You will have to start again: shorter, harder, truer.",
+   "intro_if": [
+    {
+     "flag": "hemingway:quit",
+     "text": "With no more dispatches to send, you write all day: stories, poems, the start of a novel. Everything is in those pages."
+    },
+    {
+     "flag": "hemingway:keep_job",
+     "text": "Between dispatches for the Star you write hard: stories, poems, the start of a novel."
+    }
+   ]
   },
   {
    "id": "dingo",
