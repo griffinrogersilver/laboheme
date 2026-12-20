@@ -260,6 +260,15 @@ Some lives go on into a later era of the game once their first story is finished
   *Interpretation:* the choice is the game's.
 - **Sartre:** the press called him the pope of existentialism and hounded him; he moved his writing
   from the Flore to the bar of the Pont-Royal hotel. *Interpretation:* the choice is the game's.
+- **Satie, "Relâche" (1925).** *Fact:* his last ballet *Relâche* opened in December 1924 with
+  René Clair's film *Entr'acte*, in which Satie appears on a rooftop with Picabia; young
+  composers including Sauguet and Désormière called themselves the École d'Arcueil; when he fell
+  ill he moved from the Grand Hôtel to the Hôtel Istria in Montparnasse; Milhaud and his wife,
+  Brancusi and Robert Caby looked after him; on 15 February 1925 Étienne de Beaumont arranged a
+  private room at the Hôpital Saint-Joseph; he died of cirrhosis on 1 July 1925. Nobody entered
+  his Arcueil room while he lived; afterwards friends found two pianos stacked, unopened letters,
+  many umbrellas and works he thought lost. *Interpretation:* the choice to give Milhaud the key
+  is the game's, and says so.
 
 ### Annie Kerlan, an invented life (day 169)
 

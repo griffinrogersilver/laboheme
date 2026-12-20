@@ -4,7 +4,7 @@
 era, a second chapter opens there through the café clock. Old **Monet** at Giverny in 1925 with
 the water lilies he promised France; **Cézanne** at the first independent exhibition in 1874;
 **Renoir**'s *Large Bathers* and **Verlaine** in his hospitals, both in 1887; **Valadon** at 12
-rue Cortot in 1925; **Colette** at her window over the Palais-Royal and **Picasso** at the
+rue Cortot and **Satie** in his last year, 1925; **Colette** at her window over the Palais-Royal and **Picasso** at the
 Grands-Augustins in 1947; **Beauvoir**'s appeal of the 343 and **Sartre**'s Flaubert in 1971.
 Montmartre now opens in 1925, by Métro, with its own map: avenue Junot and its villas where the maquis was, 12 rue Cortot's garden, and the Sacré-Cœur finished.
 
