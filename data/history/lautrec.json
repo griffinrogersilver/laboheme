@@ -1,0 +1,75 @@
+{
+ "id": "lautrec",
+ "cards": [
+  {
+   "id": "lt_1889",
+   "date": "6 October 1889",
+   "year": 1889,
+   "title": "The Moulin Rouge",
+   "text": "A new dance hall with a red windmill opens on the boulevard de Clichy. Your big circus painting hangs in its foyer, and you're there nearly every night.",
+   "after": {
+    "plot_done": "lautrec"
+   }
+  },
+  {
+   "id": "lt_1890",
+   "date": "January 1890",
+   "year": 1890,
+   "title": "Brussels",
+   "text": "At the banquet of Les XX, the painter Henry de Groux sneers at Van Gogh's pictures. You challenge him to a duel; friends calm things down, and de Groux leaves the group.",
+   "after": {
+    "plot_done": "lautrec"
+   },
+   "choices": [
+    {
+     "id": "defend",
+     "label": "Stand up for Vincent",
+     "outcome": "Signac says that if you're killed he'll take up the quarrel himself. (Historically, Lautrec challenged de Groux to defend Van Gogh's work.)",
+     "rewards": {
+      "rep": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "lt_1891",
+   "date": "1891",
+   "year": 1891,
+   "title": "La Goulue",
+   "text": "Your poster for the Moulin Rouge — La Goulue dancing, Valentin le Désossé in the foreground — goes up on the walls of Paris. Overnight you are famous.",
+   "after": {
+    "plot_done": "lautrec"
+   }
+  },
+  {
+   "id": "lt_1899",
+   "date": "February 1899",
+   "year": 1899,
+   "title": "Neuilly",
+   "text": "Drink has worn you down. After a collapse, your family has you committed to a clinic in Neuilly for three months; you draw the circus from memory to prove you're sane.",
+   "after": {
+    "plot_done": "lautrec"
+   }
+  },
+  {
+   "id": "lt_1901",
+   "date": "9 September 1901",
+   "year": 1901,
+   "title": "Malromé",
+   "text": "You die at your mother's château at Malromé, aged thirty-six, leaving hundreds of paintings and thousands of drawings.",
+   "after": {
+    "plot_done": "lautrec"
+   }
+  },
+  {
+   "id": "lt_1922",
+   "date": "1922",
+   "year": 1922,
+   "title": "Albi",
+   "text": "Your mother's gift of your work becomes the Musée Toulouse-Lautrec in Albi, where you were born.",
+   "after": {
+    "plot_done": "lautrec"
+   }
+  }
+ ]
+}

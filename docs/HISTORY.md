@@ -218,6 +218,16 @@ National Gallery of Art). Van Gogh's weeks in Auvers (1890) fall outside the gam
   Abatino; French citizenship by marrying Jean Lion in 1937; the Resistance; the Panthéon on
   30 November 2021 (France 24; paris.fr; ministère des Armées; PBS). Looked up 19 December 2026.
 
+## Toulouse-Lautrec (day 119)
+
+1887: the studio at 27 rue Caulaincourt (the corner of rue Tourlaque); Cormon's studio and Van
+Gogh; Aristide Bruant's Le Mirliton, which hung his work and for which he made his first
+lithograph in 1887; Valadon; Theo van Gogh buying *Poudre de riz* for Goupil; eleven works with
+Les XX in Brussels in February 1888 at Octave Maus's invitation; the 1890 challenge to Henry de
+Groux in Van Gogh's defence; the clinic at Neuilly in 1899; his death at Malromé on 9 September
+1901 (looked up 19 December 2026: EBSCO; Encyclopaedia Britannica; Museo Thyssen). The Moulin
+Rouge opening (6 October 1889) and the Albi museum (1922) are standard facts.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:

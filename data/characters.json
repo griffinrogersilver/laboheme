@@ -109,6 +109,33 @@
   }
  },
  {
+  "id": "lautrec",
+  "name": "Henri de Toulouse-Lautrec",
+  "career": "painter",
+  "era": "1887",
+  "rank": 4,
+  "money": 120,
+  "reputation": 15,
+  "home_level": 2,
+  "skills": {
+   "painting": 5,
+   "charm": 4
+  },
+  "look": {
+   "skin": "#e8c0a0",
+   "hair": "#1a1010",
+   "coat": "#2a2a2a",
+   "hat": "#1a1a1a",
+   "beard": true
+  },
+  "blurb": "Twenty-two, a count's son from Albi with a studio on rue Caulaincourt. He trained at Cormon's alongside Vincent van Gogh, and draws the cabarets of Montmartre night after night.",
+  "coda": "The real Toulouse-Lautrec made the posters that defined the Moulin Rouge, and died at thirty-six, in 1901.",
+  "home": {
+   "name": "Your studio, 27 rue Caulaincourt",
+   "note": "The top-floor studio on the corner of rue Tourlaque, cluttered with canvases, costumes and bottles."
+  }
+ },
+ {
   "id": "valadon",
   "name": "Suzanne Valadon",
   "career": "painter",

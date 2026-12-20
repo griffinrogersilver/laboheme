@@ -346,3 +346,12 @@ last weeks), and Monet's own story linked to Argenteuil.
 | 114 | Auvers-sur-Oise (1872, 1874): Cézanne, Gachet, Daubigny, Pissarro | `feature/auvers` |
 | 115 | Polish: the Hanged Man's House, Monet's Paris room | `polish/auvers-monet` |
 | **116** | Checkpoint 29 | `docs-cp29` |
+
+## v3.2 lives (days 117–120)
+
+| Day | Work | Branch |
+|---|---|---|
+| 117 | Suzanne Valadon (1887) | `plot/valadon-baker` |
+| 118 | Josephine Baker (1925) | `plot/valadon-baker` |
+| 119 | Toulouse-Lautrec (1887) | `plot/lautrec` |
+| **120** | Checkpoint 30 | `docs` |

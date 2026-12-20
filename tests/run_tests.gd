@@ -100,6 +100,7 @@ func _ready() -> void:
 	test_montmartre()
 	test_auvers()
 	test_valadon_baker()
+	test_lautrec()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2086,5 +2087,28 @@ func test_valadon_baker() -> void:
 	Game.plot_state["baker"]["done"] = true
 	ids = H.due().map(func(c): return c["id"])
 	check(ids.has("jb_1939") and ids.has("jb_2021"), "the Resistance and the Panthéon follow her story")
+	Game.scene_id = "seine"
+	Game.ui_lock = 0
+
+
+## Toulouse-Lautrec (1887).
+func test_lautrec() -> void:
+	Game.new_game("lautrec", {})
+	Game.ui_lock = 0
+	check(Game.era_id == "1887" and Game.career_id == "painter", "Lautrec starts as a painter in 1887")
+	check(Data.location_name("home", "1887").contains("Caulaincourt"), "his studio is on rue Caulaincourt")
+	var World = load("res://scripts/world/world.gd")
+	var w = World.new()
+	add_child(w)
+	w.load_scene("montmartre")
+	var who: Array = w.people_here().map(func(n): return n["id"])
+	check(who.has("valadon") and not who.has("lautrec"), "Valadon is on the Butte; you don't meet yourself")
+	w.queue_free()
+	var steps: Array = Data.plots["lautrec"]["steps"]
+	check(steps[3]["conditions"][0]["key"] == "talk:valadon", "his story sends him up the hill to Valadon")
+	var H = load("res://scripts/systems/history.gd")
+	Game.plot_state["lautrec"]["done"] = true
+	var ids: Array = H.due().map(func(c): return c["id"])
+	check(ids.has("lt_1889") and ids.has("lt_1891"), "the Moulin Rouge and La Goulue follow his story")
 	Game.scene_id = "seine"
 	Game.ui_lock = 0
