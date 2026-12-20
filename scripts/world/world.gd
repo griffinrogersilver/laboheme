@@ -146,6 +146,10 @@ func _spawn_npcs() -> void:
 ## v3.2: who is in this scene in this era. A scene with "residents" shows only them
 ## ({npc, at, eras}); the Seine shows the era's people except those who live in a scene.
 func people_here() -> Array:
+	return _people_here().filter(func(d): return Game.character_id == "" or d.get("character", "") != Game.character_id)   # don't meet yourself
+
+
+func _people_here() -> Array:
 	var out: Array = []
 	if scene.residents.is_empty():
 		for data in Data.npcs_in_era(Game.era_id):

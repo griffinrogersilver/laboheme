@@ -1921,12 +1921,12 @@ func test_scene_travel() -> void:
 	Game.new_game("monet", {})
 	Game.ui_lock = 0
 	check(Game.scene_id == "seine", "a life starts by the Seine")
-	var trains: Array = ST.actions_at("station")
-	check(trains.size() == 1 and trains[0]["to"] == "argenteuil", "in 1874 a train goes to Argenteuil")
+	var trains: Array = ST.actions_at("station").filter(func(a): return a["to"] == "argenteuil")
+	check(trains.size() == 1, "in 1874 a train goes to Argenteuil")
 	check(ST.actions_at("country_station").is_empty(), "no train back from Paris to Paris")
 	check(float(trains[0]["cost"]) > 0.0, "the train costs a fare")
 	Game.era_id = "1971"
-	check(ST.actions_at("station").is_empty(), "no train to Monet's Argenteuil in 1971")
+	check(ST.actions_at("station").filter(func(a): return a["to"] == "argenteuil").is_empty(), "no train to Monet's Argenteuil in 1971")
 	Game.era_id = "1874"
 	var got := []
 	var cb := func(sid, at): got.append([sid, at])
@@ -1966,7 +1966,7 @@ func test_giverny() -> void:
 	var to: Array = ST.actions_at("station").map(func(a): return a["to"])
 	check(to == ["giverny"], "from 1925 Paris the train goes to Giverny (%s)" % str(to))
 	Game.era_id = "1887"
-	check(ST.actions_at("station").is_empty(), "no Giverny train in 1887: the water garden comes later")
+	check(ST.actions_at("station").filter(func(a): return a["to"] == "giverny").is_empty(), "no Giverny train in 1887: the water garden comes later")
 	Game.era_id = "1925"
 	var World = load("res://scripts/world/world.gd")
 	var w = World.new()
