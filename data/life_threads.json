@@ -417,6 +417,12 @@
      "set": {
       "muse": 6
      }
+    },
+    {
+     "flag": "hemingway:hurt",
+     "set": {
+      "drift": 3
+     }
     }
    ]
   },
@@ -443,7 +449,21 @@
     "title": "Late",
     "text": "You and Zelda fight, make up, and fight again. The parties get later.",
     "inspiration": 6
-   }
+   },
+   "when": [
+    {
+     "flag": "fitzgerald:encourage",
+     "set": {
+      "muse": 6
+     }
+    },
+    {
+     "flag": "fitzgerald:doubt",
+     "set": {
+      "drift": 3
+     }
+    }
+   ]
   },
   {
    "kind": "debt",

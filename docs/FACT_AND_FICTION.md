@@ -242,6 +242,15 @@ Some lives go on into a later era of the game once their first story is finished
   Hemingway's *The Torrents of Spring* (1926) parodied Sherwood Anderson; Stein and Hemingway
   drifted apart, she mocked him in 1933 and he answered in *A Moveable Feast*. *Interpretation:*
   the choice to forgive him is the game's.
+- **Hemingway:** he taught Ezra Pound to box and Pound read and cut his work. In December 1922
+  Hadley lost a valise with his manuscripts at the Gare de Lyon; she was distraught on the way to
+  Lausanne, and only a couple of stories survived. *Interpretation:* what he says to her is the
+  game's choice.
+- **Fitzgerald:** Zelda studied ballet with Lubov Egorova from 1927, obsessively; her first
+  breakdown came in 1930. *Interpretation:* Scott's response is the game's choice.
+- **Picasso:** Jacques Doucet bought *Les Demoiselles d'Avignon* in 1924, on Breton's advice, for
+  25,000 francs in instalments, and hung it at his house in Neuilly; it went to the Museum of Modern
+  Art in 1939. *Interpretation:* the choice to hold out is the game's.
 
 ## 4. Choices that let you depart from history
 

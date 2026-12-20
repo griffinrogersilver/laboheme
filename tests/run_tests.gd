@@ -136,6 +136,7 @@ func _ready() -> void:
 	test_deeper_3()
 	test_deeper_4()
 	test_deeper_5()
+	test_deeper_6()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2886,3 +2887,19 @@ func test_deeper_5() -> void:
 	var line: String = Game.talk_to("agostina")
 	Game.ui_lock = 0
 	check(line.contains("kind one") or Plots.dialogue_override("agostina") != "", "Agostina remembers you left her the pictures")
+
+
+## Day 165: deeper first stories (Hemingway, Fitzgerald, Picasso).
+func test_deeper_6() -> void:
+	var has := func(pid: String, sid: String) -> bool:
+		return Data.plots[pid]["steps"].any(func(st): return st["id"] == sid)
+	check(has.call("hemingway", "pound") and has.call("fitzgerald", "egorova") and has.call("picasso", "doucet"), "new scenes for Hemingway, Fitzgerald and Picasso")
+	var LT = load("res://scripts/systems/life_threads.gd")
+	Game.new_game("fitzgerald", {})
+	Game.ui_lock = 0
+	Game.set_flag("fitzgerald:doubt")
+	var drift := -1
+	for t in LT.threads():
+		if t.get("npc", "") == "zelda":
+			drift = int(t["drift"])
+	check(drift == 3, "doubting Zelda's dancing strains the marriage")

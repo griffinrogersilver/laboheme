@@ -123,6 +123,40 @@
    ]
   },
   {
+   "id": "doucet",
+   "title": "Les Demoiselles",
+   "intro": "The great couturier and collector Jacques Doucet wants the huge, violent picture of five women you painted in 1907 and rolled up in your studio. Breton has talked him into it.",
+   "objective": "Decide about Les Demoiselles d'Avignon.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:picasso:doucet",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "outro": "Doucet hangs it at the top of a staircase in his new house at Neuilly.",
+   "choices": [
+    {
+     "id": "sell",
+     "label": "Let him have it for 25,000 francs, paid in instalments",
+     "text": "He promises it will go to the Louvre one day. It won't: it goes to New York. (Doucet bought it in 1924 for 25,000 francs.)",
+     "rewards": {
+      "money": 40
+     }
+    },
+    {
+     "id": "hold",
+     "label": "Ask for more. It's the most important picture you've painted",
+     "text": "He haggles, then pays anyway. (Doucet bought it in 1924 for 25,000 francs; it is now at the Museum of Modern Art in New York.)",
+     "rewards": {
+      "money": 30,
+      "rep": 1
+     }
+    }
+   ]
+  },
+  {
    "id": "rosenberg",
    "title": "Next door",
    "intro": "Paul Rosenberg has collectors waiting: Americans with dollars, now that the franc is falling.",
@@ -138,7 +172,17 @@
    "rewards": {
     "money": 100
    },
-   "outro": "The price makes the newspapers. In Montparnasse young painters who live on bread read it out loud."
+   "outro": "The price makes the newspapers. In Montparnasse young painters who live on bread read it out loud.",
+   "intro_if": [
+    {
+     "flag": "picasso:sell",
+     "text": "After selling Les Demoiselles so cheaply, you leave the prices to Paul Rosenberg. He has collectors waiting: Americans with dollars, now that the franc is falling."
+    },
+    {
+     "flag": "picasso:hold",
+     "text": "You held out with Doucet, and Paul Rosenberg has noticed. He has collectors waiting: Americans with dollars, now that the franc is falling."
+    }
+   ]
   },
   {
    "id": "olga",
