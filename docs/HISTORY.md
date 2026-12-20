@@ -333,6 +333,14 @@ as its main orchestra (Wikipedia, La Coupole). The Jockey (to 1932), Calder's ci
 1926–1930s) and the Wall Street crash (October 1929) are covered above or standard facts.
 Léon Dorval is invented; the biguine is described in general terms.
 
+## The Hanging (day 138)
+
+The first independent exhibition, 15 April–15 May 1874 at 35 boulevard des Capucines (looked up
+for Cézanne, day 130); Louis Leroy's "L'Exposition des impressionnistes" in *Le Charivari*,
+25 April 1874, named after Monet's *Impression, soleil levant*; Monet and Renoir at Argenteuil
+in summer 1874 (above). "Some thirty painters" and the red walls are standard descriptions.
+Jules and his master are invented.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:
