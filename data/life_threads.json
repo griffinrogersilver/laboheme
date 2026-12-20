@@ -600,7 +600,15 @@
    "pressure": "Your landlady stops you on the stairs.",
    "pay_label": "Pay the rent",
    "clear_title": "Rent paid",
-   "clear_text": "The rent's paid. You buy a round to celebrate, and you're short again."
+   "clear_text": "The rent's paid. You buy a round to celebrate, and you're short again.",
+   "when": [
+    {
+     "flag": "kiki:own",
+     "set": {
+      "interest": 0.02
+     }
+    }
+   ]
   }
  ]
 }

@@ -44,6 +44,41 @@
    ]
   },
   {
+   "id": "studios",
+   "title": "Sitting",
+   "intro": "Before Man Ray there were the painters: Kisling, Foujita, Soutine. Sitting still for hours is still the surest way to pay the rent.",
+   "objective": "Pose in the painters' studios twice.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "kk_pose",
+     "delta": 2,
+     "label": "Sessions posing"
+    }
+   ],
+   "rewards": {
+    "money": 20
+   },
+   "outro": "Foujita painted you lying on a white sheet against a toile de Jouy; it was the hit of the 1922 Salon d'Automne. You still sit for him when he asks.",
+   "actions": [
+    {
+     "id": "kk_pose",
+     "label": "Pose for a painter in his studio",
+     "location": "studio",
+     "minutes": 180,
+     "needs": {
+      "energy": -8,
+      "social": 6
+     },
+     "story": {
+      "title": "Sitting",
+      "body": "Three hours without moving, then a sandwich and gossip. Kisling pays on time. Foujita draws with a fine brush and talks about Japan."
+     },
+     "counter": "kk_pose"
+    }
+   ]
+  },
+  {
    "id": "man_ray",
    "title": "Eight years",
    "intro": "Man Ray has a new assistant, a young American photographer called Lee Miller. You've seen how he looks at her.",
@@ -113,6 +148,49 @@
     }
    },
    "outro": "Bright, naive, funny: circus people, sailors, yourself. Nobody else paints like you."
+  },
+  {
+   "id": "broca",
+   "title": "Henri",
+   "intro": "Henri Broca, a journalist and cartoonist, runs a little magazine about Montparnasse. He wants to publish your memoirs, and he wants you.",
+   "objective": "Talk to Henri Broca, and decide.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:broca",
+     "delta": 1,
+     "label": "Talk to Henri"
+    },
+    {
+     "type": "flag",
+     "flag": "chose:kiki:broca",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 10
+    }
+   },
+   "outro": "Henri publishes your Souvenirs in 1929 and promotes them everywhere. Within two years his health breaks down, and for a time you look after him.",
+   "choices": [
+    {
+     "id": "trust",
+     "label": "Let Henri manage everything: the book, the gala, the money",
+     "text": "He's tireless. The book is everywhere. (Broca published and promoted Kiki's memoirs in 1929.)",
+     "rewards": {
+      "rep": 2
+     }
+    },
+    {
+     "id": "own",
+     "label": "Keep your own money and your own say",
+     "text": "He sulks, then agrees. The book comes out anyway. (Broca published and promoted Kiki's memoirs in 1929.)",
+     "rewards": {
+      "money": 15
+     }
+    }
+   ]
   },
   {
    "id": "memoirs",

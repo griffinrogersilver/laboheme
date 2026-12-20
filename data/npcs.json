@@ -3071,5 +3071,89 @@
    "area": "Latin Quarter",
    "exit": "north"
   }
+ },
+ {
+  "id": "broca",
+  "name": "Henri Broca",
+  "role": "Journalist and cartoonist, publisher of Kiki's memoirs",
+  "eras": [
+   "1929"
+  ],
+  "haunt": "cafe",
+  "historical": true,
+  "look": {
+   "skin": "#ecd2bc",
+   "hair": "#2a1a10",
+   "coat": "#3a3a4a"
+  },
+  "lines": [
+   "Kiki, the magazine needs a cover, and you're the cover.",
+   "The memoirs will sell; I'll see to it.",
+   "Everyone in Montparnasse knows you. Now all France will."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "Montparnasse",
+   "area": "Montparnasse",
+   "exit": "south"
+  },
+  "lines_if": [
+   {
+    "flag": "kiki:trust",
+    "lines": [
+     "Leave it to me: the gala, the posters, the press. You just be Kiki.",
+     "I've booked you three interviews and a signing."
+    ]
+   },
+   {
+    "flag": "kiki:own",
+    "lines": [
+     "Your money, your say. Fine. You're a hard woman, Kiki.",
+     "Can I at least choose the cover?"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "simenon",
+  "name": "Georges Simenon",
+  "role": "Young Belgian writer of popular novels",
+  "eras": [
+   "1925"
+  ],
+  "haunt": "cafe",
+  "historical": true,
+  "look": {
+   "skin": "#f0d8c0",
+   "hair": "#3a2a1a",
+   "coat": "#4a4a3a"
+  },
+  "lines": [
+   "Eighty pages a day. Under eleven names.",
+   "I'll answer your letters, Joséphine. All of them.",
+   "One day I'll write a proper book. With a policeman in it, maybe."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "Place des Vosges",
+   "area": "The Marais",
+   "exit": "south"
+  },
+  "lines_if": [
+   {
+    "flag": "baker:keep",
+    "lines": [
+     "Your diary for tomorrow: fittings at ten, the Folies at eight, and me at midnight.",
+     "I write faster when you're in the room."
+    ]
+   },
+   {
+    "flag": "baker:send",
+    "lines": [
+     "You're right. If I stay, I'll be Mr Josephine Baker.",
+     "I'm writing a policeman. A big, slow, patient one."
+    ]
+   }
+  ]
  }
 ]
