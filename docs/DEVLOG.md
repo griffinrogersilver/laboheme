@@ -725,3 +725,15 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
   validator walks every era of every scene.
 
 **Verified:** 4263/4263 tests in Godot 4.8 on the target machine; smoke test clean (36 screens).
+## Checkpoint 32 — Day 128 (the Latin Quarter, village detail, Left Bank, night lights)
+
+**Built**
+- Day 124: the Latin Quarter in every era.
+- Day 125: captioned street detail in Montmartre, Argenteuil, Giverny and Auvers.
+- Day 126: Left Bank, a 1925 guest story through Montparnasse, the Latin Quarter and Les Halles.
+- Day 127: props glow at night in their eras (the Citroën tower, Métro lamps, kiosks).
+
+**Decisions**
+- Guest-story guides are invented; real people stay in captions and history cards.
+
+**Verified:** 4302/4302 tests in Godot 4.8 on the target machine; smoke test clean (37 screens).
