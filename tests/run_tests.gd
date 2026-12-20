@@ -140,6 +140,7 @@ func _ready() -> void:
 	test_deeper_7()
 	test_kerlan()
 	test_montmartre_1925_map()
+	test_satie_1925()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2967,3 +2968,19 @@ func test_montmartre_1925_map() -> void:
 	w.player = null
 	p.free()
 	w.queue_free()
+
+
+## Day 171: Satie's later chapter, 1925.
+func test_satie_1925() -> void:
+	Game.new_game("satie", {})
+	Game.ui_lock = 0
+	check(Game.plot_state.has("satie_1925") and not Plots._shows_now("satie_1925"), "Satie's 1925 chapter waits for his first story")
+	Game.plot_state["satie"]["done"] = true
+	Game.bump("plot_done:satie")
+	Game.era_id = "1925"
+	Plots.check()
+	Game.ui_lock = 0
+	check(Plots.current_step("satie_1925").get("id", "") == "relache", "in 1925 it opens with Relâche")
+	var last: Dictionary = Data.plots["satie_1925"]["steps"][-1]
+	Game.set_flag("satie_1925:key")
+	check(Plots.text(last, "outro").contains("Milhaud already knew"), "the ending remembers who had the key")

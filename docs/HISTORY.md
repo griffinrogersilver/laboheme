@@ -442,6 +442,13 @@ café can play it.
 - "Testimony against Gertrude Stein" (Matisse, Braque, Tzara, Salmon, the Jolases), supplement
   to *transition*, February 1935.
 
+## Day 171: Satie in 1925
+
+- Hôpital Saint-Joseph room arranged by Étienne de Beaumont (15 February 1925); the Hôtel Istria;
+  Caby, Milhaud, Brancusi as carers; death 1 July 1925; the Arcueil room (Interlude.hk; Robert
+  Orledge in *Erik Satie* (Cambridge, 2021 ed.); Gresham College lecture "Erik Satie: Poet,
+  Playwright and Composer").
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.
