@@ -141,6 +141,7 @@ func _ready() -> void:
 	test_kerlan()
 	test_montmartre_1925_map()
 	test_satie_1925()
+	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2984,3 +2985,14 @@ func test_satie_1925() -> void:
 	var last: Dictionary = Data.plots["satie_1925"]["steps"][-1]
 	Game.set_flag("satie_1925:key")
 	check(Plots.text(last, "outro").contains("Milhaud already knew"), "the ending remembers who had the key")
+
+
+## Day 174: every life's stories can be played through by a bot; report dead ends and slow steps.
+func test_playthroughs() -> void:
+	var PT = load("res://tests/playthrough.gd")
+	for cid in Data.characters:
+		if cid == "custom" or Data.characters[cid].get("hidden", false):
+			continue
+		var r: Dictionary = PT.run(cid)
+		print("PLAYTHROUGH %s days=%s slow=%s dead=%s unfinished=%s" % [cid, str(r["plots"]), str(r["slow"]), str(r["dead_ends"]), str(r["unfinished"])])
+		check(r["unfinished"].is_empty(), "%s: every story can be finished" % cid)

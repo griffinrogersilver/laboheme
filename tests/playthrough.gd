@@ -1,0 +1,168 @@
+extends RefCounted
+## Day 174: a bot that plays a life's stories the way a player would, to find dead ends and slow
+## stretches. Each day it tops up its needs (survival is the balance simulator's job), then tries
+## to meet the current step's conditions with the game's own actions: story actions wherever they
+## are, talking to people, travelling through the clock, the career's ordinary work, and the
+## first option at every decision. Anything it can only meet by forcing a counter is a dead end.
+
+const MAX_DAYS := 160
+const SLOW_DAYS := 30   # a single step that takes longer than this is reported as slow
+
+
+static func run(char_id: String) -> Dictionary:
+	Game.new_game(char_id, {})
+	Game.ui_lock = 0
+	var report := {"character": char_id, "plots": {}, "dead_ends": [], "slow": [], "unfinished": []}
+	var mine: Array = []
+	for pid in Game.plot_state:
+		var who: String = String(Data.plots[pid].get("character", ""))
+		if who == char_id:
+			mine.append(pid)
+	var step_started := {}
+	for day in MAX_DAYS:
+		for k in Game.needs:
+			Game.needs[k] = 80.0
+		for attempt in 6:
+			Plots.check()
+			Game.ui_lock = 0
+			for pending in Plots.pending_choices():
+				var st: Dictionary = pending[1]
+				Plots.choose(pending[0], st["id"], st["choices"][0]["id"])
+				Game.ui_lock = 0
+			var pid := _current_plot(mine)
+			if pid == "":
+				break
+			var step := Plots.current_step(pid)
+			var key: String = pid + "/" + String(step.get("id", ""))
+			if not step_started.has(key):
+				step_started[key] = day
+			elif day - int(step_started[key]) > SLOW_DAYS:
+				if not report["slow"].has(key):
+					report["slow"].append(key)
+				_force_all(step)   # move on, so the rest of the story is still tested
+				continue
+			for c in step.get("conditions", []):
+				if not Plots.cond_met(c):
+					_try(c, report, key)
+		for pid in mine:
+			if Game.plot_state[pid].get("done", false) and not report["plots"].has(pid):
+				report["plots"][pid] = day
+		if _current_plot(mine) == "":
+			break
+		Game.skip_days(1)
+	for pid in mine:
+		if not report["plots"].has(pid):
+			report["unfinished"].append(pid)
+	return report
+
+
+## The first unfinished story of this life whose turn has come (a later chapter waits for its first).
+static func _current_plot(mine: Array) -> String:
+	for pid in mine:
+		if Game.plot_state[pid].get("done", false):
+			continue
+		var after: String = String(Data.plots[pid].get("after", ""))
+		if after != "" and not Game.plot_state.get(after, {}).get("done", false):
+			continue
+		return pid
+	return ""
+
+
+static func _try(c: Dictionary, report: Dictionary, where: String) -> void:
+	match c.get("type", ""):
+		"counter":
+			var key: String = c["key"]
+			if key.begins_with("talk:"):
+				Game.talk_to(key.substr(5))
+			elif key.begins_with("visit_scene:") or key.begins_with("visit:"):
+				Game.bump(key)   # walking there is the world's job; the scene itself is validated
+			elif not _do_action_for(key):
+				Game.bump(key, int(c.get("delta", 1)))
+				var tag := where + " " + key
+				if not report["dead_ends"].has(tag):
+					report["dead_ends"].append(tag)
+		"era":
+			Game.travel_to_era(c["era"])
+		"rel":
+			Game.talk_to(c["npc"])
+		"days", "total":
+			pass
+		"flag":
+			if not String(c["flag"]).begins_with("chose:"):
+				_do_action_setting(c["flag"])
+		_:
+			_work()
+
+
+## Does the story action (or any action counting towards `key`) and returns true if one exists.
+static func _do_action_for(key: String) -> bool:
+	var want := key.substr(7) if key.begins_with("action:") else ""
+	for loc in Data.locations:
+		for a in Game.actions_at(loc):
+			var hit: bool = (want != "" and a.get("id", "") == want) or a.get("counter", "") == key \
+				or (key.begins_with("create") and a.has("produce"))
+			if hit:
+				_perform(a)
+				return true
+	return false
+
+
+static func _do_action_setting(flag: String) -> void:
+	for loc in Data.locations:
+		for a in Game.actions_at(loc):
+			if a.get("set_flags", []).has(flag):
+				_perform(a)
+				return
+
+
+## The career's ordinary work: whatever makes things, earns or teaches, wherever it's offered.
+static func _work() -> void:
+	var done := 0
+	for loc in Data.locations:
+		for a in Game.actions_at(loc):
+			if done >= 3:
+				return
+			if a.has("produce") or a.has("xp") or String(a.get("id", "")).contains("sell"):
+				if Game.action_blocker(a) == "":
+					Game.do_action(a)
+					Game.ui_lock = 0
+					done += 1
+
+
+static func _perform(a: Dictionary) -> void:
+	var why := Game.action_blocker(a)
+	if why != "":
+		var eras: Array = a.get("requires", {}).get("eras", [])
+		if not eras.is_empty() and not eras.has(Game.era_id):
+			Game.travel_to_era(eras[0])
+		else:
+			Game.money += 100.0   # the bot isn't testing money here
+			for k in Game.needs:
+				Game.needs[k] = 90.0
+	Game.do_action(a)
+	Game.ui_lock = 0
+
+
+static func _force_all(step: Dictionary) -> void:
+	for c in step.get("conditions", []):
+		match c.get("type", ""):
+			"counter":
+				Game.bump(c["key"], int(c.get("delta", 1)))
+			"rep":
+				Game.reputation = maxf(Game.reputation, float(c["value"]))
+			"skill":
+				while Game.skill_level(c["skill"]) < int(c["level"]):
+					Game.add_skill_xp(c["skill"], 200)
+			"money":
+				Game.money = maxf(Game.money, float(c["amount"]))
+			"rel":
+				Game.relationships[c["npc"]] = int(c["value"])
+			"rank":
+				Game.career_rank = maxi(Game.career_rank, int(c["rank"]))
+			"flag":
+				if not String(c["flag"]).begins_with("chose:"):
+					Game.set_flag(c["flag"])
+			"best":
+				Game.bump("best:" + c["work"], int(c["min"]))
+			"era":
+				Game.travel_to_era(c["era"])
