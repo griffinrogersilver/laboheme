@@ -1531,5 +1531,188 @@
   "actions": [],
   "outdoor": true,
   "map_label": false
+ },
+ {
+  "id": "saint_eustache",
+  "name": "Saint-Eustache",
+  "description": "The great Gothic and Renaissance church of the market quarter, with one of the finest organs in Paris.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "eustache_organ",
+    "label": "Listen to the organ",
+    "minutes": 60,
+    "needs": {
+     "inspiration": 14,
+     "energy": 2
+    },
+    "xp": {
+     "music": 4
+    }
+   },
+   {
+    "id": "eustache_rest",
+    "label": "Sit in the cool of the nave",
+    "minutes": 40,
+    "needs": {
+     "energy": 8,
+     "inspiration": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "soupe",
+  "name": "The onion-soup bistro",
+  "description": "A low bistro that opens before dawn: onion soup under a crust of cheese for porters, market women and revellers on their way home.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "soupe_bowl",
+    "label": "Onion soup at dawn",
+    "minutes": 40,
+    "needs": {
+     "hunger": 30,
+     "social": 6,
+     "energy": 4
+    },
+    "cost": 1
+   },
+   {
+    "id": "soupe_zinc",
+    "label": "A glass at the zinc with the porters",
+    "minutes": 30,
+    "needs": {
+     "social": 10
+    },
+    "cost": 1
+   }
+  ]
+ },
+ {
+  "id": "halles_bistro",
+  "name": "Marchand de vins",
+  "description": "A wine merchant's bar where market traders settle their accounts over a glass.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "bistro_deal",
+    "label": "Listen in on the traders' deals",
+    "minutes": 60,
+    "needs": {
+     "social": 6,
+     "inspiration": 4
+    },
+    "xp": {
+     "commerce": 8
+    }
+   },
+   {
+    "id": "bistro_wine",
+    "label": "A glass of red",
+    "minutes": 30,
+    "needs": {
+     "social": 6
+    },
+    "cost": 1
+   }
+  ]
+ },
+ {
+  "id": "halles_market",
+  "name": "The market pavilions",
+  "description": "Baltard's pavilions of iron and glass: meat, fish, butter, cheese, poultry, fruit and flowers, bought and sold through the night.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "halles_buy",
+    "label": "Buy cheap food at the end of the market",
+    "minutes": 30,
+    "needs": {
+     "hunger": 18
+    },
+    "cost": 1
+   },
+   {
+    "id": "halles_sketch",
+    "label": "Sketch the market by lamplight",
+    "minutes": 120,
+    "needs": {
+     "energy": -6,
+     "inspiration": 8
+    },
+    "xp": {
+     "painting": 12
+    }
+   },
+   {
+    "id": "halles_porter",
+    "label": "Carry crates for a night with the porters",
+    "minutes": 240,
+    "needs": {
+     "energy": -24,
+     "social": 4
+    },
+    "xp": {
+     "commerce": 4
+    },
+    "earn": {
+     "base": 3,
+     "per_level": 0.3,
+     "skill": "commerce"
+    },
+    "earn_label": "for a night's carrying"
+   }
+  ],
+  "eras": [
+   "1872",
+   "1874",
+   "1887",
+   "1925",
+   "1929",
+   "1947"
+  ]
+ },
+ {
+  "id": "halles_site",
+  "name": "The demolition site",
+  "description": "The emptied pavilions behind their hoardings, the iron coming down girder by girder.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "site_watch",
+    "label": "Watch the pavilions come down",
+    "minutes": 60,
+    "needs": {
+     "inspiration": 10,
+     "social": 2
+    }
+   },
+   {
+    "id": "site_sketch",
+    "label": "Draw the iron skeletons before they're gone",
+    "minutes": 120,
+    "needs": {
+     "energy": -6,
+     "inspiration": 6
+    },
+    "xp": {
+     "painting": 12
+    }
+   }
+  ],
+  "outdoor": true,
+  "eras": [
+   "1971"
+  ]
+ },
+ {
+  "id": "halles_stop",
+  "name": "The rue des Halles",
+  "description": "The street down to the river.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
  }
 ]

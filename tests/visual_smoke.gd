@@ -189,6 +189,16 @@ func _ready() -> void:
 	main.player.position = Vector2(Vector2i(13, 6) * 16) + Vector2(8, 10)
 	main.player.camera.reset_smoothing()
 	await _shot("33_montparnasse_1929_night")
+	Game.scene_id = "les_halles"
+	for shot in [["1872", 5 * 60, "34_les_halles_1872_dawn"], ["1971", 14 * 60, "35_les_halles_1971"]]:
+		Game.era_id = shot[0]
+		Game.minute = shot[1]
+		Events.scene_changed.emit("les_halles", "halles_stop")
+		Events.time_changed.emit()
+		main.world.queue_redraw()
+		main.player.position = Vector2(Vector2i(22, 12) * 16) + Vector2(8, 10)
+		main.player.camera.reset_smoothing()
+		await _shot(shot[2])
 	Game.era_id = "1874"
 	Game.scene_id = "seine"
 	Events.scene_changed.emit("seine", "home")

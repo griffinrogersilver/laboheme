@@ -2077,5 +2077,126 @@
    "address": "A room in rue de la Gaîté",
    "exit": "west"
   }
+ },
+ {
+  "id": "zola",
+  "name": "Émile Zola",
+  "role": "Novelist",
+  "eras": [
+   "1872"
+  ],
+  "haunt": "halles_market",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#e0c0a0",
+   "hair": "#3a2a20",
+   "coat": "#2a2a2a",
+   "beard": true
+  },
+  "lines": [
+   "I come here with my friend Paul Alexis at every hour of the night. One day all of this goes into a novel.",
+   "Iron and glass — a modern city built just to feed Paris. Nobody has written about it yet.",
+   "Cheeses, fish, cabbages: I write down every smell in my notebook.",
+   "The fat and the thin, that's the story. Those who eat well, and those who watch them."
+  ],
+  "schedule": "writer",
+  "home": {
+   "address": "Rue La Condamine, Batignolles",
+   "exit": "west"
+  }
+ },
+ {
+  "id": "bastien",
+  "name": "Bastien",
+  "role": "Fort des Halles (market porter)",
+  "eras": [
+   "1872",
+   "1874",
+   "1887",
+   "1925",
+   "1929",
+   "1947"
+  ],
+  "haunt": "halles_market",
+  "historical": false,
+  "scene_only": true,
+  "look": {
+   "skin": "#d8a878",
+   "hair": "#3a2a1a",
+   "coat": "#6a5a3a",
+   "hat": "#c8a868"
+  },
+  "lines": [
+   "The hat takes the weight: leather, a wide brim, a plate for the load. Two hundred kilos on a good night.",
+   "We wear the city's medal. You don't become a fort des Halles just by asking.",
+   "Onion soup at five, a glass of white, and back to the carts.",
+   "The market never sleeps. It just changes who's shouting."
+  ],
+  "schedule": "worker",
+  "home": {
+   "address": "A room on rue Montorgueil",
+   "exit": "east"
+  }
+ },
+ {
+  "id": "mere_josette",
+  "name": "Mère Josette",
+  "role": "Keeps the onion-soup bistro",
+  "eras": [
+   "1872",
+   "1874",
+   "1887",
+   "1925",
+   "1929",
+   "1947",
+   "1971"
+  ],
+  "haunt": "soupe",
+  "historical": false,
+  "scene_only": true,
+  "look": {
+   "skin": "#e8c0a0",
+   "hair": "#a0a0a0",
+   "coat": "#5a3a3a"
+  },
+  "lines": [
+   "Porters at four, revellers at five, the priests from Saint-Eustache at six. Everyone wants soup.",
+   "Onions, stock, bread, cheese on top, under the grill. My mother made it the same way.",
+   "Sit, sit. You look like you walked all night. Most people here did.",
+   "The market feeds Paris, and I feed the market."
+  ],
+  "schedule": "host",
+  "home": {
+   "address": "Above the bistro",
+   "door": "soupe"
+  }
+ },
+ {
+  "id": "helene_halles",
+  "name": "Hélène",
+  "role": "Architecture student",
+  "eras": [
+   "1971"
+  ],
+  "haunt": "halles_site",
+  "historical": false,
+  "scene_only": true,
+  "look": {
+   "skin": "#f0d0b0",
+   "hair": "#5a3a1a",
+   "coat": "#8a6a3a"
+  },
+  "lines": [
+   "The market left for Rungis in 1969. Now they're tearing Baltard's pavilions down.",
+   "Last year there were plays and concerts in the empty pavilions. We hoped it would save them.",
+   "Iron and glass, a hundred years old, and they're selling it for scrap.",
+   "What goes here next? A hole, for years, they say. Then something underground."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "A student room in the Latin Quarter",
+   "exit": "south"
+  }
  }
 ]
