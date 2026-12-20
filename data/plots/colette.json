@@ -1,0 +1,127 @@
+{
+ "id": "colette",
+ "title": "Break of Day",
+ "character": "colette",
+ "ending_title": "La Fin de Chéri",
+ "summary": "1925: a famous writer, newly alone, finds a new love and finishes the story of Chéri.",
+ "steps": [
+  {
+   "id": "monte_carlo",
+   "title": "Monte Carlo",
+   "intro": "On 21 March your opera opens in Monte Carlo: a naughty child, a room full of furniture that talks back, and music by Maurice Ravel.",
+   "objective": "Read the reviews from Monte Carlo at home.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:co_reviews",
+     "delta": 1,
+     "label": "Read the reviews"
+    }
+   ],
+   "rewards": {
+    "rep": 3,
+    "needs": {
+     "inspiration": 12
+    }
+   },
+   "outro": "Ten years ago you sent Ravel a libretto in the post. Now it sings.",
+   "actions": [
+    {
+     "id": "co_reviews",
+     "label": "Read the reviews from Monte Carlo",
+     "location": "home",
+     "minutes": 40,
+     "once": true,
+     "needs": {
+      "inspiration": 10
+     },
+     "story": {
+      "title": "L'Enfant et les sortilèges",
+      "body": "The teapot and the cup dance a foxtrot; the armchair complains; the cats sing a duet. Some critics are baffled. The children in the audience are not."
+     }
+    }
+   ]
+  },
+  {
+   "id": "alone",
+   "title": "Alone again",
+   "intro": "Your marriage to Henry de Jouvenel is over. You do what you always do: get up early and write.",
+   "objective": "Write two pieces.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "create_any",
+     "delta": 2,
+     "label": "Works written"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "prose": 15
+    }
+   },
+   "outro": "The pages pile up. Work has always been the cure."
+  },
+  {
+   "id": "music_hall",
+   "title": "The music hall",
+   "intro": "An old friend from your mime years drags you to a show. Twenty years ago you were on those boards yourself, half-dressed and scandalous.",
+   "objective": "Spend an evening at the cabaret.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit:cabaret",
+     "delta": 1,
+     "label": "A night out"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 12
+    }
+   },
+   "outro": "You still know every trick of the trade, and every sore muscle behind it."
+  },
+  {
+   "id": "maurice",
+   "title": "A pearl merchant",
+   "intro": "At a friend's house you meet a quiet, clever man sixteen years younger than you, who deals in pearls and reads everything.",
+   "objective": "Get to know Maurice Goudeket.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:goudeket",
+     "delta": 2,
+     "label": "Talk to Maurice"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 15,
+     "inspiration": 10
+    }
+   },
+   "outro": "He makes you laugh, and he isn't afraid of you. That is rarer than pearls.",
+   "dialogue": {
+    "goudeket": "I've read everything you've written. That's not flattery — it's a confession. Shall we walk?"
+   }
+  },
+  {
+   "id": "cheri",
+   "title": "The end of Chéri",
+   "intro": "Five years ago you wrote Chéri, the beautiful boy and the older woman who lets him go. Now you know how his story ends.",
+   "objective": "Reach prose level 6.",
+   "conditions": [
+    {
+     "type": "skill",
+     "skill": "prose",
+     "level": 6
+    }
+   ],
+   "rewards": {
+    "rep": 5
+   },
+   "outro": "La Fin de Chéri appears in 1926. It is the saddest thing you have written, and among the best."
+  }
+ ]
+}
