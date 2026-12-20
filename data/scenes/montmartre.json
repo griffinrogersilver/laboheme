@@ -163,7 +163,8 @@
   {
    "kind": "windmill",
    "x": 4,
-   "y": 0
+   "y": 0,
+   "note": "The windmills of the Butte hardly grind any more: on Sundays the crowd comes to the Moulin de la Galette to dance, eat galettes and drink."
   },
   {
    "kind": "windmill",
@@ -187,12 +188,58 @@
    "y": 0,
    "eras": [
     "1887"
-   ]
+   ],
+   "note": "The Sacré-Cœur going up. The National Assembly voted for the basilica in 1873, and the first stone was laid in 1875."
   },
   {
    "kind": "station_sign",
    "x": 23,
    "y": 21
+  },
+  {
+   "kind": "hoarding",
+   "x": 38,
+   "y": 4,
+   "eras": [
+    "1874"
+   ],
+   "note": "Hoardings round the top of the Butte, where the basilica is to be built. On 18 March 1871 the Commune began up here, over the cannons parked on the hill."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 7,
+   "y": 12,
+   "eras": [
+    "1874"
+   ],
+   "note": "Bills for the dance halls and the cafés-concerts down on the boulevards."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 7,
+   "y": 12,
+   "variant": 1,
+   "eras": [
+    "1887"
+   ],
+   "note": "Bright posters for the music halls, and bills for Le Chat Noir, the cabaret opened at the foot of the hill in 1881."
+  },
+  {
+   "kind": "cart",
+   "x": 30,
+   "y": 8,
+   "solid": true,
+   "note": "A barrow of vegetables from the gardens on the slopes of the Butte."
+  },
+  {
+   "kind": "kiosk",
+   "x": 45,
+   "y": 7,
+   "solid": true,
+   "notes": {
+    "1874": "A kiosk: Le Figaro, Le Temps, Le Petit Journal. One paper mocks the painters showing at Nadar's.",
+    "1887": "A kiosk: Le Figaro, Le Matin, Gil Blas — and the Chat Noir's own weekly paper."
+   }
   }
  ],
  "garlands": [
