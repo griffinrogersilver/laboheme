@@ -2198,5 +2198,94 @@
    "address": "A student room in the Latin Quarter",
    "exit": "south"
   }
+ },
+ {
+  "id": "madame_rose",
+  "name": "Madame Rose",
+  "role": "Greengrocer on rue Mouffetard",
+  "eras": [
+   "1872",
+   "1874",
+   "1887",
+   "1925",
+   "1929",
+   "1947",
+   "1971"
+  ],
+  "haunt": "mouffetard",
+  "historical": false,
+  "scene_only": true,
+  "look": {
+   "skin": "#e8b898",
+   "hair": "#5a3a2a",
+   "coat": "#4a6a3a"
+  },
+  "lines": [
+   "Leeks, carrots, a cabbage for the soup! Touch with your eyes, monsieur.",
+   "My mother had this pitch before me, and hers before her. This street has been a market longer than anyone remembers.",
+   "Students pay in coins, poets pay in compliments. I prefer the students.",
+   "Come at noon, when we're packing up — everything is half price."
+  ],
+  "schedule": "worker",
+  "home": {
+   "address": "Rue Mouffetard, over the shop",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "dede",
+  "name": "Dédé",
+  "role": "Accordionist at the bal musette",
+  "eras": [
+   "1925",
+   "1929"
+  ],
+  "haunt": "bal_musette",
+  "historical": false,
+  "scene_only": true,
+  "look": {
+   "skin": "#e0b090",
+   "hair": "#1a1a1a",
+   "coat": "#3a2a4a",
+   "hat": "#2a2a2a"
+  },
+  "lines": [
+   "A java, a valse musette, then a java again. The feet decide.",
+   "The American who lived upstairs? Left years back. Wrote things, I think.",
+   "Workmen on Saturday, slummers from the Right Bank on Sunday. The accordion doesn't care.",
+   "Buy a dance ticket, pay at the bar, and don't step on anyone's girl."
+  ],
+  "schedule": "night_owl",
+  "home": {
+   "address": "A room behind the dance hall",
+   "door": "bal_musette"
+  }
+ },
+ {
+  "id": "marc_etudiant",
+  "name": "Marc",
+  "role": "Student",
+  "eras": [
+   "1971"
+  ],
+  "haunt": "contrescarpe_cafe",
+  "historical": false,
+  "scene_only": true,
+  "look": {
+   "skin": "#f0d0b0",
+   "hair": "#6a4a2a",
+   "coat": "#3a4a6a"
+  },
+  "lines": [
+   "In May '68 we pulled up the cobbles in these streets. Now the boulevard Saint-Michel is tarmac.",
+   "Philosophy at the Sorbonne, politics in the café, sleep sometimes.",
+   "My father read Sartre here. I read Foucault. Same chairs.",
+   "They say the old Halles are coming down. Paris is changing faster than we can argue about it."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "A maid's room on rue Monge",
+   "exit": "east"
+  }
  }
 ]

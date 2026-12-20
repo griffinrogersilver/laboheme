@@ -22,6 +22,8 @@ const SIZES := {
 	"hoarding": Vector2i(6, 2),
 	"crane": Vector2i(3, 6),
 	"statue": Vector2i(1, 2),
+	"pantheon": Vector2i(6, 6),
+	"house_number": Vector2i(1, 1),
 }
 
 const GREEN := Color(0.16, 0.30, 0.22)
@@ -53,6 +55,8 @@ static func paint(kind: String, img: Image, rng: RandomNumberGenerator, variant:
 		"hoarding": _hoarding(img, rng)
 		"crane": _crane(img)
 		"statue": _statue(img)
+		"pantheon": _pantheon(img)
+		"house_number": _house_number(img)
 
 
 static func _rect(img: Image, x: int, y: int, w: int, h: int, c: Color) -> void:
@@ -411,3 +415,34 @@ static func _statue(img: Image) -> void:
 	_rect(img, 5, 17, 6, 4, bronze.darkened(0.1))
 	_rect(img, 2, 21, 12, 9, STONE)
 	_rect(img, 1, 30, 14, 2, STONE.darkened(0.3))
+
+
+## The Panthéon: portico, drum, dome and lantern, in pale stone.
+static func _pantheon(img: Image) -> void:
+	var st := Color(0.86, 0.83, 0.74)
+	var sh := st.darkened(0.22)
+	_rect(img, 44, 0, 8, 6, sh)                     # the lantern
+	_rect(img, 46, 6, 4, 3, st)
+	for y in range(9, 34):
+		var half := int(sqrt(maxf(0.0, 1.0 - pow((33 - y) / 25.0, 2))) * 22)
+		_rect(img, 48 - half, y, half * 2, 1, Color(0.55, 0.6, 0.62) if y % 4 else Color(0.48, 0.53, 0.55))   # lead dome
+	_rect(img, 24, 34, 48, 4, sh)
+	_rect(img, 26, 38, 44, 18, st)                   # the drum with its colonnade
+	for x in range(28, 70, 4):
+		_rect(img, x, 38, 2, 18, sh)
+	_rect(img, 4, 56, 88, 6, sh)
+	_rect(img, 8, 62, 80, 28, st)                    # the body
+	_rect(img, 24, 50, 48, 6, st)                    # the pediment
+	for k in 6:
+		_rect(img, 30 + k * 2, 50 - k, 36 - k * 4, 1, st)
+	for x in range(26, 72, 6):
+		_rect(img, x, 62, 3, 26, sh.lightened(0.1))  # portico columns
+	_rect(img, 44, 74, 8, 14, Color(0.2, 0.18, 0.16))   # the door
+	_rect(img, 4, 88, 88, 8, sh)
+
+
+## A blue enamel house number plate by a door.
+static func _house_number(img: Image) -> void:
+	_rect(img, 4, 5, 8, 6, Color(0.95, 0.95, 0.95))
+	_rect(img, 5, 6, 6, 4, Color(0.15, 0.25, 0.55))
+	_rect(img, 7, 7, 2, 2, Color(0.95, 0.95, 0.95))
