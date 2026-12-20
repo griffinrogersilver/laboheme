@@ -94,7 +94,7 @@ func _show_buttons() -> void:
 			_buttons.add_child(UiKit.button("Call", call_hand))
 			for k in range(1, int(CardGame.rules().get("max_raise_antes", 3)) + 1):
 				var r := a * k
-				var b := UiKit.button("Raise %d" % r, raise.bind(r))
+				var b := UiKit.button("Raise %d ₣" % r, raise.bind(r))
 				b.disabled = Game.money < a + r
 				_buttons.add_child(b)
 	_focus_first.call_deferred()
@@ -110,9 +110,15 @@ func deal() -> void:
 	_their_view.show_card(_theirs, false)
 	_lesson.text = ""
 	_pot.text = "Pot %d ₣" % (_stake * 2)
-	_status.text = "You hold the %s." % CardGame.label(_mine)
+	_status.text = "You hold the %s%s." % [CardGame.label(_mine), _bonus_note(_mine)]
 	phase = Phase.BETTING
 	_show_buttons()
+
+
+## "(counts as 8: your own art)" when the home-suit bonus applies.
+func _bonus_note(c: Dictionary) -> String:
+	var v := CardGame.value(c, Game.career_id)
+	return " (counts as %d: your own art)" % v if v != int(c["value"]) else ""
 
 
 func fold() -> void:

@@ -43,7 +43,9 @@ func show_card(c: Dictionary, up: bool) -> void:
 		portrait.position = Vector2(13, 16)
 		portrait.size = Vector2(36, 40)
 		add_child(portrait)
-		var name_l := UiKit.label(String(p.get("name", "")), 5, INK)
+		var full := String(p.get("name", ""))
+		var short := full if full.length() <= 12 else full.split(" ")[-1]   # "Monet", "Piaf"
+		var name_l := UiKit.label(short, 6, INK)
 		name_l.position = Vector2(3, 70)
 		name_l.size = Vector2(SIZE.x - 6, 10)
 		name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
