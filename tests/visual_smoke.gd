@@ -163,6 +163,13 @@ func _ready() -> void:
 	Events.scene_changed.emit("montmartre", "galette")
 	Events.time_changed.emit()
 	await _shot("28_montmartre")
+	# and Auvers in 1874
+	Game.era_id = "1874"
+	Game.minute = 10 * 60
+	Game.scene_id = "auvers"
+	Events.scene_changed.emit("auvers", "hanged_man")
+	Events.time_changed.emit()
+	await _shot("29_auvers")
 	Game.era_id = "1874"
 	Game.scene_id = "seine"
 	Events.scene_changed.emit("seine", "home")

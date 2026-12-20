@@ -1848,5 +1848,119 @@
    "address": "A shack in the maquis",
    "exit": "south"
   }
+ },
+ {
+  "id": "cezanne",
+  "name": "Paul Cézanne",
+  "role": "Painter from Aix",
+  "eras": [
+   "1872",
+   "1874"
+  ],
+  "haunt": "hanged_man",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#e0b890",
+   "hair": "#2a1a12",
+   "coat": "#4a4a3a",
+   "beard": true
+  },
+  "lines": [
+   "Paris shouts. Here I can hear what the colours are doing.",
+   "Pissarro tells me to paint lighter and quicker. Lighter, yes. Quicker, never.",
+   "That house at the bend in the lane — I'll paint it until it stands up properly.",
+   "The doctor lets me use his press. I've made a few etchings. A painter must try everything once."
+  ],
+  "schedule": "painter",
+  "home": {
+   "address": "66 rue Rémy",
+   "door": "cezanne_lodging"
+  }
+ },
+ {
+  "id": "gachet",
+  "name": "Dr Paul Gachet",
+  "role": "Doctor and amateur etcher",
+  "eras": [
+   "1872",
+   "1874"
+  ],
+  "haunt": "gachet_house",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#e8c8b0",
+   "hair": "#c8a070",
+   "coat": "#2a3a5a"
+  },
+  "lines": [
+   "A doctor for the body, an etcher for the soul — I sign my prints 'Paul van Ryssel'.",
+   "Come up to the attic. The press is ready, the ink is warm.",
+   "Fresh air, homeopathy and painting. That's my prescription for every artist I meet.",
+   "Cézanne is difficult. That's how I know he's good."
+  ],
+  "schedule": "worker",
+  "home": {
+   "address": "His house on the slope",
+   "door": "gachet_house"
+  }
+ },
+ {
+  "id": "daubigny",
+  "name": "Charles-François Daubigny",
+  "role": "Landscape painter",
+  "eras": [
+   "1872",
+   "1874"
+  ],
+  "haunt": "oise_bank",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#e8c0a0",
+   "hair": "#d0d0d0",
+   "coat": "#4a3a2a",
+   "beard": true
+  },
+  "lines": [
+   "The Botin is my studio: on painting trips I sleep aboard and work at first light.",
+   "When the Salon jury refused young Monet, I resigned from it. One does what one can.",
+   "The young ones paint like sketches, they say. So did I, and they said the same."
+  ],
+  "schedule": "painter",
+  "home": {
+   "address": "His house and studio in Auvers",
+   "door": "daubigny_studio"
+  }
+ },
+ {
+  "id": "pissarro",
+  "name": "Camille Pissarro",
+  "role": "Painter, from Pontoise",
+  "eras": [
+   "1872",
+   "1874"
+  ],
+  "haunt": "wheat_fields",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#e0c0a0",
+   "hair": "#e0e0e0",
+   "coat": "#5a4a3a",
+   "beard": true
+  },
+  "lines": [
+   "I walk over from Pontoise with my easel on my back. Three kilometres of sky.",
+   "Paint what you see, the way you see it. Cézanne listens, mostly.",
+   "One day we will show our work without asking the Salon's permission.",
+   "A family to feed and no buyers. Still, the light is free."
+  ],
+  "schedule": "painter",
+  "home": {
+   "address": "Pontoise, up the river",
+   "exit": "west"
+  }
  }
 ]

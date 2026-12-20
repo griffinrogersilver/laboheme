@@ -193,6 +193,17 @@ different sources) made it the "Lapin à Gill"; Suzanne Valadon living with her 
 7 rue Tourlaque, where Lautrec had the top-floor studio (both looked up on 19 December 2026);
 the Sacré-Cœur, begun in 1875. Fernande and Barnabé are invented.
 
+## Auvers-sur-Oise (day 114)
+
+1872 and 1874. Cézanne arrived in September 1872 and lived at 66 rue Rémy with Hortense and
+their son; Dr Gachet bought his house in April 1872, kept a printing press (signing his own
+prints "Paul van Ryssel") and Cézanne made five etchings on it in 1873; *The Hanged Man's House*
+(1873) was in the first Impressionist exhibition and was Cézanne's first sale; Pissarro, at
+Pontoise, painted beside him in 1873–74; Daubigny lived in Auvers and painted from his
+studio-boat, the *Botin*, and had resigned from the Salon jury in 1870 over Monet's rejection.
+Looked up on 19 December 2026 (Art Institute of Chicago; Musée d'Orsay; Yokohama Museum of Art;
+National Gallery of Art). Van Gogh's weeks in Auvers (1890) fall outside the game's eras.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:

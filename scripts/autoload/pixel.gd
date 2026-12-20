@@ -178,6 +178,13 @@ func tile(kind: String, pal: Dictionary, variant: int = 0) -> ImageTexture:
 						if dx * dx + dy * dy <= 5 and not (dx == 1 and dy == -1):
 							img.set_pixel(cx + dx, cy + dy, Color(0.3, 0.55, 0.3))
 				img.set_pixel(cx, cy, Color(0.95, 0.75, 0.85) if i % 2 == 0 else Color(0.98, 0.95, 0.9))
+		"wheat":   # v3.2: a wheat field on the plateau above Auvers
+			_speckle(img, Color(0.82, 0.68, 0.32), rng, 0.18)
+			for i in 10:
+				var wx := rng.randi_range(0, 15)
+				var wy := rng.randi_range(2, 15)
+				img.set_pixel(wx, wy, Color(0.92, 0.8, 0.42))
+				img.set_pixel(wx, wy - 1, Color(0.7, 0.56, 0.24))
 		"rails":   # v3.2: a country railway line across a lane
 			_speckle(img, Color(0.5, 0.44, 0.36), rng, 0.1)
 			for x in TILE:

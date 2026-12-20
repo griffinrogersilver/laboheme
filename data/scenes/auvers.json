@@ -1,0 +1,259 @@
+{
+ "id": "auvers",
+ "name": "Auvers-sur-Oise",
+ "note": "The village on the Oise where Cézanne lived from September 1872 to 1874, near Dr Gachet and Daubigny, with Pissarro at Pontoise. Capitals are places.",
+ "map": [
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhccccccg.hhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhccccccg.hhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhccccccg.hhhhhhhhhh",
+  "hhhhhhhhhhhhhhFhhhhhhhhhhhhhhhccccccg.hhhhhhhhhh",
+  "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhccccccg.hhhhhhhhhh",
+  "................................................",
+  ".................................C..............",
+  "ggrrrrrrrrvvvvvggrrrrrggggrrrrrrggggggggrrrrrrgg",
+  "ggrrrrrrrrvvvvvggrrrrrggggrrrrrrggggggggrrrrrrgg",
+  "gg########vvvvvgg#####gggg######gggggggg######gg",
+  "gg########vvvvvgg#####gggg######gggggggg######gg",
+  "gg####D###vvvvvgg##Z##gggg##Y###gggggggg###T##gg",
+  "................................................",
+  "................................................",
+  "ggggrrrrrrrrrrggvvvvvvvvggrrrrrggggggggggggggggg",
+  "ggggrrrrrrrrrrggvvvvvvvvggrrrrrgggggggtggggggggg",
+  "gggg##########ggvvvvvvvvgg#####ggtgggggggggggggg",
+  "gtgg##########ggvvvvvvvvgg#####gggggggggggggtggg",
+  "gggg#####B####ggvvvvvvvvgg#####ggggggggggggggggg",
+  "qqqqqqqqqqqqqqqqqqqqRqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+ ],
+ "legend": {
+  ".": {
+   "tile": "path"
+  },
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  "h": {
+   "tile": "wheat"
+  },
+  "v": {
+   "tile": "flowers"
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "c": {
+   "tile": "grass",
+   "vary": "checker2",
+   "solid": true
+  },
+  "q": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "w": {
+   "tile": "water",
+   "vary": "water3",
+   "solid": true
+  },
+  "t": {
+   "tile": "grass",
+   "vary": "checker2",
+   "solid": true
+  }
+ },
+ "slots": {
+  "D": "gachet_house",
+  "Z": "cezanne_lodging",
+  "Y": "hanged_man",
+  "B": "daubigny_studio",
+  "F": "wheat_fields",
+  "C": "auvers_church",
+  "R": "oise_bank",
+  "T": "country_station"
+ },
+ "slot_tiles": {
+  "F": {
+   "tile": "wheat"
+  },
+  "C": {
+   "tile": "path"
+  },
+  "R": {
+   "tile": "quay",
+   "vary": "checker2"
+  }
+ },
+ "solid_slots": [
+  "D",
+  "Z",
+  "B",
+  "T",
+  "Y"
+ ],
+ "buildings": [
+  {
+   "x": 2,
+   "y": 7,
+   "w": 8,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "door": 4,
+   "seed": 41
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "w": 5,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "door": 2,
+   "seed": 42
+  },
+  {
+   "x": 26,
+   "y": 7,
+   "w": 6,
+   "h": 5,
+   "style": "timber",
+   "shop": "",
+   "seed": 43,
+   "wall": "#d8ccb0",
+   "door": 2
+  },
+  {
+   "x": 40,
+   "y": 7,
+   "w": 6,
+   "h": 5,
+   "style": "plaster",
+   "shop": "gare",
+   "door": 3,
+   "seed": 44
+  },
+  {
+   "x": 4,
+   "y": 14,
+   "w": 10,
+   "h": 5,
+   "style": "atelier",
+   "shop": "",
+   "door": 5,
+   "seed": 45
+  },
+  {
+   "x": 26,
+   "y": 14,
+   "w": 5,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 46
+  }
+ ],
+ "props": [
+  {
+   "kind": "church",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "kind": "boat_studio",
+   "x": 13,
+   "y": 20
+  },
+  {
+   "kind": "poplar",
+   "x": 33,
+   "y": 14
+  },
+  {
+   "kind": "poplar",
+   "x": 38,
+   "y": 13
+  },
+  {
+   "kind": "poplar",
+   "x": 44,
+   "y": 15
+  },
+  {
+   "kind": "poplar",
+   "x": 1,
+   "y": 15
+  }
+ ],
+ "garlands": [],
+ "exits": {
+  "west": [
+   0,
+   12
+  ],
+  "east": [
+   47,
+   12
+  ],
+  "north": [
+   37,
+   0
+  ]
+ },
+ "residents": [
+  {
+   "npc": "cezanne",
+   "at": "hanged_man",
+   "eras": [
+    "1872",
+    "1874"
+   ],
+   "home": "cezanne_lodging"
+  },
+  {
+   "npc": "gachet",
+   "at": "gachet_house",
+   "eras": [
+    "1872",
+    "1874"
+   ],
+   "home": "gachet_house"
+  },
+  {
+   "npc": "daubigny",
+   "at": "oise_bank",
+   "eras": [
+    "1872",
+    "1874"
+   ],
+   "home": "daubigny_studio"
+  },
+  {
+   "npc": "pissarro",
+   "at": "wheat_fields",
+   "eras": [
+    "1872",
+    "1874"
+   ]
+  }
+ ],
+ "reach": {
+  "label": "Train to Auvers-sur-Oise, from the Gare du Nord",
+  "eras": [
+   "1872",
+   "1874"
+  ],
+  "fare": 0.8,
+  "minutes": 90,
+  "hint": "The village on the Oise where Cézanne is painting beside Pissarro, near Dr Gachet and old Daubigny."
+ }
+}

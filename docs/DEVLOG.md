@@ -678,3 +678,19 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 
 **Verified:** 3330/3330 tests in Godot 4.8 on the target machine; smoke test clean
 (27 screens, including Argenteuil by day and dusk and Giverny).
+
+## Checkpoint 29 — Day 116 (v3.2: Montmartre and Auvers-sur-Oise)
+
+**Built**
+- Day 113: Montmartre (1874, 1887), reached by omnibus: windmills, the Moulin de la Galette,
+  the cabaret on rue des Saules, 7 rue Tourlaque, the maquis, the Sacré-Cœur building site in
+  1887; Valadon, Lautrec, Van Gogh. Scenes declare where you leave and arrive
+  (`reach.from`, `return_at`, `back_label`); props and buildings can be limited to eras.
+- Day 114: Auvers-sur-Oise (1872, 1874): Gachet's house and press, Cézanne and the Hanged
+  Man's House, Daubigny and the Botin, Pissarro on the wheat plateau, the church.
+- Day 115: polish — the Hanged Man's House label and door; Monet's Paris room.
+
+**Decisions**
+- "Don't meet yourself" now lives in `world.people_here()`, so it holds in every scene.
+
+**Verified:** 3668/3668 tests in Godot 4.8 on the target machine; smoke test clean (29 screens).

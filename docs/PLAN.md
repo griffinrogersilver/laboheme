@@ -337,3 +337,12 @@ inside the eras moves to day 107 and the countryside to v3.2.
 
 Next: more lives and scenes (Montmartre's Moulin de la Galette, Auvers-sur-Oise for Van Gogh's
 last weeks), and Monet's own story linked to Argenteuil.
+
+## v3.2 continued (days 113–116)
+
+| Day | Work | Branch |
+|---|---|---|
+| 113 | Montmartre (1874, 1887), by omnibus; scenes say where you leave and arrive; era-only props | `feature/montmartre` |
+| 114 | Auvers-sur-Oise (1872, 1874): Cézanne, Gachet, Daubigny, Pissarro | `feature/auvers` |
+| 115 | Polish: the Hanged Man's House, Monet's Paris room | `polish/auvers-monet` |
+| **116** | Checkpoint 29 | `docs-cp29` |
