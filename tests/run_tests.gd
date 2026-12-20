@@ -2139,7 +2139,8 @@ func test_lautrec() -> void:
 	check(who.has("valadon") and not who.has("lautrec"), "Valadon is on the Butte; you don't meet yourself")
 	w.queue_free()
 	var steps: Array = Data.plots["lautrec"]["steps"]
-	check(steps[3]["conditions"][0]["key"] == "talk:valadon", "his story sends him up the hill to Valadon")
+	var suz: Array = steps.filter(func(st): return st["id"] == "suzanne")
+	check(suz.size() == 1 and suz[0]["conditions"][0]["key"] == "talk:valadon", "his story sends him up the hill to Valadon")
 	var H = load("res://scripts/systems/history.gd")
 	Game.plot_state["lautrec"]["done"] = true
 	var ids: Array = H.due().map(func(c): return c["id"])
