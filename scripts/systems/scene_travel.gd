@@ -1,6 +1,9 @@
 extends RefCounted
 ## v3.2: trains out of Paris. A scene file says how to reach it:
-##   "reach": {"label", "eras": [...], "fare" (francs before the era's prices), "minutes", "hint"}
+##   "reach": {"label", "eras": [...], "fare" (francs before the era's prices), "minutes", "hint",
+##             "from": the Paris place you leave from (default "station"),
+##             "return_at": this scene's place for the way back (default "country_station"),
+##             "back_label": the way-back action's label}
 ## The Seine's station offers every scene reachable in this era; a country station offers the
 ## train back. Taking one sets Game.scene_id and emits Events.scene_changed; main.gd moves the
 ## world and the player. An action provider: no other file needs to know the scenes.
@@ -21,19 +24,29 @@ static func reachable(scene_id: String) -> bool:
 
 static func actions_at(loc_id: String) -> Array:
 	var out: Array = []
-	if loc_id == "station" and Game.scene_id == HOME_SCENE:
+	if Game.scene_id == HOME_SCENE:
 		for sid in Data.scenes:
-			if reachable(sid):
-				var r: Dictionary = Data.scenes[sid]["reach"]
+			var r: Dictionary = Data.scenes[sid].get("reach", {})
+			if reachable(sid) and String(r.get("from", "station")) == loc_id:
 				out.append({"id": "train_" + sid, "label": r.get("label", "Train to " + sid), "special": "go_scene",
 					"to": sid, "location": loc_id, "minutes": int(r.get("minutes", 60)), "cost": fare(sid),
 					"needs": {"energy": -4}, "hint": r.get("hint", "")})
-	elif loc_id == "country_station" and Game.scene_id != HOME_SCENE:
+	elif Game.scene_id != HOME_SCENE and loc_id == return_at(Game.scene_id):
 		var here: Dictionary = Data.scenes.get(Game.scene_id, {}).get("reach", {})
-		out.append({"id": "train_paris", "label": "Take the train back to Paris", "special": "go_scene",
+		out.append({"id": "train_paris", "label": here.get("back_label", "Take the train back to Paris"), "special": "go_scene",
 			"to": HOME_SCENE, "location": loc_id, "minutes": int(here.get("minutes", 60)), "cost": fare(Game.scene_id),
 			"needs": {"energy": -4}})
 	return out
+
+
+## Where you arrive in a scene, and leave it from.
+static func return_at(scene_id: String) -> String:
+	return String(Data.scenes.get(scene_id, {}).get("reach", {}).get("return_at", "country_station"))
+
+
+## Where you arrive back in Paris from a scene.
+static func paris_arrival(scene_id: String) -> String:
+	return String(Data.scenes.get(scene_id, {}).get("reach", {}).get("from", "station"))
 
 
 static func blocker(a: Dictionary) -> String:
@@ -44,7 +57,8 @@ static func blocker(a: Dictionary) -> String:
 
 static func perform(a: Dictionary) -> String:
 	var to: String = a["to"]
+	var leaving := Game.scene_id
 	Game.scene_id = to
 	Game.bump("visit_scene:" + to)
-	Events.scene_changed.emit(to, "station" if to == HOME_SCENE else "country_station")
+	Events.scene_changed.emit(to, paris_arrival(leaving) if to == HOME_SCENE else return_at(to))
 	return "You step off the train in %s." % Data.scenes.get(to, {}).get("name", to)

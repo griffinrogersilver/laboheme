@@ -26,6 +26,8 @@ const SIZES := {   # kind -> size in tiles
 	"japanese_bridge": Vector2i(2, 7),
 	"willow": Vector2i(3, 3),
 	"rose_arch": Vector2i(1, 2),
+	"windmill": Vector2i(3, 4),
+	"scaffold": Vector2i(8, 6),
 }
 const IRON := Color(0.11, 0.11, 0.13)
 const STONE := Color(0.78, 0.74, 0.64)
@@ -64,6 +66,8 @@ static func texture(kind: String, pal: Dictionary, variant: int = 0) -> ImageTex
 		"japanese_bridge": _japanese_bridge(img)
 		"willow": _willow(img, Color(pal.get("tree", "#2f5a2a")), rng)
 		"rose_arch": _rose_arch(img, rng)
+		"windmill": _windmill(img, variant)
+		"scaffold": _scaffold(img)
 		"easel": _easel(img, Color(pal.get("water", "#3a5a80")), rng)
 		_: img.fill(Color(1, 0, 1))
 	var tex := ImageTexture.create_from_image(img)
@@ -376,3 +380,43 @@ static func _rose_arch(img: Image, rng: RandomNumberGenerator) -> void:
 		var x := rng.randi_range(0, 15)
 		var y := rng.randi_range(0, 20)
 		img.set_pixel(x, y, Color(0.9, 0.35, 0.45) if i % 3 else Color(0.3, 0.55, 0.3))
+
+
+## v3.2: a Montmartre windmill — a wooden post mill on a stone base, its sails crossed.
+static func _windmill(img: Image, variant: int) -> void:
+	var wood := Color(0.45, 0.32, 0.2) if variant % 2 == 0 else Color(0.38, 0.28, 0.2)
+	_rect(img, 14, 40, 20, 24, Color(0.72, 0.68, 0.6))        # stone base
+	_rect(img, 14, 63, 20, 1, Color(0.5, 0.46, 0.4))
+	_rect(img, 12, 18, 24, 24, wood)                           # the mill body
+	_rect(img, 12, 14, 24, 5, wood.darkened(0.25))             # roof
+	_rect(img, 21, 30, 6, 10, Color(0.25, 0.18, 0.12))         # door
+	_rect(img, 34, 34, 10, 2, wood.darkened(0.3))              # the tail pole
+	var hub := Vector2(24, 22)
+	for k in 4:                                                # four lattice sails
+		var a := PI / 4.0 + k * PI / 2.0
+		var dir := Vector2.from_angle(a)
+		for t in range(2, 24):
+			var p := hub + dir * t
+			var side := Vector2(-dir.y, dir.x)
+			for w in range(0, 5):
+				var q := p + side * w
+				if q.x >= 0 and q.x < 48 and q.y >= 0 and q.y < 64:
+					img.set_pixel(int(q.x), int(q.y), Color(0.85, 0.8, 0.68) if (t + w) % 3 else wood)
+	img.set_pixel(24, 22, IRON)
+
+
+## v3.2: the Sacré-Cœur going up: stone walls inside timber scaffolding (begun 1875).
+static func _scaffold(img: Image) -> void:
+	var stone := Color(0.9, 0.88, 0.82)
+	var timber := Color(0.5, 0.38, 0.25)
+	_rect(img, 10, 40, 108, 56, stone)                         # walls so far
+	for x in range(18, 110, 16):
+		_rect(img, x, 52, 6, 14, Color(0.55, 0.55, 0.6))       # arched openings
+	_rect(img, 40, 20, 48, 20, stone.darkened(0.05))           # the base of the dome
+	for x in range(6, 124, 12):
+		_rect(img, x, 12, 2, 84, timber)                       # poles
+	for y in range(14, 96, 12):
+		_rect(img, 6, y, 118, 1, timber)                        # ledgers
+	_rect(img, 100, 0, 2, 40, timber)                          # a crane
+	_rect(img, 84, 2, 30, 2, timber)
+	_rect(img, 86, 4, 1, 14, IRON)

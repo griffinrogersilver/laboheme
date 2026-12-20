@@ -1764,5 +1764,89 @@
    "address": "A cottage in the village",
    "exit": "east"
   }
+ },
+ {
+  "id": "valadon",
+  "name": "Suzanne Valadon",
+  "role": "Model and painter",
+  "eras": [
+   "1887"
+  ],
+  "haunt": "maquis",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#f0d0b8",
+   "hair": "#6a3a20",
+   "coat": "#5a3a6a",
+   "dress": true
+  },
+  "lines": [
+   "I pose for Renoir, for Puvis, for Lautrec upstairs. And I watch how they do it.",
+   "Lautrec calls me Suzanne. My name is Marie-Clémentine, but Suzanne suits a painter better.",
+   "I was a circus acrobat until I fell. Now I fall into paintings instead.",
+   "Nobody taught me to draw. I stole it, line by line."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "7 rue Tourlaque, with her mother and her little boy",
+   "door": "tourlaque"
+  }
+ },
+ {
+  "id": "fernande",
+  "name": "Fernande",
+  "role": "Waitress at the Moulin de la Galette",
+  "eras": [
+   "1874",
+   "1887"
+  ],
+  "haunt": "galette",
+  "historical": false,
+  "scene_only": true,
+  "look": {
+   "skin": "#f0d0b8",
+   "hair": "#c08040",
+   "coat": "#3a5a8a",
+   "dress": true
+  },
+  "lines": [
+   "Sunday afternoons the whole of Montmartre dances here. Painters too, when they can afford a galette.",
+   "The mill doesn't grind much flour any more. It grinds dancers.",
+   "Mind the stairs to the lookout — and the boys at the top of them."
+  ],
+  "schedule": "worker",
+  "home": {
+   "address": "A room behind the dance hall",
+   "door": "galette"
+  },
+  "romance": true
+ },
+ {
+  "id": "barnabe",
+  "name": "Barnabé",
+  "role": "Gardener in the maquis",
+  "eras": [
+   "1874",
+   "1887"
+  ],
+  "haunt": "maquis",
+  "historical": false,
+  "scene_only": true,
+  "look": {
+   "skin": "#d8a878",
+   "hair": "#6a6a6a",
+   "coat": "#5a4a3a"
+  },
+  "lines": [
+   "My leeks grow in what used to be a gypsum quarry. Montmartre is hollow underneath, you know.",
+   "Painters come up here to paint my shack. I should charge them rent.",
+   "One day they'll build all over this. Not while I'm alive."
+  ],
+  "schedule": "worker",
+  "home": {
+   "address": "A shack in the maquis",
+   "exit": "south"
+  }
  }
 ]

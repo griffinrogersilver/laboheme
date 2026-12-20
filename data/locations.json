@@ -962,5 +962,185 @@
     }
    }
   ]
+ },
+ {
+  "id": "galette",
+  "name": "The Moulin de la Galette",
+  "description": "A dance hall and garden at the foot of the windmills: Sunday dancing under the trees, galettes and a glass of wine.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "galette_dance",
+    "label": "Dance in the garden of the Moulin de la Galette",
+    "minutes": 90,
+    "needs": {
+     "social": 18,
+     "energy": -10,
+     "inspiration": 6
+    }
+   },
+   {
+    "id": "galette_eat",
+    "label": "A galette and a glass of wine",
+    "minutes": 30,
+    "cost": 1,
+    "needs": {
+     "hunger": 20,
+     "social": 4
+    }
+   },
+   {
+    "id": "galette_sketch",
+    "label": "Sketch the dancers under the trees",
+    "minutes": 90,
+    "needs": {
+     "inspiration": 10,
+     "energy": -4
+    },
+    "xp": {
+     "painting": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "windmill",
+  "name": "The windmill",
+  "outdoor": true,
+  "description": "One of the last windmills on the Butte. For a few sous you can climb up and see all of Paris.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "mill_view",
+    "label": "Climb up and look out over Paris",
+    "minutes": 30,
+    "cost": 0.5,
+    "needs": {
+     "inspiration": 14,
+     "energy": -3
+    }
+   },
+   {
+    "id": "paint_mills",
+    "label": "Paint the windmills",
+    "minutes": 120,
+    "needs": {
+     "energy": -8,
+     "inspiration": 10
+    },
+    "xp": {
+     "painting": 10
+    },
+    "weather": "dry"
+   }
+  ]
+ },
+ {
+  "id": "lapin",
+  "name": "The cabaret on rue des Saules",
+  "description": "A low country tavern with a terrace under an acacia; murderers' portraits on the walls, songs in the evening.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "lapin_sing",
+    "label": "Sing with the regulars",
+    "minutes": 60,
+    "needs": {
+     "social": 12,
+     "energy": -4
+    },
+    "xp": {
+     "music": 6
+    }
+   },
+   {
+    "id": "lapin_wine",
+    "label": "A glass of the house red",
+    "minutes": 30,
+    "cost": 1,
+    "needs": {
+     "social": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "tourlaque",
+  "name": "7 rue Tourlaque",
+  "description": "A corner building full of studios and models.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "pose",
+    "label": "Pose for the painters upstairs",
+    "minutes": 120,
+    "needs": {
+     "energy": -6,
+     "social": 6
+    },
+    "earn": {
+     "base": 4,
+     "per_level": 0.3,
+     "skill": "charm"
+    },
+    "earn_label": "for posing"
+   }
+  ]
+ },
+ {
+  "id": "sacre_coeur",
+  "name": "The top of the Butte",
+  "outdoor": true,
+  "description": "Waste ground with a view over Paris, where the National Assembly has voted to build a basilica.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "butte_view",
+    "label": "Sit on the hilltop and look at Paris",
+    "minutes": 40,
+    "needs": {
+     "inspiration": 12
+    }
+   }
+  ]
+ },
+ {
+  "id": "maquis",
+  "name": "The maquis",
+  "outdoor": true,
+  "description": "Shacks, vegetable plots and lilac bushes on the slopes: the poorest and greenest corner of Montmartre.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "maquis_walk",
+    "label": "Wander the paths of the maquis",
+    "minutes": 40,
+    "needs": {
+     "inspiration": 10,
+     "energy": -2
+    }
+   },
+   {
+    "id": "maquis_paint",
+    "label": "Paint the allotments and shacks",
+    "minutes": 120,
+    "needs": {
+     "energy": -8,
+     "inspiration": 10
+    },
+    "xp": {
+     "painting": 10
+    },
+    "weather": "dry"
+   }
+  ]
+ },
+ {
+  "id": "omnibus",
+  "name": "The omnibus stop",
+  "outdoor": true,
+  "description": "The horse omnibus back down to the boulevards.",
+  "buys": {},
+  "actions": []
  }
 ]
