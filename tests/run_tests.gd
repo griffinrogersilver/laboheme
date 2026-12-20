@@ -132,6 +132,7 @@ func _ready() -> void:
 	test_lasting_choices_4()
 	test_chapter_choices()
 	test_deeper_1()
+	test_deeper_2()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2814,3 +2815,20 @@ func test_deeper_1() -> void:
 	Plots.choose("renoir", "show", "sell")
 	Game.ui_lock = 0
 	check(Game.has_flag("renoir:sell"), "selling La Loge is remembered")
+
+
+## Day 160: deeper first stories (Kiki, Baker).
+func test_deeper_2() -> void:
+	var ids := func(pid: String) -> Array:
+		return Data.plots[pid]["steps"].map(func(st): return st["id"])
+	check(ids.call("kiki").has("studios") and ids.call("kiki").has("broca"), "Kiki poses for painters and meets Henri Broca")
+	check(ids.call("baker").has("grand_duc") and ids.call("baker").has("simenon"), "Baker hears Bricktop and meets Simenon")
+	var LT = load("res://scripts/systems/life_threads.gd")
+	Game.new_game("kiki", {})
+	Game.ui_lock = 0
+	Game.set_flag("kiki:own")
+	var rate := -1.0
+	for t in LT.threads():
+		if t.get("kind", "") == "debt":
+			rate = float(t["interest"])
+	check(is_equal_approx(rate, 0.02), "keeping your own money slows the rent debt")

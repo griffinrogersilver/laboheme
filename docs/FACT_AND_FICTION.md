@@ -203,6 +203,14 @@ Some lives go on into a later era of the game once their first story is finished
 - **Colette:** she played Léa in the stage *Chéri* from its hundredth performance (1922) and
   again later; she lived with Maurice Goudeket for ten years before marrying him in 1935. The
   choice of pace is the game's.
+- **Kiki:** she modelled for Kisling, Foujita and Soutine; Foujita's nude of her against a toile
+  de Jouy was the success of the 1922 Salon d'Automne. Henri Broca published and promoted her
+  *Souvenirs* in 1929 and was her companion; his health broke down soon after. *Interpretation:*
+  the choice over money, and its effect on her rent, are the game's.
+- **Baker:** Bricktop (Ada Smith) sang at Le Grand Duc, rue Pigalle, from 1924 and became Baker's
+  friend; Georges Simenon, then writing pulp novels under many names, was her secretary and
+  briefly her lover, and later said he left so as not to become "Mr Josephine Baker"; Maigret
+  first appeared in 1931. *Interpretation:* the timing of the choice is compressed.
 
 ## 4. Choices that let you depart from history
 
@@ -365,8 +373,10 @@ unless the game says so.
 | Gala | Wife of the poet Paul Éluard | 1929 |
 | George Whitman | Owner of Shakespeare and Company | 1971 |
 | Georges Clemenceau | Former prime minister, Monet's friend | 1925 |
+| Georges Simenon | Young Belgian writer of popular novels | 1925 |
 | Gertrude Stein | Writer and collector | 1925 |
 | Hadley Hemingway | Ernest's wife | 1925 |
+| Henri Broca | Journalist and cartoonist, publisher of Kiki's memoirs | 1929 |
 | Henri de Toulouse-Lautrec | Painter of the cabarets | 1887 |
 | Jean Cocteau | Poet, film-maker | 1947 |
 | Jean-Paul Sartre | Philosopher and novelist | 1947, 1971 |
