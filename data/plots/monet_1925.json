@@ -141,6 +141,11 @@
      "key": "mo25_panels",
      "delta": 3,
      "label": "Days on the panels"
+    },
+    {
+     "type": "flag",
+     "flag": "chose:monet_1925:studio",
+     "label": "Make your choice"
     }
    ],
    "rewards": {
@@ -167,6 +172,27 @@
      },
      "counter": "mo25_panels"
     }
+   ],
+   "choices": [
+    {
+     "id": "destroy",
+     "label": "Slash the panel that isn't right",
+     "text": "You take a knife to it. Blanche hides the others in the garden shed. (Monet did destroy canvases he thought failures, many of them in these years.)",
+     "rewards": {
+      "needs": {
+       "inspiration": 8
+      },
+      "rep": -1
+     }
+    },
+    {
+     "id": "keep",
+     "label": "Leave it standing and start the next one",
+     "text": "It stays against the wall, half-finished, looking at you. (Many of the late panels survive unfinished.)",
+     "rewards": {
+      "rep": 1
+     }
+    }
    ]
   },
   {
@@ -188,7 +214,17 @@
    "outro": "You keep retouching the panels to the end. You die at Giverny on 5 December 1926. In May 1927 the Water Lilies open at the Orangerie, in two oval rooms, as you planned them.",
    "dialogue": {
     "blanche": "Leave them for tonight. The light's gone. They'll still be there in the morning, and so will you."
-   }
+   },
+   "outro_if": [
+    {
+     "flag": "monet_1925:destroy",
+     "text": "You keep scraping and slashing to the end. You die at Giverny on 5 December 1926. In May 1927 the Water Lilies open at the Orangerie, in two oval rooms, as you planned them, the panels you spared."
+    },
+    {
+     "flag": "monet_1925:keep",
+     "text": "You keep retouching the panels to the end, and the studio fills with the ones you didn't finish. You die at Giverny on 5 December 1926. In May 1927 the Water Lilies open at the Orangerie, in two oval rooms, as you planned them."
+    }
+   ]
   }
  ]
 }

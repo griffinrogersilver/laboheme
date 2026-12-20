@@ -1931,7 +1931,16 @@
   "home": {
    "address": "The pink house at Giverny",
    "door": "giverny_house"
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "monet_1925:destroy",
+    "lines": [
+     "I've hidden two of them in the shed. Don't look for them.",
+     "You can't burn them all, Claude Monet."
+    ]
+   }
+  ]
  },
  {
   "id": "clemenceau",
@@ -2894,7 +2903,23 @@
    "address": "12 rue Cortot",
    "area": "Montmartre",
    "exit": "north"
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "valadon_1925:lock",
+    "lines": [
+     "You lock the door, Maman. I paint the window. It's a good window.",
+     "Unlock it and I'll paint you the whole Butte."
+    ]
+   },
+   {
+    "flag": "valadon_1925:free",
+    "lines": [
+     "You let me out. I'm sorry about the shoes.",
+     "I'll paint today. Truly. Tomorrow at the latest."
+    ]
+   }
+  ]
  },
  {
   "id": "utter",
