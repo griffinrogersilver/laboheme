@@ -458,6 +458,14 @@
     "1947"
    ],
    "home": "vavin"
+  },
+  {
+   "npc": "leon_dorval",
+   "at": "coupole",
+   "eras": [
+    "1929"
+   ],
+   "home": "vavin"
   }
  ],
  "reach": {

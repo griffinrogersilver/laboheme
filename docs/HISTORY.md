@@ -326,6 +326,13 @@ Caledonia, the first convoy (the *Danaé*, 3 May 1872), about 3,800 deported in 
 the Hôtel de Ville burned on 24 May 1871; the Tuileries ruins stood for twelve years (American
 University, Mapping the Impressionist Imprint). Jeanne and Gabriel Fabre are invented.
 
+## Biguine (day 137)
+
+La Coupole's basement dance hall opened on 24 December 1928, with Filiberto Rico's Creole band
+as its main orchestra (Wikipedia, La Coupole). The Jockey (to 1932), Calder's circus (Paris,
+1926–1930s) and the Wall Street crash (October 1929) are covered above or standard facts.
+Léon Dorval is invented; the biguine is described in general terms.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:
