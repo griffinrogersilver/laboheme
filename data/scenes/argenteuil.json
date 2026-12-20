@@ -1,0 +1,320 @@
+{
+ "id": "argenteuil",
+ "name": "Argenteuil",
+ "note": "Monet's village on the Seine, 1871–1878. Map characters are explained in the legend; capitals are places (slots).",
+ "map": [
+  "ffffffffffffffffffffff...rrrrrrgrrrrrgrrrrgrrrrr",
+  "ffffffffffffffffffffff...rrrrrrgrrrrrgrrrrgrrrrr",
+  "ffffffffffffffffffffff...######g#####g####g#####",
+  "ffffffffffFfffffffffff...######g#####g####g#####",
+  "ffffffffffffffffffffff...######g##T##g####g#####",
+  "ffffffffffffffffffffff...ggggggggggggggggggggggg",
+  "................................................",
+  "................................................",
+  "ggggrrrrrrrrvvvvvvggggrrrrrrrgggrrrrrgggrrrrrrgg",
+  "ggggrrrrrrrrvvvvvvggggrrrrrrrgggrrrrrgggrrrrrrgg",
+  "gggg########vvvvvvgggg#######ggg#####ggg######gg",
+  "gggg########vvvvvvgggg#######ggg#####ggg######gg",
+  "gggg###H####vvvvvvgggg###I###ggg#####ggg######gg",
+  "...........................b............b.......",
+  "..t..........t..t...t.................t.......t.",
+  "qqqqqqqqqqqqqqqqqqqqqqRqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "wwwwwwwwwwwwBwwwwwwwwwwwwwwwww====wwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwww",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg"
+ ],
+ "legend": {
+  ".": {
+   "tile": "path"
+  },
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  "f": {
+   "tile": "poppies",
+   "vary": "checker2"
+  },
+  "v": {
+   "tile": "flowers"
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "q": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "w": {
+   "tile": "water",
+   "vary": "water3",
+   "solid": true
+  },
+  "=": {
+   "tile": "floor"
+  },
+  "t": {
+   "tile": "grass",
+   "vary": "checker2",
+   "solid": true
+  },
+  "b": {
+   "tile": "bench"
+  }
+ },
+ "slots": {
+  "H": "monet_house",
+  "I": "argenteuil_inn",
+  "T": "country_station",
+  "F": "poppies",
+  "R": "riverbank",
+  "B": "boat_studio"
+ },
+ "slot_tiles": {
+  "F": {
+   "tile": "poppies",
+   "vary": "checker2"
+  },
+  "R": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "B": {
+   "tile": "water",
+   "vary": "water3"
+  }
+ },
+ "solid_slots": [
+  "H",
+  "I",
+  "T",
+  "B"
+ ],
+ "buildings": [
+  {
+   "x": 4,
+   "y": 8,
+   "w": 8,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "door": 3,
+   "wall": "#d9a3a0",
+   "shutter": "#4f7a4a",
+   "seed": 11
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "w": 7,
+   "h": 5,
+   "style": "plaster",
+   "shop": "auberge",
+   "door": 3,
+   "seed": 12
+  },
+  {
+   "x": 32,
+   "y": 8,
+   "w": 5,
+   "h": 5,
+   "style": "timber",
+   "shop": "",
+   "seed": 13
+  },
+  {
+   "x": 40,
+   "y": 8,
+   "w": 6,
+   "h": 5,
+   "style": "plaster",
+   "shop": "boulangerie",
+   "seed": 14
+  },
+  {
+   "x": 25,
+   "y": 0,
+   "w": 6,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 15
+  },
+  {
+   "x": 32,
+   "y": 0,
+   "w": 5,
+   "h": 5,
+   "style": "plaster",
+   "shop": "gare",
+   "door": 2,
+   "seed": 16
+  },
+  {
+   "x": 38,
+   "y": 0,
+   "w": 4,
+   "h": 5,
+   "style": "timber",
+   "shop": "",
+   "seed": 17
+  },
+  {
+   "x": 43,
+   "y": 0,
+   "w": 5,
+   "h": 5,
+   "style": "plaster",
+   "shop": "tabac",
+   "seed": 18
+  }
+ ],
+ "props": [
+  {
+   "kind": "boat_studio",
+   "x": 11,
+   "y": 16
+  },
+  {
+   "kind": "sailboat",
+   "x": 17,
+   "y": 18
+  },
+  {
+   "kind": "sailboat",
+   "x": 23,
+   "y": 17,
+   "variant": 1
+  },
+  {
+   "kind": "sailboat",
+   "x": 37,
+   "y": 19,
+   "variant": 2
+  },
+  {
+   "kind": "bridge",
+   "x": 30,
+   "y": 16
+  },
+  {
+   "kind": "rail_bridge",
+   "x": 42,
+   "y": 16
+  },
+  {
+   "kind": "poplar",
+   "x": 2,
+   "y": 12
+  },
+  {
+   "kind": "poplar",
+   "x": 13,
+   "y": 12
+  },
+  {
+   "kind": "poplar",
+   "x": 16,
+   "y": 12
+  },
+  {
+   "kind": "poplar",
+   "x": 20,
+   "y": 12
+  },
+  {
+   "kind": "poplar",
+   "x": 38,
+   "y": 12
+  },
+  {
+   "kind": "poplar",
+   "x": 46,
+   "y": 12
+  }
+ ],
+ "garlands": [
+  {
+   "from": [
+    22.2,
+    13.1
+   ],
+   "to": [
+    28.8,
+    13.1
+   ],
+   "sag": 0.35
+  }
+ ],
+ "exits": {
+  "west": [
+   0,
+   6
+  ],
+  "east": [
+   47,
+   6
+  ],
+  "north": [
+   23,
+   0
+  ]
+ },
+ "residents": [
+  {
+   "npc": "monet",
+   "at": "boat_studio",
+   "eras": [
+    "1872",
+    "1874"
+   ],
+   "home": "monet_house"
+  },
+  {
+   "npc": "camille",
+   "at": "monet_house",
+   "eras": [
+    "1872",
+    "1874"
+   ],
+   "home": "monet_house"
+  },
+  {
+   "npc": "renoir",
+   "at": "riverbank",
+   "eras": [
+    "1874"
+   ]
+  },
+  {
+   "npc": "mere_lucas",
+   "at": "argenteuil_inn",
+   "eras": [
+    "1872",
+    "1874"
+   ],
+   "home": "argenteuil_inn"
+  }
+ ],
+ "reach": {
+  "label": "Train to Argenteuil, from the Gare Saint-Lazare",
+  "eras": [
+   "1872",
+   "1874"
+  ],
+  "fare": 0.6,
+  "minutes": 60,
+  "hint": "Monet's village on the Seine, a short train ride from Saint-Lazare: regattas, poppy fields and his floating studio."
+ }
+}

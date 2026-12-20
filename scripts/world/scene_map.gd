@@ -12,6 +12,8 @@ var slots: Dictionary = {}        # map character -> location id
 var slot_tiles: Dictionary = {}   # map character -> legend entry for slots that aren't doors
 var solid_slots: Array = []
 var props: Array = []           # day 91: pictures bigger than a tile, see scripts/art/props.gd
+var residents: Array = []       # v3.2: [{npc, at, eras}] — who lives in this scene
+var reach: Dictionary = {}      # v3.2: how to get here from Paris (SceneTravel)
 var exits: Dictionary = {}      # v3: direction -> [x, y] where people leave for other quarters
 var garlands: Array = []        # day 94: fairy-light strings
 var buildings: Array = []       # day 90: painted façades, see scripts/art/facades.gd
@@ -31,6 +33,8 @@ static func load_scene(scene_id: String) -> RefCounted:
 	m.props = d.get("props", [])
 	m.garlands = d.get("garlands", [])
 	m.exits = d.get("exits", {})
+	m.residents = d.get("residents", [])
+	m.reach = d.get("reach", {})
 	return m
 
 

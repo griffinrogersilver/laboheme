@@ -1625,5 +1625,33 @@
    "area": "Montparnasse",
    "exit": "south"
   }
+ },
+ {
+  "id": "mere_lucas",
+  "name": "Mère Lucas",
+  "role": "Keeper of the riverside inn",
+  "eras": [
+   "1872",
+   "1874"
+  ],
+  "haunt": "argenteuil_inn",
+  "historical": false,
+  "scene_only": true,
+  "look": {
+   "skin": "#e8c0a0",
+   "hair": "#8a8a8a",
+   "coat": "#5a4a7a",
+   "dress": true
+  },
+  "lines": [
+   "The painters come on the train from Saint-Lazare and stay till the last one.",
+   "Monsieur Monet owes me for three lunches. He'll pay when the dealer pays.",
+   "On regatta Sundays I can't fry the fish fast enough."
+  ],
+  "schedule": "worker",
+  "home": {
+   "address": "Above the inn",
+   "door": "argenteuil_inn"
+  }
  }
 ]

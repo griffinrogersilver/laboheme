@@ -35,19 +35,33 @@ var _light: CanvasModulate
 func _ready() -> void:
 	_light = CanvasModulate.new()
 	add_child(_light)
-	scene = SceneMap.load_scene(DEFAULT_SCENE)
 	night_lights = NightLights.new()
 	add_child(night_lights)
-	night_lights.setup(scene)
 	fairy_lights = FairyLights.new()
 	add_child(fairy_lights)
-	fairy_lights.setup(scene, global_position)
-	spots = scene.spots()
+	_set_scene(Game.scene_id if Data.scenes.has(Game.scene_id) else DEFAULT_SCENE)
 	Events.era_changed.connect(_on_era_changed)
 	Events.time_changed.connect(_update_light)
 	Events.time_changed.connect(_update_routines)
 	Events.day_started.connect(_on_day_started)
 	rebuild()
+
+
+## v3.2: switch to another scene (the Seine, Argenteuil, Giverny…): map, lights, people.
+func load_scene(scene_id: String) -> void:
+	if scene != null and scene.id == scene_id:
+		return
+	_set_scene(scene_id)
+	rebuild()
+
+
+func _set_scene(scene_id: String) -> void:
+	scene = SceneMap.load_scene(scene_id)
+	spots = scene.spots()
+	night_lights.setup(scene)
+	fairy_lights.setup(scene, global_position)
+	_lit = not _lit   # force the façades to repaint for the new scene
+	queue_redraw()
 
 
 func size_px() -> Vector2:
@@ -107,7 +121,7 @@ func _spawn_npcs() -> void:
 		n.queue_free()
 	npc_nodes.clear()
 	var hour := Game.minute / 60
-	for data in Data.npcs_in_era(Game.era_id):
+	for data in people_here():
 		if data.get("character", "") == Game.character_id and Game.character_id != "":
 			continue  # don't meet yourself
 		if data.has("requires_flag") and not Game.has_flag(data["requires_flag"]):
@@ -115,7 +129,7 @@ func _spawn_npcs() -> void:
 		var npc = NpcScript.new()
 		npc.npc_id = data["id"]
 		npc.world = self
-		var loc := Schedules.location_at(data, hour)
+		var loc := want_for(data, hour)
 		npc.loc_id = loc
 		var haunt: String = data.get("haunt", "cafe")
 		add_child(npc)
@@ -123,6 +137,33 @@ func _spawn_npcs() -> void:
 		npc_nodes.append(npc)
 	_last_hour = hour
 	_last_total = Game.day * 1440 + Game.minute
+
+
+## v3.2: who is in this scene in this era. A scene with "residents" shows only them
+## ({npc, at, eras}); the Seine shows the era's people except those who live in a scene.
+func people_here() -> Array:
+	var out: Array = []
+	if scene.residents.is_empty():
+		for data in Data.npcs_in_era(Game.era_id):
+			if not data.get("scene_only", false):
+				out.append(data)
+		return out
+	for r in scene.residents:
+		if r.get("eras", []).has(Game.era_id) and Data.npcs.has(r["npc"]):
+			out.append(Data.npcs[r["npc"]])
+	return out
+
+
+## Where someone wants to be at this hour: their routine in Paris; in a scene with residents,
+## their place there while they're up ("off" at night all the same).
+func want_for(data: Dictionary, hour: int) -> String:
+	var want := Schedules.location_at(data, hour)
+	if want == "off":
+		return "off"
+	for r in scene.residents:
+		if r["npc"] == data.get("id", ""):
+			return String(r["at"])
+	return want
 
 
 ## The tile where an NPC stands when "at" a location: just outside its door, spread out a
@@ -147,7 +188,7 @@ func _update_routines() -> void:
 	_last_hour = hour
 	for n in npc_nodes:
 		var data: Dictionary = Data.npcs.get(n.npc_id, {})
-		var want := Schedules.location_at(data, hour)
+		var want := want_for(data, hour)
 		if want == n.loc_id and not jumped:
 			continue
 		var haunt: String = data.get("haunt", "cafe")
@@ -166,6 +207,9 @@ func _update_routines() -> void:
 ## v3: where an NPC goes at night — their own door if it's on this street, otherwise the
 ## edge of the map towards their quarter (data/npcs.json "home", the scene's "exits").
 func home_spot(npc_id: String) -> Vector2i:
+	for r in scene.residents:   # v3.2: in the country, residents go home to their place there
+		if r["npc"] == npc_id and r.has("home") and spots.has(r["home"]):
+			return spot_for(npc_id, r["home"])
 	var home: Dictionary = Data.npcs.get(npc_id, {}).get("home", {})
 	if home.has("door") and spots.has(home["door"]):
 		return spot_for(npc_id, home["door"])

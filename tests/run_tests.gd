@@ -95,6 +95,7 @@ func _ready() -> void:
 	test_dali()
 	test_card_game()
 	test_history_in_eras()
+	test_scene_travel()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1908,4 +1909,48 @@ func test_history_in_eras() -> void:
 			if t.has("step") or t.has("era"):
 				mid += 1
 	check(mid >= 20, "at least twenty history cards arrive during play (%d)" % mid)
+	Game.ui_lock = 0
+
+
+## v3.2: trains to the country, and Argenteuil.
+func test_scene_travel() -> void:
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	check(Data.scenes.has("argenteuil"), "Argenteuil loads")
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	check(Game.scene_id == "seine", "a life starts by the Seine")
+	var trains: Array = ST.actions_at("station")
+	check(trains.size() == 1 and trains[0]["to"] == "argenteuil", "in 1874 a train goes to Argenteuil")
+	check(ST.actions_at("country_station").is_empty(), "no train back from Paris to Paris")
+	check(float(trains[0]["cost"]) > 0.0, "the train costs a fare")
+	Game.era_id = "1971"
+	check(ST.actions_at("station").is_empty(), "no train to Monet's Argenteuil in 1971")
+	Game.era_id = "1874"
+	var got := []
+	var cb := func(sid, at): got.append([sid, at])
+	Events.scene_changed.connect(cb)
+	ST.perform(trains[0])
+	Events.scene_changed.disconnect(cb)
+	check(Game.scene_id == "argenteuil" and got.size() == 1 and got[0][1] == "country_station", "the train takes you to Argenteuil's station")
+	var back: Array = ST.actions_at("country_station")
+	check(back.size() == 1 and back[0]["to"] == "seine", "and there's a train back")
+	var d := SaveLoad.to_dict()
+	check(d.get("scene_id", "") == "argenteuil", "the scene you're in is saved")
+	var SM = load("res://scripts/world/scene_map.gd")
+	var arg = SM.load_scene("argenteuil")
+	var spots: Dictionary = arg.spots()
+	for loc in ["monet_house", "boat_studio", "poppies", "riverbank", "argenteuil_inn", "country_station"]:
+		check(spots.has(loc), "Argenteuil has %s" % loc)
+	check(arg.tile_at(spots["poppies"].x, spots["poppies"].y)[0] == "poppies", "the poppy fields are poppies")
+	var World = load("res://scripts/world/world.gd")
+	var w = World.new()
+	add_child(w)
+	w.load_scene("argenteuil")
+	var who: Array = w.people_here().map(func(n): return n["id"])
+	check(who.has("monet") and who.has("camille") and not who.has("verlaine"), "the Monets live in Argenteuil; Paris people stay in Paris")
+	check(w.want_for(Data.npcs["monet"], 10) == "boat_studio" and w.want_for(Data.npcs["monet"], 3) == "off", "Monet paints from his boat by day and sleeps at night")
+	w.load_scene("seine")
+	check(not w.people_here().map(func(n): return n["id"]).has("mere_lucas"), "the innkeeper stays in Argenteuil")
+	w.queue_free()
+	Game.scene_id = "seine"
 	Game.ui_lock = 0

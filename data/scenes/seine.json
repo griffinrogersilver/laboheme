@@ -8,7 +8,7 @@
   "############.############.############.ggggggggg",
   "############.############.############.ggggTgggg",
   "###0###a1a##.###2####3###.###4###a5a##.ggggggggg",
-  "..L.....LsCs..L.....L.....L.....L......gggbggggg",
+  "S.L.....LsCs..L.....L.....L.....L......gggbggggg",
   "....................................s..gTggggggg",
   ".......................................gggggggTg",
   "rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.ggggPgggg",
@@ -104,7 +104,8 @@
   "K": "bookstalls",
   "C": "terrace",
   "R": "bridge",
-  "V": "flowers"
+  "V": "flowers",
+  "S": "station"
  },
  "slot_tiles": {
   "P": {
@@ -133,6 +134,10 @@
   "V": {
    "tile": "street",
    "vary": "street3"
+  },
+  "S": {
+   "tile": "street",
+   "vary": "street3"
   }
  },
  "solid_slots": [
@@ -147,7 +152,8 @@
   "8",
   "E",
   "C",
-  "V"
+  "V",
+  "S"
  ],
  "buildings_note": "Whole painted façades over the wall/roof tiles (scripts/art/facades.gd). x,y,w,h in tiles; door = tile offset from x of the door on the bottom row; shop = sign (see facades.gd SHOPS). Collision still comes from the map.",
  "buildings": [
@@ -380,6 +386,11 @@
    "kind": "easel",
    "x": 30,
    "y": 15
+  },
+  {
+   "kind": "station_sign",
+   "x": 0,
+   "y": 5
   }
  ],
  "garlands_note": "Fairy-light strings (scripts/world/fairy_lights.gd), tile units; sag in tiles.",
