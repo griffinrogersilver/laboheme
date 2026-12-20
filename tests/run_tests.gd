@@ -104,6 +104,7 @@ func _ready() -> void:
 	test_satie()
 	test_street_detail()
 	test_montparnasse()
+	test_les_halles()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2174,5 +2175,31 @@ func test_montparnasse() -> void:
 	check(w.location_near(Vector2(14 * 16 + 8, 5 * 16 + 8)) == "dome", "but the Dôme is open")
 	var names: Array = w.people_here().map(func(d): return d["id"])
 	check(names.has("foujita") and not names.has("calder"), "Foujita in 1925; Calder only arrives in 1926")
+	w.queue_free()
+	Game.scene_id = "seine"
+
+
+## Day 122: Les Halles, a walk up from the quay in every era; the market until 1969, then demolition.
+func test_les_halles() -> void:
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	Game.new_game("rimbaud", {})
+	Game.ui_lock = 0
+	var to: Array = ST.actions_at("quay").map(func(a): return a["to"])
+	check(to.has("les_halles"), "in 1872 you can walk up from the quay to Les Halles")
+	check(ST.fare("les_halles") == 0.0, "and walking is free")
+	check(Data.location_open("halles_market", "1947") and not Data.location_open("halles_market", "1971"), "the market moved to Rungis in 1969")
+	check(Data.location_open("halles_site", "1971") and not Data.location_open("halles_site", "1925"), "the demolition is only in 1971")
+	Game.scene_id = "les_halles"
+	var World = load("res://scripts/world/world.gd")
+	var w = World.new()
+	add_child(w)
+	w.load_scene("les_halles")
+	var names: Array = w.people_here().map(func(d): return d["id"])
+	check(names.has("zola") and names.has("bastien"), "Zola gathering notes among the porters in 1872")
+	check(w.note_near(Vector2(10 * 16 + 8, 12 * 16 + 8)).contains("Zola"), "the pavilions' caption mentions him")
+	Game.era_id = "1971"
+	names = w.people_here().map(func(d): return d["id"])
+	check(not names.has("bastien") and names.has("helene_halles"), "no porters left in 1971; a student watches the demolition")
+	check(w.note_near(Vector2(10 * 16 + 8, 12 * 16 + 8)).contains("Rungis"), "and the caption says why")
 	w.queue_free()
 	Game.scene_id = "seine"
