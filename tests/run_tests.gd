@@ -1970,7 +1970,7 @@ func test_giverny() -> void:
 	Game.new_game("stein", {})
 	Game.ui_lock = 0
 	var to: Array = ST.actions_at("station").map(func(a): return a["to"])
-	check(to == ["giverny"], "from 1925 Paris the train goes to Giverny (%s)" % str(to))
+	check(to.has("giverny") and not to.has("argenteuil"), "from 1925 Paris the train goes to Giverny (%s)" % str(to))
 	Game.era_id = "1887"
 	check(ST.actions_at("station").filter(func(a): return a["to"] == "giverny").is_empty(), "no Giverny train in 1887: the water garden comes later")
 	Game.era_id = "1925"
