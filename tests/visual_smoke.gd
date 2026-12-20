@@ -169,6 +169,23 @@ func _ready() -> void:
 	Events.scene_changed.emit("montmartre", "maquis")
 	Events.time_changed.emit()
 	await _shot("28b_montmartre_1925")
+	# day 176: the life places, as Baker after the Folies (backstage) and as Hemingway (the printer's)
+	var was_char := Game.character_id
+	var was_career := Game.career_id
+	Game.character_id = "baker"
+	Game.career_id = "bard"
+	Game.bump("step_done:baker:folies")
+	Game.scene_id = "backstage"
+	Events.scene_changed.emit("backstage", "wings")
+	Events.time_changed.emit()
+	await _shot("28c_backstage_baker")
+	for sc in [["printworks", "editor_office", "28d_printworks"], ["academy", "critique_room", "28e_academy"], ["salesroom", "auction_floor", "28f_drouot"]]:
+		Game.scene_id = sc[0]
+		Events.scene_changed.emit(sc[0], sc[1])
+		Events.time_changed.emit()
+		await _shot(sc[2])
+	Game.character_id = was_char
+	Game.career_id = was_career
 	# and Auvers in 1874
 	Game.era_id = "1874"
 	Game.minute = 10 * 60

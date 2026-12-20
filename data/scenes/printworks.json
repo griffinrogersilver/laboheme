@@ -110,6 +110,60 @@
    ],
    "after_step": "verlaine:romances",
    "note": "The first sheets of Romances sans paroles. The title is yours; the music, you say, is in the words."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 33,
+   "y": 1,
+   "variant": 3,
+   "lives": [
+    "fitzgerald"
+   ],
+   "after_step": "fitzgerald:reviews",
+   "note": "A letter from a translator, Victor Llona, who wants to bring Gatsby into French. It will come out in 1926 as Gatsby le Magnifique."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 33,
+   "y": 1,
+   "lives": [
+    "colette"
+   ],
+   "after_step": "colette:cheri",
+   "note": "Proofs of La Fin de Chéri, with your corrections in violet ink."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 33,
+   "y": 1,
+   "variant": 1,
+   "lives": [
+    "sartre"
+   ],
+   "after_step": "sartre:literature",
+   "note": "Galleys of 'Qu'est-ce que la littérature ?' for Les Temps modernes, cut into columns."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 33,
+   "y": 1,
+   "variant": 2,
+   "lives": [
+    "rimbaud"
+   ],
+   "after_step": "rimbaud:seer",
+   "note": "A fair copy of 'Voyelles' that Verlaine has asked to keep. He'll print it eleven years later, in Les Poètes maudits."
+  },
+  {
+   "kind": "crates",
+   "x": 40,
+   "y": 20,
+   "solid": true,
+   "lives": [
+    "hemingway"
+   ],
+   "after_step": "hemingway:suitcase",
+   "note": "A new ream of paper and a box of sharpened pencils. Everything starts again."
   }
  ],
  "garlands": [],
