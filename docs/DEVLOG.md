@@ -707,3 +707,21 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 - Contested dates are avoided rather than guessed (Valadon and Degas; the banana skirt).
 
 **Verified:** 3698/3698 tests in Godot 4.8 on the target machine; smoke test clean.
+## Checkpoint 31 — Day 124 (street detail; Montparnasse, Les Halles, the Latin Quarter)
+
+**Built**
+- Day 121: the validator checks every story can be finished; Erik Satie playable in 1887.
+- Day 122: street furniture by era on the Seine, each with a historical caption beside it
+  (Wallace fountains, kiosks, Guimard's Métro, hoardings from the 1872 loan to May '68,
+  fiacres to 2CVs, war memorials, the Eiffel Tower rising and in Citroën lights); Montparnasse
+  (1925, 1929, 1947): the Dôme, Rotonde, Select, Coupole, Jockey, Closerie, Grande Chaumière.
+- Day 123: Les Halles in every era — the market until 1969, the demolition in 1971.
+- Day 124: the Latin Quarter in every era — the Contrescarpe, no. 74 and its bal musette,
+  rue Descartes, rue Mouffetard, the Panthéon.
+
+**Decisions**
+- Captions are written only from checked facts; uncertain details are cut, not guessed.
+- Places can exist only in some eras (`eras` on a location); solid props too, and the
+  validator walks every era of every scene.
+
+**Verified:** 4263/4263 tests in Godot 4.8 on the target machine; smoke test clean (36 screens).
