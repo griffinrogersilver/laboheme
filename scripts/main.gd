@@ -11,6 +11,7 @@ const DialogueScript = preload("res://scripts/ui/dialogue_box.gd")
 const StoryScript = preload("res://scripts/ui/story_card.gd")
 const CardTableScript = preload("res://scripts/ui/card_table.gd")
 const History = preload("res://scripts/systems/history.gd")
+const SceneTravel = preload("res://scripts/systems/scene_travel.gd")
 const JournalScript = preload("res://scripts/ui/journal.gd")
 const EraMenuScript = preload("res://scripts/ui/era_menu.gd")
 const Lives = preload("res://scripts/systems/lives.gd")
@@ -112,7 +113,7 @@ func _on_era_changed(_e: String) -> void:
 	if player != null:
 		world.load_scene(Game.scene_id)   # a loaded save may be in the country
 		if Game.scene_id != "seine":
-			_place_player_at("country_station")
+			_place_player_at(SceneTravel.return_at(Game.scene_id))
 		else:
 			_place_player_at("horloge" if _arrived_by_clock() else "home")
 

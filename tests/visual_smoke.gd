@@ -156,6 +156,13 @@ func _ready() -> void:
 	Events.scene_changed.emit("giverny", "japanese_bridge")
 	Events.time_changed.emit()
 	await _shot("27_giverny")
+	# and Montmartre in 1887, with the Sacré-Cœur going up
+	Game.era_id = "1887"
+	Game.minute = 15 * 60
+	Game.scene_id = "montmartre"
+	Events.scene_changed.emit("montmartre", "galette")
+	Events.time_changed.emit()
+	await _shot("28_montmartre")
 	Game.era_id = "1874"
 	Game.scene_id = "seine"
 	Events.scene_changed.emit("seine", "home")

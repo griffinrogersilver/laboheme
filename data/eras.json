@@ -79,7 +79,9 @@
    "cabaret": "Folies Bergère",
    "horloge": "Café des Heures Perdues",
    "park": "Parc Monceau",
-   "quay": "Quai du Louvre"
+   "quay": "Quai du Louvre",
+   "lapin": "Cabaret des Assassins, rue des Saules",
+   "sacre_coeur": "The top of the Butte (a basilica is planned)"
   },
   "struggling_artists": [
    "Alfred Sisley",
@@ -126,7 +128,9 @@
    "cabaret": "Le Chat Noir",
    "horloge": "Café des Heures Perdues",
    "park": "The maquis of Montmartre",
-   "quay": "Quai Saint-Michel"
+   "quay": "Quai Saint-Michel",
+   "lapin": "Le Lapin à Gill, rue des Saules",
+   "sacre_coeur": "The Sacré-Cœur building site"
   },
   "struggling_artists": [
    "Émile Bernard",

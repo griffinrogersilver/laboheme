@@ -1,0 +1,280 @@
+{
+ "id": "montmartre",
+ "name": "Montmartre",
+ "note": "The Butte: windmills, the Moulin de la Galette, the cabaret on rue des Saules, the maquis gardens; in 1887 the Sacré-Cœur going up.",
+ "map": [
+  "gg.gggggggggg..rrrrrrrrrrgggggggggggkkkkkkkkkkkk",
+  "gg.gggggggggg..rrrrrrrrrrg.gggggggggkkkkkkkkkkkk",
+  "gg.gggggggggg..##########g.gggggggggkkkkkkkkkkkk",
+  "gg.gmMmgggmmm..##########g.gggggggggkkkkkkkkkkkk",
+  "gg.gggggggggg..#####G####g.gggggggggkkkkkkkkkkkk",
+  "gg.gggggggggg..dxxxddxxxdddgggggggggkkkkkkkkkkkk",
+  "gg.gggggggggg..ddddddddddddggggggggggggggSgggggg",
+  "................................................",
+  "................................................",
+  "rrrrrrgrrrrrgrrrrrrgggrrrrrrggggrrrrrrvvvvgggggg",
+  "rrrrrrgrrrrrgrrrrrrgggrrrrrrggggrrrrrrvvvvgggggg",
+  "######g#####g######ggg######gggg######vvvvgggggg",
+  "######g#####g######ggg######gggg######vvvvgggggg",
+  "######g#####g######ggg###V##gggg###L##vvvvgggggg",
+  "................................................",
+  "................................................",
+  "vvvvvv.vvvvvvvvvvv.vvv..vvvvvv.vvvvvvvvvvv.vvvvv",
+  "vvvvvv.vvvvvvvvvvv.vvv..vvvtvv.vvvvvvvvvvv.vvvvv",
+  "vvvtvv.vvvvvKvvvvv.vvv..vvvvvv.vvvvvvvvvvv.vvtvv",
+  "vvvvvv.vvvvvvvvvvv.vvv..vvvvvv.vvvvvvvvvvv.vvvvv",
+  "................................................",
+  "vvvvvv.vvvvvvvvvvv.vvv..vvvvvv.vvvvvvvvvvv.vvvvv",
+  "vvvvvv.vvvvvvvvvvv.vvv.Ovvvvvv.vvvvvtvvvvv.vvvvv",
+  "vvvvvv.vvvvvvvvvvv.vvv..vvvvvv.vvvvvvvvvvv.vvvvv"
+ ],
+ "legend": {
+  ".": {
+   "tile": "path"
+  },
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  "v": {
+   "tile": "flowers"
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "d": {
+   "tile": "floor"
+  },
+  "m": {
+   "tile": "grass",
+   "vary": "checker2",
+   "solid": true
+  },
+  "k": {
+   "tile": "path"
+  },
+  "t": {
+   "tile": "grass",
+   "vary": "checker2",
+   "solid": true
+  },
+  "x": {
+   "tile": "floor",
+   "solid": true
+  }
+ },
+ "slots": {
+  "G": "galette",
+  "M": "windmill",
+  "L": "lapin",
+  "V": "tourlaque",
+  "S": "sacre_coeur",
+  "K": "maquis",
+  "O": "omnibus"
+ },
+ "slot_tiles": {
+  "M": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  "S": {
+   "tile": "path"
+  },
+  "K": {
+   "tile": "flowers"
+  },
+  "O": {
+   "tile": "path"
+  }
+ },
+ "solid_slots": [
+  "G",
+  "M",
+  "L",
+  "V"
+ ],
+ "buildings": [
+  {
+   "x": 15,
+   "y": 0,
+   "w": 10,
+   "h": 5,
+   "style": "timber",
+   "shop": "bal",
+   "door": 5,
+   "seed": 31
+  },
+  {
+   "x": 0,
+   "y": 9,
+   "w": 6,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 32
+  },
+  {
+   "x": 7,
+   "y": 9,
+   "w": 5,
+   "h": 5,
+   "style": "timber",
+   "shop": "",
+   "seed": 33
+  },
+  {
+   "x": 13,
+   "y": 9,
+   "w": 6,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 34
+  },
+  {
+   "x": 22,
+   "y": 9,
+   "w": 6,
+   "h": 5,
+   "style": "atelier",
+   "shop": "",
+   "door": 3,
+   "seed": 35
+  },
+  {
+   "x": 32,
+   "y": 9,
+   "w": 6,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "door": 3,
+   "wall": "#d8a8a8",
+   "seed": 36
+  }
+ ],
+ "props": [
+  {
+   "kind": "windmill",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "kind": "windmill",
+   "x": 10,
+   "y": 0,
+   "variant": 1
+  },
+  {
+   "kind": "terrace",
+   "x": 16,
+   "y": 5
+  },
+  {
+   "kind": "terrace",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "kind": "scaffold",
+   "x": 37,
+   "y": 0,
+   "eras": [
+    "1887"
+   ]
+  },
+  {
+   "kind": "station_sign",
+   "x": 23,
+   "y": 21
+  }
+ ],
+ "garlands": [
+  {
+   "from": [
+    15.2,
+    5.0
+   ],
+   "to": [
+    26.8,
+    5.0
+   ],
+   "sag": 0.4
+  }
+ ],
+ "exits": {
+  "west": [
+   0,
+   7
+  ],
+  "east": [
+   47,
+   7
+  ],
+  "south": [
+   22,
+   23
+  ]
+ },
+ "residents": [
+  {
+   "npc": "lautrec",
+   "at": "galette",
+   "eras": [
+    "1887"
+   ],
+   "home": "tourlaque"
+  },
+  {
+   "npc": "valadon",
+   "at": "maquis",
+   "eras": [
+    "1887"
+   ],
+   "home": "tourlaque"
+  },
+  {
+   "npc": "van_gogh",
+   "at": "windmill",
+   "eras": [
+    "1887"
+   ]
+  },
+  {
+   "npc": "fernande",
+   "at": "galette",
+   "eras": [
+    "1874",
+    "1887"
+   ],
+   "home": "galette"
+  },
+  {
+   "npc": "barnabe",
+   "at": "maquis",
+   "eras": [
+    "1874",
+    "1887"
+   ]
+  }
+ ],
+ "reach": {
+  "label": "Omnibus up to Montmartre",
+  "from": "station",
+  "return_at": "omnibus",
+  "back_label": "Take the omnibus back down to the Seine",
+  "eras": [
+   "1874",
+   "1887"
+  ],
+  "fare": 0.3,
+  "minutes": 40,
+  "hint": "Up the hill to the windmills, the dance hall at the Moulin de la Galette and the gardens of the maquis."
+ }
+}

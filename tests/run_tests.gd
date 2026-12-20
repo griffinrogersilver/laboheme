@@ -97,6 +97,7 @@ func _ready() -> void:
 	test_history_in_eras()
 	test_scene_travel()
 	test_giverny()
+	test_montmartre()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1920,12 +1921,12 @@ func test_scene_travel() -> void:
 	Game.new_game("monet", {})
 	Game.ui_lock = 0
 	check(Game.scene_id == "seine", "a life starts by the Seine")
-	var trains: Array = ST.actions_at("station")
-	check(trains.size() == 1 and trains[0]["to"] == "argenteuil", "in 1874 a train goes to Argenteuil")
+	var trains: Array = ST.actions_at("station").filter(func(a): return a["to"] == "argenteuil")
+	check(trains.size() == 1, "in 1874 a train goes to Argenteuil")
 	check(ST.actions_at("country_station").is_empty(), "no train back from Paris to Paris")
 	check(float(trains[0]["cost"]) > 0.0, "the train costs a fare")
 	Game.era_id = "1971"
-	check(ST.actions_at("station").is_empty(), "no train to Monet's Argenteuil in 1971")
+	check(ST.actions_at("station").filter(func(a): return a["to"] == "argenteuil").is_empty(), "no train to Monet's Argenteuil in 1971")
 	Game.era_id = "1874"
 	var got := []
 	var cb := func(sid, at): got.append([sid, at])
@@ -1948,7 +1949,7 @@ func test_scene_travel() -> void:
 	add_child(w)
 	w.load_scene("argenteuil")
 	var who: Array = w.people_here().map(func(n): return n["id"])
-	check(who.has("monet") and who.has("camille") and not who.has("verlaine"), "the Monets live in Argenteuil; Paris people stay in Paris")
+	check(who.has("camille") and not who.has("monet") and not who.has("verlaine"), "Camille is at home in Argenteuil; playing Monet you don't meet yourself; Paris people stay in Paris")
 	check(w.want_for(Data.npcs["monet"], 10) == "boat_studio" and w.want_for(Data.npcs["monet"], 3) == "off", "Monet paints from his boat by day and sleeps at night")
 	w.load_scene("seine")
 	check(not w.people_here().map(func(n): return n["id"]).has("mere_lucas"), "the innkeeper stays in Argenteuil")
@@ -1965,7 +1966,7 @@ func test_giverny() -> void:
 	var to: Array = ST.actions_at("station").map(func(a): return a["to"])
 	check(to == ["giverny"], "from 1925 Paris the train goes to Giverny (%s)" % str(to))
 	Game.era_id = "1887"
-	check(ST.actions_at("station").is_empty(), "no Giverny train in 1887: the water garden comes later")
+	check(ST.actions_at("station").filter(func(a): return a["to"] == "giverny").is_empty(), "no Giverny train in 1887: the water garden comes later")
 	Game.era_id = "1925"
 	var World = load("res://scripts/world/world.gd")
 	var w = World.new()
@@ -1988,5 +1989,49 @@ func test_giverny() -> void:
 	var spots: Dictionary = load("res://scripts/world/scene_map.gd").load_scene("giverny").spots()
 	for loc in ["giverny_house", "monet_atelier", "clos_normand", "lily_pond", "japanese_bridge", "hotel_baudy", "country_station"]:
 		check(spots.has(loc), "Giverny has %s" % loc)
+	Game.scene_id = "seine"
+	Game.ui_lock = 0
+
+
+## v3.2: Montmartre (1874, 1887), reached by omnibus.
+func test_montmartre() -> void:
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	Game.new_game("van_gogh", {})
+	Game.ui_lock = 0
+	var to: Array = ST.actions_at("station").map(func(a): return a["to"])
+	check(to.has("montmartre"), "in 1887 an omnibus goes up to Montmartre")
+	var bus: Dictionary = {}
+	for a in ST.actions_at("station"):
+		if a["to"] == "montmartre":
+			bus = a
+	check(String(bus["label"]).begins_with("Omnibus"), "it's an omnibus, not a train")
+	var got := []
+	var cb := func(sid, at): got.append(at)
+	Events.scene_changed.connect(cb)
+	ST.perform(bus)
+	check(got == ["omnibus"], "you get off at the omnibus stop")
+	var back: Array = ST.actions_at("omnibus")
+	check(back.size() == 1 and String(back[0]["label"]).contains("omnibus"), "and take the omnibus back down")
+	ST.perform(back[0])
+	Events.scene_changed.disconnect(cb)
+	check(got[1] == "station" and Game.scene_id == "seine", "back on the Seine at the station")
+	check(Data.location_name("lapin", "1874").contains("Assassins") and Data.location_name("lapin", "1887").contains("Gill"), "the cabaret changes its name after André Gill's sign")
+	var sc: Dictionary = Data.scenes["montmartre"]
+	var scaffold_eras: Array = []
+	for pr in sc["props"]:
+		if pr["kind"] == "scaffold":
+			scaffold_eras = pr.get("eras", [])
+	check(scaffold_eras == ["1887"], "the Sacré-Cœur scaffolding stands only after building began in 1875")
+	var World = load("res://scripts/world/world.gd")
+	var w = World.new()
+	add_child(w)
+	w.load_scene("montmartre")
+	var who: Array = w.people_here().map(func(n): return n["id"])
+	check(who.has("valadon") and who.has("lautrec") and not who.has("van_gogh"), "Valadon and Lautrec on the Butte; you don't meet yourself (%s)" % str(who))
+	Game.era_id = "1874"
+	who = w.people_here().map(func(n): return n["id"])
+	check(not who.has("lautrec") and who.has("fernande"), "in 1874 the painters haven't arrived yet")
+	w.queue_free()
+	Game.era_id = "1887"
 	Game.scene_id = "seine"
 	Game.ui_lock = 0
