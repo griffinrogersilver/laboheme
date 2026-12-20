@@ -96,6 +96,7 @@ func _ready() -> void:
 	test_card_game()
 	test_history_in_eras()
 	test_scene_travel()
+	test_giverny()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1952,5 +1953,40 @@ func test_scene_travel() -> void:
 	w.load_scene("seine")
 	check(not w.people_here().map(func(n): return n["id"]).has("mere_lucas"), "the innkeeper stays in Argenteuil")
 	w.queue_free()
+	Game.scene_id = "seine"
+	Game.ui_lock = 0
+
+
+## v3.2: Giverny in 1925 and 1929.
+func test_giverny() -> void:
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	Game.new_game("stein", {})
+	Game.ui_lock = 0
+	var to: Array = ST.actions_at("station").map(func(a): return a["to"])
+	check(to == ["giverny"], "from 1925 Paris the train goes to Giverny (%s)" % str(to))
+	Game.era_id = "1887"
+	check(ST.actions_at("station").is_empty(), "no Giverny train in 1887: the water garden comes later")
+	Game.era_id = "1925"
+	var World = load("res://scripts/world/world.gd")
+	var w = World.new()
+	add_child(w)
+	w.load_scene("giverny")
+	var who: Array = w.people_here().map(func(n): return n["id"])
+	check(who.has("monet_old") and who.has("clemenceau"), "in 1925 Monet and Clemenceau are at Giverny")
+	Game.era_id = "1929"
+	who = w.people_here().map(func(n): return n["id"])
+	check(not who.has("monet_old") and who.has("blanche"), "in 1929 Monet is gone; Blanche keeps the garden")
+	w.load_scene("seine")
+	Game.era_id = "1925"
+	check(not w.people_here().map(func(n): return n["id"]).has("monet_old"), "old Monet stays at Giverny, not in Paris")
+	w.queue_free()
+	var panels: Dictionary = {}
+	for a in Data.locations["monet_atelier"]["actions"]:
+		if a["id"] == "see_panels":
+			panels = a
+	check(panels.get("requires", {}).get("eras", []) == ["1925"], "the great panels are in the studio only until they leave for the Orangerie")
+	var spots: Dictionary = load("res://scripts/world/scene_map.gd").load_scene("giverny").spots()
+	for loc in ["giverny_house", "monet_atelier", "clos_normand", "lily_pond", "japanese_bridge", "hotel_baudy", "country_station"]:
+		check(spots.has(loc), "Giverny has %s" % loc)
 	Game.scene_id = "seine"
 	Game.ui_lock = 0

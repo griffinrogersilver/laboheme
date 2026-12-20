@@ -149,6 +149,14 @@ func _ready() -> void:
 	Game.minute = 20 * 60 + 30
 	Events.time_changed.emit()
 	await _shot("26_argenteuil_evening")
+	# and Giverny in 1925
+	Game.era_id = "1925"
+	Game.minute = 10 * 60
+	Game.scene_id = "giverny"
+	Events.scene_changed.emit("giverny", "japanese_bridge")
+	Events.time_changed.emit()
+	await _shot("27_giverny")
+	Game.era_id = "1874"
 	Game.scene_id = "seine"
 	Events.scene_changed.emit("seine", "home")
 	Game.minute = 11 * 60

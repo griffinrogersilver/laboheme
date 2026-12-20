@@ -786,5 +786,181 @@
     }
    }
   ]
+ },
+ {
+  "id": "giverny_house",
+  "name": "Monet's house",
+  "description": "A long pink house with green shutters. Inside, the yellow dining room, the blue-tiled kitchen, and Japanese prints on every wall.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "yellow_room",
+    "label": "Lunch in the yellow dining room",
+    "minutes": 75,
+    "cost": 2,
+    "needs": {
+     "hunger": 40,
+     "social": 10
+    }
+   },
+   {
+    "id": "japanese_prints",
+    "label": "Look at Monet's Japanese prints",
+    "minutes": 40,
+    "needs": {
+     "inspiration": 12
+    },
+    "xp": {
+     "painting": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "monet_atelier",
+  "name": "The big studio",
+  "description": "A studio built in 1915 for one purpose: the great water-lily panels.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "see_panels",
+    "label": "Stand among the great water-lily panels",
+    "minutes": 45,
+    "needs": {
+     "inspiration": 22
+    },
+    "xp": {
+     "painting": 4
+    },
+    "requires": {
+     "eras": [
+      "1925"
+     ]
+    },
+    "hint": "In 1925 Monet is still working on them; they go to the Orangerie in 1927."
+   },
+   {
+    "id": "empty_studio",
+    "label": "Stand in the empty studio",
+    "minutes": 30,
+    "needs": {
+     "inspiration": 10
+    },
+    "requires": {
+     "eras": [
+      "1929"
+     ]
+    },
+    "hint": "The panels went to the Orangerie in 1927, the year after Monet's death."
+   }
+  ]
+ },
+ {
+  "id": "clos_normand",
+  "name": "The Clos Normand",
+  "outdoor": true,
+  "description": "The flower garden in front of the house: beds of colour on either side of the Grande Allée under its iron rose arches.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "garden_walk",
+    "label": "Walk among the flowerbeds",
+    "minutes": 40,
+    "needs": {
+     "inspiration": 12,
+     "energy": -2
+    },
+    "weather": "dry"
+   },
+   {
+    "id": "paint_garden",
+    "label": "Paint the flower garden",
+    "minutes": 120,
+    "needs": {
+     "energy": -8,
+     "inspiration": 12
+    },
+    "xp": {
+     "painting": 10
+    },
+    "weather": "dry"
+   }
+  ]
+ },
+ {
+  "id": "lily_pond",
+  "name": "The water-lily pond",
+  "outdoor": true,
+  "description": "The pond Monet dug from 1893 across the railway line: lilies, willows, and the sky on the water.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "sit_lilies",
+    "label": "Sit by the water lilies",
+    "minutes": 60,
+    "needs": {
+     "inspiration": 20,
+     "energy": 4
+    }
+   },
+   {
+    "id": "paint_lilies",
+    "label": "Paint the water lilies",
+    "minutes": 150,
+    "needs": {
+     "energy": -10,
+     "inspiration": 14
+    },
+    "xp": {
+     "painting": 14
+    },
+    "weather": "dry"
+   }
+  ]
+ },
+ {
+  "id": "japanese_bridge",
+  "name": "The Japanese bridge",
+  "outdoor": true,
+  "description": "A green wooden footbridge over the pond, hung with wisteria.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "lean_bridge",
+    "label": "Lean on the rail and watch the water",
+    "minutes": 30,
+    "needs": {
+     "inspiration": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "hotel_baudy",
+  "name": "Hôtel Baudy",
+  "description": "The village hotel where American painters have stayed since 1887, with a studio in the garden.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "baudy_lunch",
+    "label": "Lunch at the Hôtel Baudy",
+    "minutes": 60,
+    "cost": 3,
+    "needs": {
+     "hunger": 40,
+     "social": 6
+    }
+   },
+   {
+    "id": "baudy_garden",
+    "label": "A glass in the hotel garden",
+    "minutes": 30,
+    "cost": 1,
+    "needs": {
+     "social": 8,
+     "inspiration": 3
+    }
+   }
+  ]
  }
 ]

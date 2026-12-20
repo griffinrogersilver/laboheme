@@ -1653,5 +1653,116 @@
    "address": "Above the inn",
    "door": "argenteuil_inn"
   }
+ },
+ {
+  "id": "monet_old",
+  "name": "Claude Monet",
+  "role": "Painter, eighty-five",
+  "eras": [
+   "1925"
+  ],
+  "haunt": "lily_pond",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#e8c8b0",
+   "hair": "#e8e8e8",
+   "coat": "#e0d8c8",
+   "beard": true,
+   "hat": "#d8d0b8"
+  },
+  "lines": [
+   "Since the operation I see colours again. Not always the right ones, but I see them.",
+   "The panels are for the State. Clemenceau won't let me stop until they're finished.",
+   "I have painted this pond for thirty years. It still won't sit still.",
+   "Gardening and painting. I'm good for nothing else."
+  ],
+  "schedule": "painter",
+  "home": {
+   "address": "The pink house at Giverny",
+   "door": "giverny_house"
+  }
+ },
+ {
+  "id": "blanche",
+  "name": "Blanche Hoschedé-Monet",
+  "role": "Painter; Monet's stepdaughter",
+  "eras": [
+   "1925",
+   "1929"
+  ],
+  "haunt": "clos_normand",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#f0d0b8",
+   "hair": "#9a8a7a",
+   "coat": "#4a5a7a",
+   "dress": true
+  },
+  "lines": [
+   "I paint too, you know. He taught me, out in the fields, when I was a girl.",
+   "I keep the house and the garden. Someone has to tell the gardeners what he wants.",
+   "My mother married him in 1892. I married his son. We're a complicated family."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "The pink house at Giverny",
+   "door": "giverny_house"
+  }
+ },
+ {
+  "id": "clemenceau",
+  "name": "Georges Clemenceau",
+  "role": "Former prime minister, Monet's friend",
+  "eras": [
+   "1925"
+  ],
+  "haunt": "japanese_bridge",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#e8c8b0",
+   "hair": "#e0e0e0",
+   "coat": "#3a3a3a",
+   "beard": true
+  },
+  "lines": [
+   "I come down from Paris to bully him into finishing. It's what friends are for.",
+   "I won a war. Getting Monet to let go of a canvas is harder.",
+   "Look at the light on that water and tell me it isn't a kind of victory."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "Rue Franklin, Paris",
+   "exit": "west"
+  }
+ },
+ {
+  "id": "gaspard",
+  "name": "Gaspard",
+  "role": "Gardener at Giverny",
+  "eras": [
+   "1925",
+   "1929"
+  ],
+  "haunt": "clos_normand",
+  "historical": false,
+  "scene_only": true,
+  "look": {
+   "skin": "#d8a878",
+   "hair": "#5a4a3a",
+   "coat": "#4a5a3a"
+  },
+  "lines": [
+   "Six of us work here. Monsieur Monet wants the beds changed with every season.",
+   "Every morning one of us rows out and washes the lily pads, so the reflections are clean.",
+   "Dust from the road is the enemy. Monsieur Monet paid to have it tarred, so his lilies stay clean."
+  ],
+  "schedule": "worker",
+  "home": {
+   "address": "A cottage in the village",
+   "exit": "east"
+  }
  }
 ]
