@@ -543,6 +543,69 @@ if _cards:
     if _taught != set(careers):
         errors.append(f"cards: the deck should teach every career; missing {sorted(set(careers) - _taught)}")
 
+# Every story step can be completed: what it counts exists, and the people and places it needs
+# are there in that life's era (in Paris, or in a scene you can reach then).
+import glob as _glob
+_scenes = {sid: (load(f"scenes/{sid}.json") or {}) for sid in _manifest.get("scenes", [])}
+_all_actions, _custom = set(), set()
+def _collect(acts):
+    for a in acts:
+        _all_actions.add(a.get("id"))
+        if a.get("counter"):
+            _custom.add(a["counter"])
+for c in careers.values():
+    _collect(c.get("actions", []))
+for l in (load("locations.json") or []):
+    _collect(l.get("actions", []))
+for pl in plots.values():
+    for st in (pl or {}).get("steps", []):
+        _collect(st.get("actions", []))
+_all_actions |= {"card_game"}
+_src_all = "".join(open(f, encoding="utf-8").read() for f in _glob.glob(os.path.join(ROOT, "..", "scripts", "**", "*.gd"), recursive=True))
+_bumped = set(re.findall(r'bump\("([a-z_]+)"', _src_all))
+def _npc_here(nid, era):
+    n = npcs.get(nid)
+    if not n:
+        return False
+    if not n.get("scene_only") and (era in n.get("eras", []) or "all" in n.get("eras", [])):
+        return True
+    for sid, sc in _scenes.items():
+        if era in sc.get("reach", {}).get("eras", []):
+            for r in sc.get("residents", []):
+                if r.get("npc") == nid and era in r.get("eras", []):
+                    return True
+    return False
+def _cond_ok(c, eras_):
+    t = c.get("type")
+    if t in ("any", "all"):
+        return [m for sub in c.get("of", []) for m in _cond_ok(sub, eras_)]
+    if t == "rel":
+        return [] if any(_npc_here(c.get("npc"), e) for e in eras_) else [f"needs {c.get('npc')}, who isn't around in {sorted(eras_)}"]
+    if t not in ("counter", "total"):
+        return []
+    k = c.get("key", "")
+    pre, _, rest = k.partition(":")
+    if not rest:
+        return [] if (k in _custom or k in _bumped) else [f"counts '{k}', which nothing increases"]
+    if pre == "action":
+        return [] if rest in _all_actions else [f"counts action '{rest}', which doesn't exist"]
+    if pre == "talk":
+        return [] if any(_npc_here(rest, e) for e in eras_) else [f"needs a talk with {rest}, who isn't around in {sorted(eras_)}"]
+    if pre == "visit_scene":
+        return [] if any(e in _scenes.get(rest, {}).get("reach", {}).get("eras", []) for e in eras_) else [f"needs a trip to {rest}, not reachable in {sorted(eras_)}"]
+    if pre == "submit":
+        return [] if any(x.get("id") == rest and x.get("era") in eras_ for x in (load("exhibitions.json") or [])) else [f"needs a submission to {rest}, not held in {sorted(eras_)}"]
+    if pre == "visit":
+        return [] if rest in {l["id"] for l in (load("locations.json") or [])} else [f"needs a visit to {rest}, which doesn't exist"]
+    return []
+for pid, pl in plots.items():
+    who = (pl or {}).get("character", "any")
+    eras_ = {characters[who]["era"]} if who in characters else set(eras)
+    for st in (pl or {}).get("steps", []):
+        for c in st.get("conditions", []):
+            for msg in _cond_ok(c, eras_):
+                errors.append(f"plot {pid} step {st.get('id')}: {msg}")
+
 # Every test_* function in run_tests.gd must be called from _ready (days 27-34 were missed until day 35).
 _src = open(os.path.join(ROOT, "..", "tests", "run_tests.gd"), encoding="utf-8").read()
 _uncalled = sorted(set(re.findall(r"^func (test_\w+)\(", _src, re.M)) - set(re.findall(r"^\t(test_\w+)\(\)", _src, re.M)))

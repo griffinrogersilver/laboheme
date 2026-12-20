@@ -162,6 +162,34 @@
   }
  },
  {
+  "id": "satie",
+  "name": "Erik Satie",
+  "career": "bard",
+  "era": "1887",
+  "rank": 1,
+  "money": 12,
+  "reputation": 2,
+  "home_level": 1,
+  "skills": {
+   "music": 4,
+   "charm": 2,
+   "poetry": 1
+  },
+  "look": {
+   "skin": "#e8c8b0",
+   "hair": "#3a3a3a",
+   "coat": "#2a2a2a",
+   "beard": true,
+   "hat": "#1a1a1a"
+  },
+  "blurb": "Twenty-one, out of the army and out of his father's house, with a few strange slow piano pieces and nowhere to play them. Montmartre's cabarets need pianists.",
+  "coda": "The real Erik Satie wrote the Gymnopédies in 1888 and, thirty years later, the ballet Parade with Cocteau and Picasso.",
+  "home": {
+   "name": "A room at the foot of Montmartre",
+   "note": "A small room near the cabarets, with a rented piano you can barely afford."
+  }
+ },
+ {
   "id": "stein",
   "name": "Gertrude Stein",
   "career": "patron",
