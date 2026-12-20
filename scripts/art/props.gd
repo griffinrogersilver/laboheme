@@ -28,6 +28,7 @@ const SIZES := {   # kind -> size in tiles
 	"rose_arch": Vector2i(1, 2),
 	"windmill": Vector2i(3, 4),
 	"scaffold": Vector2i(8, 6),
+	"church": Vector2i(5, 6),
 }
 const IRON := Color(0.11, 0.11, 0.13)
 const STONE := Color(0.78, 0.74, 0.64)
@@ -68,6 +69,7 @@ static func texture(kind: String, pal: Dictionary, variant: int = 0) -> ImageTex
 		"rose_arch": _rose_arch(img, rng)
 		"windmill": _windmill(img, variant)
 		"scaffold": _scaffold(img)
+		"church": _church(img)
 		"easel": _easel(img, Color(pal.get("water", "#3a5a80")), rng)
 		_: img.fill(Color(1, 0, 1))
 	var tex := ImageTexture.create_from_image(img)
@@ -420,3 +422,19 @@ static func _scaffold(img: Image) -> void:
 	_rect(img, 100, 0, 2, 40, timber)                          # a crane
 	_rect(img, 84, 2, 30, 2, timber)
 	_rect(img, 86, 4, 1, 14, IRON)
+
+
+## v3.2: the village church of Auvers, grey stone with a square tower.
+static func _church(img: Image) -> void:
+	var stone := Color(0.72, 0.7, 0.64)
+	_rect(img, 4, 40, 72, 52, stone)                            # nave
+	_rect(img, 2, 32, 76, 10, Color(0.36, 0.38, 0.44))          # slate roof
+	_rect(img, 28, 4, 24, 40, stone.darkened(0.05))             # tower
+	_rect(img, 26, 0, 28, 6, Color(0.36, 0.38, 0.44))           # tower roof
+	for x in [33, 43]:
+		_rect(img, x, 12, 4, 10, Color(0.2, 0.2, 0.25))         # belfry openings
+	for x in range(10, 72, 14):
+		_rect(img, x, 52, 6, 16, Color(0.35, 0.4, 0.6))        # tall windows
+		_rect(img, x + 2, 50, 2, 2, Color(0.35, 0.4, 0.6))
+	_rect(img, 34, 72, 12, 20, Color(0.3, 0.22, 0.15))         # west door
+	_rect(img, 4, 91, 72, 1, stone.darkened(0.3))
