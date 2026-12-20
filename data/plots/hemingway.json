@@ -92,6 +92,46 @@
    "outro": "You read the Russians all winter."
   },
   {
+   "id": "pound",
+   "title": "Ezra",
+   "intro": "Ezra Pound lives in a studio on rue Notre-Dame-des-Champs, full of Japanese prints and his wife's paintings. He wants to learn to box, and he wants to read everything you write.",
+   "objective": "Box with Ezra Pound.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:eh_pound",
+     "delta": 1,
+     "label": "Box with Pound"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "prose": 8
+    }
+   },
+   "outro": "He leads with his chin and can't be taught. In return he teaches you to distrust adjectives.",
+   "actions": [
+    {
+     "id": "eh_pound",
+     "label": "Give Ezra Pound a boxing lesson in his studio",
+     "location": "studio",
+     "minutes": 90,
+     "once": true,
+     "needs": {
+      "energy": -10,
+      "social": 8
+     },
+     "story": {
+      "title": "Boxing with Ezra",
+      "body": "He leads with his chin, dances on his heels and talks the whole time. Afterwards he takes your story apart word by word and gives it back better."
+     },
+     "xp": {
+      "prose": 8
+     }
+    }
+   ]
+  },
+  {
    "id": "fleurus",
    "title": "Rue de Fleurus",
    "intro": "Sherwood Anderson's letter gets you into Gertrude Stein's studio.",
@@ -139,6 +179,43 @@
     {
      "flag": "hemingway:keep_job",
      "text": "Between dispatches for the Star you write hard: stories, poems, the start of a novel."
+    }
+   ]
+  },
+  {
+   "id": "after_suitcase",
+   "title": "Hadley",
+   "intro": "Hadley cried all the way from Paris to Lausanne. She couldn't bring herself to tell you what had happened until you arrived.",
+   "objective": "Decide what to say to Hadley.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:hemingway:after_suitcase",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "outro": "You go back to Paris to see if anything is left. Nothing is.",
+   "choices": [
+    {
+     "id": "comfort",
+     "label": "Tell her it doesn't matter. You'll write it all again, better",
+     "text": "She doesn't believe you, but she's grateful. (Hemingway later wrote that he took the train to Paris to check; only a couple of stories survived, out in the post.)",
+     "rewards": {
+      "needs": {
+       "social": 6
+      }
+     }
+    },
+    {
+     "id": "hurt",
+     "label": "Let her see how much it hurts",
+     "text": "She knows anyway. It stays between you for years. (Hemingway later wrote that he took the train to Paris to check; only a couple of stories survived, out in the post.)",
+     "rewards": {
+      "needs": {
+       "inspiration": 6
+      }
+     }
     }
    ]
   },

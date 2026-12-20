@@ -186,6 +186,44 @@
    "outro": "Perkins signs Hemingway. Within a few years the younger man's fame overtakes yours."
   },
   {
+   "id": "egorova",
+   "title": "Zelda dances",
+   "intro": "Zelda has decided, at twenty-seven, to become a ballerina. She wants lessons with Lubov Egorova, who trained at the Imperial Ballet in St Petersburg.",
+   "objective": "Decide what to tell Zelda.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:fitzgerald:egorova",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "outro": "She works at the barre for hours a day, then more. It's frightening to watch.",
+   "choices": [
+    {
+     "id": "encourage",
+     "label": "Tell her to go ahead. You'll pay for the lessons",
+     "text": "She's happier than you've seen her in years, for a while. (Zelda studied with Egorova from 1927, obsessively; in 1930 she had her first breakdown.)",
+     "rewards": {
+      "money": -20,
+      "needs": {
+       "social": 6
+      }
+     }
+    },
+    {
+     "id": "doubt",
+     "label": "Tell her it's too late to start",
+     "text": "She starts anyway, and doesn't forgive you. (Zelda studied with Egorova from 1927, obsessively; in 1930 she had her first breakdown.)",
+     "rewards": {
+      "needs": {
+       "inspiration": -4
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "tender",
    "title": "Tender is the night",
    "intro": "You begin a new novel, set on the Riviera among rich Americans.",

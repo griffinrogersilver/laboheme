@@ -994,6 +994,20 @@
      "You wrote all month while I swam alone. Was it worth it?",
      "Read me the new chapter. Am I in it again?"
     ]
+   },
+   {
+    "flag": "fitzgerald:encourage",
+    "lines": [
+     "Madame says my arabesque is improving. Eight hours today, Scott.",
+     "I'm going to be a dancer. A real one. You'll see."
+    ]
+   },
+   {
+    "flag": "fitzgerald:doubt",
+    "lines": [
+     "Too late? You started writing at twenty-two. I'm only twenty-seven.",
+     "I'll dance without your blessing, then."
+    ]
    }
   ]
  },
@@ -2993,6 +3007,20 @@
     "lines": [
      "Another dispatch for the Star? Come to bed.",
      "The paper pays the rent. The stories pay you."
+    ]
+   },
+   {
+    "flag": "hemingway:comfort",
+    "lines": [
+     "You said it didn't matter. I know it did, Tatie.",
+     "Write it all again. Write it better. I'll be quiet."
+    ]
+   },
+   {
+    "flag": "hemingway:hurt",
+    "lines": [
+     "I can't stop thinking about that valise.",
+     "Every time you look at the typewriter, I know what you're thinking."
     ]
    }
   ]
