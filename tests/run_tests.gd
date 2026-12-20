@@ -127,6 +127,7 @@ func _ready() -> void:
 	test_later_chapters_2()
 	test_later_chapters_3()
 	test_lasting_choices()
+	test_lasting_choices_2()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2726,3 +2727,28 @@ func test_lasting_choices() -> void:
 	var line: String = Game.talk_to("camille")
 	Game.ui_lock = 0
 	check(Data.npcs["camille"]["lines_if"][1]["lines"].has(line) or Plots.dialogue_override("camille") != "", "Camille remembers you refused to sell")
+
+
+## Day 153: Rimbaud and Kiki get choices that last.
+func test_lasting_choices_2() -> void:
+	var LT = load("res://scripts/systems/life_threads.gd")
+	Game.new_game("kiki", {})
+	Game.ui_lock = 0
+	Game.plot_state["kiki"]["step"] = 1
+	check(Plots.current_step("kiki").get("id", "") == "man_ray", "Kiki reaches Man Ray")
+	check(Plots.pending_choices().size() == 1, "and has to choose how it ends")
+	Plots.choose("kiki", "man_ray", "grace")
+	Game.ui_lock = 0
+	var drift := -1
+	for t in LT.threads():
+		if t.get("npc", "") == "man_ray":
+			drift = int(t["drift"])
+	check(drift == 1, "letting him go gracefully keeps the friendship")
+	Game.new_game("rimbaud", {})
+	Game.ui_lock = 0
+	Game.set_flag("rimbaud:mathilde")
+	var step: Dictionary = {}
+	for st in Data.plots["rimbaud"]["steps"]:
+		if st["id"] == "leave":
+			step = st
+	check(Plots.text(step, "outro").begins_with("You told him to go home"), "the ending remembers you sent him home")
