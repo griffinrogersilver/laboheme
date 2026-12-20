@@ -21,6 +21,10 @@ night in the 1920s. Stand beside anything to read what it is; read enough and yo
 **Eight new lives.** Paul Cézanne (1872); Pierre-Auguste Renoir (1874); Toulouse-Lautrec, Suzanne Valadon and Erik Satie
 (1887); Colette and Josephine Baker (1925); Kiki de Montparnasse (1929).
 
+**Life threads.** Each life now has its own pressures beside its story: the person who
+mattered most (Rimbaud and Verlaine, Monet and Camille, Vincent and Theo), money from home that
+comes only if you write, and debts that grow until you pay.
+
 **A guest story in every era**, each with an invented guide among real places and events:
 *After the Fire* (1872), *The Hanging* (1874), *The Iron Tower* (1887), *Left Bank* (1925),
 *Biguine* (1929) and *Contact Sheets* (1947), joining *The Poet on Sabbatical* (1971).
@@ -29,4 +33,4 @@ night in the 1920s. Stand beside anything to read what it is; read enough and yo
 play), separates what is historical fact, what is interpretation where the sources disagree,
 and what the game invents, with a glossary of the period's terms.
 
-4628 automated tests pass. Sources for every historical detail are in docs/HISTORY.md.
+4713 automated tests pass. Sources for every historical detail are in docs/HISTORY.md.
