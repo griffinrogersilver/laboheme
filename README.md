@@ -57,6 +57,7 @@ to GitHub from the build session.
 | `bohemian-paris-day-144.bundle` | checkpoint (day 144: the Marais, flâneur memoirs) |
 | `bohemian-paris-day-148.bundle` | checkpoint (day 148: Kiki, Renoir, life threads) |
 | `bohemian-paris-day-152.bundle` | checkpoint (day 152: Later chapters, lasting choices) |
+| `bohemian-paris-day-156.bundle` | checkpoint (day 156: Choices remembered across the stories) |
 | `bohemian-paris-latest.bundle` | everything, including the GitHub upload and the 5-day progress reports |
 
 Restore:
