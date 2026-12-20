@@ -217,6 +217,13 @@ pick, the history cards that follow are the real ones.
 
 ---
 
+
+**Choices that last (day 152).** Some choices now carry on: people you know remember them in
+what they say, a later chapter's opening changes to match, and a few life threads change for
+good. Telling Cézanne's father halves the allowance (this follows what really happened in 1878,
+only earlier); Theo forgives you more slowly or quickly depending on whether you stayed; Gala
+stays closer if you spoke up. History itself still doesn't change: the cards say what happened.
+
 ## 5. Places: real, adjusted and invented
 
 **Real, and correctly dated:**

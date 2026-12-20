@@ -30,7 +30,17 @@
      "inspiration": 10
     }
    },
-   "outro": "La Cause du peuple: the Maoists asked you to put your name on it, so the police would think twice."
+   "outro": "La Cause du peuple: the Maoists asked you to put your name on it, so the police would think twice.",
+   "intro_if": [
+    {
+     "flag": "sartre:attack",
+     "text": "In 1947 you attacked de Gaulle on the radio and lost the programme. You've been in trouble with governments ever since; now you edit a paper they keep seizing."
+    },
+    {
+     "flag": "sartre:literature",
+     "text": "In 1947 you kept politics off the radio. It didn't last: you turned down the Nobel Prize in 1964, and now you edit a paper the government keeps seizing."
+    }
+   ]
   },
   {
    "id": "flaubert",

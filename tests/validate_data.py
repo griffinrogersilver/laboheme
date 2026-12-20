@@ -373,6 +373,26 @@ for _n in _npc_list:
         errors.append(f"npc {_n['id']}: id used twice")
     _seen_ids.add(_n["id"])
 
+# Day 152: lasting choices refer to choices that exist ("pid:choice").
+_choice_flags = {f"{_pid}:{_c['id']}" for _pid, _p in plots.items() for _s in _p.get("steps", []) for _c in _s.get("choices", [])}
+def _check_choice_flag(where, f):
+    if f not in _choice_flags:
+        errors.append(f"{where}: refers to unknown choice {f}")
+for _pid, _p in plots.items():
+    for _s in _p.get("steps", []):
+        for _k in ("intro_if", "outro_if", "objective_if"):
+            for _v in _s.get(_k, []):
+                _check_choice_flag(f"plot {_pid}/{_s['id']}", _v.get("flag", ""))
+for _nid, _n in npcs.items():
+    for _v in _n.get("lines_if", []):
+        _check_choice_flag(f"npc {_nid}", _v.get("flag", ""))
+        if not _v.get("lines"):
+            errors.append(f"npc {_nid}: lines_if without lines")
+for _cid, _ts in (load("life_threads.json") or {}).items():
+    for _t in _ts:
+        for _w in _t.get("when", []):
+            _check_choice_flag(f"life_threads {_cid}", _w.get("flag", ""))
+
 # Day 149: a later chapter follows a story of the same life.
 for _pid, _p in plots.items():
     if _p.get("after"):
