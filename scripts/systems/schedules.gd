@@ -31,7 +31,7 @@ static func describe(npc: Dictionary) -> String:
 		var loc: String = npc.get("haunt", "cafe") if at == "haunt" else at
 		parts.append("%02d–%02dh %s" % [int(e["from"]), int(e["to"]) % 24, Data.location_name(loc, Game.era_id)])
 	var out := ", ".join(PackedStringArray(parts))
-	var home: Dictionary = npc.get("home", {})
+	var home: Dictionary = Data.npc_home(String(npc.get("id", "")))
 	if home.has("address"):
 		out += " · lives at " + String(home["address"])
 	return out

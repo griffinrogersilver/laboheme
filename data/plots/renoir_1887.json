@@ -1,0 +1,152 @@
+{
+ "id": "renoir_1887",
+ "title": "The Large Bathers",
+ "character": "renoir",
+ "after": "renoir",
+ "era": "1887",
+ "ending_title": "Never again",
+ "summary": "Later chapter, 1887: thirteen years after the first exhibition, Renoir has turned his back on Impressionism and spent three years on one picture.",
+ "steps": [
+  {
+   "id": "arrive",
+   "title": "Thirteen years on",
+   "intro": "Italy, Raphael, Ingres: you came back from your travels convinced you'd forgotten how to draw.",
+   "objective": "Travel to 1887 through the clock at the Café des Heures Perdues.",
+   "conditions": [
+    {
+     "type": "total",
+     "key": "plot_done:renoir",
+     "value": 1,
+     "label": "Finish your first story"
+    },
+    {
+     "type": "era",
+     "era": "1887",
+     "label": "Be in 1887"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "Durand-Ruel has sold your pictures in New York. You have a son, Pierre, born in 1885, and you still haven't married his mother."
+  },
+  {
+   "id": "aline",
+   "title": "Aline",
+   "intro": "Aline Charigot posed for the Boating Party and for the bathers. She is the blonde in the middle.",
+   "objective": "Talk to Aline.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:aline",
+     "delta": 1,
+     "label": "Talk to Aline"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 8
+    }
+   },
+   "outro": "You'll marry her in 1890. For now she keeps house, and keeps the baby away from the turpentine."
+  },
+  {
+   "id": "bathers",
+   "title": "Three years on one canvas",
+   "intro": "Every figure traced from exact drawings, outlines hard as a fresco.",
+   "objective": "Work on the bathers four times.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "re87_bathers",
+     "delta": 4,
+     "label": "Days on the bathers"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 15
+    }
+   },
+   "outro": "Smooth, cold, drawn like Ingres on the left; loose and warm on the right. You can't decide which you are.",
+   "actions": [
+    {
+     "id": "re87_bathers",
+     "label": "Work on the large bathers",
+     "location": "studio",
+     "minutes": 180,
+     "requires": {
+      "eras": [
+       "1887"
+      ]
+     },
+     "needs": {
+      "energy": -10,
+      "inspiration": -6
+     },
+     "xp": {
+      "painting": 12
+     },
+     "counter": "re87_bathers"
+    }
+   ]
+  },
+  {
+   "id": "petit",
+   "title": "Galerie Georges Petit",
+   "intro": "In May the picture goes to Petit's Exposition internationale, rue de Sèze: your masterpiece, you think.",
+   "objective": "Go and see it hung at Petit's.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:re87_petit",
+     "delta": 1,
+     "label": "See it hung"
+    }
+   ],
+   "rewards": {
+    "rep": 2
+   },
+   "outro": "The critics are puzzled; your friends are worse. Nobody buys it for two years.",
+   "actions": [
+    {
+     "id": "re87_petit",
+     "label": "See your bathers hung at Galerie Georges Petit, rue de Sèze",
+     "location": "gallery",
+     "minutes": 90,
+     "requires": {
+      "eras": [
+       "1887"
+      ]
+     },
+     "needs": {
+      "social": 6
+     },
+     "once": true,
+     "story": {
+      "title": "Essai de peinture décorative",
+      "body": "You expected them to be dumbfounded. They're merely uncomfortable. Someone says it looks like a fresco gone cold."
+     }
+    }
+   ]
+  },
+  {
+   "id": "after",
+   "title": "Never again",
+   "intro": "You're exhausted, and the dealers want the old Renoir back.",
+   "objective": "Reach reputation 14.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 14
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "You never again spend years on one picture. The brush loosens, the colour warms, and in 1892 the State buys a picture from you for the Luxembourg."
+  }
+ ]
+}

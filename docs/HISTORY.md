@@ -424,6 +424,15 @@ café can play it.
   1946–47 (Musée national Picasso-Paris; Centre Pompidou).
 - Montmartre in 1925: Sacré-Cœur consecrated 1919; Métro under the Butte (line A, 1910–1912).
 
+## Day 151: later chapters (3)
+
+- Renoir: *The Large Bathers* 1884–87, shown at Georges Petit May–June 1887, unsold two years
+  (Clark Art Institute; The Morgan Library); Aline Charigot, Pierre 1885, marriage 1890.
+- Verlaine: hospitals from summer 1886, Vanier at 19 quai Saint-Michel (Lepelletier, *Paul
+  Verlaine, sa vie, son œuvre*, 1907; 1890s.ca).
+- Beauvoir: appeal of the 343, *Le Nouvel Observateur* no. 334, 5 April 1971; Choisir 1971.
+- Sartre: *La Cause du peuple* from 1970; *L'Idiot de la famille* 1971–72 (Larousse; Le Temps).
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.

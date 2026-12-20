@@ -186,6 +186,12 @@ func location_name(loc_id: String, era_id: String) -> String:
 	return locations.get(loc_id, {}).get("name", loc_id)
 
 
+## Day 151: where an NPC lives in the current era ("homes_by_era" overrides "home").
+func npc_home(npc_id: String) -> Dictionary:
+	var n: Dictionary = npcs.get(npc_id, {})
+	return n.get("homes_by_era", {}).get(Game.era_id, n.get("home", {}))
+
+
 func memoir(id: String) -> Dictionary:
 	for m in memoirs:
 		if m["id"] == id:
