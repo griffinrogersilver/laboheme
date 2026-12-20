@@ -2242,5 +2242,5 @@ func test_village_detail() -> void:
 	check(mm.note_near(Vector2i(39, 6), "1874").contains("Commune"), "Montmartre remembers 18 March 1871")
 	check(mm.note_near(Vector2i(8, 14), "1887").contains("Chat Noir"), "posters for Le Chat Noir in 1887")
 	var gv = SceneMap.load_scene("giverny")
-	check(gv.note_near(Vector2i(33, 6), "1929").contains("Orangerie"), "Giverny hears of the Orangerie in 1929")
+	check(gv.note_near(Vector2i(31, 3), "1929").contains("Orangerie"), "Giverny hears of the Orangerie in 1929")
 	check(gv.solid_prop_at(Vector2i(33, 7), "1925"), "the war memorial stands in the way")
