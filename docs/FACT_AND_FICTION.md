@@ -32,7 +32,7 @@ These are the game's own rules. None of them happened.
 | **Your choices.** Some story moments let you choose differently from the real person. | The history itself never changes. Every such choice tells you what really happened (see section 4). |
 | **Time is compressed.** Each life's story takes weeks or months of game time. | Interpretation. Some lives gather moments from neighbouring years into one era (see section 3). |
 | **The cards after a story ends** arrive together, as "the years pass". | The events on them are facts. Only their arrival together is a convenience. |
-| **The guest stories *After the Fire* (1872), *The Iron Tower* (1887), *Left Bank* (1925), *Contact Sheets* (1947), *The Lost Hours* and the custom bohemian's life.** | Fiction. Their guides (Jeanne Fabre, Théo Barrault, Ruth Ames, Odile Marchal, Ondine) and plots are invented, set among real places and dated events. The artists' protest against the Eiffel Tower (*Le Temps*, February 1887) that Théo hears read aloud is real; so are the ruins of 1872, the deportations to New Caledonia (from May 1872) and the amnesty of 1880 in *After the Fire*. |
+| **The guest stories *After the Fire* (1872), *The Hanging* (1874), *The Iron Tower* (1887), *Left Bank* (1925), *Biguine* (1929), *Contact Sheets* (1947), *The Lost Hours* and the custom bohemian's life.** | Fiction. Their guides (Jeanne Fabre, Jules the framer's apprentice, Théo Barrault, Ruth Ames, Léon Dorval, Odile Marchal, Ondine) and plots are invented, set among real places and dated events. The artists' protest against the Eiffel Tower (*Le Temps*, February 1887) that Théo hears read aloud is real; so are the ruins of 1872, the deportations to New Caledonia (from May 1872) and the amnesty of 1880 in *After the Fire*; and La Coupole's basement dance hall with its Creole band (from December 1928) in *Biguine*; the 1874 exhibition at Nadar's old studio and Louis Leroy's mocking review in *Le Charivari* in *The Hanging*. |
 
 ---
 
@@ -215,9 +215,11 @@ and memoirs, but they are not quotations unless the game says so.
 | Hélène | Architecture student | 1971 | Les Halles |
 | Jacques | Jazz drummer | 1925 | Paris |
 | Jeanne Fabre | Bouquiniste on the quay | 1872 | Paris |
+| Jules | Framer's apprentice | 1874 | Paris |
 | Lili | Singer in the cellars | 1947 | Paris |
 | Lisette | Artists' model | 1925, 1929, 1947 | Montparnasse |
 | Lucien | Cabaret singer and part-time poet | 1887 | Paris |
+| Léon Dorval | Trumpeter from Martinique | 1929 | Montparnasse |
 | Madame Pipelet | The concierge | all | Paris |
 | Madame Rose | Owner of the café | 1872, 1874 | Paris |
 | Madame Simone | Greengrocer on rue Mouffetard | 1872, 1874, 1887, 1925, 1929, 1947, 1971 | The Latin Quarter |

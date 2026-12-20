@@ -115,6 +115,8 @@ func _ready() -> void:
 	test_iron_tower()
 	test_after_the_fire()
 	test_guest_objectives()
+	test_biguine()
+	test_the_hanging()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2401,3 +2403,33 @@ func test_guest_objectives() -> void:
 	joined = " ".join(PackedStringArray(Plots.objective_lines()))
 	check(joined.contains("Contact Sheets"), "in 1947, Contact Sheets shows")
 	Game.era_id = "1874"
+
+
+## Day 137: the 1929 guest story Biguine, down in La Coupole's dance hall.
+func test_biguine() -> void:
+	Game.new_game("dali", {})
+	Game.ui_lock = 0
+	check(Plots.current_step("biguine").get("id", "") == "coupole", "anyone can start Biguine")
+	Game.talk_to("leon_dorval")
+	Game.ui_lock = 0
+	check(Plots.current_step("biguine").get("id", "") == "dance", "meeting Léon leads to the dance floor")
+
+
+## Day 138: the 1874 guest story The Hanging (not for Monet, whose own story covers the show).
+func test_the_hanging() -> void:
+	Game.new_game("cezanne", {})
+	Game.ui_lock = 0
+	check(Plots.current_step("the_hanging").get("id", "") == "frames", "anyone but Monet can start The Hanging")
+	Game.talk_to("jules_frame")
+	Game.ui_lock = 0
+	Game.era_id = "1874"
+	var found := false
+	for a in Careers.actions_at("gallery"):
+		if a["id"] == "th_hang":
+			found = true
+			Game.do_action(a)
+	Game.ui_lock = 0
+	check(found and Plots.current_step("the_hanging").get("id", "") == "review", "hang the show, then read the review")
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	check(not Game.plot_state.has("the_hanging"), "Monet doesn't get it")

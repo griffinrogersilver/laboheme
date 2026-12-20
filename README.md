@@ -24,7 +24,8 @@ Eiffel Tower rising in 1887 and spelling CITROËN in lights in the 1920s — sta
 read what it is. New lives: Paul Cézanne (1872), Toulouse-Lautrec, Suzanne Valadon and Erik Satie (1887),
 Colette and Josephine Baker (1925). A new guest story for any life, **Left Bank** (1925): show a young American writer
 the Dôme, a room under the roofs on rue Descartes, the bal musette and onion soup at dawn —
-**Contact Sheets** (1947): photograph post-war Paris with a young photographer — **After the Fire** (1872): keep a bookseller company a year after the Commune — and **The Iron
+**Contact Sheets** (1947): photograph post-war Paris with a young photographer — **After the Fire** (1872): keep a bookseller company a year after the Commune — **The Hanging**
+(1874): help hang the first Impressionist show — **Biguine** (1929): follow a Martinican trumpeter through La Coupole's dance hall — and **The Iron
 Tower** (1887): show Paris to a riveter from the Eiffel Tower site while the city argues about it.
 
 **What's true?** [docs/FACT_AND_FICTION.md](docs/FACT_AND_FICTION.md) is a players' guide to what in the game

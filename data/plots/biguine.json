@@ -1,0 +1,167 @@
+{
+ "id": "biguine",
+ "title": "Biguine",
+ "character": "any",
+ "exclude_characters": [],
+ "era": "1929",
+ "ending_title": "Biguine",
+ "summary": "Guest story, 1929: a trumpeter from Martinique plays the biguine in La Coupole's new basement dance hall. Follow the music through Montparnasse's last mad year.",
+ "steps": [
+  {
+   "id": "coupole",
+   "title": "Downstairs at La Coupole",
+   "intro": "Since Christmas Eve last year, La Coupole has had a dance hall in its basement, with a Creole band that plays until the small hours.",
+   "objective": "In 1929, go to Montparnasse and talk to the trumpeter at La Coupole.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:leon_dorval",
+     "delta": 1,
+     "label": "Talk to the trumpeter"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 10
+    }
+   },
+   "outro": "His name is Léon Dorval, from Fort-de-France. He plays the biguine, the dance music of Martinique, and Paris can't get enough of it.",
+   "dialogue": {
+    "leon_dorval": "You came down the stairs on your own two feet — that's a start. Now you have to dance. Nobody listens to the biguine sitting down."
+   }
+  },
+  {
+   "id": "dance",
+   "title": "Dance",
+   "intro": "\"Show me you mean it,\" says Léon.",
+   "objective": "Dance in La Coupole's basement dance hall.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:coupole_dance",
+     "delta": 1,
+     "label": "A night on the dance floor"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "music": 6
+    }
+   },
+   "outro": "By two in the morning you can do the biguine badly, which Léon says is the only way anyone does it at first."
+  },
+  {
+   "id": "jockey",
+   "title": "Sitting in",
+   "intro": "\"Across the boulevard there's a club where anyone can sit in,\" says Léon. \"Bring me.\"",
+   "objective": "Go with Léon to the Jockey.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:bg_jockey",
+     "delta": 1,
+     "label": "A night at the Jockey"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 12
+    }
+   },
+   "outro": "Léon plays three choruses with the house band and the whole room stands up.",
+   "actions": [
+    {
+     "id": "bg_jockey",
+     "label": "Take Léon to sit in with the band at the Jockey",
+     "location": "jockey",
+     "minutes": 120,
+     "once": true,
+     "requires": {
+      "eras": [
+       "1929"
+      ]
+     },
+     "needs": {
+      "social": 14,
+      "energy": -8
+     },
+     "story": {
+      "title": "The Jockey",
+      "body": "Cowboys painted on the walls, Americans at the bar, a piano with three dead keys. Léon finds the keys that work and builds a tune around them."
+     },
+     "xp": {
+      "music": 8
+     },
+     "cost": 2
+    }
+   ]
+  },
+  {
+   "id": "circus",
+   "title": "A wire circus",
+   "intro": "Léon has heard of an American sculptor who puts on a circus made of wire, in his studio, for anyone who turns up.",
+   "objective": "Find the American sculptor at La Coupole and ask about his circus.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:calder",
+     "delta": 1,
+     "label": "Talk to the sculptor"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 15
+    }
+   },
+   "outro": "Lions of wire, a trapeze artist of cork and cloth. Léon plays a fanfare for the parade."
+  },
+  {
+   "id": "dawn",
+   "title": "Dawn",
+   "intro": "After the last set the musicians go to Les Halles to eat.",
+   "objective": "Have onion soup at dawn in Les Halles.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:soupe_bowl",
+     "delta": 1,
+     "label": "Onion soup at Les Halles"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "hunger": 10
+    }
+   },
+   "outro": "In October the American papers bring news of the crash on Wall Street. By spring half the Americans on the terraces have sailed home. The band plays on."
+  },
+  {
+   "id": "record",
+   "title": "A tune of your own",
+   "intro": "Léon wants to record a biguine of his own, and he wants something of yours to go with it.",
+   "objective": "Make something of your own, then trade with Léon.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "create_any",
+     "delta": 1,
+     "label": "Create a work"
+    },
+    {
+     "type": "counter",
+     "key": "talk:leon_dorval",
+     "delta": 1,
+     "label": "Trade with Léon"
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "A record, a drawing, a poem pinned to the bandstand: proof that you were both there in 1929.",
+   "dialogue": {
+    "leon_dorval": "Here — the tune's called after the street where my mother lives. Give me yours, and we're square."
+   }
+  }
+ ]
+}

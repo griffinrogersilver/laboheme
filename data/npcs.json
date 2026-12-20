@@ -2452,5 +2452,60 @@
    "area": "Belleville",
    "exit": "east"
   }
+ },
+ {
+  "id": "leon_dorval",
+  "name": "Léon Dorval",
+  "role": "Trumpeter from Martinique",
+  "eras": [
+   "1929"
+  ],
+  "haunt": "cabaret",
+  "historical": false,
+  "scene_only": true,
+  "look": {
+   "skin": "#7a4a2a",
+   "hair": "#1a1a1a",
+   "coat": "#c8b878",
+   "hat": "#2a2a2a"
+  },
+  "lines": [
+   "The biguine is older than jazz in my family. Paris thinks it's new.",
+   "Clarinet, trombone, banjo, drums and me. We play until the waiters fall asleep.",
+   "In Fort-de-France the carnival lasts days. Here they want it every night.",
+   "Painters dance badly and pay well. Writers dance worse and pay late."
+  ],
+  "schedule": "night_owl",
+  "home": {
+   "address": "A room on rue de la Gaîté",
+   "exit": "west"
+  }
+ },
+ {
+  "id": "jules_frame",
+  "name": "Jules",
+  "role": "Framer's apprentice",
+  "eras": [
+   "1874"
+  ],
+  "haunt": "gallery",
+  "historical": false,
+  "look": {
+   "skin": "#ecc0a0",
+   "hair": "#8a5a2a",
+   "coat": "#6a5a3a",
+   "hat": "#3a3a3a"
+  },
+  "lines": [
+   "Gilt for the Salon, plain wood for these new fellows. They say the gilt fights the light.",
+   "My master says half of them will never pay. My master also says half of them will be famous.",
+   "I've carried more pictures up Nadar's stairs this week than the Louvre's porters carry in a year.",
+   "Everyone laughs at the sunrise. I like the sunrise."
+  ],
+  "schedule": "worker",
+  "home": {
+   "address": "A room behind the framer's shop",
+   "exit": "east"
+  }
  }
 ]
