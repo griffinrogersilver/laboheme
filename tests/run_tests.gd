@@ -94,6 +94,7 @@ func _ready() -> void:
 	test_picasso()
 	test_dali()
 	test_card_game()
+	test_history_in_eras()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1883,4 +1884,28 @@ func test_card_game() -> void:
 	check(table.phase == 2 and table.is_open, "folding ends the hand and you stay at the table")
 	table.close_modal()
 	table.queue_free()
+	Game.ui_lock = 0
+
+
+## v3.1: history arrives during a life too, not only after it.
+func test_history_in_eras() -> void:
+	var H = load("res://scripts/systems/history.gd")
+	Game.new_game("van_gogh", {})
+	Game.ui_lock = 0
+	check(not H.triggered(H.card("vg_1887")), "Japonaiserie waits for Père Tanguy")
+	var steps: Array = Data.plots["van_gogh"]["steps"]
+	for i in steps.size():
+		if steps[i]["id"] == "tanguy":
+			Game.plot_state["van_gogh"]["step"] = i + 1
+	check(H.triggered(H.card("vg_1887")) and not H.triggered(H.card("vg_1888")), "mid-story history comes before the epilogue")
+	Game.day = 6
+	var ids: Array = H.due().map(func(c): return c["id"])
+	check(ids.has("w_1887b") and not ids.has("w_1887c"), "the city's events arrive on their day (the fire on day 6, Boulanger later)")
+	var mid := 0
+	for f in Data.history.values():
+		for c in f.get("cards", []):
+			var t: Dictionary = c.get("after", {})
+			if t.has("step") or t.has("era"):
+				mid += 1
+	check(mid >= 20, "at least twenty history cards arrive during play (%d)" % mid)
 	Game.ui_lock = 0

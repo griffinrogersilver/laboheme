@@ -13,6 +13,28 @@
    }
   },
   {
+   "id": "w_1872b",
+   "date": "1872",
+   "year": 1872,
+   "title": "An occupied country",
+   "text": "German troops still hold the north-east of France until the war indemnity of five billion francs is paid. Thiers's government pays it early, and the last soldiers leave in September 1873.",
+   "after": {
+    "era": "1872",
+    "day": 8
+   }
+  },
+  {
+   "id": "w_1874b",
+   "date": "Late 1874",
+   "year": 1874,
+   "title": "The new Opéra",
+   "text": "Charles Garnier's opera house, begun under the Empire, is nearly finished. It opens on 5 January 1875, the grandest theatre in Europe.",
+   "after": {
+    "era": "1874",
+    "day": 8
+   }
+  },
+  {
    "id": "w_1887",
    "date": "28 January 1887",
    "year": 1887,
@@ -24,6 +46,28 @@
    }
   },
   {
+   "id": "w_1887b",
+   "date": "25 May 1887",
+   "year": 1887,
+   "title": "The Opéra-Comique fire",
+   "text": "During the first act of Mignon, gas lights set fire to the scenery of the Opéra-Comique. Eighty-four people die, most of them trapped in the smoke of the upper galleries. The theatre's director is later convicted of negligence.",
+   "after": {
+    "era": "1887",
+    "day": 6
+   }
+  },
+  {
+   "id": "w_1887c",
+   "date": "8 July 1887",
+   "year": 1887,
+   "title": "General Boulanger",
+   "text": "The popular war minister General Boulanger has been dropped from the government and posted to Clermont-Ferrand. Thousands of supporters crowd the Gare de Lyon and lie across the tracks to stop his train.",
+   "after": {
+    "era": "1887",
+    "day": 12
+   }
+  },
+  {
    "id": "w_1925",
    "date": "April 1925",
    "year": 1925,
@@ -32,6 +76,17 @@
    "after": {
     "era": "1925",
     "day": 2
+   }
+  },
+  {
+   "id": "w_1925b",
+   "date": "2 October 1925",
+   "year": 1925,
+   "title": "La Revue nègre",
+   "text": "At the Théâtre des Champs-Élysées, a nineteen-year-old dancer from St. Louis, Josephine Baker, opens in La Revue nègre. By the next morning all Paris is talking about her.",
+   "after": {
+    "era": "1925",
+    "day": 8
    }
   },
   {
@@ -57,6 +112,17 @@
    }
   },
   {
+   "id": "w_1947b",
+   "date": "November 1947",
+   "year": 1947,
+   "title": "The strikes",
+   "text": "Prices keep rising and wages don't. Miners, metalworkers, dockers and railwaymen go on strike across France, and trains stop running. In May the Communist ministers were dismissed from the government.",
+   "after": {
+    "era": "1947",
+    "day": 8
+   }
+  },
+  {
    "id": "w_1971",
    "date": "1971",
    "year": 1971,
@@ -65,6 +131,17 @@
    "after": {
     "era": "1971",
     "day": 2
+   }
+  },
+  {
+   "id": "w_1971b",
+   "date": "July 1971",
+   "year": 1971,
+   "title": "Beaubourg",
+   "text": "The jury chooses the design for a huge new arts centre on the plateau Beaubourg, near Les Halles: Renzo Piano and Richard Rogers's building with its pipes on the outside. Paris is appalled, or delighted.",
+   "after": {
+    "era": "1971",
+    "day": 8
    }
   }
  ]

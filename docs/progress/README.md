@@ -27,6 +27,7 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 89–93](days-89-93.md) | 89-93 | v3: scenes as data, façades, the quay, street props, night light | 6 |
 | [Days 94–98](days-94-98.md) | 94-98 | v3: fairy lights, time hub, stat hub, effect icons, real history | 6 |
 | [Days 99–103](days-99-103.md) | 99-103 | v3.0 release; v3.1: outdoor spots, homes, Saint-Germain 1947, Beauvoir and Sartre | 5 |
+| [Days 104–108](days-104-108.md) | 104-108 | v3.1: Picasso, Montparnasse 1929 and Dalí, the café card game, history during play | 6 |
 
 ## Long-lived branches
 
