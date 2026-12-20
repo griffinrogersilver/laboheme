@@ -106,7 +106,8 @@
    "seed": 61,
    "eras": [
     "1929",
-    "1947"
+    "1947",
+    "1971"
    ]
   },
   {
@@ -152,7 +153,8 @@
    "shop": "",
    "seed": 64,
    "eras": [
-    "1947"
+    "1947",
+    "1971"
    ]
   },
   {
@@ -231,7 +233,8 @@
    "y": 5,
    "eras": [
     "1929",
-    "1947"
+    "1947",
+    "1971"
    ]
   },
   {
@@ -240,7 +243,8 @@
    "y": 5,
    "eras": [
     "1929",
-    "1947"
+    "1947",
+    "1971"
    ]
   },
   {
@@ -294,7 +298,8 @@
    "notes": {
     "1925": "A kiosk with the Chicago Tribune's Paris edition and the New York Herald: half the terrace reads English.",
     "1929": "A kiosk. In October, the American papers bring news of the crash on Wall Street; within months many Americans have sailed home.",
-    "1947": "A kiosk: Combat, Le Monde, Les Temps modernes. The talk is all of existentialism, in Saint-Germain and here."
+    "1947": "A kiosk: Combat, Le Monde, Les Temps modernes. The talk is all of existentialism, in Saint-Germain and here.",
+    "1971": "A kiosk: Le Monde, Le Nouvel Observateur, Charlie Hebdo. The Americans are back, as tourists."
    },
    "glow": [
     [
@@ -311,7 +316,8 @@
    "x": 24,
    "y": 19,
    "eras": [
-    "1947"
+    "1947",
+    "1971"
    ],
    "solid": true,
    "note": "Rodin's Balzac, cast in bronze at last and put up here in July 1939, forty years after critics mocked the plaster."
@@ -374,6 +380,36 @@
     "1947"
    ],
    "note": "Torn posters from the Liberation, and an exhibition bill for the Salon de Mai."
+  },
+  {
+   "kind": "crane",
+   "x": 44,
+   "y": 18,
+   "eras": [
+    "1971"
+   ],
+   "note": "Over the rooftops, cranes: the Tour Montparnasse, 210 metres of office tower, is going up by the old station. Many people already hate it."
+  },
+  {
+   "kind": "motorcar",
+   "x": 26,
+   "y": 8,
+   "variant": 2,
+   "eras": [
+    "1971"
+   ],
+   "solid": true,
+   "note": "A 2CV squeezed in by the kerb outside the cafés."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 28,
+   "y": 15,
+   "variant": 5,
+   "eras": [
+    "1971"
+   ],
+   "note": "Posters for films and concerts, pasted over the old ones a dozen layers deep."
   }
  ],
  "garlands": [
@@ -445,7 +481,8 @@
    "eras": [
     "1925",
     "1929",
-    "1947"
+    "1947",
+    "1971"
    ],
    "home": "select"
   },
@@ -455,7 +492,8 @@
    "eras": [
     "1925",
     "1929",
-    "1947"
+    "1947",
+    "1971"
    ],
    "home": "vavin"
   },
@@ -476,10 +514,11 @@
   "eras": [
    "1925",
    "1929",
-   "1947"
+   "1947",
+   "1971"
   ],
   "fare": 0.3,
   "minutes": 30,
-  "hint": "The cafés of the carrefour Vavin — the Dôme, the Rotonde, the Select — and the Closerie des Lilas down the boulevard."
+  "hint": "The cafés of the carrefour Vavin — the Dôme, the Rotonde, the Select, La Coupole — and the Closerie des Lilas down the boulevard."
  }
 }

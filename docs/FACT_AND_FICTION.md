@@ -217,7 +217,7 @@ and memoirs, but they are not quotations unless the game says so.
 | Jeanne Fabre | Bouquiniste on the quay | 1872 | Paris |
 | Jules | Framer's apprentice | 1874 | Paris |
 | Lili | Singer in the cellars | 1947 | Paris |
-| Lisette | Artists' model | 1925, 1929, 1947 | Montparnasse |
+| Lisette | Artists' model | 1925, 1929, 1947, 1971 | Montparnasse |
 | Lucien | Cabaret singer and part-time poet | 1887 | Paris |
 | Léon Dorval | Trumpeter from Martinique | 1929 | Montparnasse |
 | Madame Pipelet | The concierge | all | Paris |
@@ -235,7 +235,7 @@ and memoirs, but they are not quotations unless the game says so.
 | Ondine | Keeper of the Café des Heures Perdues | all | Paris |
 | Ruth Ames | Young American writer | 1925 | Paris |
 | Théo Barrault | Riveter on the Eiffel Tower | 1887 | Paris |
-| Émile | Waiter at Le Select | 1925, 1929, 1947 | Montparnasse |
+| Émile | Waiter at Le Select | 1925, 1929, 1947, 1971 | Montparnasse |
 <!-- /GENERATED:invented -->
 
 ### Real people
