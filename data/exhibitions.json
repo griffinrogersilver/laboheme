@@ -140,6 +140,42 @@
   "refused": "Sylvia is kind, but the evening goes to someone else."
  },
  {
+  "id": "goemans_1929",
+  "era": "1929",
+  "name": "a show at the Galerie Goemans",
+  "location": "gallery",
+  "accepts": [
+   "painting"
+  ],
+  "every": 14,
+  "judge": 7,
+  "jury": 50,
+  "fee": 5,
+  "prize": 120,
+  "rep": 10,
+  "accepted": "Camille Goemans hangs your canvas on rue de Seine. The Surrealists come to the opening in a pack and argue in front of it.",
+  "refused": "Goemans shrugs: the Surrealists haven't decided whether you exist yet."
+ },
+ {
+  "id": "revolution_1929",
+  "era": "1929",
+  "name": "La Révolution surréaliste",
+  "location": "salon",
+  "accepts": [
+   "poem",
+   "story",
+   "manuscript"
+  ],
+  "every": 14,
+  "judge": 10,
+  "jury": 52,
+  "fee": 0,
+  "prize": 40,
+  "rep": 8,
+  "accepted": "Breton reads your pages at the Cyrano and nods once. They'll be in the next number.",
+  "refused": "Breton finds your work insufficiently surrealist. Half the group are relieved."
+ },
+ {
   "id": "maeght_1947",
   "era": "1947",
   "name": "a group show at the Galerie Maeght",

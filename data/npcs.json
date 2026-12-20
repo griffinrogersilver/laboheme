@@ -1360,5 +1360,270 @@
    "area": "Saint-Germain",
    "exit": "south"
   }
+ },
+ {
+  "id": "dali",
+  "name": "Salvador Dalí",
+  "role": "Young Catalan painter",
+  "eras": [
+   "1929"
+  ],
+  "haunt": "studio",
+  "historical": true,
+  "character": "dali",
+  "rival": true,
+  "look": {
+   "skin": "#d8a878",
+   "hair": "#1a1010",
+   "coat": "#3a3050",
+   "shirt": "#f0e8d8"
+  },
+  "lines": [
+   "I arrived in Paris and went straight to see Picasso. Then the Louvre. In that order.",
+   "Buñuel and I wrote the film in six days. Nothing in it means anything. That's the point.",
+   "My moustache is still small. Give it time.",
+   "I paint with a brush in one hand and a camera's eye in the other. Breton hasn't decided if he approves."
+  ],
+  "schedule": "painter",
+  "home": {
+   "address": "A hotel room in Montparnasse",
+   "area": "Montparnasse",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "bunuel",
+  "name": "Luis Buñuel",
+  "role": "Film-maker",
+  "eras": [
+   "1929"
+  ],
+  "haunt": "cabaret",
+  "historical": true,
+  "look": {
+   "skin": "#d8b088",
+   "hair": "#1a1010",
+   "coat": "#4a4a4a"
+  },
+  "lines": [
+   "At the premiere I had stones in my pockets, in case they booed. They applauded.",
+   "Dalí and I agreed on one rule: no image that could be explained.",
+   "I'm Aragonese. We're stubborn and we sleep early. Paris makes the second one hard."
+  ],
+  "schedule": "night_owl",
+  "home": {
+   "address": "A room in Montparnasse",
+   "area": "Montparnasse",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "breton",
+  "name": "André Breton",
+  "role": "Leader of the Surrealists",
+  "eras": [
+   "1929"
+  ],
+  "haunt": "salon",
+  "historical": true,
+  "look": {
+   "skin": "#e8c8a8",
+   "hair": "#5a4a3a",
+   "coat": "#2a3a2a"
+  },
+  "lines": [
+   "Beauty will be convulsive, or it will not be.",
+   "We meet at the Cyrano at noon and at six. Come if you're serious.",
+   "The Surrealist revolution is not a style. It's a way of life.",
+   "Half of my friends I have expelled. The other half are on probation."
+  ],
+  "schedule": "host",
+  "home": {
+   "address": "42 rue Fontaine",
+   "area": "Pigalle",
+   "exit": "north"
+  }
+ },
+ {
+  "id": "gala",
+  "name": "Gala",
+  "role": "Wife of the poet Paul Éluard",
+  "eras": [
+   "1929"
+  ],
+  "haunt": "salon",
+  "historical": true,
+  "look": {
+   "skin": "#e8c8a8",
+   "hair": "#2a1a12",
+   "coat": "#5a3a2a",
+   "dress": true
+  },
+  "lines": [
+   "Paul writes me poems. I'd rather someone did something.",
+   "I was in a sanatorium in Switzerland once, with a poet. I married him.",
+   "Cadaqués this summer, perhaps. Paul wants to visit the young Spaniard."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "With Paul Éluard, north of Paris",
+   "area": "",
+   "exit": "north"
+  }
+ },
+ {
+  "id": "eluard",
+  "name": "Paul Éluard",
+  "role": "Surrealist poet",
+  "eras": [
+   "1929"
+  ],
+  "haunt": "salon",
+  "historical": true,
+  "look": {
+   "skin": "#e8c8b0",
+   "hair": "#8a7a6a",
+   "coat": "#3a4a5a"
+  },
+  "lines": [
+   "The earth is blue like an orange. You see? It's true if I say it softly.",
+   "Breton writes the manifestos. I write the love poems.",
+   "Gala goes where she likes. That's why I married her."
+  ],
+  "schedule": "writer",
+  "home": {
+   "address": "A flat in the north of Paris",
+   "area": "",
+   "exit": "north"
+  }
+ },
+ {
+  "id": "man_ray",
+  "name": "Man Ray",
+  "role": "American photographer and painter",
+  "eras": [
+   "1929"
+  ],
+  "haunt": "studio",
+  "historical": true,
+  "look": {
+   "skin": "#d8b098",
+   "hair": "#2a2a2a",
+   "coat": "#2a2a2a"
+  },
+  "lines": [
+   "I paint what can't be photographed and photograph what I don't want to paint.",
+   "Kiki was my model for six years. She's still the best-known face in Montparnasse.",
+   "A mistake in the darkroom is called solarisation if you're clever."
+  ],
+  "schedule": "painter",
+  "home": {
+   "address": "31 bis rue Campagne-Première",
+   "area": "Montparnasse",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "kiki",
+  "name": "Kiki de Montparnasse",
+  "role": "Singer, model, painter",
+  "eras": [
+   "1929"
+  ],
+  "haunt": "cabaret",
+  "historical": true,
+  "look": {
+   "skin": "#f0d0c0",
+   "hair": "#101010",
+   "coat": "#8a2a3a",
+   "dress": true
+  },
+  "lines": [
+   "My memoirs came out this year. Me, Kiki, an author!",
+   "All I need is an onion, a bit of bread and a bottle of red.",
+   "Sing with me — everybody at the Jockey knows the words."
+  ],
+  "schedule": "night_owl",
+  "home": {
+   "address": "A room in Montparnasse",
+   "area": "Montparnasse",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "miro",
+  "name": "Joan Miró",
+  "role": "Catalan painter",
+  "eras": [
+   "1929"
+  ],
+  "haunt": "studio",
+  "historical": true,
+  "look": {
+   "skin": "#e0c0a0",
+   "hair": "#3a2a1a",
+   "coat": "#3a3a5a"
+  },
+  "lines": [
+   "When I came to Paris I was so hungry I painted my hallucinations.",
+   "I took young Dalí to see Goemans. He'll do well. Too well, maybe.",
+   "I'd like to murder painting. Then start again."
+  ],
+  "schedule": "painter",
+  "home": {
+   "address": "22 rue Tourlaque, Montmartre",
+   "area": "Montmartre",
+   "exit": "north"
+  }
+ },
+ {
+  "id": "goemans",
+  "name": "Camille Goemans",
+  "role": "Art dealer",
+  "eras": [
+   "1929"
+  ],
+  "haunt": "gallery",
+  "historical": true,
+  "look": {
+   "skin": "#e8c8a8",
+   "hair": "#4a3a2a",
+   "coat": "#3a3a3a"
+  },
+  "lines": [
+   "My gallery is on rue de Seine. It's small, but the Surrealists come.",
+   "I'm Belgian, I'm a poet, and I sell paintings. Two out of three pay."
+  ],
+  "schedule": "worker",
+  "home": {
+   "address": "A flat near his gallery on rue de Seine",
+   "area": "Saint-Germain",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "marcel",
+  "name": "Marcel",
+  "role": "Waiter at La Coupole",
+  "eras": [
+   "1929"
+  ],
+  "haunt": "cafe",
+  "historical": false,
+  "look": {
+   "skin": "#e8c8a8",
+   "hair": "#3a2a1a",
+   "coat": "#f0f0f0"
+  },
+  "lines": [
+   "Four hundred covers a night. I've served Foujita, Kiki, the Americans — and their debts.",
+   "The Surrealists don't tip. They say it's bourgeois."
+  ],
+  "schedule": "worker",
+  "home": {
+   "address": "Rue de la Gaîté",
+   "area": "Montparnasse",
+   "exit": "south"
+  }
  }
 ]

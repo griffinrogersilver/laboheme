@@ -35,6 +35,17 @@
    }
   },
   {
+   "id": "w_1929",
+   "date": "29 October 1929",
+   "year": 1929,
+   "title": "Black Tuesday",
+   "text": "The New York stock market collapses. Within months the American collectors and tourists who filled Montparnasse begin to go home, and the dealers' prices fall with them.",
+   "after": {
+    "era": "1929",
+    "day": 10
+   }
+  },
+  {
    "id": "w_1947",
    "date": "January 1947",
    "year": 1947,
