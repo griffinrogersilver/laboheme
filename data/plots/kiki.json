@@ -234,11 +234,11 @@
    "id": "crowned",
    "title": "The crowning",
    "intro": "There's to be a charity gala at the Bobino music hall, on rue de la Gaîté, and Montparnasse is going to elect a queen.",
-   "objective": "Reach reputation 30.",
+   "objective": "Reach reputation 26.",
    "conditions": [
     {
      "type": "rep",
-     "value": 30
+     "value": 26
     }
    ],
    "rewards": {

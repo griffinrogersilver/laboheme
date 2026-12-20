@@ -141,11 +141,11 @@
    "id": "bobino",
    "title": "Bobino",
    "intro": "Bobino, the music hall on rue de la Gaîté, needs someone to open for the headliner for a week.",
-   "objective": "Reach reputation 25.",
+   "objective": "Reach reputation 21.",
    "conditions": [
     {
      "type": "rep",
-     "value": 25
+     "value": 21
     }
    ],
    "rewards": {
