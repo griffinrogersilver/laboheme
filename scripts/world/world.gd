@@ -111,7 +111,7 @@ func _rebuild_labels() -> void:
 	_labels.clear()
 	for loc_id in spots:
 		var t: Vector2i = spots[loc_id]
-		if not Data.locations.get(loc_id, {}).get("map_label", true):
+		if not Data.locations.get(loc_id, {}).get("map_label", true) or not Data.location_open(loc_id, Game.era_id):
 			continue   # small outdoor spots are named by the prompt when you're beside them
 		var below: bool = Data.is_outdoor(loc_id)
 		var door := Vector2(t.x * T + T / 2.0, t.y * T + T / 2.0)
@@ -287,6 +287,8 @@ func location_near(p: Vector2) -> String:
 	var here := Vector2i(floori(p.x / T), floori(p.y / T))
 	for loc_id in spots:
 		var s: Vector2i = spots[loc_id]
+		if not Data.location_open(loc_id, Game.era_id):
+			continue   # day 122: e.g. La Coupole before 1927
 		if Data.is_outdoor(loc_id):
 			if absi(s.x - here.x) <= 1 and absi(s.y - here.y) <= 1:
 				return loc_id

@@ -181,6 +181,14 @@ func _ready() -> void:
 		main.player.camera.reset_smoothing()
 		main.world.queue_redraw()   # the era changed under the same scene
 		await _shot(shot[2])
+	Game.era_id = "1929"
+	Game.minute = 21 * 60
+	Game.scene_id = "montparnasse"
+	Events.scene_changed.emit("montparnasse", "vavin")
+	Events.time_changed.emit()
+	main.player.position = Vector2(Vector2i(13, 6) * 16) + Vector2(8, 10)
+	main.player.camera.reset_smoothing()
+	await _shot("33_montparnasse_1929_night")
 	Game.era_id = "1874"
 	Game.scene_id = "seine"
 	Events.scene_changed.emit("seine", "home")
