@@ -28,12 +28,12 @@ static func actions_at(loc_id: String) -> Array:
 		for sid in Data.scenes:
 			var r: Dictionary = Data.scenes[sid].get("reach", {})
 			if reachable(sid) and String(r.get("from", "station")) == loc_id:
-				out.append({"id": "train_" + sid, "label": r.get("label", "Train to " + sid), "special": "go_scene",
+				out.append({"id": "train_" + sid, "label": _era_text(r, "label", "Train to " + sid), "special": "go_scene",
 					"to": sid, "location": loc_id, "minutes": int(r.get("minutes", 60)), "cost": fare(sid),
 					"needs": {"energy": -4}, "hint": r.get("hint", "")})
 	elif Game.scene_id != HOME_SCENE and loc_id == return_at(Game.scene_id):
 		var here: Dictionary = Data.scenes.get(Game.scene_id, {}).get("reach", {})
-		out.append({"id": "train_paris", "label": here.get("back_label", "Take the train back to Paris"), "special": "go_scene",
+		out.append({"id": "train_paris", "label": _era_text(here, "back_label", "Take the train back to Paris"), "special": "go_scene",
 			"to": HOME_SCENE, "location": loc_id, "minutes": int(here.get("minutes", 60)), "cost": fare(Game.scene_id),
 			"needs": {"energy": -4}})
 	return out
@@ -62,3 +62,9 @@ static func perform(a: Dictionary) -> String:
 	Game.bump("visit_scene:" + to)
 	Events.scene_changed.emit(to, paris_arrival(leaving) if to == HOME_SCENE else return_at(to))
 	return "You step off the train in %s." % Data.scenes.get(to, {}).get("name", to)
+
+
+## Day 150: a reach can name its way up differently by era ("by_era": {"1925": {"label": ...}}).
+static func _era_text(r: Dictionary, key: String, fallback: String) -> String:
+	var over: Dictionary = r.get("by_era", {}).get(Game.era_id, {})
+	return String(over.get(key, r.get(key, fallback)))

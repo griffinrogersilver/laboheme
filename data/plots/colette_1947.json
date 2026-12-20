@@ -1,0 +1,169 @@
+{
+ "id": "colette_1947",
+ "title": "The Palais-Royal",
+ "character": "colette",
+ "after": "colette",
+ "era": "1947",
+ "ending_title": "The window",
+ "summary": "Later chapter, 1947: the most famous woman writer in France, crippled by arthritis, writes at a window over the gardens of the Palais-Royal.",
+ "steps": [
+  {
+   "id": "arrive",
+   "title": "After the war",
+   "intro": "Maurice survived his arrest in 1941. Paris is free and you are seventy-four.",
+   "objective": "Travel to 1947 through the clock at the Café des Heures Perdues.",
+   "conditions": [
+    {
+     "type": "total",
+     "key": "plot_done:colette",
+     "value": 1,
+     "label": "Finish your first story"
+    },
+    {
+     "type": "era",
+     "era": "1947",
+     "label": "Be in 1947"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "Your legs no longer carry you far. The city comes to you instead."
+  },
+  {
+   "id": "window",
+   "title": "The window",
+   "intro": "Your flat looks over the gardens of the Palais-Royal.",
+   "objective": "Write at your window three times.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "co47_write",
+     "delta": 3,
+     "label": "Days at the window"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "prose": 15
+    }
+   },
+   "outro": "Memories, letters, the cats, the garden below: L'Étoile Vesper is about this, being kept to one room.",
+   "actions": [
+    {
+     "id": "co47_write",
+     "label": "Write at the window over the Palais-Royal gardens",
+     "location": "home",
+     "minutes": 120,
+     "requires": {
+      "eras": [
+       "1947"
+      ]
+     },
+     "needs": {
+      "energy": -4,
+      "inspiration": -4
+     },
+     "xp": {
+      "prose": 10
+     },
+     "counter": "co47_write"
+    }
+   ]
+  },
+  {
+   "id": "maurice",
+   "title": "Maurice",
+   "intro": "Maurice Goudeket sees to everything: the doctors, the publishers, your collected works.",
+   "objective": "Talk to Maurice.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:goudeket",
+     "delta": 1,
+     "label": "Talk to Maurice"
+    }
+   ],
+   "rewards": {},
+   "outro": "He's preparing the complete works. Fifteen volumes, he says. You tell him to leave out the boring ones."
+  },
+  {
+   "id": "cocteau",
+   "title": "The neighbour",
+   "intro": "Jean Cocteau lives in the same arcades.",
+   "objective": "Talk to Cocteau.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:cocteau",
+     "delta": 1,
+     "label": "Talk to Cocteau"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 10
+    }
+   },
+   "outro": "He calls round for gossip and leaves with half your cake."
+  },
+  {
+   "id": "goncourt",
+   "title": "The Goncourt lunch",
+   "intro": "In May 1945 you were the first woman elected to the Académie Goncourt.",
+   "objective": "Go to the Goncourt lunch.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:co47_drouant",
+     "delta": 1,
+     "label": "Lunch with the Ten"
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "You're carried to the table; then you argue about novels for three hours.",
+   "actions": [
+    {
+     "id": "co47_drouant",
+     "label": "Lunch with the Goncourt Ten at Drouant",
+     "location": "cafe",
+     "minutes": 150,
+     "requires": {
+      "eras": [
+       "1947"
+      ]
+     },
+     "needs": {
+      "hunger": 30,
+      "social": 12
+     },
+     "once": true,
+     "story": {
+      "title": "The Ten",
+      "body": "The Académie Goncourt meets for lunch at Drouant, place Gaillon. You read every novel they discuss, and say what you think of it."
+     }
+    }
+   ]
+  },
+  {
+   "id": "fame",
+   "title": "The good lady of the Palais-Royal",
+   "intro": "Strangers write to you from all over the world.",
+   "objective": "Reach reputation 16.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 16
+    }
+   ],
+   "rewards": {
+    "rep": 4
+   },
+   "outro": "You become president of the Académie Goncourt in 1949. When you die, in August 1954, the Church refuses you a religious funeral, and France gives you a state one, the first for a woman writer."
+  }
+ ]
+}

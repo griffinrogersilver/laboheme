@@ -249,6 +249,16 @@
      0.5
     ]
    ]
+  },
+  {
+   "kind": "poster_wall",
+   "x": 7,
+   "y": 12,
+   "variant": 1,
+   "eras": [
+    "1925"
+   ],
+   "note": "Posters for the Salon d'Automne and the Indépendants, and a bill for the Lapin Agile, where the painters still drink on rue des Saules."
   }
  ],
  "garlands": [
@@ -318,6 +328,22 @@
     "1874",
     "1887"
    ]
+  },
+  {
+   "npc": "utrillo",
+   "at": "maquis",
+   "eras": [
+    "1925"
+   ],
+   "home": "maquis"
+  },
+  {
+   "npc": "utter",
+   "at": "maquis",
+   "eras": [
+    "1925"
+   ],
+   "home": "maquis"
   }
  ],
  "reach": {
@@ -327,10 +353,17 @@
   "back_label": "Take the omnibus back down to the Seine",
   "eras": [
    "1874",
-   "1887"
+   "1887",
+   "1925"
   ],
   "fare": 0.3,
   "minutes": 40,
-  "hint": "Up the hill to the windmills, the dance hall at the Moulin de la Galette and the gardens of the maquis."
+  "hint": "Up the hill to the windmills, the dance hall at the Moulin de la Galette and the lanes at the top of the Butte.",
+  "by_era": {
+   "1925": {
+    "label": "Métro up to Montmartre",
+    "back_label": "Take the Métro back down to the Seine"
+   }
+  }
  }
 }
