@@ -646,3 +646,18 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
   forgotten there again (it was, briefly, on day 102).
 
 **Verified:** 2670/2670 tests in Godot 4.8 on the target machine; smoke test clean.
+
+## Checkpoint 27 — Day 108 (v3.1 ready: 1929 and Dalí, the café card game, history during play)
+
+**Built**
+- Day 105: the 1929 era and Salvador Dalí; facts for the v3.1 lives checked and sourced.
+- Day 106: Le Jeu des Bohèmes, the café card game (`systems/card_game.gd`, `ui/card_table.gd`,
+  `ui/card_view.gd`, `data/cards.json`).
+- Day 107: history during play — mid-story cards and city events on set days of every era.
+- Day 108: v3.1.0 made ready; release notes in `docs/release-notes-v3.1.0.md`.
+
+**Decisions**
+- From day 105 the owner's CLAUDE.md applies: merge to `main` once tests pass; the owner pushes
+  release branches (CI publishes them).
+
+**Verified:** 2979/2979 tests in Godot 4.8 on the target machine; smoke test clean; CI green.
