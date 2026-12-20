@@ -152,12 +152,43 @@
     {
      "type": "days",
      "value": 3
+    },
+    {
+     "type": "flag",
+     "flag": "chose:rimbaud:leave",
+     "label": "Make your choice"
     }
    ],
    "rewards": {
     "rep": 5
    },
-   "outro": "July 1872: you and Verlaine leave for Brussels, then London. A year later, in a Brussels hotel, after a drunken quarrel, Verlaine fires a revolver and wounds you in the wrist; he is sentenced to two years in prison. That same year you print “Une Saison en enfer”. Then, at about twenty, you stop writing poetry altogether. You become a trader in Aden and Harar, and die in Marseille in 1891, aged 37 — while “Illuminations”, published through Verlaine's efforts, makes you a legend you never cared to be."
+   "outro": "July 1872: you and Verlaine leave for Brussels, then London. A year later, in a Brussels hotel, after a drunken quarrel, Verlaine fires a revolver and wounds you in the wrist; he is sentenced to two years in prison. That same year you print “Une Saison en enfer”. Then, at about twenty, you stop writing poetry altogether. You become a trader in Aden and Harar, and die in Marseille in 1891, aged 37 — while “Illuminations”, published through Verlaine's efforts, makes you a legend you never cared to be.",
+   "choices": [
+    {
+     "id": "go",
+     "label": "Walk out of Paris with Verlaine",
+     "text": "You leave together on 7 July 1872, for Brussels. (This is what happened.)",
+     "rewards": {
+      "rep": 2
+     }
+    },
+    {
+     "id": "mathilde",
+     "label": "Tell him to go back to Mathilde and the baby",
+     "text": "He goes home for a while; you go back to Charleville. (In spring 1872 Rimbaud did withdraw to Charleville for some weeks; in July they left Paris together all the same.)",
+     "rewards": {
+      "needs": {
+       "inspiration": -6
+      }
+     }
+    }
+   ],
+   "outro_if": [
+    {
+     "flag": "rimbaud:mathilde",
+     "text": "You told him to go home. He did, for a while. Then in July 1872 he walked out of the house on rue Nicolet to buy medicine for Mathilde and met you instead, and the two of you took the train to Brussels. A year later, in a Brussels hotel, he fires a revolver and wounds you in the wrist; he is sentenced to two years. You print “Une Saison en enfer”, stop writing poetry at about twenty, trade in Aden and Harar, and die in Marseille in 1891, aged 37."
+    }
+   ]
   }
  ]
 }
