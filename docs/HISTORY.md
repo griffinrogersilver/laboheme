@@ -365,6 +365,15 @@ sources differ) and the 1930 English edition with Hemingway's introduction; her 
 Lauder Research Center; Wikipedia; paris.fr; Artnet; The Spectator). Her arrest and
 internment later in life are left out.
 
+## Pierre-Auguste Renoir (day 146)
+
+Looked up 19 December 2026: *La Loge* at the first exhibition (Courtauld; culture.gouv.fr's list
+of his exhibits); painting beside Monet at Argenteuil in summer 1874, joined by Manet on
+22 July (Art Institute of Chicago); 35 rue Saint-Georges, where the 1877 show was organised
+(culture.gouv.fr); the *Bal du moulin de la Galette* (1876) at the third exhibition (1877).
+His porcelain-painting start, the boating party at Chatou (1880–81) and his death at Cagnes on
+3 December 1919 are standard facts. The number of works he showed in 1874 differs by source.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:
