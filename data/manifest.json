@@ -18,7 +18,9 @@
     "fitzgerald",
     "morrison_guest",
     "morrison",
-    "custom_bohemian"
+    "custom_bohemian",
+    "beauvoir",
+    "sartre"
   ],
   "scenes": [
     "seine"
@@ -32,6 +34,8 @@
     "monet",
     "van_gogh",
     "morrison",
+    "beauvoir",
+    "sartre",
     "world"
   ]
 }

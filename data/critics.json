@@ -1,18 +1,54 @@
 {
-  "scandal_chance": 0.15,
-  "demand": {"medal": 0.15, "accepted": 0.08, "refused": -0.05, "scandal": 0.12},
-  "rep_scandal": 3,
-  "eras": {
-    "1872": {"paper": "Le Figaro", "critic": "the paper's art critic"},
-    "1874": {"paper": "Le Charivari", "critic": "Louis Leroy"},
-    "1887": {"paper": "La Revue indépendante", "critic": "Félix Fénéon"},
-    "1925": {"paper": "the Paris edition of the Chicago Tribune", "critic": "its arts columnist"},
-    "1971": {"paper": "Actuel", "critic": "a young critic"}
+ "scandal_chance": 0.15,
+ "demand": {
+  "medal": 0.15,
+  "accepted": 0.08,
+  "refused": -0.05,
+  "scandal": 0.12
+ },
+ "rep_scandal": 3,
+ "eras": {
+  "1872": {
+   "paper": "Le Figaro",
+   "critic": "the paper's art critic"
   },
-  "reviews": {
-    "medal": ["%s in %s: “The one work in the show that made me forget my lunch.”", "%s in %s calls it “the revelation of the season.”"],
-    "accepted": ["%s in %s gives it a kind paragraph: “promising, sincere, worth watching.”", "%s in %s mentions it between two famous names. That's something."],
-    "refused": ["%s in %s doesn't mention it at all, which is its own kind of review.", "%s in %s lists it among “the season's honest failures.”"],
-    "scandal": ["%s in %s is outraged by the refused work: “an insult to art.” By noon, everyone wants to see it.", "%s in %s mocks it for half a column. Collectors start asking where they can see it."]
+  "1874": {
+   "paper": "Le Charivari",
+   "critic": "Louis Leroy"
+  },
+  "1887": {
+   "paper": "La Revue indépendante",
+   "critic": "Félix Fénéon"
+  },
+  "1925": {
+   "paper": "the Paris edition of the Chicago Tribune",
+   "critic": "its arts columnist"
+  },
+  "1971": {
+   "paper": "Actuel",
+   "critic": "a young critic"
+  },
+  "1947": {
+   "paper": "Les Temps modernes",
+   "critic": "a reviewer for the new monthly"
   }
+ },
+ "reviews": {
+  "medal": [
+   "%s in %s: “The one work in the show that made me forget my lunch.”",
+   "%s in %s calls it “the revelation of the season.”"
+  ],
+  "accepted": [
+   "%s in %s gives it a kind paragraph: “promising, sincere, worth watching.”",
+   "%s in %s mentions it between two famous names. That's something."
+  ],
+  "refused": [
+   "%s in %s doesn't mention it at all, which is its own kind of review.",
+   "%s in %s lists it among “the season's honest failures.”"
+  ],
+  "scandal": [
+   "%s in %s is outraged by the refused work: “an insult to art.” By noon, everyone wants to see it.",
+   "%s in %s mocks it for half a column. Collectors start asking where they can see it."
+  ]
+ }
 }

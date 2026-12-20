@@ -1,0 +1,87 @@
+{
+ "id": "beauvoir",
+ "cards": [
+  {
+   "id": "beau_1943",
+   "date": "1943",
+   "year": 1943,
+   "title": "Remembering the Occupation",
+   "text": "Four years ago you were teaching philosophy in an occupied city. In 1943 the Vichy authorities dismissed you from teaching after a complaint from a pupil's mother; you worked for the national radio instead, and published your first novel, She Came to Stay.",
+   "after": {
+    "plot": "beauvoir",
+    "step": "louisiane"
+   }
+  },
+  {
+   "id": "beau_1944",
+   "date": "25 August 1944",
+   "year": 1944,
+   "title": "Liberation",
+   "text": "You remember the shooting on the boulevard Saint-Germain, the tanks of the 2nd Armoured Division, and the next day de Gaulle walking down the Champs-Élysées among a million people.",
+   "after": {
+    "plot": "beauvoir",
+    "step": "family"
+   }
+  },
+  {
+   "id": "beau_1949",
+   "date": "1949",
+   "year": 1949,
+   "title": "The Second Sex",
+   "text": "The book is published in two volumes. The first sells some twenty thousand copies in its first week. Critics are outraged and letters arrive from women everywhere; in 1956 the Vatican puts it on its Index.",
+   "after": {
+    "plot_done": "beauvoir"
+   }
+  },
+  {
+   "id": "beau_1954",
+   "date": "December 1954",
+   "year": 1954,
+   "title": "The Mandarins",
+   "text": "Your novel of the post-war intellectuals of Paris wins the Prix Goncourt. With the money you buy a studio flat on rue Victor-Schœlcher, by the Montparnasse cemetery.",
+   "after": {
+    "plot_done": "beauvoir"
+   }
+  },
+  {
+   "id": "beau_1971",
+   "date": "5 April 1971",
+   "year": 1971,
+   "title": "The 343",
+   "text": "Le Nouvel Observateur publishes a manifesto you drafted: 343 women declare that they have had an abortion, illegal in France, and demand the right for all. Abortion is legalised in 1975.",
+   "after": {
+    "plot_done": "beauvoir"
+   },
+   "choices": [
+    {
+     "id": "sign",
+     "label": "Sign first",
+     "outcome": "Your name leads the list, beside Catherine Deneuve, Marguerite Duras and Françoise Sagan. (Historically, Beauvoir wrote the text and signed it.)",
+     "rewards": {
+      "rep": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "beau_1980",
+   "date": "19 April 1980",
+   "year": 1980,
+   "title": "Sartre's funeral",
+   "text": "Sartre died on 15 April. Some fifty thousand people follow his coffin to the Montparnasse cemetery. You write \"Adieux\" about his last years.",
+   "after": {
+    "plot_done": "beauvoir"
+   }
+  },
+  {
+   "id": "beau_1986",
+   "date": "14 April 1986",
+   "year": 1986,
+   "title": "Montparnasse",
+   "text": "You die in Paris, six years almost to the day after Sartre, and are buried beside him in the Montparnasse cemetery.",
+   "after": {
+    "plot_done": "beauvoir"
+   }
+  }
+ ]
+}

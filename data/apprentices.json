@@ -1,13 +1,44 @@
 {
-  "min_rank": 7,
-  "lessons_to_graduate": 10,
-  "tuition": 2.5,
-  "leaves_after_days": 7,
-  "names": {
-    "1872": ["Jules", "Berthe", "Lucien", "Marthe"],
-    "1874": ["Gustave", "Élise", "Armand", "Clémence"],
-    "1887": ["Émile", "Suzanne", "Théo", "Louise"],
-    "1925": ["Nina", "Pierre", "Kiki", "Georges"],
-    "1971": ["Patti", "Didier", "Sylvie", "Marc"]
-  }
+ "min_rank": 7,
+ "lessons_to_graduate": 10,
+ "tuition": 2.5,
+ "leaves_after_days": 7,
+ "names": {
+  "1872": [
+   "Jules",
+   "Berthe",
+   "Lucien",
+   "Marthe"
+  ],
+  "1874": [
+   "Gustave",
+   "Élise",
+   "Armand",
+   "Clémence"
+  ],
+  "1887": [
+   "Émile",
+   "Suzanne",
+   "Théo",
+   "Louise"
+  ],
+  "1925": [
+   "Nina",
+   "Pierre",
+   "Kiki",
+   "Georges"
+  ],
+  "1971": [
+   "Patti",
+   "Didier",
+   "Sylvie",
+   "Marc"
+  ],
+  "1947": [
+   "Anne",
+   "Boris",
+   "Odile",
+   "Michel"
+  ]
+ }
 }

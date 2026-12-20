@@ -1,12 +1,213 @@
 [
-  {"id": "salon_1872", "era": "1872", "name": "the Salon de Paris", "location": "gallery", "accepts": ["painting"], "every": 14, "judge": 7, "jury": 56, "fee": 2, "prize": 40, "rep": 8, "accepted": "Your canvas is hung — high, near the ceiling, but hung. Critics squint up at it.", "refused": "Refused by the Salon jury. The academicians want history and nymphs, not life."},
-  {"id": "parnasse_1872", "era": "1872", "name": "the call for Le Parnasse contemporain", "location": "bookshop", "accepts": ["poem"], "every": 14, "judge": 10, "jury": 50, "fee": 0, "prize": 15, "rep": 7, "accepted": "Lemerre will print your poem in the next Parnasse anthology.", "refused": "The Parnassians find your rhymes too wild. Rimbaud would take that as a compliment."},
-  {"id": "capucines_1874", "era": "1874", "name": "the exhibition at Nadar's, 35 boulevard des Capucines", "location": "gallery", "accepts": ["painting"], "every": 14, "judge": 7, "jury": 34, "fee": 3, "prize": 30, "rep": 10, "accepted": "Your work hangs among the 'Impressionists'. Some visitors laugh; a few stand very still.", "refused": "Even the cooperative has no wall left for this one."},
-  {"id": "salon_1874", "era": "1874", "name": "the Salon de Paris", "location": "salon", "accepts": ["painting", "poem"], "every": 14, "judge": 11, "jury": 58, "fee": 2, "prize": 45, "rep": 9, "accepted": "The jury admits your work. Your family will finally believe you have a profession.", "refused": "Refused. You are in good company: so is half of the boulevard des Capucines."},
-  {"id": "independants_1887", "era": "1887", "name": "the Salon des Indépendants (no jury, no prizes)", "location": "gallery", "accepts": ["painting"], "every": 14, "judge": 7, "jury": 0, "fee": 4, "prize": 0, "rep": 4, "accepted": "No jury, no medals: your canvas simply hangs. Seurat's dots are two rooms down.", "refused": ""},
-  {"id": "chat_noir_1887", "era": "1887", "name": "the Chat Noir's song-and-verse evening", "location": "cabaret", "accepts": ["song", "poem"], "every": 14, "judge": 10, "jury": 46, "fee": 0, "prize": 20, "rep": 8, "accepted": "Salis bangs the table: your piece goes into the cabaret's journal.", "refused": "The room talks over you. Salis shrugs: not tonight."},
-  {"id": "automne_1925", "era": "1925", "name": "the Salon d'Automne", "location": "gallery", "accepts": ["painting"], "every": 14, "judge": 7, "jury": 50, "fee": 6, "prize": 120, "rep": 9, "accepted": "Hung at the Salon d'Automne. Someone from Montparnasse says your name with interest.", "refused": "The jury passes. There's always next season, and the Indépendants."},
-  {"id": "reading_1925", "era": "1925", "name": "a reading at Shakespeare and Company", "location": "bookshop", "accepts": ["manuscript", "story", "poem"], "every": 14, "judge": 10, "jury": 48, "fee": 0, "prize": 60, "rep": 9, "accepted": "Sylvia Beach lets you read upstairs. The little magazines ask for your pages.", "refused": "Sylvia is kind, but the evening goes to someone else."},
-  {"id": "open_call_1971", "era": "1971", "name": "a gallery open call in the Marais", "location": "gallery", "accepts": ["painting"], "every": 14, "judge": 7, "jury": 48, "fee": 25, "prize": 400, "rep": 8, "accepted": "Your canvas makes the group show. Opening night, cheap wine, real buyers.", "refused": "The curator wants conceptual art this year. Your painting comes back."},
-  {"id": "open_mic_1971", "era": "1971", "name": "the open stage at the American Center", "location": "cabaret", "accepts": ["song", "poem"], "every": 14, "judge": 10, "jury": 44, "fee": 0, "prize": 150, "rep": 8, "accepted": "The room goes quiet, then loud. Someone records it on a cassette.", "refused": "You go on at 1 a.m. to six people and a dog."}
+ {
+  "id": "salon_1872",
+  "era": "1872",
+  "name": "the Salon de Paris",
+  "location": "gallery",
+  "accepts": [
+   "painting"
+  ],
+  "every": 14,
+  "judge": 7,
+  "jury": 56,
+  "fee": 2,
+  "prize": 40,
+  "rep": 8,
+  "accepted": "Your canvas is hung — high, near the ceiling, but hung. Critics squint up at it.",
+  "refused": "Refused by the Salon jury. The academicians want history and nymphs, not life."
+ },
+ {
+  "id": "parnasse_1872",
+  "era": "1872",
+  "name": "the call for Le Parnasse contemporain",
+  "location": "bookshop",
+  "accepts": [
+   "poem"
+  ],
+  "every": 14,
+  "judge": 10,
+  "jury": 50,
+  "fee": 0,
+  "prize": 15,
+  "rep": 7,
+  "accepted": "Lemerre will print your poem in the next Parnasse anthology.",
+  "refused": "The Parnassians find your rhymes too wild. Rimbaud would take that as a compliment."
+ },
+ {
+  "id": "capucines_1874",
+  "era": "1874",
+  "name": "the exhibition at Nadar's, 35 boulevard des Capucines",
+  "location": "gallery",
+  "accepts": [
+   "painting"
+  ],
+  "every": 14,
+  "judge": 7,
+  "jury": 34,
+  "fee": 3,
+  "prize": 30,
+  "rep": 10,
+  "accepted": "Your work hangs among the 'Impressionists'. Some visitors laugh; a few stand very still.",
+  "refused": "Even the cooperative has no wall left for this one."
+ },
+ {
+  "id": "salon_1874",
+  "era": "1874",
+  "name": "the Salon de Paris",
+  "location": "salon",
+  "accepts": [
+   "painting",
+   "poem"
+  ],
+  "every": 14,
+  "judge": 11,
+  "jury": 58,
+  "fee": 2,
+  "prize": 45,
+  "rep": 9,
+  "accepted": "The jury admits your work. Your family will finally believe you have a profession.",
+  "refused": "Refused. You are in good company: so is half of the boulevard des Capucines."
+ },
+ {
+  "id": "independants_1887",
+  "era": "1887",
+  "name": "the Salon des Indépendants (no jury, no prizes)",
+  "location": "gallery",
+  "accepts": [
+   "painting"
+  ],
+  "every": 14,
+  "judge": 7,
+  "jury": 0,
+  "fee": 4,
+  "prize": 0,
+  "rep": 4,
+  "accepted": "No jury, no medals: your canvas simply hangs. Seurat's dots are two rooms down.",
+  "refused": ""
+ },
+ {
+  "id": "chat_noir_1887",
+  "era": "1887",
+  "name": "the Chat Noir's song-and-verse evening",
+  "location": "cabaret",
+  "accepts": [
+   "song",
+   "poem"
+  ],
+  "every": 14,
+  "judge": 10,
+  "jury": 46,
+  "fee": 0,
+  "prize": 20,
+  "rep": 8,
+  "accepted": "Salis bangs the table: your piece goes into the cabaret's journal.",
+  "refused": "The room talks over you. Salis shrugs: not tonight."
+ },
+ {
+  "id": "automne_1925",
+  "era": "1925",
+  "name": "the Salon d'Automne",
+  "location": "gallery",
+  "accepts": [
+   "painting"
+  ],
+  "every": 14,
+  "judge": 7,
+  "jury": 50,
+  "fee": 6,
+  "prize": 120,
+  "rep": 9,
+  "accepted": "Hung at the Salon d'Automne. Someone from Montparnasse says your name with interest.",
+  "refused": "The jury passes. There's always next season, and the Indépendants."
+ },
+ {
+  "id": "reading_1925",
+  "era": "1925",
+  "name": "a reading at Shakespeare and Company",
+  "location": "bookshop",
+  "accepts": [
+   "manuscript",
+   "story",
+   "poem"
+  ],
+  "every": 14,
+  "judge": 10,
+  "jury": 48,
+  "fee": 0,
+  "prize": 60,
+  "rep": 9,
+  "accepted": "Sylvia Beach lets you read upstairs. The little magazines ask for your pages.",
+  "refused": "Sylvia is kind, but the evening goes to someone else."
+ },
+ {
+  "id": "maeght_1947",
+  "era": "1947",
+  "name": "a group show at the Galerie Maeght",
+  "location": "gallery",
+  "accepts": [
+   "painting"
+  ],
+  "every": 14,
+  "judge": 7,
+  "jury": 52,
+  "fee": 10,
+  "prize": 160,
+  "rep": 9,
+  "accepted": "Aimé Maeght hangs your canvas in the new gallery on rue de Téhéran. Collectors who bought Matisse stop to look.",
+  "refused": "Maeght is polite: the walls are spoken for this season."
+ },
+ {
+  "id": "temps_modernes_1947",
+  "era": "1947",
+  "name": "the review Les Temps modernes",
+  "location": "bookshop",
+  "accepts": [
+   "manuscript",
+   "story",
+   "poem"
+  ],
+  "every": 14,
+  "judge": 10,
+  "jury": 50,
+  "fee": 0,
+  "prize": 90,
+  "rep": 9,
+  "accepted": "The editors take your pages for the next number. In Saint-Germain, people quote you back to yourself.",
+  "refused": "The editors return it with a note: committed, but not yet committed enough."
+ },
+ {
+  "id": "open_call_1971",
+  "era": "1971",
+  "name": "a gallery open call in the Marais",
+  "location": "gallery",
+  "accepts": [
+   "painting"
+  ],
+  "every": 14,
+  "judge": 7,
+  "jury": 48,
+  "fee": 25,
+  "prize": 400,
+  "rep": 8,
+  "accepted": "Your canvas makes the group show. Opening night, cheap wine, real buyers.",
+  "refused": "The curator wants conceptual art this year. Your painting comes back."
+ },
+ {
+  "id": "open_mic_1971",
+  "era": "1971",
+  "name": "the open stage at the American Center",
+  "location": "cabaret",
+  "accepts": [
+   "song",
+   "poem"
+  ],
+  "every": 14,
+  "judge": 10,
+  "jury": 44,
+  "fee": 0,
+  "prize": 150,
+  "rep": 8,
+  "accepted": "The room goes quiet, then loud. Someone records it on a cassette.",
+  "refused": "You go on at 1 a.m. to six people and a dog."
+ }
 ]
