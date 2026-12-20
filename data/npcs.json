@@ -2509,5 +2509,65 @@
    "address": "A room behind the framer's shop",
    "exit": "east"
   }
+ },
+ {
+  "id": "madame_bonnet",
+  "name": "Madame Bonnet",
+  "role": "Concierge on the place des Vosges",
+  "eras": [
+   "1872",
+   "1874",
+   "1887",
+   "1925",
+   "1929",
+   "1947",
+   "1971"
+  ],
+  "haunt": "place_vosges",
+  "historical": false,
+  "scene_only": true,
+  "look": {
+   "skin": "#ecc0a0",
+   "hair": "#8a8a8a",
+   "coat": "#4a3a4a"
+  },
+  "lines": [
+   "Kings built these houses. Now it's printers, tailors and me with my broom.",
+   "Monsieur Hugo lived at number six. Everyone who comes here asks. Number six.",
+   "The arcades keep the rain off. That's why the gossip lasts so long here.",
+   "Mind the gravel, it gets everywhere — even upstairs."
+  ],
+  "schedule": "worker",
+  "home": {
+   "address": "The concierge's lodge, place des Vosges",
+   "exit": "west"
+  }
+ },
+ {
+  "id": "pierre_archi",
+  "name": "Pierre",
+  "role": "Architect restoring the old mansions",
+  "eras": [
+   "1971"
+  ],
+  "haunt": "place_vosges",
+  "historical": false,
+  "scene_only": true,
+  "look": {
+   "skin": "#e8c0a0",
+   "hair": "#4a3a2a",
+   "coat": "#6a6a5a"
+  },
+  "lines": [
+   "Ten years ago they wanted to knock half of this down. Since 1964 it's protected.",
+   "Behind every crumbling courtyard there's a seventeenth-century staircase waiting to be found.",
+   "We take out the sheds and workshops, and the old mansions come back to life.",
+   "The rents will go up when we're done. I try not to think about that."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "A studio on rue de Turenne",
+   "exit": "east"
+  }
  }
 ]

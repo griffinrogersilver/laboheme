@@ -346,6 +346,15 @@ Jules and his master are invented.
 The Dôme, Rotonde, Select, Coupole, Closerie and Grande Chaumière were all still open in 1971;
 the Tour Montparnasse was built 1969–1973 (210 m). Émile and Lisette, invented, stay on.
 
+## The Marais (day 141)
+
+Looked up 19 December 2026: Victor Hugo lived at 6 place des Vosges from 1832 to 1848, and the
+Maison de Victor Hugo opened there on 30 June 1903 (Maisons de Victor Hugo; slash-paris); the
+Marais became Paris's first secteur sauvegardé in 1964 under Malraux (Wikipedia; Musée du
+Patrimoine). Hugo's return in 1870, his funeral in 1885, Louis XIII's statue, rue des Rosiers
+as the Pletzl and Morrison on rue Beautreillis in 1971 are standard facts. Left out: the date
+of the Jewish martyr's memorial, which I couldn't confirm. Madame Bonnet and Pierre are invented.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:
