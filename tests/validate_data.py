@@ -485,6 +485,13 @@ for cid, c in characters.items():
     if "home" in c and not c["home"].get("name"):
         errors.append(f"character {cid}: home without a name")
 
+# v3.1: the "every era" memoir must name every era.
+for m in (load("memoirs.json") or []):
+    if m.get("id") == "all_eras":
+        named = {w.get("key", "").split(":")[-1] for w in m["when"].get("of", [])}
+        if named != set(eras):
+            errors.append(f"memoir all_eras: lists {sorted(named)}, eras are {sorted(eras)}")
+
 # Every test_* function in run_tests.gd must be called from _ready (days 27-34 were missed until day 35).
 _src = open(os.path.join(ROOT, "..", "tests", "run_tests.gd"), encoding="utf-8").read()
 _uncalled = sorted(set(re.findall(r"^func (test_\w+)\(", _src, re.M)) - set(re.findall(r"^\t(test_\w+)\(\)", _src, re.M)))
