@@ -281,7 +281,16 @@
     "1929": "A kiosk: Le Petit Parisien, Paris-Soir, L'Intransigeant.",
     "1947": "A kiosk: Combat, Le Monde, France-Soir, Les Temps modernes.",
     "1971": "A kiosk: Le Monde, Le Nouvel Observateur, Le Canard enchaîné, Charlie Hebdo."
-   }
+   },
+   "glow": [
+    [
+     1.0,
+     1.0,
+     "#ffd890",
+     48,
+     0.5
+    ]
+   ]
   },
   {
    "kind": "market_stall",
