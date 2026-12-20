@@ -139,6 +139,21 @@ func _ready() -> void:
 	await _shot("24_card_table_result")
 	main.card_table.close_modal()
 
+	# v3.2: take the train to Argenteuil (by day, then at dusk)
+	Game.era_id = "1874"
+	Game.minute = 11 * 60
+	Game.scene_id = "argenteuil"
+	Events.scene_changed.emit("argenteuil", "riverbank")
+	Events.time_changed.emit()
+	await _shot("25_argenteuil")
+	Game.minute = 20 * 60 + 30
+	Events.time_changed.emit()
+	await _shot("26_argenteuil_evening")
+	Game.scene_id = "seine"
+	Events.scene_changed.emit("seine", "home")
+	Game.minute = 11 * 60
+	Events.time_changed.emit()
+
 	var f := FileAccess.open("res://screenshots/smoke_log.txt", FileAccess.WRITE)
 	f.store_string("\n".join(PackedStringArray(log_lines)) + "\nui_lock=%d\nDONE\n" % Game.ui_lock)
 	f.close()
