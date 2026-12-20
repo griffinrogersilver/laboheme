@@ -1,0 +1,142 @@
+# Bohemian Paris CI
+#
+# On every push and pull request: validate data/*.json and run the headless engine
+# test suite (tests/test_runner.tscn) in Godot. A red X on GitHub means a test failed.
+#
+# On a release (push a release/vX.Y.Z branch, as this project already does, or a vX.Y.Z tag):
+# also export both Windows presets and attach the zips to a GitHub release.
+#
+# Optional itch.io upload (Settings > Secrets and variables > Actions):
+#   Secret    BUTLER_API_KEY   from https://itch.io/user/settings/api-keys
+#   Variables ITCH_USER, ITCH_GAME
+# If these aren't set, that step is skipped.
+
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  # Keep equal to the editor version (project.godot says 4.8).
+  GODOT_VERSION: "4.8"
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate game data
+        run: python3 tests/validate_data.py
+
+      - name: Cache Godot
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-editor
+
+      - name: Download Godot
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          V="${GODOT_VERSION}-stable"
+          mkdir -p ~/godot
+          wget -q "https://github.com/godotengine/godot/releases/download/${V}/Godot_v${V}_linux.x86_64.zip" -O /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${V}_linux.x86_64 ~/godot/godot
+
+      - name: Import project
+        run: ~/godot/godot --headless --path . --import || true
+
+      - name: Run engine tests
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . res://tests/test_runner.tscn 2>&1 | tee test_output.txt
+          tail -n 5 test_output.txt
+
+      - name: Keep test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-output
+          path: test_output.txt
+          if-no-files-found: ignore
+
+  release:
+    needs: test
+    if: startsWith(github.ref, 'refs/heads/release/v') || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    env:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Work out the version
+        id: ver
+        run: |
+          REF="${GITHUB_REF_NAME#release/}"
+          echo "tag=${REF}" >> "$GITHUB_OUTPUT"
+          echo "num=${REF#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Godot and export templates
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-templates
+
+      - name: Download Godot and export templates
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          V="${GODOT_VERSION}-stable"
+          BASE="https://github.com/godotengine/godot/releases/download/${V}"
+          mkdir -p ~/godot ~/.local/share/godot/export_templates
+          wget -q "${BASE}/Godot_v${V}_linux.x86_64.zip" -O /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${V}_linux.x86_64 ~/godot/godot
+          wget -q "${BASE}/Godot_v${V}_export_templates.tpz" -O /tmp/t.tpz
+          unzip -q /tmp/t.tpz -d /tmp/t
+          mv /tmp/t/templates ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+
+      - name: Import project
+        run: ~/godot/godot --headless --path . --import || true
+
+      - name: Export Windows builds (both presets in export_presets.cfg)
+        run: |
+          set -e
+          mkdir -p export/windows-x86_64 export/windows-arm64
+          ~/godot/godot --headless --path . --export-release "Windows Desktop (x86_64)" export/windows-x86_64/BohemianParis.exe
+          ~/godot/godot --headless --path . --export-release "Windows Desktop (ARM64)"  export/windows-arm64/BohemianParis.exe
+          cd export
+          (cd windows-x86_64 && zip -qr "../BohemianParis-${{ steps.ver.outputs.tag }}-windows-x86_64.zip" .)
+          (cd windows-arm64  && zip -qr "../BohemianParis-${{ steps.ver.outputs.tag }}-windows-arm64.zip" .)
+
+      - name: Push to itch.io
+        if: env.BUTLER_API_KEY != '' && vars.ITCH_USER != ''
+        run: |
+          set -e
+          wget -q https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default -O /tmp/butler.zip
+          unzip -q /tmp/butler.zip -d /tmp/butler && chmod +x /tmp/butler/butler
+          T="${{ vars.ITCH_USER }}/${{ vars.ITCH_GAME }}"
+          /tmp/butler/butler push export/windows-x86_64 "$T:windows"       --userversion "${{ steps.ver.outputs.num }}"
+          /tmp/butler/butler push export/windows-arm64  "$T:windows-arm64" --userversion "${{ steps.ver.outputs.num }}"
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: Bohemian Paris ${{ steps.ver.outputs.tag }}
+          files: export/*.zip
+          generate_release_notes: true
