@@ -204,7 +204,7 @@
    "id": "debts",
    "title": "Debts in Argenteuil",
    "intro": "The exhibition was a financial failure. In the recession your dealer, Durand-Ruel, has stopped buying. Camille and little Jean need food.",
-   "objective": "Save 150 ₣ and reach Painting level 6.",
+   "objective": "Save 150 ₣ and reach Painting level 6, and decide how to face the debts.",
    "conditions": [
     {
      "type": "money",

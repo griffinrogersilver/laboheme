@@ -266,7 +266,7 @@
    "id": "theo_plea",
    "title": "Theo's plea",
    "intro": "Theo is exhausted by living with you, but he loves you. One evening he asks you to stay a little longer in Paris, where at least he can look after you.",
-   "objective": "Answer Theo.",
+   "objective": "Answer Theo: decide whether to stay.",
    "conditions": [
     {
      "type": "flag",

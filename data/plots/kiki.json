@@ -47,7 +47,7 @@
    "id": "man_ray",
    "title": "Eight years",
    "intro": "Man Ray has a new assistant, a young American photographer called Lee Miller. You've seen how he looks at her.",
-   "objective": "Talk to Man Ray.",
+   "objective": "Talk to Man Ray, and decide how it ends.",
    "conditions": [
     {
      "type": "counter",

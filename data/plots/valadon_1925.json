@@ -62,7 +62,7 @@
    "id": "maurice",
    "title": "Maurice",
    "intro": "Your son's white streets sell for more than anything you've ever painted.",
-   "objective": "Talk to Maurice.",
+   "objective": "Talk to Maurice, and decide whether to lock the door.",
    "conditions": [
     {
      "type": "counter",

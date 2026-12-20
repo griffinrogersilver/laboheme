@@ -202,7 +202,7 @@
    "id": "maurice",
    "title": "Maurice",
    "intro": "Maurice is three. Your mother Madeleine looks after him while you pose; you look after them both.",
-   "objective": "Spend time at home with Maurice and your mother twice.",
+   "objective": "Spend time at home with Maurice and your mother twice, and decide what to say about his father.",
    "conditions": [
     {
      "type": "counter",
