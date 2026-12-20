@@ -150,6 +150,24 @@ Some lives go on into a later era of the game once their first story is finished
   house. A gardener cleaned the lily pads from a boat, and Monet paid towards tarring the
   village road against the dust. *Interpretation:* both conversations are invented.
 
+- **Valadon, "Rue Cortot" (1925).** *Fact:* Valadon, her son Maurice Utrillo and her husband
+  André Utter lived and worked at 12 rue Cortot from 1912 to 1926 (now the Musée de
+  Montmartre); she painted *La Chambre bleue* in 1923 and was by then a recognised artist
+  living from her work. Utrillo's drinking, the dealers' demand for his pictures and the
+  château at Saint-Bernard are standard biography. *Interpretation:* the conversations are
+  invented, and the game's Montmartre map reuses the maquis corner for rue Cortot in 1925.
+- **Colette, "The Palais-Royal" (1947).** *Fact:* she lived at the Palais-Royal, was crippled by
+  arthritis and cared for by Maurice Goudeket, who prepared her collected works (1948–1950);
+  she was elected to the Académie Goncourt in May 1945 and became its president in 1949; Cocteau
+  was her neighbour; she was refused a religious funeral and given a state funeral in 1954.
+  *Interpretation:* the Goncourt lunch scene and the cake are invented; "fifteen volumes" is the
+  game's figure.
+- **Picasso, "Grands-Augustins" (1947).** *Fact:* he worked at the rue des Grands-Augustins
+  studio, where he had painted *Guernica*; Françoise Gilot moved in in May 1946; their son
+  Claude was born in May 1947; he met the Madoura potters at Vallauris in 1946 and from 1947
+  ceramics became central to his work; he joined the Communist Party in 1944. *Interpretation:*
+  the conversations and the number of drawings are invented.
+
 ## 4. Choices that let you depart from history
 
 When a story offers a choice, the game tells you what the real person did. Whatever you
@@ -283,6 +301,7 @@ unless the game says so.
 | Alexander Calder | Sculptor, from New York | 1929 |
 | Alice B. Toklas | Gertrude Stein's partner | 1925 |
 | André Breton | Leader of the Surrealists | 1929 |
+| André Utter | Painter, Valadon's husband, who sells the family's pictures | 1925 |
 | Arthur Rimbaud | Poet from Charleville, 17 | 1872 |
 | Berthe Morisot | Painter | 1874 |
 | Blanche Hoschedé-Monet | Painter; Monet's stepdaughter | 1925, 1929 |
@@ -297,6 +316,7 @@ unless the game says so.
 | Dr Paul Gachet | Doctor and amateur etcher | 1872, 1874 |
 | Ernest Hemingway | Young American writer | 1925 |
 | F. Scott Fitzgerald | Novelist | 1925 |
+| Françoise Gilot | A young painter, living with Picasso at the rue des Grands-Augustins | 1947 |
 | Gala | Wife of the poet Paul Éluard | 1929 |
 | George Whitman | Owner of Shakespeare and Company | 1971 |
 | Georges Clemenceau | Former prime minister, Monet's friend | 1925 |
@@ -313,7 +333,8 @@ unless the game says so.
 | Luis Buñuel | Film-maker | 1929 |
 | Man Ray | American photographer and painter | 1929 |
 | Mathilde Mauté | Verlaine's young wife | 1872 |
-| Maurice Goudeket | Pearl dealer and reader | 1925 |
+| Maurice Goudeket | Pearl dealer and reader | 1925, 1947 |
+| Maurice Utrillo | Valadon's son, painter of Montmartre streets | 1925 |
 | Nadar | Photographer, balloonist, host of the exhibition | 1874 |
 | Nina de Villard | Pianist and salon hostess | 1872 |
 | Olga Khokhlova | Picasso's wife, once a Ballets Russes dancer | 1925 |

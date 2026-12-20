@@ -124,6 +124,7 @@ func _ready() -> void:
 	test_renoir()
 	test_life_threads()
 	test_later_chapters()
+	test_later_chapters_2()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2622,3 +2623,43 @@ func test_later_chapters() -> void:
 			Game.do_action(a)
 	Game.ui_lock = 0
 	check(found and Plots.current_step("cezanne_1874").get("id", "") == "critics", "see your pictures hung, then read the papers")
+
+
+## Day 150: Montmartre in 1925 for Valadon's later chapter; Colette and Picasso in 1947.
+func test_later_chapters_2() -> void:
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	Game.new_game("valadon", {})
+	Game.ui_lock = 0
+	Game.plot_state["valadon"]["done"] = true
+	Game.bump("plot_done:valadon")
+	Game.era_id = "1925"
+	Plots.check()
+	Game.ui_lock = 0
+	check(Plots.current_step("valadon_1925").get("id", "") == "cortot", "Valadon's chapter opens in 1925")
+	var to: Array = ST.actions_at("station").map(func(a): return a["to"])
+	check(to.has("montmartre"), "Montmartre is reachable in 1925")
+	check(Data.location_name("maquis", "1925") == "12 rue Cortot", "the maquis slot is rue Cortot in 1925")
+	var walk: Dictionary = {}
+	for a in Careers.actions_at("maquis"):
+		if a["id"] == "maquis_walk":
+			walk = a
+	check(walk.is_empty() or Careers.action_blocker(walk) == "Not in this era", "the old maquis paths are gone by 1925")
+	Game.new_game("colette", {})
+	Game.ui_lock = 0
+	Game.plot_state["colette"]["done"] = true
+	Game.bump("plot_done:colette")
+	Game.era_id = "1947"
+	Plots.check()
+	Game.ui_lock = 0
+	var wrote := 0
+	for i in 3:
+		for a in Careers.actions_at("home"):
+			if a["id"] == "co47_write":
+				Game.needs["energy"] = 100.0
+				Game.do_action(a)
+				wrote += 1
+		Game.ui_lock = 0
+	check(wrote == 3 and Plots.current_step("colette_1947").get("id", "") == "maurice", "three days at the window, then Maurice")
+	Game.new_game("picasso", {})
+	Game.ui_lock = 0
+	check(Game.plot_state.has("picasso_1947") and not Plots._shows_now("picasso_1947"), "Picasso's 1947 chapter waits for 1925")

@@ -1,0 +1,145 @@
+{
+ "id": "valadon_1925",
+ "title": "Rue Cortot",
+ "character": "valadon",
+ "after": "valadon",
+ "era": "1925",
+ "ending_title": "The trio",
+ "summary": "Later chapter, 1925: the girl who posed for Renoir and Lautrec is sixty, a painter in her own right, keeping a studio, a husband and a famous son at the top of rue Cortot.",
+ "steps": [
+  {
+   "id": "arrive",
+   "title": "Forty years on",
+   "intro": "The model from rue Tourlaque is a painter now, and Montmartre is a tourist sight.",
+   "objective": "Travel to 1925 through the clock at the Café des Heures Perdues.",
+   "conditions": [
+    {
+     "type": "total",
+     "key": "plot_done:valadon",
+     "value": 1,
+     "label": "Finish your first story"
+    },
+    {
+     "type": "era",
+     "era": "1925",
+     "label": "Be in 1925"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "The posters on the boulevards sell your son's pictures. Yours hang in the Salon d'Automne."
+  },
+  {
+   "id": "cortot",
+   "title": "12 rue Cortot",
+   "intro": "Up the hill, past the Lapin Agile, to the house with the garden.",
+   "objective": "Go up to Montmartre.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:montmartre",
+     "delta": 1,
+     "label": "Go up to Montmartre"
+    }
+   ],
+   "rewards": {},
+   "outro": "Since 1912 the three of you have lived and painted here: you, Maurice and André. The neighbours call you the infernal trio."
+  },
+  {
+   "id": "maurice",
+   "title": "Maurice",
+   "intro": "Your son's white streets sell for more than anything you've ever painted.",
+   "objective": "Talk to Maurice.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:utrillo",
+     "delta": 1,
+     "label": "Talk to Maurice"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 4
+    }
+   },
+   "outro": "He drinks. You lock him in to keep him painting, and he paints Montmartre from postcards."
+  },
+  {
+   "id": "blue",
+   "title": "The Blue Room",
+   "intro": "Two years ago you painted a woman in striped trousers lying on a blue bed with a cigarette: no odalisque, no apology.",
+   "objective": "Paint at the easel in rue Cortot three times.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "vl25_paint",
+     "delta": 3,
+     "label": "Days at the easel"
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "Collectors buy your pictures now, not only Maurice's.",
+   "actions": [
+    {
+     "id": "vl25_paint",
+     "label": "Paint in your studio at rue Cortot",
+     "location": "maquis",
+     "minutes": 150,
+     "requires": {
+      "eras": [
+       "1925"
+      ]
+     },
+     "needs": {
+      "energy": -8,
+      "inspiration": -5
+     },
+     "xp": {
+      "painting": 12
+     },
+     "counter": "vl25_paint"
+    }
+   ]
+  },
+  {
+   "id": "andre",
+   "title": "André",
+   "intro": "André, twenty-one years younger than you, handles the dealers and the money.",
+   "objective": "Talk to André.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:utter",
+     "delta": 1,
+     "label": "Talk to André"
+    }
+   ],
+   "rewards": {
+    "money": 30
+   },
+   "outro": "The money from Maurice's pictures pays for a château in the Ain, cars and dinners. It is gone as fast as it comes."
+  },
+  {
+   "id": "leaving",
+   "title": "Leaving rue Cortot",
+   "intro": "In 1926 the family moves to a house on avenue Junot.",
+   "objective": "Reach reputation 14.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 14
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "You keep painting nudes, flowers and portraits until your death in 1938, and the studio on rue Cortot becomes, in time, the Musée de Montmartre."
+  }
+ ]
+}

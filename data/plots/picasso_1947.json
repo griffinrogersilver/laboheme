@@ -1,0 +1,131 @@
+{
+ "id": "picasso_1947",
+ "title": "Grands-Augustins",
+ "character": "picasso",
+ "after": "picasso",
+ "era": "1947",
+ "ending_title": "To the south",
+ "summary": "Later chapter, 1947: after the Occupation, the most famous painter alive works in his studio at the rue des Grands-Augustins, with Françoise Gilot and their new son.",
+ "steps": [
+  {
+   "id": "arrive",
+   "title": "After the Occupation",
+   "intro": "You stayed in Paris through the war, forbidden to exhibit. Now everyone wants to see you.",
+   "objective": "Travel to 1947 through the clock at the Café des Heures Perdues.",
+   "conditions": [
+    {
+     "type": "total",
+     "key": "plot_done:picasso",
+     "value": 1,
+     "label": "Finish your first story"
+    },
+    {
+     "type": "era",
+     "era": "1947",
+     "label": "Be in 1947"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "Soldiers queued to visit your studio after the Liberation. In 1944 you joined the Communist Party."
+  },
+  {
+   "id": "studio",
+   "title": "Grands-Augustins",
+   "intro": "The great attic studio in the rue des Grands-Augustins, where you painted Guernica ten years ago.",
+   "objective": "Paint in the studio three times.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "pi47_paint",
+     "delta": 3,
+     "label": "Days in the studio"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 15
+    }
+   },
+   "outro": "Paintings, lithographs, plates: you can't stop.",
+   "actions": [
+    {
+     "id": "pi47_paint",
+     "label": "Work in the attic studio at 7 rue des Grands-Augustins",
+     "location": "studio",
+     "minutes": 180,
+     "requires": {
+      "eras": [
+       "1947"
+      ]
+     },
+     "needs": {
+      "energy": -10,
+      "inspiration": -6
+     },
+     "xp": {
+      "painting": 12
+     },
+     "counter": "pi47_paint"
+    }
+   ]
+  },
+  {
+   "id": "francoise",
+   "title": "Françoise",
+   "intro": "Françoise Gilot, forty years younger than you, a painter herself, has lived with you since 1946.",
+   "objective": "Talk to Françoise.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:francoise",
+     "delta": 1,
+     "label": "Talk to Françoise"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 8
+    }
+   },
+   "outro": "You argue about painting all night. She's the only one who argues back."
+  },
+  {
+   "id": "claude",
+   "title": "Claude",
+   "intro": "In May 1947 Françoise gives birth to a son, Claude.",
+   "objective": "Wait seven days.",
+   "conditions": [
+    {
+     "type": "days",
+     "value": 7
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 12
+    }
+   },
+   "outro": "You draw the baby asleep, the baby feeding, the baby with his mother. Dozens of drawings."
+  },
+  {
+   "id": "south",
+   "title": "The pottery",
+   "intro": "Last summer at Vallauris you met the Ramiés, who run the Madoura pottery.",
+   "objective": "Reach reputation 18.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 18
+    }
+   ],
+   "rewards": {
+    "rep": 4
+   },
+   "outro": "In 1947 you go back to Madoura and start making plates, jugs and figures by the hundred. You settle in Vallauris with Françoise, Claude and, in 1949, a daughter. Paris sees less of you."
+  }
+ ]
+}
