@@ -2138,8 +2138,8 @@ func test_street_detail() -> void:
 	check(m.note_near(Vector2i(28, 8), "1925").contains("Guimard"), "a caption beside the Métro")
 	check(m.note_near(Vector2i(14, 5), "1925").contains("On les aura"), "the 1925 hoarding shows the old war-loan poster")
 	check(m.note_near(Vector2i(14, 5), "1887").contains("Chéret"), "and Chéret's posters in 1887")
-	check(m.note_near(Vector2i(45, 6), "1925").contains("CITROËN"), "the Eiffel Tower in lights")
-	check(m.note_near(Vector2i(45, 6), "1872") == "", "no tower in 1872")
+	check(m.note_near(Vector2i(47, 2), "1925").contains("CITROËN"), "the Eiffel Tower in lights")
+	check(m.note_near(Vector2i(47, 2), "1872") == "", "no tower in 1872")
 	check(m.note_near(Vector2i(20, 20), "1925") == "", "no caption in the middle of the river")
 	var Props = load("res://scripts/art/props.gd")
 	for kind in ["wallace_fountain", "kiosk", "vespasienne", "metro_entrance", "poster_wall", "fiacre", "horse_omnibus", "motorcar", "eiffel", "war_memorial", "pavilion", "cart", "crates", "hoarding", "crane", "statue"]:
