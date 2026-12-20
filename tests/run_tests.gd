@@ -2956,4 +2956,14 @@ func test_montmartre_1925_map() -> void:
 	Game.era_id = "1925"
 	w._on_era_changed("1925")
 	check(w.scene.char_at(Vector2i(0, 16)) == "r", "changing era redraws the Butte")
+	var p := Node2D.new()
+	w.player = p
+	Game.era_id = "1887"
+	w._on_era_changed("1887")
+	p.position = Vector2(2 * w.T + 8, 17 * w.T + 8)   # the old gardens, a house in 1925
+	Game.era_id = "1925"
+	w._on_era_changed("1925")
+	check(not w.is_solid_at(p.position), "the player is never left standing inside a new wall")
+	w.player = null
+	p.free()
 	w.queue_free()
