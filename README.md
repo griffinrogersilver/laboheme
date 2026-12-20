@@ -12,6 +12,9 @@ F. Scott Fitzgerald, Pablo Picasso, Salvador Dalí, Simone de Beauvoir or Jean-P
 **your own invented bohemian**. **Jim Morrison** appears as a guest in 1971 and becomes playable
 once you befriend him. The game also has its own non-historical main plot, **The Lost Hours**.
 
+**Coming in v3.2 (on `main`):** take the train from the Seine to **Argenteuil**, Monet's village of
+poppy fields and regattas (1872, 1874), or to **Giverny**, his water-lily garden (1925, 1929).
+
 **New in v3.1:** two more eras — Montparnasse 1929 and Saint-Germain-des-Prés 1947 — and four
 more lives: **Picasso, Dalí, Simone de Beauvoir and Jean-Paul Sartre**. A betting card game at
 the café, **Le Jeu des Bohèmes**, whose face cards are famous Parisian artists who teach you
@@ -28,6 +31,7 @@ the Germans enter Paris, Hemingway goes to Spain, Verlaine fires on Rimbaud in B
 | | |
 |---|---|
 | ![The street by day](docs/screenshots/05_street_1872.png) | ![Effect icons in the café](docs/screenshots/06_cafe_menu.png) |
+| ![Argenteuil at dusk](docs/screenshots/26_argenteuil_evening.png) | ![Giverny's Japanese bridge](docs/screenshots/27_giverny.png) |
 | ![Character select](docs/screenshots/02_characters.png) | ![Story card](docs/screenshots/04_story_card.png) |
 | ![Café menu](docs/screenshots/06_cafe_menu.png) | ![Journal](docs/screenshots/09_journal_stories.png) |
 | ![1925](docs/screenshots/10_era_1925.png) | ![The clock](docs/screenshots/14_era_clock.png) |
