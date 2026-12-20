@@ -270,6 +270,15 @@ Center on boulevard Raspail, started in 1963, where the Paris folk revival grew;
 music hall on rue de la Gaîté. Her record-label choice is invented, though many French folk
 singers of the time faced one like it.
 
+### Montmartre in 1925 (day 170)
+
+The Butte has its own layout in 1925. *Fact:* avenue Junot was cut through the old maquis
+around 1910–12 and lined with villas and studios; Valadon, Utrillo and Utter lived at 12 rue
+Cortot until 1926; the Sacré-Cœur, delayed by the war, was consecrated in 1919. *Interpretation:*
+the houses are generic, the map keeps the same places as the 1880s one so the game's people and
+actions still find them, and the vineyard on rue des Saules is left out because it was replanted
+only in 1933.
+
 ## 4. Choices that let you depart from history
 
 When a story offers a choice, the game tells you what the real person did. Whatever you

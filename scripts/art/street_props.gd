@@ -23,6 +23,7 @@ const SIZES := {
 	"crane": Vector2i(3, 6),
 	"statue": Vector2i(1, 2),
 	"pantheon": Vector2i(6, 6),
+	"sacre_coeur": Vector2i(6, 6),
 	"house_number": Vector2i(1, 1),
 }
 
@@ -56,6 +57,7 @@ static func paint(kind: String, img: Image, rng: RandomNumberGenerator, variant:
 		"crane": _crane(img)
 		"statue": _statue(img)
 		"pantheon": _pantheon(img)
+		"sacre_coeur": _sacre_coeur(img)
 		"house_number": _house_number(img)
 
 
@@ -439,6 +441,36 @@ static func _pantheon(img: Image) -> void:
 		_rect(img, x, 62, 3, 26, sh.lightened(0.1))  # portico columns
 	_rect(img, 44, 74, 8, 14, Color(0.2, 0.18, 0.16))   # the door
 	_rect(img, 4, 88, 88, 8, sh)
+
+
+## Day 170: the Sacré-Cœur, finished (consecrated 1919): white travertine, a tall central dome,
+## two small domes on the front, and the square bell tower behind.
+static func _sacre_coeur(img: Image) -> void:
+	var st := Color(0.95, 0.94, 0.90)
+	var sh := st.darkened(0.16)
+	var dark := Color(0.22, 0.2, 0.2)
+	_rect(img, 74, 14, 12, 48, sh)                   # the campanile behind
+	_rect(img, 76, 6, 8, 8, st)
+	_rect(img, 79, 2, 2, 4, sh)
+	_rect(img, 46, 0, 4, 6, sh)                      # lantern on the great dome
+	_rect(img, 44, 6, 8, 4, st)
+	for y in range(10, 36):                          # the great dome, egg-shaped
+		var half := int(sqrt(maxf(0.0, 1.0 - pow((35 - y) / 26.0, 2))) * 18)
+		_rect(img, 48 - half, y, half * 2, 1, st if y % 5 else sh)
+	_rect(img, 28, 36, 40, 14, st)                   # the drum
+	for x in range(30, 66, 5):
+		_rect(img, x, 38, 2, 9, dark)                 # its windows
+	for cx in [18, 78]:                              # the two small front domes
+		_rect(img, cx - 1, 30, 2, 4, sh)
+		for y in range(34, 48):
+			var hw := int(sqrt(maxf(0.0, 1.0 - pow((47 - y) / 14.0, 2))) * 9)
+			_rect(img, cx - hw, y, hw * 2, 1, st)
+	_rect(img, 6, 48, 84, 34, st)                    # the body
+	_rect(img, 6, 48, 84, 2, sh)
+	for k in 3:                                      # the three arches of the porch
+		_rect(img, 22 + k * 20, 60, 12, 22, sh)
+		_rect(img, 24 + k * 20, 64, 8, 18, dark)
+	_rect(img, 0, 82, 96, 14, sh)                    # the steps
 
 
 ## A blue enamel house number plate by a door.

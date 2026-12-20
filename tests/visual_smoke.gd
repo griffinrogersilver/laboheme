@@ -163,6 +163,12 @@ func _ready() -> void:
 	Events.scene_changed.emit("montmartre", "galette")
 	Events.time_changed.emit()
 	await _shot("28_montmartre")
+	# day 170: the same Butte in 1925: avenue Junot, rue Cortot, the basilica finished
+	Game.era_id = "1925"
+	Events.scene_changed.emit("montmartre", "maquis")
+	main.world._on_era_changed("1925")
+	Events.time_changed.emit()
+	await _shot("28b_montmartre_1925")
 	# and Auvers in 1874
 	Game.era_id = "1874"
 	Game.minute = 10 * 60

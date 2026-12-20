@@ -457,10 +457,23 @@ if _ff.returncode != 0:
 
 # Day 89: scenes — rectangular maps, every character explained, doors lead to real places.
 _manifest = load("manifest.json") or {}
+_scene_variants = []
 for sid in _manifest.get("scenes", []):
-    sc = load(f"scenes/{sid}.json") or {}
+    _base = load(f"scenes/{sid}.json") or {}
+    _scene_variants.append((sid, _base, f"scene {sid}"))
+    # day 170: an era's own layout is checked like a scene of its own
+    for _e, _ov in _base.get("maps_by_era", {}).items():
+        if _e not in eras:
+            errors.append(f"scene {sid}: map for unknown era {_e}")
+        _v = dict(_base); _v.update(_ov); _v.pop("maps_by_era", None)
+        if len(_v.get("map", [])) != len(_base.get("map", [])) or len(_v["map"][0]) != len(_base["map"][0]):
+            errors.append(f"scene {sid}: the {_e} map must be the same size as the usual one")
+        for _ch in _base.get("slots", {}):
+            if _ch not in "".join(_v.get("map", [])):
+                errors.append(f"scene {sid}: the {_e} map lost the door {_ch!r}")
+        _scene_variants.append((sid, _v, f"scene {sid} ({_e})"))
+for sid, sc, where in _scene_variants:
     rows = sc.get("map", [])
-    where = f"scene {sid}"
     if not rows:
         errors.append(f"{where}: empty map")
         continue
