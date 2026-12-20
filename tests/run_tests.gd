@@ -101,6 +101,7 @@ func _ready() -> void:
 	test_auvers()
 	test_valadon_baker()
 	test_lautrec()
+	test_satie()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2111,4 +2112,16 @@ func test_lautrec() -> void:
 	var ids: Array = H.due().map(func(c): return c["id"])
 	check(ids.has("lt_1889") and ids.has("lt_1891"), "the Moulin Rouge and La Goulue follow his story")
 	Game.scene_id = "seine"
+	Game.ui_lock = 0
+
+
+## Erik Satie (1887).
+func test_satie() -> void:
+	Game.new_game("satie", {})
+	Game.ui_lock = 0
+	check(Game.era_id == "1887" and Game.career_id == "bard", "Satie starts as a pianist in 1887")
+	var H = load("res://scripts/systems/history.gd")
+	Game.plot_state["satie"]["done"] = true
+	var ids: Array = H.due().map(func(c): return c["id"])
+	check(ids.has("es_1917") and ids.has("es_1925"), "Parade and Arcueil follow his story")
 	Game.ui_lock = 0

@@ -1,0 +1,65 @@
+{
+ "id": "satie",
+ "cards": [
+  {
+   "id": "es_1890",
+   "date": "1890",
+   "year": 1890,
+   "title": "Rue Cortot",
+   "text": "You move up the hill to a tiny room at 6 rue Cortot, so high that you claim to see all the way to the Belgian border.",
+   "after": {
+    "plot_done": "satie"
+   }
+  },
+  {
+   "id": "es_1891",
+   "date": "1891",
+   "year": 1891,
+   "title": "The Auberge du Clou",
+   "text": "As pianist at the Auberge du Clou you meet Claude Debussy; you'll be friends, and rivals, for twenty-five years. For a while you write music for Joséphin Péladan's Rosicrucian order.",
+   "after": {
+    "plot_done": "satie"
+   }
+  },
+  {
+   "id": "es_1893",
+   "date": "1893",
+   "year": 1893,
+   "title": "Suzanne",
+   "text": "A few months of love with Suzanne Valadon, your neighbour on rue Cortot — the only love affair anyone knows of in your life. When she leaves, you are heartbroken.",
+   "after": {
+    "plot_done": "satie"
+   }
+  },
+  {
+   "id": "es_1898",
+   "date": "1898",
+   "year": 1898,
+   "title": "Arcueil",
+   "text": "You move to a single room in Arcueil, outside Paris, and walk to Montmartre and back to play, every day, for years. Debussy orchestrates two of your Gymnopédies.",
+   "after": {
+    "plot_done": "satie"
+   }
+  },
+  {
+   "id": "es_1917",
+   "date": "18 May 1917",
+   "year": 1917,
+   "title": "Parade",
+   "text": "At the Théâtre du Châtelet, Diaghilev's Ballets Russes give Parade: your music, Cocteau's story, Picasso's curtain and costumes. The audience riots; Paris finally knows your name.",
+   "after": {
+    "plot_done": "satie"
+   }
+  },
+  {
+   "id": "es_1925",
+   "date": "1 July 1925",
+   "year": 1925,
+   "title": "Arcueil, after",
+   "text": "You die in Paris, aged 59. When friends open your room at Arcueil, where no one has been allowed in for twenty-seven years, they find two pianos, one on top of the other, and dozens of umbrellas.",
+   "after": {
+    "plot_done": "satie"
+   }
+  }
+ ]
+}

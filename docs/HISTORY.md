@@ -228,6 +228,15 @@ Groux in Van Gogh's defence; the clinic at Neuilly in 1899; his death at Malrom�
 1901 (looked up 19 December 2026: EBSCO; Encyclopaedia Britannica; Museo Thyssen). The Moulin
 Rouge opening (6 October 1889) and the Albi museum (1922) are standard facts.
 
+## Erik Satie (day 121)
+
+1887: leaving his father's house for the foot of Montmartre and the cabaret pianist's life;
+calling himself a "gymnopédiste"; the Sarabandes (1887) and Gymnopédies (1888); the bohemian
+costume; Henri Rivière's shadow theatre at the Chat Noir. Then 6 rue Cortot (1890), the
+Auberge du Clou and Debussy, Valadon (1893), Arcueil (1898), *Parade* (1917), his death on
+1 July 1925 (looked up 19 December 2026: EBSCO; Larousse; Clef Notes, Illinois Public Media).
+When he started at the Chat Noir (late 1887 or 1888) differs between sources; the game doesn't say.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:

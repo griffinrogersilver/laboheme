@@ -25,7 +25,8 @@
     "dali",
     "valadon",
     "baker",
-    "lautrec"
+    "lautrec",
+    "satie"
   ],
   "scenes": [
     "seine",
@@ -50,6 +51,7 @@
     "valadon",
     "baker",
     "lautrec",
+    "satie",
     "world"
   ]
 }

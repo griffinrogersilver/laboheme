@@ -1,0 +1,196 @@
+{
+ "id": "satie",
+ "title": "Gymnopédiste",
+ "character": "satie",
+ "ending_title": "Gymnopédies",
+ "summary": "1887: a young pianist leaves his father's house for the cabarets of Montmartre and starts writing music unlike anyone else's.",
+ "steps": [
+  {
+   "id": "cabaret",
+   "title": "The cabarets",
+   "intro": "You've left your father's house for a room at the foot of Montmartre. The cabarets here need someone at the piano every night.",
+   "objective": "Play the piano at the cabaret twice.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "es_play",
+     "delta": 2,
+     "label": "Nights at the piano"
+    }
+   ],
+   "rewards": {
+    "money": 8
+   },
+   "outro": "The pay is poor and the customers loud, but you're a musician now.",
+   "actions": [
+    {
+     "id": "es_play",
+     "label": "Play the piano at the cabaret",
+     "location": "cabaret",
+     "minutes": 180,
+     "needs": {
+      "energy": -10,
+      "social": 6
+     },
+     "xp": {
+      "music": 8
+     },
+     "career_xp": 10,
+     "counter": "es_play",
+     "earn": {
+      "base": 4,
+      "per_level": 0.5,
+      "skill": "music"
+     },
+     "earn_label": "for the night's playing"
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "title": "A title",
+   "intro": "When people ask what you do, \"pianist\" sounds too ordinary.",
+   "objective": "Decide how to introduce yourself.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:satie:title",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "choices": [
+    {
+     "id": "gymno",
+     "label": "\"Erik Satie — gymnopédiste\"",
+     "text": "Nobody knows what it means. That's the point. (Historically, Satie introduced himself this way, just before writing the Gymnopédies.)",
+     "rewards": {
+      "rep": 3,
+      "needs": {
+       "inspiration": 15
+      }
+     }
+    },
+    {
+     "id": "plain",
+     "label": "\"Pianist\"",
+     "text": "A plain answer for a plain job. (Historically, he chose \"gymnopédiste\".)",
+     "rewards": {
+      "xp": {
+       "music": 10
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sarabandes",
+   "title": "Sarabandes",
+   "intro": "Slow chords that don't resolve the way the Conservatoire taught. You write them anyway.",
+   "objective": "Compose at home three times.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "es_compose",
+     "delta": 3,
+     "label": "Composing sessions"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "music": 20
+    }
+   },
+   "outro": "Your three Sarabandes are finished this year. Nobody has heard harmony quite like it.",
+   "actions": [
+    {
+     "id": "es_compose",
+     "label": "Compose at the piano",
+     "location": "home",
+     "minutes": 150,
+     "needs": {
+      "energy": -6,
+      "inspiration": -10
+     },
+     "xp": {
+      "music": 14
+     },
+     "career_xp": 10,
+     "counter": "es_compose"
+    }
+   ]
+  },
+  {
+   "id": "costume",
+   "title": "The costume",
+   "intro": "A bohemian should look like one: long hair, a frock coat, a top hat.",
+   "objective": "Buy the costume at the market.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "es_coat",
+     "delta": 1,
+     "label": "A frock coat and a top hat"
+    }
+   ],
+   "rewards": {
+    "rep": 2
+   },
+   "outro": "You look the part now. You'll change costumes several times in your life, always all at once.",
+   "actions": [
+    {
+     "id": "es_coat",
+     "label": "Buy a second-hand frock coat and a top hat",
+     "location": "market",
+     "minutes": 30,
+     "needs": {
+      "inspiration": 6
+     },
+     "xp": {
+      "charm": 2
+     },
+     "career_xp": 10,
+     "counter": "es_coat",
+     "cost": 6
+    }
+   ]
+  },
+  {
+   "id": "shadows",
+   "title": "The shadow theatre",
+   "intro": "At the Chat Noir, Henri Rivière's shadow plays fill a screen above the stage, with a piano accompanying in the dark.",
+   "objective": "Watch the show at the cabaret.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:watch_show",
+     "delta": 1,
+     "label": "Watch the show"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "Music that stays behind the picture, not in front of it. You remember that."
+  },
+  {
+   "id": "gymnopedies",
+   "title": "Gymnopédies",
+   "intro": "Three slow dances, so plain they seem to float. You've been circling them for months.",
+   "objective": "Reach music level 5.",
+   "conditions": [
+    {
+     "type": "skill",
+     "skill": "music",
+     "level": 5
+    }
+   ],
+   "rewards": {
+    "rep": 5
+   },
+   "outro": "The three Gymnopédies are finished in 1888. Few people notice — for twenty years."
+  }
+ ]
+}
