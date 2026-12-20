@@ -751,3 +751,15 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
   listed in the players' guide (recorded in CLAUDE.md).
 
 **Verified:** 4342/4342 tests in Godot 4.8 on the target machine; smoke test clean (37 screens); CI green.
+## Checkpoint 34 — Day 136 (Colette, The Iron Tower, After the Fire)
+
+**Built**
+- Day 133: Colette playable in 1925.
+- Day 134: The Iron Tower, an 1887 guest story with a riveter from the Eiffel Tower site.
+- Day 135: After the Fire, an 1872 guest story a year after the Commune; guest stories set in one
+  era show on the HUD only in that era until started.
+
+**Decisions**
+- Every era from 1872 to 1971, bar 1874 and 1929, now has a guest story with an invented guide.
+
+**Verified:** 4461/4461 tests in Godot 4.8 on the target machine; smoke test clean; CI green.
