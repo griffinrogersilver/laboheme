@@ -1,0 +1,188 @@
+{
+ "id": "the_hanging",
+ "title": "The Hanging",
+ "character": "any",
+ "exclude_characters": [
+  "monet"
+ ],
+ "era": "1874",
+ "ending_title": "Impressionists",
+ "summary": "Guest story, 1874: a framer's apprentice is helping a group of rejected painters hang their own exhibition. Lend a hand.",
+ "steps": [
+  {
+   "id": "frames",
+   "title": "A cartload of frames",
+   "intro": "Outside the gallery a young man is struggling with a handcart piled with empty frames, all addressed to 35 boulevard des Capucines.",
+   "objective": "In 1874 Paris, find the framer's apprentice by the gallery and talk to him.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:jules_frame",
+     "delta": 1,
+     "label": "Talk to the apprentice"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 8
+    }
+   },
+   "outro": "His name is Jules. His master framed half the pictures for a show the painters are putting on themselves, outside the Salon.",
+   "dialogue": {
+    "jules_frame": "Thirty painters, no jury, and every one of them wants his picture at eye level. Help me with these and I'll get you in for nothing."
+   }
+  },
+  {
+   "id": "hang",
+   "title": "Hanging the show",
+   "intro": "Nadar the photographer has lent his old studio, upstairs on the boulevard des Capucines.",
+   "objective": "Help hang the pictures at Nadar's old studio.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:th_hang",
+     "delta": 1,
+     "label": "Hang the show"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 6
+    },
+    "needs": {
+     "inspiration": 12
+    }
+   },
+   "outro": "The exhibition opens on 15 April. People come, look, and laugh, and some of them come back to look again.",
+   "actions": [
+    {
+     "id": "th_hang",
+     "label": "Help hang the exhibition at Nadar's old studio",
+     "location": "gallery",
+     "minutes": 180,
+     "once": true,
+     "requires": {
+      "eras": [
+       "1874"
+      ]
+     },
+     "needs": {
+      "energy": -10,
+      "inspiration": 8
+     },
+     "story": {
+      "title": "35 boulevard des Capucines",
+      "body": "Red walls, daylight from the big windows, pictures two and three deep. A small painting of a harbour at sunrise, hardly more than a sketch, goes up near the door. Its title is Impression."
+     }
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "title": "The review",
+   "intro": "Jules arrives at the café waving a copy of Le Charivari.",
+   "objective": "Read the review in Le Charivari at the café.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:th_review",
+     "delta": 1,
+     "label": "Read the review"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 8
+    }
+   },
+   "outro": "The joke sticks. Within a few years the painters are calling themselves Impressionists, too.",
+   "actions": [
+    {
+     "id": "th_review",
+     "label": "Read Louis Leroy's review aloud with Jules",
+     "location": "cafe",
+     "minutes": 40,
+     "once": true,
+     "requires": {
+      "eras": [
+       "1874"
+      ]
+     },
+     "needs": {
+      "social": 8
+     },
+     "story": {
+      "title": "Le Charivari, 25 April 1874",
+      "body": "The critic Louis Leroy has written a mocking dialogue about the show and named it after Monet's sunrise: \"the exhibition of the impressionists\". Jules thinks it's the funniest thing he's ever read. The painters, mostly, don't."
+     },
+     "cost": 1
+    }
+   ]
+  },
+  {
+   "id": "argenteuil",
+   "title": "A summer on the river",
+   "intro": "\"One of the painters lives at Argenteuil,\" says Jules. \"He owes my master for the frames. Come with me to collect.\"",
+   "objective": "Take the train to Argenteuil with Jules.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:argenteuil",
+     "delta": 1,
+     "label": "A day at Argenteuil"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 12
+    }
+   },
+   "outro": "You don't collect the money. You stay to watch two painters work side by side on the river bank instead."
+  },
+  {
+   "id": "auvers",
+   "title": "The one they laughed at most",
+   "intro": "The pictures the crowds jeered at loudest were by a painter from Aix who lives out at Auvers.",
+   "objective": "Go to Auvers-sur-Oise and meet him.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:cezanne",
+     "delta": 1,
+     "label": "Meet the painter from Aix"
+    }
+   ],
+   "rewards": {
+    "rep": 1
+   },
+   "outro": "He shows you a cottage he painted, thick as plaster. \"They laughed,\" he says. \"Let them.\""
+  },
+  {
+   "id": "frame",
+   "title": "A frame of your own",
+   "intro": "Jules has a frame left over, and he says it's yours if you've something to put in it.",
+   "objective": "Make something of your own, then bring it to Jules.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "create_any",
+     "delta": 1,
+     "label": "Create a work"
+    },
+    {
+     "type": "counter",
+     "key": "talk:jules_frame",
+     "delta": 1,
+     "label": "Bring it to Jules"
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "He frames it for nothing. \"For when they're all famous,\" he says, \"and you can say you were there.\"",
+   "dialogue": {
+    "jules_frame": "Gilt or plain? Plain. The good ones never need gilt."
+   }
+  }
+ ]
+}
