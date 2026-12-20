@@ -50,6 +50,7 @@ to GitHub from the build session.
 | `bohemian-paris-day-116.bundle` | checkpoint (day 116: v3.2: Montmartre and Auvers-sur-Oise) |
 | `bohemian-paris-day-120.bundle` | checkpoint (day 120: v3.2 lives: Valadon, Josephine Baker, Toulouse-Lautrec) |
 | `bohemian-paris-day-124.bundle` | checkpoint (day 124: street detail; Montparnasse, Les Halles, the Latin Quarter) |
+| `bohemian-paris-day-128.bundle` | checkpoint (day 128: the Latin Quarter, village detail, Left Bank, night lights) |
 | `bohemian-paris-latest.bundle` | everything, including the GitHub upload and the 5-day progress reports |
 
 Restore:
