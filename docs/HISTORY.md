@@ -288,6 +288,17 @@ the basilica voted in 1873 and begun in 1875, Le Chat Noir opened in 1881 per pa
 common knowledge checked against those sources. Giverny's memorial stands for the near-universal
 village memorials of the 1920s, not a surveyed copy of Giverny's own.
 
+## Paul Cézanne (day 130)
+
+Looked up 19 December 2026: his son Paul born 4 January 1872; Pontoise from autumn 1872 and
+Auvers from September 1872 with Hortense and the baby, painting beside Pissarro; Dr Gachet let
+him work in his studio and was his first buyer; *The Hanged Man's House* (1873) shown at the
+first independent exhibition, April 1874, and his first painting sold to a collector; sixteen
+paintings in 1877; his father found out about his family in 1878; Vollard's show, November
+1895 (World History Encyclopedia; Art Institute of Chicago; Crystal Bridges; Wikipedia).
+His death in October 1906 after a storm caught him painting is common knowledge.
+Left out where sources disagree: the year he married Hortense (1882 or 1886).
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:
