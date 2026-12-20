@@ -1,0 +1,498 @@
+{
+ "id": "latin_quarter",
+ "name": "The Latin Quarter",
+ "note": "The place de la Contrescarpe on the Montagne Sainte-Geneviève, with rue du Cardinal-Lemoine, rue Descartes and rue Mouffetard.",
+ "map": [
+  "rrrrrrrrr.rrrrrrrr.rrrrrrrrr.rrrrrrrrr..cccccc..",
+  "rrrrrrrrr.rrrrrrrr.rrrrrrrrr.rrrrrrrrr..cccccc..",
+  "#########.########.#########.#########..cccccc..",
+  "#########.########.#########.#########..cccccc..",
+  "#########.########.#########.#########..cccccc..",
+  "#########.####B###.####C####.####D####..cccPcc..",
+  ".....L...........L............L...........L.....",
+  "................................................",
+  "..............TggggggggggggggggggT..............",
+  "..............gggggggggggggggggggg..............",
+  "..............ggggbggggggggggbgggg..............",
+  "..............gggggggggggggggggggg..............",
+  "..............TggggggggggggggggggT..............",
+  "................................................",
+  "................................................",
+  "rrrrrrrr.rrrrrrrr.rrrrrrrr.rrrrrrrr.rrrrrrrrrrrr",
+  "rrrrrrrr.rrrrrrrr.rrrrrrrr.rrrrrrrr.rrrrrrrrrrrr",
+  "########.########.########.########.############",
+  "########.########.########.########.############",
+  "########.########.########.########.############",
+  "........L.................L........L............",
+  ".Q......................U.......................",
+  "................................................",
+  "................................................"
+ ],
+ "legend": {
+  ".": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "c": {
+   "tile": "street",
+   "vary": "street3",
+   "solid": true
+  },
+  "T": {
+   "tile": "tree",
+   "solid": true
+  },
+  "L": {
+   "tile": "lamp"
+  },
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  "b": {
+   "tile": "bench"
+  }
+ },
+ "slots": {
+  "B": "bal_musette",
+  "C": "contrescarpe_cafe",
+  "D": "hotel_descartes",
+  "P": "pantheon",
+  "U": "mouffetard",
+  "Q": "quarter_stop"
+ },
+ "slot_tiles": {
+  "U": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "Q": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "P": {
+   "tile": "street",
+   "vary": "street3"
+  }
+ },
+ "solid_slots": [
+  "B",
+  "C",
+  "D",
+  "P"
+ ],
+ "buildings": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 9,
+   "h": 6,
+   "style": "plaster",
+   "shop": "",
+   "seed": 91
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "w": 8,
+   "h": 6,
+   "style": "plaster",
+   "shop": "bal",
+   "door": 4,
+   "seed": 92,
+   "eras": [
+    "1925",
+    "1929"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "w": 8,
+   "h": 6,
+   "style": "plaster",
+   "shop": "",
+   "seed": 92,
+   "eras": [
+    "1872",
+    "1874",
+    "1887",
+    "1947",
+    "1971"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 0,
+   "w": 9,
+   "h": 6,
+   "style": "cafe",
+   "shop": "cafe",
+   "door": 4,
+   "seed": 93
+  },
+  {
+   "x": 29,
+   "y": 0,
+   "w": 9,
+   "h": 6,
+   "style": "timber",
+   "shop": "hotel",
+   "door": 4,
+   "seed": 94
+  },
+  {
+   "x": 0,
+   "y": 15,
+   "w": 8,
+   "h": 5,
+   "style": "plaster",
+   "shop": "cremerie",
+   "seed": 95
+  },
+  {
+   "x": 9,
+   "y": 15,
+   "w": 8,
+   "h": 5,
+   "style": "timber",
+   "shop": "boucherie",
+   "seed": 96
+  },
+  {
+   "x": 18,
+   "y": 15,
+   "w": 8,
+   "h": 5,
+   "style": "plaster",
+   "shop": "vins",
+   "seed": 97
+  },
+  {
+   "x": 27,
+   "y": 15,
+   "w": 8,
+   "h": 5,
+   "style": "haussmann",
+   "shop": "fleuriste",
+   "seed": 98
+  },
+  {
+   "x": 36,
+   "y": 15,
+   "w": 12,
+   "h": 5,
+   "style": "haussmann",
+   "shop": "librairie",
+   "seed": 99
+  }
+ ],
+ "props": [
+  {
+   "kind": "pantheon",
+   "x": 40,
+   "y": 0,
+   "notes": {
+    "1872": "The great domed building on the hill: church of Sainte-Geneviève or Panthéon, it has changed back and forth with every regime.",
+    "1874": "The church of Sainte-Geneviève — the Panthéon — on top of the hill. Voltaire and Rousseau lie in its crypt.",
+    "1887": "The Panthéon, a temple to great men for good since Victor Hugo was buried here in 1885; two million people followed his coffin.",
+    "1925": "The Panthéon: Voltaire, Rousseau, Hugo and Zola in the crypt. Zola's ashes were brought here in 1908.",
+    "1929": "The Panthéon. Under its dome, Foucault's pendulum once showed the Earth turning, in 1851.",
+    "1947": "The Panthéon, on the hill above the Contrescarpe. The Latin Quarter is full of students again after the war.",
+    "1971": "The Panthéon. Three years ago, in May 1968, the streets below were full of barricades."
+   }
+  },
+  {
+   "kind": "house_number",
+   "x": 14,
+   "y": 4,
+   "eras": [
+    "1925",
+    "1929",
+    "1947",
+    "1971"
+   ],
+   "notes": {
+    "1925": "No. 74. The Hemingways lived on the third floor, above the bal musette, from January 1922 to August 1923.",
+    "1929": "No. 74. Hemingway lived here above the bal musette in 1922–23, 'very poor and very happy', he'll write later.",
+    "1947": "No. 74, where the young Hemingway lived above a dance hall in 1922–23.",
+    "1971": "No. 74, where Hemingway lived in 1922–23. His Paris memoir, A Moveable Feast, came out in 1964."
+   }
+  },
+  {
+   "kind": "house_number",
+   "x": 4,
+   "y": 4,
+   "eras": [
+    "1925",
+    "1929",
+    "1947",
+    "1971"
+   ],
+   "note": "No. 71. At the back of the courtyard, in a friend's flat, James Joyce finished Ulysses in 1921."
+  },
+  {
+   "kind": "house_number",
+   "x": 33,
+   "y": 4,
+   "eras": [
+    "1925",
+    "1929",
+    "1947",
+    "1971"
+   ],
+   "note": "No. 39 rue Descartes. Paul Verlaine died in this hotel in January 1896; in 1922 Hemingway rented a room on its top floor to write in."
+  },
+  {
+   "kind": "house_number",
+   "x": 33,
+   "y": 4,
+   "eras": [
+    "1887"
+   ],
+   "note": "A cheap hotel on rue Descartes. Students and poor poets take rooms by the week."
+  },
+  {
+   "kind": "wallace_fountain",
+   "x": 24,
+   "y": 10,
+   "solid": true,
+   "note": "A Wallace fountain in the middle of the place de la Contrescarpe."
+  },
+  {
+   "kind": "kiosk",
+   "x": 36,
+   "y": 8,
+   "solid": true,
+   "notes": {
+    "1872": "A kiosk: Le Figaro, Le Temps, Le Petit Journal.",
+    "1874": "A kiosk: Le Figaro, Le Temps, Le Petit Journal.",
+    "1887": "A kiosk: Le Figaro, Le Matin, Gil Blas.",
+    "1925": "A kiosk: Le Petit Parisien, L'Intransigeant, and the Paris edition of the Chicago Tribune.",
+    "1929": "A kiosk: Le Petit Parisien, Paris-Soir, L'Intransigeant.",
+    "1947": "A kiosk: Combat, Le Monde, France-Soir, Les Temps modernes.",
+    "1971": "A kiosk: Le Monde, Le Nouvel Observateur, Le Canard enchaîné, Charlie Hebdo."
+   }
+  },
+  {
+   "kind": "market_stall",
+   "x": 4,
+   "y": 22,
+   "solid": true,
+   "note": "A greengrocer's stall on rue Mouffetard, the old market street running down the hill."
+  },
+  {
+   "kind": "market_stall",
+   "x": 12,
+   "y": 22,
+   "solid": true,
+   "note": "A fishmonger's barrow on rue Mouffetard."
+  },
+  {
+   "kind": "market_stall",
+   "x": 30,
+   "y": 22,
+   "solid": true,
+   "note": "Cheeses and eggs on a trestle in rue Mouffetard."
+  },
+  {
+   "kind": "market_stall",
+   "x": 38,
+   "y": 22,
+   "solid": true,
+   "note": "Flowers and herbs on rue Mouffetard."
+  },
+  {
+   "kind": "fiacre",
+   "x": 6,
+   "y": 6,
+   "eras": [
+    "1872",
+    "1874",
+    "1887"
+   ],
+   "solid": true,
+   "note": "A fiacre labouring up the hill from the river."
+  },
+  {
+   "kind": "motorcar",
+   "x": 6,
+   "y": 7,
+   "eras": [
+    "1925",
+    "1929"
+   ],
+   "solid": true,
+   "note": "A taxi waiting at the top of rue du Cardinal-Lemoine."
+  },
+  {
+   "kind": "motorcar",
+   "x": 6,
+   "y": 7,
+   "variant": 1,
+   "eras": [
+    "1947"
+   ],
+   "solid": true,
+   "note": "A black Traction Avant parked by the kerb."
+  },
+  {
+   "kind": "motorcar",
+   "x": 6,
+   "y": 7,
+   "variant": 2,
+   "eras": [
+    "1971"
+   ],
+   "solid": true,
+   "note": "A battered 2CV covered in student stickers."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 24,
+   "y": 15,
+   "eras": [
+    "1872",
+    "1874"
+   ],
+   "note": "Bills for lodgings, lessons and lectures: this is the students' quarter."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 24,
+   "y": 15,
+   "variant": 1,
+   "eras": [
+    "1887"
+   ],
+   "note": "Chéret's bright posters for the music halls, and notices for lectures at the Sorbonne."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 24,
+   "y": 15,
+   "variant": 2,
+   "eras": [
+    "1925"
+   ],
+   "note": "Posters for the 1925 Exposition des Arts Décoratifs, over a torn war-loan poster from 1916: 'On les aura!'"
+  },
+  {
+   "kind": "poster_wall",
+   "x": 24,
+   "y": 15,
+   "variant": 3,
+   "eras": [
+    "1929"
+   ],
+   "note": "Posters for trains, liners and the first talking pictures."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 24,
+   "y": 15,
+   "variant": 4,
+   "eras": [
+    "1947"
+   ],
+   "note": "Torn posters from the Liberation, and lecture bills from the Sorbonne."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 24,
+   "y": 15,
+   "variant": 5,
+   "eras": [
+    "1971"
+   ],
+   "note": "Leftover posters from May 1968. Since then rue des Écoles, rue Saint-Jacques and the boulevard Saint-Michel have been covered in asphalt."
+  }
+ ],
+ "garlands": [
+  {
+   "from": [
+    19.5,
+    6.1
+   ],
+   "to": [
+    27.5,
+    6.1
+   ],
+   "sag": 0.35
+  }
+ ],
+ "exits": {
+  "west": [
+   0,
+   7
+  ],
+  "east": [
+   47,
+   13
+  ],
+  "south": [
+   23,
+   23
+  ]
+ },
+ "residents": [
+  {
+   "npc": "madame_rose",
+   "at": "mouffetard",
+   "eras": [
+    "1872",
+    "1874",
+    "1887",
+    "1925",
+    "1929",
+    "1947",
+    "1971"
+   ],
+   "home": "quarter_stop"
+  },
+  {
+   "npc": "dede",
+   "at": "bal_musette",
+   "eras": [
+    "1925",
+    "1929"
+   ],
+   "home": "bal_musette"
+  },
+  {
+   "npc": "marc_etudiant",
+   "at": "contrescarpe_cafe",
+   "eras": [
+    "1971"
+   ],
+   "home": "quarter_stop"
+  }
+ ],
+ "reach": {
+  "label": "Cross the river to the Latin Quarter",
+  "from": "bridge",
+  "return_at": "quarter_stop",
+  "back_label": "Walk back down to the river",
+  "eras": [
+   "1872",
+   "1874",
+   "1887",
+   "1925",
+   "1929",
+   "1947",
+   "1971"
+  ],
+  "fare": 0,
+  "minutes": 30,
+  "hint": "Up the Montagne Sainte-Geneviève: the place de la Contrescarpe, rue Mouffetard's market and the Panthéon."
+ }
+}
