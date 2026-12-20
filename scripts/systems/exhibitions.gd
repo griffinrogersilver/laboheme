@@ -120,6 +120,7 @@ static func enter(id: String) -> String:
 	Game.works.remove_at(idx)
 	Game.exhibitions[id] = {"work": w, "judge_day": next_judge_day(e), "era": Game.era_id}
 	Game.bump("exhibit_enter")
+	Game.bump("submit:" + id)   # v3.1: plots can ask for a submission to one show
 	Game.log_event("Submitted “%s” to %s." % [w["title"], e["name"]])
 	return "You hand over “%s” (quality %d). The jury sits on day %d." % [w["title"], int(w["quality"]), next_judge_day(e)]
 

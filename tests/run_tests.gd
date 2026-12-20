@@ -90,6 +90,8 @@ func _ready() -> void:
 	test_scene_data()
 	test_history()
 	test_homes()
+	test_era_1947()
+	test_picasso()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -112,7 +114,7 @@ func check(cond: bool, label: String) -> void:
 
 func test_data_loaded() -> void:
 	check(Data.load_errors.is_empty(), "data loads without errors " + str(Data.load_errors))
-	check(Data.eras.size() == 5, "five eras")
+	check(Data.eras.size() == 6, "six eras")
 	check(Data.careers.size() == 6, "six careers")
 	check(Data.plots.size() >= 10, "ten plots")
 	check(Data.npcs_in_era("1925").size() > 5, "1925 has NPCs")
@@ -687,11 +689,12 @@ func test_memoirs() -> void:
 	Game.bump("visit_era:1874")
 	Game.bump("visit_era:1887")
 	Game.bump("visit_era:1925")
+	Game.bump("visit_era:1947")
 	Game.check_progress()
 	check(not Game.memoirs.has("all_eras"), "'all' needs every part (no 1971 yet)")
 	Game.bump("visit_era:1971")
 	Game.check_progress()
-	check(Game.memoirs.has("all_eras"), "visiting all five eras is remembered")
+	check(Game.memoirs.has("all_eras"), "visiting every era is remembered")
 	check(Memoirs.journal_text().contains("Paid for my art"), "the journal shows written memoirs")
 	var d := SaveLoad.to_dict()
 	Game.reset_state()
@@ -1765,4 +1768,40 @@ func test_homes() -> void:
 		if Data.npcs[id].has("home"):
 			count += 1
 	check(count == Data.npcs.size(), "every NPC has a home")
+	Game.ui_lock = 0
+
+
+## v3.1: Saint-Germain 1947, Beauvoir and Sartre.
+func test_era_1947() -> void:
+	check(Data.eras.has("1947") and Data.era_order.find("1947") == Data.era_order.find("1971") - 1, "1947 sits between 1925 and 1971")
+	check(Data.location_name("cafe", "1947") == "Café de Flore", "the café in 1947 is the Flore")
+	check(Data.npcs_in_era("1947").size() >= 8, "Saint-Germain has its people (%d)" % Data.npcs_in_era("1947").size())
+	for id in ["beauvoir", "sartre"]:
+		Game.new_game(id, {})
+		Game.ui_lock = 0
+		check(Game.running and Game.era_id == "1947" and Game.career_id == "writer", "%s starts as a writer in 1947" % id)
+		check(Game.plot_state.has(id), "%s has their own story" % id)
+	Game.new_game("beauvoir", {})
+	Game.ui_lock = 0
+	check(Data.location_name("home", "1947").contains("Louisiane"), "Beauvoir lives at the Hôtel La Louisiane")
+	var H = load("res://scripts/systems/history.gd")
+	Game.plot_state["beauvoir"]["done"] = true
+	var ids: Array = H.due().map(func(c): return c["id"])
+	check(ids.has("beau_1949") and ids.has("beau_1971"), "The Second Sex and the 343 follow her story")
+	Game.new_game("sartre", {})
+	Game.ui_lock = 0
+	check(H.card("sar_1964").get("choices", []).size() == 2, "Sartre may refuse the Nobel")
+	Game.ui_lock = 0
+
+
+## v3.1: Picasso in 1925.
+func test_picasso() -> void:
+	Game.new_game("picasso", {})
+	Game.ui_lock = 0
+	check(Game.running and Game.era_id == "1925" and Game.career_id == "painter", "Picasso starts as a painter in 1925")
+	check(Data.location_name("home", "1925") == "23 rue La Boétie", "Picasso lives at 23 rue La Boétie")
+	var H = load("res://scripts/systems/history.gd")
+	Game.plot_state["picasso"]["done"] = true
+	var ids: Array = H.due().map(func(c): return c["id"])
+	check(ids.has("pic_1937") and ids.has("pic_1940"), "Guernica and the Occupation follow his story")
 	Game.ui_lock = 0

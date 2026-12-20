@@ -35,6 +35,17 @@
    }
   },
   {
+   "id": "w_1947",
+   "date": "January 1947",
+   "year": 1947,
+   "title": "The coldest winter",
+   "text": "Paris freezes: coal is short, bread is rationed, and the Seine carries ice. Two and a half years after the Liberation, the city is free and poor.",
+   "after": {
+    "era": "1947",
+    "day": 2
+   }
+  },
+  {
    "id": "w_1971",
    "date": "1971",
    "year": 1971,

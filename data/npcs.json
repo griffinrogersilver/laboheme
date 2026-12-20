@@ -824,7 +824,8 @@
    "address": "23 rue La Boétie",
    "area": "Eighth arrondissement",
    "exit": "west"
-  }
+  },
+  "character": "picasso"
  },
  {
   "id": "jacques",
@@ -1108,6 +1109,256 @@
    "address": "Her aunt's flat, rue de Rivoli",
    "area": "Rivoli",
    "exit": "east"
+  }
+ },
+ {
+  "id": "sartre",
+  "name": "Jean-Paul Sartre",
+  "role": "Philosopher and novelist",
+  "eras": [
+   "1947"
+  ],
+  "haunt": "cafe",
+  "historical": true,
+  "character": "sartre",
+  "rival": true,
+  "look": {
+   "skin": "#e8c8a8",
+   "hair": "#5a4a3a",
+   "coat": "#3a3a40"
+  },
+  "lines": [
+   "Upstairs at the Flore it's warm, and nobody bothers you until noon.",
+   "We are condemned to choose. Even not choosing is a choice.",
+   "I write ten pages a day. Most of them are wrong, which is useful.",
+   "Have you read the new number of Les Temps modernes? Tell me where it's weak."
+  ],
+  "schedule": "writer",
+  "home": {
+   "address": "42 rue Bonaparte, with his mother",
+   "area": "Saint-Germain",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "beauvoir",
+  "name": "Simone de Beauvoir",
+  "role": "Novelist and philosopher",
+  "eras": [
+   "1947"
+  ],
+  "haunt": "cafe",
+  "historical": true,
+  "character": "beauvoir",
+  "rival": true,
+  "look": {
+   "skin": "#f0d0b8",
+   "hair": "#3a2a20",
+   "coat": "#4a3a5a",
+   "dress": true
+  },
+  "lines": [
+   "I work at the Flore in the morning and again after lunch. It's warmer than my hotel.",
+   "Everyone wants to know about existentialism. Few want to read the books.",
+   "I'm thinking about what it has meant to me to be a woman. It's a bigger question than I thought.",
+   "Freedom is not a gift. It's a task."
+  ],
+  "schedule": "writer",
+  "home": {
+   "address": "Hôtel La Louisiane, 60 rue de Seine",
+   "area": "Saint-Germain",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "camus",
+  "name": "Albert Camus",
+  "role": "Novelist; The Plague (1947)",
+  "eras": [
+   "1947"
+  ],
+  "haunt": "salon",
+  "historical": true,
+  "rival": true,
+  "look": {
+   "skin": "#d8b090",
+   "hair": "#2a1a12",
+   "coat": "#5a5040"
+  },
+  "lines": [
+   "The Plague is out this summer. People read it as a book about the Occupation. They're not wrong.",
+   "Combat was written in secret. Now it has to be written in daylight, which is harder.",
+   "Football taught me most of what I know about ethics.",
+   "Sartre and I agree on almost everything. For now."
+  ],
+  "schedule": "writer",
+  "home": {
+   "address": "A flat on rue Séguier",
+   "area": "Saint-Germain",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "greco",
+  "name": "Juliette Gréco",
+  "role": "The muse of Le Tabou",
+  "eras": [
+   "1947"
+  ],
+  "haunt": "cabaret",
+  "historical": true,
+  "look": {
+   "skin": "#f0d8c0",
+   "hair": "#101010",
+   "coat": "#101014",
+   "dress": true
+  },
+  "lines": [
+   "Down the stairs, then left. Mind the trumpet.",
+   "I wear black because it's what I have. Now everyone wears it.",
+   "They tell me I should sing. Maybe one day.",
+   "Le Tabou opened in April. By summer the whole of Paris wanted to get in."
+  ],
+  "schedule": "night_owl",
+  "home": {
+   "address": "A hotel room in Saint-Germain",
+   "area": "Saint-Germain",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "vian",
+  "name": "Boris Vian",
+  "role": "Trumpeter, novelist, engineer",
+  "eras": [
+   "1947"
+  ],
+  "haunt": "cabaret",
+  "historical": true,
+  "look": {
+   "skin": "#f0d0b8",
+   "hair": "#7a5a3a",
+   "coat": "#2a3a5a"
+  },
+  "lines": [
+   "My doctor says the trumpet is bad for my heart. My heart says otherwise.",
+   "I engineer by day, play by night and write when the two leave me alone.",
+   "Bebop is the only music fast enough for this century.",
+   "Have you met my friend the Major? He's never been a major."
+  ],
+  "schedule": "night_owl",
+  "home": {
+   "address": "98 rue du Faubourg-Poissonnière",
+   "area": "Faubourg-Poissonnière",
+   "exit": "north"
+  }
+ },
+ {
+  "id": "giacometti",
+  "name": "Alberto Giacometti",
+  "role": "Sculptor",
+  "eras": [
+   "1947"
+  ],
+  "haunt": "studio",
+  "historical": true,
+  "look": {
+   "skin": "#d8b8a0",
+   "hair": "#6a6a6a",
+   "coat": "#8a8a80"
+  },
+  "lines": [
+   "The figures keep getting thinner. It's the only way they stand up.",
+   "My studio is plaster dust and one bed. It's enough.",
+   "I've been working on the same head for a week. Tomorrow I'll start again.",
+   "Come and sit for me. You won't recognise yourself, and that's the point."
+  ],
+  "schedule": "painter",
+  "home": {
+   "address": "His studio, 46 rue Hippolyte-Maindron",
+   "area": "Plaisance",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "cocteau",
+  "name": "Jean Cocteau",
+  "role": "Poet, film-maker",
+  "eras": [
+   "1947"
+  ],
+  "haunt": "gallery",
+  "historical": true,
+  "look": {
+   "skin": "#f0d8c0",
+   "hair": "#4a4a4a",
+   "coat": "#1a1a2a"
+  },
+  "lines": [
+   "Beauty and the Beast is out; now I'm told I must be serious.",
+   "Astonish me, said Diaghilev. I'm still trying.",
+   "I draw on tablecloths. Restaurant owners have started keeping them.",
+   "Paris always forgives itself first."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "36 rue de Montpensier, Palais-Royal",
+   "area": "Palais-Royal",
+   "exit": "north"
+  }
+ },
+ {
+  "id": "gaston",
+  "name": "Gaston",
+  "role": "Waiter at the Flore",
+  "eras": [
+   "1947"
+  ],
+  "haunt": "cafe",
+  "historical": false,
+  "look": {
+   "skin": "#e8c8a8",
+   "hair": "#2a2a2a",
+   "coat": "#f0f0f0"
+  },
+  "lines": [
+   "The philosophers sit upstairs. They order one coffee and stay four hours.",
+   "Before the war it was painters. Now it's books. The tips are the same.",
+   "The coal ran out in January. We served coffee in our overcoats."
+  ],
+  "schedule": "worker",
+  "home": {
+   "address": "Rue du Dragon, two floors up",
+   "area": "Saint-Germain",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "lili",
+  "name": "Lili",
+  "role": "Singer in the cellars",
+  "eras": [
+   "1947"
+  ],
+  "haunt": "cabaret",
+  "historical": false,
+  "romance": true,
+  "look": {
+   "skin": "#c89070",
+   "hair": "#1a1010",
+   "coat": "#8a2030",
+   "dress": true
+  },
+  "lines": [
+   "I sing Gershwin at Le Tabou for wine and the door money.",
+   "I came up from Marseille with a suitcase and a voice.",
+   "If you can dance to bebop, you can dance to anything."
+  ],
+  "schedule": "night_owl",
+  "home": {
+   "address": "A maid's room under the roofs of rue Jacob",
+   "area": "Saint-Germain",
+   "exit": "south"
   }
  }
 ]

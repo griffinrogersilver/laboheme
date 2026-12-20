@@ -629,3 +629,20 @@ The street by the Seine (façades, quay, street props, outdoor spots), day and n
 fairy lights, the time hub and stat hub, effect icons, real history for every life, and
 biographical homes. 2398/2398 tests in Godot 4.8 on the target machine; smoke test clean.
 Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history inside the eras.
+
+## Checkpoint 26 — Day 104 (v3.1: Saint-Germain 1947, Beauvoir, Sartre, Picasso)
+
+**Built**
+- Days 102–103: the 1947 era (Saint-Germain-des-Prés) with its people, shows, events, critic,
+  apprentices and music; Simone de Beauvoir and Jean-Paul Sartre as playable lives, with plots
+  and history cards. Exhibitions now count submissions per show (`submit:<id>`), so a plot can
+  ask for one.
+- Day 104: Pablo Picasso playable in 1925 — *The Three Dancers* and Ramon Pichot's death, the
+  Surrealists' first show, Paul Rosenberg next door, Olga — then Guernica, the Occupation, the
+  Dove and Mougins as history cards.
+
+**Decisions**
+- The validator checks that the "every era" memoir names every era, so a new era can't be
+  forgotten there again (it was, briefly, on day 102).
+
+**Verified:** 2670/2670 tests in Godot 4.8 on the target machine; smoke test clean.

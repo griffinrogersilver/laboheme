@@ -1,0 +1,97 @@
+{
+ "id": "picasso",
+ "cards": [
+  {
+   "id": "pic_1932",
+   "date": "June 1932",
+   "year": 1932,
+   "title": "Retrospective",
+   "text": "The Galerie Georges Petit shows more than two hundred of your works. Paris walks through thirty years of your painting in an afternoon.",
+   "after": {
+    "plot_done": "picasso"
+   }
+  },
+  {
+   "id": "pic_1937",
+   "date": "26 April 1937",
+   "year": 1937,
+   "title": "Guernica",
+   "text": "German and Italian bombers of the Condor Legion and the Aviazione Legionaria, flying for Franco, destroy the Basque town of Guernica on market day. The Spanish Republic has asked you for a mural for its pavilion at the Paris Exposition.",
+   "after": {
+    "plot_done": "picasso"
+   },
+   "choices": [
+    {
+     "id": "paint",
+     "label": "Paint Guernica for the Republic's pavilion",
+     "outcome": "In five weeks in your studio on rue des Grands-Augustins, photographed stage by stage by Dora Maar, you paint the huge black-and-white canvas. It hangs in the Spanish Pavilion from July. (Historically, this is what Picasso did.)",
+     "rewards": {
+      "rep": 8,
+      "xp": {
+       "painting": 40
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pic_1940",
+   "date": "June 1940",
+   "year": 1940,
+   "title": "Occupation",
+   "text": "The Germans take Paris. You could leave for America, and friends urge you to. You stay in your studio on rue des Grands-Augustins; you are not allowed to exhibit, and you paint anyway.",
+   "after": {
+    "plot_done": "picasso"
+   },
+   "choices": [
+    {
+     "id": "stay",
+     "label": "Stay in Paris",
+     "outcome": "You stay all four years, with little coal and many visitors, some of them German officers curious about the \"degenerate\" painter. (Historically, Picasso stayed.)",
+     "rewards": {
+      "needs": {
+       "social": -10,
+       "inspiration": 15
+      }
+     }
+    },
+    {
+     "id": "leave",
+     "label": "Try for New York",
+     "outcome": "Visas, ships, money: it can be done. History says otherwise: Picasso stayed in Paris throughout the Occupation.",
+     "rewards": {}
+    }
+   ]
+  },
+  {
+   "id": "pic_1944",
+   "date": "October 1944",
+   "year": 1944,
+   "title": "After the Liberation",
+   "text": "Weeks after the Liberation, you join the French Communist Party. That autumn the Salon d'Automne gives you a whole room; some visitors try to pull your pictures off the walls.",
+   "after": {
+    "plot_done": "picasso"
+   }
+  },
+  {
+   "id": "pic_1949",
+   "date": "April 1949",
+   "year": 1949,
+   "title": "The Dove",
+   "text": "Your lithograph of a dove becomes the poster of the World Peace Congress in Paris. The same month your daughter is born, and you call her Paloma, \"dove\".",
+   "after": {
+    "plot_done": "picasso"
+   }
+  },
+  {
+   "id": "pic_1973",
+   "date": "8 April 1973",
+   "year": 1973,
+   "title": "Mougins",
+   "text": "You die at your house in Mougins, aged 91, still painting. Guernica is in New York, waiting, as you asked, for democracy to return to Spain; it goes to Madrid in 1981.",
+   "after": {
+    "plot_done": "picasso"
+   }
+  }
+ ]
+}

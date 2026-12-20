@@ -1,0 +1,230 @@
+{
+ "id": "beauvoir",
+ "title": "A Year at the Flore",
+ "character": "beauvoir",
+ "ending_title": "The Second Sex",
+ "summary": "1947: from a hotel room on rue de Seine, Beauvoir crosses the Atlantic, falls in love, and begins the book that will change how women see themselves.",
+ "steps": [
+  {
+   "id": "louisiane",
+   "title": "The Louisiane",
+   "intro": "Your room at the Hôtel La Louisiane has no kitchen and little heat. The Café de Flore has both, so you write there, morning and afternoon.",
+   "objective": "Write at the café twice.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:write_chapter",
+     "delta": 2,
+     "label": "Write at the café"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "prose": 10
+    }
+   },
+   "outro": "The waiters know your table. So do the tourists."
+  },
+  {
+   "id": "family",
+   "title": "The family",
+   "intro": "Sartre, Camus, the editors of Les Temps modernes: you call the little circle around you and Sartre \"the family\".",
+   "objective": "Talk with Sartre at the Flore and Camus at the Deux Magots.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:sartre",
+     "delta": 1,
+     "label": "Talk to Sartre"
+    },
+    {
+     "type": "counter",
+     "key": "talk:camus",
+     "delta": 1,
+     "label": "Talk to Camus"
+    }
+   ],
+   "rewards": {
+    "rep": 2
+   },
+   "outro": "Camus jokes; Sartre argues; you take notes on both.",
+   "dialogue": {
+    "sartre": "You should write about yourself, Castor. Not your life — what it has meant to be a woman.",
+    "camus": "The Plague comes out in June. Tell me honestly if it's too cold."
+   }
+  },
+  {
+   "id": "america",
+   "title": "America",
+   "intro": "You are invited to lecture across the United States from January to May: universities, New York, Chicago, the West.",
+   "objective": "Decide whether to go.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:beauvoir:america",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "choices": [
+    {
+     "id": "go",
+     "label": "Sail for New York",
+     "text": "Four months of lecture halls, jazz clubs and highways. (Historically, Beauvoir toured the United States from January to May 1947 and wrote it up as \"America Day by Day\".)",
+     "rewards": {
+      "xp": {
+       "prose": 30
+      },
+      "needs": {
+       "inspiration": 30
+      },
+      "rep": 3
+     }
+    },
+    {
+     "id": "stay",
+     "label": "Stay in Paris and keep writing",
+     "text": "You stay at your table at the Flore. (Historically, she went; the trip changed her life.)",
+     "rewards": {
+      "xp": {
+       "prose": 20
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "chicago",
+   "title": "Chicago",
+   "intro": "In Chicago in February you met a writer, Nelson Algren, who showed you the city's bars and back streets. Now there is an ocean between you.",
+   "objective": "Write to Nelson Algren three times from home.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "beau_letter",
+     "delta": 3,
+     "label": "Letters to Chicago"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 20
+    }
+   },
+   "outro": "You will write him some three hundred letters over the years, in English, and see him again in Chicago in September.",
+   "actions": [
+    {
+     "id": "beau_letter",
+     "label": "Write a letter to Nelson Algren",
+     "location": "home",
+     "minutes": 60,
+     "needs": {
+      "social": 8,
+      "inspiration": 6
+     },
+     "xp": {
+      "prose": 4
+     },
+     "career_xp": 10,
+     "counter": "beau_letter"
+    }
+   ]
+  },
+  {
+   "id": "ambiguity",
+   "title": "The Ethics of Ambiguity",
+   "intro": "Your essay on freedom and ethics — \"Pour une morale de l'ambiguïté\" — appeared in Les Temps modernes and comes out as a book this year.",
+   "objective": "Revise the essay at the café twice.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "beau_ethics",
+     "delta": 2,
+     "label": "Revisions"
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "We are free, you write, and that freedom means nothing unless we want others to be free too.",
+   "actions": [
+    {
+     "id": "beau_ethics",
+     "label": "Revise \"The Ethics of Ambiguity\"",
+     "location": "cafe",
+     "minutes": 150,
+     "needs": {
+      "energy": -8,
+      "inspiration": -8
+     },
+     "xp": {
+      "prose": 12
+     },
+     "career_xp": 10,
+     "counter": "beau_ethics"
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "title": "Les Temps modernes",
+   "intro": "The monthly you founded with Sartre and Merleau-Ponty meets in Sartre's study on rue Bonaparte and argues about everything.",
+   "objective": "Become friends with Sartre (40) and submit work to Les Temps modernes once.",
+   "conditions": [
+    {
+     "type": "rel",
+     "npc": "sartre",
+     "value": 40
+    },
+    {
+     "type": "counter",
+     "key": "submit:temps_modernes_1947",
+     "delta": 1,
+     "label": "Submit to Les Temps modernes"
+    }
+   ],
+   "rewards": {
+    "rep": 4
+   },
+   "outro": "The review prints you, and prints the arguments about you."
+  },
+  {
+   "id": "woman",
+   "title": "What is a woman?",
+   "intro": "Sartre's question won't leave you. You start reading everything — biology, history, myths, novels — at the Bibliothèque nationale.",
+   "objective": "Read for the new book three times at the bookshop.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "beau_research",
+     "delta": 3,
+     "label": "Reading sessions"
+    }
+   ],
+   "rewards": {
+    "rep": 8,
+    "xp": {
+     "prose": 40
+    }
+   },
+   "outro": "It becomes two volumes, \"Le Deuxième Sexe\", published in 1949: \"One is not born, but rather becomes, a woman.\" Women all over the world write to you.",
+   "actions": [
+    {
+     "id": "beau_research",
+     "label": "Read and take notes for the book about women",
+     "location": "bookshop",
+     "minutes": 180,
+     "needs": {
+      "energy": -10,
+      "inspiration": 12
+     },
+     "xp": {
+      "prose": 10
+     },
+     "career_xp": 10,
+     "counter": "beau_research"
+    }
+   ]
+  }
+ ]
+}

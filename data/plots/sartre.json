@@ -1,0 +1,224 @@
+{
+ "id": "sartre",
+ "title": "The Existentialist",
+ "character": "sartre",
+ "ending_title": "Dirty Hands",
+ "summary": "1947: the most famous philosopher in Paris writes upstairs at the Flore, takes to the radio, and tries to stay free of every party.",
+ "steps": [
+  {
+   "id": "upstairs",
+   "title": "Upstairs at the Flore",
+   "intro": "Since your lecture \"Existentialism Is a Humanism\" in October 1945, crowds have followed you. Upstairs at the Café de Flore, at least, you can work.",
+   "objective": "Write at the café twice.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:write_chapter",
+     "delta": 2,
+     "label": "Write at the café"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "prose": 10
+    }
+   },
+   "outro": "Ten pages before lunch. Downstairs, a tourist asks the waiter which one is Sartre."
+  },
+  {
+   "id": "castor",
+   "title": "The Beaver",
+   "intro": "Simone de Beauvoir — \"Castor\", you call her — reads everything you write first and is the sharpest critic you have.",
+   "objective": "Talk with Beauvoir, and with Gaston the waiter.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:beauvoir",
+     "delta": 1,
+     "label": "Talk to Beauvoir"
+    },
+    {
+     "type": "counter",
+     "key": "talk:gaston",
+     "delta": 1,
+     "label": "Talk to Gaston"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 15
+    }
+   },
+   "outro": "Gaston brings a second coffee without being asked. Castor tells you chapter three is lazy.",
+   "dialogue": {
+    "beauvoir": "Chapter three is lazy. You know it is. Do it again.",
+    "gaston": "Upstairs is warmer today, Monsieur Sartre. And emptier."
+   }
+  },
+  {
+   "id": "literature",
+   "title": "What Is Literature?",
+   "intro": "You are writing a long essay for Les Temps modernes: what is writing, why write, and for whom?",
+   "objective": "Write the essay at the café three times.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "sartre_lit",
+     "delta": 3,
+     "label": "Writing sessions"
+    }
+   ],
+   "rewards": {
+    "rep": 4
+   },
+   "outro": "\"Qu'est-ce que la littérature ?\" runs in Les Temps modernes through 1947. The writer, you argue, is responsible for his time.",
+   "actions": [
+    {
+     "id": "sartre_lit",
+     "label": "Write \"What Is Literature?\"",
+     "location": "cafe",
+     "minutes": 180,
+     "needs": {
+      "energy": -10,
+      "inspiration": -10
+     },
+     "xp": {
+      "prose": 14
+     },
+     "career_xp": 10,
+     "counter": "sartre_lit"
+    }
+   ]
+  },
+  {
+   "id": "radio",
+   "title": "On the radio",
+   "intro": "Radio France offers Les Temps modernes a weekly broadcast. The general election is near, and General de Gaulle's new movement is gathering crowds.",
+   "objective": "Decide what to say on the air.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:sartre:radio",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "choices": [
+    {
+     "id": "attack",
+     "label": "Attack de Gaulle's movement on the air",
+     "text": "The broadcast causes an uproar. (Historically, \"La Tribune des Temps modernes\" went out in autumn 1947; its attack on de Gaulle's RPF made a scandal and the series stopped within weeks.)",
+     "rewards": {
+      "rep": 5,
+      "needs": {
+       "social": -10
+      }
+     }
+    },
+    {
+     "id": "literature",
+     "label": "Talk about books and leave politics out",
+     "text": "A calm half hour about novels. (Historically, Sartre chose politics, and the series was soon taken off the air.)",
+     "rewards": {
+      "xp": {
+       "prose": 15
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "camus",
+   "title": "Camus",
+   "intro": "Albert Camus, editor of Combat in the Resistance, is the other famous name in Saint-Germain. His novel The Plague is a triumph this summer.",
+   "objective": "Become friends with Camus (30).",
+   "conditions": [
+    {
+     "type": "rel",
+     "npc": "camus",
+     "value": 30
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 15
+    }
+   },
+   "outro": "You argue late into the night and laugh a great deal. (In 1952 a review of his book The Rebel in your journal will end the friendship.)"
+  },
+  {
+   "id": "play",
+   "title": "Dirty Hands",
+   "intro": "A play is forming in your head: a young communist ordered to kill a party leader, in a country like Hungary at the end of the war.",
+   "objective": "Write the play at home three times.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "sartre_play",
+     "delta": 3,
+     "label": "Writing the play"
+    }
+   ],
+   "rewards": {
+    "rep": 6
+   },
+   "outro": "\"Les Mains sales\" opens at the Théâtre Antoine in April 1948. Audiences love it; the Communist Party hates it.",
+   "actions": [
+    {
+     "id": "sartre_play",
+     "label": "Write the play \"Dirty Hands\"",
+     "location": "home",
+     "minutes": 180,
+     "needs": {
+      "energy": -12,
+      "inspiration": -12
+     },
+     "xp": {
+      "prose": 16
+     },
+     "career_xp": 10,
+     "counter": "sartre_play"
+    }
+   ]
+  },
+  {
+   "id": "party",
+   "title": "Neither Moscow nor Washington",
+   "intro": "The Cold War is starting. Friends want a movement for socialism that answers to neither superpower.",
+   "objective": "Decide whether to put your name to it.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:sartre:party",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "choices": [
+    {
+     "id": "join",
+     "label": "Help found the new movement",
+     "text": "(Historically, Sartre co-founded the Rassemblement démocratique révolutionnaire in February 1948. It fell apart within a year and a half.)",
+     "rewards": {
+      "rep": 4,
+      "needs": {
+       "social": 15
+      }
+     }
+    },
+    {
+     "id": "apart",
+     "label": "Stay a writer, belong to no one",
+     "text": "You keep your freedom and your enemies on both sides. (Historically, he joined, and soon regretted it.)",
+     "rewards": {
+      "xp": {
+       "prose": 20
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

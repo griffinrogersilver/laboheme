@@ -210,6 +210,86 @@
   }
  },
  {
+  "id": "picasso",
+  "name": "Pablo Picasso",
+  "career": "painter",
+  "era": "1925",
+  "rank": 8,
+  "money": 900,
+  "reputation": 70,
+  "home_level": 4,
+  "skills": {
+   "painting": 8,
+   "charm": 4,
+   "commerce": 3
+  },
+  "look": {
+   "skin": "#d8a070",
+   "hair": "#1a1010",
+   "coat": "#2a2a3a",
+   "shirt": "#e0e0f0"
+  },
+  "blurb": "The most famous painter in Paris, forty-three, married to the dancer Olga Khokhlova, father of little Paulo. A grand flat on rue La Boétie downstairs, his studio chaos upstairs.",
+  "coda": "The real Picasso painted Guernica in Paris in 1937 and lived and worked through the Occupation in his studio on rue des Grands-Augustins.",
+  "home": {
+   "name": "23 rue La Boétie",
+   "note": "Olga keeps the flat downstairs immaculate; upstairs, your studio is ankle-deep in paper and cigarette ends."
+  }
+ },
+ {
+  "id": "beauvoir",
+  "name": "Simone de Beauvoir",
+  "career": "writer",
+  "era": "1947",
+  "rank": 5,
+  "money": 120,
+  "reputation": 40,
+  "home_level": 1,
+  "skills": {
+   "prose": 6,
+   "charm": 3,
+   "poetry": 1
+  },
+  "look": {
+   "skin": "#f0d0b8",
+   "hair": "#3a2a20",
+   "coat": "#4a3a5a",
+   "dress": true
+  },
+  "blurb": "Novelist and philosopher, co-founder of Les Temps modernes. She lives in a hotel room on rue de Seine and writes at the Café de Flore, where it's warm.",
+  "coda": "The real Simone de Beauvoir published The Second Sex in 1949, one of the founding books of modern feminism.",
+  "home": {
+   "name": "Hôtel La Louisiane, 60 rue de Seine",
+   "note": "A round room in an old hotel; no kitchen, so you eat in cafés."
+  }
+ },
+ {
+  "id": "sartre",
+  "name": "Jean-Paul Sartre",
+  "career": "writer",
+  "era": "1947",
+  "rank": 7,
+  "money": 400,
+  "reputation": 60,
+  "home_level": 3,
+  "skills": {
+   "prose": 7,
+   "charm": 4,
+   "poetry": 2
+  },
+  "look": {
+   "skin": "#e8c8a8",
+   "hair": "#5a4a3a",
+   "coat": "#3a3a40"
+  },
+  "blurb": "The most talked-about philosopher in the world. Since the war, tourists come to the Flore to see the existentialist; he works upstairs and lives with his mother on rue Bonaparte.",
+  "coda": "The real Sartre refused the Nobel Prize in 1964. When he died in 1980, about fifty thousand people followed his coffin through Paris.",
+  "home": {
+   "name": "42 rue Bonaparte",
+   "note": "A flat over the place Saint-Germain-des-Prés, shared with your mother since 1946."
+  }
+ },
+ {
   "id": "morrison",
   "name": "Jim Morrison",
   "career": "bard",

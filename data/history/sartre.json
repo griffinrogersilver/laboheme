@@ -1,0 +1,95 @@
+{
+ "id": "sartre",
+ "cards": [
+  {
+   "id": "sar_1940",
+   "date": "1940–1941",
+   "year": 1941,
+   "title": "Remembering the camp",
+   "text": "Captured in June 1940, you spent nine months in a prisoner-of-war camp, Stalag XII-D near Trier, where you wrote and staged a Christmas play for the prisoners. In March 1941 you got out on a false medical certificate.",
+   "after": {
+    "plot": "sartre",
+    "step": "upstairs"
+   }
+  },
+  {
+   "id": "sar_1944",
+   "date": "1944",
+   "year": 1944,
+   "title": "No Exit",
+   "text": "In May 1944, in occupied Paris, \"Huis clos\" opened at the Vieux-Colombier. In August you wrote about the Liberation for Camus's newspaper Combat.",
+   "after": {
+    "plot": "sartre",
+    "step": "castor"
+   }
+  },
+  {
+   "id": "sar_1952",
+   "date": "1952",
+   "year": 1952,
+   "title": "The break with Camus",
+   "text": "A harsh review of Camus's \"The Rebel\" in Les Temps modernes, and your even harsher reply to his letter, end the friendship in public.",
+   "after": {
+    "plot_done": "sartre"
+   }
+  },
+  {
+   "id": "sar_1960",
+   "date": "4 January 1960",
+   "year": 1960,
+   "title": "Camus",
+   "text": "Camus is killed in a car crash near Sens. You write a tribute in France-Observateur to the friend you had quarrelled with.",
+   "after": {
+    "plot_done": "sartre"
+   }
+  },
+  {
+   "id": "sar_1964",
+   "date": "October 1964",
+   "year": 1964,
+   "title": "The Nobel Prize",
+   "text": "The Swedish Academy awards you the Nobel Prize in Literature.",
+   "after": {
+    "plot_done": "sartre"
+   },
+   "choices": [
+    {
+     "id": "refuse",
+     "label": "Refuse it",
+     "outcome": "You decline: a writer should not let himself be turned into an institution. (Historically, Sartre refused the prize.)",
+     "rewards": {
+      "rep": 5
+     }
+    },
+    {
+     "id": "accept",
+     "label": "Accept it",
+     "outcome": "History says otherwise: Sartre refused the Nobel Prize, and never collected it.",
+     "rewards": {
+      "money": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "sar_1968",
+   "date": "20 May 1968",
+   "year": 1968,
+   "title": "The Sorbonne",
+   "text": "Students occupy the Sorbonne. You speak to them in the packed main amphitheatre.",
+   "after": {
+    "plot_done": "sartre"
+   }
+  },
+  {
+   "id": "sar_1980",
+   "date": "15 April 1980",
+   "year": 1980,
+   "title": "The funeral",
+   "text": "You die in Paris, aged 74. About fifty thousand people follow your coffin through the streets to the Montparnasse cemetery.",
+   "after": {
+    "plot_done": "sartre"
+   }
+  }
+ ]
+}

@@ -1,25 +1,395 @@
 [
-  {"id": "rain", "eras": ["all"], "weight": 3, "title": "Rain on the zinc roofs", "text": "It rains all night. The sound on the roof is almost music.", "effects": {"needs": {"inspiration": 10}}},
-  {"id": "pickpocket", "eras": ["all"], "weight": 2, "min_money": 10, "title": "Pickpocket!", "text": "On the crowded boulevard, a light touch, a vanished purse. Paris takes its toll.", "effects": {"money": -6}},
-  {"id": "found_coin", "eras": ["all"], "weight": 2, "title": "A coin in the gutter", "text": "A gleam between the cobbles: someone's loss is your dinner.", "effects": {"money": 3}},
-  {"id": "letter_home", "eras": ["all"], "weight": 2, "title": "A letter from home", "text": "Your mother writes: the harvest was poor, your cousin is married, when are you coming home? She has folded a few francs into the letter.", "effects": {"money": 5, "needs": {"social": 8}}},
-  {"id": "cold", "eras": ["all"], "weight": 2, "title": "A wretched cold", "text": "You wake up sneezing, with a head full of fog.", "effects": {"needs": {"health": -10, "energy": -10}}},
-  {"id": "neighbour_party", "eras": ["all"], "weight": 2, "title": "A party on the landing", "text": "The neighbours throw a party and drag you into it. You dance badly and laugh a lot.", "effects": {"needs": {"social": 20, "energy": -8}, "xp": {"charm": 5}}},
-  {"id": "insomnia", "eras": ["all"], "weight": 1, "title": "A sleepless night", "text": "Ideas keep you awake until dawn. You are exhausted and full of visions.", "effects": {"needs": {"energy": -15, "inspiration": 18}}},
-  {"id": "critic_praise", "eras": ["all"], "careers": ["painter", "poet", "writer", "bard"], "weight": 1, "title": "A kind word in print", "text": "A small newspaper mentions you favourably. Three people congratulate you; two of them want to borrow money.", "effects": {"rep": 3}},
-  {"id": "concierge_gossip", "eras": ["all"], "weight": 1, "title": "The concierge talks", "text": "Madame Pipelet has told the whole street about your late hours. Reputations are made of gossip.", "effects": {"rep": 1, "needs": {"social": -4}}},
-
-  {"id": "commune_memory", "eras": ["1872"], "weight": 2, "title": "Scars of the Commune", "text": "Workmen are still repairing the burned Hôtel de Ville. Everyone knows someone who was shot, exiled or deported last year. Nobody talks about it in public.", "effects": {"needs": {"inspiration": 8, "social": -4}}},
-  {"id": "parnasse", "eras": ["1872"], "careers": ["poet"], "weight": 2, "title": "The Parnassians sneer", "text": "An established poet calls your verse 'undisciplined'. Good.", "effects": {"needs": {"inspiration": 12}, "xp": {"poetry": 6}}},
-  {"id": "salon_refuses", "eras": ["1874"], "careers": ["painter"], "weight": 2, "title": "Rejected by the Salon", "text": "The jury of the official Salon has rejected you again. Your friends say: then we will show without them.", "effects": {"needs": {"inspiration": 10, "social": -6}, "rep": 1}},
-  {"id": "railway", "eras": ["1874", "1887"], "weight": 2, "title": "Steam at Saint-Lazare", "text": "You watch the locomotives breathe clouds of steam into the glass roof of the station. Modern life is beautiful.", "effects": {"needs": {"inspiration": 14}}},
-  {"id": "japanese_prints", "eras": ["1887"], "careers": ["painter", "vendor", "patron"], "weight": 2, "title": "Japanese prints at Bing's", "text": "In Siegfried Bing's attic you leaf through hundreds of Japanese woodblock prints. Flat colour, bold outlines — a revelation.", "effects": {"needs": {"inspiration": 15}, "xp": {"painting": 8}}},
-  {"id": "eiffel", "eras": ["1887"], "weight": 1, "title": "A tower of iron", "text": "Engineers are digging foundations on the Champ de Mars for an iron tower of absurd height. Artists sign a petition against it.", "effects": {"needs": {"inspiration": 6, "social": 6}}},
-  {"id": "jazz_night", "eras": ["1925"], "weight": 2, "title": "Jazz until dawn", "text": "An American band plays in a Montmartre basement until the sun comes up. You stumble home through the market carts.", "effects": {"needs": {"social": 18, "inspiration": 14, "energy": -15}, "xp": {"music": 6}}},
-  {"id": "expo_deco", "eras": ["1925"], "weight": 1, "title": "The Exposition of Decorative Arts", "text": "The great exhibition along the Seine shows a new style of glass, lacquer and chrome. Later they will call it Art Deco.", "effects": {"needs": {"inspiration": 12}}},
-  {"id": "dollar", "eras": ["1925"], "careers": ["vendor", "patron"], "weight": 2, "title": "The franc falls", "text": "The franc slides against the dollar. American buyers are everywhere and they pay cash.", "effects": {"money": 12}},
-  {"id": "strike", "eras": ["1971"], "weight": 2, "title": "Strike!", "text": "The Métro is on strike. You walk everywhere and see corners of Paris you never noticed.", "effects": {"needs": {"energy": -8, "inspiration": 10}}},
-  {"id": "posters", "eras": ["1971"], "weight": 2, "title": "New posters overnight", "text": "Silk-screened posters cover the walls of the Latin Quarter again. Someone has quoted Rimbaud: 'Change life.'", "effects": {"needs": {"inspiration": 12}}},
-  {"id": "les_halles", "eras": ["1971"], "weight": 1, "title": "The end of Les Halles", "text": "The great iron market halls are being demolished. The 'belly of Paris' is moving to the suburbs. People come to say goodbye.", "effects": {"needs": {"inspiration": 10, "social": 6}}},
-  {"id": "stock_spoiled", "eras": ["all"], "careers": ["vendor"], "weight": 1, "title": "Damp in the storeroom", "text": "Rain got into your storeroom. Two crates are ruined.", "effects": {"stock": -2}}
+ {
+  "id": "rain",
+  "eras": [
+   "all"
+  ],
+  "weight": 3,
+  "title": "Rain on the zinc roofs",
+  "text": "It rains all night. The sound on the roof is almost music.",
+  "effects": {
+   "needs": {
+    "inspiration": 10
+   }
+  }
+ },
+ {
+  "id": "pickpocket",
+  "eras": [
+   "all"
+  ],
+  "weight": 2,
+  "min_money": 10,
+  "title": "Pickpocket!",
+  "text": "On the crowded boulevard, a light touch, a vanished purse. Paris takes its toll.",
+  "effects": {
+   "money": -6
+  }
+ },
+ {
+  "id": "found_coin",
+  "eras": [
+   "all"
+  ],
+  "weight": 2,
+  "title": "A coin in the gutter",
+  "text": "A gleam between the cobbles: someone's loss is your dinner.",
+  "effects": {
+   "money": 3
+  }
+ },
+ {
+  "id": "letter_home",
+  "eras": [
+   "all"
+  ],
+  "weight": 2,
+  "title": "A letter from home",
+  "text": "Your mother writes: the harvest was poor, your cousin is married, when are you coming home? She has folded a few francs into the letter.",
+  "effects": {
+   "money": 5,
+   "needs": {
+    "social": 8
+   }
+  }
+ },
+ {
+  "id": "cold",
+  "eras": [
+   "all"
+  ],
+  "weight": 2,
+  "title": "A wretched cold",
+  "text": "You wake up sneezing, with a head full of fog.",
+  "effects": {
+   "needs": {
+    "health": -10,
+    "energy": -10
+   }
+  }
+ },
+ {
+  "id": "neighbour_party",
+  "eras": [
+   "all"
+  ],
+  "weight": 2,
+  "title": "A party on the landing",
+  "text": "The neighbours throw a party and drag you into it. You dance badly and laugh a lot.",
+  "effects": {
+   "needs": {
+    "social": 20,
+    "energy": -8
+   },
+   "xp": {
+    "charm": 5
+   }
+  }
+ },
+ {
+  "id": "insomnia",
+  "eras": [
+   "all"
+  ],
+  "weight": 1,
+  "title": "A sleepless night",
+  "text": "Ideas keep you awake until dawn. You are exhausted and full of visions.",
+  "effects": {
+   "needs": {
+    "energy": -15,
+    "inspiration": 18
+   }
+  }
+ },
+ {
+  "id": "critic_praise",
+  "eras": [
+   "all"
+  ],
+  "careers": [
+   "painter",
+   "poet",
+   "writer",
+   "bard"
+  ],
+  "weight": 1,
+  "title": "A kind word in print",
+  "text": "A small newspaper mentions you favourably. Three people congratulate you; two of them want to borrow money.",
+  "effects": {
+   "rep": 3
+  }
+ },
+ {
+  "id": "concierge_gossip",
+  "eras": [
+   "all"
+  ],
+  "weight": 1,
+  "title": "The concierge talks",
+  "text": "Madame Pipelet has told the whole street about your late hours. Reputations are made of gossip.",
+  "effects": {
+   "rep": 1,
+   "needs": {
+    "social": -4
+   }
+  }
+ },
+ {
+  "id": "commune_memory",
+  "eras": [
+   "1872"
+  ],
+  "weight": 2,
+  "title": "Scars of the Commune",
+  "text": "Workmen are still repairing the burned Hôtel de Ville. Everyone knows someone who was shot, exiled or deported last year. Nobody talks about it in public.",
+  "effects": {
+   "needs": {
+    "inspiration": 8,
+    "social": -4
+   }
+  }
+ },
+ {
+  "id": "parnasse",
+  "eras": [
+   "1872"
+  ],
+  "careers": [
+   "poet"
+  ],
+  "weight": 2,
+  "title": "The Parnassians sneer",
+  "text": "An established poet calls your verse 'undisciplined'. Good.",
+  "effects": {
+   "needs": {
+    "inspiration": 12
+   },
+   "xp": {
+    "poetry": 6
+   }
+  }
+ },
+ {
+  "id": "salon_refuses",
+  "eras": [
+   "1874"
+  ],
+  "careers": [
+   "painter"
+  ],
+  "weight": 2,
+  "title": "Rejected by the Salon",
+  "text": "The jury of the official Salon has rejected you again. Your friends say: then we will show without them.",
+  "effects": {
+   "needs": {
+    "inspiration": 10,
+    "social": -6
+   },
+   "rep": 1
+  }
+ },
+ {
+  "id": "railway",
+  "eras": [
+   "1874",
+   "1887"
+  ],
+  "weight": 2,
+  "title": "Steam at Saint-Lazare",
+  "text": "You watch the locomotives breathe clouds of steam into the glass roof of the station. Modern life is beautiful.",
+  "effects": {
+   "needs": {
+    "inspiration": 14
+   }
+  }
+ },
+ {
+  "id": "japanese_prints",
+  "eras": [
+   "1887"
+  ],
+  "careers": [
+   "painter",
+   "vendor",
+   "patron"
+  ],
+  "weight": 2,
+  "title": "Japanese prints at Bing's",
+  "text": "In Siegfried Bing's attic you leaf through hundreds of Japanese woodblock prints. Flat colour, bold outlines — a revelation.",
+  "effects": {
+   "needs": {
+    "inspiration": 15
+   },
+   "xp": {
+    "painting": 8
+   }
+  }
+ },
+ {
+  "id": "eiffel",
+  "eras": [
+   "1887"
+  ],
+  "weight": 1,
+  "title": "A tower of iron",
+  "text": "Engineers are digging foundations on the Champ de Mars for an iron tower of absurd height. Artists sign a petition against it.",
+  "effects": {
+   "needs": {
+    "inspiration": 6,
+    "social": 6
+   }
+  }
+ },
+ {
+  "id": "jazz_night",
+  "eras": [
+   "1925"
+  ],
+  "weight": 2,
+  "title": "Jazz until dawn",
+  "text": "An American band plays in a Montmartre basement until the sun comes up. You stumble home through the market carts.",
+  "effects": {
+   "needs": {
+    "social": 18,
+    "inspiration": 14,
+    "energy": -15
+   },
+   "xp": {
+    "music": 6
+   }
+  }
+ },
+ {
+  "id": "expo_deco",
+  "eras": [
+   "1925"
+  ],
+  "weight": 1,
+  "title": "The Exposition of Decorative Arts",
+  "text": "The great exhibition along the Seine shows a new style of glass, lacquer and chrome. Later they will call it Art Deco.",
+  "effects": {
+   "needs": {
+    "inspiration": 12
+   }
+  }
+ },
+ {
+  "id": "dollar",
+  "eras": [
+   "1925"
+  ],
+  "careers": [
+   "vendor",
+   "patron"
+  ],
+  "weight": 2,
+  "title": "The franc falls",
+  "text": "The franc slides against the dollar. American buyers are everywhere and they pay cash.",
+  "effects": {
+   "money": 12
+  }
+ },
+ {
+  "id": "rationing",
+  "eras": [
+   "1947"
+  ],
+  "weight": 2,
+  "title": "Ration tickets",
+  "text": "Bread is still rationed. You queue at the bakery with your tickets and come home with less than you hoped.",
+  "effects": {
+   "needs": {
+    "hunger": -10
+   }
+  }
+ },
+ {
+  "id": "tabou_night",
+  "eras": [
+   "1947"
+  ],
+  "weight": 2,
+  "title": "A night at Le Tabou",
+  "text": "Down the cellar stairs on rue Dauphine, a trumpet, smoke, and people in black dancing to bebop until the sun comes up.",
+  "effects": {
+   "needs": {
+    "social": 14,
+    "energy": -10,
+    "inspiration": 8
+   }
+  }
+ },
+ {
+  "id": "existentialists",
+  "eras": [
+   "1947"
+  ],
+  "weight": 2,
+  "title": "\"Existentialists\"",
+  "text": "The newspapers call everyone in a black sweater an existentialist. Tourists come to the Flore to stare at you.",
+  "effects": {
+   "needs": {
+    "inspiration": 6
+   }
+  }
+ },
+ {
+  "id": "strike",
+  "eras": [
+   "1971"
+  ],
+  "weight": 2,
+  "title": "Strike!",
+  "text": "The Métro is on strike. You walk everywhere and see corners of Paris you never noticed.",
+  "effects": {
+   "needs": {
+    "energy": -8,
+    "inspiration": 10
+   }
+  }
+ },
+ {
+  "id": "posters",
+  "eras": [
+   "1971"
+  ],
+  "weight": 2,
+  "title": "New posters overnight",
+  "text": "Silk-screened posters cover the walls of the Latin Quarter again. Someone has quoted Rimbaud: 'Change life.'",
+  "effects": {
+   "needs": {
+    "inspiration": 12
+   }
+  }
+ },
+ {
+  "id": "les_halles",
+  "eras": [
+   "1971"
+  ],
+  "weight": 1,
+  "title": "The end of Les Halles",
+  "text": "The great iron market halls are being demolished. The 'belly of Paris' is moving to the suburbs. People come to say goodbye.",
+  "effects": {
+   "needs": {
+    "inspiration": 10,
+    "social": 6
+   }
+  }
+ },
+ {
+  "id": "stock_spoiled",
+  "eras": [
+   "all"
+  ],
+  "careers": [
+   "vendor"
+  ],
+  "weight": 1,
+  "title": "Damp in the storeroom",
+  "text": "Rain got into your storeroom. Two crates are ruined.",
+  "effects": {
+   "stock": -2
+  }
+ }
 ]

@@ -303,6 +303,12 @@ Scenes become data so new places (countryside, Giverny) are added as files, not 
 
 ## v3.1+ — the lives (days 102 onward, estimate ~20 days)
 
+Progress: day 102 era 1947 (Saint-Germain-des-Prés); day 103 Beauvoir and Sartre; day 104
+Picasso in 1925 — checkpoint 26. Next: day 105 a 1929 era (Montparnasse and the Surrealists)
+for **Salvador Dalí** (*Un Chien Andalou*, Gala), day 106 history inside the eras (mid-story
+cards), day 107 countryside scenes, day 108 checkpoint 27 and v3.1 release.
+
+
 - **Accurate arcs for the existing lives**, with sources in `docs/HISTORY.md`. Rimbaud: Paris from
   September 1871, *Le Bateau ivre*, London with Verlaine (1872–73); in **Brussels, 10 July 1873,
   Verlaine shoots Rimbaud in the wrist** and is imprisoned; *Une saison en enfer* (1873); the
