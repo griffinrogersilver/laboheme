@@ -129,7 +129,8 @@
    "style": "timber",
    "shop": "",
    "seed": 43,
-   "wall": "#d8ccb0"
+   "wall": "#d8ccb0",
+   "door": 2
   },
   {
    "x": 40,
