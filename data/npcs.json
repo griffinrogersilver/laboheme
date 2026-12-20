@@ -1514,7 +1514,7 @@
   },
   "lines": [
    "I paint what can't be photographed and photograph what I don't want to paint.",
-   "Kiki was my model for six years. She's still the best-known face in Montparnasse.",
+   "Kiki was my model for eight years. She's still the best-known face in Montparnasse.",
    "A mistake in the darkroom is called solarisation if you're clever."
   ],
   "schedule": "painter",
@@ -1540,7 +1540,7 @@
    "dress": true
   },
   "lines": [
-   "My memoirs came out this year. Me, Kiki, an author!",
+   "My memoirs are out — me, Kiki, an author! Foujita wrote the preface.",
    "All I need is an onion, a bit of bread and a bottle of red.",
    "Sing with me — everybody at the Jockey knows the words."
   ],
@@ -1549,7 +1549,8 @@
    "address": "A room in Montparnasse",
    "area": "Montparnasse",
    "exit": "south"
-  }
+  },
+  "character": "kiki"
  },
  {
   "id": "miro",

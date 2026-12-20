@@ -120,6 +120,7 @@ func _ready() -> void:
 	test_montparnasse_1971()
 	test_marais()
 	test_flaneur()
+	test_kiki()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2476,4 +2477,27 @@ func test_flaneur() -> void:
 	check(Game.count("captions_read") == 10, "ten captions read")
 	Memoirs.check()
 	check(Game.memoirs.has("flaneur"), "the Flâneur memoir")
+	Game.ui_lock = 0
+
+
+## Day 145: Kiki de Montparnasse (1929): the Jockey, Man Ray, the memoirs, the crowning.
+func test_kiki() -> void:
+	Game.new_game("kiki", {})
+	Game.ui_lock = 0
+	check(Game.era_id == "1929" and Game.career_id == "bard", "Kiki starts as a singer in 1929")
+	var found := false
+	for a in Careers.actions_at("jockey"):
+		if a["id"] == "kk_sing":
+			found = true
+			Game.do_action(a)
+	Game.ui_lock = 0
+	check(found and Plots.current_step("kiki").get("id", "") == "man_ray", "singing at the Jockey, then Man Ray")
+	var names: Array = []
+	for d in Data.npcs_in_era("1929"):
+		names.append(d["id"])
+	check(names.has("kiki"), "Kiki is still in 1929's people list for others to meet")
+	var H = load("res://scripts/systems/history.gd")
+	Game.plot_state["kiki"]["done"] = true
+	var ids: Array = H.due().map(func(c): return c["id"])
+	check(ids.has("kk_1953"), "Thiais follows her story")
 	Game.ui_lock = 0

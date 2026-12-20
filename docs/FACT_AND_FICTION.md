@@ -57,6 +57,7 @@ All the historical lives are real people. Only the custom bohemian is invented.
 | Colette | 1925 | Real person |
 | Josephine Baker | 1925 | Real person |
 | Pablo Picasso | 1925 | Real person |
+| Kiki de Montparnasse | 1929 | Real person |
 | Salvador Dalí | 1929 | Real person |
 | Simone de Beauvoir | 1947 | Real person |
 | Jean-Paul Sartre | 1947 | Real person |
@@ -102,6 +103,11 @@ game rearranges, compresses or fills in.
   meeting Maurice Goudeket in 1925 and *La Fin de Chéri* (1926) are fact. *Interpretation:* her
   divorce from Henry de Jouvenel is dated 1924 by some sources and April 1925 by others, so the
   game only says the marriage is over. Where and how she met Goudeket is simplified.
+- **Kiki de Montparnasse (1929).** The Jockey, her split from Man Ray (who met Lee Miller in
+  1929), her sold-out 1927 show of paintings, her memoirs (Foujita's preface; Hemingway's
+  introduction to the English edition of 1930) and her crowning as Queen of Montparnasse at a
+  gala at Bobino in 1929 are fact. *Interpretation:* her memoirs first came out in 1928 or
+  1929 (sources differ), so the game doesn't date them.
 - **Josephine Baker (1925).** Her arrival at Cherbourg, opening night of *La Revue nègre* on
   2 October 1925, the Folies Bergère and Chez Joséphine are fact. *Interpretation:* the year of
   the famous banana skirt (1926 or 1927), which the game doesn't give.
@@ -198,7 +204,8 @@ pick, the history cards that follow are the real ones.
 ## 6. People you meet
 
 Real people say lines written for the game. Their lines draw on their known views, letters
-and memoirs, but they are not quotations unless the game says so.
+and memoirs; a few echo the person's own famous remarks, but none is a verbatim quotation
+unless the game says so.
 
 ### Invented people
 
