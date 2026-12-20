@@ -22,6 +22,10 @@ and more. Every life now has choices whose effects carry on: people remember the
 scenes open differently, and some change a life thread for good. Each choice says what really
 happened.
 
+**A new, invented life.** **Annie Kerlan**, a folk singer from Brest, sings in the Left Bank
+cellars in 1971: the Contrescarpe, the Wednesday hootenannies on boulevard Raspail, and a record
+deal that wants her in English. She is invented, and the game says so.
+
 **Also.** Paintings sell for more, so painters are no longer far behind writers and singers. NPCs
 can live elsewhere and talk differently in different eras. Every step with a choice says so in
 its objective. The players' guide (docs/FACT_AND_FICTION.md) covers every new scene.

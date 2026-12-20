@@ -560,6 +560,33 @@
   }
  },
  {
+  "id": "kerlan",
+  "name": "Annie Kerlan",
+  "invented": true,
+  "career": "bard",
+  "era": "1971",
+  "rank": 3,
+  "money": 40,
+  "reputation": 10,
+  "skills": {
+   "music": 4,
+   "poetry": 3,
+   "charm": 3
+  },
+  "look": {
+   "skin": "#f2d6c4",
+   "hair": "#c8a060",
+   "coat": "#5a6a4a",
+   "dress": true
+  },
+  "blurb": "An invented life. A folk singer from Brest with a borrowed guitar, singing in the Left Bank cellars since 1964. Everyone says she should sing in English. She isn't sure.",
+  "coda": "Annie Kerlan is invented. The cellars, the hootenannies on boulevard Raspail and the folk revival she sings in were real.",
+  "home": {
+   "name": "A room off rue Mouffetard",
+   "note": "A mattress, a guitar case, a Breton flag pinned over the damp patch."
+  }
+ },
+ {
   "id": "custom",
   "name": "Your own bohemian",
   "hidden": true,
