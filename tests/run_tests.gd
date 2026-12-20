@@ -1949,7 +1949,7 @@ func test_scene_travel() -> void:
 	add_child(w)
 	w.load_scene("argenteuil")
 	var who: Array = w.people_here().map(func(n): return n["id"])
-	check(who.has("monet") and who.has("camille") and not who.has("verlaine"), "the Monets live in Argenteuil; Paris people stay in Paris")
+	check(who.has("camille") and not who.has("monet") and not who.has("verlaine"), "Camille is at home in Argenteuil; playing Monet you don't meet yourself; Paris people stay in Paris")
 	check(w.want_for(Data.npcs["monet"], 10) == "boat_studio" and w.want_for(Data.npcs["monet"], 3) == "off", "Monet paints from his boat by day and sleeps at night")
 	w.load_scene("seine")
 	check(not w.people_here().map(func(n): return n["id"]).has("mere_lucas"), "the innkeeper stays in Argenteuil")
