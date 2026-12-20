@@ -2287,5 +2287,32 @@
    "address": "A maid's room on rue Monge",
    "exit": "east"
   }
+ },
+ {
+  "id": "ruth",
+  "name": "Ruth Ames",
+  "role": "Young American writer",
+  "eras": [
+   "1925"
+  ],
+  "haunt": "bookshop",
+  "historical": false,
+  "look": {
+   "skin": "#f0d0b8",
+   "hair": "#c89050",
+   "coat": "#5a6a8a"
+  },
+  "lines": [
+   "Six months' money and a typewriter. After that, we'll see.",
+   "At home they think Paris is wicked. Mostly it's cheap and full of people working.",
+   "I write in the mornings and walk in the afternoons. The walking is the hard part — I keep stopping.",
+   "Everyone here is from somewhere else. It makes it easier to start over."
+  ],
+  "schedule": "writer",
+  "home": {
+   "address": "A hotel room near the boulevard Saint-Michel",
+   "area": "Latin Quarter",
+   "exit": "south"
+  }
  }
 ]

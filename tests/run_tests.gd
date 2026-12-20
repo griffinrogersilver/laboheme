@@ -107,6 +107,7 @@ func _ready() -> void:
 	test_les_halles()
 	test_latin_quarter()
 	test_village_detail()
+	test_left_bank_story()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2244,3 +2245,28 @@ func test_village_detail() -> void:
 	var gv = SceneMap.load_scene("giverny")
 	check(gv.note_near(Vector2i(31, 3), "1929").contains("Orangerie"), "Giverny hears of the Orangerie in 1929")
 	check(gv.solid_prop_at(Vector2i(33, 7), "1925"), "the war memorial stands in the way")
+
+
+## Day 126: the guest story Left Bank takes you through the new quarters in 1925.
+func test_left_bank_story() -> void:
+	Game.new_game("baker", {})
+	Game.ui_lock = 0
+	check(Plots.current_step("lost_generation").get("id", "") == "letter", "anyone can start Left Bank")
+	Game.talk_to("ruth")
+	Game.ui_lock = 0
+	check(Plots.current_step("lost_generation").get("id", "") == "vavin", "meeting Ruth leads to Montparnasse")
+	var found := false
+	for a in Careers.actions_at("dome"):
+		if a["id"] == "lg_dome":
+			found = true
+			Game.do_action(a)
+	Game.ui_lock = 0
+	check(found, "the story's action is offered at the Dôme, out in Montparnasse")
+	check(Plots.current_step("lost_generation").get("id", "") == "room", "and then a room on rue Descartes")
+	Game.era_id = "1929"
+	var room: Dictionary = {}
+	for a in Careers.actions_at("hotel_descartes"):
+		if a["id"] == "lg_room":
+			room = a
+	check(Careers.action_blocker(room) == "Not in this era", "the 1925 story action is greyed out in 1929")
+	Game.era_id = "1925"

@@ -22,7 +22,8 @@ Contrescarpe, rue Mouffetard, the Panthéon, and the dance hall under Hemingway'
 fountains, kiosks, Guimard's Métro, Chéret's posters, a torn 1916 war-loan poster in 1925, the
 Eiffel Tower rising in 1887 and spelling CITROËN in lights in the 1920s — stand beside one to
 read what it is. New lives: Toulouse-Lautrec, Suzanne Valadon and Erik Satie (1887), Josephine
-Baker (1925).
+Baker (1925). A new guest story for any life, **Left Bank** (1925): show a young American writer
+the Dôme, a room under the roofs on rue Descartes, the bal musette and onion soup at dawn.
 
 **New in v3.1:** two more eras — Montparnasse 1929 and Saint-Germain-des-Prés 1947 — and four
 more lives: **Picasso, Dalí, Simone de Beauvoir and Jean-Paul Sartre**. Since then, **Toulouse-Lautrec**, **Erik Satie**
