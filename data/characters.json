@@ -237,6 +237,33 @@
   }
  },
  {
+  "id": "dali",
+  "name": "Salvador Dalí",
+  "career": "painter",
+  "era": "1929",
+  "rank": 3,
+  "money": 60,
+  "reputation": 12,
+  "home_level": 1,
+  "skills": {
+   "painting": 5,
+   "charm": 2,
+   "poetry": 1
+  },
+  "look": {
+   "skin": "#d8a878",
+   "hair": "#1a1010",
+   "coat": "#3a3050",
+   "shirt": "#f0e8d8"
+  },
+  "blurb": "Twenty-five, shy and theatrical at once, living on his father's allowance. He has come from Catalonia to make a film with Luis Buñuel and to be noticed by the Surrealists.",
+  "coda": "The real Dalí painted The Persistence of Memory in 1931 and spent the rest of his life with Gala.",
+  "home": {
+   "name": "Hotel room in Montparnasse",
+   "note": "A cheap hotel room; you are too frightened of the Métro to go far, and take taxis you can't afford."
+  }
+ },
+ {
   "id": "beauvoir",
   "name": "Simone de Beauvoir",
   "career": "writer",

@@ -198,6 +198,11 @@
     },
     {
      "type": "total",
+     "key": "visit_era:1929",
+     "value": 1
+    },
+    {
+     "type": "total",
      "key": "visit_era:1947",
      "value": 1
     },

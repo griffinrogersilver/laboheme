@@ -24,12 +24,15 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 76–80](days-76-80.md) | 76-80 | v2.2: comparable past lives, How to play, three save slots | 5 |
 | [Days 81–84](days-81-84.md) | 81-84 | v2.3: polish (name tags, panels, title, menus) and decoupling (action providers, ARCHITECTURE.md) | 6 |
 | [Days 85–88](days-85-88.md) | 85-88 | v2.4: journal sections, UI components, state guard | 5 |
+| [Days 89–93](days-89-93.md) | 89-93 | v3: scenes as data, façades, the quay, street props, night light | 6 |
+| [Days 94–98](days-94-98.md) | 94-98 | v3: fairy lights, time hub, stat hub, effect icons, real history | 6 |
+| [Days 99–103](days-99-103.md) | 99-103 | v3.0 release; v3.1: outdoor spots, homes, Saint-Germain 1947, Beauvoir and Sartre | 5 |
 
 ## Long-lived branches
 
 | Branch | Role |
 |---|---|
-| `main` | releases and checkpoints only |
+| `main` | tested work; since day 105 every change merges here once the tests pass (see CLAUDE.md) |
 | `develop` | integration branch; every feature merges here |
 | `docs` | plan, devlog, README and these reports |
 | `checkpoints/day-NN` | the state at the end of each 4-day checkpoint |

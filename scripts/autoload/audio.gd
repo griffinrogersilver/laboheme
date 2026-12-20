@@ -18,6 +18,7 @@ const THEMES := {
 	"1874": {"bpm": 84, "beats": 4, "scale": [0, 2, 4, 5, 7, 9, 11], "root": 60, "instr": "piano", "prog": [0, 5, 3, 4], "swing": false},
 	"1887": {"bpm": 150, "beats": 2, "scale": [0, 2, 4, 5, 7, 9, 11], "root": 62, "instr": "square", "prog": [0, 4, 0, 4], "swing": false},
 	"1925": {"bpm": 112, "beats": 4, "scale": [0, 3, 5, 6, 7, 10], "root": 58, "instr": "piano", "prog": [0, 3, 0, 4], "swing": true},
+	"1929": {"bpm": 124, "beats": 4, "scale": [0, 2, 4, 5, 7, 9, 10], "root": 60, "instr": "piano", "prog": [0, 5, 1, 4], "swing": true},   # hot jazz at the Jockey
 	"1947": {"bpm": 168, "beats": 4, "scale": [0, 2, 3, 5, 7, 9, 10], "root": 55, "instr": "piano", "prog": [1, 4, 0, 5], "swing": true},   # bebop in a cellar
 	"1971": {"bpm": 96, "beats": 4, "scale": [0, 3, 5, 7, 10], "root": 52, "instr": "pluck", "prog": [0, 4, 2, 3], "swing": false},
 }

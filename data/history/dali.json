@@ -1,0 +1,65 @@
+{
+ "id": "dali",
+ "cards": [
+  {
+   "id": "dali_1931",
+   "date": "June 1931",
+   "year": 1931,
+   "title": "Soft watches",
+   "text": "At the Galerie Pierre Colle you show a small canvas of melting watches on a Catalan shore: \"The Persistence of Memory\". It goes to New York, and soon everyone knows it.",
+   "after": {
+    "plot_done": "dali"
+   }
+  },
+  {
+   "id": "dali_1934",
+   "date": "February 1934",
+   "year": 1934,
+   "title": "The trial",
+   "text": "Breton puts you on trial before the Surrealist group, accusing you of fascination with Hitler and of reactionary views. You defend yourself with a thermometer in your mouth. You are not yet expelled; that comes in 1939. In January you married Gala in a civil ceremony.",
+   "after": {
+    "plot_done": "dali"
+   }
+  },
+  {
+   "id": "dali_1936",
+   "date": "August 1936",
+   "year": 1936,
+   "title": "Lorca",
+   "text": "Civil war has begun in Spain. Your friend from student days in Madrid, the poet Federico García Lorca, is shot by Nationalist forces near Granada. Earlier that year you painted \"Soft Construction with Boiled Beans\", which you call a premonition of the war.",
+   "after": {
+    "plot_done": "dali"
+   }
+  },
+  {
+   "id": "dali_1940",
+   "date": "August 1940",
+   "year": 1940,
+   "title": "America",
+   "text": "With France defeated, you and Gala sail from Lisbon to New York. You stay eight years; in 1941 the Museum of Modern Art gives you a retrospective.",
+   "after": {
+    "plot_done": "dali"
+   }
+  },
+  {
+   "id": "dali_1974",
+   "date": "28 September 1974",
+   "year": 1974,
+   "title": "Figueres",
+   "text": "Your Theatre-Museum opens in the ruins of the old theatre in Figueres, where your first exhibition was held as a boy.",
+   "after": {
+    "plot_done": "dali"
+   }
+  },
+  {
+   "id": "dali_1989",
+   "date": "23 January 1989",
+   "year": 1989,
+   "title": "The end",
+   "text": "You die in Figueres, aged 84, seven years after Gala, and are buried in a crypt beneath your museum's stage.",
+   "after": {
+    "plot_done": "dali"
+   }
+  }
+ ]
+}
