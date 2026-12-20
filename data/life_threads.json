@@ -666,5 +666,54 @@
     }
    ]
   }
+ ],
+ "kerlan": [
+  {
+   "kind": "bond",
+   "npc": "yann",
+   "start": 60,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 70,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 80,
+     "title": "Brest",
+     "text": "Yann plays the old tunes from home after closing, and for an hour you're sixteen again."
+    }
+   ],
+   "strain": {
+    "below": 30,
+    "title": "Yann",
+    "text": "Yann has started playing with someone else on Wednesdays. He says it's only for the money.",
+    "inspiration": 5
+   },
+   "when": [
+    {
+     "flag": "kerlan:english",
+     "set": {
+      "drift": 3
+     }
+    },
+    {
+     "flag": "kerlan:own",
+     "set": {
+      "muse": 6
+     }
+    }
+   ]
+  },
+  {
+   "kind": "debt",
+   "from": "The guitar",
+   "title": "The guitar",
+   "start": 40,
+   "interest": 0.03,
+   "pressure": "The man you bought the guitar from wants the rest of his money.",
+   "pay_label": "Pay off the guitar",
+   "clear_title": "Your guitar",
+   "clear_text": "It's yours now, every scratch of it."
+  }
  ]
 }

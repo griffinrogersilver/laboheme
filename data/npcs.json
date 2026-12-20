@@ -3314,5 +3314,47 @@
     ]
    }
   ]
+ },
+ {
+  "id": "yann",
+  "name": "Yann",
+  "role": "Accordion player from Brest, Annie's oldest friend (invented)",
+  "eras": [
+   "1971"
+  ],
+  "haunt": "cafe",
+  "historical": false,
+  "look": {
+   "skin": "#ecd2bc",
+   "hair": "#2a1a10",
+   "coat": "#2a3a5a"
+  },
+  "schedule": "stroller",
+  "home": {
+   "address": "A room off rue Mouffetard",
+   "area": "Latin Quarter",
+   "exit": "south"
+  },
+  "lines": [
+   "Play the one about the boats. Nobody here has seen the sea.",
+   "They want English? Let them learn Breton.",
+   "Bobino, Annie. One day. I'll carry the guitar."
+  ],
+  "lines_if": [
+   {
+    "flag": "kerlan:english",
+    "lines": [
+     "You sound like the radio now. The radio pays, I suppose.",
+     "Sing one in our language at the end. For me."
+    ]
+   },
+   {
+    "flag": "kerlan:own",
+    "lines": [
+     "Your own songs, your own words. That's the Annie I know.",
+     "The little label can't pay. We'll manage."
+    ]
+   }
+  ]
  }
 ]

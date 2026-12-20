@@ -138,6 +138,7 @@ func _ready() -> void:
 	test_deeper_5()
 	test_deeper_6()
 	test_deeper_7()
+	test_kerlan()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2916,3 +2917,19 @@ func test_deeper_7() -> void:
 	Game.ui_lock = 0
 	Game.set_flag("dali:shy")
 	check(Plots.text(step, "intro").contains("shy young Catalan"), "Goemans's show opens with how you behaved at the Noailles'")
+
+
+## Day 169: Annie Kerlan, an invented 1960s folk singer, playable in 1971.
+func test_kerlan() -> void:
+	Game.new_game("kerlan", {})
+	Game.ui_lock = 0
+	check(Game.era_id == "1971" and Game.career_id == "bard", "Annie starts as a singer in 1971")
+	check(Data.characters["kerlan"].get("invented", false), "her life is marked as invented")
+	check(Plots.current_step("kerlan").get("id", "") == "cellar", "her story opens in the Contrescarpe cellar")
+	var LT = load("res://scripts/systems/life_threads.gd")
+	Game.set_flag("kerlan:english")
+	var drift := -1
+	for t in LT.threads():
+		if t.get("npc", "") == "yann":
+			drift = int(t["drift"])
+	check(drift == 3, "singing in English for the big label strains things with Yann")

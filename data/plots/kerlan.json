@@ -1,0 +1,167 @@
+{
+ "id": "kerlan",
+ "title": "A Song from Brest",
+ "character": "kerlan",
+ "ending_title": "Bobino",
+ "summary": "An invented life, 1971: a folk singer from Brittany in the Left Bank cellars decides what kind of singer to be.",
+ "steps": [
+  {
+   "id": "cellar",
+   "title": "The cellar",
+   "intro": "Seven years in Paris. You sing in a cellar café on the place de la Contrescarpe for supper and whatever's in the hat.",
+   "objective": "Sing at the Contrescarpe.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:ak_cellar",
+     "delta": 1,
+     "label": "Sing at the Contrescarpe"
+    }
+   ],
+   "rewards": {
+    "money": 8
+   },
+   "outro": "Students, tourists, a couple of old men who know the Breton words. It's enough, most nights.",
+   "actions": [
+    {
+     "id": "ak_cellar",
+     "label": "Sing in the cellar café on the Contrescarpe",
+     "location": "contrescarpe_cafe",
+     "minutes": 120,
+     "once": true,
+     "needs": {
+      "social": 10,
+      "energy": -6
+     },
+     "story": {
+      "title": "The cellar",
+      "body": "Stone walls, candles in bottles, a hat going round. You start with a sea song in Breton; by the end they're singing the chorus."
+     },
+     "xp": {
+      "music": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "yann",
+   "title": "Yann",
+   "intro": "Yann has played the accordion beside you since you were both sixteen in Brest.",
+   "objective": "Talk to Yann.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:yann",
+     "delta": 1,
+     "label": "Talk to Yann"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 8
+    }
+   },
+   "outro": "He's heard there's a man from a record company coming to the hootenanny on Wednesday."
+  },
+  {
+   "id": "hootenanny",
+   "title": "The hootenanny",
+   "intro": "Every Wednesday the American Center on boulevard Raspail opens its stage to anyone with a guitar. It's where the folk revival in Paris began.",
+   "objective": "Play the Wednesday hootenanny.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:ak_hoot",
+     "delta": 1,
+     "label": "Play the hootenanny"
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "Three songs, then off. The man from the record company finds you by the coats.",
+   "actions": [
+    {
+     "id": "ak_hoot",
+     "label": "Play the Wednesday hootenanny at the American Center, boulevard Raspail",
+     "location": "cabaret",
+     "minutes": 120,
+     "once": true,
+     "needs": {
+      "social": 12,
+      "energy": -8
+     },
+     "story": {
+      "title": "Hootenanny",
+      "body": "Americans with banjos, a boy from Lyon with a harmonica, two Scots, and you. You sing the one about the boats, and the room goes quiet."
+     },
+     "xp": {
+      "music": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "label",
+   "title": "The offer",
+   "intro": "The record company wants you, in English, with strings, for the radio. A tiny label run out of a bookshop will press your own songs, in French and Breton, if you pay for half.",
+   "objective": "Decide which record to make.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:kerlan:label",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "choices": [
+    {
+     "id": "english",
+     "label": "Sign with the big label and sing in English",
+     "text": "The money is real, the strings are lush, and the songs aren't quite yours. (An invented choice: many French folk singers of the time faced it.)",
+     "rewards": {
+      "money": 60,
+      "rep": 2
+     }
+    },
+    {
+     "id": "own",
+     "label": "Make your own record with the little label",
+     "text": "Five hundred copies, pressed in Montreuil, sold from the stage. (An invented choice: many French folk singers of the time faced it.)",
+     "rewards": {
+      "money": -20,
+      "needs": {
+       "inspiration": 12
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bobino",
+   "title": "Bobino",
+   "intro": "Bobino, the music hall on rue de la Gaîté, needs someone to open for the headliner for a week.",
+   "objective": "Reach reputation 25.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 25
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "A week of first halves at Bobino. On the last night you sing one in Breton, and Yann plays it with you from the wings.",
+   "outro_if": [
+    {
+     "flag": "kerlan:english",
+     "text": "A week of first halves at Bobino, in English, with a string trio. On the last night you sing one in Breton anyway, and Yann plays it with you from the wings."
+    },
+    {
+     "flag": "kerlan:own",
+     "text": "A week of first halves at Bobino. You sell your little record from a table in the foyer, and on the last night Yann plays the boats song with you from the wings."
+    }
+   ]
+  }
+ ]
+}
