@@ -124,6 +124,12 @@ in `scripts/world/name_tag.gd`, and title-screen layout constants at the top of
 
 ## Testing and safety nets
 
+**Every story can be finished.** `tests/validate_data.py` follows each step's conditions and
+checks that what they count exists (an action, a custom story counter, a show), and that the
+people and places they need are there in that life's era — in Paris, or in a scene you can
+reach then. A typo, or a person from the wrong era, fails the check with the step named.
+
+
 | Check | Command | Needs |
 |---|---|---|
 | Content | `python3 tests/validate_data.py` | Python only |
