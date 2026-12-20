@@ -123,6 +123,44 @@
    ]
   },
   {
+   "id": "grand_duc",
+   "title": "Le Grand Duc",
+   "intro": "After the show the Americans in Paris go up to Montmartre, to a tiny bar on rue Pigalle where a red-haired singer called Bricktop keeps the room.",
+   "objective": "Go and hear Bricktop sing.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:jb_bricktop",
+     "delta": 1,
+     "label": "Hear Bricktop"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 12,
+     "inspiration": 6
+    }
+   },
+   "outro": "Bricktop becomes a friend for life. In her place you can stop being the danse sauvage and just be a girl from St. Louis.",
+   "actions": [
+    {
+     "id": "jb_bricktop",
+     "label": "Hear Bricktop sing at Le Grand Duc, rue Pigalle",
+     "location": "cabaret",
+     "minutes": 120,
+     "needs": {
+      "social": 10,
+      "energy": -4
+     },
+     "story": {
+      "title": "Le Grand Duc",
+      "body": "Twelve tables, a piano, and every musician in Paris after midnight. Bricktop teaches the Prince of Wales the Charleston, or says she does."
+     },
+     "once": true
+    }
+   ]
+  },
+  {
    "id": "talk",
    "title": "The talk of Paris",
    "intro": "Painters want to draw you, writers want to meet you, couturiers want to dress you.",
@@ -140,6 +178,51 @@
     }
    },
    "outro": "You learn French, fast, and start to answer back in it."
+  },
+  {
+   "id": "simenon",
+   "title": "Georges",
+   "intro": "A young Belgian writer, Georges Simenon, turns his stories out by the dozen under a dozen names. He's besotted with you, and offers to be your secretary.",
+   "objective": "Talk to Georges Simenon, and decide.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:simenon",
+     "delta": 1,
+     "label": "Talk to Georges"
+    },
+    {
+     "type": "flag",
+     "flag": "chose:baker:simenon",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 8
+    }
+   },
+   "outro": "He answers your letters and keeps your diary for a while. Then he goes back to writing, and in 1931 he invents Inspector Maigret.",
+   "choices": [
+    {
+     "id": "keep",
+     "label": "Keep him close: secretary, and more",
+     "text": "He moves in and out of your life for a year. (Simenon worked for Baker and was briefly her lover.)",
+     "rewards": {
+      "needs": {
+       "inspiration": 8
+      }
+     }
+    },
+    {
+     "id": "send",
+     "label": "Send him back to his own writing",
+     "text": "He goes, half relieved. (Simenon later said he left so as not to become 'Mr Josephine Baker'.)",
+     "rewards": {
+      "rep": 1
+     }
+    }
+   ]
   },
   {
    "id": "folies",
