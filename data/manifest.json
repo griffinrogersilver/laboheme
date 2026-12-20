@@ -20,7 +20,8 @@
     "morrison",
     "custom_bohemian",
     "beauvoir",
-    "sartre"
+    "sartre",
+    "picasso"
   ],
   "scenes": [
     "seine"
@@ -36,6 +37,7 @@
     "morrison",
     "beauvoir",
     "sartre",
+    "picasso",
     "world"
   ]
 }
