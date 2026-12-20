@@ -84,6 +84,46 @@
    ]
   },
   {
+   "id": "fernando",
+   "title": "Cirque Fernando",
+   "intro": "At the Cirque Fernando on boulevard Rochechouart, a rider stands on a galloping horse while the ringmaster cracks his whip.",
+   "objective": "Sketch the riders at the Cirque Fernando.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:tl_fernando",
+     "delta": 1,
+     "label": "Sketch at the circus"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 10
+    }
+   },
+   "outro": "Your big canvas of the equestrienne will hang in the foyer of the Moulin Rouge when it opens.",
+   "actions": [
+    {
+     "id": "tl_fernando",
+     "label": "Sketch the riders at the Cirque Fernando",
+     "location": "cabaret",
+     "minutes": 150,
+     "once": true,
+     "needs": {
+      "inspiration": -6,
+      "social": 6
+     },
+     "story": {
+      "title": "Cirque Fernando",
+      "body": "The ring tilts in your drawing as if the whole circus were spinning. The clown leans on the barrier and watches you draw."
+     },
+     "xp": {
+      "painting": 10
+     }
+    }
+   ]
+  },
+  {
    "id": "suzanne",
    "title": "Suzanne",
    "intro": "Your neighbour downstairs at rue Tourlaque, a model called Maria, has been drawing in secret — and well.",
@@ -126,6 +166,40 @@
    "outro": "Theo buys your painting of a young woman at her powder, \"Poudre de riz\", for the gallery."
   },
   {
+   "id": "mother",
+   "title": "Letters to Albi",
+   "intro": "Your mother, the Countess, pays for the studio. Your letters home are long, affectionate and very selective.",
+   "objective": "Decide what to tell your mother.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:lautrec:mother",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "choices": [
+    {
+     "id": "truth",
+     "label": "Tell her about Bruant, the cabarets and the dancers",
+     "text": "She writes back worried, and sends the money anyway. (His mother supported him all his life, knowing more than he told her.)",
+     "rewards": {
+      "needs": {
+       "social": 4
+      }
+     }
+    },
+    {
+     "id": "selective",
+     "label": "Tell her about museums, Cormon and the weather",
+     "text": "Your letters are charming. You'll have to keep writing them. (Lautrec wrote to his mother constantly.)",
+     "rewards": {
+      "money": 10
+     }
+    }
+   ]
+  },
+  {
    "id": "brussels",
    "title": "An invitation",
    "intro": "The critic Octave Maus invites you to show with Les XX in Brussels, the most adventurous exhibition in Europe.",
@@ -158,6 +232,22 @@
      }
     }
    ]
+  },
+  {
+   "id": "moulin",
+   "title": "Next year",
+   "intro": "Everyone says a new dance hall is coming to the boulevard de Clichy, with a red windmill on the roof.",
+   "objective": "Reach reputation 14.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 14
+    }
+   ],
+   "rewards": {
+    "rep": 2
+   },
+   "outro": "The Moulin Rouge opens in October 1889 and gives you a table of your own. In 1891 your poster of La Goulue makes you famous overnight. You drink too much and work too hard; in 1899 your family has you treated in a clinic at Neuilly. You die at your mother's château of Malromé in September 1901, aged thirty-six."
   }
  ]
 }

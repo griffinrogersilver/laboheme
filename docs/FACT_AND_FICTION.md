@@ -219,6 +219,18 @@ Some lives go on into a later era of the game once their first story is finished
 - **Monet:** he painted from a studio boat at Argenteuil; Manet painted him at work in it in the
   summer of 1874, with Camille under the awning. Through the 1870s Monet wrote repeatedly to Manet
   for money, and Manet helped. *Interpretation:* the effect on the debt is a game rule.
+- **Lautrec:** his *Equestrienne (At the Cirque Fernando)* (1887–88) hung in the foyer of the
+  Moulin Rouge, which opened in October 1889; the La Goulue poster came in 1891; he was treated in
+  a clinic at Neuilly in 1899 and died at Malromé in September 1901. His mother paid for his life
+  in Paris and received constant letters. *Interpretation:* the choice of what to tell her is the
+  game's.
+- **Cézanne:** Zola was his friend from school in Aix and knew about Hortense; in 1878 he sent her
+  money when the allowance was cut. At Gachet's in 1873 Cézanne made a few etchings, one a
+  portrait of Guillaumin. Zola's novel *L'Œuvre* (1886) ended the friendship. *Interpretation:*
+  the choice to stay silent is the game's.
+- **Satie:** he fell out with Salis at the Chat Noir and moved to the Auberge du Clou, where he met
+  Debussy; lines from his friend Contamine de Latour's poem "Les Antiques" were printed with the
+  first Gymnopédie in 1888.
 
 ## 4. Choices that let you depart from history
 

@@ -38,6 +38,7 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 144–148](days-144-148.md) | 144-148 | Kiki, Renoir; life threads — the turn towards depth | 4 |
 | [Days 149–153](days-149-153.md) | 149-153 | Later chapters for ten lives; choices that last | 5 |
 | [Days 154–158](days-154-158.md) | 154-158 | Choices remembered across every story; choices in later chapters | 5 |
+| [Days 159–163](days-159-163.md) | 159-163 | Owner's interview; v3.2.0 published; fuller first stories for eleven lives | 5 |
 
 ## Long-lived branches
 

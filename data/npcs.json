@@ -2397,7 +2397,23 @@
   "home": {
    "address": "Rue La Condamine, Batignolles",
    "exit": "west"
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "cezanne:confide",
+    "lines": [
+     "Your secret's safe, Paul. Kiss the boy for me.",
+     "If your father ever finds out, write to me first."
+    ]
+   },
+   {
+    "flag": "cezanne:silent",
+    "lines": [
+     "You're hiding something, Paul. You always were a bad liar.",
+     "Paint, then. We'll talk when you're ready."
+    ]
+   }
+  ]
  },
  {
   "id": "bastien",
