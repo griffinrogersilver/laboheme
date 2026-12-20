@@ -37,7 +37,20 @@ static func load_scene(scene_id: String) -> RefCounted:
 	m.exits = d.get("exits", {})
 	m.residents = d.get("residents", [])
 	m.reach = d.get("reach", {})
+	# Day 170: a scene can be laid out differently in one era (same size, same places):
+	# "maps_by_era": {"1925": {"map": [...], "buildings": [...], "slot_tiles": {...}}}.
+	var over: Dictionary = d.get("maps_by_era", {}).get(Game.era_id, {})
+	if not over.is_empty():
+		m.rows = over.get("map", m.rows)
+		m.buildings = over.get("buildings", m.buildings)
+		m.slot_tiles = over.get("slot_tiles", m.slot_tiles)
+		m.garlands = over.get("garlands", m.garlands)
 	return m
+
+
+## Day 170: true when this scene is laid out differently in some era.
+func has_era_maps() -> bool:
+	return not Data.scenes.get(id, {}).get("maps_by_era", {}).is_empty()
 
 
 func width() -> int:

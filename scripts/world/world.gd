@@ -69,6 +69,8 @@ func size_px() -> Vector2:
 
 
 func _on_era_changed(_e: String) -> void:
+	if scene != null and scene.has_era_maps():
+		_set_scene(scene.id)   # day 170: this quarter looks different in this era
 	rebuild()
 
 
