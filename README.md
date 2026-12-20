@@ -61,6 +61,7 @@ to GitHub from the build session.
 | `bohemian-paris-day-160.bundle` | checkpoint (day 160: Owner's interview, v3.2.0, deeper stories) |
 | `bohemian-paris-day-164.bundle` | checkpoint (day 164: Fuller first stories, thirteen lives) |
 | `bohemian-paris-day-168.bundle` | checkpoint (day 168: Every life deeper) |
+| `bohemian-paris-day-172.bundle` | checkpoint (day 172: Kerlan, Montmartre 1925, Satie 1925) |
 | `bohemian-paris-latest.bundle` | everything, including the GitHub upload and the 5-day progress reports |
 
 Restore:
