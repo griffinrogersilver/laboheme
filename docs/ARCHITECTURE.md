@@ -52,6 +52,7 @@ data/*.json ──► Data (autoload) ──► systems (scripts/systems/*.gd, s
 | World state | `systems/weather.gd`, `random_events.gd`, `collection.gd`, `season_review.gd`, `calendar.gd` | weather, daily events, the collection market, season card, Upcoming | — |
 | Player helpers | `systems/guide.gd`, `help.gd`, `keybinds.gd`, `lives.gd`, `leveling.gd` | tips, manual, bindings, past lives, XP curve | — |
 | Real history | `systems/history.gd` | dated history cards from `data/history/` after plot steps, at story ends or on era days | plots |
+| Scenes and trains | `world/scene_map.gd` (a scene from data), `systems/scene_travel.gd` (trains: an action provider), `Game.scene_id` (saved) | the Seine, Argenteuil, Giverny; who lives where; getting there | world, main |
 | Café card game | `systems/card_game.gd` (rules, also an action provider and a journal section), `ui/card_table.gd` (the table), `ui/card_view.gd` (one drawn card) | Le Jeu des Bohèmes: deck, betting, bataille, the artists you've met | careers (for each card's lesson) |
 | Saving | `systems/save_load.gd` | `FIELDS` (what is saved), three slots | Game |
 | World | `world/world.gd`, `scene_map.gd`, `daylight.gd`, `night_lights.gd`, `fairy_lights.gd`, `npc.gd`, `player.gd`, `weather_fx.gd`, `name_tag.gd`; art in `art/facades.gd`, `art/props.gd` | the scene from `data/scenes/`, light over the day, people walking home, weather effects, labels | systems (read only) |
@@ -86,6 +87,15 @@ artists on the face cards (name, years, a one-line bio, their pixel look), which
 suit teaches, and the rules (ante, raises, the own-art bonus, how often the house folds). Swap
 an artist by editing one entry; the validator checks that every suit has J, Q, K and A and
 that the deck still teaches all six careers.
+
+**…add a scene** (another village, a park, a quarter)? Write `data/scenes/<id>.json` like
+`argenteuil.json`: the `map` and its `legend`, `slots` (places), `buildings`, `props`,
+`garlands`, `exits`, `residents` (who lives there in which eras, where they stand, where they
+sleep) and `reach` (the train from Paris: label, eras, fare, minutes). Add its places to
+`data/locations.json` with their actions and list the scene in `data/manifest.json`. A country
+scene needs a `country_station` slot for the train back. The validator checks all of it;
+`scripts/systems/scene_travel.gd` offers the train automatically. NPCs who only live in a
+scene get `"scene_only": true` so they don't also walk the streets of Paris.
 
 **…add a history card?** One entry in `data/history/<life>.json` (see docs/HISTORY.md).
 
