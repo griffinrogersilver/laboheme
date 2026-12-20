@@ -528,7 +528,7 @@
   {
    "kind": "poster_wall",
    "x": 18,
-   "y": 3,
+   "y": 4,
    "variant": 1,
    "eras": [
     "1887"
@@ -538,7 +538,7 @@
   {
    "kind": "poster_wall",
    "x": 18,
-   "y": 3,
+   "y": 4,
    "variant": 2,
    "eras": [
     "1925"
@@ -548,7 +548,7 @@
   {
    "kind": "poster_wall",
    "x": 18,
-   "y": 3,
+   "y": 4,
    "variant": 4,
    "eras": [
     "1947"

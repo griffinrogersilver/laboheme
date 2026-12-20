@@ -416,6 +416,21 @@ for sid in _manifest.get("scenes", []):
         for n in [pr.get("note", "")] + list(pr.get("notes", {}).values()):
             if len(n) > 170:
                 errors.append(f"{where}: prop {pr.get('kind')} caption over 170 characters: {n[:40]}")
+    # Day 125: a caption is only useful if you can stand beside it.
+    def _open_tile(x, y):
+        if not (0 <= y < len(rows) and 0 <= x < len(rows[0])):
+            return False
+        ch = rows[y][x]
+        if ch in slots:
+            return ch not in sc.get("solid_slots", [])
+        return not legend.get(ch, {}).get("solid")
+    for pr in sc.get("props", []):
+        if not (pr.get("note") or pr.get("notes")):
+            continue
+        _w, _h = _PROP_SIZES.get(pr.get("kind"), (1, 1))
+        _near = [(x, y) for x in range(pr["x"] - 1, pr["x"] + _w + 1) for y in range(pr["y"] - 1, pr["y"] + _h + 1)]
+        if not any(_open_tile(x, y) for x, y in _near):
+            errors.append(f"{where}: the caption on {pr.get('kind')} at {pr['x']},{pr['y']} can't be read — no open tile beside it")
     # Day 92: props mustn't cut the street apart — every walkable tile and every door's step is reachable.
     # Day 122: checked in every era, since solid props come and go.
     for _era in sorted(eras):
