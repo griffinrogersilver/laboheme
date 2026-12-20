@@ -24,7 +24,8 @@
     "picasso",
     "dali",
     "valadon",
-    "baker"
+    "baker",
+    "lautrec"
   ],
   "scenes": [
     "seine",
@@ -48,6 +49,7 @@
     "dali",
     "valadon",
     "baker",
+    "lautrec",
     "world"
   ]
 }

@@ -1,0 +1,163 @@
+{
+ "id": "lautrec",
+ "title": "Le Mirliton",
+ "character": "lautrec",
+ "ending_title": "Moulin Rouge",
+ "summary": "1887: a young aristocrat-painter draws the singers and dancers of Montmartre, befriends Van Gogh, and gets his first invitation abroad.",
+ "steps": [
+  {
+   "id": "caulaincourt",
+   "title": "Rue Caulaincourt",
+   "intro": "Your studio is at the top of the building on the corner of rue Tourlaque. It's never been tidied and never will be.",
+   "objective": "Paint at the studio twice.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:paint_canvas",
+     "delta": 2,
+     "label": "Paint at the studio"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 10
+    }
+   },
+   "outro": "Models, friends and hangers-on climb the stairs at all hours."
+  },
+  {
+   "id": "cormon",
+   "title": "Cormon's",
+   "intro": "At Fernand Cormon's teaching studio you met a red-haired Dutchman who argued with everyone: Vincent van Gogh.",
+   "objective": "Become friends with Van Gogh (20).",
+   "conditions": [
+    {
+     "type": "rel",
+     "npc": "van_gogh",
+     "value": 20
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 10
+    }
+   },
+   "outro": "You draw him in pastel at a café table, in profile, a glass in front of him.",
+   "dialogue": {
+    "van_gogh": "Lautrec. You paint people the way they are at three in the morning. I like that."
+   }
+  },
+  {
+   "id": "mirliton",
+   "title": "Le Mirliton",
+   "intro": "Aristide Bruant sings insults at his customers on the boulevard Rochechouart, and they love it. He hangs your paintings on his walls.",
+   "objective": "Draw at the cabaret twice.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "lt_bruant",
+     "delta": 2,
+     "label": "Nights at Le Mirliton"
+    }
+   ],
+   "rewards": {
+    "rep": 4
+   },
+   "outro": "Bruant asks you for a cover for one of his songs: your first lithograph.",
+   "actions": [
+    {
+     "id": "lt_bruant",
+     "label": "Draw the singers and the crowd at the cabaret",
+     "location": "cabaret",
+     "minutes": 150,
+     "needs": {
+      "energy": -8,
+      "social": 8,
+      "inspiration": 6
+     },
+     "xp": {
+      "painting": 12
+     },
+     "career_xp": 12,
+     "counter": "lt_bruant"
+    }
+   ]
+  },
+  {
+   "id": "suzanne",
+   "title": "Suzanne",
+   "intro": "Your neighbour downstairs at rue Tourlaque, a model called Maria, has been drawing in secret — and well.",
+   "objective": "Go up to Montmartre and talk to Suzanne Valadon.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:valadon",
+     "delta": 1,
+     "label": "Talk to Valadon"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 15
+    }
+   },
+   "outro": "You start calling her Suzanne. You paint her, she draws you, and you tell everyone she's an artist.",
+   "dialogue": {
+    "valadon": "You looked at my drawings. Nobody looks at my drawings. Now paint me properly."
+   }
+  },
+  {
+   "id": "goupil",
+   "title": "Rice powder",
+   "intro": "Theo van Gogh runs a branch of the dealers Goupil, and he's looking at your work.",
+   "objective": "Sell a work.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "sell_any",
+     "delta": 1,
+     "label": "Sell something"
+    }
+   ],
+   "rewards": {
+    "money": 60,
+    "rep": 3
+   },
+   "outro": "Theo buys your painting of a young woman at her powder, \"Poudre de riz\", for the gallery."
+  },
+  {
+   "id": "brussels",
+   "title": "An invitation",
+   "intro": "The critic Octave Maus invites you to show with Les XX in Brussels, the most adventurous exhibition in Europe.",
+   "objective": "Decide what to send.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:lautrec:brussels",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "choices": [
+    {
+     "id": "send",
+     "label": "Send your best work to Brussels",
+     "text": "Your pictures hang in Brussels in February 1888 and are well received. (Historically, Lautrec showed eleven works with Les XX in 1888.)",
+     "rewards": {
+      "rep": 6
+     }
+    },
+    {
+     "id": "stay",
+     "label": "Keep everything for Paris",
+     "text": "You keep the work at home. (Historically, he sent eleven pieces to Les XX in 1888.)",
+     "rewards": {
+      "xp": {
+       "painting": 15
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
