@@ -133,6 +133,23 @@ game rearranges, compresses or fills in.
 
 ---
 
+### Later chapters
+
+Some lives go on into a later era of the game once their first story is finished (day 149).
+
+- **Cézanne, "Boulevard des Capucines" (1874).** *Fact:* at the first independent exhibition
+  (35 boulevard des Capucines, 15 April to 15 May 1874) he showed three pictures: *The Hanged
+  Man's House*, *A Modern Olympia* (owned by Dr Gachet) and a landscape at Auvers. Critics
+  mocked the *Olympia*. *The Hanged Man's House* was the first picture he sold to a collector.
+  He showed sixteen works in 1877. *Interpretation:* Pissarro's encouragement, the "fifty
+  years" line and the café scene are invented; the reputation needed to sell is a game rule.
+- **Monet, "Water Lilies" (1925).** *Fact:* he had a cataract operation in 1923, built the big
+  studio for the panels in 1915, offered the Water Lilies to France the day after the
+  Armistice, kept reworking them, and died at Giverny on 5 December 1926; the Orangerie
+  rooms opened in May 1927. Clemenceau urged him to finish; Blanche Hoschedé-Monet kept
+  house. A gardener cleaned the lily pads from a boat, and Monet paid towards tarring the
+  village road against the dust. *Interpretation:* both conversations are invented.
+
 ## 4. Choices that let you depart from history
 
 When a story offers a choice, the game tells you what the real person did. Whatever you

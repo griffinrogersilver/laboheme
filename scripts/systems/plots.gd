@@ -205,6 +205,7 @@ static func _complete_step(pid: String, step: Dictionary) -> void:
 	if int(st["step"]) >= steps.size():
 		st["done"] = true
 		Game.bump("plot_done:" + pid)
+		_announce_later_chapters(pid)
 		Events.story_card.emit(plot["title"] + " — " + step.get("title", ""), body + "\n\n— " + plot.get("ending_title", "The End") + " —")
 	else:
 		var nxt: Dictionary = steps[int(st["step"])]
@@ -294,6 +295,10 @@ static func dialogue_override(npc_id: String) -> String:
 ## Day 135: a guest story set in one era ("era" on the plot) stays off the HUD until you're in
 ## that era or have started it, so the corner shows what you can do now. The journal lists all.
 static func _shows_now(pid: String) -> bool:
+	# Day 149: a later chapter ("after": story id) waits until that story is finished.
+	var after: String = Data.plots[pid].get("after", "")
+	if after != "" and not Game.plot_state.get(after, {}).get("done", false):
+		return false
 	var era: String = Data.plots[pid].get("era", "")
 	if era == "" or era == Game.era_id:
 		return true
@@ -321,3 +326,12 @@ static func objective_lines() -> Array:
 		var obj := text(step, "objective")
 		out.append("%s: %s" % [Data.plots[pid]["title"], obj if obj != "" else step.get("title", "")])
 	return out
+
+
+## Day 149: finishing a story tells you where your life goes on, if it has a later chapter.
+static func _announce_later_chapters(done_pid: String) -> void:
+	for pid in Game.plot_state:
+		var p: Dictionary = Data.plots[pid]
+		if p.get("after", "") == done_pid:
+			var era_name: String = Data.era(String(p.get("era", ""))).get("name", p.get("era", ""))
+			Events.toast.emit("Your story goes on in %s: “%s”. Travel there through the café clock." % [era_name, p.get("title", pid)])

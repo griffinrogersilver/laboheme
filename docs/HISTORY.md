@@ -405,6 +405,15 @@ Durand-Ruel) are standard facts found in any reference. Everyone on a card has d
 itself is invented: Ondine's deck from the Café des Heures Perdues, which is why every era's
 café can play it.
 
+## Day 149: later chapters
+
+- Cézanne in 1874: three works in the catalogue, *A Modern Olympia* lent by Gachet, *The Hanged
+  Man's House* his first sale to a collector, sixteen works in 1877 (Musée d'Orsay; The History
+  of Art, "Cézanne, Pissarro and the Impressionist Years").
+- Monet in 1925: road tarring against dust and the gardener in the boat (NGV Monet timeline;
+  Fine Arts Museums of San Francisco, "Late Monet"); cataract operation 1923, death 5 December
+  1926, Orangerie opened May 1927 (Musée de l'Orangerie).
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.
