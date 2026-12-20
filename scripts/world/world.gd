@@ -71,7 +71,22 @@ func size_px() -> Vector2:
 func _on_era_changed(_e: String) -> void:
 	if scene != null and scene.has_era_maps():
 		_set_scene(scene.id)   # day 170: this quarter looks different in this era
+		_unstick_player()
 	rebuild()
+
+
+## Day 170: if the new layout put a wall where the player stands, step to the nearest open tile.
+func _unstick_player() -> void:
+	if player == null or not is_solid_at(player.position):
+		return
+	var here := Vector2i(floori(player.position.x / T), floori(player.position.y / T))
+	for r in range(1, 12):
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var t := here + Vector2i(dx, dy)
+				if t.x >= 0 and t.y >= 0 and t.x < scene.width() and t.y < scene.height() and not scene.is_solid(t):
+					player.position = Vector2(t.x * T + T / 2.0, t.y * T + T / 2.0)
+					return
 
 
 func rebuild() -> void:
