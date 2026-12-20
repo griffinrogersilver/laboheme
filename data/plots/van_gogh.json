@@ -127,6 +127,46 @@
    "outro": "Paint on credit: the most precious thing in Paris."
   },
   {
+   "id": "tanguy_portrait",
+   "title": "Père Tanguy",
+   "intro": "You want to thank the old colour merchant the only way you can: with a portrait.",
+   "objective": "Paint père Tanguy.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:vg_tanguy_portrait",
+     "delta": 1,
+     "label": "Paint père Tanguy"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 12
+    }
+   },
+   "outro": "You seat him in front of your Japanese prints, square and patient as a Buddha. He hangs it in the shop and won't sell it.",
+   "actions": [
+    {
+     "id": "vg_tanguy_portrait",
+     "label": "Paint père Tanguy in front of your Japanese prints",
+     "location": "studio",
+     "minutes": 180,
+     "once": true,
+     "needs": {
+      "energy": -8,
+      "inspiration": -6
+     },
+     "story": {
+      "title": "Portrait du Père Tanguy",
+      "body": "Mount Fuji behind his hat, geishas at his shoulders, and the old man in the middle in his worker's jacket, hands folded. He says it makes him look like a saint. You say he is one."
+     },
+     "xp": {
+      "painting": 12
+     }
+    }
+   ]
+  },
+  {
    "id": "tambourin",
    "title": "Prints at the Tambourin",
    "intro": "Agostina Segatori's café on the boulevard de Clichy has tambourine-shaped tables and empty walls.",
@@ -162,6 +202,43 @@
     "career_xp": 30
    },
    "outro": "Japan, you decide, is wherever the light is strong. Perhaps the south of France."
+  },
+  {
+   "id": "agostina",
+   "title": "Agostina",
+   "intro": "Agostina Segatori, who runs the Tambourin, let you hang your pictures there and paint her at a table. Now the café is failing, and the two of you have quarrelled.",
+   "objective": "Decide about the pictures on the Tambourin's walls.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:van_gogh:agostina",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "outro": "The Tambourin goes bankrupt within the year.",
+   "choices": [
+    {
+     "id": "fetch",
+     "label": "Go and take your canvases back",
+     "text": "There's a scene in the doorway, and you carry the pictures home. (Accounts differ on what Van Gogh got back from the Tambourin.)",
+     "rewards": {
+      "needs": {
+       "social": -6
+      }
+     }
+    },
+    {
+     "id": "leave",
+     "label": "Leave them. She was kind to you",
+     "text": "When the café is sold up, your canvases go with the furniture, for next to nothing. (Accounts differ on what Van Gogh got back from the Tambourin.)",
+     "rewards": {
+      "needs": {
+       "inspiration": 4
+      }
+     }
+    }
+   ]
   },
   {
    "id": "petit",

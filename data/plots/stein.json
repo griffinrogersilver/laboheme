@@ -81,6 +81,43 @@
    "outro": "In 1925 a small Paris press finally publishes the whole of “The Making of Americans”. Almost no one reads it all."
   },
   {
+   "id": "composition",
+   "title": "Composition as Explanation",
+   "intro": "The undergraduates at Cambridge and Oxford want you to come and explain yourself. Nobody has ever asked you to before.",
+   "objective": "Write the lecture.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:gs_lecture",
+     "delta": 1,
+     "label": "Write the lecture"
+    }
+   ],
+   "rewards": {
+    "rep": 2
+   },
+   "outro": "In June 1926 you read 'Composition as Explanation' to packed rooms. The young men argue with you afterwards, which you enjoy enormously.",
+   "actions": [
+    {
+     "id": "gs_lecture",
+     "label": "Write the lecture for Cambridge and Oxford",
+     "location": "home",
+     "minutes": 180,
+     "once": true,
+     "needs": {
+      "inspiration": -8
+     },
+     "story": {
+      "title": "Composition as Explanation",
+      "body": "Everything is the same except composition and time, you write, and time and composition is what makes everything different. Alice types it and says it's very clear. You aren't sure that's a compliment."
+     },
+     "xp": {
+      "prose": 12
+     }
+    }
+   ]
+  },
+  {
    "id": "lost",
    "title": "A lost generation",
    "intro": "A garage owner grumbled that the young men who went through the war are a “génération perdue”. You repeat it to Hemingway: that's what you all are, a lost generation.",
@@ -163,6 +200,41 @@
     "career_xp": 40
    },
    "outro": "Some of your new painters will be forgotten. That is the risk of having an eye."
+  },
+  {
+   "id": "falling_out",
+   "title": "Hemingway",
+   "intro": "Hemingway has written a parody of Sherwood Anderson, who sent him to you in the first place. He's grown too big for the rue de Fleurus.",
+   "objective": "Decide what Hemingway is to you now.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:stein:falling_out",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "outro": "In time he'll write about you, and you about him, and neither of you will be kind.",
+   "choices": [
+    {
+     "id": "forgive",
+     "label": "Forgive him. He's young",
+     "text": "He comes back on Saturdays for a while. (They drifted apart in the late 1920s; Stein's 1933 Autobiography mocked him, and he answered in A Moveable Feast.)",
+     "rewards": {
+      "needs": {
+       "social": 6
+      }
+     }
+    },
+    {
+     "id": "cut",
+     "label": "Cut him off. He has no gratitude",
+     "text": "Alice is pleased. (They drifted apart in the late 1920s; Stein's 1933 Autobiography mocked him, and he answered in A Moveable Feast.)",
+     "rewards": {
+      "rep": 1
+     }
+    }
+   ]
   },
   {
    "id": "auto",

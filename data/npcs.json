@@ -635,6 +635,20 @@
   },
   "lines_if": [
    {
+    "flag": "van_gogh:fetch",
+    "lines": [
+     "You shouted at Agostina in the street? Vincent.",
+     "At least the pictures are safe. Put them under the bed."
+    ]
+   },
+   {
+    "flag": "van_gogh:leave",
+    "lines": [
+     "Your pictures are gone with her tables and chairs. Paint more.",
+     "You can't let everything go, Vincent."
+    ]
+   },
+   {
     "flag": "van_gogh:stay",
     "lines": [
      "You stayed. I know what it cost you. Thank you, Vincent.",
@@ -694,6 +708,18 @@
      "You hide your drawings from me. Why?",
      "I know you draw, Maria. The whole house knows."
     ]
+   },
+   {
+    "flag": "valadon:name",
+    "lines": [
+     "Maria, half Montmartre swears it isn't them. The other half isn't asked."
+    ]
+   },
+   {
+    "flag": "valadon:silent",
+    "lines": [
+     "You keep the boy's father to yourself. Wise woman."
+    ]
    }
   ]
  },
@@ -750,7 +776,21 @@
    "address": "Over Le Tambourin, 62 boulevard de Clichy",
    "area": "Montmartre",
    "exit": "north"
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "van_gogh:fetch",
+    "lines": [
+     "You took them all. Good. I have enough to sell."
+    ]
+   },
+   {
+    "flag": "van_gogh:leave",
+    "lines": [
+     "You left your pictures. You're a strange man, Vincent, and a kind one."
+    ]
+   }
+  ]
  },
  {
   "id": "bernard",
@@ -865,7 +905,23 @@
    "address": "113 rue Notre-Dame-des-Champs, over a sawmill",
    "area": "Montparnasse",
    "exit": "south"
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "stein:forgive",
+    "lines": [
+     "Miss Stein says I'm forgiven. I didn't know I'd done anything.",
+     "She taught me a lot. I'll say so when it suits me."
+    ]
+   },
+   {
+    "flag": "stein:cut",
+    "lines": [
+     "Miss Stein's door is shut. Fine. I had the best of her.",
+     "Alice never liked me. Now she's won."
+    ]
+   }
+  ]
  },
  {
   "id": "fitzgerald",
