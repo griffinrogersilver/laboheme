@@ -1,4 +1,4 @@
-# Status — v3.1.0 ready to publish; v3.2 on main (day 133), 2026-12-19
+# Status — v3.1.0 ready to publish; v3.2 on main (day 138), 2026-12-19
 
 **Stopping point:** v3.1 is complete, tested on the target machine and merged to `main`.
 It is ready but not published: publishing is the owner's call (see below). Nothing is half-done.
@@ -10,5 +10,5 @@ It is ready but not published: publishing is the owner's call (see below). Nothi
 | Testing | `tools/run_tests_background.sh tests` / `smoke` with the editor open, or CI on every push |
 | GitHub | https://github.com/griffinrogersilver/laboheme: `checkpoints/day-04` … `day-108`, `release/v1.0.0` … `v3.0.0`, `backups` branch with bundles |
 | Waiting on the owner | Publish v3.1.0: `git push origin main:release/v3.1.0` |
-| Since v3.1 (v3.2, on `main`) | Out of Paris: Argenteuil (1872, 1874), Giverny (1925, 1929), Montmartre (1874, 1887) and Auvers-sur-Oise (1872, 1874), each with its people and places; Montparnasse (1925, 1929, 1947), Les Halles and the Latin Quarter (every era); street furniture by era with historical captions (in Paris and the villages), glowing at night; the guest story Left Bank (1925); new lives: Paul Cézanne (1872), Toulouse-Lautrec, Suzanne Valadon, Erik Satie (1887), Colette and Josephine Baker (1925); the guest story Contact Sheets (1947); the players' guide docs/FACT_AND_FICTION.md; 4402/4402 tests |
-| Next | A 1947 or 1971 guest story through the new quarters; more lives; more lives; v3.2 release when the owner wants it |
+| Since v3.1 (v3.2, on `main`) | Out of Paris: Argenteuil (1872, 1874), Giverny (1925, 1929), Montmartre (1874, 1887) and Auvers-sur-Oise (1872, 1874), each with its people and places; Montparnasse (1925, 1929, 1947), Les Halles and the Latin Quarter (every era); street furniture by era with historical captions (in Paris and the villages), glowing at night; the guest story Left Bank (1925); new lives: Paul Cézanne (1872), Toulouse-Lautrec, Suzanne Valadon, Erik Satie (1887), Colette and Josephine Baker (1925); a guest story in every era (After the Fire, The Hanging, The Iron Tower, Left Bank, Biguine, Contact Sheets, and the 1971 Poet on Sabbatical); the players' guide docs/FACT_AND_FICTION.md; 4518/4518 tests |
+| Next | More lives; more street detail; more lives; v3.2 release when the owner wants it |
