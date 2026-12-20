@@ -1,0 +1,416 @@
+{
+ "rimbaud": [
+  {
+   "kind": "bond",
+   "npc": "verlaine",
+   "start": 40,
+   "drift_after": 2,
+   "drift": 3,
+   "muse_at": 60,
+   "muse": 5,
+   "beats": [
+    {
+     "at": 60,
+     "title": "Nights of verse",
+     "text": "Nights in the cafés of the Latin Quarter with Verlaine, reading each other's lines until the lamps go out."
+    },
+    {
+     "at": 85,
+     "title": "He'd leave everything",
+     "text": "Verlaine says he'd leave his wife, his child, his job hunting, everything, for poetry and for you. You believe him, for now."
+    }
+   ],
+   "strain": {
+    "below": 15,
+    "title": "Back to Mathilde",
+    "text": "Verlaine has gone back to Mathilde and the baby, for a while. Paris is dull without him, and you let everyone know it.",
+    "inspiration": 6
+   }
+  }
+ ],
+ "verlaine": [
+  {
+   "kind": "bond",
+   "npc": "rimbaud",
+   "start": 40,
+   "drift_after": 2,
+   "drift": 3,
+   "muse_at": 60,
+   "muse": 5,
+   "beats": [
+    {
+     "at": 60,
+     "title": "The boy from Charleville",
+     "text": "Rimbaud rewrites everything you thought poetry was. Your own lines start to change."
+    },
+    {
+     "at": 85,
+     "title": "Everyone knows",
+     "text": "Mathilde knows. Her parents know. Half the Latin Quarter knows. You can't stop."
+    }
+   ],
+   "strain": {
+    "below": 15,
+    "title": "Charleville",
+    "text": "Rimbaud has gone home to Charleville in a sulk, so you can patch things up with Mathilde. You write to him every other day.",
+    "inspiration": 6
+   }
+  },
+  {
+   "kind": "allowance",
+   "from": "Your mother's money",
+   "label": "Your mother's money",
+   "amount": 25,
+   "every": 7,
+   "needs_letter": true,
+   "letter_label": "Write to your mother for money",
+   "no_letter": "Your mother hasn't heard from you. No money this week.",
+   "letter_done": "You write your mother a loving letter. You'll ask about money in the postscript."
+  }
+ ],
+ "monet": [
+  {
+   "kind": "bond",
+   "npc": "camille",
+   "start": 60,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 75,
+     "title": "In the garden",
+     "text": "Camille sits in the garden at Argenteuil with Jean in the grass, and you paint them before the light moves."
+    }
+   ],
+   "strain": {
+    "below": 20,
+    "title": "At the easel, not at home",
+    "text": "Camille says you live at the easel and not at home. She's not wrong.",
+    "inspiration": 6
+   }
+  },
+  {
+   "kind": "debt",
+   "from": "Debts in Argenteuil",
+   "title": "Debts in Argenteuil",
+   "start": 150,
+   "interest": 0.05,
+   "pressure": "Your creditors in Argenteuil are losing patience.",
+   "pay_label": "Pay your creditors",
+   "clear_title": "Square, for a week",
+   "clear_text": "For one week you owe nobody. You write to Manet anyway, to say thank you for last time."
+  }
+ ],
+ "renoir": [
+  {
+   "kind": "bond",
+   "npc": "monet",
+   "start": 50,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 70,
+     "title": "Side by side",
+     "text": "You and Monet paint the same view side by side, swapping brushes, paint and insults."
+    }
+   ]
+  }
+ ],
+ "cezanne": [
+  {
+   "kind": "allowance",
+   "from": "Your father's allowance",
+   "label": "Your father's allowance",
+   "amount": 30,
+   "every": 7,
+   "needs_letter": true,
+   "letter_label": "Write to your father in Aix (and say nothing about Hortense)",
+   "no_letter": "Your father hasn't heard from you. The money doesn't come.",
+   "letter_done": "A dutiful letter to Aix about your work. Not a word about Hortense or the boy."
+  },
+  {
+   "kind": "bond",
+   "npc": "pissarro",
+   "start": 40,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 70,
+     "title": "Our Cézanne",
+     "text": "Pissarro calls you \"our Cézanne\" in his letters. Nobody has believed in you like this."
+    }
+   ]
+  }
+ ],
+ "van_gogh": [
+  {
+   "kind": "bond",
+   "npc": "theo",
+   "start": 50,
+   "drift_after": 2,
+   "drift": 3,
+   "muse_at": 65,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 70,
+     "title": "Colour on the walls",
+     "text": "Theo hangs one of your bright new canvases in the flat on rue Lepic. He says the colour is a revelation."
+    }
+   ],
+   "strain": {
+    "below": 20,
+    "title": "Almost unbearable",
+    "text": "Theo has written to your sister that living with you is almost unbearable. You can read it on his face.",
+    "inspiration": 6
+   }
+  },
+  {
+   "kind": "allowance",
+   "from": "Money from Theo",
+   "label": "Money from Theo",
+   "amount": 25,
+   "every": 7,
+   "needs_letter": false
+  }
+ ],
+ "lautrec": [
+  {
+   "kind": "allowance",
+   "from": "Your mother's money",
+   "label": "Your mother's money",
+   "amount": 40,
+   "every": 7,
+   "needs_letter": true,
+   "letter_label": "Write to your mother",
+   "no_letter": "Your mother is waiting for a letter. The money can wait too.",
+   "letter_done": "You write your mother a long, affectionate letter and leave out the cabarets."
+  },
+  {
+   "kind": "bond",
+   "npc": "van_gogh",
+   "start": 30,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 60,
+     "title": "The Dutchman",
+     "text": "At Cormon's the Dutchman argues about colour with everyone. You draw him in pastel at a café table."
+    }
+   ]
+  }
+ ],
+ "valadon": [
+  {
+   "kind": "bond",
+   "npc": "lautrec",
+   "start": 30,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 60,
+     "title": "Taken seriously",
+     "text": "Lautrec takes your drawings seriously. He's the first painter who does."
+    }
+   ]
+  }
+ ],
+ "satie": [
+  {
+   "kind": "debt",
+   "from": "The landlord and the piano hire",
+   "title": "The landlord and the piano hire",
+   "start": 40,
+   "interest": 0.05,
+   "pressure": "The man from the piano hire shop called again.",
+   "pay_label": "Pay the landlord and the piano hire",
+   "clear_title": "Paid up",
+   "clear_text": "The piano is yours for another month. You celebrate with a very slow tune."
+  }
+ ],
+ "stein": [
+  {
+   "kind": "bond",
+   "npc": "toklas",
+   "start": 85,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 70,
+   "muse": 4
+  }
+ ],
+ "hemingway": [
+  {
+   "kind": "bond",
+   "npc": "hadley",
+   "start": 70,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "strain": {
+    "below": 25,
+    "title": "Pauline",
+    "text": "Hadley says you're never home, and her new friend from Vogue, Pauline, comes round more and more.",
+    "inspiration": 6
+   }
+  },
+  {
+   "kind": "allowance",
+   "from": "Hadley's trust fund",
+   "label": "Hadley's trust fund",
+   "amount": 30,
+   "every": 14,
+   "needs_letter": false
+  }
+ ],
+ "fitzgerald": [
+  {
+   "kind": "bond",
+   "npc": "zelda",
+   "start": 60,
+   "drift_after": 2,
+   "drift": 3,
+   "muse_at": 60,
+   "muse": 4,
+   "strain": {
+    "below": 20,
+    "title": "Late",
+    "text": "You and Zelda fight, make up, and fight again. The parties get later.",
+    "inspiration": 6
+   }
+  },
+  {
+   "kind": "debt",
+   "from": "Advances from Scribner's",
+   "title": "Advances from Scribner's",
+   "start": 200,
+   "interest": 0.04,
+   "pressure": "Max Perkins writes, kindly, about the advance.",
+   "pay_label": "Pay back your advances",
+   "clear_title": "Out of debt",
+   "clear_text": "For once you're not in debt to Scribner's. You celebrate, and you're in debt again by Friday."
+  }
+ ],
+ "picasso": [
+  {
+   "kind": "bond",
+   "npc": "olga",
+   "start": 40,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "strain": {
+    "below": 20,
+    "title": "Rue La Boétie",
+    "text": "Olga wants dinners and society; you want the studio. The marriage is going cold.",
+    "inspiration": 6
+   }
+  }
+ ],
+ "dali": [
+  {
+   "kind": "bond",
+   "npc": "gala",
+   "start": 10,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 40,
+     "title": "No longer afraid",
+     "text": "Gala laughs at your strangeness, and you stop being afraid of it."
+    },
+    {
+     "at": 70,
+     "title": "Together",
+     "text": "She tells you she won't leave you. She doesn't."
+    }
+   ]
+  }
+ ],
+ "beauvoir": [
+  {
+   "kind": "bond",
+   "npc": "sartre",
+   "start": 80,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 70,
+   "muse": 4
+  }
+ ],
+ "sartre": [
+  {
+   "kind": "bond",
+   "npc": "beauvoir",
+   "start": 80,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 70,
+   "muse": 4
+  }
+ ],
+ "colette": [
+  {
+   "kind": "bond",
+   "npc": "goudeket",
+   "start": 15,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 40,
+     "title": "First reader",
+     "text": "Maurice reads your pages before anyone else does now."
+    },
+    {
+     "at": 70,
+     "title": "Laughter",
+     "text": "He makes you laugh every day. At fifty-two, that's the luxury."
+    }
+   ]
+  }
+ ],
+ "kiki": [
+  {
+   "kind": "bond",
+   "npc": "man_ray",
+   "start": 40,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4
+  },
+  {
+   "kind": "debt",
+   "from": "The rent",
+   "title": "The rent",
+   "start": 30,
+   "interest": 0.05,
+   "pressure": "Your landlady stops you on the stairs.",
+   "pay_label": "Pay the rent",
+   "clear_title": "Rent paid",
+   "clear_text": "The rent's paid. You buy a round to celebrate, and you're short again."
+  }
+ ]
+}

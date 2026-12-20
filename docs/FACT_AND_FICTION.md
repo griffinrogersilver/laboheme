@@ -30,6 +30,7 @@ These are the game's own rules. None of them happened.
 | **Money, skills, needs, careers and reputation** are game numbers. | Fiction. Prices are scaled to feel right for each era, not copied from real price lists. |
 | **Le Jeu des Bohèmes, the café card game.** | Fiction. The game is invented; the artists on the cards are real, and their one-line biographies are factual. |
 | **Your choices.** Some story moments let you choose differently from the real person. | The history itself never changes. Every such choice tells you what really happened (see section 4). |
+| **Life threads**: the bonds, allowances from home and debts that run beside each story. | The relationships, the money from home and the debts are real features of these lives. The sums are game numbers, and the cards they trigger paraphrase documented episodes. |
 | **Time is compressed.** Each life's story takes weeks or months of game time. | Interpretation. Some lives gather moments from neighbouring years into one era (see section 3). |
 | **The cards after a story ends** arrive together, as "the years pass". | The events on them are facts. Only their arrival together is a convenience. |
 | **The guest stories *After the Fire* (1872), *The Hanging* (1874), *The Iron Tower* (1887), *Left Bank* (1925), *Biguine* (1929), *Contact Sheets* (1947), *The Lost Hours* and the custom bohemian's life.** | Fiction. Their guides (Jeanne Fabre, Jules the framer's apprentice, Théo Barrault, Ruth Ames, Léon Dorval, Odile Marchal, Ondine) and plots are invented, set among real places and dated events. The artists' protest against the Eiffel Tower (*Le Temps*, February 1887) that Théo hears read aloud is real; so are the ruins of 1872, the deportations to New Caledonia (from May 1872) and the amnesty of 1880 in *After the Fire*; and La Coupole's basement dance hall with its Creole band (from December 1928) in *Biguine*; the 1874 exhibition at Nadar's old studio and Louis Leroy's mocking review in *Le Charivari* in *The Hanging*. |
@@ -283,6 +284,7 @@ unless the game says so.
 | George Whitman | Owner of Shakespeare and Company | 1971 |
 | Georges Clemenceau | Former prime minister, Monet's friend | 1925 |
 | Gertrude Stein | Writer and collector | 1925 |
+| Hadley Hemingway | Ernest's wife | 1925 |
 | Henri de Toulouse-Lautrec | Painter of the cabarets | 1887 |
 | Jean Cocteau | Poet, film-maker | 1947 |
 | Jean-Paul Sartre | Philosopher and novelist | 1947 |
@@ -297,6 +299,7 @@ unless the game says so.
 | Maurice Goudeket | Pearl dealer and reader | 1925 |
 | Nadar | Photographer, balloonist, host of the exhibition | 1874 |
 | Nina de Villard | Pianist and salon hostess | 1872 |
+| Olga Khokhlova | Picasso's wife, once a Ballets Russes dancer | 1925 |
 | Pablo Picasso | Painter | 1925 |
 | Paul Cézanne | Painter from Aix | 1872, 1874 |
 | Paul Verlaine | Poet, 27 | 1872 |

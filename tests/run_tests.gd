@@ -122,6 +122,7 @@ func _ready() -> void:
 	test_flaneur()
 	test_kiki()
 	test_renoir()
+	test_life_threads()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2525,3 +2526,66 @@ func test_renoir() -> void:
 	check(names.has("monet") and not names.has("renoir"), "at Argenteuil you paint beside Monet, not yourself")
 	w.queue_free()
 	Game.scene_id = "seine"
+
+
+## Day 147: life threads — a bond that drifts and tells its story, letters home that bring
+## the allowance, debts that grow until paid.
+func test_life_threads() -> void:
+	var LT = load("res://scripts/systems/life_threads.gd")
+	var TS = load("res://scripts/systems/time_system.gd")
+	Game.new_game("verlaine", {})
+	Game.ui_lock = 0
+	check(Game.relationship("rimbaud") >= 40, "Verlaine starts close to Rimbaud")
+	Game.last_seen["rimbaud"] = Game.day - 10
+	var before := Game.relationship("rimbaud")
+	LT.daily()
+	check(Game.relationship("rimbaud") < before, "stay away and the bond drifts")
+	var cards := []
+	var cb := func(t, _b): cards.append(t)
+	Events.story_card.connect(cb)
+	Game.relationships["rimbaud"] = 61
+	Game.last_seen["rimbaud"] = Game.day
+	LT.daily()
+	check(cards.has("The boy from Charleville"), "a bond beat arrives once the friendship is close")
+	LT.daily()
+	check(cards.count("The boy from Charleville") == 1, "and only once")
+	Events.story_card.disconnect(cb)
+	Game.ui_lock = 0
+	# The allowance needs a letter between payments.
+	var letter := {}
+	for a in Careers.actions_at("home"):
+		if a.get("special", "") == "life_letter":
+			letter = a
+	check(not letter.is_empty(), "a letter home is offered at home")
+	Game.day = 7
+	var m := Game.money
+	LT.daily()
+	check(Game.money > m, "the first payment comes")
+	Game.day = 14
+	m = Game.money
+	LT.daily()
+	check(is_equal_approx(Game.money, m), "no letter, no money")
+	Game.do_action(letter)
+	Game.ui_lock = 0
+	Game.day = 21
+	m = Game.money
+	LT.daily()
+	check(Game.money > m, "write, and it comes again")
+	# Monet's debts grow weekly and can be paid off.
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	var t: Dictionary = Data.life_threads["monet"][1]
+	var owed: int = LT.debt(t)
+	check(owed == 150, "Monet starts 150 ₣ in debt")
+	Game.day = 7
+	LT.daily()
+	check(LT.debt(t) > owed, "the debt grows each week")
+	Game.money = 1000.0
+	var pay := {}
+	for a in Careers.actions_at("home"):
+		if a.get("special", "") == "life_pay":
+			pay = a
+	Game.do_action(pay)
+	Game.ui_lock = 0
+	check(LT.debt(t) == 0 and Game.count("debts_cleared") == 1, "paid off in full")
+	check(LT.journal_section().contains("Camille"), "the journal shows the bond")

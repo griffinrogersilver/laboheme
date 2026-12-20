@@ -114,6 +114,12 @@ for the Métro, `quay` to walk), `return_at` the place you come back from.
 (`"location": "dome"`); give them `requires.eras` so they're greyed out in other eras. The
 validator checks the place existed in those eras.
 
+**…give a life its own pressures?** Add threads under the character's id in
+`data/life_threads.json`: a `bond` (npc, start, drift, beats, strain), an `allowance` (amount,
+every, needs_letter, letter_label) or a `debt` (start, interest, pressure, clear text).
+`scripts/systems/life_threads.gd` runs them daily, offers the letter and debt actions at home
+and shows them in the journal. See docs/LIFE_DEPTH.md.
+
 **…add a history card?** One entry in `data/history/<life>.json` (see docs/HISTORY.md).
 
 **…add a memoir, tip, exhibition or help section?** One entry in `data/memoirs.json`,
