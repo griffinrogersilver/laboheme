@@ -1477,7 +1477,29 @@
     "Old age is the next thing nobody wants to talk about.",
     "Sartre works too hard. He won't listen."
    ]
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "sartre:talk",
+    "lines": [
+     "Another interview? They'll have you saying the opposite by Thursday.",
+     "At least you enjoy it."
+    ],
+    "eras": [
+     "1947"
+    ]
+   },
+   {
+    "flag": "sartre:refuse",
+    "lines": [
+     "You turned them all away? They're inventing you instead.",
+     "Good. Write."
+    ],
+    "eras": [
+     "1947"
+    ]
+   }
+  ]
  },
  {
   "id": "camus",
@@ -1560,7 +1582,16 @@
    "address": "98 rue du Faubourg-Poissonnière",
    "area": "Faubourg-Poissonnière",
    "exit": "north"
-  }
+  },
+  "lines_if": [
+   {
+    "flag": "beauvoir:dance",
+    "lines": [
+     "The Castor danced till six! Write that in your memoirs.",
+     "Come back Saturday. I'll play something slower for the philosophers."
+    ]
+   }
+  ]
  },
  {
   "id": "giacometti",

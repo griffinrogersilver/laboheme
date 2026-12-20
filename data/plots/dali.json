@@ -185,6 +185,66 @@
    ]
   },
   {
+   "id": "noailles",
+   "title": "The Noailles",
+   "intro": "The Vicomte and Vicomtesse de Noailles, who bought your picture, invite you to dinner at their house on the place des États-Unis, among their Goyas and their Picassos.",
+   "objective": "Go to dinner at the Noailles', and decide how to behave.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:sd_noailles",
+     "delta": 1,
+     "label": "Dine with the Noailles"
+    },
+    {
+     "type": "flag",
+     "flag": "chose:dali:noailles",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {
+    "rep": 2
+   },
+   "outro": "Charles de Noailles will pay for Buñuel's next film, and Marie-Laure will be one of your best collectors.",
+   "actions": [
+    {
+     "id": "sd_noailles",
+     "label": "Dine with the Vicomte and Vicomtesse de Noailles",
+     "location": "salon",
+     "minutes": 150,
+     "once": true,
+     "needs": {
+      "social": 10,
+      "hunger": 30
+     },
+     "story": {
+      "title": "Place des États-Unis",
+      "body": "A dining room lined with masterpieces, footmen behind every chair, and a hostess who wants to hear everything you think."
+     }
+    }
+   ],
+   "choices": [
+    {
+     "id": "outrageous",
+     "label": "Be outrageous: they invited a Surrealist",
+     "text": "You talk about putrefaction over the soup. Marie-Laure is enchanted. (The Noailles were Dalí's first great patrons.)",
+     "rewards": {
+      "rep": 2
+     }
+    },
+    {
+     "id": "shy",
+     "label": "Be what you are: painfully shy",
+     "text": "You barely speak, and laugh at the wrong moments. They like you anyway. (Dalí was famously shy before Gala.)",
+     "rewards": {
+      "needs": {
+       "inspiration": 6
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "goemans",
    "title": "Rue de Seine",
    "intro": "Camille Goemans will give you your first Paris exhibition, eleven works from 20 November to 5 December, with a catalogue preface by Breton himself.",
@@ -201,7 +261,17 @@
     "rep": 8,
     "money": 80
    },
-   "outro": "The show is a success, and Breton buys a picture. You aren't there: you've gone to Spain with Gala."
+   "outro": "The show is a success, and Breton buys a picture. You aren't there: you've gone to Spain with Gala.",
+   "intro_if": [
+    {
+     "flag": "dali:outrageous",
+     "text": "After your performance at the Noailles', all Paris wants to see the pictures. Camille Goemans will give you your first Paris exhibition, eleven works from 20 November to 5 December."
+    },
+    {
+     "flag": "dali:shy",
+     "text": "The Noailles are telling their friends about the shy young Catalan. Camille Goemans will give you your first Paris exhibition, eleven works from 20 November to 5 December."
+    }
+   ]
   },
   {
    "id": "father",
