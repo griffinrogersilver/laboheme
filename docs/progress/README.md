@@ -37,6 +37,7 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 139–143](days-139-143.md) | 139-143 | Montparnasse in 1971; v3.2 notes; the Marais; flâneur memoirs | 4 |
 | [Days 144–148](days-144-148.md) | 144-148 | Kiki, Renoir; life threads — the turn towards depth | 4 |
 | [Days 149–153](days-149-153.md) | 149-153 | Later chapters for ten lives; choices that last | 5 |
+| [Days 154–158](days-154-158.md) | 154-158 | Choices remembered across every story; choices in later chapters | 5 |
 
 ## Long-lived branches
 
