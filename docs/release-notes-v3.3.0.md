@@ -1,4 +1,4 @@
-# Bohemian Paris v3.3.0 (draft)
+# Bohemian Paris v3.3.0
 
 **Lives that go on.** Finish a story and, where the real person was still in Paris in a later
 era, a second chapter opens there through the café clock. Old **Monet** at Giverny in 1925 with
@@ -30,4 +30,4 @@ deal that wants her in English. She is invented, and the game says so.
 can live elsewhere and talk differently in different eras. Every step with a choice says so in
 its objective. The players' guide (docs/FACT_AND_FICTION.md) covers every new scene.
 
-Tested: all engine tests pass in Godot 4.8 on the target machine and in CI.
+Tested: 5019/5019 engine tests in Godot 4.8 on the target machine and in CI; smoke run clean.
