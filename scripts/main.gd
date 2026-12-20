@@ -143,9 +143,9 @@ func _process(_delta: float) -> void:
 		return
 	if Game.ui_lock > 0:
 		hud.prompt.text = ""
-		hud.note.text = ""
+		hud.show_note("")
 		return
-	hud.note.text = world.note_near(player.position)
+	hud.show_note(world.note_near(player.position))
 	var npc = world.npc_near(player.position)
 	if npc != null:
 		hud.prompt.text = "E — talk to %s" % Data.npcs.get(npc.npc_id, {}).get("name", "")
