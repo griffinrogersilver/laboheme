@@ -783,3 +783,14 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 - With the editor closed on the target machine, engine tests ran in CI before each merge.
 
 **Verified:** 4628/4628 engine tests in CI (headless Godot 4.8); data validator clean.
+## Checkpoint 37 — Day 148 (Kiki, Renoir, life threads)
+
+**Built**
+- Day 145: Kiki de Montparnasse playable in 1929. Day 146: Renoir playable in 1874.
+- Day 147: life threads — bonds, allowances and debts for fifteen lives.
+- Day 148: progress report days 144–148.
+
+**Decisions**
+- The owner's direction: depth, not more artists (docs/LIFE_DEPTH.md).
+
+**Verified:** 4713/4713 engine tests in CI (headless Godot 4.8); data validator clean.
