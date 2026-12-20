@@ -17,7 +17,8 @@ poppy fields and regattas (1872, 1874), or to **Giverny**, his water-lily garden
 windmills and dance halls (1874, 1887), or to **Auvers-sur-Oise**, where Cézanne paints beside
 Pissarro (1872, 1874). Take the Métro to **Montparnasse** — the Dôme, the Rotonde, the Select, La
 Coupole, the Jockey (1925, 1929, 1947) — or walk up to **Les Halles**, Baltard's market, in every
-era until its pavilions come down in 1971. The streets change with the era too: Wallace
+era until its pavilions come down in 1971, or cross the bridge to the **Latin Quarter** — the
+Contrescarpe, rue Mouffetard, the Panthéon, and the dance hall under Hemingway's first flat. The streets change with the era too: Wallace
 fountains, kiosks, Guimard's Métro, Chéret's posters, a torn 1916 war-loan poster in 1925, the
 Eiffel Tower rising in 1887 and spelling CITROËN in lights in the 1920s — stand beside one to
 read what it is. New lives: Toulouse-Lautrec, Suzanne Valadon and Erik Satie (1887), Josephine
