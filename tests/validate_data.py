@@ -375,6 +375,8 @@ for _n in _npc_list:
 
 # Day 152: lasting choices refer to choices that exist ("pid:choice").
 _choice_flags = {f"{_pid}:{_c['id']}" for _pid, _p in plots.items() for _s in _p.get("steps", []) for _c in _s.get("choices", [])}
+# day 159: flags that story actions set count as choices too (e.g. Verlaine's evening at home)
+_choice_flags |= {_f for _p in plots.values() for _s in _p.get("steps", []) for _a in _s.get("actions", []) for _f in _a.get("set_flags", [])}
 def _check_choice_flag(where, f):
     if f not in _choice_flags:
         errors.append(f"{where}: refers to unknown choice {f}")

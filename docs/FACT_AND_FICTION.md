@@ -189,6 +189,21 @@ Some lives go on into a later era of the game once their first story is finished
   Argenteuil debts and Camille stay in 1874; Blanche keeps house at Giverny in 1925; Françoise
   Gilot in 1947, Utrillo in 1925 and Aline in 1887 are new bonds. Their numbers are game rules.
 
+### Deeper first stories (day 159)
+
+- **Verlaine:** Fantin-Latour's *Un coin de table* (Salon of 1872) shows Verlaine and Rimbaud
+  side by side; a poet who refused to sit beside Rimbaud was replaced by flowers. In January
+  1872 Verlaine, drunk, struck Mathilde; she left with the baby and her father, and came back
+  on condition that Rimbaud leave Paris, which he did in March. The game says this plainly
+  without detail.
+- **Renoir:** *La Loge* was sold to the dealer père Martin for 425 francs, his rent. The Hôtel
+  Drouot sale of 24 March 1875 (Renoir, Monet, Sisley, Morisot) was jeered, the police were
+  called, and prices were low; Victor Chocquet came to Renoir afterwards. *Interpretation:* the
+  game shows the preparation in 1874.
+- **Colette:** she played Léa in the stage *Chéri* from its hundredth performance (1922) and
+  again later; she lived with Maurice Goudeket for ten years before marrying him in 1935. The
+  choice of pace is the game's.
+
 ## 4. Choices that let you depart from history
 
 When a story offers a choice, the game tells you what the real person did. Whatever you
@@ -207,6 +222,7 @@ pick, the history cards that follow are the real ones.
 | Le Mirliton | An invitation | Lautrec showed eleven works with Les XX in 1888. |
 | Impression, Sunrise | Durand-Ruel's offer | Monet often sold cheaply and borrowed from friends like Manet to survive these years. |
 | Upstairs at La Boétie | The Surrealists | Picasso's work was in "La Peinture surréaliste" in November 1925, though he never joined the movement. |
+| La Loge | Our own exhibition | Renoir sold it to père Martin for 425 francs, the price of his rent. |
 | The Existentialist | On the radio | "La Tribune des Temps modernes" began on 20 October 1947 by attacking de Gaulle's RPF; it was cancelled after six weeks. |
 | The Existentialist | Neither Moscow nor Washington | Sartre co-founded the Rassemblement démocratique révolutionnaire in February 1948. It fell apart within a year and a half. |
 | Gymnopédiste | A title | Satie introduced himself this way, just before writing the Gymnopédies. |
