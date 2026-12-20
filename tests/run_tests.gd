@@ -117,6 +117,7 @@ func _ready() -> void:
 	test_guest_objectives()
 	test_biguine()
 	test_the_hanging()
+	test_montparnasse_1971()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2433,3 +2434,16 @@ func test_the_hanging() -> void:
 	Game.new_game("monet", {})
 	Game.ui_lock = 0
 	check(not Game.plot_state.has("the_hanging"), "Monet doesn't get it")
+
+
+## Day 139: Montparnasse in 1971, with the Tour Montparnasse going up.
+func test_montparnasse_1971() -> void:
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	Game.new_game("morrison", {})
+	Game.ui_lock = 0
+	var to: Array = ST.actions_at("station").map(func(a): return a["to"])
+	check(to.has("montparnasse"), "in 1971 the Métro still goes to Vavin")
+	check(Data.location_open("coupole", "1971") and not Data.location_open("jockey", "1971"), "La Coupole is still there; the Jockey isn't")
+	var SceneMap = load("res://scripts/world/scene_map.gd")
+	var m = SceneMap.load_scene("montparnasse")
+	check(m.note_near(Vector2i(45, 17), "1971").contains("Tour Montparnasse"), "the tower going up")
