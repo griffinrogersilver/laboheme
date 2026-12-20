@@ -126,6 +126,7 @@ func _ready() -> void:
 	test_later_chapters()
 	test_later_chapters_2()
 	test_later_chapters_3()
+	test_lasting_choices()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2699,3 +2700,29 @@ func test_later_chapters_3() -> void:
 	Game.ui_lock = 0
 	check(not Data.npcs["sartre"]["lines"].has(line), "and doesn't talk as if it were 1947")
 	check(LT.threads().size() == 1, "the bond with Sartre carries on into 1971")
+
+
+## Day 152: choices last: threads, later chapters and what people say remember them.
+func test_lasting_choices() -> void:
+	var LT = load("res://scripts/systems/life_threads.gd")
+	Game.new_game("cezanne", {})
+	Game.ui_lock = 0
+	var allowance := func() -> int:
+		for t in LT.threads():
+			if t.get("kind", "") == "allowance":
+				return int(t["amount"])
+		return -1
+	check(allowance.call() == 30, "the full allowance before you tell")
+	Game.set_flag("cezanne:tell")
+	check(allowance.call() == 15, "tell your father, and the allowance is halved for good")
+	var step: Dictionary = {}
+	for st in Data.plots["cezanne_1874"]["steps"]:
+		if st["id"] == "arrive":
+			step = st
+	check(Plots.text(step, "intro").contains("half what it was"), "the 1874 chapter remembers")
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	Game.set_flag("monet:hold_out")
+	var line: String = Game.talk_to("camille")
+	Game.ui_lock = 0
+	check(Data.npcs["camille"]["lines_if"][1]["lines"].has(line) or Plots.dialogue_override("camille") != "", "Camille remembers you refused to sell")

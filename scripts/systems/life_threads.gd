@@ -24,8 +24,24 @@ const PRICE_ROUND := 0.5
 ## `"eras": [...]` carries it into a later chapter (or starts one there).
 static func threads() -> Array:
 	var native: String = String(Data.characters.get(Game.character_id, {}).get("era", Game.era_id))
-	return Data.life_threads.get(Game.character_id, []).filter(
-		func(t): return t.get("eras", [native]).has(Game.era_id))
+	var out: Array = []
+	for t in Data.life_threads.get(Game.character_id, []):
+		if t.get("eras", [native]).has(Game.era_id):
+			out.append(_after_choices(t))
+	return out
+
+
+## Day 152: a story choice can change a thread for good:
+## "when": [{"flag": "cezanne:tell", "set": {"amount": 15}}] (later entries win).
+static func _after_choices(t: Dictionary) -> Dictionary:
+	if not t.has("when"):
+		return t
+	var out: Dictionary = t.duplicate(true)
+	for w in t["when"]:
+		if Game.has_flag(String(w.get("flag", ""))):
+			for k in w.get("set", {}):
+				out[k] = w["set"][k]
+	return out
 
 
 static func _key(t: Dictionary) -> String:

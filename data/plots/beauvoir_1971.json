@@ -30,7 +30,17 @@
      "inspiration": 10
     }
    },
-   "outro": "Your book on old age came out last year. Nobody wanted to read about that either."
+   "outro": "Your book on old age came out last year. Nobody wanted to read about that either.",
+   "intro_if": [
+    {
+     "flag": "beauvoir:go",
+     "text": "America in 1947 changed you: Chicago, the road, the way people talked. The Second Sex came out two years later."
+    },
+    {
+     "flag": "beauvoir:stay",
+     "text": "You never crossed to America in 1947, but the world came to you anyway. The Second Sex made you famous and hated."
+    }
+   ]
   },
   {
    "id": "manifesto",

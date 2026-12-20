@@ -30,7 +30,17 @@
      "inspiration": 10
     }
    },
-   "outro": "Paris is jazz and short skirts. Giverny is lilies and silence."
+   "outro": "Paris is jazz and short skirts. Giverny is lilies and silence.",
+   "outro_if": [
+    {
+     "flag": "monet:sell_cheap",
+     "text": "Paris is jazz and short skirts. You remember selling a dozen canvases at Argenteuil for less than their frames. Now one water-lily picture would buy the house."
+    },
+    {
+     "flag": "monet:hold_out",
+     "text": "Paris is jazz and short skirts. You remember refusing to sell cheap at Argenteuil, and Camille's face that night. You were right about the pictures. You still wonder about the rest."
+    }
+   ]
   },
   {
    "id": "giverny",

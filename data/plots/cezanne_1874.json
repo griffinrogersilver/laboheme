@@ -30,7 +30,13 @@
      "inspiration": 10
     }
    },
-   "outro": "The posters are up on the boulevard. Thirty painters, no jury."
+   "outro": "The posters are up on the boulevard. Thirty painters, no jury.",
+   "intro_if": [
+    {
+     "flag": "cezanne:tell",
+     "text": "Your father knows about Hortense and the boy, and the money from Aix is half what it was. Still, Pissarro has talked the others round: you're in the exhibition."
+    }
+   ]
   },
   {
    "id": "hung",

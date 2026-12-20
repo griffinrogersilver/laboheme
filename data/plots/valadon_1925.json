@@ -30,7 +30,17 @@
      "inspiration": 10
     }
    },
-   "outro": "The posters on the boulevards sell your son's pictures. Yours hang in the Salon d'Automne."
+   "outro": "The posters on the boulevards sell your son's pictures. Yours hang in the Salon d'Automne.",
+   "intro_if": [
+    {
+     "flag": "valadon:show",
+     "text": "Forty years ago Lautrec looked at your drawings and called you Suzanne. You've signed Suzanne Valadon ever since."
+    },
+    {
+     "flag": "valadon:hide",
+     "text": "Forty years ago you hid your drawings from Lautrec. Nobody can make you hide them now."
+    }
+   ]
   },
   {
    "id": "cortot",
