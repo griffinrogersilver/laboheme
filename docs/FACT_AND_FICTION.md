@@ -64,6 +64,7 @@ All the historical lives are real people. Only the custom bohemian is invented.
 | Simone de Beauvoir | 1947 | Real person |
 | Jean-Paul Sartre | 1947 | Real person |
 | Jim Morrison | 1971 | Real person |
+| Annie Kerlan | 1971 | Invented |
 | Your own bohemian | 1872 | Invented (you make this one) |
 <!-- /GENERATED:lives -->
 
@@ -260,6 +261,15 @@ Some lives go on into a later era of the game once their first story is finished
 - **Sartre:** the press called him the pope of existentialism and hounded him; he moved his writing
   from the Flore to the bar of the Pont-Royal hotel. *Interpretation:* the choice is the game's.
 
+### Annie Kerlan, an invented life (day 169)
+
+Annie Kerlan, the folk singer from Brest, and her friend Yann are **invented**, in the slot the
+v3 brief meant for a 1960s singer (living people stay out of the game). What's real around them:
+the cellar cafés of the place de la Contrescarpe; the Wednesday hootenannies at the American
+Center on boulevard Raspail, started in 1963, where the Paris folk revival grew; and Bobino, the
+music hall on rue de la Gaîté. Her record-label choice is invented, though many French folk
+singers of the time faced one like it.
+
 ## 4. Choices that let you depart from history
 
 When a story offers a choice, the game tells you what the real person did. Whatever you
@@ -387,6 +397,7 @@ unless the game says so.
 | Pierre | Architect restoring the old mansions | 1971 | The Marais |
 | Ruth Ames | Young American writer | 1925 | Paris |
 | Théo Barrault | Riveter on the Eiffel Tower | 1887 | Paris |
+| Yann | Accordion player from Brest, Annie's oldest friend (invented) | 1971 | Paris |
 | Émile | Waiter at Le Select | 1925, 1929, 1947, 1971 | Montparnasse |
 <!-- /GENERATED:invented -->
 

@@ -207,7 +207,7 @@ func _card(id: String, c: Dictionary, locked: bool) -> PanelContainer:
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(col)
-	col.add_child(UiKit.label(c.get("name", id), 10, UiKit.GOLD))
+	col.add_child(UiKit.label(c.get("name", id) + ("  (invented)" if c.get("invented", false) else ""), 10, UiKit.GOLD))
 	var career_name: String = Data.career(c.get("career", "")).get("name", "")
 	col.add_child(UiKit.label("%s · %s" % [Data.era(c.get("era", "")).get("short", ""), career_name], 7, UiKit.DIM))
 	var blurb: String = c.get("unlock_hint", "Locked") if locked else c.get("blurb", "")

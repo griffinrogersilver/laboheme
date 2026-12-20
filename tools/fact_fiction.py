@@ -45,7 +45,7 @@ def sections():
     out["real"] = "\n".join(rows)
     rows = ["| Life | Era | Real or invented |", "|---|---|---|"]
     for c in chars:
-        kind = "Invented (you make this one)" if c["id"] == "custom" else "Real person"
+        kind = "Invented (you make this one)" if c["id"] == "custom" else ("Invented" if c.get("invented") else "Real person")
         rows.append(f"| {c['name']} | {c.get('era', '')} | {kind} |")
     out["lives"] = "\n".join(rows)
     rows = ["| Story | Moment | What really happened |", "|---|---|---|"]
