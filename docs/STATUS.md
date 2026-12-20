@@ -1,4 +1,4 @@
-# Status — v3.1.0 ready to publish; v3.2 on main (day 123), 2026-12-19
+# Status — v3.1.0 ready to publish; v3.2 on main (day 124), 2026-12-19
 
 **Stopping point:** v3.1 is complete, tested on the target machine and merged to `main`.
 It is ready but not published: publishing is the owner's call (see below). Nothing is half-done.
@@ -10,5 +10,5 @@ It is ready but not published: publishing is the owner's call (see below). Nothi
 | Testing | `tools/run_tests_background.sh tests` / `smoke` with the editor open, or CI on every push |
 | GitHub | https://github.com/griffinrogersilver/laboheme: `checkpoints/day-04` … `day-108`, `release/v1.0.0` … `v3.0.0`, `backups` branch with bundles |
 | Waiting on the owner | Publish v3.1.0: `git push origin main:release/v3.1.0` |
-| Since v3.1 (v3.2, on `main`) | Out of Paris: Argenteuil (1872, 1874), Giverny (1925, 1929), Montmartre (1874, 1887) and Auvers-sur-Oise (1872, 1874), each with its people and places; Montparnasse (1925, 1929, 1947) and Les Halles (every era); street furniture by era with historical captions; new lives: Toulouse-Lautrec, Suzanne Valadon, Erik Satie (1887), Josephine Baker (1925); 4123/4123 tests |
-| Next | The Latin Quarter (rue Mouffetard, the Contrescarpe, Shakespeare and Company); more street detail in the villages; more lives; v3.2 release when the owner wants it |
+| Since v3.1 (v3.2, on `main`) | Out of Paris: Argenteuil (1872, 1874), Giverny (1925, 1929), Montmartre (1874, 1887) and Auvers-sur-Oise (1872, 1874), each with its people and places; Montparnasse (1925, 1929, 1947), Les Halles and the Latin Quarter (every era); street furniture by era with historical captions; new lives: Toulouse-Lautrec, Suzanne Valadon, Erik Satie (1887), Josephine Baker (1925); 4263/4263 tests |
+| Next | Street detail in the villages and Montmartre; a Lost Generation story that uses the new quarters; more lives; v3.2 release when the owner wants it |
