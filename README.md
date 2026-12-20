@@ -12,6 +12,11 @@ F. Scott Fitzgerald, Pablo Picasso, Salvador Dalí, Simone de Beauvoir or Jean-P
 **your own invented bohemian**. **Jim Morrison** appears as a guest in 1971 and becomes playable
 once you befriend him. The game also has its own non-historical main plot, **The Lost Hours**.
 
+**New in v3.1:** two more eras — Montparnasse 1929 and Saint-Germain-des-Prés 1947 — and four
+more lives: **Picasso, Dalí, Simone de Beauvoir and Jean-Paul Sartre**. A betting card game at
+the café, **Le Jeu des Bohèmes**, whose face cards are famous Parisian artists who teach you
+about the other careers. History now arrives during play as well as after each story.
+
 **New in v3.0:** a street by the Seine painted building by building (Haussmann stone, old plaster,
 half-timbering, Art Deco), bookstalls, barges and a stone bridge; a day that turns golden, violet
 and then Van Gogh blue, with gas lamps and fairy lights; a time dial (top right) and a stat hub
@@ -168,7 +173,7 @@ No binary art assets: every tile and sprite is drawn at runtime from palette str
   decisions and compromises, and a `git bundle` backup in `C:\dev\bohemian-paris-backups\`.
   Recovery point objective: exactly 4 development days.
 - **Verified in Godot 4.8 on this machine** before every release: v1.0 293/293, v1.1 1422/1422,
-  v1.2 1501/1501, v1.3 1649/1649, v1.4 1721/1721, v1.5 1769/1769, v1.6 1802/1802, v1.7 1818/1818, v1.8 1850/1850, v1.9 1863/1863, v2.0 1882/1882, v2.1 1896/1896, v2.2 1913/1913, v2.3 1925/1925, v2.4 2070/2070, v3.0 **2398/2398** (v1.3 found that 7 test groups had never been wired in; see the
+  v1.2 1501/1501, v1.3 1649/1649, v1.4 1721/1721, v1.5 1769/1769, v1.6 1802/1802, v1.7 1818/1818, v1.8 1850/1850, v1.9 1863/1863, v2.0 1882/1882, v2.1 1896/1896, v2.2 1913/1913, v2.3 1925/1925, v2.4 2070/2070, v3.0 2398/2398, v3.1 **2979/2979** (v1.3 found that 7 test groups had never been wired in; see the
   [days 31–35 report](docs/progress/days-31-35.md)). The visual smoke test drives every screen and
   captured the screenshots above.
 
