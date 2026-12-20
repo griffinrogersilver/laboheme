@@ -33,6 +33,10 @@ const SHOPS := {
 	"fleuriste": ["FLEURS", "#6a3a5a"], "cafe": ["CAFE", "#7a2a1e"], "bistro": ["BISTRO", "#2a3a5a"],
 	"galerie": ["GALERIE", "#1e1e22"], "bal": ["BAL", "#4a1e4a"], "horlogerie": ["HEURES", "#3a3020"],
 	"gare": ["GARE", "#2a3a6a"], "auberge": ["AUBERGE", "#5a3a1e"], "hotel": ["HOTEL", "#3a4a2a"],
+	"dome": ["LE DOME", "#3a2a1e"], "rotonde": ["LA ROTONDE", "#8a2424"], "select": ["LE SELECT", "#2a3a5a"],
+	"coupole": ["LA COUPOLE", "#7a2a1e"], "closerie": ["CLOSERIE DES LILAS", "#2f4f3a"], "jockey": ["JOCKEY", "#1e1e22"],
+	"academie": ["ACADEMIE", "#3a3020"], "soupe": ["SOUPE A L OIGNON", "#5a2a1e"], "boucherie": ["BOUCHERIE", "#8a2424"],
+	"cremerie": ["CREMERIE", "#4a5a7a"], "vins": ["VINS", "#5a1e2a"],
 	"atelier": ["", ""], "": ["", ""],
 }
 
@@ -261,6 +265,8 @@ const GLYPHS := {
 	"I": "111010010010111", "L": "100100100100111", "N": "110101101101101", "O": "010101101101010",
 	"P": "110101110100100", "R": "110101110101101", "S": "011100010001110", "T": "111010010010010",
 	"U": "101101101101111", "V": "101101101101010", "X": "101101010101101", " ": "000000000000000",
+	"M": "101111111101101", "K": "101101110101101", "J": "001001001101010", "Y": "101101010010010",
+	"W": "101101111111101", "Z": "111001010100111", "Q": "010101101110011",
 }
 
 

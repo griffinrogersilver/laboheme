@@ -391,6 +391,391 @@
    "kind": "station_sign",
    "x": 0,
    "y": 5
+  },
+  {
+   "kind": "wallace_fountain",
+   "x": 38,
+   "y": 5,
+   "solid": true,
+   "notes": {
+    "1872": "A Wallace fountain, one of the very first: Sir Richard Wallace is giving Paris free drinking water this year, after the siege.",
+    "1874": "A Wallace fountain: free, clean water, a gift from Sir Richard Wallace after the siege of 1870–71.",
+    "1887": "A Wallace fountain. Four caryatids hold up the dome; a hundred of these now stand around Paris.",
+    "1925": "A Wallace fountain, here since the 1870s: free water for anyone who stops.",
+    "1929": "A Wallace fountain, one of a hundred or so across Paris.",
+    "1947": "A Wallace fountain, still giving free water after two wars.",
+    "1971": "A Wallace fountain, a hundred years old now and still running."
+   }
+  },
+  {
+   "kind": "kiosk",
+   "x": 26,
+   "y": 13,
+   "solid": true,
+   "notes": {
+    "1872": "A newspaper kiosk: Le Figaro, Le Petit Journal, Le Temps — and talk of nothing but the indemnity to Germany.",
+    "1874": "A newspaper kiosk: Le Figaro, Le Petit Journal, Le Temps. One paper mocks the painters showing at Nadar's.",
+    "1887": "A newspaper kiosk: Le Figaro, Le Matin, Gil Blas. Everyone is arguing about General Boulanger.",
+    "1925": "A newspaper kiosk: Le Petit Parisien, Le Matin, L'Intransigeant, and the Chicago Tribune's Paris edition.",
+    "1929": "A newspaper kiosk: Le Petit Parisien, L'Intransigeant, Paris-Soir. In October, news of the crash in New York.",
+    "1947": "A newspaper kiosk: Le Monde, Combat, France-Soir — papers born in the Resistance or just after it — and L'Humanité.",
+    "1971": "A newspaper kiosk: Le Monde, France-Soir, Le Figaro, Le Canard enchaîné."
+   }
+  },
+  {
+   "kind": "vespasienne",
+   "x": 6,
+   "y": 6,
+   "solid": true,
+   "note": "A vespasienne — a public urinal behind a curved iron screen, plastered with bills."
+  },
+  {
+   "kind": "metro_entrance",
+   "x": 28,
+   "y": 6,
+   "eras": [
+    "1925",
+    "1929",
+    "1947",
+    "1971"
+   ],
+   "solid": true,
+   "notes": {
+    "1925": "A Métro entrance by Hector Guimard, from the first lines of 1900: green ironwork, lamps like flower buds.",
+    "1929": "A Guimard Métro entrance. Below, a ticket in first or second class, and the stale warm wind of the tunnels.",
+    "1947": "A Guimard Métro entrance. Through the Occupation, with no petrol, the Métro carried nearly everyone.",
+    "1971": "A Guimard Métro entrance. Art Nouveau is out of fashion; few people look twice at the ironwork."
+   }
+  },
+  {
+   "kind": "fiacre",
+   "x": 18,
+   "y": 6,
+   "eras": [
+    "1872",
+    "1874",
+    "1887"
+   ],
+   "solid": true,
+   "note": "A fiacre for hire: a horse cab, paid by the trip or by the hour. The coachman knows every street."
+  },
+  {
+   "kind": "motorcar",
+   "x": 18,
+   "y": 7,
+   "eras": [
+    "1925",
+    "1929"
+   ],
+   "solid": true,
+   "note": "A taxi. Every Parisian knows how the city's taxis carried soldiers to the Marne in September 1914."
+  },
+  {
+   "kind": "motorcar",
+   "x": 18,
+   "y": 7,
+   "variant": 1,
+   "eras": [
+    "1947"
+   ],
+   "solid": true,
+   "note": "A black Citroën Traction Avant. Petrol is still rationed two years after the war."
+  },
+  {
+   "kind": "motorcar",
+   "x": 18,
+   "y": 7,
+   "variant": 2,
+   "eras": [
+    "1971"
+   ],
+   "solid": true,
+   "note": "A Citroën 2CV, the little tin car half of France seems to drive."
+  },
+  {
+   "kind": "horse_omnibus",
+   "x": 36,
+   "y": 14,
+   "eras": [
+    "1872",
+    "1874",
+    "1887"
+   ],
+   "solid": true,
+   "note": "A horse omnibus. The cheap seats are up on the roof — the impériale — open to the rain."
+  },
+  {
+   "kind": "war_memorial",
+   "x": 43,
+   "y": 6,
+   "eras": [
+    "1925",
+    "1929"
+   ],
+   "solid": true,
+   "notes": {
+    "1925": "A memorial to the dead of 1914–1918. About 1.4 million French soldiers died; every parish has its list of names.",
+    "1929": "A memorial to the dead of 1914–1918. On 11 November the old soldiers stand here with their medals."
+   }
+  },
+  {
+   "kind": "war_memorial",
+   "x": 43,
+   "y": 6,
+   "variant": 1,
+   "eras": [
+    "1947",
+    "1971"
+   ],
+   "solid": true,
+   "notes": {
+    "1947": "The names of 1914–1918, and below them new ones: 1939–1945, the deportations, the Liberation of 1944.",
+    "1971": "The names of both wars. Every 11 November a few old men still lay a wreath."
+   }
+  },
+  {
+   "kind": "eiffel",
+   "x": 44,
+   "y": 0,
+   "eras": [
+    "1887"
+   ],
+   "solid": true,
+   "note": "Across the river, Gustave Eiffel's tower is rising for the 1889 Exposition — four iron piers so far. Leading artists have signed a protest against it."
+  },
+  {
+   "kind": "eiffel",
+   "x": 44,
+   "y": 0,
+   "variant": 1,
+   "eras": [
+    "1925",
+    "1929"
+   ],
+   "solid": true,
+   "notes": {
+    "1925": "Since 4 July 1925 the Eiffel Tower spells CITROËN at night, in a quarter of a million light bulbs.",
+    "1929": "The Eiffel Tower still spells CITROËN in lights every night, as it has since 1925."
+   }
+  },
+  {
+   "kind": "eiffel",
+   "x": 44,
+   "y": 0,
+   "variant": 2,
+   "eras": [
+    "1947",
+    "1971"
+   ],
+   "solid": true,
+   "notes": {
+    "1947": "The Eiffel Tower, plain again: the Citroën lights came down in 1934.",
+    "1971": "The Eiffel Tower. Over in Montparnasse a 210-metre office tower is going up, and many people already hate it."
+   }
+  },
+  {
+   "kind": "poster_wall",
+   "x": 13,
+   "y": 3,
+   "eras": [
+    "1872"
+   ],
+   "note": "Bills for the national loan of 1872: France is raising billions to pay off Germany and end the occupation."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 13,
+   "y": 3,
+   "eras": [
+    "1874"
+   ],
+   "note": "Bills for cafés-concerts and new plays, pasted over the old loan posters."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 13,
+   "y": 3,
+   "variant": 1,
+   "eras": [
+    "1887"
+   ],
+   "note": "Jules Chéret's bright posters — dancers in yellow and red — for the music halls. Paris has never seen such colour on its walls."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 13,
+   "y": 3,
+   "variant": 2,
+   "eras": [
+    "1925"
+   ],
+   "note": "Posters for the Exposition des Arts Décoratifs. Under them, a torn war-loan poster from 1916: 'On les aura!'"
+  },
+  {
+   "kind": "poster_wall",
+   "x": 13,
+   "y": 3,
+   "variant": 3,
+   "eras": [
+    "1929"
+   ],
+   "note": "Bold geometric posters for trains and ocean liners, in the new style of Cassandre, and a bill for one of the first talking pictures."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 13,
+   "y": 3,
+   "variant": 4,
+   "eras": [
+    "1947"
+   ],
+   "note": "Layers of torn posters: the Liberation, a cinema bill, and a notice about bread rations — bread is still rationed."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 13,
+   "y": 3,
+   "variant": 5,
+   "eras": [
+    "1971"
+   ],
+   "note": "Posters for concerts and films, pasted a dozen layers deep."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 30,
+   "y": 3,
+   "eras": [
+    "1872"
+   ],
+   "note": "Bills for the national loan of 1872: France is raising billions to pay off Germany and end the occupation."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 30,
+   "y": 3,
+   "eras": [
+    "1874"
+   ],
+   "note": "Bills for cafés-concerts and new plays, pasted over the old loan posters."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 30,
+   "y": 3,
+   "variant": 1,
+   "eras": [
+    "1887"
+   ],
+   "note": "Jules Chéret's bright posters — dancers in yellow and red — for the music halls. Paris has never seen such colour on its walls."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 30,
+   "y": 3,
+   "variant": 2,
+   "eras": [
+    "1925"
+   ],
+   "note": "Posters for the Exposition des Arts Décoratifs. Under them, a torn war-loan poster from 1916: 'On les aura!'"
+  },
+  {
+   "kind": "poster_wall",
+   "x": 30,
+   "y": 3,
+   "variant": 3,
+   "eras": [
+    "1929"
+   ],
+   "note": "Bold geometric posters for trains and ocean liners, in the new style of Cassandre, and a bill for one of the first talking pictures."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 30,
+   "y": 3,
+   "variant": 4,
+   "eras": [
+    "1947"
+   ],
+   "note": "Layers of torn posters: the Liberation, a cinema bill, and a notice about bread rations — bread is still rationed."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 30,
+   "y": 3,
+   "variant": 5,
+   "eras": [
+    "1971"
+   ],
+   "note": "Posters for concerts and films, pasted a dozen layers deep."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 7,
+   "y": 11,
+   "eras": [
+    "1872"
+   ],
+   "note": "Bills for the national loan of 1872: France is raising billions to pay off Germany and end the occupation."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 7,
+   "y": 11,
+   "eras": [
+    "1874"
+   ],
+   "note": "Bills for cafés-concerts and new plays, pasted over the old loan posters."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 7,
+   "y": 11,
+   "variant": 1,
+   "eras": [
+    "1887"
+   ],
+   "note": "Jules Chéret's bright posters — dancers in yellow and red — for the music halls. Paris has never seen such colour on its walls."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 7,
+   "y": 11,
+   "variant": 2,
+   "eras": [
+    "1925"
+   ],
+   "note": "Posters for the Exposition des Arts Décoratifs. Under them, a torn war-loan poster from 1916: 'On les aura!'"
+  },
+  {
+   "kind": "poster_wall",
+   "x": 7,
+   "y": 11,
+   "variant": 3,
+   "eras": [
+    "1929"
+   ],
+   "note": "Bold geometric posters for trains and ocean liners, in the new style of Cassandre, and a bill for one of the first talking pictures."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 7,
+   "y": 11,
+   "variant": 4,
+   "eras": [
+    "1947"
+   ],
+   "note": "Layers of torn posters: the Liberation, a cinema bill, and a notice about bread rations — bread is still rationed."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 7,
+   "y": 11,
+   "variant": 5,
+   "eras": [
+    "1971"
+   ],
+   "note": "Posters for concerts and films, pasted a dozen layers deep."
   }
  ],
  "garlands_note": "Fairy-light strings (scripts/world/fairy_lights.gd), tile units; sag in tiles.",

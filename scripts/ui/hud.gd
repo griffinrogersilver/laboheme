@@ -19,6 +19,7 @@ var _speed: Label
 var _mood: Label
 var _objectives: Label
 var prompt: Label
+var note: Label   # day 122: a caption for the street detail beside you
 var _toasts
 var _help: Label
 
@@ -60,6 +61,14 @@ func _ready() -> void:
 	prompt.size = Vector2(360, 14)
 	prompt.position = Vector2(140, 300)
 	add_child(prompt)
+	note = UiKit.label("", 8, Color(0.95, 0.9, 0.78))
+	note.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	note.add_theme_constant_override("outline_size", 3)
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.size = Vector2(420, 24)
+	note.position = Vector2(110, 274)
+	add_child(note)
 
 	_help = UiKit.label(Keybinds.help_text(), 6, Color(0.85, 0.8, 0.7))
 	_help.add_theme_color_override("font_outline_color", Color(0, 0, 0))

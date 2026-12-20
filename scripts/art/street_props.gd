@@ -1,0 +1,403 @@
+extends RefCounted
+## Day 122: street furniture and traffic, era by era. Props.gd hands any kind it doesn't
+## know to this file, so these pictures never touch the older ones.
+## Each kind is one painter; "variant" picks the era's version where the look changed
+## (poster hoardings, motor cars, the Eiffel Tower).
+
+const T := 16
+const SIZES := {
+	"wallace_fountain": Vector2i(1, 2),
+	"kiosk": Vector2i(2, 2),
+	"vespasienne": Vector2i(1, 2),
+	"metro_entrance": Vector2i(2, 2),
+	"poster_wall": Vector2i(3, 2),
+	"fiacre": Vector2i(3, 2),
+	"horse_omnibus": Vector2i(3, 2),
+	"motorcar": Vector2i(2, 1),
+	"eiffel": Vector2i(3, 6),
+	"war_memorial": Vector2i(2, 2),
+	"pavilion": Vector2i(8, 5),
+	"cart": Vector2i(2, 1),
+	"crates": Vector2i(2, 1),
+	"hoarding": Vector2i(6, 2),
+	"crane": Vector2i(3, 6),
+	"statue": Vector2i(1, 2),
+}
+
+const GREEN := Color(0.16, 0.30, 0.22)
+const GREEN_HI := Color(0.30, 0.48, 0.34)
+const IRON := Color(0.11, 0.11, 0.13)
+const PAPER := Color(0.90, 0.86, 0.74)
+const STONE := Color(0.76, 0.72, 0.62)
+
+
+static func has(kind: String) -> bool:
+	return SIZES.has(kind)
+
+
+static func paint(kind: String, img: Image, rng: RandomNumberGenerator, variant: int) -> void:
+	match kind:
+		"wallace_fountain": _wallace(img)
+		"kiosk": _kiosk(img, rng)
+		"vespasienne": _vespasienne(img, rng)
+		"metro_entrance": _metro(img)
+		"poster_wall": _poster_wall(img, rng, variant)
+		"fiacre": _fiacre(img, variant)
+		"horse_omnibus": _omnibus(img, variant)
+		"motorcar": _motorcar(img, variant)
+		"eiffel": _eiffel(img, variant)
+		"war_memorial": _war_memorial(img, variant)
+		"pavilion": _pavilion(img, variant)
+		"cart": _cart(img, rng)
+		"crates": _crates(img, rng)
+		"hoarding": _hoarding(img, rng)
+		"crane": _crane(img)
+		"statue": _statue(img)
+
+
+static func _rect(img: Image, x: int, y: int, w: int, h: int, c: Color) -> void:
+	for yy in range(maxi(y, 0), mini(y + h, img.get_height())):
+		for xx in range(maxi(x, 0), mini(x + w, img.get_width())):
+			img.set_pixel(xx, yy, c)
+
+
+static func _px(img: Image, x: int, y: int, c: Color) -> void:
+	if x >= 0 and y >= 0 and x < img.get_width() and y < img.get_height():
+		img.set_pixel(x, y, c)
+
+
+## A Wallace fountain: four caryatids under a little iron dome, water falling in the middle.
+static func _wallace(img: Image) -> void:
+	_rect(img, 7, 0, 2, 3, GREEN)
+	_rect(img, 4, 3, 8, 2, GREEN)
+	_rect(img, 3, 5, 10, 2, GREEN.darkened(0.2))
+	for x in [4, 7, 10]:
+		_rect(img, x, 7, 2, 13, GREEN_HI)          # the caryatids
+		_rect(img, x, 9, 2, 1, GREEN)
+	for y in range(8, 22, 2):
+		_px(img, 8, y, Color(0.6, 0.8, 0.95))      # the falling water
+	_rect(img, 3, 20, 10, 3, GREEN)
+	_rect(img, 5, 23, 6, 5, GREEN.darkened(0.15))
+	_rect(img, 2, 28, 12, 3, GREEN.darkened(0.3))
+	_rect(img, 2, 31, 12, 1, GREEN.darkened(0.55))
+
+
+## A Davioud newspaper kiosk: onion dome, frieze, papers pegged up at the window.
+static func _kiosk(img: Image, rng: RandomNumberGenerator) -> void:
+	_rect(img, 15, 0, 2, 2, GREEN.darkened(0.3))
+	_rect(img, 12, 2, 8, 2, GREEN)
+	_rect(img, 8, 4, 16, 2, GREEN)
+	_rect(img, 4, 6, 24, 3, GREEN.darkened(0.15))
+	_rect(img, 3, 9, 26, 2, Color(0.72, 0.62, 0.32))   # the frieze
+	_rect(img, 4, 11, 24, 17, GREEN)
+	_rect(img, 9, 13, 14, 9, Color(0.18, 0.15, 0.12))  # the window
+	for i in 5:
+		_rect(img, 10 + i * 3 - (i / 3) * 9, 14 + (i / 3) * 4, 2, 3, PAPER.darkened(rng.randf() * 0.15))
+	_rect(img, 5, 13, 3, 10, Color.from_hsv(rng.randf(), 0.6, 0.75))
+	_rect(img, 24, 13, 3, 10, Color.from_hsv(rng.randf(), 0.6, 0.75))
+	_rect(img, 3, 28, 26, 3, GREEN.darkened(0.3))
+	_rect(img, 3, 31, 26, 1, GREEN.darkened(0.55))
+
+
+## A vespasienne: a round iron screen on legs, a little roof, a lamp on top.
+static func _vespasienne(img: Image, rng: RandomNumberGenerator) -> void:
+	_rect(img, 7, 0, 2, 3, Color(1.0, 0.85, 0.5))
+	_rect(img, 3, 3, 10, 2, GREEN.darkened(0.2))
+	_rect(img, 2, 5, 12, 2, GREEN)
+	_rect(img, 3, 7, 10, 17, GREEN)
+	for y in range(9, 22, 4):
+		_rect(img, 4, y, 8, 2, Color.from_hsv(rng.randf(), 0.4, 0.7))   # peeling bills
+	_rect(img, 3, 24, 1, 6, GREEN.darkened(0.3))
+	_rect(img, 12, 24, 1, 6, GREEN.darkened(0.3))
+	_rect(img, 6, 26, 4, 4, Color(0.25, 0.22, 0.2))   # feet behind the screen
+	_rect(img, 2, 30, 12, 2, GREEN.darkened(0.45))
+
+
+## A Guimard entrance: green railings round the stair, two stalks with orange lamps,
+## the METROPOLITAIN sign between them.
+static func _metro(img: Image) -> void:
+	_rect(img, 4, 14, 24, 16, Color(0.14, 0.13, 0.13))        # the stairwell
+	for i in 5:
+		_rect(img, 6, 16 + i * 3, 20, 1, Color(0.4, 0.38, 0.36))
+	for x in range(3, 29, 3):
+		_rect(img, x, 12, 1, 18, GREEN)                          # railings
+	_rect(img, 3, 12, 26, 2, GREEN_HI)
+	_rect(img, 3, 29, 26, 2, GREEN)
+	for x in [2, 28]:
+		_rect(img, x, 2, 2, 12, GREEN)
+		_rect(img, x - 1, 0, 4, 3, Color(0.95, 0.45, 0.2))      # the lamps
+	_rect(img, 5, 3, 22, 5, GREEN.darkened(0.25))
+	for i in 9:
+		_rect(img, 6 + i * 2 + (1 if i > 4 else 0), 5, 1, 2, Color(0.95, 0.82, 0.4))   # METROPOLITAIN
+
+
+## Hoardings, one per era:
+## 0 the 1870s (loan bills, cafés-concerts), 1 Chéret's colour posters (1887),
+## 2 1925 (the Arts Déco exhibition over a torn 1916 war-loan poster),
+## 3 1929 (Cassandre-style geometry), 4 1947 (torn layers, ration notices), 5 1971 (pop colour).
+static func _poster_wall(img: Image, rng: RandomNumberGenerator, variant: int) -> void:
+	_rect(img, 0, 2, 48, 28, Color(0.58, 0.50, 0.40))
+	_rect(img, 0, 30, 48, 2, Color(0.35, 0.30, 0.24))
+	match variant:
+		0:
+			for i in 4:
+				var x := 2 + i * 11
+				_rect(img, x, 5, 10, 20, PAPER.darkened(0.05 * i))
+				_rect(img, x + 1, 7, 8, 2, Color(0.15, 0.2, 0.45))
+				for l in 5:
+					_rect(img, x + 2, 11 + l * 3, 6 - (l % 2) * 2, 1, Color(0.2, 0.2, 0.2))
+		1:
+			for i in 3:
+				var x := 2 + i * 15
+				var bg := [Color(0.95, 0.78, 0.25), Color(0.25, 0.45, 0.75), Color(0.92, 0.55, 0.25)][i]
+				_rect(img, x, 4, 14, 24, bg)
+				_rect(img, x + 5, 8, 4, 4, Color(0.95, 0.85, 0.75))         # a face
+				_rect(img, x + 3, 12, 8, 9, Color(0.85, 0.15, 0.2))         # a skirt in motion
+				_rect(img, x + 2, 19, 3, 3, Color(0.85, 0.15, 0.2))
+				_rect(img, x + 2, 5, 10, 2, Color(0.15, 0.1, 0.1))
+		2:
+			_rect(img, 2, 6, 14, 22, Color(0.62, 0.56, 0.48))             # the faded war-loan poster
+			_rect(img, 4, 10, 8, 10, Color(0.45, 0.42, 0.38))
+			_rect(img, 3, 7, 10, 2, Color(0.5, 0.3, 0.28))
+			for k in 6:
+				_px(img, 13 + k % 3, 18 + k, Color(0.58, 0.50, 0.40))         # torn edge
+			_rect(img, 17, 4, 14, 24, Color(0.12, 0.12, 0.14))
+			_rect(img, 19, 7, 10, 10, Color(0.85, 0.7, 0.35))              # a sunburst
+			_rect(img, 22, 17, 4, 8, Color(0.85, 0.7, 0.35))
+			_rect(img, 32, 4, 14, 24, Color(0.88, 0.84, 0.76))
+			_rect(img, 34, 7, 10, 3, Color(0.2, 0.2, 0.25))
+			_rect(img, 36, 12, 6, 12, Color(0.65, 0.2, 0.2))
+		3:
+			_rect(img, 2, 4, 22, 24, Color(0.15, 0.2, 0.35))
+			for k in 8:
+				_rect(img, 4 + k * 2, 24 - k * 2, 3, 2 + k * 2, Color(0.75, 0.75, 0.8))   # a train in perspective
+			_rect(img, 3, 5, 20, 2, Color(0.9, 0.85, 0.3))
+			_rect(img, 26, 4, 20, 24, Color(0.9, 0.88, 0.82))
+			_rect(img, 29, 8, 14, 14, Color(0.1, 0.1, 0.1))
+			_rect(img, 31, 10, 10, 10, Color(0.85, 0.85, 0.85))            # a cinema screen
+			_rect(img, 28, 24, 16, 2, Color(0.75, 0.15, 0.15))
+		4:
+			for i in 6:
+				var x := 1 + i * 8 - rng.randi_range(0, 2)
+				_rect(img, x, 4 + rng.randi_range(0, 4), 9, 20, PAPER.darkened(0.1 + rng.randf() * 0.2))
+			_rect(img, 4, 7, 8, 3, Color(0.2, 0.25, 0.55))
+			_rect(img, 12, 7, 6, 3, Color(0.85, 0.85, 0.85))
+			_rect(img, 18, 7, 6, 3, Color(0.75, 0.15, 0.15))             # a tricolour scrap
+			_rect(img, 28, 12, 12, 12, Color(0.2, 0.2, 0.2))
+			for l in 4:
+				_rect(img, 30, 14 + l * 2, 8, 1, PAPER)                     # a ration notice
+		5:
+			var cols := [Color(0.95, 0.35, 0.55), Color(0.3, 0.75, 0.55), Color(0.98, 0.8, 0.2), Color(0.45, 0.35, 0.85)]
+			for i in 4:
+				var x := 2 + i * 11
+				_rect(img, x, 4, 10, 24, cols[i])
+				_rect(img, x + 2, 8, 6, 6, cols[(i + 2) % 4])
+				_rect(img, x + 3, 9, 4, 4, cols[(i + 1) % 4])
+				_rect(img, x + 1, 22, 8, 3, Color(0.1, 0.1, 0.1))
+
+
+static func _horse(img: Image, x: int, y: int, coat: Color) -> void:
+	_rect(img, x + 2, y + 4, 11, 6, coat)          # body
+	_rect(img, x, y, 4, 6, coat)                   # neck and head
+	_rect(img, x - 1, y + 1, 2, 3, coat.darkened(0.2))
+	_rect(img, x + 1, y - 1, 2, 2, coat.darkened(0.4))   # mane
+	for lx in [3, 5, 10, 12]:
+		_rect(img, x + lx, y + 10, 1, 5, coat.darkened(0.25))
+	_rect(img, x + 13, y + 5, 2, 4, coat.darkened(0.4))  # tail
+
+
+static func _wheel(img: Image, cx: int, cy: int, r: int, c: Color, spoke: Color) -> void:
+	for a in 24:
+		var ang := a * TAU / 24.0
+		_px(img, cx + roundi(cos(ang) * r), cy + roundi(sin(ang) * r), c)
+	for a in 4:
+		var ang := a * PI / 4.0
+		for k in range(1, r):
+			_px(img, cx + roundi(cos(ang) * k), cy + roundi(sin(ang) * k), spoke)
+			_px(img, cx - roundi(cos(ang) * k), cy - roundi(sin(ang) * k), spoke)
+
+
+## A fiacre: a horse, a closed black cab and a coachman in a top hat.
+static func _fiacre(img: Image, variant: int) -> void:
+	_horse(img, 1, 13, Color(0.45, 0.3, 0.2) if variant == 0 else Color(0.25, 0.22, 0.2))
+	_rect(img, 15, 18, 6, 1, Color(0.3, 0.25, 0.2))       # shafts
+	_rect(img, 20, 8, 22, 15, Color(0.12, 0.12, 0.14))
+	_rect(img, 30, 11, 8, 6, Color(0.35, 0.45, 0.55))     # window
+	_rect(img, 20, 8, 22, 2, Color(0.25, 0.25, 0.28))
+	_rect(img, 18, 7, 5, 4, Color(0.15, 0.15, 0.2))       # the coachman
+	_rect(img, 19, 3, 3, 4, Color(0.1, 0.1, 0.1))         # his hat
+	_rect(img, 19, 6, 3, 1, Color(0.85, 0.7, 0.6))
+	_wheel(img, 25, 25, 5, Color(0.1, 0.1, 0.1), Color(0.75, 0.6, 0.2))
+	_wheel(img, 38, 25, 6, Color(0.1, 0.1, 0.1), Color(0.75, 0.6, 0.2))
+
+
+## A horse omnibus: two horses and a long box with the cheap seats on the roof.
+static func _omnibus(img: Image, variant: int) -> void:
+	var body := [Color(0.62, 0.45, 0.2), Color(0.55, 0.2, 0.2), Color(0.25, 0.35, 0.5)][variant % 3]
+	_horse(img, 0, 15, Color(0.85, 0.82, 0.78))
+	_horse(img, 3, 14, Color(0.6, 0.55, 0.5))
+	_rect(img, 17, 10, 30, 14, body)
+	for i in 5:
+		_rect(img, 19 + i * 6, 13, 4, 5, Color(0.35, 0.45, 0.55))
+	_rect(img, 17, 7, 30, 3, body.darkened(0.3))               # the impériale
+	for i in 6:
+		_rect(img, 19 + i * 5, 3, 3, 4, Color.from_hsv(0.08 * i, 0.3, 0.4))   # passengers on top
+	_rect(img, 17, 20, 30, 2, Color(0.85, 0.8, 0.6))           # the route board
+	_wheel(img, 22, 26, 5, Color(0.1, 0.1, 0.1), body.darkened(0.2))
+	_wheel(img, 40, 26, 5, Color(0.1, 0.1, 0.1), body.darkened(0.2))
+
+
+## Motor cars: 0 a 1920s taxi, 1 a black Traction Avant (1947), 2 a 2CV (1971).
+static func _motorcar(img: Image, variant: int) -> void:
+	match variant:
+		0:
+			_rect(img, 4, 7, 24, 5, Color(0.45, 0.12, 0.12))
+			_rect(img, 14, 1, 12, 7, Color(0.1, 0.1, 0.1))
+			_rect(img, 16, 3, 3, 3, Color(0.4, 0.5, 0.6))
+			_rect(img, 21, 3, 3, 3, Color(0.4, 0.5, 0.6))
+			_rect(img, 2, 7, 4, 4, Color(0.2, 0.2, 0.22))     # bonnet
+		1:
+			_rect(img, 2, 7, 28, 5, Color(0.08, 0.08, 0.1))
+			_rect(img, 11, 2, 13, 6, Color(0.08, 0.08, 0.1))
+			_rect(img, 13, 3, 4, 3, Color(0.35, 0.42, 0.5))
+			_rect(img, 18, 3, 4, 3, Color(0.35, 0.42, 0.5))
+			_rect(img, 1, 8, 2, 2, Color(0.9, 0.9, 0.8))
+		_:
+			_rect(img, 4, 6, 24, 6, Color(0.62, 0.64, 0.66))
+			_rect(img, 9, 1, 14, 6, Color(0.62, 0.64, 0.66))
+			for x in range(10, 22, 2):
+				_rect(img, x, 1, 1, 5, Color(0.52, 0.54, 0.56))   # the corrugations
+			_rect(img, 11, 2, 4, 3, Color(0.4, 0.5, 0.6))
+			_rect(img, 17, 2, 4, 3, Color(0.4, 0.5, 0.6))
+	_wheel(img, 8, 12, 3, Color(0.05, 0.05, 0.05), Color(0.5, 0.5, 0.5))
+	_wheel(img, 24, 12, 3, Color(0.05, 0.05, 0.05), Color(0.5, 0.5, 0.5))
+
+
+## The Eiffel Tower on the skyline: 0 four piers rising (1887), 1 with the Citroën lights
+## (1925–1934), 2 plain.
+static func _eiffel(img: Image, variant: int) -> void:
+	var c := Color(0.42, 0.30, 0.22)
+	var top := 80 if variant == 0 else 2
+	for y in range(top, 96):
+		var t := (y - 2) / 94.0
+		var half := int(2 + pow(t, 2.2) * 21)
+		_px(img, 24 - half, y, c)
+		_px(img, 23 + half, y, c)
+		if y % 3 == 0:
+			for x in range(24 - half, 24 + half):
+				if (x + y) % 4 == 0:
+					_px(img, x, y, c.darkened(0.2))
+	if variant == 0:
+		_rect(img, 12, 78, 24, 1, Color(0.55, 0.45, 0.3))     # scaffolding
+		_rect(img, 20, 60, 1, 20, Color(0.3, 0.3, 0.3))       # a crane
+		_rect(img, 14, 60, 14, 1, Color(0.3, 0.3, 0.3))
+		return
+	_rect(img, 22, 0, 4, 3, c)
+	_rect(img, 18, 30, 12, 2, c)          # second platform
+	_rect(img, 12, 60, 24, 2, c)          # first platform
+	for x in range(14, 34):
+		var dy := int(pow((x - 24) / 10.0, 2) * 8)
+		_px(img, x, 86 + dy, c)           # the arch
+	if variant == 1:
+		for i in 7:
+			_rect(img, 22, 34 + i * 3, 4, 2, Color(1.0, 0.85, 0.4))   # C I T R O Ë N
+
+
+## A war memorial: a stone stele with the names, a wreath, a tricolour ribbon.
+## 0 1914–18 only; 1 with the names of 1939–45 added below.
+static func _war_memorial(img: Image, variant: int) -> void:
+	_rect(img, 10, 0, 12, 4, STONE.darkened(0.1))
+	_rect(img, 8, 4, 16, 20, STONE)
+	_rect(img, 10, 6, 12, 2, STONE.darkened(0.35))
+	for l in 5:
+		_rect(img, 10, 10 + l * 2, 12 - (l % 2) * 3, 1, STONE.darkened(0.45))
+	if variant == 1:
+		_rect(img, 10, 21, 12, 1, STONE.darkened(0.6))
+	_rect(img, 4, 24, 24, 4, STONE.darkened(0.15))
+	_rect(img, 2, 28, 28, 4, STONE.darkened(0.3))
+	for a in 16:
+		var ang := a * TAU / 16.0
+		_px(img, 16 + roundi(cos(ang) * 4), 26 + roundi(sin(ang) * 2), Color(0.2, 0.4, 0.2))   # wreath
+	_rect(img, 13, 28, 2, 3, Color(0.2, 0.25, 0.6))
+	_rect(img, 15, 28, 2, 3, Color(0.9, 0.9, 0.9))
+	_rect(img, 17, 28, 2, 3, Color(0.75, 0.15, 0.15))
+
+
+## One of Baltard's market pavilions at Les Halles: iron and glass. 0 working; 1 stripped
+## for demolition (1971).
+static func _pavilion(img: Image, variant: int) -> void:
+	var w := img.get_width()
+	var h := img.get_height()
+	var iron := Color(0.22, 0.26, 0.26)
+	var glass := Color(0.55, 0.65, 0.68)
+	if variant == 1:
+		glass = Color(0, 0, 0, 0)
+	_rect(img, 0, 22, w, 4, iron)                         # the lower roof
+	_rect(img, 2, 26, w - 4, h - 26, Color(0.62, 0.50, 0.40) if variant == 0 else Color(0, 0, 0, 0))
+	_rect(img, 16, 4, w - 32, 18, glass)                  # the lantern
+	for x in range(16, w - 16, 6):
+		_rect(img, x, 4, 1, 18, iron)
+	_rect(img, 14, 2, w - 28, 3, iron)
+	_rect(img, 0, 18, w, 2, iron)
+	_rect(img, 2, 20, w - 4, 2, glass.darkened(0.2) if variant == 0 else Color(0, 0, 0, 0))
+	for x in range(2, w - 2, 12):
+		_rect(img, x, 22, 2, h - 22, iron)                 # cast-iron columns
+	if variant == 0:
+		for x in range(8, w - 8, 12):
+			_rect(img, x, 32, 6, h - 32, Color(0.18, 0.14, 0.12))   # the arcades open to the street
+	else:
+		for k in 10:
+			_rect(img, 20 + k * 9, 26 + (k * 7) % 30, 6, 2, iron.lightened(0.2))   # fallen girders
+
+
+## A barrow of vegetables.
+static func _cart(img: Image, rng: RandomNumberGenerator) -> void:
+	_rect(img, 2, 5, 26, 6, Color(0.5, 0.36, 0.22))
+	for i in 9:
+		var c := [Color(0.85, 0.5, 0.15), Color(0.35, 0.6, 0.25), Color(0.75, 0.2, 0.2), Color(0.9, 0.85, 0.6)][rng.randi_range(0, 3)]
+		_rect(img, 3 + i * 3, 2 + rng.randi_range(0, 2), 3, 3, c)
+	_rect(img, 28, 7, 4, 1, Color(0.4, 0.3, 0.2))
+	_wheel(img, 8, 12, 3, Color(0.2, 0.15, 0.1), Color(0.4, 0.3, 0.2))
+
+
+## Stacked crates and baskets.
+static func _crates(img: Image, rng: RandomNumberGenerator) -> void:
+	for i in 4:
+		var x := 1 + i * 8
+		_rect(img, x, 6, 7, 9, Color(0.62, 0.5, 0.32))
+		_rect(img, x, 6, 7, 1, Color(0.45, 0.35, 0.22))
+		_rect(img, x + 1, 3, 5, 3, Color.from_hsv(rng.randf_range(0.0, 0.3), 0.6, 0.75))
+
+
+## A plank hoarding around a building site, with bills on it.
+static func _hoarding(img: Image, rng: RandomNumberGenerator) -> void:
+	_rect(img, 0, 6, img.get_width(), 24, Color(0.45, 0.38, 0.28))
+	for x in range(0, img.get_width(), 6):
+		_rect(img, x, 6, 1, 24, Color(0.35, 0.29, 0.2))
+	for i in 7:
+		_rect(img, 3 + i * 13, 10 + rng.randi_range(0, 5), 9, 11, Color.from_hsv(rng.randf(), 0.5, 0.85))
+	_rect(img, 0, 30, img.get_width(), 2, Color(0.25, 0.2, 0.15))
+
+
+## A tower crane over a building site.
+static func _crane(img: Image) -> void:
+	var y := Color(0.85, 0.65, 0.15)
+	for yy in range(4, 96, 4):
+		_rect(img, 22, yy, 4, 1, y)
+	_rect(img, 22, 4, 1, 92, y)
+	_rect(img, 25, 4, 1, 92, y)
+	_rect(img, 0, 4, 48, 2, y)
+	_rect(img, 40, 6, 6, 5, Color(0.3, 0.3, 0.3))   # counterweight
+	_rect(img, 6, 6, 1, 30, Color(0.2, 0.2, 0.2))   # cable
+	_rect(img, 4, 36, 5, 3, Color(0.2, 0.2, 0.2))
+
+
+## A bronze statue on a plinth.
+static func _statue(img: Image) -> void:
+	var bronze := Color(0.28, 0.32, 0.26)
+	_rect(img, 6, 1, 4, 4, bronze)
+	_rect(img, 4, 5, 8, 12, bronze)
+	_rect(img, 3, 7, 2, 6, bronze.darkened(0.2))
+	_rect(img, 5, 17, 6, 4, bronze.darkened(0.1))
+	_rect(img, 2, 21, 12, 9, STONE)
+	_rect(img, 1, 30, 14, 2, STONE.darkened(0.3))

@@ -6,6 +6,7 @@ extends RefCounted
 ## Each kind is one painter function, so adding a prop never touches the others.
 
 const T := 16
+const StreetProps := preload("res://scripts/art/street_props.gd")
 const SIZES := {   # kind -> size in tiles
 	"bouquiniste": Vector2i(2, 1),
 	"plane_tree": Vector2i(3, 3),
@@ -37,6 +38,8 @@ static var _cache := {}
 
 
 static func size_of(kind: String) -> Vector2i:
+	if StreetProps.has(kind):
+		return StreetProps.SIZES[kind]
 	return SIZES.get(kind, Vector2i(1, 1))
 
 
@@ -71,6 +74,7 @@ static func texture(kind: String, pal: Dictionary, variant: int = 0) -> ImageTex
 		"scaffold": _scaffold(img)
 		"church": _church(img)
 		"easel": _easel(img, Color(pal.get("water", "#3a5a80")), rng)
+		_: StreetProps.paint(kind, img, rng, variant)   # day 122: street furniture
 		_: img.fill(Color(1, 0, 1))
 	var tex := ImageTexture.create_from_image(img)
 	_cache[key] = tex

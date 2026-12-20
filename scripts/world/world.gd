@@ -100,7 +100,7 @@ func _draw() -> void:
 			continue
 		draw_texture(Facades.building(b, palette, _lit), Vector2(int(b["x"]) * T, int(b["y"]) * T))
 	for p in scene.props:
-		if p.has("eras") and not p["eras"].has(Game.era_id):
+		if not scene.prop_in_era(p, Game.era_id):
 			continue   # v3.2: e.g. the Sacré-Cœur's scaffolding only from 1875
 		draw_texture(Props.texture(p["kind"], palette, int(p.get("variant", 0))), Vector2(int(p["x"]) * T, int(p["y"]) * T))
 
@@ -293,6 +293,11 @@ func location_near(p: Vector2) -> String:
 		elif absi(s.x - here.x) <= 1 and here.y == s.y + 1:
 			return loc_id
 	return ""
+
+
+## Day 122: the historical caption of a street prop beside the player, or "".
+func note_near(p: Vector2) -> String:
+	return scene.note_near(Vector2i(floori(p.x / T), floori(p.y / T)), Game.era_id)
 
 
 func npc_near(p: Vector2) -> Node2D:
