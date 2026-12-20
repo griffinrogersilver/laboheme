@@ -378,6 +378,30 @@ for _pid, _p in plots.items():
     if _p.get("era") and _p["era"] not in eras:
         errors.append(f"plot {_pid}: unknown era {_p['era']}")
 
+# Day 147: life threads belong to real lives and name people who are there in that life's era.
+for _cid, _ts in (load("life_threads.json") or {}).items():
+    if _cid not in characters:
+        errors.append(f"life_threads: unknown character {_cid}")
+        continue
+    _era = characters[_cid].get("era")
+    for _t in _ts:
+        _k = _t.get("kind")
+        if _k not in ("bond", "allowance", "debt"):
+            errors.append(f"life_threads {_cid}: unknown kind {_k}")
+        if _k == "bond":
+            _n = npcs.get(_t.get("npc"))
+            if not _n:
+                errors.append(f"life_threads {_cid}: bond with unknown npc {_t.get('npc')}")
+            elif _n.get("eras") and _era not in _n["eras"]:
+                errors.append(f"life_threads {_cid}: {_t.get('npc')} isn't around in {_era}")
+            for _b in _t.get("beats", []):
+                if not (_b.get("title") and _b.get("text")) or not (0 < int(_b.get("at", 0)) <= 100):
+                    errors.append(f"life_threads {_cid}: bad beat {_b}")
+        if _k == "allowance" and (float(_t.get("amount", 0)) <= 0 or int(_t.get("every", 0)) <= 0):
+            errors.append(f"life_threads {_cid}: allowance needs an amount and a period")
+        if _k == "debt" and int(_t.get("start", 0)) <= 0:
+            errors.append(f"life_threads {_cid}: debt needs a start")
+
 # Day 131: the player's fact-and-fiction guide keeps up with the data.
 import subprocess as _sp
 _ff = _sp.run([sys.executable, os.path.join(ROOT, "..", "tools", "fact_fiction.py"), "--check"], capture_output=True, text=True)

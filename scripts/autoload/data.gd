@@ -27,6 +27,7 @@ var guide: Array = []          # day 39: first-day tips, see Guide
 var commissions := {}          # day 38: commission settings, see Commissions
 var exhibitions: Array = []    # day 37: juried shows per era, see Exhibitions
 var memoirs: Array = []        # day 36: lifetime milestones, see Memoirs
+var life_threads: Dictionary = {}   # day 147: character id -> [threads], see LifeThreads
 var weather := {}
 var relationships_cfg := {}
 var furniture_order: Array = []
@@ -83,6 +84,9 @@ func load_all() -> void:
 	var mem = _load_json("res://data/memoirs.json")
 	if mem is Array:
 		memoirs = mem
+	var lt = _load_json("res://data/life_threads.json")
+	if lt is Dictionary:
+		life_threads = lt
 	var furn = _load_json("res://data/furniture.json")
 	if furn != null:
 		for f in furn:

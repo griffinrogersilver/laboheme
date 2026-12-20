@@ -10,6 +10,7 @@ const TOP := [
 ]
 ## Shown after skills and needs.
 const BOTTOM := [
+	preload("res://scripts/systems/life_threads.gd"),
 	preload("res://scripts/systems/apprentice.gd"),
 	preload("res://scripts/systems/commissions.gd"),
 	preload("res://scripts/systems/exhibitions.gd"),
