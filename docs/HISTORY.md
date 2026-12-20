@@ -185,6 +185,14 @@ Rogers chosen in July 1971; Centre Pompidou). The fire and Beaubourg were looked
 - Giverny is not offered in 1887, though Monet lived there then: the water garden that is the
   heart of the scene didn't exist yet.
 
+## Montmartre (day 113)
+
+1874 and 1887. The windmills and the Moulin de la Galette's dance hall; the cabaret on rue des
+Saules, called the Cabaret des Assassins until André Gill's rabbit sign (dated 1875 or 1880 by
+different sources) made it the "Lapin à Gill"; Suzanne Valadon living with her mother and son at
+7 rue Tourlaque, where Lautrec had the top-floor studio (both looked up on 19 December 2026);
+the Sacré-Cœur, begun in 1875. Fernande and Barnabé are invented.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:
