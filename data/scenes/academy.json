@@ -1,0 +1,162 @@
+{
+ "id": "academy",
+ "name": "The academy",
+ "note": "Day 175, a life place: a teaching studio with a life room, a cast room and the master's critique. Its name changes with the era and the painter.",
+ "map": [
+  "################################################",
+  "#ddddddddddddddddddddddd#dddddddddddddddddddddd#",
+  "#ddddddddddddddddddddddd#dddddddddddddddddddddd#",
+  "#ddddddddddddddddddddddd#dddddddddddddddddddddd#",
+  "#ddddddddddddddddddddddd#dddddddddddddddddddddd#",
+  "#ddddddddddddddddddddddd#dddddddddddddddddddddd#",
+  "#ddddddddddddddddddddddd#dddddddddddCdddddddddd#",
+  "#dddddddddddddddddddddddddddddddddddddddddddddd#",
+  "#ddddddddddddddddddddddd#dddddddddddddddddddddd#",
+  "#ddddddddddddddddddddddd#dddddddddddddddddddddd#",
+  "#dddddddddddLddddddddddd#dddddddddddddddddddddd#",
+  "#ddddddddddddddddddddddd#dddddddddddddddddddddd#",
+  "#ddddddddddddddddddddddd############d###########",
+  "#ddddddddddddddddddddddd#dddddddddddddddddddddd#",
+  "#ddddddddddddddddddddddd#dddddddddddddddddddddd#",
+  "#ddddddddddddddddddddddd#dddddddddddddddddddddd#",
+  "#ddddddddddddddddddddddd#dddddddddddddddddddddd#",
+  "#dddddddddddddddddddddddddddddddddddddddddddddd#",
+  "#ddddddddddddddddddddddd#dddddddddddKdddddddddd#",
+  "#ddddddddddddddddddddddd#dddddddddddddddddddddd#",
+  "#ddddddddddddddddddddddd#dddddddddddddddddddddd#",
+  "#dddddddddddAddddddddddd#dddddddddddddddddddddd#",
+  "#ddddddddddddddddddddddd#dddddddddddddddddddddd#",
+  "################################################"
+ ],
+ "legend": {
+  "d": {
+   "tile": "floor"
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  }
+ },
+ "slots": {
+  "L": "life_room",
+  "C": "cast_room",
+  "K": "critique_room",
+  "A": "academy_door"
+ },
+ "slot_tiles": {
+  "L": {
+   "tile": "floor"
+  },
+  "C": {
+   "tile": "floor"
+  },
+  "K": {
+   "tile": "floor"
+  },
+  "A": {
+   "tile": "floor"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [],
+ "props": [
+  {
+   "kind": "statue",
+   "x": 30,
+   "y": 3,
+   "note": "A plaster cast of an antique athlete, chipped from years of students drawing it."
+  },
+  {
+   "kind": "statue",
+   "x": 42,
+   "y": 3,
+   "note": "A plaster Venus, grey with charcoal dust."
+  },
+  {
+   "kind": "crates",
+   "x": 4,
+   "y": 3,
+   "solid": true,
+   "note": "Stacked easels and stretchers for the morning class."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 8,
+   "y": 1,
+   "lives": [
+    "van_gogh"
+   ],
+   "after_step": "van_gogh:cormon",
+   "note": "Lautrec's pastel of you at a café table, in profile, a glass in front of you, pinned up by the stove."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 8,
+   "y": 1,
+   "lives": [
+    "lautrec"
+   ],
+   "after_step": "lautrec:cormon",
+   "note": "Your pastel of the Dutchman at a café table, pinned up by the stove. The students argue about whether it flatters him."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 8,
+   "y": 1,
+   "variant": 1,
+   "lives": [
+    "valadon"
+   ],
+   "after_step": "valadon:lines",
+   "note": "A few of your own drawings pinned up among the students'. Nobody asks whose they are; one of the masters stops in front of them for a long time."
+  }
+ ],
+ "garlands": [],
+ "exits": {},
+ "residents": [],
+ "reach": {
+  "label": "Walk round to the academy",
+  "from": "studio",
+  "return_at": "academy_door",
+  "back_label": "Go back to your studio",
+  "eras": [
+   "1872",
+   "1874",
+   "1887",
+   "1925",
+   "1929",
+   "1947",
+   "1971"
+  ],
+  "fare": 0,
+  "minutes": 20,
+  "careers": [
+   "painter"
+  ],
+  "lives": [
+   "valadon"
+  ],
+  "hint": "A teaching studio: the model on her stand, the plaster casts, and the master's critique on Saturdays.",
+  "by_era": {
+   "1872": {
+    "label": "Walk to the Académie Suisse"
+   },
+   "1874": {
+    "label": "Walk to the Académie Suisse"
+   },
+   "1887": {
+    "label": "Walk up to Cormon's studio"
+   },
+   "1925": {
+    "label": "Walk to the Grande Chaumière"
+   },
+   "1929": {
+    "label": "Walk to the Grande Chaumière"
+   },
+   "1947": {
+    "label": "Walk to the Grande Chaumière"
+   }
+  }
+ }
+}

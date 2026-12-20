@@ -1,0 +1,129 @@
+{
+ "id": "salesroom",
+ "name": "Hôtel Drouot",
+ "note": "Day 175, a life place: the Paris auction house, with its sale rooms, viewings and valuers.",
+ "map": [
+  "################################################",
+  "#ddddddddddddddd#ddddddddddddddd#dddddddddddddd#",
+  "#ddddddddddddddd#ddddddddddddddd#dddddddddddddd#",
+  "#ddddddddddddddd#ddddddddddddddd#dddddddddddddd#",
+  "#ddddddddddddddd#ddddddddddddddd#dddddddddddddd#",
+  "#ddddddddddddddd#ddddddddddddddd#dddddddddddddd#",
+  "#dddddddVddddddd#ddddddddddddddd#dddddddUdddddd#",
+  "#ddddddddddddddd#ddddddddddddddd#dddddddddddddd#",
+  "#ddddddddddddddd#ddddddddddddddd#dddddddddddddd#",
+  "#ddddddddddddddd#ddddddddddddddd#dddddddddddddd#",
+  "#ddddddddddddddd#ddddddddddddddd#dddddddddddddd#",
+  "#dddddddddddddddddddddddFdddddddddddddddddddddd#",
+  "#ddddddddddddddd#ddddddddddddddd#dddddddddddddd#",
+  "#ddddddddddddddd#ddddddddddddddd#dddddddddddddd#",
+  "#ddddddddddddddd#ddddddddddddddd#dddddddddddddd#",
+  "#ddddddddddddddd#ddddddddddddddd#dddddddddddddd#",
+  "#ddddddddddddddd#ddddddddddddddd#dddddddddddddd#",
+  "#ddddddddddddddd#ddddddddddddddd#dddddddddddddd#",
+  "#ddddddddddddddd#ddddddddddddddd#dddddddddddddd#",
+  "#ddddddddddddddd#ddddddddddddddd#dddddddddddddd#",
+  "#ddddddddddddddd#ddddddddddddddd#dddddddddddddd#",
+  "#ddddddddddddddd#dddddddZddddddd#dddddddddddddd#",
+  "#ddddddddddddddd#ddddddddddddddd#dddddddddddddd#",
+  "################################################"
+ ],
+ "legend": {
+  "d": {
+   "tile": "floor"
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  }
+ },
+ "slots": {
+  "F": "auction_floor",
+  "V": "viewing_room",
+  "U": "valuers",
+  "Z": "drouot_door"
+ },
+ "slot_tiles": {
+  "F": {
+   "tile": "floor"
+  },
+  "V": {
+   "tile": "floor"
+  },
+  "U": {
+   "tile": "floor"
+  },
+  "Z": {
+   "tile": "floor"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [],
+ "props": [
+  {
+   "kind": "crates",
+   "x": 4,
+   "y": 18,
+   "solid": true,
+   "note": "Lots waiting to be carried up: a clock, a stuffed owl, a crate of someone's whole life."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 20,
+   "y": 1,
+   "note": "Today's sales, pasted up by the porters: furniture, books, pictures, a cellar of wine."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 36,
+   "y": 1,
+   "variant": 1,
+   "lives": [
+    "monet"
+   ],
+   "after_step": "monet:impressionists",
+   "note": "The catalogue for the sale of 24 March 1875: seventy-three pictures by Monet, Renoir, Sisley and Berthe Morisot."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 36,
+   "y": 1,
+   "variant": 1,
+   "lives": [
+    "renoir"
+   ],
+   "after_step": "renoir:show",
+   "note": "The catalogue for the sale of 24 March 1875: seventy-three pictures by Monet, Renoir, Sisley and Berthe Morisot."
+  }
+ ],
+ "garlands": [],
+ "exits": {},
+ "residents": [],
+ "reach": {
+  "label": "Go to the Hôtel Drouot",
+  "from": "gallery",
+  "return_at": "drouot_door",
+  "back_label": "Go back to the gallery",
+  "eras": [
+   "1872",
+   "1874",
+   "1887",
+   "1925",
+   "1929",
+   "1947",
+   "1971"
+  ],
+  "fare": 0,
+  "minutes": 20,
+  "careers": [
+   "patron",
+   "vendor"
+  ],
+  "lives": [
+   "monet",
+   "renoir"
+  ],
+  "hint": "The auction rooms on rue Drouot: everything Paris owns passes through here sooner or later."
+ }
+}

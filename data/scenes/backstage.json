@@ -1,0 +1,199 @@
+{
+ "id": "backstage",
+ "name": "Backstage",
+ "note": "Day 175, a life place: the stage, the wings, a dressing room and a rehearsal room. Its name changes with the singer and with what has happened in their life.",
+ "map": [
+  "################################################",
+  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
+  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
+  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
+  "#dddddddddddddddddddddd#dddddddddddddddddDddddd#",
+  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
+  "#dddddddddSdddddddddddddddddWdddddd#ddddddddddd#",
+  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
+  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
+  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
+  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
+  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
+  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
+  "##########d#################d#######ddddddddddd#",
+  "#dddddddddddddddddddddddddddddddddd#ddddddddddd#",
+  "#dddddddddddddddddddddddddddddddddd#ddddddddddd#",
+  "#ddddddddddddddddddddddddddddddddddddddddRddddd#",
+  "#dddddddddddddddddddddddddddddddddd#ddddddddddd#",
+  "#dddddddddddddddddddddddddddddddddd#ddddddddddd#",
+  "#dddddddddddddddddddddddddddddddddd#ddddddddddd#",
+  "#dddddddddddddddddddddddddddddddddd#ddddddddddd#",
+  "#dddddddddddddddddddddddEdddddddddd#ddddddddddd#",
+  "#dddddddddddddddddddddddddddddddddd#ddddddddddd#",
+  "################################################"
+ ],
+ "legend": {
+  "d": {
+   "tile": "floor"
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  }
+ },
+ "slots": {
+  "S": "stage",
+  "W": "wings",
+  "D": "dressing_room",
+  "R": "rehearsal_room",
+  "E": "stage_door"
+ },
+ "slot_tiles": {
+  "S": {
+   "tile": "floor"
+  },
+  "W": {
+   "tile": "floor"
+  },
+  "D": {
+   "tile": "floor"
+  },
+  "R": {
+   "tile": "floor"
+  },
+  "E": {
+   "tile": "floor"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [],
+ "props": [
+  {
+   "kind": "poster_wall",
+   "x": 25,
+   "y": 1,
+   "eras": [
+    "1872",
+    "1874",
+    "1887",
+    "1925",
+    "1929",
+    "1947",
+    "1971"
+   ],
+   "note": "Old bills for the house, pasted one over another back to the first night."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 29,
+   "y": 1,
+   "variant": 2,
+   "lives": [
+    "baker"
+   ],
+   "after_step": "baker:folies",
+   "note": "La Folie du jour at the Folies Bergère: your name at the top of the bill, and the skirt of bananas everyone talks about."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 29,
+   "y": 1,
+   "variant": 1,
+   "lives": [
+    "satie"
+   ],
+   "after_step": "satie:shadows",
+   "note": "A programme for the Chat Noir's shadow theatre, with your name in small type at the bottom: piano.",
+   "eras": [
+    "1887"
+   ]
+  },
+  {
+   "kind": "poster_wall",
+   "x": 29,
+   "y": 1,
+   "variant": 3,
+   "lives": [
+    "kerlan"
+   ],
+   "after_step": "kerlan:hootenanny",
+   "note": "A handbill for the Wednesday hootenanny, with your name added in biro at the bottom."
+  },
+  {
+   "kind": "crates",
+   "x": 26,
+   "y": 20,
+   "solid": true,
+   "note": "Flats and rolled backcloths from last season's show."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 29,
+   "y": 1,
+   "variant": 1,
+   "lives": [
+    "satie"
+   ],
+   "eras": [
+    "1925"
+   ],
+   "after_step": "satie_1925:relache",
+   "note": "Relâche: \"no show tonight\". On the first night, 27 November 1924, the doors really said it: the lead dancer was ill."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 29,
+   "y": 1,
+   "variant": 2,
+   "lives": [
+    "kiki"
+   ],
+   "after_step": "kiki:jockey",
+   "note": "Your name chalked on the Jockey's board, under the jazz band's and above the boxers'."
+  }
+ ],
+ "garlands": [
+  {
+   "from": [
+    1.2,
+    1.2
+   ],
+   "to": [
+    22.8,
+    1.2
+   ],
+   "sag": 0.3
+  }
+ ],
+ "exits": {},
+ "residents": [],
+ "reach": {
+  "label": "Go backstage",
+  "from": "cabaret",
+  "return_at": "stage_door",
+  "back_label": "Leave by the stage door",
+  "eras": [
+   "1872",
+   "1874",
+   "1887",
+   "1925",
+   "1929",
+   "1947",
+   "1971"
+  ],
+  "fare": 0,
+  "minutes": 10,
+  "careers": [
+   "bard"
+  ],
+  "hint": "Behind the curtain: the stage, the wings, a dressing room and a room to rehearse in.",
+  "by_life": {
+   "satie": {
+    "label": "Go backstage at the Chat Noir"
+   },
+   "baker": {
+    "label": "Go backstage"
+   },
+   "kerlan": {
+    "label": "Go down to the cellar's back room"
+   }
+  }
+ }
+}

@@ -288,6 +288,29 @@ the houses are generic, the map keeps the same places as the 1880s one so the ga
 actions still find them, and the vineyard on rue des Saules is left out because it was replanted
 only in 1933.
 
+### Life places (day 175)
+
+Places built around the lives' work, reached from the Paris place that fits. They are
+deliberately not maps of real buildings: one backstage stands for every stage a singer plays,
+one printing works for every press. What's real is the name each life gives it: **the Chat
+Noir** for Satie in 1887 (its shadow theatre had a piano) and **the Théâtre des Champs-Élysées**
+in 1925, where *Relâche* opened; for Baker the **Théâtre des Champs-Élysées** (*La Revue nègre*,
+1925), then **the Folies Bergère**; the **Rock'n'Roll Circus** for Morrison; **Alphonse
+Lemerre** in the passage Choiseul, the Parnassians' publisher, for Verlaine and Rimbaud;
+**Three Mountains Press** on the quai d'Anjou, which printed *in our time* in 1924, for
+Hemingway; **Gallimard** for Beauvoir and Sartre. Annie Kerlan's stages are invented in her
+story's places. **The academy** takes its era's name: the Académie Suisse on the quai des
+Orfèvres for the 1870s (where Cézanne, Pissarro and Monet had drawn; whether it was still open
+in 1872–74 is uncertain, so treat that as interpretation), **Cormon's studio** on the boulevard
+de Clichy in 1887 (Van Gogh, Lautrec, Bernard), and the **Académie de la Grande Chaumière**
+(founded 1904) from 1925. **The Hôtel Drouot** has been the Paris auction house since 1852; its
+porters wore red collars. Monet and Renoir can go there because of the 1875 sale.
+Things appear in these places as lives move on: the Drouot catalogue of the 24 March 1875 sale,
+Lautrec's pastel of Van Gogh (1887) at Cormon's, the proofs of *La Fin de Chéri*, a letter from
+Victor Llona, who translated *Gatsby* into French in 1926, and the *Relâche* poster: on the
+first night, 27 November 1924, the ballet really was cancelled because its lead dancer was ill.
+Valadon's drawings pinned up at the academy are invented.
+
 ## 4. Choices that let you depart from history
 
 When a story offers a choice, the game tells you what the real person did. Whatever you

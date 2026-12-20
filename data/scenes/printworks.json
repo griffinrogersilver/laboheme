@@ -1,0 +1,197 @@
+{
+ "id": "printworks",
+ "name": "The printing works",
+ "note": "Day 175, a life place: the press room, the composing room, the editor's office and the proofs. Its name changes with the writer and with what has happened in their life.",
+ "map": [
+  "################################################",
+  "#ddddddddddddddd#dddddddddddddd#ddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddd#ddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddd#ddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddd#ddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddd#ddddddddddddddd#",
+  "#ddddddddddddddd#ddddddCddddddddddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddd#ddddddddddddddd#",
+  "#dddddddddddddddddddddddddddddd#ddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddd#ddddddddddddddd#",
+  "#dddddddPddddddd#dddddddddddddd#dddddddMddddddd#",
+  "#ddddddddddddddd#dddddddddddddd#ddddddddddddddd#",
+  "#ddddddddddddddd#######d########ddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddd#ddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddd#ddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddddddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddd#ddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddd#ddddddddddddddd#",
+  "#ddddddddddddddddddddddOddddddd#ddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddd#ddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddd#ddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddd#dddddddXddddddd#",
+  "#ddddddddddddddd#dddddddddddddd#ddddddddddddddd#",
+  "################################################"
+ ],
+ "legend": {
+  "d": {
+   "tile": "floor"
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  }
+ },
+ "slots": {
+  "P": "press_room",
+  "C": "composing_room",
+  "O": "editor_office",
+  "M": "proof_room",
+  "X": "printworks_door"
+ },
+ "slot_tiles": {
+  "P": {
+   "tile": "floor"
+  },
+  "C": {
+   "tile": "floor"
+  },
+  "O": {
+   "tile": "floor"
+  },
+  "M": {
+   "tile": "floor"
+  },
+  "X": {
+   "tile": "floor"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [],
+ "props": [
+  {
+   "kind": "crates",
+   "x": 3,
+   "y": 3,
+   "solid": true,
+   "note": "Reams of paper, still in their wrappers."
+  },
+  {
+   "kind": "crates",
+   "x": 10,
+   "y": 20,
+   "solid": true,
+   "note": "Bundles of printed sheets waiting to be folded and sewn."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 33,
+   "y": 1,
+   "lives": [
+    "hemingway"
+   ],
+   "after_step": "hemingway:fleurus",
+   "note": "Proof sheets of in our time, Bill Bird's edition: thirty-two pages of short chapters, hand-set."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 33,
+   "y": 1,
+   "variant": 1,
+   "lives": [
+    "beauvoir"
+   ],
+   "after_step": "beauvoir:ambiguity",
+   "note": "Galleys of your essay on ambiguity, marked up in two colours of ink: yours and Sartre's."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 33,
+   "y": 1,
+   "variant": 2,
+   "lives": [
+    "verlaine"
+   ],
+   "after_step": "verlaine:romances",
+   "note": "The first sheets of Romances sans paroles. The title is yours; the music, you say, is in the words."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 33,
+   "y": 1,
+   "variant": 3,
+   "lives": [
+    "fitzgerald"
+   ],
+   "after_step": "fitzgerald:reviews",
+   "note": "A letter from a translator, Victor Llona, who wants to bring Gatsby into French. It will come out in 1926 as Gatsby le Magnifique."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 33,
+   "y": 1,
+   "lives": [
+    "colette"
+   ],
+   "after_step": "colette:cheri",
+   "note": "Proofs of La Fin de Chéri, with your corrections in violet ink."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 33,
+   "y": 1,
+   "variant": 1,
+   "lives": [
+    "sartre"
+   ],
+   "after_step": "sartre:literature",
+   "note": "Galleys of 'Qu'est-ce que la littérature ?' for Les Temps modernes, cut into columns."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 33,
+   "y": 1,
+   "variant": 2,
+   "lives": [
+    "rimbaud"
+   ],
+   "after_step": "rimbaud:seer",
+   "note": "A fair copy of 'Voyelles' that Verlaine has asked to keep. He'll print it eleven years later, in Les Poètes maudits."
+  },
+  {
+   "kind": "crates",
+   "x": 40,
+   "y": 20,
+   "solid": true,
+   "lives": [
+    "hemingway"
+   ],
+   "after_step": "hemingway:suitcase",
+   "note": "A new ream of paper and a box of sharpened pencils. Everything starts again."
+  }
+ ],
+ "garlands": [],
+ "exits": {},
+ "residents": [],
+ "reach": {
+  "label": "Go round to the printer's",
+  "from": "bookshop",
+  "return_at": "printworks_door",
+  "back_label": "Go back to the bookshop",
+  "eras": [
+   "1872",
+   "1874",
+   "1887",
+   "1925",
+   "1929",
+   "1947",
+   "1971"
+  ],
+  "fare": 0,
+  "minutes": 15,
+  "careers": [
+   "writer",
+   "poet"
+  ],
+  "lives": [
+   "morrison"
+  ],
+  "hint": "Where the words become pages: the presses, the type cases, the editor's office and the proofs."
+ }
+}

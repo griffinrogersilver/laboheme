@@ -198,6 +198,7 @@ static func _complete_step(pid: String, step: Dictionary) -> void:
 	var plot: Dictionary = Data.plots[pid]
 	apply_rewards(step.get("rewards", {}))
 	Game.bump("plot_step")
+	Game.bump("step_done:%s:%s" % [pid, step.get("id", "")])   # day 175: places remember events
 	Game.log_event("%s: %s" % [plot["title"], step.get("title", "")])
 
 	var st: Dictionary = Game.plot_state[pid]

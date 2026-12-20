@@ -840,3 +840,12 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 - Day 171: Satie's later chapter, 1925.
 
 **Verified:** 5019/5019 in Godot on the target machine and in CI; smoke run clean (39 screens).
+## Checkpoint 44 — Day 176 (playthrough bot; life places)
+
+**Built**
+- Day 173: progress report 169–173; v3.3.0 published.
+- Day 174: the playthrough bot plays every life's stories on every push; found and fixed a crash (Picasso's home level), duplicated Tanguy text, two slow reputation goals.
+- Day 175: life places: backstage (singers), the printing works (writers and poets), the academy (painters, Valadon), the Hôtel Drouot (patrons, dealers, Monet, Renoir); places named by life, era and story events; props that appear after events.
+- Day 176: more life events shown in those places; smoke shots for all four.
+
+**Verified:** 5175+ engine tests in CI (headless Godot 4.8); validator clean. Editor check of the life places pending (the target machine wasn't reachable).

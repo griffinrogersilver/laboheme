@@ -179,6 +179,22 @@ func location_name(loc_id: String, era_id: String) -> String:
 		var ch: Dictionary = characters.get(Game.character_id, {})
 		if ch.has("home"):
 			return String(ch["home"].get("name", ""))
+	# Day 175: a life place takes its name from the life (the stage is the Chat Noir for Satie)
+	# and can change name after an event in it: {"": "Contrescarpe cellar", "kerlan:hootenanny": "…"}.
+	var loc: Dictionary = locations.get(loc_id, {})
+	var ln: Dictionary = loc.get("life_names", {})
+	var mine = ln.get("%s:%s" % [Game.character_id, era_id], ln.get(Game.character_id, null) if era_id == Game.native_era else null)
+	if mine is String:
+		return mine
+	if mine is Dictionary:
+		var best: String = String(mine.get("", ""))
+		for k in mine:
+			if k != "" and Game.count("step_done:" + String(k)) > 0:
+				best = String(mine[k])
+		if best != "":
+			return best
+	if loc.get("era_names", {}).has(era_id):
+		return String(loc["era_names"][era_id])
 	var e := era(era_id)
 	var names: Dictionary = e.get("location_names", {})
 	if names.has(loc_id):
