@@ -1,0 +1,199 @@
+{
+ "id": "picasso",
+ "title": "Upstairs at La Boétie",
+ "character": "picasso",
+ "ending_title": "The Three Dancers",
+ "summary": "1925: the most famous painter in Paris breaks with his own calm classical years, flirts with the Surrealists, and watches his marriage go cold.",
+ "steps": [
+  {
+   "id": "boetie",
+   "title": "Rue La Boétie",
+   "intro": "Downstairs, Olga's elegant flat and dinner parties. Upstairs, your studio, where nobody is allowed to tidy anything.",
+   "objective": "Paint at the studio twice.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:paint_canvas",
+     "delta": 2,
+     "label": "Paint at the studio"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 10
+    }
+   },
+   "outro": "Your dealer Paul Rosenberg's gallery is next door, at number 21. He sends clients up the stairs."
+  },
+  {
+   "id": "dancers",
+   "title": "The Three Dancers",
+   "intro": "In March your old friend from Barcelona, the painter Ramon Pichot, dies. The big canvas of three dancers you're working on turns jagged and dark.",
+   "objective": "Work on the canvas three times at the studio.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "pic_dancers",
+     "delta": 3,
+     "label": "Sessions on the canvas"
+    }
+   ],
+   "rewards": {
+    "rep": 4,
+    "needs": {
+     "inspiration": 15
+    }
+   },
+   "outro": "\"The Three Dancers\" is finished in 1925. You say later it should have been called \"The Death of Pichot\".",
+   "actions": [
+    {
+     "id": "pic_dancers",
+     "label": "Work on \"The Three Dancers\"",
+     "location": "studio",
+     "minutes": 180,
+     "needs": {
+      "energy": -12,
+      "inspiration": -6
+     },
+     "xp": {
+      "painting": 16
+     },
+     "career_xp": 12,
+     "counter": "pic_dancers"
+    }
+   ]
+  },
+  {
+   "id": "fleurus",
+   "title": "Rue de Fleurus",
+   "intro": "Gertrude Stein, who bought your paintings when nobody would and sat some eighty or ninety times for her portrait, still holds her Saturday evenings.",
+   "objective": "Become friends with Gertrude Stein (20).",
+   "conditions": [
+    {
+     "type": "rel",
+     "npc": "stein",
+     "value": 20
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 15
+    }
+   },
+   "outro": "She says you are the only painter who matters; you let her say it.",
+   "dialogue": {
+    "stein": "Pablo. They said my portrait didn't look like me. You said it would. It does now."
+   }
+  },
+  {
+   "id": "surrealists",
+   "title": "The Surrealists",
+   "intro": "André Breton's young Surrealists claim you as one of their own and want your pictures in their first group exhibition, at the Galerie Pierre in November.",
+   "objective": "Decide whether to lend them pictures.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:picasso:surrealists",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "choices": [
+    {
+     "id": "lend",
+     "label": "Lend them pictures",
+     "text": "Your canvases hang beside Max Ernst, Miró and Man Ray. (Historically, Picasso's work was in \"La Peinture surréaliste\" in November 1925, though he never joined the movement.)",
+     "rewards": {
+      "rep": 4,
+      "needs": {
+       "inspiration": 10
+      }
+     }
+    },
+    {
+     "id": "apart",
+     "label": "Keep your distance",
+     "text": "You belong to no one's movement. (Historically, he lent works to the show while staying independent.)",
+     "rewards": {
+      "xp": {
+       "painting": 15
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "rosenberg",
+   "title": "Next door",
+   "intro": "Paul Rosenberg has collectors waiting: Americans with dollars, now that the franc is falling.",
+   "objective": "Sell a work.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "sell_any",
+     "delta": 1,
+     "label": "Sell something"
+    }
+   ],
+   "rewards": {
+    "money": 100
+   },
+   "outro": "The price makes the newspapers. In Montparnasse young painters who live on bread read it out loud."
+  },
+  {
+   "id": "olga",
+   "title": "Olga",
+   "intro": "Olga wants the life of a society wife; you want to paint until three in the morning. Paulo is four.",
+   "objective": "Have dinner at home with Olga and Paulo twice.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "pic_family",
+     "delta": 2,
+     "label": "Dinners at home"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 10
+    }
+   },
+   "outro": "It isn't enough. You will separate in 1935, but never divorce: Olga remains your wife until her death in 1955.",
+   "actions": [
+    {
+     "id": "pic_family",
+     "label": "Dinner downstairs with Olga and Paulo",
+     "location": "home",
+     "minutes": 90,
+     "needs": {
+      "social": 12,
+      "hunger": 30,
+      "inspiration": -4
+     },
+     "xp": {
+      "charm": 3
+     },
+     "career_xp": 12,
+     "counter": "pic_family"
+    }
+   ]
+  },
+  {
+   "id": "summer",
+   "title": "Juan-les-Pins",
+   "intro": "Summer comes. You take the family to the Riviera, as you did last summer.",
+   "objective": "Reach painting level 9.",
+   "conditions": [
+    {
+     "type": "skill",
+     "skill": "painting",
+     "level": 9
+    }
+   ],
+   "rewards": {
+    "rep": 5
+   },
+   "outro": "At Juan-les-Pins you draw all summer, and come back to Paris restless for something new."
+  }
+ ]
+}

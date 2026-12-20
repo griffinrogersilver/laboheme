@@ -210,6 +210,33 @@
   }
  },
  {
+  "id": "picasso",
+  "name": "Pablo Picasso",
+  "career": "painter",
+  "era": "1925",
+  "rank": 8,
+  "money": 900,
+  "reputation": 70,
+  "home_level": 4,
+  "skills": {
+   "painting": 8,
+   "charm": 4,
+   "commerce": 3
+  },
+  "look": {
+   "skin": "#d8a070",
+   "hair": "#1a1010",
+   "coat": "#2a2a3a",
+   "shirt": "#e0e0f0"
+  },
+  "blurb": "The most famous painter in Paris, forty-three, married to the dancer Olga Khokhlova, father of little Paulo. A grand flat on rue La Boétie downstairs, his studio chaos upstairs.",
+  "coda": "The real Picasso painted Guernica in Paris in 1937 and lived and worked through the Occupation in his studio on rue des Grands-Augustins.",
+  "home": {
+   "name": "23 rue La Boétie",
+   "note": "Olga keeps the flat downstairs immaculate; upstairs, your studio is ankle-deep in paper and cigarette ends."
+  }
+ },
+ {
   "id": "beauvoir",
   "name": "Simone de Beauvoir",
   "career": "writer",

@@ -91,6 +91,7 @@ func _ready() -> void:
 	test_history()
 	test_homes()
 	test_era_1947()
+	test_picasso()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1790,4 +1791,17 @@ func test_era_1947() -> void:
 	Game.new_game("sartre", {})
 	Game.ui_lock = 0
 	check(H.card("sar_1964").get("choices", []).size() == 2, "Sartre may refuse the Nobel")
+	Game.ui_lock = 0
+
+
+## v3.1: Picasso in 1925.
+func test_picasso() -> void:
+	Game.new_game("picasso", {})
+	Game.ui_lock = 0
+	check(Game.running and Game.era_id == "1925" and Game.career_id == "painter", "Picasso starts as a painter in 1925")
+	check(Data.location_name("home", "1925") == "23 rue La Boétie", "Picasso lives at 23 rue La Boétie")
+	var H = load("res://scripts/systems/history.gd")
+	Game.plot_state["picasso"]["done"] = true
+	var ids: Array = H.due().map(func(c): return c["id"])
+	check(ids.has("pic_1937") and ids.has("pic_1940"), "Guernica and the Occupation follow his story")
 	Game.ui_lock = 0
