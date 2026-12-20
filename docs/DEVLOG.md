@@ -832,3 +832,11 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 - Days 165–167: fuller first stories for Hemingway, Fitzgerald, Picasso, Dalí, Beauvoir and Sartre (every life now deeper); painters rebalanced; every choice step says "decide"; draft notes for v3.3.0; report 164–168.
 
 **Verified:** 4972/4972 in Godot on the target machine and in CI.
+## Checkpoint 43 — Day 172 (Annie Kerlan, Montmartre 1925, Satie 1925)
+
+**Built**
+- Day 169: Annie Kerlan, an invented 1960s folk singer, playable in 1971. Montmartre 1925 plan.
+- Day 170: scenes can have a layout per era; Montmartre 1925 with avenue Junot, rue Cortot's garden and the finished Sacré-Cœur (new prop); the player steps out of any new wall.
+- Day 171: Satie's later chapter, 1925.
+
+**Verified:** 5019/5019 in Godot on the target machine and in CI; smoke run clean (39 screens).
