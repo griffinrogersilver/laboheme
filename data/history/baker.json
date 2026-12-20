@@ -1,0 +1,75 @@
+{
+ "id": "baker",
+ "cards": [
+  {
+   "id": "jb_1930",
+   "date": "1930",
+   "year": 1930,
+   "title": "J'ai deux amours",
+   "text": "At the Casino de Paris you sing \"J'ai deux amours\" — I have two loves, my country and Paris. It becomes your song.",
+   "after": {
+    "plot_done": "baker"
+   }
+  },
+  {
+   "id": "jb_1937",
+   "date": "30 November 1937",
+   "year": 1937,
+   "title": "Française",
+   "text": "You marry Jean Lion and become a French citizen.",
+   "after": {
+    "plot_done": "baker"
+   }
+  },
+  {
+   "id": "jb_1939",
+   "date": "1939–1945",
+   "year": 1940,
+   "title": "The Resistance",
+   "text": "When war comes you work for French military intelligence, carrying messages in invisible ink on your sheet music, and serve with the Free French air force in North Africa.",
+   "after": {
+    "plot_done": "baker"
+   },
+   "choices": [
+    {
+     "id": "serve",
+     "label": "Serve France",
+     "outcome": "After the war you receive the Croix de guerre and the Medal of the Resistance; later, the Légion d'honneur. (Historically, this is what Baker did.)",
+     "rewards": {
+      "rep": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "jb_1963",
+   "date": "28 August 1963",
+   "year": 1963,
+   "title": "Washington",
+   "text": "At the March on Washington you speak, in your Free French uniform, beside Martin Luther King Jr.",
+   "after": {
+    "plot_done": "baker"
+   }
+  },
+  {
+   "id": "jb_1975",
+   "date": "12 April 1975",
+   "year": 1975,
+   "title": "Bobino",
+   "text": "Days after a triumphant comeback show at the Bobino in Paris, you die, aged 68. Paris gives you a funeral with military honours.",
+   "after": {
+    "plot_done": "baker"
+   }
+  },
+  {
+   "id": "jb_2021",
+   "date": "30 November 2021",
+   "year": 2021,
+   "title": "The Panthéon",
+   "text": "France inducts you into the Panthéon, the first Black woman so honoured; your body stays in Monaco, as your family wished.",
+   "after": {
+    "plot_done": "baker"
+   }
+  }
+ ]
+}

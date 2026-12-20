@@ -18,7 +18,8 @@ windmills and dance halls (1874, 1887), or to **Auvers-sur-Oise**, where Cézann
 Pissarro (1872, 1874).
 
 **New in v3.1:** two more eras — Montparnasse 1929 and Saint-Germain-des-Prés 1947 — and four
-more lives: **Picasso, Dalí, Simone de Beauvoir and Jean-Paul Sartre**. A betting card game at
+more lives: **Picasso, Dalí, Simone de Beauvoir and Jean-Paul Sartre**. Since then, **Suzanne Valadon** (1887)
+and **Josephine Baker** (1925). A betting card game at
 the café, **Le Jeu des Bohèmes**, whose face cards are famous Parisian artists who teach you
 about the other careers. History now arrives during play as well as after each story.
 

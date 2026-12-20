@@ -99,6 +99,7 @@ func _ready() -> void:
 	test_giverny()
 	test_montmartre()
 	test_auvers()
+	test_valadon_baker()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2059,5 +2060,31 @@ func test_auvers() -> void:
 	w.load_scene("seine")
 	check(not w.people_here().map(func(n): return n["id"]).has("cezanne"), "Cézanne stays in Auvers")
 	w.queue_free()
+	Game.scene_id = "seine"
+	Game.ui_lock = 0
+
+
+## Suzanne Valadon (1887) and Josephine Baker (1925).
+func test_valadon_baker() -> void:
+	var H = load("res://scripts/systems/history.gd")
+	Game.new_game("valadon", {})
+	Game.ui_lock = 0
+	check(Game.running and Game.era_id == "1887" and Game.career_id == "painter", "Valadon starts as a painter in 1887")
+	check(Data.location_name("home", "1887") == "7 rue Tourlaque", "she lives at 7 rue Tourlaque")
+	var World = load("res://scripts/world/world.gd")
+	var w = World.new()
+	add_child(w)
+	w.load_scene("montmartre")
+	check(not w.people_here().map(func(n): return n["id"]).has("valadon"), "on the Butte you don't meet yourself")
+	w.queue_free()
+	Game.plot_state["valadon"]["done"] = true
+	var ids: Array = H.due().map(func(c): return c["id"])
+	check(ids.has("val_1890") and ids.has("val_1894"), "Degas and the 1894 Salon follow her story")
+	Game.new_game("baker", {})
+	Game.ui_lock = 0
+	check(Game.era_id == "1925" and Game.career_id == "bard", "Josephine Baker starts on stage in 1925")
+	Game.plot_state["baker"]["done"] = true
+	ids = H.due().map(func(c): return c["id"])
+	check(ids.has("jb_1939") and ids.has("jb_2021"), "the Resistance and the Panthéon follow her story")
 	Game.scene_id = "seine"
 	Game.ui_lock = 0
