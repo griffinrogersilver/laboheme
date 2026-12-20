@@ -1,0 +1,171 @@
+{
+ "id": "renoir",
+ "title": "La Loge",
+ "character": "renoir",
+ "ending_title": "Moulin de la Galette",
+ "summary": "1874: a painter of pleasure and sunlight helps put on the first independent exhibition, then spends the summer at Argenteuil beside Monet.",
+ "steps": [
+  {
+   "id": "loge",
+   "title": "La Loge",
+   "intro": "A theatre box at night: a woman in black and white stripes, a man behind her with opera glasses. You want it to shine like the real thing.",
+   "objective": "Paint La Loge in your studio.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:rn_loge",
+     "delta": 1,
+     "label": "Paint La Loge"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 15
+    }
+   },
+   "outro": "Black and white and a pink camellia. It's the best thing you've done.",
+   "actions": [
+    {
+     "id": "rn_loge",
+     "label": "Paint La Loge",
+     "location": "studio",
+     "minutes": 240,
+     "needs": {
+      "energy": -10,
+      "inspiration": -8
+     },
+     "xp": {
+      "painting": 18
+     },
+     "career_xp": 10,
+     "story": {
+      "title": "La Loge",
+      "body": "Your brother Edmond poses as the man with the opera glasses. The woman's striped dress takes you a week, and you love every stripe."
+     },
+     "once": true
+    }
+   ]
+  },
+  {
+   "id": "show",
+   "title": "Our own exhibition",
+   "intro": "No jury, no medals: the painters are renting Nadar's old studio on the boulevard des Capucines and showing whatever they like.",
+   "objective": "Help hang the pictures at the gallery.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:rn_hang",
+     "delta": 1,
+     "label": "Hang the show"
+    }
+   ],
+   "rewards": {
+    "rep": 4
+   },
+   "outro": "On 15 April the doors open. La Loge hangs there, and for once the critics are kind to you.",
+   "actions": [
+    {
+     "id": "rn_hang",
+     "label": "Help hang the independent exhibition",
+     "location": "gallery",
+     "minutes": 180,
+     "needs": {
+      "energy": -10,
+      "social": 8
+     },
+     "xp": {
+      "painting": 4
+     },
+     "career_xp": 10,
+     "story": {
+      "title": "35 boulevard des Capucines",
+      "body": "You're on the hanging committee, and you spend days arguing over who goes where. Monet wants his harbour at sunrise where people will see it. Nobody's quite sure what to call it."
+     },
+     "once": true,
+     "requires": {
+      "eras": [
+       "1874"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "argenteuil",
+   "title": "Summer at Argenteuil",
+   "intro": "Monet has a house at Argenteuil and a boat to paint from. \"Come for the summer,\" he says.",
+   "objective": "Paint beside Monet on the riverbank at Argenteuil twice.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "rn_beside",
+     "delta": 2,
+     "label": "Days painting beside Monet"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 20
+    },
+    "needs": {
+     "inspiration": 15
+    }
+   },
+   "outro": "One afternoon in July Manet comes too, and paints Monet and his family in the garden. You borrow his paints and paint them as well.",
+   "actions": [
+    {
+     "id": "rn_beside",
+     "label": "Paint beside Monet on the riverbank",
+     "location": "riverbank",
+     "minutes": 150,
+     "needs": {
+      "energy": -8,
+      "inspiration": -4
+     },
+     "xp": {
+      "painting": 14
+     },
+     "career_xp": 10,
+     "counter": "rn_beside"
+    }
+   ]
+  },
+  {
+   "id": "galette",
+   "title": "Sunday dancing",
+   "intro": "Up on Montmartre, the Moulin de la Galette fills with dancers every Sunday afternoon, under the trees, in spotted light.",
+   "objective": "Sketch the dancers at the Moulin de la Galette.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:galette_sketch",
+     "delta": 1,
+     "label": "Sketch the dancers"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 15
+    }
+   },
+   "outro": "You'll come back. One day you'll paint all of it — the whole crowd, the light through the leaves."
+  },
+  {
+   "id": "pleasure",
+   "title": "Pleasure",
+   "intro": "\"Why shouldn't painting be pretty?\" you tell anyone who'll listen. \"There are enough unpleasant things in the world.\"",
+   "objective": "Reach painting level 5.",
+   "conditions": [
+    {
+     "type": "skill",
+     "skill": "painting",
+     "level": 5
+    }
+   ],
+   "rewards": {
+    "rep": 5
+   },
+   "outro": "Two years later you rent a studio on rue Cortot and carry a huge canvas down to the Moulin de la Galette every day."
+  }
+ ]
+}

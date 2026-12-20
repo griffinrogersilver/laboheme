@@ -46,6 +46,7 @@ All the historical lives are real people. Only the custom bohemian is invented.
 | Arthur Rimbaud | 1872 | Real person |
 | Paul Verlaine | 1872 | Real person |
 | Claude Monet | 1874 | Real person |
+| Pierre-Auguste Renoir | 1874 | Real person |
 | Vincent van Gogh | 1887 | Real person |
 | Henri de Toulouse-Lautrec | 1887 | Real person |
 | Suzanne Valadon | 1887 | Real person |
@@ -80,6 +81,10 @@ game rearranges, compresses or fills in.
 - **Claude Monet (1874).** The first independent exhibition at Nadar's old studio (April 1874)
   and Monet's Argenteuil years are fact. His debts and Durand-Ruel's support are fact in outline;
   exact sums in the game are invented.
+- **Pierre-Auguste Renoir (1874).** *La Loge*, the first independent exhibition, the summer of
+  1874 painting beside Monet at Argenteuil (with Manet joining them in July) and the Moulin de la
+  Galette are fact. How many pictures he showed in 1874 differs between sources, so the game
+  doesn't say. His hanging-committee quarrels are paraphrased.
 - **Vincent van Gogh (1887).** Van Gogh lived in Paris from March 1886 to February 1888; the game
   places his Paris years in its 1887 era. Cormon's studio, Père Tanguy, the Tambourin and his
   turn to colour are fact.

@@ -341,7 +341,8 @@
    "address": "35 rue Saint-Georges",
    "area": "Ninth arrondissement",
    "exit": "north"
-  }
+  },
+  "character": "renoir"
  },
  {
   "id": "morisot",
