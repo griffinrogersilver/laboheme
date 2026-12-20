@@ -2342,5 +2342,60 @@
    "area": "Saint-Germain",
    "exit": "south"
   }
+ },
+ {
+  "id": "goudeket",
+  "name": "Maurice Goudeket",
+  "role": "Pearl dealer and reader",
+  "eras": [
+   "1925"
+  ],
+  "haunt": "salon",
+  "historical": true,
+  "look": {
+   "skin": "#e8c8a8",
+   "hair": "#2a2a2a",
+   "coat": "#3a3a4a"
+  },
+  "lines": [
+   "Pearls are like sentences. Most of them are almost right.",
+   "I'd rather read a good book than sell a good necklace. Don't tell my partners.",
+   "Paris is full of clever people. Very few of them are kind as well.",
+   "Walk with me to the river? I think better when I'm walking."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "A flat in the 16th arrondissement",
+   "area": "Passy",
+   "exit": "west"
+  }
+ },
+ {
+  "id": "colette",
+  "name": "Colette",
+  "role": "Writer",
+  "eras": [
+   "1925"
+  ],
+  "haunt": "salon",
+  "historical": true,
+  "character": "colette",
+  "look": {
+   "skin": "#ecc8a8",
+   "hair": "#6a3a20",
+   "coat": "#7a4a5a"
+  },
+  "lines": [
+   "Write what you've seen, touched and smelled. Everything else is decoration.",
+   "I get up early. Paris is only honest before nine.",
+   "I was a mime once, in the music halls. It teaches you that the body tells the truth.",
+   "My cats are better critics than most of the newspapers."
+  ],
+  "schedule": "writer",
+  "home": {
+   "address": "A flat in Paris",
+   "area": "Paris",
+   "exit": "west"
+  }
  }
 ]

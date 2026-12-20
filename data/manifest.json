@@ -29,7 +29,8 @@
     "satie",
     "lost_generation",
     "contact_sheets",
-    "cezanne"
+    "cezanne",
+    "colette"
   ],
   "scenes": [
     "seine",
@@ -59,6 +60,7 @@
     "lautrec",
     "satie",
     "cezanne",
+    "colette",
     "world"
   ]
 }

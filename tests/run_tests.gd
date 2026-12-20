@@ -111,6 +111,7 @@ func _ready() -> void:
 	test_prop_glow()
 	test_contact_sheets()
 	test_cezanne()
+	test_colette()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2331,4 +2332,23 @@ func test_cezanne() -> void:
 	Game.plot_state["cezanne"]["done"] = true
 	var ids: Array = H.due().map(func(c): return c["id"])
 	check(ids.has("cz_1874") and ids.has("cz_1906"), "the 1874 show and his death in Aix follow his story")
+	Game.ui_lock = 0
+
+
+## Day 133: Colette (1925): Monte Carlo, Maurice, the end of Chéri.
+func test_colette() -> void:
+	Game.new_game("colette", {})
+	Game.ui_lock = 0
+	check(Game.era_id == "1925" and Game.career_id == "writer", "Colette starts as a writer in 1925")
+	var found := false
+	for a in Careers.actions_at("home"):
+		if a["id"] == "co_reviews":
+			found = true
+			Game.do_action(a)
+	Game.ui_lock = 0
+	check(found and Plots.current_step("colette").get("id", "") == "alone", "the Monte Carlo reviews, then writing alone")
+	var H = load("res://scripts/systems/history.gd")
+	Game.plot_state["colette"]["done"] = true
+	var ids: Array = H.due().map(func(c): return c["id"])
+	check(ids.has("co_1935") and ids.has("co_1954"), "marriage to Maurice and the Palais-Royal follow")
 	Game.ui_lock = 0
