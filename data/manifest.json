@@ -22,7 +22,9 @@
     "beauvoir",
     "sartre",
     "picasso",
-    "dali"
+    "dali",
+    "valadon",
+    "baker"
   ],
   "scenes": [
     "seine",
@@ -44,6 +46,8 @@
     "sartre",
     "picasso",
     "dali",
+    "valadon",
+    "baker",
     "world"
   ]
 }

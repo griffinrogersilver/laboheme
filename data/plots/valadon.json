@@ -1,0 +1,221 @@
+{
+ "id": "valadon",
+ "title": "Maria",
+ "character": "valadon",
+ "ending_title": "You Are One of Us",
+ "summary": "1887: the model everyone paints draws in secret, and a painter upstairs gives her a new name.",
+ "steps": [
+  {
+   "id": "maria",
+   "title": "Maria",
+   "intro": "Since the circus fall that ended your trapeze act, you've earned your living as a model. Puvis de Chavannes painted you as every figure in his Sacred Grove; Renoir danced you at Bougival.",
+   "objective": "Pose for the painters twice at the studio.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "val_pose",
+     "delta": 2,
+     "label": "Sittings"
+    }
+   ],
+   "rewards": {
+    "money": 10
+   },
+   "outro": "You watch them while they watch you: how they hold the chalk, where they start a line.",
+   "actions": [
+    {
+     "id": "val_pose",
+     "label": "Pose for the painters",
+     "location": "studio",
+     "minutes": 180,
+     "needs": {
+      "energy": -8,
+      "social": 4
+     },
+     "xp": {
+      "painting": 3
+     },
+     "career_xp": 10,
+     "counter": "val_pose",
+     "earn": {
+      "base": 5,
+      "per_level": 0.3,
+      "skill": "charm"
+     },
+     "earn_label": "for the sitting"
+    }
+   ]
+  },
+  {
+   "id": "lines",
+   "title": "Stolen lines",
+   "intro": "At night, while Maurice sleeps, you draw: your mother, the boy, yourself in the mirror. You show no one.",
+   "objective": "Draw at home three times.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "val_draw",
+     "delta": 3,
+     "label": "Drawings"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 15
+    }
+   },
+   "outro": "The lines are hard and sure. Nobody taught you; you took it, sitting by sitting.",
+   "actions": [
+    {
+     "id": "val_draw",
+     "label": "Draw by the window while Maurice sleeps",
+     "location": "home",
+     "minutes": 120,
+     "needs": {
+      "energy": -6,
+      "inspiration": -4
+     },
+     "xp": {
+      "painting": 10
+     },
+     "career_xp": 10,
+     "counter": "val_draw"
+    }
+   ]
+  },
+  {
+   "id": "upstairs",
+   "title": "Upstairs",
+   "intro": "The young painter with the top-floor studio at 7 rue Tourlaque, Henri de Toulouse-Lautrec, wants you to pose.",
+   "objective": "Become friends with Lautrec (20).",
+   "conditions": [
+    {
+     "type": "rel",
+     "npc": "lautrec",
+     "value": 20
+    }
+   ],
+   "rewards": {
+    "rep": 2
+   },
+   "outro": "He paints you tired, hard, real — not as a nymph.",
+   "dialogue": {
+    "lautrec": "Puvis made you a goddess. I'd rather paint you with a hangover. Sit there."
+   }
+  },
+  {
+   "id": "suzanne",
+   "title": "Suzanne",
+   "intro": "Lautrec has seen the drawings pinned up in your room.",
+   "objective": "Decide what to do with your drawings.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:valadon:suzanne",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "choices": [
+    {
+     "id": "show",
+     "label": "Let him look properly",
+     "text": "He looks for a long time. He calls you \"Suzanne\" from then on — the girl among the old men — and tells you to keep drawing. (Historically, Lautrec encouraged her and gave her the name.)",
+     "rewards": {
+      "xp": {
+       "painting": 20
+      },
+      "needs": {
+       "inspiration": 20
+      },
+      "rep": 2
+     }
+    },
+    {
+     "id": "hide",
+     "label": "Take them down",
+     "text": "You put them away. (Historically, Lautrec saw them, admired them, and named her Suzanne.)",
+     "rewards": {
+      "needs": {
+       "social": -5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "butte",
+   "title": "The Butte",
+   "intro": "Montmartre is your village: the windmills, the dance garden of the Moulin de la Galette, the maquis.",
+   "objective": "Take the omnibus up to Montmartre.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:montmartre",
+     "delta": 1,
+     "label": "Go up to Montmartre"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 10
+    }
+   },
+   "outro": "Up here the painters are your neighbours, and some of them are your friends."
+  },
+  {
+   "id": "maurice",
+   "title": "Maurice",
+   "intro": "Maurice is three. Your mother Madeleine looks after him while you pose; you look after them both.",
+   "objective": "Spend time at home with Maurice and your mother twice.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "val_family",
+     "delta": 2,
+     "label": "Evenings at home"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 10
+    }
+   },
+   "outro": "He will grow up to paint the streets of Montmartre himself, as Maurice Utrillo.",
+   "actions": [
+    {
+     "id": "val_family",
+     "label": "Spend the evening with Maurice and your mother",
+     "location": "home",
+     "minutes": 120,
+     "needs": {
+      "social": 10,
+      "hunger": 15
+     },
+     "xp": {
+      "charm": 2
+     },
+     "career_xp": 10,
+     "counter": "val_family"
+    }
+   ]
+  },
+  {
+   "id": "degas",
+   "title": "A portfolio",
+   "intro": "You've drawn for years now. Someone should see the work who can't be charmed by a model.",
+   "objective": "Reach painting level 4.",
+   "conditions": [
+    {
+     "type": "skill",
+     "skill": "painting",
+     "level": 4
+    }
+   ],
+   "rewards": {
+    "rep": 5
+   },
+   "outro": "A few years later, with Lautrec's encouragement and a letter from the sculptor Bartholomé, you'll knock at Edgar Degas's door with your drawings. He'll look through them and say: \"You are one of us.\""
+  }
+ ]
+}

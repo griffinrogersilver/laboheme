@@ -1,0 +1,65 @@
+{
+ "id": "valadon",
+ "cards": [
+  {
+   "id": "val_1890",
+   "date": "About 1890",
+   "year": 1890,
+   "title": "Degas",
+   "text": "Degas looks through your portfolio and says: \"You are one of us.\" He buys your drawings, hangs them beside his Ingres, and later teaches you to etch on his own press. You remember: that day you had wings.",
+   "after": {
+    "plot_done": "valadon"
+   }
+  },
+  {
+   "id": "val_1893",
+   "date": "1893",
+   "year": 1893,
+   "title": "Satie",
+   "text": "A brief, stormy affair with the composer Erik Satie, your neighbour on rue Cortot. When it ends after a few months, he is heartbroken.",
+   "after": {
+    "plot_done": "valadon"
+   }
+  },
+  {
+   "id": "val_1894",
+   "date": "1894",
+   "year": 1894,
+   "title": "The Salon",
+   "text": "With the sculptor Bartholomé's support, five of your drawings hang at the Salon of the Société Nationale des Beaux-Arts.",
+   "after": {
+    "plot_done": "valadon"
+   }
+  },
+  {
+   "id": "val_1896",
+   "date": "1896",
+   "year": 1896,
+   "title": "Paul Mousis",
+   "text": "You marry a businessman, Paul Mousis, and for the first time you can stop modelling and work.",
+   "after": {
+    "plot_done": "valadon"
+   }
+  },
+  {
+   "id": "val_1912",
+   "date": "1912",
+   "year": 1912,
+   "title": "12 rue Cortot",
+   "text": "You move into a studio at 12 rue Cortot on the Butte, with Maurice — now the painter Utrillo — and the young painter André Utter. Today it is the Musée de Montmartre.",
+   "after": {
+    "plot_done": "valadon"
+   }
+  },
+  {
+   "id": "val_1938",
+   "date": "7 April 1938",
+   "year": 1938,
+   "title": "Montmartre",
+   "text": "You die in Paris, aged 72. Derain, Picasso and Braque are among the painters at your funeral.",
+   "after": {
+    "plot_done": "valadon"
+   }
+  }
+ ]
+}

@@ -109,6 +109,32 @@
   }
  },
  {
+  "id": "valadon",
+  "name": "Suzanne Valadon",
+  "career": "painter",
+  "era": "1887",
+  "rank": 1,
+  "money": 15,
+  "reputation": 3,
+  "home_level": 1,
+  "skills": {
+   "charm": 3,
+   "painting": 2
+  },
+  "look": {
+   "skin": "#f0d0b8",
+   "hair": "#6a3a20",
+   "coat": "#5a3a6a",
+   "dress": true
+  },
+  "blurb": "Twenty-one, a laundress's daughter and former circus acrobat, the most sought-after model in Montmartre. She poses as \"Maria\" — and draws, in secret, everything she sees.",
+  "coda": "The real Suzanne Valadon became a painter in her own right, showed at the Salon of the Société Nationale des Beaux-Arts in 1894, and was the mother of the painter Maurice Utrillo.",
+  "home": {
+   "name": "7 rue Tourlaque",
+   "note": "You live with your mother Madeleine and little Maurice; Lautrec has the studio at the top of the stairs."
+  }
+ },
+ {
   "id": "stein",
   "name": "Gertrude Stein",
   "career": "patron",
@@ -207,6 +233,32 @@
   "home": {
    "name": "14 rue de Tilsitt",
    "note": "A gloomy, expensive flat near the Étoile with Zelda and Scottie."
+  }
+ },
+ {
+  "id": "baker",
+  "name": "Josephine Baker",
+  "career": "bard",
+  "era": "1925",
+  "rank": 3,
+  "money": 40,
+  "reputation": 10,
+  "home_level": 2,
+  "skills": {
+   "music": 5,
+   "charm": 5
+  },
+  "look": {
+   "skin": "#8a5a3a",
+   "hair": "#101010",
+   "coat": "#d0a040",
+   "dress": true
+  },
+  "blurb": "Nineteen, from St. Louis by way of Broadway's chorus lines, just off the boat at Cherbourg with the company of La Revue nègre. Paris hasn't seen her yet.",
+  "coda": "The real Josephine Baker became a French citizen in 1937, served the Resistance in the Second World War, and in 2021 entered the Panthéon.",
+  "home": {
+   "name": "A hotel room near the Champs-Élysées",
+   "note": "The company is lodged near the theatre; the room is full of costumes and flowers from strangers."
   }
  },
  {
