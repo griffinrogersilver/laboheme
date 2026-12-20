@@ -826,3 +826,9 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 - Days 161–163: fuller first stories for Rimbaud, Monet, Lautrec, Cézanne, Satie, Valadon, Van Gogh and Stein, each with a new choice that lasts; progress report 159–163.
 
 **Verified:** 4962/4962 in Godot on the target machine and in CI.
+## Checkpoint 42 — Day 168 (every life deeper)
+
+**Built**
+- Days 165–167: fuller first stories for Hemingway, Fitzgerald, Picasso, Dalí, Beauvoir and Sartre (every life now deeper); painters rebalanced; every choice step says "decide"; draft notes for v3.3.0; report 164–168.
+
+**Verified:** 4972/4972 in Godot on the target machine and in CI.
