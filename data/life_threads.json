@@ -562,6 +562,14 @@
    "eras": [
     "1947",
     "1971"
+   ],
+   "when": [
+    {
+     "flag": "beauvoir:dance",
+     "set": {
+      "muse": 6
+     }
+    }
    ]
   }
  ],
