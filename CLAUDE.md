@@ -39,6 +39,10 @@ Read **docs/ARCHITECTURE.md** before changing code: it's the component map and h
 - Each historical life's plot includes the major real events of its time, and they're kept
   **historically accurate** (dates, places, who was where). Check facts before writing them,
   and note sources in docs/HISTORY.md.
+- Where sources are vague or disagree, interpreting is fine (the owner's call, day 131), but
+  every invention, interpretation and compression goes in **docs/FACT_AND_FICTION.md**, the
+  players' guide. Its tables are generated: run `python3 tools/fact_fiction.py` after changing
+  people, lives or story choices (the validator fails if it's stale).
 - Living people stay out; historical figures who have died, or invented characters, only.
 
 ## Reuse across games
