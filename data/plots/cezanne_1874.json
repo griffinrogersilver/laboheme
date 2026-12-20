@@ -1,0 +1,154 @@
+{
+ "id": "cezanne_1874",
+ "title": "Boulevard des Capucines",
+ "character": "cezanne",
+ "after": "cezanne",
+ "era": "1874",
+ "ending_title": "Let them laugh",
+ "summary": "Later chapter, 1874: the independent painters open their exhibition, and your pictures are on the wall.",
+ "steps": [
+  {
+   "id": "arrive",
+   "title": "Spring 1874",
+   "intro": "Pissarro has talked the others round: you're in the exhibition, whatever Monet and Degas think of your pictures.",
+   "objective": "Travel to 1874 through the clock at the Café des Heures Perdues.",
+   "conditions": [
+    {
+     "type": "total",
+     "key": "plot_done:cezanne",
+     "value": 1,
+     "label": "Finish your first story"
+    },
+    {
+     "type": "era",
+     "era": "1874",
+     "label": "Be in 1874"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "The posters are up on the boulevard. Thirty painters, no jury."
+  },
+  {
+   "id": "hung",
+   "title": "On the wall",
+   "intro": "Nadar's old studio, upstairs on the boulevard des Capucines.",
+   "objective": "See your pictures hung at the gallery.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:cz74_hung",
+     "delta": 1,
+     "label": "See your pictures hung"
+    }
+   ],
+   "rewards": {
+    "rep": 2
+   },
+   "outro": "Three of your pictures: a landscape at Auvers, The Hanged Man's House, and your Modern Olympia, lent by Dr Gachet, who owns it.",
+   "actions": [
+    {
+     "id": "cz74_hung",
+     "label": "Go and see your pictures hung at Nadar's",
+     "location": "gallery",
+     "minutes": 90,
+     "requires": {
+      "eras": [
+       "1874"
+      ]
+     },
+     "needs": {
+      "inspiration": 10,
+      "social": 4
+     },
+     "once": true,
+     "story": {
+      "title": "35 boulevard des Capucines",
+      "body": "Your Modern Olympia is a scandal in a small frame: thick, hot, clumsy on purpose. People stop in front of it and laugh. You stand behind them and listen."
+     }
+    }
+   ]
+  },
+  {
+   "id": "critics",
+   "title": "The papers",
+   "intro": "The reviews are in, and the worst jokes are about you.",
+   "objective": "Read the reviews at the café.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:cz74_papers",
+     "delta": 1,
+     "label": "Read the reviews"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 6
+    }
+   },
+   "outro": "One critic says your Olympia was painted by a madman. Pissarro says that means it's working.",
+   "actions": [
+    {
+     "id": "cz74_papers",
+     "label": "Read what the critics say about your pictures",
+     "location": "cafe",
+     "minutes": 40,
+     "requires": {
+      "eras": [
+       "1874"
+      ]
+     },
+     "needs": {
+      "social": 4
+     },
+     "once": true,
+     "story": {
+      "title": "Let them laugh",
+      "body": "They call your Olympia a nightmare and The Hanged Man's House a mess of plaster. You fold the paper very small and order another coffee."
+     }
+    }
+   ]
+  },
+  {
+   "id": "sold",
+   "title": "A buyer",
+   "intro": "Not everyone laughs. A collector has been back three times to look at the cottage in the lane.",
+   "objective": "Reach reputation 12.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 12
+    }
+   ],
+   "rewards": {
+    "money": 20,
+    "rep": 2
+   },
+   "outro": "The Hanged Man's House is sold: the first picture you've ever sold to a collector."
+  },
+  {
+   "id": "auvers",
+   "title": "Back to work",
+   "intro": "\"Let them laugh,\" you tell Pissarro. \"I'll show them in fifty years.\"",
+   "objective": "Go back to Auvers and work.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:auvers",
+     "delta": 1,
+     "label": "Back to Auvers"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 15
+    }
+   },
+   "outro": "You show again in 1877, with sixteen pictures. Then, mostly, you vanish into Provence and work alone for twenty years."
+  }
+ ]
+}

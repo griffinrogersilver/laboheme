@@ -1,0 +1,184 @@
+{
+ "id": "monet_1925",
+ "title": "Water Lilies",
+ "character": "monet",
+ "after": "monet",
+ "era": "1925",
+ "ending_title": "For France",
+ "summary": "Later chapter, 1925: fifty years after Argenteuil, an old painter at Giverny works on the great water-lily panels he has promised to France.",
+ "steps": [
+  {
+   "id": "arrive",
+   "title": "Fifty years on",
+   "intro": "The young man who painted a harbour at sunrise is eighty-four now, at Giverny, with his water garden and his promise.",
+   "objective": "Travel to 1925 through the clock at the Café des Heures Perdues.",
+   "conditions": [
+    {
+     "type": "total",
+     "key": "plot_done:monet",
+     "value": 1,
+     "label": "Finish your first story"
+    },
+    {
+     "type": "era",
+     "era": "1925",
+     "label": "Be in 1925"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "Paris is jazz and short skirts. Giverny is lilies and silence."
+  },
+  {
+   "id": "giverny",
+   "title": "Giverny",
+   "intro": "The train to Vernon, then the road you paid to have tarred against the dust.",
+   "objective": "Go to Giverny.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:giverny",
+     "delta": 1,
+     "label": "Go to Giverny"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 8
+    }
+   },
+   "outro": "The gardeners are already at work. One of them is out in the boat, washing the lily pads."
+  },
+  {
+   "id": "pond",
+   "title": "The water garden",
+   "intro": "Since the cataract operation in 1923 and the new glasses, the colours have come back, more or less.",
+   "objective": "Paint the lily pond in the morning light.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:mo25_pond",
+     "delta": 1,
+     "label": "Paint the pond"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 10
+    }
+   },
+   "outro": "Water, sky and willow all in one surface. You've been painting it for nearly thirty years.",
+   "actions": [
+    {
+     "id": "mo25_pond",
+     "label": "Paint the lily pond in the morning light",
+     "location": "lily_pond",
+     "minutes": 150,
+     "requires": {
+      "eras": [
+       "1925"
+      ]
+     },
+     "needs": {
+      "energy": -8,
+      "inspiration": -4
+     },
+     "once": true,
+     "story": {
+      "title": "Nymphéas",
+      "body": "You stand by the water until the light changes, then change canvases. There are always several going at once."
+     },
+     "xp": {
+      "painting": 12
+     }
+    }
+   ]
+  },
+  {
+   "id": "clemenceau",
+   "title": "The Tiger",
+   "intro": "Your oldest friend, Georges Clemenceau, comes down from Paris to scold you.",
+   "objective": "Talk to Clemenceau at Giverny.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:clemenceau",
+     "delta": 1,
+     "label": "Talk to Clemenceau"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 10
+    }
+   },
+   "outro": "He won't let you give up. The panels are promised to France, and France will have them.",
+   "dialogue": {
+    "clemenceau": "You promised them to France the day after the Armistice, Monet. Stop scraping them off and finish."
+   }
+  },
+  {
+   "id": "studio",
+   "title": "The big studio",
+   "intro": "In the great studio you built in 1915, the panels stand around the walls like a pond turned on its side.",
+   "objective": "Work on the great panels in the big studio three times.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "mo25_panels",
+     "delta": 3,
+     "label": "Days on the panels"
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "Every time you think they're finished, you see something wrong.",
+   "actions": [
+    {
+     "id": "mo25_panels",
+     "label": "Work on the great water-lily panels",
+     "location": "monet_atelier",
+     "minutes": 180,
+     "requires": {
+      "eras": [
+       "1925"
+      ]
+     },
+     "needs": {
+      "energy": -12,
+      "inspiration": -6
+     },
+     "xp": {
+      "painting": 12
+     },
+     "counter": "mo25_panels"
+    }
+   ]
+  },
+  {
+   "id": "france",
+   "title": "For France",
+   "intro": "Blanche, your stepdaughter, keeps the house running and the visitors away.",
+   "objective": "Talk to Blanche.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:blanche",
+     "delta": 1,
+     "label": "Talk to Blanche"
+    }
+   ],
+   "rewards": {
+    "rep": 5
+   },
+   "outro": "You keep retouching the panels to the end. You die at Giverny on 5 December 1926. In May 1927 the Water Lilies open at the Orangerie, in two oval rooms, as you planned them.",
+   "dialogue": {
+    "blanche": "Leave them for tonight. The light's gone. They'll still be there in the morning, and so will you."
+   }
+  }
+ ]
+}

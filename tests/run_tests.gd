@@ -123,6 +123,7 @@ func _ready() -> void:
 	test_kiki()
 	test_renoir()
 	test_life_threads()
+	test_later_chapters()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2589,3 +2590,35 @@ func test_life_threads() -> void:
 	Game.ui_lock = 0
 	check(LT.debt(t) == 0 and Game.count("debts_cleared") == 1, "paid off in full")
 	check(LT.journal_section().contains("Camille"), "the journal shows the bond")
+
+
+## Day 149: later chapters wait for the first story, then play in their own era.
+func test_later_chapters() -> void:
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	check(Game.plot_state.has("monet_1925"), "Monet has a later chapter")
+	check(not Plots._shows_now("monet_1925"), "it stays hidden until Argenteuil is finished")
+	Game.plot_state["monet"]["done"] = true
+	Game.bump("plot_done:monet")
+	Game.era_id = "1925"
+	Game.day += 1
+	Plots.check()
+	Game.ui_lock = 0
+	check(Plots._shows_now("monet_1925"), "finished in 1874, the chapter shows in 1925")
+	check(Plots.current_step("monet_1925").get("id", "") == "giverny", "arriving in 1925 opens Giverny")
+	var linked: bool = Data.npcs.get("monet_old", {}).get("character", "") == "monet"
+	check(linked, "old Monet at Giverny is you, so you never meet yourself")
+	Game.new_game("cezanne", {})
+	Game.ui_lock = 0
+	Game.plot_state["cezanne"]["done"] = true
+	Game.bump("plot_done:cezanne")
+	Game.era_id = "1874"
+	Plots.check()
+	Game.ui_lock = 0
+	var found := false
+	for a in Careers.actions_at("gallery"):
+		if a["id"] == "cz74_hung":
+			found = true
+			Game.do_action(a)
+	Game.ui_lock = 0
+	check(found and Plots.current_step("cezanne_1874").get("id", "") == "critics", "see your pictures hung, then read the papers")
