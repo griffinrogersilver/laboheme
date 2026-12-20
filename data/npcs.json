@@ -540,7 +540,8 @@
    "address": "His studio, 27 rue Caulaincourt",
    "area": "Montmartre",
    "exit": "north"
-  }
+  },
+  "character": "lautrec"
  },
  {
   "id": "tanguy",
