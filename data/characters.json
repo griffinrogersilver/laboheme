@@ -162,6 +162,34 @@
   }
  },
  {
+  "id": "cezanne",
+  "name": "Paul Cézanne",
+  "career": "painter",
+  "era": "1872",
+  "rank": 1,
+  "money": 15,
+  "reputation": 1,
+  "home_level": 1,
+  "skills": {
+   "painting": 4,
+   "poetry": 1,
+   "charm": 1
+  },
+  "look": {
+   "skin": "#e0b898",
+   "hair": "#3a2a1e",
+   "coat": "#4a4038",
+   "beard": true,
+   "hat": "#3a3020"
+  },
+  "blurb": "Thirty-three, from Aix, rejected by every Salon. Hortense has just given you a son, Paul — and your father, the banker who pays your allowance, must never find out.",
+  "coda": "The real Paul Cézanne showed The Hanged Man's House at the first Impressionist exhibition in 1874, and became the painter that Picasso, Matisse and their generation looked to above all others.",
+  "home": {
+   "name": "A cramped flat in Paris",
+   "note": "Hortense, the baby, your canvases and your temper, all in two rooms."
+  }
+ },
+ {
   "id": "satie",
   "name": "Erik Satie",
   "career": "bard",

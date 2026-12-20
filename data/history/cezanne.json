@@ -1,0 +1,55 @@
+{
+ "id": "cezanne",
+ "cards": [
+  {
+   "id": "cz_1874",
+   "date": "April 1874",
+   "year": 1874,
+   "title": "Boulevard des Capucines",
+   "text": "The first exhibition of the independent painters opens. The critics jeer at your pictures harder than anyone's — but The Hanged Man's House finds a buyer.",
+   "after": {
+    "plot_done": "cezanne"
+   }
+  },
+  {
+   "id": "cz_1877",
+   "date": "1877",
+   "year": 1877,
+   "title": "The third exhibition",
+   "text": "You show sixteen pictures with the Impressionists. After this you mostly stop exhibiting and go back south to work alone.",
+   "after": {
+    "plot_done": "cezanne"
+   }
+  },
+  {
+   "id": "cz_1878",
+   "date": "1878",
+   "year": 1878,
+   "title": "Found out",
+   "text": "Your father discovers Hortense and the boy, and cuts your allowance. Zola quietly helps with money.",
+   "after": {
+    "plot_done": "cezanne"
+   }
+  },
+  {
+   "id": "cz_1895",
+   "date": "November 1895",
+   "year": 1895,
+   "title": "Vollard",
+   "text": "The dealer Ambroise Vollard gives you your first one-man show in Paris. Young painters come to look and go away changed.",
+   "after": {
+    "plot_done": "cezanne"
+   }
+  },
+  {
+   "id": "cz_1906",
+   "date": "October 1906",
+   "year": 1906,
+   "title": "Aix",
+   "text": "You die in Aix-en-Provence, aged 67, a few days after being caught in a storm while painting out of doors.",
+   "after": {
+    "plot_done": "cezanne"
+   }
+  }
+ ]
+}
