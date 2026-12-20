@@ -4,6 +4,8 @@ extends RefCounted
 ## varies, whether it blocks walking) and which characters are doors to locations.
 ## New places (the countryside, Giverny…) are new files, not new code.
 
+const Props := preload("res://scripts/art/props.gd")
+
 var id := ""
 var name := ""
 var rows: Array = []
@@ -53,6 +55,8 @@ func char_at(t: Vector2i) -> String:
 
 
 func is_solid(t: Vector2i) -> bool:
+	if solid_prop_at(t, Game.era_id):
+		return true
 	var ch := char_at(t)
 	if slots.has(ch):
 		return solid_slots.has(ch)
@@ -91,3 +95,33 @@ static func variant(rule: String, x: int, y: int) -> int:
 		"wall":
 			return 0 if (x % 3 == 1 and y % 2 == 0) else 1
 	return 0
+
+
+## Day 122: is this prop in the scene in this era? ("eras" absent = always).
+static func prop_in_era(p: Dictionary, era: String) -> bool:
+	return not p.has("eras") or p["eras"].has(era)
+
+
+## Day 122: props marked "solid" block their whole footprint, only in the eras they're there.
+func solid_prop_at(t: Vector2i, era: String) -> bool:
+	for p in props:
+		if p.get("solid", false) and prop_in_era(p, era) and _covers(p, t, 0):
+			return true
+	return false
+
+
+## Day 122: the caption of the nearest prop beside or under tile t ("note", or "notes" by era).
+func note_near(t: Vector2i, era: String) -> String:
+	for p in props:
+		if prop_in_era(p, era) and _covers(p, t, 1):
+			var n: String = p.get("notes", {}).get(era, p.get("note", ""))
+			if n != "":
+				return n
+	return ""
+
+
+func _covers(p: Dictionary, t: Vector2i, margin: int) -> bool:
+	var size: Vector2i = Props.size_of(p["kind"])
+	var x := int(p["x"])
+	var y := int(p["y"])
+	return t.x >= x - margin and t.x < x + size.x + margin and t.y >= y - margin and t.y < y + size.y + margin

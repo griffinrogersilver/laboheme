@@ -170,6 +170,17 @@ func _ready() -> void:
 	Events.scene_changed.emit("auvers", "hanged_man")
 	Events.time_changed.emit()
 	await _shot("29_auvers")
+	# Day 122: street detail, era by era, with the caption beside the player.
+	Game.scene_id = "seine"
+	for shot in [["1925", Vector2i(27, 8), "30_street_1925"], ["1887", Vector2i(39, 6), "31_street_1887"], ["1947", Vector2i(14, 5), "32_street_1947"]]:
+		Game.era_id = shot[0]
+		Events.scene_changed.emit("seine", "home")
+		Game.minute = 12 * 60
+		Events.time_changed.emit()
+		main.player.position = Vector2(shot[1] * 16) + Vector2(8, 10)
+		main.player.camera.reset_smoothing()
+		main.world.queue_redraw()   # the era changed under the same scene
+		await _shot(shot[2])
 	Game.era_id = "1874"
 	Game.scene_id = "seine"
 	Events.scene_changed.emit("seine", "home")

@@ -102,6 +102,7 @@ func _ready() -> void:
 	test_valadon_baker()
 	test_lautrec()
 	test_satie()
+	test_street_detail()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2125,3 +2126,22 @@ func test_satie() -> void:
 	var ids: Array = H.due().map(func(c): return c["id"])
 	check(ids.has("es_1917") and ids.has("es_1925"), "Parade and Arcueil follow his story")
 	Game.ui_lock = 0
+
+
+## Day 122: street furniture blocks the way only in its era, and has a caption beside it.
+func test_street_detail() -> void:
+	var SceneMap = load("res://scripts/world/scene_map.gd")
+	var m = SceneMap.load_scene("seine")
+	check(m.solid_prop_at(Vector2i(28, 6), "1925"), "the Métro entrance blocks the pavement in 1925")
+	check(not m.solid_prop_at(Vector2i(28, 6), "1872"), "and isn't there in 1872")
+	check(m.solid_prop_at(Vector2i(19, 6), "1874") and not m.solid_prop_at(Vector2i(19, 6), "1947"), "fiacres in the 1870s, not after the war")
+	check(m.note_near(Vector2i(28, 8), "1925").contains("Guimard"), "a caption beside the Métro")
+	check(m.note_near(Vector2i(14, 5), "1925").contains("On les aura"), "the 1925 hoarding shows the old war-loan poster")
+	check(m.note_near(Vector2i(14, 5), "1887").contains("Chéret"), "and Chéret's posters in 1887")
+	check(m.note_near(Vector2i(47, 2), "1925").contains("CITROËN"), "the Eiffel Tower in lights")
+	check(m.note_near(Vector2i(47, 2), "1872") == "", "no tower in 1872")
+	check(m.note_near(Vector2i(20, 20), "1925") == "", "no caption in the middle of the river")
+	var Props = load("res://scripts/art/props.gd")
+	for kind in ["wallace_fountain", "kiosk", "vespasienne", "metro_entrance", "poster_wall", "fiacre", "horse_omnibus", "motorcar", "eiffel", "war_memorial", "pavilion", "cart", "crates", "hoarding", "crane", "statue"]:
+		var tex = Props.texture(kind, {}, 0)
+		check(tex != null and tex.get_width() == Props.size_of(kind).x * 16, "%s is painted at its size" % kind)
