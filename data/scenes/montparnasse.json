@@ -268,7 +268,23 @@
    "x": 16,
    "y": 19,
    "solid": true,
-   "note": "The Métro at Vavin: the quickest way back to the river."
+   "note": "The Métro at Vavin: the quickest way back to the river.",
+   "glow": [
+    [
+     0.15,
+     0.1,
+     "#ff9a50",
+     40,
+     0.8
+    ],
+    [
+     1.85,
+     0.1,
+     "#ff9a50",
+     40,
+     0.8
+    ]
+   ]
   },
   {
    "kind": "kiosk",
@@ -279,7 +295,16 @@
     "1925": "A kiosk with the Chicago Tribune's Paris edition and the New York Herald: half the terrace reads English.",
     "1929": "A kiosk. In October, the American papers bring news of the crash on Wall Street; within months many Americans have sailed home.",
     "1947": "A kiosk: Combat, Le Monde, Les Temps modernes. The talk is all of existentialism, in Saint-Germain and here."
-   }
+   },
+   "glow": [
+    [
+     1.0,
+     1.0,
+     "#ffd890",
+     48,
+     0.5
+    ]
+   ]
   },
   {
    "kind": "statue",

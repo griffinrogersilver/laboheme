@@ -108,6 +108,7 @@ func _ready() -> void:
 	test_latin_quarter()
 	test_village_detail()
 	test_left_bank_story()
+	test_prop_glow()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2270,3 +2271,22 @@ func test_left_bank_story() -> void:
 			room = a
 	check(Careers.action_blocker(room) == "Not in this era", "the 1925 story action is greyed out in 1929")
 	Game.era_id = "1925"
+
+
+## Day 127: the Citroën letters, Métro lamps and kiosks light up at night, in their eras.
+func test_prop_glow() -> void:
+	var SceneMap = load("res://scripts/world/scene_map.gd")
+	var NL = load("res://scripts/world/night_lights.gd")
+	var m = SceneMap.load_scene("seine")
+	var lights = NL.new()
+	add_child(lights)
+	Game.era_id = "1872"
+	lights.setup(m)
+	var old: int = lights.count()
+	Game.era_id = "1925"
+	lights.setup(m)
+	check(lights.count() == old + 4, "1925 has the tower's letters and the Métro lamps besides (%d vs %d)" % [lights.count(), old])
+	Game.era_id = "1947"
+	lights.setup(m)
+	check(lights.count() == old + 2, "the Citroën lights are gone by 1947; the Métro lamps remain")
+	lights.queue_free()
