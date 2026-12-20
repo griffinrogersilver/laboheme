@@ -661,3 +661,20 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
   release branches (CI publishes them).
 
 **Verified:** 2979/2979 tests in Godot 4.8 on the target machine; smoke test clean; CI green.
+
+## Checkpoint 28 — Day 112 (v3.2: trains to the country, Argenteuil, Giverny)
+
+**Built**
+- Day 109: scenes you can travel between. `Game.scene_id` (saved), `world.load_scene()`, a
+  station on the Seine, `systems/scene_travel.gd` (an action provider that offers a train to
+  every scene reachable in the era, and the train back), residents per scene and era with their
+  own places and homes, `scene_only` NPCs.
+- Day 110: Argenteuil (1872, 1874): Monet's pink house, his studio-boat, the poppy fields, the
+  riverbank and regattas, the inn, the road and railway bridges; Monet, Camille, Renoir.
+- Day 111: Giverny (1925, 1929): the house, the big studio and its panels, the Clos Normand,
+  the lily pond and the Japanese bridge, the Hôtel Baudy; Monet at 85, Blanche, Clemenceau.
+- New tiles (path, poppies, flowers, lilies, rails), props (poplar, studio-boat, sailboat,
+  railway bridge, Japanese bridge, willow, rose arch, station sign), per-building colours.
+
+**Verified:** 3330/3330 tests in Godot 4.8 on the target machine; smoke test clean
+(27 screens, including Argenteuil by day and dusk and Giverny).
