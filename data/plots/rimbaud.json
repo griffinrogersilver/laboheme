@@ -227,7 +227,7 @@
    "id": "leave",
    "title": "Leaving Paris",
    "intro": "Paris is too small. Verlaine is miserable at home. Soon the two of you will walk out of the city together.",
-   "objective": "Become close friends with Verlaine (40) and let three days pass.",
+   "objective": "Become close friends with Verlaine (40) and let three days pass, then decide whether to leave with him.",
    "conditions": [
     {
      "type": "rel",

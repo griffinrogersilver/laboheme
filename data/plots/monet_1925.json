@@ -134,7 +134,7 @@
    "id": "studio",
    "title": "The big studio",
    "intro": "In the great studio you built in 1915, the panels stand around the walls like a pond turned on its side.",
-   "objective": "Work on the great panels in the big studio three times.",
+   "objective": "Work on the great panels in the big studio three times, and decide what to do with the one that isn't right.",
    "conditions": [
     {
      "type": "counter",

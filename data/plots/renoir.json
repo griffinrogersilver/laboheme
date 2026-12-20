@@ -50,7 +50,7 @@
    "id": "show",
    "title": "Our own exhibition",
    "intro": "No jury, no medals: the painters are renting Nadar's old studio on the boulevard des Capucines and showing whatever they like.",
-   "objective": "Help hang the pictures at the gallery.",
+   "objective": "Help hang the pictures at the gallery, and decide whether to sell La Loge.",
    "conditions": [
     {
      "type": "counter",
