@@ -100,7 +100,10 @@
     "satie"
    ],
    "after_step": "satie:shadows",
-   "note": "A programme for the Chat Noir's shadow theatre, with your name in small type at the bottom: piano."
+   "note": "A programme for the Chat Noir's shadow theatre, with your name in small type at the bottom: piano.",
+   "eras": [
+    "1887"
+   ]
   },
   {
    "kind": "poster_wall",
@@ -119,6 +122,31 @@
    "y": 20,
    "solid": true,
    "note": "Flats and rolled backcloths from last season's show."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 29,
+   "y": 1,
+   "variant": 1,
+   "lives": [
+    "satie"
+   ],
+   "eras": [
+    "1925"
+   ],
+   "after_step": "satie_1925:relache",
+   "note": "Relâche: \"no show tonight\". On the first night, 27 November 1924, the doors really said it: the lead dancer was ill."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 29,
+   "y": 1,
+   "variant": 2,
+   "lives": [
+    "kiki"
+   ],
+   "after_step": "kiki:jockey",
+   "note": "Your name chalked on the Jockey's board, under the jazz band's and above the boxers'."
   }
  ],
  "garlands": [

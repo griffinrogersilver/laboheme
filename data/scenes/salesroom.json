@@ -73,6 +73,28 @@
    "x": 20,
    "y": 1,
    "note": "Today's sales, pasted up by the porters: furniture, books, pictures, a cellar of wine."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 36,
+   "y": 1,
+   "variant": 1,
+   "lives": [
+    "monet"
+   ],
+   "after_step": "monet:impressionists",
+   "note": "The catalogue for the sale of 24 March 1875: seventy-three pictures by Monet, Renoir, Sisley and Berthe Morisot."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 36,
+   "y": 1,
+   "variant": 1,
+   "lives": [
+    "renoir"
+   ],
+   "after_step": "renoir:show",
+   "note": "The catalogue for the sale of 24 March 1875: seventy-three pictures by Monet, Renoir, Sisley and Berthe Morisot."
   }
  ],
  "garlands": [],

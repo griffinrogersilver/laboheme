@@ -305,6 +305,11 @@ in 1872–74 is uncertain, so treat that as interpretation), **Cormon's studio**
 de Clichy in 1887 (Van Gogh, Lautrec, Bernard), and the **Académie de la Grande Chaumière**
 (founded 1904) from 1925. **The Hôtel Drouot** has been the Paris auction house since 1852; its
 porters wore red collars. Monet and Renoir can go there because of the 1875 sale.
+Things appear in these places as lives move on: the Drouot catalogue of the 24 March 1875 sale,
+Lautrec's pastel of Van Gogh (1887) at Cormon's, the proofs of *La Fin de Chéri*, a letter from
+Victor Llona, who translated *Gatsby* into French in 1926, and the *Relâche* poster: on the
+first night, 27 November 1924, the ballet really was cancelled because its lead dancer was ill.
+Valadon's drawings pinned up at the academy are invented.
 
 ## 4. Choices that let you depart from history
 

@@ -79,6 +79,37 @@
    "y": 3,
    "solid": true,
    "note": "Stacked easels and stretchers for the morning class."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 8,
+   "y": 1,
+   "lives": [
+    "van_gogh"
+   ],
+   "after_step": "van_gogh:cormon",
+   "note": "Lautrec's pastel of you at a café table, in profile, a glass in front of you, pinned up by the stove."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 8,
+   "y": 1,
+   "lives": [
+    "lautrec"
+   ],
+   "after_step": "lautrec:cormon",
+   "note": "Your pastel of the Dutchman at a café table, pinned up by the stove. The students argue about whether it flatters him."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 8,
+   "y": 1,
+   "variant": 1,
+   "lives": [
+    "valadon"
+   ],
+   "after_step": "valadon:lines",
+   "note": "A few of your own drawings pinned up among the students'. Nobody asks whose they are; one of the masters stops in front of them for a long time."
   }
  ],
  "garlands": [],
