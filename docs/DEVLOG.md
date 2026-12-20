@@ -763,3 +763,12 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 - Every era from 1872 to 1971, bar 1874 and 1929, now has a guest story with an invented guide.
 
 **Verified:** 4461/4461 tests in Godot 4.8 on the target machine; smoke test clean; CI green.
+## Checkpoint 35 — Day 140 (Biguine, The Hanging, Montparnasse in 1971)
+
+**Built**
+- Day 137: Biguine, a 1929 guest story in La Coupole's dance hall.
+- Day 138: The Hanging, an 1874 guest story at the first Impressionist exhibition; every era now
+  has a guest story. Progress report days 134–138.
+- Day 139: Montparnasse in 1971, with the Tour Montparnasse going up.
+
+**Verified:** 4521/4521 tests in Godot 4.8 on the target machine; smoke test clean; CI green.
