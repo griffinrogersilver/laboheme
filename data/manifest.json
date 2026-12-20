@@ -35,7 +35,8 @@
     "after_the_fire",
     "biguine",
     "the_hanging",
-    "kiki"
+    "kiki",
+    "renoir"
   ],
   "scenes": [
     "seine",
@@ -68,6 +69,7 @@
     "cezanne",
     "colette",
     "kiki",
+    "renoir",
     "world"
   ]
 }

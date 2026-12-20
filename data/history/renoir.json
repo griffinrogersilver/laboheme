@@ -1,0 +1,35 @@
+{
+ "id": "renoir",
+ "cards": [
+  {
+   "id": "rn_1876",
+   "date": "1876",
+   "year": 1876,
+   "title": "Bal du moulin de la Galette",
+   "text": "You paint the Sunday dance at the Moulin de la Galette, your friends among the dancers. It hangs at the third Impressionist exhibition in 1877.",
+   "after": {
+    "plot_done": "renoir"
+   }
+  },
+  {
+   "id": "rn_1881",
+   "date": "1881",
+   "year": 1881,
+   "title": "The boating party",
+   "text": "You finish Luncheon of the Boating Party, painted on the terrace of the Maison Fournaise on the Seine at Chatou.",
+   "after": {
+    "plot_done": "renoir"
+   }
+  },
+  {
+   "id": "rn_1919",
+   "date": "3 December 1919",
+   "year": 1919,
+   "title": "Cagnes",
+   "text": "You die at your house at Cagnes, in the south, aged 78, still painting.",
+   "after": {
+    "plot_done": "renoir"
+   }
+  }
+ ]
+}

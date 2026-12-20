@@ -121,6 +121,7 @@ func _ready() -> void:
 	test_marais()
 	test_flaneur()
 	test_kiki()
+	test_renoir()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2501,3 +2502,26 @@ func test_kiki() -> void:
 	var ids: Array = H.due().map(func(c): return c["id"])
 	check(ids.has("kk_1953"), "Thiais follows her story")
 	Game.ui_lock = 0
+
+
+## Day 146: Renoir (1874): La Loge, the show, Argenteuil beside Monet.
+func test_renoir() -> void:
+	Game.new_game("renoir", {})
+	Game.ui_lock = 0
+	check(Game.era_id == "1874" and Game.career_id == "painter", "Renoir starts as a painter in 1874")
+	var found := false
+	for a in Careers.actions_at("studio"):
+		if a["id"] == "rn_loge":
+			found = true
+			Game.do_action(a)
+	Game.ui_lock = 0
+	check(found and Plots.current_step("renoir").get("id", "") == "show", "La Loge, then the exhibition")
+	Game.scene_id = "argenteuil"
+	var World = load("res://scripts/world/world.gd")
+	var w = World.new()
+	add_child(w)
+	w.load_scene("argenteuil")
+	var names: Array = w.people_here().map(func(d): return d["id"])
+	check(names.has("monet") and not names.has("renoir"), "at Argenteuil you paint beside Monet, not yourself")
+	w.queue_free()
+	Game.scene_id = "seine"

@@ -82,6 +82,32 @@
   }
  },
  {
+  "id": "renoir",
+  "name": "Pierre-Auguste Renoir",
+  "career": "painter",
+  "era": "1874",
+  "rank": 2,
+  "money": 12,
+  "reputation": 4,
+  "skills": {
+   "painting": 4,
+   "charm": 3,
+   "music": 1
+  },
+  "look": {
+   "skin": "#e8b896",
+   "hair": "#6a4a30",
+   "coat": "#4a4a6a",
+   "beard": true
+  },
+  "blurb": "Thirty-three, a tailor's son who started out painting flowers on porcelain. You paint pretty women, dancing and sunlight, and the Salon still turns you down.",
+  "coda": "The real Pierre-Auguste Renoir showed La Loge at the first Impressionist exhibition in 1874 and painted the Bal du moulin de la Galette two years later.",
+  "home": {
+   "name": "35 rue Saint-Georges",
+   "note": "A studio in the ninth, cluttered with canvases, where the painters meet to argue about their exhibition."
+  }
+ },
+ {
   "id": "van_gogh",
   "name": "Vincent van Gogh",
   "career": "painter",
