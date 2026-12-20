@@ -188,6 +188,53 @@
   "climate_note": "Long hot summers on the café terraces"
  },
  {
+  "id": "1929",
+  "name": "Paris 1929 — Montparnasse and the Surrealists",
+  "short": "1929",
+  "tagline": "La Coupole, the Surrealists, and the last good year before the crash",
+  "description": "Montparnasse is the centre of the art world. La Coupole seats four hundred and is full every night; the Surrealists meet at the Café Cyrano and excommunicate one another; the first talking pictures arrive. In October, Wall Street falls.",
+  "price_mult": 2.8,
+  "rent": 55,
+  "palette": {
+   "street": "#625e5a",
+   "quay": "#9c9282",
+   "wall": "#d4c8b2",
+   "roof": "#4c5262",
+   "grass": "#5c8a46",
+   "tree": "#2e5a2a",
+   "water": "#3a6286",
+   "accent": "#1e6a5a",
+   "door": "#2a2626",
+   "floor": "#6e5440",
+   "lamp": "#fff2c0",
+   "tint": "#f6f2fa"
+  },
+  "location_names": {
+   "home": "Hotel room in Montparnasse",
+   "cafe": "La Coupole",
+   "studio": "Studios on rue Campagne-Première",
+   "salon": "Café Cyrano, place Blanche",
+   "gallery": "Galerie Goemans, rue de Seine",
+   "bookshop": "Shakespeare and Company",
+   "market": "Marché Edgar-Quinet",
+   "cabaret": "Le Bal Nègre, rue Blomet",
+   "horloge": "Café des Heures Perdues",
+   "park": "Jardin du Luxembourg",
+   "quay": "Quai des Grands-Augustins"
+  },
+  "struggling_artists": [
+   "a Romanian sculptor from the Impasse Ronsin",
+   "a young Catalan painter",
+   "a Japanese painter who sells drawings at La Rotonde"
+  ],
+  "climate": {
+   "snow": 1.4,
+   "rain": 1.2,
+   "clear": 1.0
+  },
+  "climate_note": "February 1929 was one of the coldest months of the century"
+ },
+ {
   "id": "1947",
   "name": "Paris 1947 — Saint-Germain-des-Prés",
   "short": "1947",

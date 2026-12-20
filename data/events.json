@@ -290,6 +290,51 @@
   }
  },
  {
+  "id": "talkies",
+  "eras": [
+   "1929"
+  ],
+  "weight": 2,
+  "title": "The talkies",
+  "text": "The first talking pictures reach the boulevards. Half your friends say cinema is finished; the other half want to make one.",
+  "effects": {
+   "needs": {
+    "inspiration": 10
+   }
+  }
+ },
+ {
+  "id": "coupole_night",
+  "eras": [
+   "1929"
+  ],
+  "weight": 2,
+  "title": "A night at La Coupole",
+  "text": "Four hundred people, one bar, and someone you've never met paying for the champagne.",
+  "effects": {
+   "needs": {
+    "social": 14,
+    "energy": -8
+   },
+   "money": 3
+  }
+ },
+ {
+  "id": "excommunication",
+  "eras": [
+   "1929"
+  ],
+  "weight": 2,
+  "title": "Excommunicated",
+  "text": "Breton has thrown three more people out of the Surrealist group. Everyone at the Cyrano is choosing sides.",
+  "effects": {
+   "needs": {
+    "social": -6,
+    "inspiration": 8
+   }
+  }
+ },
+ {
   "id": "rationing",
   "eras": [
    "1947"

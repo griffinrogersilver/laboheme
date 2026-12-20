@@ -1,0 +1,235 @@
+{
+ "id": "dali",
+ "title": "The Andalusian Dog",
+ "character": "dali",
+ "ending_title": "The Persistence of Memory",
+ "summary": "1929: a young Catalan painter makes a scandalous film, meets the Surrealists, has his first Paris show — and meets Gala.",
+ "steps": [
+  {
+   "id": "arrive",
+   "title": "Paris, spring",
+   "intro": "You have come to Paris to help Luis Buñuel shoot the film you wrote together in Figueres. Joan Miró has promised to show you around.",
+   "objective": "Talk to Buñuel and to Miró.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:bunuel",
+     "delta": 1,
+     "label": "Talk to Buñuel"
+    },
+    {
+     "type": "counter",
+     "key": "talk:miro",
+     "delta": 1,
+     "label": "Talk to Miró"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 10
+    }
+   },
+   "outro": "Miró takes you to see dealers and introduces you to the Surrealists. You are too shy to say much.",
+   "dialogue": {
+    "bunuel": "Ten days of shooting at the Billancourt studios. Bring the dead donkeys, I'll bring the piano.",
+    "miro": "Put on a good jacket. Tomorrow I'm taking you to see Goemans, and then the Surrealists."
+   }
+  },
+  {
+   "id": "film",
+   "title": "Un Chien Andalou",
+   "intro": "The film is seventeen minutes of dream: a razor and an eye, ants in a palm, dead donkeys on pianos. Buñuel directs; you help on set.",
+   "objective": "Help on the film twice at the studios.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "dali_film",
+     "delta": 2,
+     "label": "Days on set"
+    }
+   ],
+   "rewards": {
+    "rep": 6,
+    "needs": {
+     "inspiration": 20
+    }
+   },
+   "outro": "\"Un Chien Andalou\" opens at the Studio des Ursulines in June. Buñuel has stones in his pockets in case the audience riots; instead it applauds, and the Surrealists adopt you both.",
+   "actions": [
+    {
+     "id": "dali_film",
+     "label": "Work on set for \"Un Chien Andalou\"",
+     "location": "studio",
+     "minutes": 240,
+     "needs": {
+      "energy": -14,
+      "inspiration": 10,
+      "social": 6
+     },
+     "xp": {
+      "painting": 6,
+      "charm": 4
+     },
+     "career_xp": 12,
+     "counter": "dali_film"
+    }
+   ]
+  },
+  {
+   "id": "cyrano",
+   "title": "Place Blanche",
+   "intro": "At noon and at six, André Breton holds court at the Café Cyrano. To be a Surrealist you have to be accepted there.",
+   "objective": "Talk to Breton and become friends with Man Ray (20).",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:breton",
+     "delta": 1,
+     "label": "Talk to Breton"
+    },
+    {
+     "type": "rel",
+     "npc": "man_ray",
+     "value": 20
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "Breton watches you with interest. Man Ray photographs you.",
+   "dialogue": {
+    "breton": "Your film is the first Surrealist film. Now show me the paintings."
+   }
+  },
+  {
+   "id": "gala",
+   "title": "Cadaqués",
+   "intro": "In August, Paul Éluard and his wife Gala come to stay near your family's house in Cadaqués, with Magritte and Goemans. You fall for Gala at once and can't stop laughing when you see her.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:dali:gala",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "choices": [
+    {
+     "id": "gala",
+     "label": "Tell Gala what you feel",
+     "text": "She stays on in Cadaqués when Éluard goes back to Paris. (Historically, Gala left Éluard for Dalí in 1929; they were together for the rest of her life.)",
+     "rewards": {
+      "needs": {
+       "social": 25,
+       "inspiration": 30
+      }
+     }
+    },
+    {
+     "id": "paint",
+     "label": "Hide in your studio and paint",
+     "text": "You paint all summer. (Historically, he didn't hide: Gala stayed, and his life turned around her.)",
+     "rewards": {
+      "xp": {
+       "painting": 25
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "lugubrious",
+   "title": "The Lugubrious Game",
+   "intro": "A canvas full of strange figures, a staircase and a man in soiled trousers. Breton is fascinated; Georges Bataille writes about it; the Surrealists argue over what it means.",
+   "objective": "Work on the canvas three times at the studio.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "dali_jeu",
+     "delta": 3,
+     "label": "Sessions on the canvas"
+    }
+   ],
+   "rewards": {
+    "rep": 4,
+    "money": 40
+   },
+   "outro": "\"Le Jeu lugubre\" is bought by the Vicomte de Noailles, the patron who also pays for Buñuel's next film.",
+   "actions": [
+    {
+     "id": "dali_jeu",
+     "label": "Paint \"The Lugubrious Game\"",
+     "location": "studio",
+     "minutes": 180,
+     "needs": {
+      "energy": -10,
+      "inspiration": -8
+     },
+     "xp": {
+      "painting": 16
+     },
+     "career_xp": 12,
+     "counter": "dali_jeu"
+    }
+   ]
+  },
+  {
+   "id": "goemans",
+   "title": "Rue de Seine",
+   "intro": "Camille Goemans will give you your first Paris exhibition in November, with a catalogue preface by Breton himself.",
+   "objective": "Submit a painting to the Galerie Goemans.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "submit:goemans_1929",
+     "delta": 1,
+     "label": "Submit to Goemans"
+    }
+   ],
+   "rewards": {
+    "rep": 8,
+    "money": 80
+   },
+   "outro": "The show opens on 20 November. Nearly everything sells. You aren't there: you've gone to Spain with Gala."
+  },
+  {
+   "id": "father",
+   "title": "Your father's letter",
+   "intro": "A newspaper reports the inscription on one of your paintings — that you sometimes spit with pleasure on your mother's portrait. Your father, a notary in Figueres, is beside himself.",
+   "objective": "Decide whether to apologise.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:dali:father",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "choices": [
+    {
+     "id": "refuse",
+     "label": "Refuse to take it back",
+     "text": "Your father throws you out of the family house and forbids you Cadaqués. You shave your head and bury the hair on the beach. (Historically, this is what happened in December 1929.)",
+     "rewards": {
+      "needs": {
+       "social": -20,
+       "inspiration": 25
+      },
+      "rep": 3
+     }
+    },
+    {
+     "id": "apologise",
+     "label": "Write to your father and apologise",
+     "text": "You write, but history doesn't change: Dalí's father banished him in December 1929, and they were not reconciled for years.",
+     "rewards": {
+      "needs": {
+       "social": -10
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

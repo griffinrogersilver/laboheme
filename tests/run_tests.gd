@@ -92,6 +92,7 @@ func _ready() -> void:
 	test_homes()
 	test_era_1947()
 	test_picasso()
+	test_dali()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -114,7 +115,7 @@ func check(cond: bool, label: String) -> void:
 
 func test_data_loaded() -> void:
 	check(Data.load_errors.is_empty(), "data loads without errors " + str(Data.load_errors))
-	check(Data.eras.size() == 6, "six eras")
+	check(Data.eras.size() == 7, "seven eras")
 	check(Data.careers.size() == 6, "six careers")
 	check(Data.plots.size() >= 10, "ten plots")
 	check(Data.npcs_in_era("1925").size() > 5, "1925 has NPCs")
@@ -689,6 +690,7 @@ func test_memoirs() -> void:
 	Game.bump("visit_era:1874")
 	Game.bump("visit_era:1887")
 	Game.bump("visit_era:1925")
+	Game.bump("visit_era:1929")
 	Game.bump("visit_era:1947")
 	Game.check_progress()
 	check(not Game.memoirs.has("all_eras"), "'all' needs every part (no 1971 yet)")
@@ -1773,7 +1775,7 @@ func test_homes() -> void:
 
 ## v3.1: Saint-Germain 1947, Beauvoir and Sartre.
 func test_era_1947() -> void:
-	check(Data.eras.has("1947") and Data.era_order.find("1947") == Data.era_order.find("1971") - 1, "1947 sits between 1925 and 1971")
+	check(Data.eras.has("1947") and Data.era_order.find("1947") == Data.era_order.find("1971") - 1, "1947 sits just before 1971")
 	check(Data.location_name("cafe", "1947") == "Café de Flore", "the café in 1947 is the Flore")
 	check(Data.npcs_in_era("1947").size() >= 8, "Saint-Germain has its people (%d)" % Data.npcs_in_era("1947").size())
 	for id in ["beauvoir", "sartre"]:
@@ -1804,4 +1806,19 @@ func test_picasso() -> void:
 	Game.plot_state["picasso"]["done"] = true
 	var ids: Array = H.due().map(func(c): return c["id"])
 	check(ids.has("pic_1937") and ids.has("pic_1940"), "Guernica and the Occupation follow his story")
+	Game.ui_lock = 0
+
+
+## v3.1: Montparnasse 1929 and Dalí.
+func test_dali() -> void:
+	check(Data.era_order.find("1929") == Data.era_order.find("1925") + 1, "1929 follows 1925")
+	check(Data.location_name("salon", "1929").contains("Cyrano"), "the Surrealists meet at the Cyrano")
+	Game.new_game("dali", {})
+	Game.ui_lock = 0
+	check(Game.running and Game.era_id == "1929" and Game.career_id == "painter", "Dalí starts as a painter in 1929")
+	check(Data.npcs_in_era("1929").size() >= 8, "Montparnasse has its people")
+	var H = load("res://scripts/systems/history.gd")
+	Game.plot_state["dali"]["done"] = true
+	var ids: Array = H.due().map(func(c): return c["id"])
+	check(ids.has("dali_1936") and ids.has("w_1929") == false, "Lorca's death follows his story; the crash waits for day 10")
 	Game.ui_lock = 0

@@ -21,7 +21,8 @@
     "custom_bohemian",
     "beauvoir",
     "sartre",
-    "picasso"
+    "picasso",
+    "dali"
   ],
   "scenes": [
     "seine"
@@ -38,6 +39,7 @@
     "beauvoir",
     "sartre",
     "picasso",
+    "dali",
     "world"
   ]
 }
