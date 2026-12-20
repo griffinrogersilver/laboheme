@@ -299,7 +299,12 @@ in 1925, where *Relâche* opened; for Baker the **Théâtre des Champs-Élysées
 Lemerre** in the passage Choiseul, the Parnassians' publisher, for Verlaine and Rimbaud;
 **Three Mountains Press** on the quai d'Anjou, which printed *in our time* in 1924, for
 Hemingway; **Gallimard** for Beauvoir and Sartre. Annie Kerlan's stages are invented in her
-story's places.
+story's places. **The academy** takes its era's name: the Académie Suisse on the quai des
+Orfèvres for the 1870s (where Cézanne, Pissarro and Monet had drawn; whether it was still open
+in 1872–74 is uncertain, so treat that as interpretation), **Cormon's studio** on the boulevard
+de Clichy in 1887 (Van Gogh, Lautrec, Bernard), and the **Académie de la Grande Chaumière**
+(founded 1904) from 1925. **The Hôtel Drouot** has been the Paris auction house since 1852; its
+porters wore red collars. Monet and Renoir can go there because of the 1875 sale.
 
 ## 4. Choices that let you depart from history
 
