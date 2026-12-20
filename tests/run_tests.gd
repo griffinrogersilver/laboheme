@@ -93,6 +93,7 @@ func _ready() -> void:
 	test_era_1947()
 	test_picasso()
 	test_dali()
+	test_card_game()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1821,4 +1822,65 @@ func test_dali() -> void:
 	Game.plot_state["dali"]["done"] = true
 	var ids: Array = H.due().map(func(c): return c["id"])
 	check(ids.has("dali_1936") and ids.has("w_1929") == false, "Lorca's death follows his story; the crash waits for day 10")
+	Game.ui_lock = 0
+
+
+## v3.1: Le Jeu des Bohèmes, the café card game.
+func test_card_game() -> void:
+	var CG = load("res://scripts/systems/card_game.gd")
+	var deck: Array = CG.new_deck()
+	check(deck.size() == 54, "the deck has 52 cards and two jokers (%d)" % deck.size())
+	var faces := 0
+	for c in deck:
+		if not CG.person(c).is_empty():
+			faces += 1
+	check(faces == 18, "sixteen artists and two jokers have portraits (%d)" % faces)
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	var seven_paint := {"suit": "painting", "value": 7}
+	var seven_poem := {"suit": "poetry", "value": 7}
+	check(CG.value(seven_paint, "painter") == 8 and CG.value(seven_poem, "painter") == 7, "a card of your own art counts one higher")
+	check(CG.compare(seven_paint, seven_poem) == 1, "Monet's painting 7 beats a poetry 7")
+	check(CG.compare(seven_poem, {"suit": "music", "value": 7}) == 0, "equal cards make a bataille")
+	var joker: Dictionary = {"suit": "", "value": 15, "joker": "joker_patron"}
+	check(CG.career_of(joker) == "patron" and CG.person(joker)["name"] == "Gertrude Stein", "the patron joker is Gertrude Stein")
+	check(CG.lesson({"suit": "music", "value": 12, "face": "piaf"}).contains("bard"), "a music card teaches the bard's life")
+	var acts: Array = CG.actions_at("cafe")
+	check(acts.size() == 1 and acts[0]["special"] == "card_game", "the café offers a game of cards")
+	check(CG.actions_at("park").is_empty(), "no cards in the park")
+	var cheap: int = CG.ante()
+	Game.era_id = "1971"
+	check(CG.ante() > cheap, "the ante follows the era's prices")
+	Game.era_id = "1874"
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var high_calls := true
+	for i in 20:
+		if not CG.dealer_calls({"suit": "poetry", "value": 12}, rng):
+			high_calls = false
+	check(high_calls, "the house always calls with a strong card")
+	var folds := 0
+	for i in 200:
+		if not CG.dealer_calls({"suit": "poetry", "value": 3}, rng):
+			folds += 1
+	check(folds > 60 and folds < 180, "the house sometimes folds a weak card (%d/200)" % folds)
+	var money_before: float = Game.money
+	var minute_before: int = Game.day * 1440 + Game.minute
+	CG.settle(5, true)
+	check(is_equal_approx(Game.money, money_before + 5.0) and Game.count("cards_won") == 1, "winning a hand pays and counts")
+	check(Game.day * 1440 + Game.minute > minute_before, "a hand takes time")
+	check(CG.meet({"suit": "music", "value": 12, "face": "piaf"}) and not CG.meet({"suit": "music", "value": 12, "face": "piaf"}), "you meet each artist once")
+	check(CG.journal_section().contains("Édith Piaf"), "the journal lists the artists you've met")
+	var shuffled: Array = CG.shuffled(rng)
+	check(shuffled.size() == 54 and shuffled != deck, "the deck shuffles")
+	Game.money = 100.0
+	var table = load("res://scripts/ui/card_table.gd").new()
+	add_child(table)
+	table.open_table()
+	table.deal()
+	check(table.phase == 1, "dealing starts the betting")
+	table.fold()
+	check(table.phase == 2 and table.is_open, "folding ends the hand and you stay at the table")
+	table.close_modal()
+	table.queue_free()
 	Game.ui_lock = 0

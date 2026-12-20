@@ -492,6 +492,35 @@ for m in (load("memoirs.json") or []):
         if named != set(eras):
             errors.append(f"memoir all_eras: lists {sorted(named)}, eras are {sorted(eras)}")
 
+# v3.1: Le Jeu des Bohèmes — four suits with known careers, J/Q/K/A faces, every career taught.
+_cards = load("cards.json") or {}
+if _cards:
+    _taught = set()
+    _ids = set()
+    for st in _cards.get("suits", []):
+        if st.get("career") not in careers:
+            errors.append(f"cards: suit {st.get('id')} has unknown career {st.get('career')}")
+        _taught.add(st.get("career"))
+        faces = _cards.get("faces", {}).get(st.get("id"), [])
+        if sorted(f.get("rank") for f in faces) != ["A", "J", "K", "Q"]:
+            errors.append(f"cards: suit {st.get('id')} needs exactly J, Q, K and A")
+        for f in faces:
+            if f.get("id") in _ids:
+                errors.append(f"cards: duplicate person {f.get('id')}")
+            _ids.add(f.get("id"))
+            for k in ("name", "years", "bio", "look"):
+                if not f.get(k):
+                    errors.append(f"cards: {f.get('id')} has no {k}")
+    for j in _cards.get("jokers", []):
+        if j.get("career") not in careers:
+            errors.append(f"cards: joker {j.get('id')} has unknown career {j.get('career')}")
+        _taught.add(j.get("career"))
+        for k in ("name", "years", "bio", "look", "title"):
+            if not j.get(k):
+                errors.append(f"cards: {j.get('id')} has no {k}")
+    if _taught != set(careers):
+        errors.append(f"cards: the deck should teach every career; missing {sorted(set(careers) - _taught)}")
+
 # Every test_* function in run_tests.gd must be called from _ready (days 27-34 were missed until day 35).
 _src = open(os.path.join(ROOT, "..", "tests", "run_tests.gd"), encoding="utf-8").read()
 _uncalled = sorted(set(re.findall(r"^func (test_\w+)\(", _src, re.M)) - set(re.findall(r"^\t(test_\w+)\(\)", _src, re.M)))
