@@ -104,6 +104,41 @@
    }
   },
   {
+   "id": "bathers",
+   "title": "Renoir's bathers",
+   "intro": "Renoir has been working for years on one huge picture of women bathing, and you've posed for it. He wants one more sitting.",
+   "objective": "Sit for Renoir.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:vl_renoir",
+     "delta": 1,
+     "label": "Sit for Renoir"
+    }
+   ],
+   "rewards": {
+    "money": 15
+   },
+   "outro": "He finishes The Large Bathers this year. You were his dancer at Bougival too, in the red bonnet.",
+   "actions": [
+    {
+     "id": "vl_renoir",
+     "label": "Sit for Renoir's large bathers",
+     "location": "studio",
+     "minutes": 180,
+     "once": true,
+     "needs": {
+      "energy": -8,
+      "social": 6
+     },
+     "story": {
+      "title": "Les Grandes Baigneuses",
+      "body": "Renoir draws every outline as if it were carved. He hums. You hold still and memorise how he lays in a shoulder."
+     }
+    }
+   ]
+  },
+  {
    "id": "suzanne",
    "title": "Suzanne",
    "intro": "Lautrec has seen the drawings pinned up in your room.",
@@ -174,6 +209,11 @@
      "key": "val_family",
      "delta": 2,
      "label": "Evenings at home"
+    },
+    {
+     "type": "flag",
+     "flag": "chose:valadon:maurice",
+     "label": "Make your choice"
     }
    ],
    "rewards": {
@@ -197,6 +237,28 @@
      },
      "career_xp": 10,
      "counter": "val_family"
+    }
+   ],
+   "choices": [
+    {
+     "id": "name",
+     "label": "Tell people who Maurice's father is",
+     "text": "Nobody agrees with you, and three men deny it. (Valadon never said for certain; in 1891 the Spanish writer Miquel Utrillo gave the boy his name.)",
+     "rewards": {
+      "needs": {
+       "social": -4
+      }
+     }
+    },
+    {
+     "id": "silent",
+     "label": "Say nothing. He's yours",
+     "text": "Let Montmartre guess. (Valadon never said for certain; in 1891 the Spanish writer Miquel Utrillo gave the boy his name.)",
+     "rewards": {
+      "needs": {
+       "inspiration": 4
+      }
+     }
     }
    ]
   },

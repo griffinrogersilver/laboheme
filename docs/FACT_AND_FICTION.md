@@ -231,6 +231,17 @@ Some lives go on into a later era of the game once their first story is finished
 - **Satie:** he fell out with Salis at the Chat Noir and moved to the Auberge du Clou, where he met
   Debussy; lines from his friend Contamine de Latour's poem "Les Antiques" were printed with the
   first Gymnopédie in 1888.
+- **Valadon:** she posed for Renoir's *Dance at Bougival* (1883) and *The Large Bathers*
+  (finished 1887). She never said for certain who Maurice's father was; Miquel Utrillo recognised
+  him in 1891. *Interpretation:* the choice to name a father is the game's.
+- **Van Gogh:** he painted père Tanguy in front of Japanese prints in 1887, and Tanguy kept it.
+  Agostina Segatori let him show at the Tambourin and they had an affair that ended in a quarrel;
+  the café failed in 1887. Accounts differ on what became of his pictures there, so both choices
+  say so.
+- **Stein:** she lectured on "Composition as Explanation" at Cambridge and Oxford in June 1926.
+  Hemingway's *The Torrents of Spring* (1926) parodied Sherwood Anderson; Stein and Hemingway
+  drifted apart, she mocked him in 1933 and he answered in *A Moveable Feast*. *Interpretation:*
+  the choice to forgive him is the game's.
 
 ## 4. Choices that let you depart from history
 
