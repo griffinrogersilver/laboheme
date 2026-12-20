@@ -237,7 +237,17 @@
     }
    ],
    "rewards": {},
-   "outro": "In February 1888 you take the train to Arles. There, in less than two years, you paint the Sunflowers, the Yellow House, the Night Café and the Starry Night. Your health breaks down: a crisis in December 1888, then a year at the asylum of Saint-Rémy. You die at Auvers-sur-Oise in July 1890, aged 37, having sold very few paintings. Theo dies six months later. His widow, Jo van Gogh-Bonger, devotes her life to making your work known — and the world finally looks."
+   "outro": "In February 1888 you take the train to Arles. There, in less than two years, you paint the Sunflowers, the Yellow House, the Night Café and the Starry Night. Your health breaks down: a crisis in December 1888, then a year at the asylum of Saint-Rémy. You die at Auvers-sur-Oise in July 1890, aged 37, having sold very few paintings. Theo dies six months later. His widow, Jo van Gogh-Bonger, devotes her life to making your work known — and the world finally looks.",
+   "intro_if": [
+    {
+     "flag": "van_gogh:stay",
+     "text": "You kept your promise to Theo and stayed, and the flat is calmer for it. But two years of Paris have worn you out all the same: the wine, the arguments, the grey winter. You dream of Japanese light, and you will look for it in Provence."
+    },
+    {
+     "flag": "van_gogh:go",
+     "text": "You've been talking about leaving since the winter, and Theo has stopped arguing. Two years of Paris have worn you out: the wine, the arguments, the grey winter. You dream of Japanese light, and you will look for it in Provence."
+    }
+   ]
   }
  ]
 }

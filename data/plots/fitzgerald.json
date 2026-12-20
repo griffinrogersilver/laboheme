@@ -201,7 +201,17 @@
    "rewards": {
     "rep": 5
    },
-   "outro": "The novel takes nine years. “Tender Is the Night” (1934) sells poorly in the Depression. Zelda is hospitalised, your money runs out, and you write for Hollywood. You die in 1940 at 44, thinking yourself a failure. After the war “The Great Gatsby” is rediscovered, and becomes one of the most-read American novels of the century."
+   "outro": "The novel takes nine years. “Tender Is the Night” (1934) sells poorly in the Depression. Zelda is hospitalised, your money runs out, and you write for Hollywood. You die in 1940 at 44, thinking yourself a failure. After the war “The Great Gatsby” is rediscovered, and becomes one of the most-read American novels of the century.",
+   "intro_if": [
+    {
+     "flag": "fitzgerald:go",
+     "text": "After a summer of parties on the Riviera, you begin a new novel about the rich Americans you drank with there."
+    },
+    {
+     "flag": "fitzgerald:stay",
+     "text": "You stayed in Paris and worked while the others went south. Now you begin a new novel, set on the Riviera among rich Americans, from their stories rather than your own."
+    }
+   ]
   }
  ]
 }

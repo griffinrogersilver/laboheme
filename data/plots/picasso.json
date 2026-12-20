@@ -176,6 +176,16 @@
      "career_xp": 12,
      "counter": "pic_family"
     }
+   ],
+   "intro_if": [
+    {
+     "flag": "picasso:lend",
+     "text": "You lent the Surrealists your pictures and spent your nights with them. Olga wants the life of a society wife; you want to paint until three in the morning. Paulo is four."
+    },
+    {
+     "flag": "picasso:apart",
+     "text": "You kept apart from the Surrealists, but not from the studio. Olga wants the life of a society wife; you want to paint until three in the morning. Paulo is four."
+    }
    ]
   },
   {

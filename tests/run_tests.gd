@@ -129,6 +129,7 @@ func _ready() -> void:
 	test_lasting_choices()
 	test_lasting_choices_2()
 	test_lasting_choices_3()
+	test_lasting_choices_4()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2766,3 +2767,15 @@ func test_lasting_choices_3() -> void:
 	check(Plots.text(step, "intro").begins_with("Three slow dances"), "no choice yet: the plain opening")
 	Game.set_flag("satie:gymno")
 	check(Plots.text(step, "intro").contains("gymnopédiste"), "call yourself a gymnopédiste, then write some")
+
+
+## Day 155: more openings that follow earlier choices (Van Gogh, Hemingway, Fitzgerald, Dalí, Picasso).
+func test_lasting_choices_4() -> void:
+	Game.new_game("van_gogh", {})
+	Game.ui_lock = 0
+	var step: Dictionary = {}
+	for st in Data.plots["van_gogh"]["steps"]:
+		if st["id"] == "south":
+			step = st
+	Game.set_flag("van_gogh:stay")
+	check(Plots.text(step, "intro").begins_with("You kept your promise to Theo"), "staying with Theo changes how Paris ends")
