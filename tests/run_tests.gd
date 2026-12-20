@@ -114,6 +114,7 @@ func _ready() -> void:
 	test_colette()
 	test_iron_tower()
 	test_after_the_fire()
+	test_guest_objectives()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2386,3 +2387,17 @@ func test_after_the_fire() -> void:
 			Game.do_action(a)
 	Game.ui_lock = 0
 	check(found and Plots.current_step("after_the_fire").get("id", "") == "bread", "the ruins from the bridge, then bread from Les Halles")
+
+
+## Day 135: unstarted guest stories show in the corner only in their own era.
+func test_guest_objectives() -> void:
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	var lines: Array = Plots.objective_lines()
+	var joined := " ".join(PackedStringArray(lines))
+	check(lines[0].begins_with(Data.plots["monet"]["title"]), "your own story comes first")
+	check(not joined.contains("Contact Sheets") and not joined.contains("Left Bank"), "no 1947 or 1925 guest stories in 1874")
+	Game.era_id = "1947"
+	joined = " ".join(PackedStringArray(Plots.objective_lines()))
+	check(joined.contains("Contact Sheets"), "in 1947, Contact Sheets shows")
+	Game.era_id = "1874"

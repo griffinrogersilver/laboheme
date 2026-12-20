@@ -291,6 +291,15 @@ static func dialogue_override(npc_id: String) -> String:
 	return ""
 
 
+## Day 135: a guest story set in one era ("era" on the plot) stays off the HUD until you're in
+## that era or have started it, so the corner shows what you can do now. The journal lists all.
+static func _shows_now(pid: String) -> bool:
+	var era: String = Data.plots[pid].get("era", "")
+	if era == "" or era == Game.era_id:
+		return true
+	return int(Game.plot_state.get(pid, {}).get("step", 0)) > 0
+
+
 static func objective_lines() -> Array:
 	# Your own story first, then the game's own plot, then guest stories.
 	var ordered := []
@@ -306,6 +315,8 @@ static func objective_lines() -> Array:
 	for pid in ordered:
 		var step := current_step(pid)
 		if step.is_empty():
+			continue
+		if not _shows_now(pid):
 			continue
 		var obj := text(step, "objective")
 		out.append("%s: %s" % [Data.plots[pid]["title"], obj if obj != "" else step.get("title", "")])
