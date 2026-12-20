@@ -211,6 +211,14 @@ Some lives go on into a later era of the game once their first story is finished
   friend; Georges Simenon, then writing pulp novels under many names, was her secretary and
   briefly her lover, and later said he left so as not to become "Mr Josephine Baker"; Maigret
   first appeared in 1931. *Interpretation:* the timing of the choice is compressed.
+- **Rimbaud:** after Banville's spare room, he lived early in 1872 in an attic on rue
+  Campagne-Première; in March Verlaine sent him home to Charleville to placate Mathilde, they
+  wrote to each other, and in May 1872 Rimbaud wrote short songlike poems ("Larme", "La Rivière de
+  Cassis", "Comédie de la soif") before returning to Paris. *Interpretation:* the choice between
+  letters and poems is the game's; he did both.
+- **Monet:** he painted from a studio boat at Argenteuil; Manet painted him at work in it in the
+  summer of 1874, with Camille under the awning. Through the 1870s Monet wrote repeatedly to Manet
+  for money, and Manet helped. *Interpretation:* the effect on the debt is a game rule.
 
 ## 4. Choices that let you depart from history
 

@@ -133,6 +133,7 @@ func _ready() -> void:
 	test_chapter_choices()
 	test_deeper_1()
 	test_deeper_2()
+	test_deeper_3()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2832,3 +2833,19 @@ func test_deeper_2() -> void:
 		if t.get("kind", "") == "debt":
 			rate = float(t["interest"])
 	check(is_equal_approx(rate, 0.02), "keeping your own money slows the rent debt")
+
+
+## Day 161: deeper first stories (Rimbaud, Monet).
+func test_deeper_3() -> void:
+	var ids: Array = Data.plots["rimbaud"]["steps"].map(func(st): return st["id"])
+	check(ids.find("charleville") == ids.find("leave") - 1, "Charleville comes just before leaving Paris")
+	var LT = load("res://scripts/systems/life_threads.gd")
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	Game.set_flag("monet:manet")
+	var rate := -1.0
+	for t in LT.threads():
+		if t.get("kind", "") == "debt":
+			rate = float(t["interest"])
+	check(is_equal_approx(rate, 0.02), "Manet's loan slows the Argenteuil debts")
+	check(Data.plots["monet"]["steps"].any(func(st): return st["id"] == "boat"), "Monet paints from his studio boat")
