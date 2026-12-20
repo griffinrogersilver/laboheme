@@ -8,14 +8,15 @@ the Moulin de la Galette.
 
 **Paris quarters.** Take the Métro to **Montparnasse** (1925, 1929, 1947, 1971): the Dôme, the
 Rotonde, the Select, La Coupole, the Jockey and the Closerie des Lilas. Walk up to **Les
-Halles** in every era, from Baltard's market to its demolition in 1971. Or cross the river to
+Halles** in every era, from Baltard's market to its demolition in 1971. Cross the river to
 the **Latin Quarter**: the Contrescarpe, the dance hall under Hemingway's first flat, rue
-Mouffetard and the Panthéon.
+Mouffetard and the Panthéon. Or walk to the **Marais**: the place des Vosges, Victor Hugo's
+house and rue des Rosiers.
 
 **Streets that change with the era.** Wallace fountains, kiosks with that year's papers,
 Guimard's Métro, fiacres and 2CVs, and posters from the 1872 loan to May '68. A torn 1916
 war-loan poster shows in 1925. The Eiffel Tower rises in 1887 and spells CITROËN in lights at
-night in the 1920s. Stand beside anything to read what it is.
+night in the 1920s. Stand beside anything to read what it is; read enough and you earn the *Flâneur* memoirs.
 
 **Six new lives.** Paul Cézanne (1872); Toulouse-Lautrec, Suzanne Valadon and Erik Satie
 (1887); Colette and Josephine Baker (1925).
@@ -28,4 +29,4 @@ night in the 1920s. Stand beside anything to read what it is.
 play), separates what is historical fact, what is interpretation where the sources disagree,
 and what the game invents, with a glossary of the period's terms.
 
-4521 automated tests pass. Sources for every historical detail are in docs/HISTORY.md.
+4628 automated tests pass. Sources for every historical detail are in docs/HISTORY.md.
