@@ -179,7 +179,7 @@ func _ready() -> void:
 		Events.time_changed.emit()
 		main.player.position = Vector2(shot[1] * 16) + Vector2(8, 10)
 		main.player.camera.reset_smoothing()
-		main.world.queue_redraw()   # the era changed under the same scene
+		main.world._on_era_changed(shot[0])   # the era changed under the same scene
 		await _shot(shot[2])
 	Game.era_id = "1929"
 	Game.minute = 21 * 60
@@ -195,7 +195,7 @@ func _ready() -> void:
 		Game.minute = shot[1]
 		Events.scene_changed.emit("les_halles", "halles_stop")
 		Events.time_changed.emit()
-		main.world.queue_redraw()
+		main.world._on_era_changed(shot[0])
 		main.player.position = Vector2(Vector2i(22, 12) * 16) + Vector2(8, 10)
 		main.player.camera.reset_smoothing()
 		await _shot(shot[2])
