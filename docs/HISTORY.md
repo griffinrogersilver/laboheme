@@ -301,6 +301,16 @@ paintings in 1877; his father found out about his family in 1878; Vollard's show
 His death in October 1906 after a storm caught him painting is common knowledge.
 Left out where sources disagree: the year he married Hortense (1882 or 1886).
 
+## Colette (day 133)
+
+Looked up 19 December 2026: *L'Enfant et les sortilèges* premiered at Monte Carlo on 21 March
+1925, libretto by Colette, music by Ravel; she met Maurice Goudeket, a pearl dealer, in 1925 and
+married him on 3 April 1935; he was arrested by the Gestapo in Paris (1941) (Wikipedia;
+Encyclopaedia Universalis; Encyclopedia.com; Orlando, Cambridge). *La Fin de Chéri* (1926), *Sido*
+(1929), the Académie Goncourt (1945), her death at the Palais-Royal on 3 August 1954 and the
+state funeral are standard facts. Her divorce from Jouvenel is dated 1924 or April 1925, so the
+game doesn't date it. Her affair with her stepson is left out.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:

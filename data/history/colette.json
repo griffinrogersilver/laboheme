@@ -1,0 +1,65 @@
+{
+ "id": "colette",
+ "cards": [
+  {
+   "id": "co_1926",
+   "date": "1926",
+   "year": 1926,
+   "title": "La Fin de Chéri",
+   "text": "The sequel to Chéri appears. You buy a little house at Saint-Tropez and spend your summers there with Maurice.",
+   "after": {
+    "plot_done": "colette"
+   }
+  },
+  {
+   "id": "co_1929",
+   "date": "1929",
+   "year": 1929,
+   "title": "Sido",
+   "text": "You write about your mother, Sido, and the garden at Saint-Sauveur where you grew up.",
+   "after": {
+    "plot_done": "colette"
+   }
+  },
+  {
+   "id": "co_1935",
+   "date": "3 April 1935",
+   "year": 1935,
+   "title": "Married",
+   "text": "You marry Maurice Goudeket. You'll stay together for the rest of your life.",
+   "after": {
+    "plot_done": "colette"
+   }
+  },
+  {
+   "id": "co_1941",
+   "date": "December 1941",
+   "year": 1941,
+   "title": "The Gestapo",
+   "text": "Maurice, who is Jewish, is arrested by the Gestapo. You spend weeks pulling every string you have until he is released.",
+   "after": {
+    "plot_done": "colette"
+   }
+  },
+  {
+   "id": "co_1945",
+   "date": "1945",
+   "year": 1945,
+   "title": "The Académie Goncourt",
+   "text": "You are elected to the Académie Goncourt, and later become its president. Gigi has made you famous all over again.",
+   "after": {
+    "plot_done": "colette"
+   }
+  },
+  {
+   "id": "co_1954",
+   "date": "3 August 1954",
+   "year": 1954,
+   "title": "Palais-Royal",
+   "text": "You die in your flat overlooking the gardens of the Palais-Royal, aged 81. The Church refuses you a religious funeral; the Republic gives you a state one, the first for a woman in France.",
+   "after": {
+    "plot_done": "colette"
+   }
+  }
+ ]
+}

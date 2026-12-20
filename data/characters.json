@@ -319,6 +319,32 @@
   }
  },
  {
+  "id": "colette",
+  "name": "Colette",
+  "career": "writer",
+  "era": "1925",
+  "rank": 3,
+  "money": 40,
+  "reputation": 12,
+  "home_level": 2,
+  "skills": {
+   "prose": 4,
+   "charm": 3,
+   "music": 1
+  },
+  "look": {
+   "skin": "#ecc8a8",
+   "hair": "#6a3a20",
+   "coat": "#7a4a5a"
+  },
+  "blurb": "Fifty-two, famous for Claudine and Chéri, once a music-hall mime, now a writer every Paris paper wants. Your second marriage is over, and your opera with Ravel is about to open in Monte Carlo.",
+  "coda": "The real Colette wrote La Fin de Chéri, Sido and Gigi, presided over the Académie Goncourt, and in 1954 became the first woman given a state funeral in France.",
+  "home": {
+   "name": "A flat in Paris",
+   "note": "Cats, a typewriter, a jar of blue writing paper and a view of the trees."
+  }
+ },
+ {
   "id": "baker",
   "name": "Josephine Baker",
   "career": "bard",

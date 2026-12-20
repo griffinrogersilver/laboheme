@@ -54,6 +54,7 @@ All the historical lives are real people. Only the custom bohemian is invented.
 | Gertrude Stein | 1925 | Real person |
 | Ernest Hemingway | 1925 | Real person |
 | F. Scott Fitzgerald | 1925 | Real person |
+| Colette | 1925 | Real person |
 | Josephine Baker | 1925 | Real person |
 | Pablo Picasso | 1925 | Real person |
 | Salvador Dalí | 1929 | Real person |
@@ -97,6 +98,10 @@ game rearranges, compresses or fills in.
   her *Autobiography of Alice B. Toklas* looks ahead to a book written in 1932. The "lost
   generation" remark is fact as Hemingway reported it; whether Stein took it from a garage
   owner, as the story goes, rests on her word and his.
+- **Colette (1925).** The Monte Carlo premiere of *L'Enfant et les sortilèges* (21 March 1925),
+  meeting Maurice Goudeket in 1925 and *La Fin de Chéri* (1926) are fact. *Interpretation:* her
+  divorce from Henry de Jouvenel is dated 1924 by some sources and April 1925 by others, so the
+  game only says the marriage is over. Where and how she met Goudeket is simplified.
 - **Josephine Baker (1925).** Her arrival at Cherbourg, opening night of *La Revue nègre* on
   2 October 1925, the Folies Bergère and Chez Joséphine are fact. *Interpretation:* the year of
   the famous banana skirt (1926 or 1927), which the game doesn't give.
@@ -250,6 +255,7 @@ and memoirs, but they are not quotations unless the game says so.
 | Charles-François Daubigny | Landscape painter | 1872, 1874 |
 | Claude Monet | Painter of light | 1874 |
 | Claude Monet | Painter, eighty-five | 1925 |
+| Colette | Writer | 1925 |
 | Dr Paul Gachet | Doctor and amateur etcher | 1872, 1874 |
 | Ernest Hemingway | Young American writer | 1925 |
 | F. Scott Fitzgerald | Novelist | 1925 |
@@ -268,6 +274,7 @@ and memoirs, but they are not quotations unless the game says so.
 | Luis Buñuel | Film-maker | 1929 |
 | Man Ray | American photographer and painter | 1929 |
 | Mathilde Mauté | Verlaine's young wife | 1872 |
+| Maurice Goudeket | Pearl dealer and reader | 1925 |
 | Nadar | Photographer, balloonist, host of the exhibition | 1874 |
 | Nina de Villard | Pianist and salon hostess | 1872 |
 | Pablo Picasso | Painter | 1925 |
