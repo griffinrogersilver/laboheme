@@ -144,6 +144,20 @@
   },
   "lines_if": [
    {
+    "flag": "rimbaud:letters",
+    "lines": [
+     "I kept every letter. Every single one.",
+     "Mathilde found one. I told her it was about poetry."
+    ]
+   },
+   {
+    "flag": "rimbaud:poems",
+    "lines": [
+     "You stopped writing to me and wrote songs instead. They're beautiful. I hate them.",
+     "Read me 'Larme' again."
+    ]
+   },
+   {
     "flag": "rimbaud:go",
     "lines": [
      "Brussels, London, anywhere. I'll write to Mathilde from the road.",
@@ -509,6 +523,20 @@
    "exit": "west"
   },
   "lines_if": [
+   {
+    "flag": "monet:manet",
+    "lines": [
+     "Manet's money came. Pay the baker first.",
+     "He's kind, your Manet. Kinder than his paintings."
+    ]
+   },
+   {
+    "flag": "monet:credit",
+    "lines": [
+     "The butcher won't give us credit again, Claude.",
+     "I've written down every sou we owe. The list is long."
+    ]
+   },
    {
     "flag": "monet:sell_cheap",
     "lines": [

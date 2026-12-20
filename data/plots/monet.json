@@ -118,6 +118,46 @@
    "outro": "Within a few years the painters call themselves Impressionists without irony."
   },
   {
+   "id": "boat",
+   "title": "The studio boat",
+   "intro": "At Argenteuil you've had a little boat fitted with a cabin, so you can paint from the middle of the river.",
+   "objective": "Paint from your studio boat.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:mo_boat",
+     "delta": 1,
+     "label": "Paint from the boat"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 10
+    }
+   },
+   "outro": "In the summer Manet comes to visit and paints you at work in the boat, with Camille sitting under the awning.",
+   "actions": [
+    {
+     "id": "mo_boat",
+     "label": "Paint from your studio boat on the Seine",
+     "location": "riverbank",
+     "minutes": 180,
+     "once": true,
+     "needs": {
+      "energy": -8,
+      "inspiration": -6
+     },
+     "story": {
+      "title": "Le bateau-atelier",
+      "body": "Water on every side, the light coming up off the river into your eyes. The boat rocks, and you paint the rocking."
+     },
+     "xp": {
+      "painting": 10
+     }
+    }
+   ]
+  },
+  {
    "id": "offer",
    "title": "Durand-Ruel's offer",
    "intro": "The recession has hit the dealers. Durand-Ruel can't buy as before, but a lesser dealer offers to take a dozen canvases at once — at a humiliating price. Camille hasn't eaten meat in a week.",
@@ -174,12 +214,35 @@
      "type": "skill",
      "skill": "painting",
      "level": 6
+    },
+    {
+     "type": "flag",
+     "flag": "chose:monet:debts",
+     "label": "Make your choice"
     }
    ],
    "rewards": {
     "rep": 5
    },
-   "outro": "The group shows together eight times until 1886, and “Impressionist” becomes a badge of honour. The poverty lasts for years; Camille dies in 1879. Success finally comes in the 1880s and 1890s. You settle at Giverny, dig a water-lily pond and paint it for the last thirty years of your life. The great Water Lilies panels you give to France are installed in the Orangerie in 1927, the year after your death."
+   "outro": "The group shows together eight times until 1886, and “Impressionist” becomes a badge of honour. The poverty lasts for years; Camille dies in 1879. Success finally comes in the 1880s and 1890s. You settle at Giverny, dig a water-lily pond and paint it for the last thirty years of your life. The great Water Lilies panels you give to France are installed in the Orangerie in 1927, the year after your death.",
+   "choices": [
+    {
+     "id": "manet",
+     "label": "Write to Manet and ask for a loan",
+     "text": "He sends money, as he will again and again. (Monet wrote many such letters to Manet, who helped him.)",
+     "rewards": {
+      "money": 30
+     }
+    },
+    {
+     "id": "credit",
+     "label": "Ask the shopkeepers for more credit",
+     "text": "They give it, grudgingly, and the bills grow. (Monet's debts in Argenteuil grew through the 1870s.)",
+     "rewards": {
+      "money": 15
+     }
+    }
+   ]
   }
  ]
 }
