@@ -1,0 +1,234 @@
+{
+ "id": "giverny",
+ "name": "Giverny",
+ "note": "Monet's house and gardens, 1883–1926; the water garden was dug from 1893. Capitals are places (slots).",
+ "map": [
+  "ggggggrrrrrrrrrrrrrrrrggrrrrrgggrrrrrrrggggggggg",
+  "ggggggrrrrrrrrrrrrrrrrggrrrrrgggrrrrrrrggggggggg",
+  "gggggg################gg#####ggg#######ggggggggg",
+  "gggggg################gg#####ggg#######ggggggggg",
+  "gggggg#######H########gg##A##ggg###O###ggggggggg",
+  "gg............................gggggggggggggggggg",
+  "gg.vvvvvv.vvvvv.vvvvvv.vvvvvv.ggggggggggrrrrrrgg",
+  "gg.vvvvvv.vvvvvCvvvvvv.vvvvvv.ggggggggggrrrrrrgg",
+  "gg.vvvvvv.vvvvv.vvvvvv.vvvvvv.gggggggggg######gg",
+  "gg.vvvvvv.vvvvv.vvvvvv.vvvvvv.gggggggggg######gg",
+  "gg............................gggggggggg###T##gg",
+  "................................................",
+  "================================================",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggg........P.............................gggggg",
+  "gggg.gLLLLLLLLLLLLLLLLjjLLLLLLLLLLLLLLLLg.gggggg",
+  "gggg.gLLLLLLLLLLLLLLLLjjLLLLLLLLLLLLLLLLg.gggggg",
+  "gggg.gLLLLLLLLLLLLLLLLJjLLLLLLLLLLLLLLLLg.ggtggg",
+  "ggtg.gLLLLLLLLLLLLLLLLjjLLLLLLLLLLLLLLLLg.gggggg",
+  "gggg.gLLLLLLLLLLLLLLLLjjLLLLLLLLLLLLLLLLg.gggggg",
+  "gggg.gLLLLLLLLLLLLLLLLjjLLLLLLLLLLLLLLLLg.gggggg",
+  "gggg......................................gggggg",
+  "ggggggggggtgggggggggggggggggggggggtggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg"
+ ],
+ "legend": {
+  ".": {
+   "tile": "path"
+  },
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  "v": {
+   "tile": "flowers"
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "=": {
+   "tile": "rails"
+  },
+  "L": {
+   "tile": "lilies",
+   "vary": "water3",
+   "solid": true
+  },
+  "j": {
+   "tile": "floor"
+  },
+  "t": {
+   "tile": "grass",
+   "vary": "checker2",
+   "solid": true
+  }
+ },
+ "slots": {
+  "H": "giverny_house",
+  "A": "monet_atelier",
+  "O": "hotel_baudy",
+  "T": "country_station",
+  "C": "clos_normand",
+  "P": "lily_pond",
+  "J": "japanese_bridge"
+ },
+ "slot_tiles": {
+  "C": {
+   "tile": "path"
+  },
+  "P": {
+   "tile": "path"
+  },
+  "J": {
+   "tile": "floor"
+  }
+ },
+ "solid_slots": [
+  "H",
+  "A",
+  "O",
+  "T"
+ ],
+ "buildings": [
+  {
+   "x": 6,
+   "y": 0,
+   "w": 16,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "door": 7,
+   "wall": "#d99a8e",
+   "shutter": "#3f7a4a",
+   "seed": 21
+  },
+  {
+   "x": 24,
+   "y": 0,
+   "w": 5,
+   "h": 5,
+   "style": "atelier",
+   "shop": "",
+   "door": 2,
+   "seed": 22
+  },
+  {
+   "x": 32,
+   "y": 0,
+   "w": 7,
+   "h": 5,
+   "style": "plaster",
+   "shop": "hotel",
+   "door": 3,
+   "seed": 23
+  },
+  {
+   "x": 40,
+   "y": 6,
+   "w": 6,
+   "h": 5,
+   "style": "plaster",
+   "shop": "gare",
+   "door": 3,
+   "seed": 24
+  }
+ ],
+ "props": [
+  {
+   "kind": "rose_arch",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "kind": "rose_arch",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "kind": "japanese_bridge",
+   "x": 22,
+   "y": 14
+  },
+  {
+   "kind": "willow",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "kind": "willow",
+   "x": 43,
+   "y": 15
+  },
+  {
+   "kind": "willow",
+   "x": 9,
+   "y": 20
+  },
+  {
+   "kind": "willow",
+   "x": 33,
+   "y": 20
+  }
+ ],
+ "garlands": [],
+ "exits": {
+  "west": [
+   0,
+   11
+  ],
+  "east": [
+   47,
+   11
+  ],
+  "south": [
+   24,
+   23
+  ]
+ },
+ "residents": [
+  {
+   "npc": "monet_old",
+   "at": "lily_pond",
+   "eras": [
+    "1925"
+   ],
+   "home": "giverny_house"
+  },
+  {
+   "npc": "blanche",
+   "at": "clos_normand",
+   "eras": [
+    "1925",
+    "1929"
+   ],
+   "home": "giverny_house"
+  },
+  {
+   "npc": "clemenceau",
+   "at": "japanese_bridge",
+   "eras": [
+    "1925"
+   ]
+  },
+  {
+   "npc": "gaspard",
+   "at": "clos_normand",
+   "eras": [
+    "1925",
+    "1929"
+   ]
+  }
+ ],
+ "reach": {
+  "label": "Train to Vernon, then the little line to Giverny (Gare Saint-Lazare)",
+  "eras": [
+   "1925",
+   "1929"
+  ],
+  "fare": 2.0,
+  "minutes": 150,
+  "hint": "Monet's house and gardens, an hour and a half down the Seine: the flower garden, the water lilies, the Japanese bridge."
+ }
+}

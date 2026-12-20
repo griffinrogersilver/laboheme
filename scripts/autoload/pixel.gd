@@ -168,6 +168,24 @@ func tile(kind: String, pal: Dictionary, variant: int = 0) -> ImageTexture:
 				var py := rng.randi_range(1, 14)
 				img.set_pixel(px, py, Color(0.86, 0.16, 0.12))
 				img.set_pixel(px, py - 1, Color(0.7, 0.1, 0.08))
+		"lilies":   # v3.2: Monet's water-lily pond
+			_water(img, Color(pal.get("water", "#3a5a80")).lerp(Color(0.25, 0.45, 0.35), 0.45), rng, variant)
+			for i in 2 + variant:
+				var cx := rng.randi_range(3, 12)
+				var cy := rng.randi_range(3, 12)
+				for dy in range(-2, 3):
+					for dx in range(-2, 3):
+						if dx * dx + dy * dy <= 5 and not (dx == 1 and dy == -1):
+							img.set_pixel(cx + dx, cy + dy, Color(0.3, 0.55, 0.3))
+				img.set_pixel(cx, cy, Color(0.95, 0.75, 0.85) if i % 2 == 0 else Color(0.98, 0.95, 0.9))
+		"rails":   # v3.2: a country railway line across a lane
+			_speckle(img, Color(0.5, 0.44, 0.36), rng, 0.1)
+			for x in TILE:
+				img.set_pixel(x, 4, Color(0.3, 0.3, 0.32))
+				img.set_pixel(x, 11, Color(0.3, 0.3, 0.32))
+				if x % 4 == 0:
+					for y in range(3, 13):
+						img.set_pixel(x, y, Color(0.4, 0.3, 0.2))
 		"flowers":   # v3.2: a cottage flowerbed
 			_speckle(img, Color(pal.get("grass", "#4f7a3a")), rng, 0.12)
 			for i in 9:

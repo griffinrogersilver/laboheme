@@ -23,6 +23,9 @@ const SIZES := {   # kind -> size in tiles
 	"boat_studio": Vector2i(3, 2),
 	"sailboat": Vector2i(2, 2),
 	"rail_bridge": Vector2i(3, 6),
+	"japanese_bridge": Vector2i(2, 7),
+	"willow": Vector2i(3, 3),
+	"rose_arch": Vector2i(1, 2),
 }
 const IRON := Color(0.11, 0.11, 0.13)
 const STONE := Color(0.78, 0.74, 0.64)
@@ -58,6 +61,9 @@ static func texture(kind: String, pal: Dictionary, variant: int = 0) -> ImageTex
 		"boat_studio": _boat_studio(img)
 		"sailboat": _sailboat(img, variant)
 		"rail_bridge": _rail_bridge(img)
+		"japanese_bridge": _japanese_bridge(img)
+		"willow": _willow(img, Color(pal.get("tree", "#2f5a2a")), rng)
+		"rose_arch": _rose_arch(img, rng)
 		"easel": _easel(img, Color(pal.get("water", "#3a5a80")), rng)
 		_: img.fill(Color(1, 0, 1))
 	var tex := ImageTexture.create_from_image(img)
@@ -327,3 +333,46 @@ static func _rail_bridge(img: Image) -> void:
 	for y in range(30, 96, 32):                               # stone piers
 		_rect(img, 2, y, 44, 8, Color(0.7, 0.66, 0.58))
 		_rect(img, 2, y + 7, 44, 1, Color(0.5, 0.46, 0.4))
+
+
+## v3.2: Monet's green Japanese footbridge over the lily pond, hung with wisteria.
+static func _japanese_bridge(img: Image) -> void:
+	var green := Color(0.25, 0.55, 0.4)
+	var h := img.get_height()
+	_rect(img, 4, 0, 24, h, Color(0.55, 0.42, 0.28))          # deck
+	for y in range(0, h, 4):
+		_rect(img, 4, y, 24, 1, Color(0.45, 0.33, 0.2))
+	_rect(img, 2, 0, 3, h, green)                              # rails
+	_rect(img, 27, 0, 3, h, green)
+	for y in range(6, h, 14):                                  # wisteria
+		for i in 10:
+			var x := 1 + (i * 7) % 30
+			img.set_pixel(x, y + (i % 5), Color(0.68, 0.55, 0.85))
+			img.set_pixel(x, y + (i % 5) + 1, Color(0.58, 0.45, 0.78))
+
+
+## v3.2: a weeping willow trailing into the pond.
+static func _willow(img: Image, leaf: Color, rng: RandomNumberGenerator) -> void:
+	_rect(img, 22, 30, 4, 18, Color(0.38, 0.3, 0.2))
+	var c := Vector2(24, 18)
+	for y in 44:
+		for x in 48:
+			var d := Vector2(x, y).distance_to(c)
+			if d < 20.0 and (y > 6 or d < 14.0) and rng.randf() < 0.85:
+				var col := leaf.lightened(0.15) if (x + y * 3) % 5 == 0 else leaf
+				if y > 30 and x % 3 != 0:
+					continue                                       # trailing strands
+				img.set_pixel(x, y, col)
+
+
+## v3.2: an iron arch of climbing roses over the garden's central alley.
+static func _rose_arch(img: Image, rng: RandomNumberGenerator) -> void:
+	var iron := Color(0.25, 0.4, 0.3)
+	_rect(img, 2, 4, 1, 28, iron)
+	_rect(img, 13, 4, 1, 28, iron)
+	for x in range(2, 14):
+		img.set_pixel(x, 4 + absi(x - 8) / 3, iron)
+	for i in 24:
+		var x := rng.randi_range(0, 15)
+		var y := rng.randi_range(0, 20)
+		img.set_pixel(x, y, Color(0.9, 0.35, 0.45) if i % 3 else Color(0.3, 0.55, 0.3))
