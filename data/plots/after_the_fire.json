@@ -1,0 +1,191 @@
+{
+ "id": "after_the_fire",
+ "title": "After the Fire",
+ "character": "any",
+ "exclude_characters": [],
+ "ending_title": "Amnesty",
+ "summary": "Guest story, 1872: a year after the Commune, a bookseller on the quays is waiting for news of her brother. Keep her company.",
+ "steps": [
+  {
+   "id": "stall",
+   "title": "A bookstall on the quay",
+   "intro": "The bouquinistes are back on the quays, their green boxes full of books from libraries that burned or were sold off cheap.",
+   "objective": "In 1872 Paris, find the young bookseller on the quay and talk to her.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:jeanne_fabre",
+     "delta": 1,
+     "label": "Talk to the bookseller"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 8
+    }
+   },
+   "outro": "Her name is Jeanne Fabre. Her brother Gabriel fought for the Commune last spring. He's in a prison fort now, waiting to hear his sentence.",
+   "dialogue": {
+    "jeanne_fabre": "Buy something or don't, I don't mind. I just like having someone to talk to who doesn't ask which side we were on."
+   }
+  },
+  {
+   "id": "ruins",
+   "title": "The ruins",
+   "intro": "\"Walk with me,\" says Jeanne. \"I want to see if it's still there.\"",
+   "objective": "Look at the burnt city from the bridge with Jeanne.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:af_ruins",
+     "delta": 1,
+     "label": "The ruins"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "She doesn't cry. She counts the windows of the Tuileries, as if checking that they're all still empty.",
+   "actions": [
+    {
+     "id": "af_ruins",
+     "label": "Look at the ruins from the bridge with Jeanne",
+     "location": "bridge",
+     "minutes": 60,
+     "once": true,
+     "requires": {
+      "eras": [
+       "1872"
+      ]
+     },
+     "needs": {
+      "inspiration": 8,
+      "social": 4
+     },
+     "story": {
+      "title": "May 1871, a year on",
+      "body": "The Tuileries palace is a blackened shell, open to the sky. The Hôtel de Ville, burned on 24 May, is a ruin waiting to be rebuilt. Tourists come to look at them now, with guidebooks."
+     }
+    }
+   ]
+  },
+  {
+   "id": "bread",
+   "title": "Bread",
+   "intro": "Jeanne's mother still feeds four on what one stall earns.",
+   "objective": "Buy cheap food at the end of the market at Les Halles.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:halles_buy",
+     "delta": 1,
+     "label": "Food from Les Halles"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 6
+    }
+   },
+   "outro": "The porters let Jeanne take the bruised fruit for nothing. Nobody asks about her brother."
+  },
+  {
+   "id": "letter",
+   "title": "A letter",
+   "intro": "In March the Assembly voted to send the worst-sentenced Communards to New Caledonia, on the other side of the world. In May the first ship, the Danaé, sailed.",
+   "objective": "Help Jeanne write a letter to Gabriel.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:af_letter",
+     "delta": 1,
+     "label": "Write to Gabriel"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "prose": 8
+    }
+   },
+   "outro": "You don't know if it will reach him, or where he'll be when it does. Jeanne seals it anyway.",
+   "actions": [
+    {
+     "id": "af_letter",
+     "label": "Help Jeanne write to her brother",
+     "location": "home",
+     "minutes": 60,
+     "once": true,
+     "requires": {
+      "eras": [
+       "1872"
+      ]
+     },
+     "needs": {
+      "inspiration": -4,
+      "social": 8
+     },
+     "story": {
+      "title": "To Gabriel",
+      "body": "She tells him the chestnuts are out along the quays, that their mother is well, that the stall is doing all right. Most of it isn't true. All of it is meant."
+     },
+     "xp": {
+      "prose": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "country",
+   "title": "Out of the city",
+   "intro": "\"I need to see a field,\" says Jeanne. \"Any field.\"",
+   "objective": "Take Jeanne on the train to Argenteuil.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:argenteuil",
+     "delta": 1,
+     "label": "A day at Argenteuil"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 12
+    }
+   },
+   "outro": "Both bridges are being rebuilt after the war. Jeanne watches the workmen all afternoon and says it helps."
+  },
+  {
+   "id": "stall_again",
+   "title": "Something for the stall",
+   "intro": "Jeanne says she'll sell your work at her stall, between the old sermons and the travel guides.",
+   "objective": "Make something of your own, then bring it to Jeanne.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "create_any",
+     "delta": 1,
+     "label": "Create a work"
+    },
+    {
+     "type": "counter",
+     "key": "talk:jeanne_fabre",
+     "delta": 1,
+     "label": "Bring it to Jeanne"
+    }
+   ],
+   "rewards": {
+    "rep": 2,
+    "needs": {
+     "social": 12
+    }
+   },
+   "outro": "Years later, in 1880, the Communards are amnestied and the deported can come home. Jeanne is waiting at the station.",
+   "dialogue": {
+    "jeanne_fabre": "I'll put it right at the front. Someone should get something new on this quay."
+   }
+  }
+ ],
+ "era": "1872"
+}

@@ -113,6 +113,8 @@ func _ready() -> void:
 	test_cezanne()
 	test_colette()
 	test_iron_tower()
+	test_after_the_fire()
+	test_guest_objectives()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -2369,3 +2371,33 @@ func test_iron_tower() -> void:
 			Game.do_action(a)
 	Game.ui_lock = 0
 	check(found and Plots.current_step("iron_tower").get("id", "") == "galette", "the protest, then Sunday at the Moulin de la Galette")
+
+
+## Day 135: the 1872 guest story After the Fire.
+func test_after_the_fire() -> void:
+	Game.new_game("verlaine", {})
+	Game.ui_lock = 0
+	check(Plots.current_step("after_the_fire").get("id", "") == "stall", "anyone can start After the Fire")
+	Game.talk_to("jeanne_fabre")
+	Game.ui_lock = 0
+	var found := false
+	for a in Careers.actions_at("bridge"):
+		if a["id"] == "af_ruins":
+			found = true
+			Game.do_action(a)
+	Game.ui_lock = 0
+	check(found and Plots.current_step("after_the_fire").get("id", "") == "bread", "the ruins from the bridge, then bread from Les Halles")
+
+
+## Day 135: unstarted guest stories show in the corner only in their own era.
+func test_guest_objectives() -> void:
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	var lines: Array = Plots.objective_lines()
+	var joined := " ".join(PackedStringArray(lines))
+	check(lines[0].begins_with(Data.plots["monet"]["title"]), "your own story comes first")
+	check(not joined.contains("Contact Sheets") and not joined.contains("Left Bank"), "no 1947 or 1925 guest stories in 1874")
+	Game.era_id = "1947"
+	joined = " ".join(PackedStringArray(Plots.objective_lines()))
+	check(joined.contains("Contact Sheets"), "in 1947, Contact Sheets shows")
+	Game.era_id = "1874"
