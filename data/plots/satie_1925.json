@@ -1,0 +1,188 @@
+{
+ "id": "satie_1925",
+ "title": "Relâche",
+ "character": "satie",
+ "after": "satie",
+ "era": "1925",
+ "ending_title": "The room at Arcueil",
+ "summary": "Later chapter, 1925: the pianist of the Chat Noir is fifty-eight, the master of a school of young composers, and very ill.",
+ "steps": [
+  {
+   "id": "arrive",
+   "title": "Thirty-eight years on",
+   "intro": "Since 1898 you've lived alone in one room in Arcueil, outside Paris, and walked into town every day. Nobody has ever been inside the room.",
+   "objective": "Travel to 1925 through the clock at the Café des Heures Perdues.",
+   "conditions": [
+    {
+     "type": "total",
+     "key": "plot_done:satie",
+     "value": 1,
+     "label": "Finish your first story"
+    },
+    {
+     "type": "era",
+     "era": "1925",
+     "label": "Be in 1925"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "Bowler hat, umbrella, wing collar. The young composers recognise you from across the boulevard."
+  },
+  {
+   "id": "relache",
+   "title": "Relâche",
+   "intro": "Last December your ballet Relâche opened at the Théâtre des Champs-Élysées, with Picabia's sets and, in the interval, a film by René Clair.",
+   "objective": "Watch Entr'acte again.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:es25_entracte",
+     "delta": 1,
+     "label": "Watch Entr'acte"
+    }
+   ],
+   "rewards": {
+    "rep": 2
+   },
+   "outro": "A critic has written a farewell to you in print. You've been called finished before.",
+   "actions": [
+    {
+     "id": "es25_entracte",
+     "label": "Watch René Clair's Entr'acte again",
+     "location": "cabaret",
+     "minutes": 60,
+     "once": true,
+     "requires": {
+      "eras": [
+       "1925"
+      ]
+     },
+     "needs": {
+      "social": 6
+     },
+     "story": {
+      "title": "Entr'acte",
+      "body": "There you are on a Paris rooftop, leaping about beside Picabia and loading a cannon. Your music runs under every frame, timed to the film: nobody has scored a film like that before."
+     }
+    }
+   ]
+  },
+  {
+   "id": "school",
+   "title": "The École d'Arcueil",
+   "intro": "A handful of young composers, Henri Sauguet and Roger Désormière among them, have named themselves after your suburb.",
+   "objective": "Meet the young composers of the École d'Arcueil.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:es25_school",
+     "delta": 1,
+     "label": "Meet them"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 10
+    }
+   },
+   "outro": "You tell them to distrust everything, including you. They write it down.",
+   "actions": [
+    {
+     "id": "es25_school",
+     "label": "Meet the young composers of the École d'Arcueil",
+     "location": "cafe",
+     "minutes": 90,
+     "once": true,
+     "requires": {
+      "eras": [
+       "1925"
+      ]
+     },
+     "needs": {
+      "social": 10
+     },
+     "story": {
+      "title": "The school",
+      "body": "They want rules; you give them jokes. Then, at the door, one real piece of advice about orchestration, which they'll remember for forty years."
+     }
+    }
+   ]
+  },
+  {
+   "id": "istria",
+   "title": "The Hôtel Istria",
+   "intro": "You're ill, and the walk back to Arcueil is too far now. A friend books you into the Grand Hôtel; you hate it and move to the Hôtel Istria in Montparnasse.",
+   "objective": "Go to Montparnasse.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:montparnasse",
+     "delta": 1,
+     "label": "Go to Montparnasse"
+    }
+   ],
+   "rewards": {},
+   "outro": "Darius Milhaud and his wife come every day. So do Brancusi and the young Robert Caby."
+  },
+  {
+   "id": "room",
+   "title": "The room",
+   "intro": "You need clean collars and handkerchiefs, and they're all in the room at Arcueil.",
+   "objective": "Decide whether anyone may go into your room.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:satie_1925:room",
+     "label": "Make your choice"
+    }
+   ],
+   "rewards": {},
+   "choices": [
+    {
+     "id": "key",
+     "label": "Give Milhaud the key, just this once",
+     "text": "He comes back with the collars and says nothing about what he saw. (In fact Satie never let anyone into the room while he lived.)",
+     "rewards": {
+      "needs": {
+       "social": 6
+      }
+     }
+    },
+    {
+     "id": "closed",
+     "label": "Nobody goes in. Buy new collars",
+     "text": "You send out for a dozen new ones. (Satie never let anyone into the room while he lived.)",
+     "rewards": {
+      "money": -10
+     }
+    }
+   ]
+  },
+  {
+   "id": "hospital",
+   "title": "Saint-Joseph",
+   "intro": "In February Count Étienne de Beaumont arranges a private room for you at the Hôpital Saint-Joseph. Years of drinking have ruined your liver.",
+   "objective": "Let three days pass.",
+   "conditions": [
+    {
+     "type": "days",
+     "value": 3
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "When the publisher comes about Relâche, you insist on being paid at once: in hospital, you say, you need money more than ever. You die on 1 July 1925, aged fifty-nine. Afterwards your brother and your friends open the room at Arcueil for the first time: two grand pianos, one on top of the other, the upper one full of unopened letters; dozens of umbrellas; and, behind a piano, music you thought you'd lost on a bus.",
+   "outro_if": [
+    {
+     "flag": "satie_1925:key",
+     "text": "When the publisher comes about Relâche, you insist on being paid at once: in hospital, you say, you need money more than ever. You die on 1 July 1925, aged fifty-nine. Milhaud already knew what the room looked like, and had told no one. When your brother and your friends open it: two grand pianos, one on top of the other, the upper one full of unopened letters; dozens of umbrellas; and, behind a piano, music you thought you'd lost on a bus."
+    }
+   ]
+  }
+ ]
+}
