@@ -1,0 +1,153 @@
+{
+ "id": "sartre_1971",
+ "title": "The Family Idiot",
+ "character": "sartre",
+ "after": "sartre",
+ "era": "1971",
+ "ending_title": "Flaubert",
+ "summary": "Later chapter, 1971: the most famous philosopher in the world spends his mornings on a three-thousand-page Flaubert and his afternoons lending his name to the far left.",
+ "steps": [
+  {
+   "id": "arrive",
+   "title": "Twenty-four years on",
+   "intro": "You turned down the Nobel Prize in 1964. Now you're editor of a paper the government keeps seizing.",
+   "objective": "Travel to 1971 through the clock at the Café des Heures Perdues.",
+   "conditions": [
+    {
+     "type": "total",
+     "key": "plot_done:sartre",
+     "value": 1,
+     "label": "Finish your first story"
+    },
+    {
+     "type": "era",
+     "era": "1971",
+     "label": "Be in 1971"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "La Cause du peuple: the Maoists asked you to put your name on it, so the police would think twice."
+  },
+  {
+   "id": "flaubert",
+   "title": "Mornings",
+   "intro": "Every morning, Flaubert.",
+   "objective": "Write the Flaubert four times.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "sa71_flaubert",
+     "delta": 4,
+     "label": "Mornings on Flaubert"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "prose": 15
+    }
+   },
+   "outro": "The first two volumes of L'Idiot de la famille appear this year. Two thousand pages, and you've only reached 1857.",
+   "actions": [
+    {
+     "id": "sa71_flaubert",
+     "label": "Write the Flaubert, every morning",
+     "location": "home",
+     "minutes": 180,
+     "requires": {
+      "eras": [
+       "1971"
+      ]
+     },
+     "needs": {
+      "inspiration": -6,
+      "energy": -8
+     },
+     "xp": {
+      "prose": 12
+     },
+     "counter": "sa71_flaubert"
+    }
+   ]
+  },
+  {
+   "id": "street",
+   "title": "Afternoons",
+   "intro": "In the afternoons you do what the young militants ask.",
+   "objective": "Hand out La Cause du peuple in the street.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:sa71_paper",
+     "delta": 1,
+     "label": "Hand out the paper"
+    }
+   ],
+   "rewards": {
+    "rep": 2
+   },
+   "outro": "A policeman takes the papers away and leaves you standing there. Nobody arrests a famous man.",
+   "actions": [
+    {
+     "id": "sa71_paper",
+     "label": "Hand out La Cause du peuple in the street",
+     "location": "market",
+     "minutes": 60,
+     "requires": {
+      "eras": [
+       "1971"
+      ]
+     },
+     "needs": {
+      "social": 8,
+      "energy": -4
+     },
+     "once": true,
+     "story": {
+      "title": "La Cause du peuple",
+      "body": "The paper is seized; the boys who sell it go to prison. You stand on the pavement holding a bundle and daring them to take you too."
+     }
+    }
+   ]
+  },
+  {
+   "id": "castor",
+   "title": "The Beaver",
+   "intro": "Beauvoir has written an appeal that half France will call obscene.",
+   "objective": "Talk to Beauvoir.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:beauvoir",
+     "delta": 1,
+     "label": "Talk to Beauvoir"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 10
+    }
+   },
+   "outro": "You read it first, as you always do each other's work."
+  },
+  {
+   "id": "end",
+   "title": "The last years",
+   "intro": "Your eyes are going.",
+   "objective": "Reach reputation 20.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 20
+    }
+   ],
+   "rewards": {
+    "rep": 4
+   },
+   "outro": "By 1973 you're almost blind and can't write. The fourth volume of the Flaubert is never finished. You die in April 1980; fifty thousand people follow the coffin to Montparnasse."
+  }
+ ]
+}

@@ -1118,7 +1118,8 @@
   "name": "Jean-Paul Sartre",
   "role": "Philosopher and novelist",
   "eras": [
-   "1947"
+   "1947",
+   "1971"
   ],
   "haunt": "cafe",
   "historical": true,
@@ -1140,6 +1141,20 @@
    "address": "42 rue Bonaparte, with his mother",
    "area": "Saint-Germain",
    "exit": "south"
+  },
+  "homes_by_era": {
+   "1971": {
+    "address": "222 boulevard Raspail",
+    "area": "Fourteenth arrondissement",
+    "exit": "south"
+   }
+  },
+  "lines_by_era": {
+   "1971": [
+    "Mornings for Flaubert, afternoons for the young Maoists.",
+    "If they arrest me, they arrest Voltaire. They won't.",
+    "Three thousand pages on Flaubert, and I'm not done."
+   ]
   }
  },
  {
@@ -1147,7 +1162,8 @@
   "name": "Simone de Beauvoir",
   "role": "Novelist and philosopher",
   "eras": [
-   "1947"
+   "1947",
+   "1971"
   ],
   "haunt": "cafe",
   "historical": true,
@@ -1170,6 +1186,20 @@
    "address": "Hôtel La Louisiane, 60 rue de Seine",
    "area": "Saint-Germain",
    "exit": "south"
+  },
+  "homes_by_era": {
+   "1971": {
+    "address": "11 bis rue Victor-Schœlcher",
+    "area": "Fourteenth arrondissement",
+    "exit": "south"
+   }
+  },
+  "lines_by_era": {
+   "1971": [
+    "We signed our names. Let them prosecute three hundred and forty-three of us.",
+    "Old age is the next thing nobody wants to talk about.",
+    "Sartre works too hard. He won't listen."
+   ]
   }
  },
  {
@@ -2703,6 +2733,59 @@
   "home": {
    "address": "7 rue des Grands-Augustins",
    "area": "Sixth arrondissement",
+   "exit": "north"
+  }
+ },
+ {
+  "id": "aline",
+  "name": "Aline Charigot",
+  "role": "Renoir's companion and model, mother of his son Pierre",
+  "eras": [
+   "1887"
+  ],
+  "haunt": "park",
+  "historical": true,
+  "look": {
+   "skin": "#f4dcc8",
+   "hair": "#b0782a",
+   "coat": "#6a4a5a",
+   "dress": true
+  },
+  "lines": [
+   "Pierre's asleep at last. Don't wake him with your singing.",
+   "In Essoyes we'd have vines and a garden. Here we have the stairs.",
+   "You've redrawn that woman's arm forty times, Auguste."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "Montmartre",
+   "area": "Montmartre",
+   "exit": "north"
+  }
+ },
+ {
+  "id": "vanier",
+  "name": "Léon Vanier",
+  "role": "Bookseller and publisher of the young poets, quai Saint-Michel",
+  "eras": [
+   "1887"
+  ],
+  "haunt": "bookshop",
+  "historical": true,
+  "look": {
+   "skin": "#ead0b8",
+   "hair": "#2a2a2a",
+   "coat": "#2a2a3a"
+  },
+  "lines": [
+   "Bring me the poems, Verlaine, and I'll bring you the advance.",
+   "The young ones buy Jadis et naguère by the dozen. They call you their master.",
+   "Les Hommes d'aujourd'hui needs another portrait by Friday."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "19 quai Saint-Michel",
+   "area": "Latin Quarter",
    "exit": "north"
   }
  }

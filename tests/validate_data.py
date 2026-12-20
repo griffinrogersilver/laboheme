@@ -403,8 +403,12 @@ for _cid, _ts in (load("life_threads.json") or {}).items():
             _n = npcs.get(_t.get("npc"))
             if not _n:
                 errors.append(f"life_threads {_cid}: bond with unknown npc {_t.get('npc')}")
-            elif _n.get("eras") and _era not in _n["eras"]:
-                errors.append(f"life_threads {_cid}: {_t.get('npc')} isn't around in {_era}")
+            else:
+                for _te in _t.get("eras", [_era]):   # day 151: threads can run in later chapters
+                    if _te not in eras:
+                        errors.append(f"life_threads {_cid}: unknown era {_te}")
+                    elif _n.get("eras") and _te not in _n["eras"]:
+                        errors.append(f"life_threads {_cid}: {_t.get('npc')} isn't around in {_te}")
             for _b in _t.get("beats", []):
                 if not (_b.get("title") and _b.get("text")) or not (0 < int(_b.get("at", 0)) <= 100):
                     errors.append(f"life_threads {_cid}: bad beat {_b}")

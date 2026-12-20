@@ -101,6 +101,25 @@
    "pay_label": "Pay your creditors",
    "clear_title": "Square, for a week",
    "clear_text": "For one week you owe nobody. You write to Manet anyway, to say thank you for last time."
+  },
+  {
+   "kind": "bond",
+   "npc": "blanche",
+   "start": 70,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "eras": [
+    "1925"
+   ],
+   "beats": [
+    {
+     "at": 85,
+     "title": "Blanche",
+     "text": "Blanche, Alice's daughter and your son Jean's widow, sets up her easel beside yours, as she did forty years ago."
+    }
+   ]
   }
  ],
  "renoir": [
@@ -119,6 +138,31 @@
      "text": "You and Monet paint the same view side by side, swapping brushes, paint and insults."
     }
    ]
+  },
+  {
+   "kind": "bond",
+   "npc": "aline",
+   "start": 60,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "eras": [
+    "1887"
+   ],
+   "beats": [
+    {
+     "at": 80,
+     "title": "Essoyes",
+     "text": "Aline wants to take Pierre to her village in Burgundy for the summer. You find you want to go too."
+    }
+   ],
+   "strain": {
+    "below": 25,
+    "title": "Away too long",
+    "text": "You've been at the bathers so long that Aline says Pierre will learn to walk without you.",
+    "inspiration": 5
+   }
   }
  ],
  "cezanne": [
@@ -131,7 +175,11 @@
    "needs_letter": true,
    "letter_label": "Write to your father in Aix (and say nothing about Hortense)",
    "no_letter": "Your father hasn't heard from you. The money doesn't come.",
-   "letter_done": "A dutiful letter to Aix about your work. Not a word about Hortense or the boy."
+   "letter_done": "A dutiful letter to Aix about your work. Not a word about Hortense or the boy.",
+   "eras": [
+    "1872",
+    "1874"
+   ]
   },
   {
    "kind": "bond",
@@ -147,6 +195,10 @@
      "title": "Our Cézanne",
      "text": "Pissarro calls you \"our Cézanne\" in his letters. Nobody has believed in you like this."
     }
+   ],
+   "eras": [
+    "1872",
+    "1874"
    ]
   }
  ],
@@ -227,6 +279,31 @@
      "text": "Lautrec takes your drawings seriously. He's the first painter who does."
     }
    ]
+  },
+  {
+   "kind": "bond",
+   "npc": "utrillo",
+   "start": 50,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "eras": [
+    "1925"
+   ],
+   "beats": [
+    {
+     "at": 75,
+     "title": "Mother and son",
+     "text": "Maurice paints beside you all afternoon, sober, and asks what you think. It doesn't happen often."
+    }
+   ],
+   "strain": {
+    "below": 25,
+    "title": "The bottle",
+    "text": "Maurice got out again. André finds him at dawn in a bar on the rue Lepic.",
+    "inspiration": 6
+   }
   }
  ],
  "satie": [
@@ -321,6 +398,31 @@
     "text": "Olga wants dinners and society; you want the studio. The marriage is going cold.",
     "inspiration": 6
    }
+  },
+  {
+   "kind": "bond",
+   "npc": "francoise",
+   "start": 60,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "eras": [
+    "1947"
+   ],
+   "beats": [
+    {
+     "at": 80,
+     "title": "The woman who says no",
+     "text": "Françoise argues with you about painting as an equal. Nobody has done that for years."
+    }
+   ],
+   "strain": {
+    "below": 25,
+    "title": "Françoise",
+    "text": "Françoise paints alone in the next room and says less and less. She's a painter too, and she's beginning to think she'd paint better without you.",
+    "inspiration": 6
+   }
   }
  ],
  "dali": [
@@ -354,7 +456,11 @@
    "drift_after": 3,
    "drift": 2,
    "muse_at": 70,
-   "muse": 4
+   "muse": 4,
+   "eras": [
+    "1947",
+    "1971"
+   ]
   }
  ],
  "sartre": [
@@ -365,7 +471,11 @@
    "drift_after": 3,
    "drift": 2,
    "muse_at": 70,
-   "muse": 4
+   "muse": 4,
+   "eras": [
+    "1947",
+    "1971"
+   ]
   }
  ],
  "colette": [
@@ -388,6 +498,10 @@
      "title": "Laughter",
      "text": "He makes you laugh every day. At fifty-two, that's the luxury."
     }
+   ],
+   "eras": [
+    "1925",
+    "1947"
    ]
   }
  ],
