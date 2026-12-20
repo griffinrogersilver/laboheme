@@ -183,3 +183,16 @@ Add `"maps_by_era": {"<era>": {"map": [...], "buildings": [...]}}` to the scene 
 be the same size and keep every door character, so residents, actions and travel still work.
 `SceneMap.load_scene` applies it for `Game.era_id`; the world reloads the map when the era changes.
 The validator checks each era's layout as a scene of its own.
+
+### Recipe: a life place (day 175)
+
+A place built around some lives' work rather than a quarter of the city: a scene file like any
+other, plus:
+- `reach.careers` / `reach.lives`: only those careers or lives are offered the way in
+  (`SceneTravel.reachable`); `reach.by_life` gives a life its own label.
+- On a location, `era_names` and `life_names`. A life name can be a string, a `"life:era"` key
+  (Satie's 1925 stage), or a dictionary whose keys are story steps: the name changes once that
+  step has happened (`{"": "Théâtre des Champs-Élysées", "baker:folies": "Folies Bergère"}`).
+- On a prop, `lives` and `after_step` (`"plot:step"`): it appears only for those lives, once that
+  event has happened. Finishing a step bumps the counter `step_done:<plot>:<step>`.
+The validator checks every name, life and step these refer to.

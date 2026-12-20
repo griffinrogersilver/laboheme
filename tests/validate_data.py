@@ -407,6 +407,39 @@ for _pid, _p in plots.items():
         if _s.get("choices") and not any(w in _s.get("objective", "").lower() for w in ("decide", "choose", "choice")):
             errors.append(f"plot {_pid}/{_s['id']}: a step with a choice should say 'decide' in its objective")
 
+# Day 175: life places — who they're for, names by life and era, props that follow story events.
+_careers_known = set((load("manifest.json") or {}).get("careers", []))
+_steps_known = {f"{_pid}:{_s['id']}" for _pid, _p in plots.items() for _s in _p.get("steps", [])}
+for _sid in (load("manifest.json") or {}).get("scenes", []):
+    _sc = load(f"scenes/{_sid}.json") or {}
+    _r = _sc.get("reach", {})
+    for _c in _r.get("careers", []):
+        if _c not in _careers_known:
+            errors.append(f"scene {_sid}: reach names unknown career {_c}")
+    for _l in list(_r.get("lives", [])) + list(_r.get("by_life", {}).keys()):
+        if _l not in characters:
+            errors.append(f"scene {_sid}: reach names unknown life {_l}")
+    for _i, _pr in enumerate(_sc.get("props", [])):
+        for _l in _pr.get("lives", []):
+            if _l not in characters:
+                errors.append(f"scene {_sid} prop {_i}: unknown life {_l}")
+        if _pr.get("after_step") and _pr["after_step"] not in _steps_known:
+            errors.append(f"scene {_sid} prop {_i}: after_step {_pr['after_step']} isn't a story step")
+for _l in (load("locations.json") or []):
+    for _k, _v in _l.get("life_names", {}).items():
+        _who = _k.split(":")[0]
+        if _who not in characters:
+            errors.append(f"location {_l['id']}: life name for unknown life {_k}")
+        if ":" in _k and _k.split(":")[1] not in eras:
+            errors.append(f"location {_l['id']}: life name {_k} has an unknown era")
+        if isinstance(_v, dict):
+            for _st in _v:
+                if _st and _st not in _steps_known:
+                    errors.append(f"location {_l['id']}: name change after unknown step {_st}")
+    for _e in _l.get("era_names", {}):
+        if _e not in eras:
+            errors.append(f"location {_l['id']}: era name for unknown era {_e}")
+
 # Day 149: a later chapter follows a story of the same life.
 for _pid, _p in plots.items():
     if _p.get("after"):

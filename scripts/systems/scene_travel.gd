@@ -19,7 +19,14 @@ static func fare(scene_id: String) -> float:
 
 static func reachable(scene_id: String) -> bool:
 	var r: Dictionary = Data.scenes.get(scene_id, {}).get("reach", {})
-	return not r.is_empty() and r.get("eras", []).has(Game.era_id)
+	if r.is_empty() or not r.get("eras", []).has(Game.era_id):
+		return false
+	# Day 175: a life place is only for the careers or lives it serves.
+	var careers: Array = r.get("careers", [])
+	var lives: Array = r.get("lives", [])
+	if careers.is_empty() and lives.is_empty():
+		return true
+	return careers.has(Game.career_id) or lives.has(Game.character_id)
 
 
 static func actions_at(loc_id: String) -> Array:
@@ -66,5 +73,8 @@ static func perform(a: Dictionary) -> String:
 
 ## Day 150: a reach can name its way up differently by era ("by_era": {"1925": {"label": ...}}).
 static func _era_text(r: Dictionary, key: String, fallback: String) -> String:
+	var life: Dictionary = r.get("by_life", {}).get(Game.character_id, {})   # day 175
+	if life.has(key):
+		return String(life[key])
 	var over: Dictionary = r.get("by_era", {}).get(Game.era_id, {})
 	return String(over.get(key, r.get(key, fallback)))

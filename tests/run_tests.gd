@@ -141,6 +141,7 @@ func _ready() -> void:
 	test_kerlan()
 	test_montmartre_1925_map()
 	test_satie_1925()
+	test_life_places()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -2999,3 +3000,29 @@ func test_playthroughs() -> void:
 		var r: Dictionary = PT.run(cid)
 		print("PLAYTHROUGH %s days=%s slow=%s dead=%s unfinished=%s" % [cid, str(r["plots"]), str(r["slow"]), str(r["dead_ends"]), str(r["unfinished"])])
 		check(r["unfinished"].is_empty(), "%s: every story can be finished" % cid)
+
+
+## Day 175: life places — backstage for singers, the printing works for writers and poets.
+func test_life_places() -> void:
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	var SceneMap = load("res://scripts/world/scene_map.gd")
+	Game.new_game("baker", {})
+	Game.ui_lock = 0
+	var to: Array = ST.actions_at("cabaret").map(func(a): return a["to"])
+	check(to.has("backstage"), "a singer can go backstage from the cabaret")
+	check(not ST.reachable("printworks"), "but the printing works isn't hers")
+	check(Data.location_name("stage", "1925") == "The Théâtre des Champs-Élysées", "Baker's stage is the Champs-Élysées at first")
+	Game.bump("step_done:baker:folies")
+	check(Data.location_name("stage", "1925") == "The Folies Bergère", "and the Folies Bergère once she tops the bill there")
+	var m = SceneMap.load_scene("backstage")
+	check(m.props.any(func(p): return p.get("lives", []).has("baker") and SceneMap.prop_in_era(p, "1925")), "her Folies poster is up backstage")
+	Game.new_game("hemingway", {})
+	Game.ui_lock = 0
+	check(ST.reachable("printworks") and not ST.reachable("backstage"), "a writer goes to the printer's, not backstage")
+	check(Data.location_name("editor_office", "1925").contains("Three Mountains"), "Hemingway's editor is Bill Bird's press")
+	Game.new_game("satie", {})
+	Game.ui_lock = 0
+	Game.era_id = "1925"
+	check(Data.location_name("stage", "1925") == "The Théâtre des Champs-Élysées", "Satie's 1925 stage is where Relâche opened")
+	Game.era_id = "1887"
+	check(Data.location_name("stage", "1887") == "Le Chat Noir's stage", "and in 1887 it's the Chat Noir")

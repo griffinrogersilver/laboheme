@@ -112,7 +112,14 @@ static func variant(rule: String, x: int, y: int) -> int:
 
 ## Day 122: is this prop in the scene in this era? ("eras" absent = always).
 static func prop_in_era(p: Dictionary, era: String) -> bool:
-	return not p.has("eras") or p["eras"].has(era)
+	if p.has("eras") and not p["eras"].has(era):
+		return false
+	# Day 175: a prop can belong to some lives, and appear only once a story step has happened.
+	if p.has("lives") and not p["lives"].has(Game.character_id):
+		return false
+	if p.has("after_step") and Game.count("step_done:" + String(p["after_step"])) <= 0:
+		return false
+	return true
 
 
 ## Day 122: props marked "solid" block their whole footprint, only in the eras they're there.
