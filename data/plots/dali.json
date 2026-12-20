@@ -177,7 +177,7 @@
   {
    "id": "goemans",
    "title": "Rue de Seine",
-   "intro": "Camille Goemans will give you your first Paris exhibition in November, with a catalogue preface by Breton himself.",
+   "intro": "Camille Goemans will give you your first Paris exhibition, eleven works from 20 November to 5 December, with a catalogue preface by Breton himself.",
    "objective": "Submit a painting to the Galerie Goemans.",
    "conditions": [
     {
@@ -191,7 +191,7 @@
     "rep": 8,
     "money": 80
    },
-   "outro": "The show opens on 20 November. Nearly everything sells. You aren't there: you've gone to Spain with Gala."
+   "outro": "The show is a success, and Breton buys a picture. You aren't there: you've gone to Spain with Gala."
   },
   {
    "id": "father",

@@ -90,12 +90,75 @@ changing it:
 
 - **3 July 1971 — Rue Beautreillis** (after the story ends)
 
+### Beauvoir
+
+- **1943 — Remembering the Occupation** (after step `louisiane`)
+- **25 August 1944 — Liberation** (after step `family`)
+- **1949 — The Second Sex** (after the story ends)
+- **December 1954 — The Mandarins** (after the story ends)
+- **5 April 1971 — The 343** (after the story ends) · choice
+- **19 April 1980 — Sartre's funeral** (after the story ends)
+- **14 April 1986 — Montparnasse** (after the story ends)
+
+### Sartre
+
+- **1940–1941 — Remembering the camp** (after step `upstairs`)
+- **1944 — No Exit** (after step `castor`)
+- **1952 — The break with Camus** (after the story ends)
+- **4 January 1960 — Camus** (after the story ends)
+- **October 1964 — The Nobel Prize** (after the story ends) · choice
+- **20 May 1968 — The Sorbonne** (after the story ends)
+- **15 April 1980 — The funeral** (after the story ends)
+
+### Picasso
+
+- **June 1932 — Retrospective** (after the story ends)
+- **26 April 1937 — Guernica** (after the story ends) · choice
+- **June 1940 — Occupation** (after the story ends) · choice
+- **October 1944 — After the Liberation** (after the story ends)
+- **April 1949 — The Dove** (after the story ends)
+- **8 April 1973 — Mougins** (after the story ends)
+
+### Dali
+
+- **June 1931 — Soft watches** (after the story ends)
+- **February 1934 — The trial** (after the story ends)
+- **August 1936 — Lorca** (after the story ends)
+- **August 1940 — America** (after the story ends)
+- **28 September 1974 — Figueres** (after the story ends)
+- **23 January 1989 — The end** (after the story ends)
+
 ### World
 
 - **1872 — After the Commune** (era 1872 from day 2)
 - **28 January 1887 — The tower** (era 1887 from day 2)
 - **April 1925 — Arts Décoratifs** (era 1925 from day 2)
+- **29 October 1929 — Black Tuesday** (era 1929 from day 10)
+- **January 1947 — The coldest winter** (era 1947 from day 2)
 - **1971 — Les Halles** (era 1971 from day 2)
+
+## v3.1 lives and eras (days 102–105)
+
+Beauvoir, Sartre (1947), Picasso (1925) and Dalí (1929), the 1929 and 1947 eras and their
+people. Facts checked against these, with the less certain ones looked up on 19 December 2026:
+
+- Beauvoir: Deirdre Bair, *Simone de Beauvoir* (1990); Beauvoir, *America Day by Day* (1948),
+  *Force of Circumstance* (1963); the 343 manifesto, *Le Nouvel Observateur*, 5 April 1971.
+- Sartre: Annie Cohen-Solal, *Sartre* (1985). The radio series *La Tribune des Temps modernes*
+  began on 20 October 1947 and was cancelled after six weeks (A. Moody, "Conquering the
+  virtual public", Bloomsbury, 2014). *Les Mains sales*, Théâtre Antoine, April 1948.
+- Camus: 18 rue Séguier, 1946–1950 (Paris walking-tour records; paris.fr Camus walk); left
+  *Combat* in June 1947; *La Peste*, June 1947 (Larousse).
+- Vian: 98 rue du Faubourg-Poissonnière from 1942 (paris.fr, "Le Paris enjazzé de Boris Vian");
+  Le Tabou, 33 rue Dauphine.
+- Picasso: John Richardson, *A Life of Picasso*, vol. III (2007); Musée Picasso chronology.
+- Dalí: Ian Gibson, *The Shameful Life of Salvador Dalí* (1997); Fundació Gala-Salvador Dalí
+  catalogue raisonné (Galerie Goemans, 20 November–5 December 1929, eleven works, Breton's
+  preface; Centre Pompidou notice for *Parfois je crache par plaisir sur le portrait de ma mère*).
+- 1929 and 1947 Paris: Musée Carnavalet; the Galerie Maeght opened in December 1945.
+
+Where a source was unsure (Gréco's and Éluard's 1947/1929 addresses, Buñuel's room), the game
+gives the quarter only.
 
 ## Known liberties
 
