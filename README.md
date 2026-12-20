@@ -6,7 +6,7 @@
 
 You live as a poet, painter, bard (who becomes a musician), writer, vendor or patron of the arts.
 You eat, sleep, pay rent, make friends, create works of art, sell them, rise through ten career
-ranks and step through a mysterious café clock between five eras of Paris. Play as **Arthur
+ranks and step through a mysterious café clock between six eras of Paris. Play as **Arthur
 Rimbaud, Paul Verlaine, Claude Monet, Vincent van Gogh, Gertrude Stein, Ernest Hemingway or
 F. Scott Fitzgerald**, each with a storyline drawn from their documented lives. You can also play
 **your own invented bohemian**. **Jim Morrison** appears as a guest in 1971 and becomes playable
