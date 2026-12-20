@@ -149,7 +149,7 @@ static func _poster_wall(img: Image, rng: RandomNumberGenerator, variant: int) -
 		1:
 			for i in 3:
 				var x := 2 + i * 15
-				var bg := [Color(0.95, 0.78, 0.25), Color(0.25, 0.45, 0.75), Color(0.92, 0.55, 0.25)][i]
+				var bg: Color = [Color(0.95, 0.78, 0.25), Color(0.25, 0.45, 0.75), Color(0.92, 0.55, 0.25)][i]
 				_rect(img, x, 4, 14, 24, bg)
 				_rect(img, x + 5, 8, 4, 4, Color(0.95, 0.85, 0.75))         # a face
 				_rect(img, x + 3, 12, 8, 9, Color(0.85, 0.15, 0.2))         # a skirt in motion
@@ -233,7 +233,7 @@ static func _fiacre(img: Image, variant: int) -> void:
 
 ## A horse omnibus: two horses and a long box with the cheap seats on the roof.
 static func _omnibus(img: Image, variant: int) -> void:
-	var body := [Color(0.62, 0.45, 0.2), Color(0.55, 0.2, 0.2), Color(0.25, 0.35, 0.5)][variant % 3]
+	var body: Color = [Color(0.62, 0.45, 0.2), Color(0.55, 0.2, 0.2), Color(0.25, 0.35, 0.5)][variant % 3]
 	_horse(img, 0, 15, Color(0.85, 0.82, 0.78))
 	_horse(img, 3, 14, Color(0.6, 0.55, 0.5))
 	_rect(img, 17, 10, 30, 14, body)
@@ -354,7 +354,7 @@ static func _pavilion(img: Image, variant: int) -> void:
 static func _cart(img: Image, rng: RandomNumberGenerator) -> void:
 	_rect(img, 2, 5, 26, 6, Color(0.5, 0.36, 0.22))
 	for i in 9:
-		var c := [Color(0.85, 0.5, 0.15), Color(0.35, 0.6, 0.25), Color(0.75, 0.2, 0.2), Color(0.9, 0.85, 0.6)][rng.randi_range(0, 3)]
+		var c: Color = [Color(0.85, 0.5, 0.15), Color(0.35, 0.6, 0.25), Color(0.75, 0.2, 0.2), Color(0.9, 0.85, 0.6)][rng.randi_range(0, 3)]
 		_rect(img, 3 + i * 3, 2 + rng.randi_range(0, 2), 3, 3, c)
 	_rect(img, 28, 7, 4, 1, Color(0.4, 0.3, 0.2))
 	_wheel(img, 8, 12, 3, Color(0.2, 0.15, 0.1), Color(0.4, 0.3, 0.2))
