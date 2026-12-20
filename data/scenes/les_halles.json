@@ -1,0 +1,637 @@
+{
+ "id": "les_halles",
+ "name": "Les Halles",
+ "note": "The central market of Paris under Baltard's iron pavilions, beside Saint-Eustache — until 1969.",
+ "map": [
+  ".ccccc.rrrrrrrr.rrrrrrrr.rrrrrrrr.rrrrrr.rrrrrrr",
+  ".ccccc.rrrrrrrr.rrrrrrrr.rrrrrrrr.rrrrrr.rrrrrrr",
+  ".ccccc.########.########.########.######.#######",
+  ".ccccc.########.########.########.######.#######",
+  ".ccccc.########.########.########.######.#######",
+  ".ccEcc.####O###.########.########.###B##.#######",
+  ".........L...........L...........L...........L..",
+  "..PPPPPPPP....PPPPPPPP....PPPPPPPP....PPPPPPPP..",
+  "..PPPPPPPP....PPPPPPPP....PPPPPPPP....PPPPPPPP..",
+  "..PPPPPPPP....PPPPPPPP....PPPPPPPP....PPPPPPPP..",
+  "..PPPPPPPP....PPPPPPPP....PPPPPPPP....PPPPPPPP..",
+  "..PPPPPPPP....PPPMPPPP....PPPPPPPP....PPPPPPPP..",
+  ".......................X........................",
+  "................................................",
+  "..PPPPPPPP....PPPPPPPP....PPPPPPPP....PPPPPPPP..",
+  "..PPPPPPPP....PPPPPPPP....PPPPPPPP....PPPPPPPP..",
+  "..PPPPPPPP....PPPPPPPP....PPPPPPPP....PPPPPPPP..",
+  "..PPPPPPPP....PPPPPPPP....PPPPPPPP....PPPPPPPP..",
+  "..PPPPPPPP....PPPPPPPP....PPPPPPPP....PPPPPPPP..",
+  "......L...........L...........L...........L.....",
+  "........................H.......................",
+  "gggggggggTgggggggggggg....ggggggggggggTggggggggg",
+  "gggTgggggggggggggggbgg....ggbggTgggggggggggggggg",
+  "ggggggggggggggggTggggg....ggggggggggggggggggTggg"
+ ],
+ "legend": {
+  ".": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "c": {
+   "tile": "street",
+   "vary": "street3",
+   "solid": true
+  },
+  "P": {
+   "tile": "street",
+   "vary": "street3",
+   "solid": true
+  },
+  "T": {
+   "tile": "tree",
+   "solid": true
+  },
+  "L": {
+   "tile": "lamp"
+  },
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  "b": {
+   "tile": "bench"
+  }
+ },
+ "slots": {
+  "E": "saint_eustache",
+  "O": "soupe",
+  "B": "halles_bistro",
+  "M": "halles_market",
+  "X": "halles_site",
+  "H": "halles_stop"
+ },
+ "slot_tiles": {
+  "X": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "H": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "M": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "E": {
+   "tile": "street",
+   "vary": "street3"
+  }
+ },
+ "solid_slots": [
+  "E",
+  "O",
+  "B",
+  "M"
+ ],
+ "buildings": [
+  {
+   "x": 7,
+   "y": 0,
+   "w": 8,
+   "h": 6,
+   "style": "plaster",
+   "shop": "soupe",
+   "door": 4,
+   "seed": 81
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "w": 8,
+   "h": 6,
+   "style": "haussmann",
+   "shop": "cremerie",
+   "seed": 82
+  },
+  {
+   "x": 25,
+   "y": 0,
+   "w": 8,
+   "h": 6,
+   "style": "plaster",
+   "shop": "boucherie",
+   "seed": 83
+  },
+  {
+   "x": 34,
+   "y": 0,
+   "w": 6,
+   "h": 6,
+   "style": "timber",
+   "shop": "vins",
+   "door": 3,
+   "seed": 84
+  },
+  {
+   "x": 41,
+   "y": 0,
+   "w": 7,
+   "h": 6,
+   "style": "haussmann",
+   "shop": "tabac",
+   "seed": 85
+  }
+ ],
+ "props": [
+  {
+   "kind": "church",
+   "x": 1,
+   "y": 0,
+   "note": "Saint-Eustache, the great church of the market quarter. Baltard himself restored it after a fire in 1844."
+  },
+  {
+   "kind": "pavilion",
+   "x": 2,
+   "y": 7,
+   "eras": [
+    "1872",
+    "1874",
+    "1887",
+    "1925",
+    "1929",
+    "1947"
+   ],
+   "notes": {
+    "1872": "Baltard's pavilions of iron and glass, the newest market in the world. Émile Zola walks here at all hours, gathering notes for a novel.",
+    "1874": "Baltard's iron-and-glass pavilions. Last year Zola set a whole novel here and called it Le Ventre de Paris — the belly of Paris.",
+    "1887": "Baltard's pavilions: one for meat, one for fish, butter, poultry, flowers. The carts start queuing at midnight.",
+    "1925": "The pavilions at four in the morning: carts and lorries, porters in wide hats, cabbages piled like cannonballs.",
+    "1929": "The pavilions at four in the morning: lorries now outnumber the horse carts, and the porters still carry everything on their backs.",
+    "1947": "The market feeds Paris again after the hungry war years, though bread and some other food are still rationed."
+   }
+  },
+  {
+   "kind": "pavilion",
+   "x": 2,
+   "y": 7,
+   "variant": 1,
+   "eras": [
+    "1971"
+   ],
+   "note": "Baltard's pavilions, empty since the market moved out to Rungis in 1969, are being torn down this year."
+  },
+  {
+   "kind": "pavilion",
+   "x": 14,
+   "y": 7,
+   "eras": [
+    "1872",
+    "1874",
+    "1887",
+    "1925",
+    "1929",
+    "1947"
+   ],
+   "notes": {
+    "1872": "Baltard's pavilions of iron and glass, the newest market in the world. Émile Zola walks here at all hours, gathering notes for a novel.",
+    "1874": "Baltard's iron-and-glass pavilions. Last year Zola set a whole novel here and called it Le Ventre de Paris — the belly of Paris.",
+    "1887": "Baltard's pavilions: one for meat, one for fish, butter, poultry, flowers. The carts start queuing at midnight.",
+    "1925": "The pavilions at four in the morning: carts and lorries, porters in wide hats, cabbages piled like cannonballs.",
+    "1929": "The pavilions at four in the morning: lorries now outnumber the horse carts, and the porters still carry everything on their backs.",
+    "1947": "The market feeds Paris again after the hungry war years, though bread and some other food are still rationed."
+   }
+  },
+  {
+   "kind": "pavilion",
+   "x": 14,
+   "y": 7,
+   "variant": 1,
+   "eras": [
+    "1971"
+   ],
+   "note": "Baltard's pavilions, empty since the market moved out to Rungis in 1969, are being torn down this year."
+  },
+  {
+   "kind": "pavilion",
+   "x": 26,
+   "y": 7,
+   "eras": [
+    "1872",
+    "1874",
+    "1887",
+    "1925",
+    "1929",
+    "1947"
+   ],
+   "notes": {
+    "1872": "Baltard's pavilions of iron and glass, the newest market in the world. Émile Zola walks here at all hours, gathering notes for a novel.",
+    "1874": "Baltard's iron-and-glass pavilions. Last year Zola set a whole novel here and called it Le Ventre de Paris — the belly of Paris.",
+    "1887": "Baltard's pavilions: one for meat, one for fish, butter, poultry, flowers. The carts start queuing at midnight.",
+    "1925": "The pavilions at four in the morning: carts and lorries, porters in wide hats, cabbages piled like cannonballs.",
+    "1929": "The pavilions at four in the morning: lorries now outnumber the horse carts, and the porters still carry everything on their backs.",
+    "1947": "The market feeds Paris again after the hungry war years, though bread and some other food are still rationed."
+   }
+  },
+  {
+   "kind": "pavilion",
+   "x": 26,
+   "y": 7,
+   "variant": 1,
+   "eras": [
+    "1971"
+   ],
+   "note": "Baltard's pavilions, empty since the market moved out to Rungis in 1969, are being torn down this year."
+  },
+  {
+   "kind": "pavilion",
+   "x": 38,
+   "y": 7,
+   "eras": [
+    "1872",
+    "1874",
+    "1887",
+    "1925",
+    "1929",
+    "1947"
+   ],
+   "notes": {
+    "1872": "Baltard's pavilions of iron and glass, the newest market in the world. Émile Zola walks here at all hours, gathering notes for a novel.",
+    "1874": "Baltard's iron-and-glass pavilions. Last year Zola set a whole novel here and called it Le Ventre de Paris — the belly of Paris.",
+    "1887": "Baltard's pavilions: one for meat, one for fish, butter, poultry, flowers. The carts start queuing at midnight.",
+    "1925": "The pavilions at four in the morning: carts and lorries, porters in wide hats, cabbages piled like cannonballs.",
+    "1929": "The pavilions at four in the morning: lorries now outnumber the horse carts, and the porters still carry everything on their backs.",
+    "1947": "The market feeds Paris again after the hungry war years, though bread and some other food are still rationed."
+   }
+  },
+  {
+   "kind": "pavilion",
+   "x": 38,
+   "y": 7,
+   "variant": 1,
+   "eras": [
+    "1971"
+   ],
+   "note": "Baltard's pavilions, empty since the market moved out to Rungis in 1969, are being torn down this year."
+  },
+  {
+   "kind": "pavilion",
+   "x": 2,
+   "y": 14,
+   "eras": [
+    "1872",
+    "1874",
+    "1887",
+    "1925",
+    "1929",
+    "1947"
+   ],
+   "notes": {
+    "1872": "Baltard's pavilions of iron and glass, the newest market in the world. Émile Zola walks here at all hours, gathering notes for a novel.",
+    "1874": "Baltard's iron-and-glass pavilions. Last year Zola set a whole novel here and called it Le Ventre de Paris — the belly of Paris.",
+    "1887": "Baltard's pavilions: one for meat, one for fish, butter, poultry, flowers. The carts start queuing at midnight.",
+    "1925": "The pavilions at four in the morning: carts and lorries, porters in wide hats, cabbages piled like cannonballs.",
+    "1929": "The pavilions at four in the morning: lorries now outnumber the horse carts, and the porters still carry everything on their backs.",
+    "1947": "The market feeds Paris again after the hungry war years, though bread and some other food are still rationed."
+   }
+  },
+  {
+   "kind": "pavilion",
+   "x": 2,
+   "y": 14,
+   "variant": 1,
+   "eras": [
+    "1971"
+   ],
+   "note": "Baltard's pavilions, empty since the market moved out to Rungis in 1969, are being torn down this year."
+  },
+  {
+   "kind": "pavilion",
+   "x": 14,
+   "y": 14,
+   "eras": [
+    "1872",
+    "1874",
+    "1887",
+    "1925",
+    "1929",
+    "1947"
+   ],
+   "notes": {
+    "1872": "Baltard's pavilions of iron and glass, the newest market in the world. Émile Zola walks here at all hours, gathering notes for a novel.",
+    "1874": "Baltard's iron-and-glass pavilions. Last year Zola set a whole novel here and called it Le Ventre de Paris — the belly of Paris.",
+    "1887": "Baltard's pavilions: one for meat, one for fish, butter, poultry, flowers. The carts start queuing at midnight.",
+    "1925": "The pavilions at four in the morning: carts and lorries, porters in wide hats, cabbages piled like cannonballs.",
+    "1929": "The pavilions at four in the morning: lorries now outnumber the horse carts, and the porters still carry everything on their backs.",
+    "1947": "The market feeds Paris again after the hungry war years, though bread and some other food are still rationed."
+   }
+  },
+  {
+   "kind": "pavilion",
+   "x": 14,
+   "y": 14,
+   "variant": 1,
+   "eras": [
+    "1971"
+   ],
+   "note": "Baltard's pavilions, empty since the market moved out to Rungis in 1969, are being torn down this year."
+  },
+  {
+   "kind": "pavilion",
+   "x": 26,
+   "y": 14,
+   "eras": [
+    "1872",
+    "1874",
+    "1887",
+    "1925",
+    "1929",
+    "1947"
+   ],
+   "notes": {
+    "1872": "Baltard's pavilions of iron and glass, the newest market in the world. Émile Zola walks here at all hours, gathering notes for a novel.",
+    "1874": "Baltard's iron-and-glass pavilions. Last year Zola set a whole novel here and called it Le Ventre de Paris — the belly of Paris.",
+    "1887": "Baltard's pavilions: one for meat, one for fish, butter, poultry, flowers. The carts start queuing at midnight.",
+    "1925": "The pavilions at four in the morning: carts and lorries, porters in wide hats, cabbages piled like cannonballs.",
+    "1929": "The pavilions at four in the morning: lorries now outnumber the horse carts, and the porters still carry everything on their backs.",
+    "1947": "The market feeds Paris again after the hungry war years, though bread and some other food are still rationed."
+   }
+  },
+  {
+   "kind": "pavilion",
+   "x": 26,
+   "y": 14,
+   "variant": 1,
+   "eras": [
+    "1971"
+   ],
+   "note": "Baltard's pavilions, empty since the market moved out to Rungis in 1969, are being torn down this year."
+  },
+  {
+   "kind": "pavilion",
+   "x": 38,
+   "y": 14,
+   "eras": [
+    "1872",
+    "1874",
+    "1887",
+    "1925",
+    "1929",
+    "1947"
+   ],
+   "notes": {
+    "1872": "Baltard's pavilions of iron and glass, the newest market in the world. Émile Zola walks here at all hours, gathering notes for a novel.",
+    "1874": "Baltard's iron-and-glass pavilions. Last year Zola set a whole novel here and called it Le Ventre de Paris — the belly of Paris.",
+    "1887": "Baltard's pavilions: one for meat, one for fish, butter, poultry, flowers. The carts start queuing at midnight.",
+    "1925": "The pavilions at four in the morning: carts and lorries, porters in wide hats, cabbages piled like cannonballs.",
+    "1929": "The pavilions at four in the morning: lorries now outnumber the horse carts, and the porters still carry everything on their backs.",
+    "1947": "The market feeds Paris again after the hungry war years, though bread and some other food are still rationed."
+   }
+  },
+  {
+   "kind": "pavilion",
+   "x": 38,
+   "y": 14,
+   "variant": 1,
+   "eras": [
+    "1971"
+   ],
+   "note": "Baltard's pavilions, empty since the market moved out to Rungis in 1969, are being torn down this year."
+  },
+  {
+   "kind": "cart",
+   "x": 11,
+   "y": 13,
+   "eras": [
+    "1872",
+    "1874",
+    "1887",
+    "1925",
+    "1929",
+    "1947"
+   ],
+   "solid": true,
+   "note": "A barrow of vegetables from the market gardens outside the city, unloaded before dawn."
+  },
+  {
+   "kind": "crates",
+   "x": 35,
+   "y": 19,
+   "eras": [
+    "1872",
+    "1874",
+    "1887",
+    "1925",
+    "1929",
+    "1947"
+   ],
+   "solid": true,
+   "note": "Crates and baskets stacked for the porters — the forts des Halles — to carry."
+  },
+  {
+   "kind": "cart",
+   "x": 40,
+   "y": 13,
+   "eras": [
+    "1872",
+    "1874",
+    "1887",
+    "1925",
+    "1929",
+    "1947"
+   ],
+   "solid": true,
+   "note": "Cabbages, leeks and carrots on a barrow; the smell of the whole countryside at four in the morning."
+  },
+  {
+   "kind": "fiacre",
+   "x": 29,
+   "y": 20,
+   "eras": [
+    "1872",
+    "1874",
+    "1887"
+   ],
+   "solid": true,
+   "note": "A fiacre waiting for the revellers who come for onion soup at dawn."
+  },
+  {
+   "kind": "motorcar",
+   "x": 29,
+   "y": 20,
+   "eras": [
+    "1925",
+    "1929"
+   ],
+   "solid": true,
+   "note": "A taxi: after the nightclubs, the smart set comes down to Les Halles for onion soup at dawn."
+  },
+  {
+   "kind": "motorcar",
+   "x": 29,
+   "y": 20,
+   "variant": 1,
+   "eras": [
+    "1947"
+   ],
+   "solid": true,
+   "note": "A black Traction Avant, its owner eating onion soup with the porters."
+  },
+  {
+   "kind": "motorcar",
+   "x": 29,
+   "y": 20,
+   "variant": 2,
+   "eras": [
+    "1971"
+   ],
+   "solid": true,
+   "note": "A 2CV parked by the hoardings. Everyone has come to see the demolition."
+  },
+  {
+   "kind": "hoarding",
+   "x": 8,
+   "y": 12,
+   "eras": [
+    "1971"
+   ],
+   "note": "Hoardings round the pavilions, covered in posters. Some say 'Save the Halles'; it's too late for most of them."
+  },
+  {
+   "kind": "crane",
+   "x": 22,
+   "y": 13,
+   "eras": [
+    "1971"
+   ],
+   "note": "A crane over the empty pavilions. Where they stand there will be a great hole for years."
+  },
+  {
+   "kind": "wallace_fountain",
+   "x": 12,
+   "y": 21,
+   "solid": true,
+   "note": "A Wallace fountain at the edge of the square des Innocents."
+  },
+  {
+   "kind": "kiosk",
+   "x": 34,
+   "y": 21,
+   "solid": true,
+   "note": "A kiosk for the night workers: the first editions arrive while the market is still at work."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 18,
+   "y": 3,
+   "variant": 1,
+   "eras": [
+    "1887"
+   ],
+   "note": "Chéret posters for the music halls, pasted on the crémerie wall."
+  },
+  {
+   "kind": "poster_wall",
+   "x": 18,
+   "y": 3,
+   "variant": 2,
+   "eras": [
+    "1925"
+   ],
+   "note": "Posters for the 1925 Exposition des Arts Décoratifs, over a torn 1916 war-loan poster: 'On les aura!'"
+  },
+  {
+   "kind": "poster_wall",
+   "x": 18,
+   "y": 3,
+   "variant": 4,
+   "eras": [
+    "1947"
+   ],
+   "note": "Torn posters from the Liberation, and a notice about ration tickets."
+  }
+ ],
+ "garlands": [],
+ "exits": {
+  "west": [
+   0,
+   6
+  ],
+  "east": [
+   47,
+   12
+  ],
+  "south": [
+   23,
+   23
+  ]
+ },
+ "residents": [
+  {
+   "npc": "zola",
+   "at": "halles_market",
+   "eras": [
+    "1872"
+   ],
+   "home": "halles_stop"
+  },
+  {
+   "npc": "bastien",
+   "at": "halles_market",
+   "eras": [
+    "1872",
+    "1874",
+    "1887",
+    "1925",
+    "1929",
+    "1947"
+   ],
+   "home": "halles_stop"
+  },
+  {
+   "npc": "mere_josette",
+   "at": "soupe",
+   "eras": [
+    "1872",
+    "1874",
+    "1887",
+    "1925",
+    "1929",
+    "1947",
+    "1971"
+   ],
+   "home": "soupe"
+  },
+  {
+   "npc": "helene_halles",
+   "at": "halles_site",
+   "eras": [
+    "1971"
+   ],
+   "home": "halles_stop"
+  }
+ ],
+ "reach": {
+  "label": "Walk up to Les Halles",
+  "from": "quay",
+  "return_at": "halles_stop",
+  "back_label": "Walk back down to the river",
+  "eras": [
+   "1872",
+   "1874",
+   "1887",
+   "1925",
+   "1929",
+   "1947",
+   "1971"
+  ],
+  "fare": 0,
+  "minutes": 25,
+  "hint": "The great market under Baltard's iron pavilions, Saint-Eustache, and onion soup at dawn."
+ }
+}

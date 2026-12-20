@@ -30,6 +30,7 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 104–108](days-104-108.md) | 104-108 | v3.1: Picasso, Montparnasse 1929 and Dalí, the café card game, history during play | 6 |
 | [Days 109–113](days-109-113.md) | 109-113 | v3.2: trains and omnibuses out of Paris — Argenteuil, Giverny, Montmartre | 5 |
 | [Days 114–118](days-114-118.md) | 114-118 | v3.2: Auvers-sur-Oise; Suzanne Valadon and Josephine Baker | 4 |
+| [Days 119–123](days-119-123.md) | 119-123 | Lautrec, Satie; street detail by era; Montparnasse; Les Halles | 4 |
 
 ## Long-lived branches
 

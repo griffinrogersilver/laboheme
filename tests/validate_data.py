@@ -353,6 +353,11 @@ for _pf in ("props.gd", "street_props.gd"):
         _PROP_SIZES[_k] = (int(_w), int(_h))
 
 _locs_by_id = {l['id']: l for l in (load('locations.json') or [])}
+# Day 122: places that only existed in some eras name real eras.
+for _l in _locs_by_id.values():
+    for _e in _l.get("eras", []):
+        if _e not in eras:
+            errors.append(f"location {_l['id']}: unknown era {_e}")
 # Day 122: no two people share an id.
 _seen_ids = set()
 for _n in _npc_list:
