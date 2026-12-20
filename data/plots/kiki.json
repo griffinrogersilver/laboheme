@@ -44,41 +44,6 @@
    ]
   },
   {
-   "id": "studios",
-   "title": "Sitting",
-   "intro": "Before Man Ray there were the painters: Kisling, Foujita, Soutine. Sitting still for hours is still the surest way to pay the rent.",
-   "objective": "Pose in the painters' studios twice.",
-   "conditions": [
-    {
-     "type": "counter",
-     "key": "kk_pose",
-     "delta": 2,
-     "label": "Sessions posing"
-    }
-   ],
-   "rewards": {
-    "money": 20
-   },
-   "outro": "Foujita painted you lying on a white sheet against a toile de Jouy; it was the hit of the 1922 Salon d'Automne. You still sit for him when he asks.",
-   "actions": [
-    {
-     "id": "kk_pose",
-     "label": "Pose for a painter in his studio",
-     "location": "studio",
-     "minutes": 180,
-     "needs": {
-      "energy": -8,
-      "social": 6
-     },
-     "story": {
-      "title": "Sitting",
-      "body": "Three hours without moving, then a sandwich and gossip. Kisling pays on time. Foujita draws with a fine brush and talks about Japan."
-     },
-     "counter": "kk_pose"
-    }
-   ]
-  },
-  {
    "id": "man_ray",
    "title": "Eight years",
    "intro": "Man Ray has a new assistant, a young American photographer called Lee Miller. You've seen how he looks at her.",
@@ -126,6 +91,41 @@
        "inspiration": 6
       }
      }
+    }
+   ]
+  },
+  {
+   "id": "studios",
+   "title": "Sitting",
+   "intro": "With Man Ray gone, you go back to the painters: Kisling, Foujita, Soutine. Sitting still for hours is still the surest way to pay the rent.",
+   "objective": "Pose in the painters' studios twice.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "kk_pose",
+     "delta": 2,
+     "label": "Sessions posing"
+    }
+   ],
+   "rewards": {
+    "money": 20
+   },
+   "outro": "Foujita painted you lying on a white sheet against a toile de Jouy; it was the hit of the 1922 Salon d'Automne. You still sit for him when he asks.",
+   "actions": [
+    {
+     "id": "kk_pose",
+     "label": "Pose for a painter in his studio",
+     "location": "studio",
+     "minutes": 180,
+     "needs": {
+      "energy": -8,
+      "social": 6
+     },
+     "story": {
+      "title": "Sitting",
+      "body": "Three hours without moving, then a sandwich and gossip. Kisling pays on time. Foujita draws with a fine brush and talks about Japan."
+     },
+     "counter": "kk_pose"
     }
    ]
   },
