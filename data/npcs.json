@@ -2397,5 +2397,33 @@
    "area": "Paris",
    "exit": "west"
   }
+ },
+ {
+  "id": "theo_barrault",
+  "name": "Théo Barrault",
+  "role": "Riveter on the Eiffel Tower",
+  "eras": [
+   "1887"
+  ],
+  "haunt": "quay",
+  "historical": false,
+  "look": {
+   "skin": "#e0b088",
+   "hair": "#3a2a1a",
+   "coat": "#4a5a6a",
+   "hat": "#2a3a4a"
+  },
+  "lines": [
+   "Four men to a rivet: one heats it, one holds it, and the others hammer it home.",
+   "The gentlemen in the newspapers say it's ugly. They've never stood on top of it.",
+   "We work up there in the wind. Monsieur Eiffel had rails and screens put up so nobody falls.",
+   "It'll be ready for the Exposition in 1889. You'll see it from everywhere."
+  ],
+  "schedule": "worker",
+  "home": {
+   "address": "A room in Grenelle, near the Champ de Mars",
+   "area": "Grenelle",
+   "exit": "west"
+  }
  }
 ]

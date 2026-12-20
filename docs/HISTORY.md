@@ -311,6 +311,13 @@ Encyclopaedia Universalis; Encyclopedia.com; Orlando, Cambridge). *La Fin de Ch�
 state funeral are standard facts. Her divorce from Jouvenel is dated 1924 or April 1925, so the
 game doesn't date it. Her affair with her stepson is left out.
 
+## The Iron Tower (day 134)
+
+The artists' protest against the tower (*Le Temps*, 14 February 1887; Garnier, Gounod, Maupassant,
+Dumas fils among the signers; "inutile et monstrueuse"), the tower's completion in March 1889
+and Hugo's burial in the Panthéon (1885) are standard facts. Riveting teams and Eiffel's safety
+rails are described in general terms. Théo Barrault is invented.
+
 ## The café card deck (data/cards.json)
 
 The face cards' one-line bios. The less familiar claims were looked up on 19 December 2026:
