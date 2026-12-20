@@ -688,6 +688,7 @@ func test_memoirs() -> void:
 	Game.bump("visit_era:1874")
 	Game.bump("visit_era:1887")
 	Game.bump("visit_era:1925")
+	Game.bump("visit_era:1947")
 	Game.check_progress()
 	check(not Game.memoirs.has("all_eras"), "'all' needs every part (no 1971 yet)")
 	Game.bump("visit_era:1971")
