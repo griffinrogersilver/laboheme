@@ -2990,6 +2990,9 @@ func test_satie_1925() -> void:
 ## Day 174: every life's stories can be played through by a bot; report dead ends and slow steps.
 func test_playthroughs() -> void:
 	var PT = load("res://tests/playthrough.gd")
+	check(PT != null and PT.can_instantiate(), "the playthrough bot loads")
+	if PT == null or not PT.can_instantiate():
+		return
 	for cid in Data.characters:
 		if cid == "custom" or Data.characters[cid].get("hidden", false):
 			continue

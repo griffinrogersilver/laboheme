@@ -5,6 +5,8 @@ extends RefCounted
 ## are, talking to people, travelling through the clock, the career's ordinary work, and the
 ## first option at every decision. Anything it can only meet by forcing a counter is a dead end.
 
+const Plots := preload("res://scripts/systems/plots.gd")
+
 const MAX_DAYS := 160
 const SLOW_DAYS := 30   # a single step that takes longer than this is reported as slow
 
