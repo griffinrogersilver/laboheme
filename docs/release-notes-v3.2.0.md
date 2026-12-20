@@ -18,8 +18,8 @@ Guimard's Métro, fiacres and 2CVs, and posters from the 1872 loan to May '68. A
 war-loan poster shows in 1925. The Eiffel Tower rises in 1887 and spells CITROËN in lights at
 night in the 1920s. Stand beside anything to read what it is; read enough and you earn the *Flâneur* memoirs.
 
-**Six new lives.** Paul Cézanne (1872); Toulouse-Lautrec, Suzanne Valadon and Erik Satie
-(1887); Colette and Josephine Baker (1925).
+**Seven new lives.** Paul Cézanne (1872); Toulouse-Lautrec, Suzanne Valadon and Erik Satie
+(1887); Colette and Josephine Baker (1925); Kiki de Montparnasse (1929).
 
 **A guest story in every era**, each with an invented guide among real places and events:
 *After the Fire* (1872), *The Hanging* (1874), *The Iron Tower* (1887), *Left Bank* (1925),
