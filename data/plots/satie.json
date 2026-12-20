@@ -190,7 +190,17 @@
    "rewards": {
     "rep": 5
    },
-   "outro": "The three Gymnopédies are finished in 1888. Few people notice — for twenty years."
+   "outro": "The three Gymnopédies are finished in 1888. Few people notice — for twenty years.",
+   "intro_if": [
+    {
+     "flag": "satie:gymno",
+     "text": "You've been calling yourself a gymnopédiste for months. Now you'd better write some: three slow dances, so plain they seem to float."
+    },
+    {
+     "flag": "satie:plain",
+     "text": "You told them you were a pianist. Privately you've been circling three slow dances for months, so plain they seem to float."
+    }
+   ]
   }
  ]
 }

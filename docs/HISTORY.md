@@ -433,6 +433,15 @@ café can play it.
 - Beauvoir: appeal of the 343, *Le Nouvel Observateur* no. 334, 5 April 1971; Choisir 1971.
 - Sartre: *La Cause du peuple* from 1970; *L'Idiot de la famille* 1971–72 (Larousse; Le Temps).
 
+## Days 153–154: lasting choices
+
+- Verlaine left Paris with Rimbaud on 7 July 1872, having gone out to fetch medicine for Mathilde;
+  Rimbaud had spent part of the spring of 1872 back in Charleville (Lepelletier 1907).
+- Kiki and Man Ray parted in 1929, when Lee Miller became his assistant and companion; accounts
+  of the break differ, so both choices say so.
+- "Testimony against Gertrude Stein" (Matisse, Braque, Tzara, Salmon, the Jolases), supplement
+  to *transition*, February 1935.
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.
