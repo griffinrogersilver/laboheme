@@ -83,7 +83,9 @@ func _draw_level() -> void:
 		draw_string(font, p + Vector2(-34, 3), String(VERSES[int(l["text"])]), HORIZONTAL_ALIGNMENT_CENTER, 68, 6, Color("#fff3dc"))
 	draw_rect(Rect2(me_x - 30, CATCH_Y - 2, 60, 6), Color("#3a2a1c"))
 	draw_circle(Vector2(me_x, CATCH_Y - 14), 5, Color("#e8c8a0"))
-	# The poem as rebuilt so far, three lines per row.
+	# The poem as rebuilt so far, a stanza per column, on a pale card above the trees.
+	if next_line > 0:
+		draw_rect(Rect2(8, 22, 20 + 205 * (1 + (next_line - 1) / 6), 82), Color(1, 0.97, 0.9, 0.85))
 	var y := 32.0
 	for i in next_line:
 		var col := i % 6
