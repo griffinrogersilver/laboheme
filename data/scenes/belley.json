@@ -129,9 +129,9 @@
    "npc": "toklas",
    "at": "hotel_pernollet",
    "eras": [
-    "1925"
-   ],
-   "home": "hotel_pernollet"
+    "1925",
+    "1929"
+   ]
   }
  ],
  "reach": {
@@ -140,7 +140,8 @@
   "return_at": "belley_stop",
   "back_label": "Drive back to Paris",
   "eras": [
-   "1925"
+   "1925",
+   "1929"
   ],
   "fare": 0,
   "minutes": 600,

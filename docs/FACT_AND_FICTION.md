@@ -491,7 +491,7 @@ unless the game says so.
 | Albert Camus | Novelist; The Plague (1947) | 1947 |
 | Alberto Giacometti | Sculptor | 1947 |
 | Alexander Calder | Sculptor, from New York | 1929 |
-| Alice B. Toklas | Gertrude Stein's partner | 1925 |
+| Alice B. Toklas | Gertrude Stein's partner | 1925, 1929 |
 | Aline Charigot | Renoir's companion and model, mother of his son Pierre | 1887 |
 | Alphonse Lemerre | Publisher of the Parnassian poets, passage Choiseul | 1872, 1874 |
 | André Breton | Leader of the Surrealists | 1929 |
@@ -511,8 +511,8 @@ unless the game says so.
 | Colette | Writer | 1925 |
 | Countess Adèle de Toulouse-Lautrec | Lautrec's mother | 1887 |
 | Dr Paul Gachet | Doctor and amateur etcher | 1872, 1874 |
-| Ernest Hemingway | Young American writer | 1925 |
-| F. Scott Fitzgerald | Novelist | 1925 |
+| Ernest Hemingway | Young American writer | 1925, 1929 |
+| F. Scott Fitzgerald | Novelist | 1925, 1929 |
 | Fernand Cormon | Painter and teacher, master of the Atelier Cormon | 1887 |
 | Françoise Gilot | A young painter, living with Picasso at the rue des Grands-Augustins | 1947 |
 | Gala | Wife of the poet Paul Éluard | 1929 |
@@ -520,13 +520,15 @@ unless the game says so.
 | George Whitman | Owner of Shakespeare and Company | 1971 |
 | Georges Clemenceau | Former prime minister, Monet's friend | 1925 |
 | Georges Simenon | Young Belgian writer of popular novels | 1925 |
-| Gertrude Stein | Writer and collector | 1925 |
+| Germain Nouveau | Young poet from Provence | 1874 |
+| Gertrude Stein | Writer and collector | 1925, 1929 |
 | Hadley Hemingway | Ernest's wife | 1925 |
 | Henri Broca | Journalist and cartoonist, publisher of Kiki's memoirs | 1929 |
 | Henri de Toulouse-Lautrec | Painter of the cabarets | 1887 |
 | Jean Cocteau | Poet, film-maker | 1947 |
 | Jean-Paul Sartre | Philosopher and novelist | 1947, 1971 |
 | Jim Morrison | American singer and poet, on sabbatical | 1971 |
+| Jo Bouillon | Bandleader | 1947 |
 | Joan Miró | Catalan painter | 1929 |
 | Juliette Gréco | The muse of Le Tabou | 1947 |
 | Kiki de Montparnasse | Singer, model, painter | 1929 |
@@ -537,15 +539,17 @@ unless the game says so.
 | Mathilde Mauté | Verlaine's young wife | 1872 |
 | Maurice Goudeket | Pearl dealer and reader | 1925, 1947 |
 | Maurice Utrillo | Valadon's son, painter of Montmartre streets | 1925 |
+| Morley Callaghan | Canadian writer, and a good boxer | 1929 |
 | Nadar | Photographer, balloonist, host of the exhibition | 1874 |
 | Nina de Villard | Pianist and salon hostess | 1872 |
 | Olga Khokhlova | Picasso's wife, once a Ballets Russes dancer | 1925 |
-| Pablo Picasso | Painter | 1925 |
+| Pablo Picasso | Painter | 1925, 1929 |
 | Paul Colin | Young poster artist, designer of the Revue nègre poster | 1925 |
 | Paul Cézanne | Painter from Aix | 1872, 1874 |
 | Paul Durand-Ruel | Picture dealer, champion of the Impressionists | 1872, 1874, 1887 |
 | Paul Verlaine | Poet, 27 | 1872 |
 | Paul Éluard | Surrealist poet | 1929 |
+| Pauline Pfeiffer | Fashion writer, Hemingway's second wife | 1929 |
 | Pierre-Auguste Renoir | Painter, Monet's friend | 1874 |
 | Père Tanguy | Colour merchant, friend to painters | 1887 |
 | Raymond Queneau | Novelist and reader at Gallimard | 1947 |
@@ -560,7 +564,7 @@ unless the game says so.
 | Tsuguharu Foujita | Painter, from Tokyo | 1925, 1929 |
 | Vincent van Gogh | Dutch painter | 1887 |
 | William Bird | American journalist and hand-press printer, Three Mountains Press | 1925 |
-| Zelda Fitzgerald | Writer, dancer, Scott's wife | 1925 |
+| Zelda Fitzgerald | Writer, dancer, Scott's wife | 1925, 1929 |
 | Émile Bernard | Young painter | 1887 |
 | Émile Zola | Novelist | 1872 |
 | Étienne Carjat | Photographer and caricaturist | 1872 |

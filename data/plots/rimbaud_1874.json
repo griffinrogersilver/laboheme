@@ -1,0 +1,129 @@
+{
+ "id": "rimbaud_1874",
+ "title": "Illuminations",
+ "character": "rimbaud",
+ "after": "rimbaud",
+ "era": "1874",
+ "ending_title": "The last poems",
+ "summary": "Later chapter, 1874: back in London with the young poet Germain Nouveau, Rimbaud copies out the prose poems that will become the Illuminations, and looks for work.",
+ "steps": [
+  {
+   "id": "arrive",
+   "title": "Years on",
+   "intro": "Brussels is over. Verlaine is in prison at Mons for two years, and you have a scar on your wrist.",
+   "objective": "Travel to 1874 through the clock at the Café des Heures Perdues.",
+   "conditions": [
+    {
+     "type": "total",
+     "key": "plot_done:rimbaud",
+     "value": 1,
+     "label": "Finish your first story"
+    },
+    {
+     "type": "era",
+     "era": "1874",
+     "label": "Be in 1874"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "In March you cross to London again, this time with Germain Nouveau, a young poet from Provence who thinks you are a genius."
+  },
+  {
+   "id": "nouveau",
+   "title": "Nouveau",
+   "intro": "You and Nouveau take a room in Stamford Street, south of the river, and work in the British Museum by day.",
+   "objective": "Go to London and talk with Germain Nouveau.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:london",
+     "delta": 1,
+     "label": "Go to London"
+    },
+    {
+     "type": "counter",
+     "key": "talk:nouveau",
+     "delta": 2,
+     "label": "Talk with Nouveau"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 10
+    }
+   },
+   "outro": "He is cheerful, devout, and poor. You like him more than you let him see."
+  },
+  {
+   "id": "copy",
+   "title": "The clean copy",
+   "intro": "The prose poems are in pieces: scraps, drafts, crossings-out. Nouveau offers to help you make a fair copy.",
+   "objective": "Write three poems and read under the dome. You'll need Poetry 7.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "create:poem",
+     "delta": 3,
+     "label": "Write poems"
+    },
+    {
+     "type": "counter",
+     "key": "action:ld_reading",
+     "delta": 1,
+     "label": "Read at the British Museum"
+    },
+    {
+     "type": "skill",
+     "skill": "poetry",
+     "level": 7,
+     "label": "Poetry level 7"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "poetry": 20
+    }
+   },
+   "outro": "Two of the Illuminations survive in Nouveau's handwriting. Then he goes home, and you are alone again."
+  },
+  {
+   "id": "work",
+   "title": "Situations wanted",
+   "intro": "You put advertisements in the London papers, offering lessons in French and conversation.",
+   "objective": "Earn ₣ 100 by any work.",
+   "conditions": [
+    {
+     "type": "money",
+     "value": 100,
+     "label": "₣ 100 in hand"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 5
+    }
+   },
+   "outro": "By the end of the year you are teaching French in Reading. You hardly write at all."
+  },
+  {
+   "id": "after",
+   "title": "The last poems",
+   "intro": "In Stuttgart, early next year, you will hand the manuscript to Verlaine, just out of prison. You will never ask for it back.",
+   "objective": "Reach reputation 20.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 20
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "Verlaine publishes the Illuminations in 1886, believing you dead. You are in Harar, trading coffee and later rifles, and when someone mentions your poems you call them dishwater."
+  }
+ ]
+}
