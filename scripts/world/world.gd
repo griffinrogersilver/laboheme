@@ -168,7 +168,9 @@ func people_here() -> Array:
 
 func _people_here() -> Array:
 	var out: Array = []
-	if scene.residents.is_empty():
+	# Day 176: only a scene with no "residents" list at all (the Seine) shows the whole era;
+	# a place that lists none (backstage, the printer's…) has nobody unless the story brings them.
+	if scene.residents.is_empty() and not Data.scenes.get(scene.id, {}).has("residents"):
 		for data in Data.npcs_in_era(Game.era_id):
 			if not data.get("scene_only", false):
 				out.append(data)
