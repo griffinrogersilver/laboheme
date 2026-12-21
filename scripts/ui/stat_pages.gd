@@ -86,7 +86,8 @@ static func _career() -> Array:
 	return [
 		row("Path", -1.0, Game.career_name()),
 		row("Title", -1.0, Game.career_title()),
-		row("Rank %d" % Game.career_rank, Careers.rank_progress()),
+		row("Rank %d" % Game.career_rank, Careers.rank_progress(),
+			("promotion needs " + Careers.promotion_blocker()) if Careers.promotion_waiting() else "", BAD),
 		row("Renown", clampf(Game.reputation / 100.0, 0.0, 1.0), "%d" % int(Game.reputation)),
 		row("Bohemian lv", -1.0, "%d" % Leveling.bohemian_level()),
 	]

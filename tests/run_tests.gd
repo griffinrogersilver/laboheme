@@ -149,6 +149,7 @@ func _ready() -> void:
 	test_skill_unlocks()
 	test_learning_mood()
 	test_friendship_gates()
+	test_promotion_skills()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3239,3 +3240,31 @@ func test_friendship_gates() -> void:
 	var loan: Dictionary = opts.filter(func(c): return c["id"] == "zola_loan")[0]
 	check(SG.choice_open(loan), "so Zola's loan is on offer")
 	check(SG.story_needs().keys().all(func(k): return not String(k).begins_with("rel:")), "friendships stay off the Skills page")
+
+
+## Day 189: promotions need skills, Sims-style, and wait until you have them.
+func test_promotion_skills() -> void:
+	Game.new_game("rimbaud", {})   # poet, rank 2, Poetry 4, Charm 1
+	Game.ui_lock = 0
+	Careers.add_xp(Careers.rank_threshold("poet", 3) - Game.career_xp)
+	check(Game.career_rank == 3, "rank 3 needs Poetry 2: Rimbaud has it")
+	Careers.add_xp(Careers.rank_threshold("poet", 4) - Game.career_xp)
+	check(Game.career_rank == 3, "rank 4 needs Charm 2: the promotion waits")
+	check(Careers.promotion_waiting(), "the game knows it's waiting")
+	check(Careers.promotion_blocker() == "Charm 2 (you: 1)", "and says what for")
+	check(Game.has_flag("promo_wait:3"), "and told the player once")
+	Game.add_skill_xp("charm", Leveling.xp_for_level(2) - int(Game.skills_xp.get("charm", 0)))
+	check(Game.career_rank == 4, "the moment Charm reaches 2, the promotion comes through")
+	for cid in Data.careers:
+		var ranks: Array = Data.career(cid).get("ranks", [])
+		check(ranks.size() >= 4 and ranks[3].get("skills", {}).size() == 2, "%s rank 4 needs craft and a second skill" % cid)
+	for ch in Data.characters:
+		var c: Dictionary = Data.characters[ch]
+		if c.get("career", "") == "" or not c.has("rank"):
+			continue
+		var r: Dictionary = Data.career(c["career"])["ranks"][int(c["rank"]) - 1]
+		var ok := true
+		for sk in r.get("skills", {}):
+			if int(c.get("skills", {}).get(sk, 0)) < int(r["skills"][sk]):
+				ok = false
+		check(ok, "%s already has the skills for the rank they start at" % ch)

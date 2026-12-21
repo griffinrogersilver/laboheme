@@ -107,6 +107,17 @@ static func _try(c: Dictionary, report: Dictionary, where: String) -> void:
 		"money":   # day 184: sell what you have, or work
 			if not _sell():
 				_work()
+		"rank":   # day 189: a promotion may wait on a skill; practise it, else work
+			var ranks: Array = Data.career(Game.career_id).get("ranks", [])
+			var did := false
+			if Game.career_rank < ranks.size():
+				var need: Dictionary = ranks[Game.career_rank].get("skills", {})
+				for sk in need:
+					if Game.skill_level(sk) < int(need[sk]):
+						did = _practise(sk)
+						break
+			if not did:
+				_work()
 		"skill":   # day 182: train the skill the way a player would
 			if not _practise(c["skill"]):
 				_work()

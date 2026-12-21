@@ -23,6 +23,7 @@ const TimeSys = preload("res://scripts/systems/time_system.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
 const ActionProviders = preload("res://scripts/systems/action_providers.gd")
+const SkillGates = preload("res://scripts/systems/skill_gates.gd")
 
 
 static func rank_threshold(career_id: String, rank: int) -> int:
@@ -62,7 +63,8 @@ static func add_xp(xp: int) -> void:
 	var c := Data.career(Game.career_id)
 	var ranks: Array = c.get("ranks", [])
 	var was_evolved := is_evolved()
-	while Game.career_rank < ranks.size() and Game.career_xp >= int(ranks[Game.career_rank].get("xp", 0)):
+	while Game.career_rank < ranks.size() and Game.career_xp >= int(ranks[Game.career_rank].get("xp", 0)) \
+			and promotion_blocker() == "":
 		Game.career_rank += 1
 		Game.reputation = minf(100.0, Game.reputation + 2.0)
 		Game.bump("promotion")
@@ -70,9 +72,31 @@ static func add_xp(xp: int) -> void:
 		var r: Dictionary = ranks[Game.career_rank - 1]
 		Game.log_event("Became %s." % title())
 		Events.story_card.emit("Promotion — %s" % title(), r.get("text", "Your standing in Paris rises."))
+	# Day 189: say once per rank when only skills stand between you and a promotion.
+	if promotion_waiting() and not Game.has_flag("promo_wait:%d" % Game.career_rank):
+		Game.set_flag("promo_wait:%d" % Game.career_rank)
+		Events.toast.emit("You've earned a promotion, but it needs %s." % promotion_blocker())
 	if not was_evolved and is_evolved():
 		var ev: Dictionary = c.get("evolves", {})
 		Events.story_card.emit("You are now a %s" % ev.get("name", ""), ev.get("text", ""))
+
+
+## Day 189: Sims-style promotions. Each rank can need skills ("skills": {"painting": 4,
+## "charm": 2}); with the experience but not the skills, the promotion waits. Returns what's
+## missing for the next rank ("Charm 2 (you: 1)"), or "" when nothing is.
+static func promotion_blocker() -> String:
+	var ranks: Array = Data.career(Game.career_id).get("ranks", [])
+	if Game.career_rank >= ranks.size():
+		return ""
+	return SkillGates.missing(ranks[Game.career_rank].get("skills", {}))
+
+
+## True when the experience for the next rank is there and only skills hold it back.
+static func promotion_waiting() -> bool:
+	var ranks: Array = Data.career(Game.career_id).get("ranks", [])
+	if Game.career_rank >= ranks.size():
+		return false
+	return Game.career_xp >= int(ranks[Game.career_rank].get("xp", 0)) and promotion_blocker() != ""
 
 
 static func rank_progress() -> float:
