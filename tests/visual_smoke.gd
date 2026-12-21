@@ -179,11 +179,19 @@ func _ready() -> void:
 	Events.scene_changed.emit("backstage", "wings")
 	Events.time_changed.emit()
 	await _shot("28c_backstage_baker")
-	for sc in [["printworks", "editor_office", "28d_printworks"], ["academy", "critique_room", "28e_academy"], ["salesroom", "auction_floor", "28f_drouot"], ["hospital", "visitors_bench", "28g_hospital"], ["cadaques", "llane_beach", "28h_cadaques"], ["pamplona", "cafe_iruna", "28i_pamplona"]]:
+	for sc in [["printworks", "editor_office", "28d_printworks"], ["academy", "critique_room", "28e_academy"], ["salesroom", "auction_floor", "28f_drouot"], ["hospital", "visitors_bench", "28g_hospital"], ["cadaques", "llane_beach", "28h_cadaques"], ["pamplona", "cafe_iruna", "28i_pamplona"], ["riviera", "garoupe_beach", "28j_riviera"]]:
 		Game.scene_id = sc[0]
 		Events.scene_changed.emit(sc[0], sc[1])
 		Events.time_changed.emit()
 		await _shot(sc[2])
+	# Day 179: life places 4 in their own eras
+	for sc in [["1887", "asnieres", "la_sirene", "28k_asnieres"], ["1872", "london", "howland_street", "28l_london"], ["1947", "chicago", "polish_bar", "28m_chicago"]]:
+		Game.era_id = sc[0]
+		main.world._on_era_changed(sc[0])
+		Game.scene_id = sc[1]
+		Events.scene_changed.emit(sc[1], sc[2])
+		Events.time_changed.emit()
+		await _shot(sc[3])
 	Game.character_id = was_char
 	Game.career_id = was_career
 	# and Auvers in 1874

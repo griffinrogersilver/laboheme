@@ -1,0 +1,146 @@
+{
+ "id": "asnieres",
+ "name": "Asnières",
+ "note": "Day 179, a life place: the riverside suburb north-west of Paris where Van Gogh painted in the spring and summer of 1887, often with Émile Bernard.",
+ "map": [
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggggggggggggggggggggggggrrrrrrrrrggggggggg",
+  "ggggrrrrrrrrrrggggggggggggggggrrrrrrrrrggggggggg",
+  "ggggrrrrrrrrrrggggggtggggggggg#########ggggggggg",
+  "gggg##########gggggggggggggggg#########ggggggggg",
+  "gggg##########ggggggggggtggggg#########ggggggggg",
+  "gggg##########ggggggggggggggggggggIggggggggggggg",
+  "gggggggggBgggggggggggggggggggggggggggggggggggggg",
+  "........................................ssssssss",
+  "..Z.....................................ssssssss",
+  "ggggggggggggggggggggggggggggggggggggggggssssssss",
+  "ggggggggggggggggggggggNgggggggggggggggggssssssss",
+  "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqssssssss",
+  "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqssssssss",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+ ],
+ "legend": {
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  ".": {
+   "tile": "path"
+  },
+  "q": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "w": {
+   "tile": "water",
+   "vary": "water3",
+   "solid": true
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "s": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "t": {
+   "tile": "tree",
+   "solid": true
+  }
+ },
+ "slots": {
+  "B": "bernard_studio",
+  "I": "la_sirene",
+  "N": "asnieres_bank",
+  "Z": "asnieres_stop"
+ },
+ "slot_tiles": {
+  "B": {
+   "tile": "path"
+  },
+  "I": {
+   "tile": "path"
+  },
+  "N": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "Z": {
+   "tile": "path"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [
+  {
+   "x": 4,
+   "y": 3,
+   "w": 10,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 91,
+   "wall": "#ece2cc"
+  },
+  {
+   "x": 30,
+   "y": 2,
+   "w": 9,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 92,
+   "wall": "#e8d8c0"
+  }
+ ],
+ "garlands": [],
+ "exits": {},
+ "props": [
+  {
+   "kind": "pavilion",
+   "x": 39,
+   "y": 2,
+   "note": "The new iron railway bridge to Clichy, with smoke from the factories behind it.",
+   "solid": true
+  }
+ ],
+ "residents": [
+  {
+   "npc": "bernard",
+   "at": "bernard_studio",
+   "eras": [
+    "1887"
+   ],
+   "home": "bernard_studio"
+  }
+ ],
+ "reach": {
+  "label": "Walk out to Asnières",
+  "from": "station",
+  "return_at": "asnieres_stop",
+  "back_label": "Walk back into Paris",
+  "eras": [
+   "1887"
+  ],
+  "fare": 0,
+  "minutes": 90,
+  "lives": [
+   "van_gogh"
+  ],
+  "hint": "The river, the bridges, the restaurants and the factories: everything Seurat painted, in your own colours."
+ }
+}

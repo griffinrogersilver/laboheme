@@ -413,6 +413,8 @@ _steps_known = {f"{_pid}:{_s['id']}" for _pid, _p in plots.items() for _s in _p.
 for _sid in (load("manifest.json") or {}).get("scenes", []):
     _sc = load(f"scenes/{_sid}.json") or {}
     _r = _sc.get("reach", {})
+    if _r.get("requires_flag") and _r["requires_flag"] not in _choice_flags:
+        errors.append(f"scene {_sid}: reach needs flag {_r['requires_flag']}, which no choice sets")
     for _c in _r.get("careers", []):
         if _c not in _careers_known:
             errors.append(f"scene {_sid}: reach names unknown career {_c}")

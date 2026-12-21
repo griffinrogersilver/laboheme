@@ -235,13 +235,19 @@
   {
    "id": "summer",
    "title": "Juan-les-Pins",
-   "intro": "Summer comes. You take the family to the Riviera, as you did last summer.",
-   "objective": "Reach painting level 9.",
+   "intro": "Summer comes. You take the family to the Riviera, as you did last summer: Juan-les-Pins, and lunches with the Murphys on their beach.",
+   "objective": "Reach painting level 9, and draw the bathers on the beach at La Garoupe.",
    "conditions": [
     {
      "type": "skill",
      "skill": "painting",
      "level": 9
+    },
+    {
+     "type": "counter",
+     "key": "action:rv_draw",
+     "delta": 1,
+     "label": "Draw the bathers"
     }
    ],
    "rewards": {

@@ -1,0 +1,156 @@
+{
+ "id": "london",
+ "name": "London",
+ "note": "Day 179, a life place: London, where Verlaine and Rimbaud lived from September 1872, among the French exiles of the Commune.",
+ "map": [
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "srrrrrrrrrrrrrrsssrrrrrrrrrrrrsssrrrrrrrrrrrrrrs",
+  "srrrrrrrrrrrrrrsssrrrrrrrrrrrrsssrrrrrrrrrrrrrrs",
+  "s##############sss############sss##############s",
+  "s##############sss############sss##############s",
+  "s##############sss############sss##############s",
+  "ssssssssHsssssssssssssssssssssssssssssssOsssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssPsssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "srrrrrrrrrrrrrrsssrrrrrrrrrrrrrssrrrrrrrrrrrrrrs",
+  "srrrrrrrrrrrrrrsssrrrrrrrrrrrrrssrrrrrrrrrrrrrrs",
+  "s##############sss#############ss##############s",
+  "s##############sss#############ss##############s",
+  "s##############sss#############ss##############s",
+  "ssssssssssssssssss#############sssssssssssssssss",
+  "ssssssssssssssssss#############sssssssssssssssss",
+  "ssssssssssssssssss#############sssssssssssssssss",
+  "ssZsssssssssssssssssssssMsssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss"
+ ],
+ "legend": {
+  "s": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  }
+ },
+ "slots": {
+  "H": "howland_street",
+  "M": "british_museum",
+  "O": "soho_exiles",
+  "P": "london_pub",
+  "Z": "london_stop"
+ },
+ "slot_tiles": {
+  "H": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "M": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "O": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "P": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "Z": {
+   "tile": "street",
+   "vary": "street3"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [
+  {
+   "x": 1,
+   "y": 1,
+   "w": 14,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 101,
+   "wall": "#6a5a52"
+  },
+  {
+   "x": 18,
+   "y": 1,
+   "w": 12,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 102,
+   "wall": "#5e5048"
+  },
+  {
+   "x": 33,
+   "y": 1,
+   "w": 14,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 103,
+   "wall": "#6e6058"
+  },
+  {
+   "x": 1,
+   "y": 14,
+   "w": 14,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 104,
+   "wall": "#5a4e48"
+  },
+  {
+   "x": 33,
+   "y": 14,
+   "w": 14,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 105,
+   "wall": "#665850"
+  }
+ ],
+ "garlands": [],
+ "exits": {},
+ "props": [
+  {
+   "kind": "pantheon",
+   "x": 21,
+   "y": 16,
+   "solid": true,
+   "note": "The British Museum, its reading room under the great dome. You can get a reader's ticket if someone vouches for you."
+  }
+ ],
+ "residents": [],
+ "reach": {
+  "label": "Take the boat train to London",
+  "from": "station",
+  "return_at": "london_stop",
+  "back_label": "Take the boat train back to Paris",
+  "eras": [
+   "1872"
+  ],
+  "fare": 0,
+  "minutes": 720,
+  "lives": [
+   "verlaine",
+   "rimbaud"
+  ],
+  "hint": "Fog, gin, the docks, the French exiles in Soho, and a room on Howland Street."
+ }
+}

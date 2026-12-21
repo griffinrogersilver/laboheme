@@ -241,6 +241,41 @@
    ]
   },
   {
+   "id": "asnieres",
+   "title": "Asnières",
+   "intro": "Spring comes. You walk out along the river to Asnières, where Émile Bernard's parents have a house with a wooden studio in the garden. The light there is not the light of the studio.",
+   "objective": "Walk out to Asnières, paint beside Bernard, and paint the Restaurant de la Sirène.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:asnieres",
+     "delta": 1,
+     "label": "Go to Asnières"
+    },
+    {
+     "type": "counter",
+     "key": "action:as_bernard",
+     "delta": 1,
+     "label": "Paint with Bernard"
+    },
+    {
+     "type": "counter",
+     "key": "action:as_sirene",
+     "delta": 1,
+     "label": "Paint the Sirène"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 20
+    },
+    "needs": {
+     "inspiration": 15
+    }
+   },
+   "outro": "Your palette goes light that summer: bridges, restaurants, couples on the towpath, dabs of pure colour. Bernard and you quarrel about everything and stay friends."
+  },
+  {
    "id": "petit",
    "title": "Painters of the Petit Boulevard",
    "intro": "You organise a show with Bernard, Anquetin and Toulouse-Lautrec in a big working-class restaurant, calling yourselves painters of the “Petit Boulevard”, as opposed to the established Impressionists of the grand boulevards.",

@@ -2743,5 +2743,341 @@
   "actions": [],
   "outdoor": true,
   "map_label": false
+ },
+ {
+  "id": "bernard_studio",
+  "name": "Émile Bernard's studio",
+  "description": "A wooden studio in the garden of Bernard's parents' house, smelling of turpentine and arguments.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "as_bernard",
+    "label": "Paint side by side with Bernard",
+    "minutes": 180,
+    "needs": {
+     "social": 10,
+     "energy": -10,
+     "inspiration": -4
+    },
+    "xp": {
+     "painting": 14
+    }
+   }
+  ]
+ },
+ {
+  "id": "la_sirene",
+  "name": "Restaurant de la Sirène",
+  "description": "A riverside restaurant with an arbour, where boatmen and their girls eat fried fish on Sundays.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "as_sirene",
+    "label": "Paint the Sirène and its terrace",
+    "minutes": 180,
+    "needs": {
+     "energy": -10,
+     "inspiration": -6
+    },
+    "produce": {
+     "type": "painting",
+     "skill": "painting",
+     "base_value": 50
+    },
+    "xp": {
+     "painting": 12
+    }
+   },
+   {
+    "id": "as_lunch",
+    "label": "Lunch under the arbour",
+    "minutes": 60,
+    "cost": 2,
+    "needs": {
+     "hunger": 40,
+     "social": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "asnieres_bank",
+  "name": "The riverbank",
+  "description": "Towpaths, rowing boats, the bridges, and the factory chimneys of Clichy across the water.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "as_bank",
+    "label": "Paint the bridges and the river",
+    "minutes": 180,
+    "needs": {
+     "energy": -10,
+     "inspiration": -6
+    },
+    "produce": {
+     "type": "painting",
+     "skill": "painting",
+     "base_value": 50
+    },
+    "xp": {
+     "painting": 12
+    },
+    "weather": "dry"
+   }
+  ]
+ },
+ {
+  "id": "asnieres_stop",
+  "name": "The road into Paris",
+  "description": "The road back through Clichy to the city.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
+ },
+ {
+  "id": "howland_street",
+  "name": "34 Howland Street",
+  "description": "Two rooms near Fitzroy Square, cold, cheap, and full of each other's poems.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "ld_write",
+    "label": "Write by the window in Howland Street",
+    "minutes": 150,
+    "needs": {
+     "inspiration": -8,
+     "energy": -6
+    },
+    "xp": {
+     "poetry": 14
+    }
+   },
+   {
+    "id": "ld_rest",
+    "label": "Sleep off the night",
+    "minutes": 240,
+    "needs": {
+     "energy": 24
+    }
+   }
+  ]
+ },
+ {
+  "id": "british_museum",
+  "name": "The British Museum",
+  "description": "The great reading room under the dome, and a reader's ticket that took a week to get.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "ld_reading",
+    "label": "Read all day under the dome",
+    "minutes": 240,
+    "needs": {
+     "inspiration": 16,
+     "energy": -6
+    },
+    "xp": {
+     "poetry": 10,
+     "prose": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "soho_exiles",
+  "name": "The exiles' café in Soho",
+  "description": "French Communards in exile, arguing over coffee and the French papers.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "ld_exiles",
+    "label": "Talk politics with the Communard exiles",
+    "minutes": 90,
+    "needs": {
+     "social": 16
+    },
+    "xp": {
+     "charm": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "london_pub",
+  "name": "A London pub",
+  "description": "Gin, porter, gaslight and a language you're learning a word at a time.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "ld_pub",
+    "label": "Drink and listen to the English",
+    "minutes": 120,
+    "cost": 2,
+    "needs": {
+     "social": 12,
+     "inspiration": 8,
+     "energy": -8
+    },
+    "xp": {
+     "charm": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "london_stop",
+  "name": "Charing Cross",
+  "description": "The station, and the boat train back to France.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
+ },
+ {
+  "id": "villa_america",
+  "name": "Villa America",
+  "description": "Gerald and Sara Murphy's white villa above the cape, with a garden of mimosa and heliotrope and a sign on the gate.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "rv_dinner",
+    "label": "Dine on the terrace at Villa America",
+    "minutes": 150,
+    "needs": {
+     "social": 22,
+     "hunger": 40,
+     "inspiration": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "garoupe_beach",
+  "name": "La Garoupe beach",
+  "description": "A little beach the Murphys raked clean of seaweed themselves, now the best address on the coast.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "rv_swim",
+    "label": "Swim and lie in the sun at La Garoupe",
+    "minutes": 120,
+    "needs": {
+     "energy": 10,
+     "inspiration": 12
+    }
+   },
+   {
+    "id": "rv_draw",
+    "label": "Draw the bathers on the beach",
+    "minutes": 120,
+    "needs": {
+     "inspiration": -4
+    },
+    "xp": {
+     "painting": 10,
+     "prose": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "hotel_du_cap",
+  "name": "The Hôtel du Cap",
+  "description": "A grand hotel that used to close for the summer, until the Murphys talked it into staying open.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "rv_bar",
+    "label": "Drink at the Hôtel du Cap",
+    "minutes": 90,
+    "cost": 6,
+    "needs": {
+     "social": 14,
+     "energy": -4
+    }
+   }
+  ]
+ },
+ {
+  "id": "riviera_stop",
+  "name": "Juan-les-Pins station",
+  "description": "The little station among the pines.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
+ },
+ {
+  "id": "algren_flat",
+  "name": "Algren's flat",
+  "description": "A cold-water flat on Wabansia Avenue: a kitchen, a typewriter, an icebox and Nelson Algren.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "ch_algren",
+    "label": "Spend the day with Algren",
+    "minutes": 180,
+    "needs": {
+     "social": 20,
+     "inspiration": 10
+    }
+   },
+   {
+    "id": "ch_write",
+    "label": "Write at Algren's kitchen table",
+    "minutes": 150,
+    "needs": {
+     "inspiration": -8
+    },
+    "xp": {
+     "prose": 14
+    }
+   }
+  ]
+ },
+ {
+  "id": "polish_bar",
+  "name": "A Polish bar",
+  "description": "A bar under the El, full of Poles, boxers, and people Algren writes about.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "ch_bar",
+    "label": "Drink beer in a Polish bar",
+    "minutes": 90,
+    "cost": 2,
+    "needs": {
+     "social": 14,
+     "inspiration": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "el_station",
+  "name": "The El",
+  "description": "The elevated railway, rattling over the West Side at all hours.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "ch_el",
+    "label": "Ride the El across the city",
+    "minutes": 90,
+    "needs": {
+     "inspiration": 12,
+     "energy": -4
+    }
+   }
+  ]
+ },
+ {
+  "id": "chicago_stop",
+  "name": "The Municipal Airport",
+  "description": "Chicago's airport on the South Side (renamed Midway in 1949), and the long flight back to Paris.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
  }
 ]
