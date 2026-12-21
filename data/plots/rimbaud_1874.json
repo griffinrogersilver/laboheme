@@ -98,8 +98,8 @@
    "conditions": [
     {
      "type": "money",
-     "value": 100,
-     "label": "₣ 100 in hand"
+     "label": "₣ 100 in hand",
+     "amount": 100
     }
    ],
    "rewards": {
