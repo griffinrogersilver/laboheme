@@ -4,18 +4,18 @@
  "note": "Day 175, a life place: the stage, the wings, a dressing room and a rehearsal room. Its name changes with the singer and with what has happened in their life.",
  "map": [
   "################################################",
-  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
-  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
-  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
-  "#dddddddddddddddddddddd#dddddddddddddddddDddddd#",
-  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
-  "#dddddddddSdddddddddddddddddWdddddd#ddddddddddd#",
-  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
-  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
-  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
-  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
-  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
-  "#dddddddddddddddddddddd#ddddddddddd#ddddddddddd#",
+  "#ssssssssssssssssssssss#ddddddddddd#ddddddddddd#",
+  "#ssssssssssssssssssssss#ddddddddddd#ddddddddddd#",
+  "#ssssssssssssssssssssss#ddddddddddd#ddddddddddd#",
+  "#ssssssssssssssssssssss#dddddddddddddddddDddddd#",
+  "#ssssssssssssssssssssss#ddddddddddd#ddddddddddd#",
+  "#sssssssssSssssssssssssdddddWdddddd#ddddddddddd#",
+  "#ssssssssssssssssssssss#ddddddddddd#ddddddddddd#",
+  "#ssssssssssssssssssssss#ddddddddddd#ddddddddddd#",
+  "#ssssssssssssssssssssss#ddddddddddd#ddddddddddd#",
+  "#ssssssssssssssssssssss#ddddddddddd#ddddddddddd#",
+  "#ssssssssssssssssssssss#ddddddddddd#ddddddddddd#",
+  "#ssssssssssssssssssssss#ddddddddddd#ddddddddddd#",
   "##########d#################d#######ddddddddddd#",
   "#dddddddddddddddddddddddddddddddddd#ddddddddddd#",
   "#dddddddddddddddddddddddddddddddddd#ddddddddddd#",
@@ -30,12 +30,16 @@
  ],
  "legend": {
   "d": {
-   "tile": "floor"
+   "tile": "boards",
+   "vary": "street3"
   },
   "#": {
-   "tile": "wall",
-   "vary": "wall",
+   "tile": "inner_wall",
    "solid": true
+  },
+  "s": {
+   "tile": "stage",
+   "vary": "street3"
   }
  },
  "slots": {
@@ -47,19 +51,24 @@
  },
  "slot_tiles": {
   "S": {
-   "tile": "floor"
+   "tile": "stage",
+   "vary": "street3"
   },
   "W": {
-   "tile": "floor"
+   "tile": "boards",
+   "vary": "street3"
   },
   "D": {
-   "tile": "floor"
+   "tile": "boards",
+   "vary": "street3"
   },
   "R": {
-   "tile": "floor"
+   "tile": "boards",
+   "vary": "street3"
   },
   "E": {
-   "tile": "floor"
+   "tile": "boards",
+   "vary": "street3"
   }
  },
  "solid_slots": [],

@@ -159,6 +159,12 @@ func tile(kind: String, pal: Dictionary, variant: int = 0) -> ImageTexture:
 			_bench(img)
 		"floor":
 			_floor(img, Color(pal.get("floor", "#7a5a3a")))
+		"boards":   # day 176: long floorboards for interiors
+			_boards(img, Color(pal.get("boards", "#8a6440")), rng, variant)
+		"stage":   # day 176: pale stage boards
+			_boards(img, Color(pal.get("stage", "#b08a58")), rng, variant)
+		"inner_wall":   # day 176: a plain painted interior wall with a skirting board
+			_inner_wall(img, Color(pal.get("inner_wall", "#4a3a3a")))
 		"path":   # v3.2: a country lane of packed earth
 			_speckle(img, Color(pal.get("quay", "#9a8f80")).lerp(Color(0.62, 0.5, 0.34), 0.55), rng, 0.1)
 		"poppies":   # v3.2: Monet's poppy fields
@@ -337,6 +343,35 @@ func _bench(img: Image) -> void:
 	for y in range(10, 14):
 		img.set_pixel(3, y, iron)
 		img.set_pixel(12, y, iron)
+
+
+## Day 176: floorboards 4 px wide running across the tile, joints far apart, a little grain.
+func _boards(img: Image, base: Color, rng: RandomNumberGenerator, variant: int) -> void:
+	for y in TILE:
+		var row := y / 4
+		var shade := base.darkened(0.06 * ((row + variant) % 3))
+		var joint := (row * 7 + variant * 5) % TILE
+		for x in TILE:
+			var c := shade
+			if y % 4 == 3:
+				c = base.darkened(0.3)
+			elif x == joint:
+				c = base.darkened(0.22)
+			elif rng.randf() < 0.06:
+				c = shade.darkened(0.08)
+			img.set_pixel(x, y, c)
+
+
+## Day 176: a plain interior wall: flat paint, a lighter rail near the top, a dark skirting below.
+func _inner_wall(img: Image, base: Color) -> void:
+	for y in TILE:
+		for x in TILE:
+			var c := base
+			if y == 3:
+				c = base.lightened(0.18)
+			elif y >= TILE - 3:
+				c = base.darkened(0.35)
+			img.set_pixel(x, y, c)
 
 
 func _floor(img: Image, base: Color) -> void:
