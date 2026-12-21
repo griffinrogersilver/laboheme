@@ -72,6 +72,19 @@
        "prose": 30
       }
      }
+    },
+    {
+     "id": "gertrude",
+     "label": "Ask Gertrude to read the stories first",
+     "requires": {
+      "rel:stein": 40
+     },
+     "text": "She reads them in her armchair and tells you to begin over again, and concentrate. (Stein read and criticised Hemingway's early work at the rue de Fleurus.)",
+     "rewards": {
+      "xp": {
+       "prose": 30
+      }
+     }
     }
    ],
    "rewards": {}

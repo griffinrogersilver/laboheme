@@ -153,6 +153,8 @@ in `scripts/world/name_tag.gd`, and title-screen layout constants at the top of
   what's missing ("🔒 … [needs Charm 4 (you: 2)]") until you have it; `Plots.choose` refuses it.
   Every decision must keep one option anyone can take (the validator checks), and the label must
   not carry its own `[...]` tag: the game adds it.
+- A decision can also open with friendship: `"requires": {"rel:zola": 40}` (day 187); the lock
+  reads "Friendship with Émile Zola 40 (you: 12)".
 - `scripts/systems/skill_gates.gd` answers the questions (met, missing, story_needs) and changes
   nothing. The playthrough bot trains a gated skill with the best action that raises it.
 

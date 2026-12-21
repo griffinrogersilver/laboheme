@@ -37,6 +37,20 @@
        "inspiration": 10
       }
      }
+    },
+    {
+     "id": "zola_loan",
+     "label": "Ask Émile to lend you money, so your father need never know",
+     "requires": {
+      "rel:zola": 40
+     },
+     "text": "He sends it by return of post, and never mentions it again. (When Cézanne's father cut his allowance in 1878, Zola did help him with money.)",
+     "rewards": {
+      "money": 30,
+      "needs": {
+       "social": 8
+      }
+     }
     }
    ]
   },

@@ -211,6 +211,19 @@
        "painting": 40
       }
      }
+    },
+    {
+     "id": "clemenceau",
+     "label": "Let Clemenceau talk you out of it",
+     "requires": {
+      "rel:clemenceau": 40
+     },
+     "text": "He sits with you in front of the panel and argues until you put the knife down. (Clemenceau spent years coaxing Monet to finish and deliver the panels.)",
+     "rewards": {
+      "needs": {
+       "inspiration": 15
+      }
+     }
     }
    ]
   },

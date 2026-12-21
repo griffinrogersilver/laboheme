@@ -148,6 +148,7 @@ func _ready() -> void:
 	test_skill_gates()
 	test_skill_unlocks()
 	test_learning_mood()
+	test_friendship_gates()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3219,3 +3220,22 @@ func test_learning_mood() -> void:
 	Game.add_skill_xp("prose", 40)
 	check(int(Game.skills_xp["prose"]) - x0 == 24, "exhausted and hungry: much less")
 	check(String(Leveling.learning()["why"]).contains("exhausted"), "and the game says why")
+
+
+## Day 187: decisions can also open with friendship ("rel:zola": 40).
+func test_friendship_gates() -> void:
+	var SG = load("res://scripts/systems/skill_gates.gd")
+	Game.new_game("cezanne", {})
+	Game.ui_lock = 0
+	Game.relationships["zola"] = 10
+	check(not SG.met({"rel:zola": 40}), "not yet close enough to Zola")
+	check(SG.missing({"rel:zola": 40}) == "Friendship with Émile Zola 40 (you: 10)", "the lock says who and how close")
+	Game.relationships["zola"] = 45
+	check(SG.met({"rel:zola": 40}), "close enough now")
+	var opts: Array = []
+	for st in Data.plots["cezanne"]["steps"]:
+		if st["id"] == "letter":
+			opts = st["choices"]
+	var loan: Dictionary = opts.filter(func(c): return c["id"] == "zola_loan")[0]
+	check(SG.choice_open(loan), "so Zola's loan is on offer")
+	check(SG.story_needs().keys().all(func(k): return not String(k).begins_with("rel:")), "friendships stay off the Skills page")
