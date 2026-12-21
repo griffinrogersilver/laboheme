@@ -55,6 +55,55 @@
    "outro": "He is seventeen and frightening. You cannot stop thinking about what he says."
   },
   {
+   "id": "lodging",
+   "title": "Where he sleeps",
+   "intro": "Mathilde's parents have had enough: the boy is rude, dirty, and has broken a crucifix. He can't stay in the house on the rue Nicolet.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:verlaine:lodging",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "garret",
+     "label": "Pay for a garret for him yourself",
+     "text": "A room under the roofs, paid with Mathilde's money. She notices.",
+     "rewards": {
+      "needs": {
+       "social": 10
+      }
+     }
+    },
+    {
+     "id": "friends",
+     "label": "Let him sleep wherever the poets will have him",
+     "text": "He moves from floor to floor, and makes enemies on every one.",
+     "rewards": {
+      "needs": {
+       "inspiration": 10
+      }
+     }
+    },
+    {
+     "id": "banville",
+     "label": "Ask Banville to lend him a room",
+     "text": "Banville takes him in, kindly. Within days the boy is thrown out for stripping naked and throwing the furniture out of the window. (Banville did lodge Rimbaud briefly in 1871.)",
+     "rewards": {
+      "needs": {
+       "social": 8,
+       "inspiration": 12
+      }
+     },
+     "requires": {
+      "rel:banville": 30
+     }
+    }
+   ]
+  },
+  {
    "id": "corner",
    "title": "A corner of the table",
    "intro": "Henri Fantin-Latour is painting a group portrait of poets for the Salon: men in black around the end of a dinner table.",

@@ -240,6 +240,60 @@
    ]
   },
   {
+   "id": "bal",
+   "title": "The big picture",
+   "intro": "You want to paint the whole Sunday crowd at the Moulin de la Galette: a canvas almost two metres wide.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:renoir:bal",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "carry",
+     "label": "Paint it on the spot, and carry the canvas up the hill every day",
+     "text": "Your friends help you lug it up from the rue Cortot, every afternoon, and the wind nearly takes it off twice. (Renoir painted the Bal du moulin de la Galette largely on the spot, in 1876.)",
+     "rewards": {
+      "xp": {
+       "painting": 30
+      }
+     }
+    },
+    {
+     "id": "studio",
+     "label": "Work from sketches in the studio",
+     "text": "Easier on the back. The light is never quite the same.",
+     "rewards": {
+      "xp": {
+       "painting": 15
+      },
+      "needs": {
+       "energy": 10
+      }
+     }
+    },
+    {
+     "id": "models",
+     "label": "Persuade the girls of Montmartre to pose, in the dance itself",
+     "text": "They do it for fun, and for the cake. (Renoir's friends and local girls posed for the dancers.)",
+     "rewards": {
+      "xp": {
+       "painting": 40
+      },
+      "needs": {
+       "social": 15
+      }
+     },
+     "requires": {
+      "charm": 4
+     }
+    }
+   ]
+  },
+  {
    "id": "pleasure",
    "title": "Pleasure",
    "intro": "\"Why shouldn't painting be pretty?\" you tell anyone who'll listen. \"There are enough unpleasant things in the world.\"",
