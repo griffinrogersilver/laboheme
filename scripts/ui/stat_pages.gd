@@ -68,6 +68,9 @@ static func _skills() -> Array:
 			return needs.has(a)
 		return int(Game.skills_xp.get(a, 0)) > int(Game.skills_xp.get(b, 0)))
 	var out: Array = []
+	var learn: Dictionary = Leveling.learning()   # day 186
+	if float(learn["rate"]) != 1.0:
+		out.append(row("Learning", -1.0, "×%.2f (%s)" % [float(learn["rate"]), learn["why"]], GOOD if float(learn["rate"]) > 1.0 else BAD))
 	for k in keys:
 		var xp := int(Game.skills_xp.get(k, 0))
 		var note := ("story needs %d" % int(needs[k])) if needs.has(k) else ""
