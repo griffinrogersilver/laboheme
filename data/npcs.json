@@ -1188,6 +1188,11 @@
    "address": "Above Shakespeare and Company, 37 rue de la Bûcherie",
    "area": "Latin Quarter",
    "exit": "south"
+  },
+  "teaches": {
+   "skill": "prose",
+   "level": 6,
+   "how": "He gives you a bed among the books, and tells you to read one a day."
   }
  },
  {
@@ -1217,6 +1222,11 @@
    "address": "A studio flat in the Marais",
    "area": "Marais",
    "exit": "east"
+  },
+  "teaches": {
+   "skill": "painting",
+   "level": 5,
+   "how": "She shows you how to cut a stencil and pull a poster in an afternoon."
   }
  },
  {
@@ -1273,6 +1283,11 @@
    "address": "A flat on the Île Saint-Louis",
    "area": "Île Saint-Louis",
    "exit": "east"
+  },
+  "teaches": {
+   "skill": "commerce",
+   "level": 6,
+   "how": "She explains how a gallery really pays for itself."
   }
  },
  {
@@ -1457,7 +1472,12 @@
      "1947"
     ]
    }
-  ]
+  ],
+  "teaches": {
+   "skill": "prose",
+   "level": 9,
+   "how": "He talks at you through a cloud of smoke, about freedom and about your second paragraph."
+  }
  },
  {
   "id": "beauvoir",
@@ -1524,7 +1544,12 @@
      "1947"
     ]
    }
-  ]
+  ],
+  "teaches": {
+   "skill": "prose",
+   "level": 9,
+   "how": "She reads your pages with a pen in hand, precise and unsparing."
+  }
  },
  {
   "id": "camus",
@@ -3425,7 +3450,12 @@
      "The little label can't pay. We'll manage."
     ]
    }
-  ]
+  ],
+  "teaches": {
+   "skill": "music",
+   "level": 6,
+   "how": "He plays a tune from Brest until you can play it back."
+  }
  },
  {
   "id": "salis",

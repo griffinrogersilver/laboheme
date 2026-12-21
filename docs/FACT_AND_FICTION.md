@@ -672,5 +672,6 @@ Friends who teach will give you a lesson. Some of this is documented: Pissarro t
 and Bernard studied; Blanche Hoschedé-Monet was Monet's pupil; Stein read and corrected
 Hemingway's early work; Banville and Verlaine read young poets' work. Others (Zola, Salis,
 Durand-Ruel, Foujita, Man Ray, Éluard, Breton, Cocteau, Queneau, Camus) gave advice, held court
-or ran circles where people learned, and the game turns that into lessons. The lines they
-say are invented.
+or ran circles where people learned, and the game turns that into lessons. In 1971, George Whitman really did lodge young writers among the books at Shakespeare
+and Company; Sartre and Beauvoir teaching is the game's licence; the poster artist, the gallerist
+and Yann are invented. The lines they say are invented.
