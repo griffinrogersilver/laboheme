@@ -9,6 +9,7 @@ extends RefCounted
 ##   atelier    — brick, a huge north-light studio window under the roof
 ##   deco       — 1920s Art Deco: stepped top, vertical fins, black-and-gold shopfront
 ##   cafe       — a painted wooden café front with a lettered band
+##   cottage    — day 205: a low Breton granite cottage, slate roof, small shuttered windows
 ## Every colour and proportion is a constant or a parameter here; nothing else draws buildings.
 
 const T := 16
@@ -26,6 +27,7 @@ const STYLE_WALLS := {
 	"atelier": ["#9c5a43", "#a8664a", "#8e4f3c"],
 	"deco": ["#e6dccb", "#d7d0c2", "#c9c3b5"],
 	"cafe": ["#cfc1a2", "#d9b98c"],
+	"cottage": ["#9a9890", "#8e8c86", "#a4a098"],
 }
 const SHUTTERS := ["#4f6b4a", "#3f5f7a", "#7a4a3a", "#56704f"]
 const SHOPS := {
@@ -85,6 +87,10 @@ static func building(spec: Dictionary, pal: Dictionary, lit: bool) -> ImageTextu
 			_deco_top(img, w, roof_h, wall)
 			_fins(img, w, roof_h, h - shop_h, wall)
 			_floors(img, w, roof_h + 2, h - shop_h, wall, rng, lit, 12, 8, 12, false, Color(), false)
+		"cottage":   # day 205 (owner's choice for Rozven): granite and slate
+			_slate_roof(img, w, roof_h, rng)
+			_granite(img, 0, roof_h, w, h - roof_h, wall, rng)
+			_floors(img, w, roof_h + 4, h - shop_h, wall, rng, lit, 14, 7, 14, false, shutter, false)
 		"cafe":
 			_mansard(img, w, roof_h, rng)
 			_floors(img, w, roof_h, h - shop_h, wall, rng, lit, 11, 7, 12, true, Color(), false)
@@ -197,6 +203,37 @@ static func _bricks(img: Image, x0: int, y0: int, w: int, h: int, base: Color) -
 			var row := (y - y0) / 3
 			if (y - y0) % 3 == 2 or (x + (3 if row % 2 else 0)) % 7 == 6:
 				img.set_pixel(x, y, base.darkened(0.25))
+
+
+## Day 205: rough granite blocks of uneven size, the Breton way.
+static func _granite(img: Image, x0: int, y0: int, w: int, h: int, base: Color, rng: RandomNumberGenerator) -> void:
+	var y := y0
+	while y < y0 + h:
+		var bh := 4 + rng.randi() % 3
+		var x := x0 - rng.randi() % 6
+		while x < x0 + w:
+			var bw := 6 + rng.randi() % 7
+			var c := base.lerp(Color(0.62, 0.6, 0.55), rng.randf() * 0.4).darkened(rng.randf() * 0.12)
+			_rect(img, x, y, bw - 1, bh - 1, c)
+			_rect(img, x + bw - 1, y, 1, bh, base.darkened(0.35))
+			x += bw
+		_rect(img, x0, y + bh - 1, w, 1, base.darkened(0.35))
+		y += bh
+
+
+## Day 205: a steep slate roof, blue-grey, with one granite chimney at the gable.
+static func _slate_roof(img: Image, w: int, roof_h: int, rng: RandomNumberGenerator) -> void:
+	var slate := Color(0.27, 0.3, 0.36).lerp(Color(0.32, 0.34, 0.4), rng.randf())
+	for y in roof_h:
+		for x in w:
+			var c := slate
+			if y % 3 == 2:
+				c = slate.darkened(0.25)
+			elif (x + (y / 3) * 3) % 6 == 0:
+				c = slate.darkened(0.15)
+			img.set_pixel(x, y, c)
+	_rect(img, 3, 0, 6, roof_h - 4, Color(0.55, 0.54, 0.5))
+	_rect(img, 3, 0, 6, 2, Color(0.35, 0.34, 0.32))
 
 
 static func _studio_window(img: Image, w: int, y: int, lit: bool, rng: RandomNumberGenerator) -> void:

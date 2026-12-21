@@ -98,10 +98,10 @@
    "y": 3,
    "w": 12,
    "h": 5,
-   "style": "plaster",
+   "style": "cottage",
    "shop": "",
    "seed": 201,
-   "wall": "#e8e0d0"
+   "shutter": "#3f5f7a"
   }
  ],
  "garlands": [],

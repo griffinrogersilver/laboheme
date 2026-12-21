@@ -44,3 +44,8 @@ PC sync, CI green). Notify the owner's phone **only for problems**.
       (this session may not edit releases; v3.3.0 was the same); CI now attaches the notes file
       to future releases (`ci/release-notes`).
 - [x] Morning: docs/STATUS.md refreshed; the 12 questions in docs/CREATIVE_CHOICES.md, to ask first
+
+## Morning (12:30)
+
+The owner answered all twelve: every built version kept, plus Jeanne's second decision (the
+dead man's library) and a granite-cottage front for Rozven, both built on day 205.
