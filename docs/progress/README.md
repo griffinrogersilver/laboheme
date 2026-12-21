@@ -41,6 +41,7 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 159–163](days-159-163.md) | 159-163 | Owner's interview; v3.2.0 published; fuller first stories for eleven lives | 5 |
 | [Days 164–168](days-164-168.md) | 164-168 | Every life deeper; painters rebalanced; clearer choices | 5 |
 | [Days 169–173](days-169-173.md) | 169-173 | Annie Kerlan; Montmartre in 1925; Satie's last year | 5 |
+| [Days 174–178](days-174-178.md) | 174-178 | A bot that plays every story; life places for every career | 5 |
 
 ## Long-lived branches
 
