@@ -78,3 +78,7 @@ cd bohemian-paris && git fetch origin '+refs/tags/*:refs/tags/*'
 # or rebuild every checkpoint as its own folder:
 bash tools/recreate_checkpoints.sh ../bohemian-paris-day-20.bundle recreated
 ```
+
+## Extra backup, 21 December 2026 (day 197)
+
+`bohemian-paris-backup-2026-12-21-day197.bundle`: every branch and tag (421 refs) at main `2479768`, made at the owner's request; sha256 starts `90b285e5676a3f24`. A matching copy is in `C:\dev\bohemian-paris-backups` on the PC, and the branch `backup/2026-12-21-day197` on GitHub points at the same commit. Restore with `git clone -b main <bundle> bohemian-paris`.
