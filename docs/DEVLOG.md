@@ -869,3 +869,15 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 - Day 184: the playthrough bot chases reputation and money, makes the right kind of work, finishes full drafts and stops when a step moves on: every life finishes with no slow steps and no dead ends. Checkpoint.
 
 **Verified:** 5821/5821 tests in the Godot editor on the target machine and in CI; smoke shots checked by eye.
+
+## Checkpoint 47 — Day 188 (skills, the Sims way)
+
+**Built**
+- Day 185: skill unlocks at levels 3, 5 and 7 of every skill; their pay set below career work.
+- Day 186: learning rate follows mood (inspired faster; exhausted or hungry slower).
+- Day 187: friendship gates on decisions; the bot passes over locked unlocks.
+- Day 188: progress report 184–188; checkpoint.
+
+**Verified:** 5952/5952 tests in CI and (through day 187) in the Godot editor on the target machine; every life's playthrough clean.
+
+**Note:** the PC copy of this checkpoint's bundle waits for the next sync (the device connection was limited today).

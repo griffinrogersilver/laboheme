@@ -43,6 +43,7 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 169–173](days-169-173.md) | 169-173 | Annie Kerlan; Montmartre in 1925; Satie's last year | 5 |
 | [Days 174–178](days-174-178.md) | 174-178 | A bot that plays every story; life places for every career | 5 |
 | [Days 179–183](days-179-183.md) | 179-183 | Places that follow the lives; skill gates, Sims-style | 5 |
+| [Days 184–188](days-184-188.md) | 184-188 | Skills the Sims way: unlocks, mood, friendship gates | 5 |
 
 ## Long-lived branches
 
