@@ -27,13 +27,16 @@ func _step(delta: float, dir: Vector2, _act: bool) -> void:
 		var needed := _since_needed >= 2 or rng.randf() < 0.45
 		var idx := next_line if needed else rng.randi() % VERSES.size()
 		_since_needed = 0 if idx == next_line else _since_needed + 1
-		leaves.append({"pos": Vector2(rng.randf_range(50, W - 50), 30), "text": idx, "sway": rng.randf() * TAU})
+		var x := rng.randf_range(50, W - 50)
+		if idx == next_line and absf(x - me_x) < 110.0:
+			x = fmod(x + 220.0, W - 100.0) + 50.0   # the line you need never falls into your hands
+		leaves.append({"pos": Vector2(x, 30), "text": idx, "sway": rng.randf() * TAU})
 	for l in leaves:
 		var p: Vector2 = l["pos"]
-		p.y += 55.0 * delta
+		p.y += 70.0 * delta
 		p.x += sin(t * 1.6 + float(l["sway"])) * 24.0 * delta
 		l["pos"] = p
-		if absf(p.y - CATCH_Y) < 10.0 and absf(p.x - me_x) < 30.0:
+		if absf(p.y - CATCH_Y) < 10.0 and absf(p.x - me_x) < 26.0:
 			if int(l["text"]) == next_line:
 				next_line += 1
 			l["pos"] = Vector2(p.x, H + 100)
