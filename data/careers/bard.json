@@ -33,49 +33,77 @@
    "title": "Café chanteur",
    "xp": 400,
    "text": "An organ-grinder lets you sing with his machine.",
-   "evolved_title": "Bar pianist"
+   "evolved_title": "Bar pianist",
+   "skills": {
+    "music": 2
+   }
   },
   {
    "title": "Cabaret regular",
    "xp": 800,
    "text": "Cafés pay you in soup and coins.",
-   "evolved_title": "Club regular"
+   "evolved_title": "Club regular",
+   "skills": {
+    "music": 3,
+    "charm": 2
+   }
   },
   {
    "title": "Headliner",
    "xp": 1400,
    "text": "The cabaret has you back every week.",
-   "evolved_title": "Bandleader"
+   "evolved_title": "Bandleader",
+   "skills": {
+    "music": 4
+   }
   },
   {
    "title": "Star of the boulevards",
    "xp": 2200,
    "text": "Your name is on the posters.",
-   "evolved_title": "Recording artist"
+   "evolved_title": "Recording artist",
+   "skills": {
+    "music": 5,
+    "charm": 3
+   }
   },
   {
    "title": "Composer of hits",
    "xp": 3300,
    "text": "Errand boys whistle your tunes.",
-   "evolved_title": "Hit-maker"
+   "evolved_title": "Hit-maker",
+   "skills": {
+    "music": 6
+   }
   },
   {
    "title": "Darling of Paris",
    "xp": 4700,
    "text": "Composers bring you songs.",
-   "evolved_title": "Star"
+   "evolved_title": "Star",
+   "skills": {
+    "music": 7,
+    "charm": 4
+   }
   },
   {
    "title": "Legend of the stage",
    "xp": 6400,
    "text": "All of Paris sings your choruses.",
-   "evolved_title": "Legend"
+   "evolved_title": "Legend",
+   "skills": {
+    "music": 8
+   }
   },
   {
    "title": "Immortal voice",
    "xp": 8500,
    "text": "Your songs will outlive the century.",
-   "evolved_title": "Icon"
+   "evolved_title": "Icon",
+   "skills": {
+    "music": 9,
+    "charm": 5
+   }
   }
  ],
  "actions": [

@@ -415,6 +415,14 @@ for _l in load("locations.json") or []:
             for _s, _lv in _sk.items():
                 if _s not in _skill_ids or not (isinstance(_lv, int) and 2 <= _lv <= 10):
                     errors.append(f"location {_l['id']} action {_a['id']}: bad unlock {_s} {_lv}")
+# Day 189: promotions can need skills; they must be real skills at levels 1-10.
+import glob as _glob
+for _cf in _glob.glob(os.path.join(ROOT, "careers", "*.json")):
+    _car = json.load(open(_cf, encoding="utf-8"))
+    for _n, _r in enumerate(_car.get("ranks", []), 1):
+        for _sk, _lv in (_r.get("skills") or {}).items():
+            if _sk not in _skill_ids or not (isinstance(_lv, int) and 1 <= _lv <= 10):
+                errors.append(f"career {_car['id']} rank {_n}: bad promotion skill {_sk} {_lv}")
 _choice_flags = {f"{_pid}:{_c['id']}" for _pid, _p in plots.items() for _s in _p.get("steps", []) for _c in _s.get("choices", [])}
 # day 159: flags that story actions set count as choices too (e.g. Verlaine's evening at home)
 _choice_flags |= {_f for _p in plots.values() for _s in _p.get("steps", []) for _a in _s.get("actions", []) for _f in _a.get("set_flags", [])}
