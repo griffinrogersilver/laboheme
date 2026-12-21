@@ -275,6 +275,19 @@
        "prose": 20
       }
      }
+    },
+    {
+     "id": "camus",
+     "label": "Ask Camus to stand with you",
+     "requires": {
+      "rel:camus": 40
+     },
+     "text": "He hesitates, and says he'll think about it. You stay friends, for now. (Sartre and Camus broke publicly in 1952.)",
+     "rewards": {
+      "needs": {
+       "social": 10
+      }
+     }
     }
    ]
   }

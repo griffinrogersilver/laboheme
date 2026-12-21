@@ -282,6 +282,20 @@
      "rewards": {
       "rep": 4
      }
+    },
+    {
+     "id": "defend",
+     "label": "Send your work, and stand up for Vincent in Brussels",
+     "requires": {
+      "rel:van_gogh": 40
+     },
+     "text": "When a Belgian painter sneers at Vincent's pictures, you challenge him to a duel. (At the Les XX banquet in January 1890 Lautrec did challenge Henry de Groux for insulting Van Gogh; the duel never happened.)",
+     "rewards": {
+      "rep": 3,
+      "needs": {
+       "social": 10
+      }
+     }
     }
    ]
   },
