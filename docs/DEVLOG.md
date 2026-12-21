@@ -881,3 +881,13 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 **Verified:** 5952/5952 tests in CI and (through day 187) in the Godot editor on the target machine; every life's playthrough clean.
 
 **Note:** the PC copy of this checkpoint's bundle waits for the next sync (the device connection was limited today).
+
+## Checkpoint 48 — Day 192 (promotions, the Skill book, mentors)
+
+**Built**
+- Day 189: promotions need skills, Sims-style; a promotion waits for the skill and comes through the moment it arrives.
+- Day 190: the Skill book, a Skills tab in the journal.
+- Day 191: mentors: historical teachers give lessons to friends, once a day, never past their own level.
+- Day 192: mentors in 1971; checkpoint.
+
+**Verified:** 5996/5996 tests in the Godot editor on the target machine and in CI; every life's playthrough clean.
