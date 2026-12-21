@@ -157,6 +157,7 @@ func _ready() -> void:
 	test_dali_1971()
 	test_life_places_6()
 	test_life_places_7()
+	test_gallery()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3391,3 +3392,56 @@ func test_life_places_7() -> void:
 	Game.ui_lock = 0
 	Game.era_id = "1929"
 	check(ST.reachable("riviera"), "and the Fitzgeralds to the Riviera")
+
+
+## Day 206: the Gallery. Works load, each has a level that plays to the end headless, a
+## finished life unlocks its artist's works, and scores keep the best.
+func test_gallery() -> void:
+	var G = load("res://scripts/systems/gallery.gd")
+	var SL = load("res://scripts/systems/save_load.gd")
+	check(G.works().size() >= 1, "the Gallery has works")
+	for w in G.works():
+		check(Data.characters.has(w.get("unlock_by", "")), "gallery %s unlocks from a real life" % w["id"])
+		var sc: Script = G.script_for(w)
+		check(sc != null, "gallery %s has a level" % w["id"])
+	# Unlocking: finishing van Gogh's story opens The Starry Night.
+	var old_unlock: String = SL.UNLOCK_PATH
+	var u_before: Array = SL.unlocks()
+	var had := u_before.has(G.unlock_key("van_gogh"))
+	G.on_plot_done("lost_hours")      # an "any" story unlocks nothing
+	check(SL.unlocks().size() == u_before.size(), "a story for anyone opens no gallery work")
+	G.on_plot_done("van_gogh")
+	check(G.is_unlocked(G.work("starry_night")), "finishing van Gogh's story opens The Starry Night")
+	if not had:
+		var f := FileAccess.open(old_unlock, FileAccess.WRITE)
+		f.store_string(JSON.stringify(u_before))
+		f.close()
+	# Records keep the best score only.
+	G.record_path = "user://test_gallery.json"
+	if FileAccess.file_exists(G.record_path):
+		DirAccess.remove_absolute(G.record_path)
+	check(G.record("starry_night", 40) and G.best("starry_night") == 40, "a first score is kept")
+	check(not G.record("starry_night", 30) and G.best("starry_night") == 40, "a lower score doesn't replace the best")
+	# Play The Starry Night with an autopilot that steers to the nearest unpainted line.
+	var lv = G.script_for(G.work("starry_night")).new()
+	lv.setup(G.work("starry_night"), 7)
+	check(lv.state == "intro" and lv._progress() == 0.0, "a level starts on its intro card")
+	lv.begin()
+	var ticks := 0
+	while lv.state == "play" and ticks < 6000:
+		var target: Vector2 = lv.nearest_unpainted(lv.brush)
+		var dir := Vector2.ZERO if target.x < 0 else (target - lv.brush)
+		lv.step(1.0 / 30.0, dir.normalized() if dir.length() > 2.0 else Vector2.ZERO, true)
+		ticks += 1
+	check(lv.state == "end", "The Starry Night ends")
+	check(lv.score >= 97 and lv.t < 90.0, "a steady hand paints the whole sky in time (%d%% in %.0f s)" % [lv.score, lv.t])
+	var idle = G.script_for(G.work("starry_night")).new()
+	idle.setup(G.work("starry_night"), 7)
+	idle.begin()
+	for i in 2800:
+		idle.step(1.0 / 30.0, Vector2.ZERO, false)
+	check(idle.state == "end" and idle.score == 0, "doing nothing runs out the clock with 0%")
+	lv.free()
+	idle.free()
+	DirAccess.remove_absolute(G.record_path)
+	G.record_path = "user://gallery.json"

@@ -278,6 +278,23 @@ func _ready() -> void:
 	Game.minute = 11 * 60
 	Events.time_changed.emit()
 
+	# Day 206: a Gallery level, its intro card and half-way through play.
+	var G = load("res://scripts/systems/gallery.gd")
+	var lv = G.script_for(G.work("starry_night")).new()
+	lv.setup(G.work("starry_night"), 3)
+	main.ui_root.add_child(lv)
+	await _shot("40_gallery_intro")
+	lv.begin()
+	lv.set_process(false)
+	for i in 600:
+		var target: Vector2 = lv.nearest_unpainted(lv.brush)
+		if target.x < 0 or lv._progress() > 0.55:
+			break
+		lv.step(1.0 / 30.0, (target - lv.brush).normalized(), true)
+	lv.queue_redraw()
+	await _shot("41_gallery_starry_night")
+	lv.queue_free()
+
 	var f := FileAccess.open("res://screenshots/smoke_log.txt", FileAccess.WRITE)
 	f.store_string("\n".join(PackedStringArray(log_lines)) + "\nui_lock=%d\nDONE\n" % Game.ui_lock)
 	f.close()
