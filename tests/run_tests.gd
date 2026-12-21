@@ -153,6 +153,7 @@ func _ready() -> void:
 	test_skill_book()
 	test_mentors()
 	test_later_chapters_day194()
+	test_kiki_1947()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3331,3 +3332,11 @@ func test_later_chapters_day194() -> void:
 	Game.ui_lock = 0
 	Game.era_id = "1874"
 	check(ST.reachable("london"), "and Rimbaud back to London in 1874")
+
+
+## Day 201: Kiki's later chapter, 1947 (Queen without a Court; creative choice #8).
+func test_kiki_1947() -> void:
+	var p: Dictionary = Data.plots["kiki_1947"]
+	check(p["character"] == "kiki" and p["after"] == "kiki" and p["era"] == "1947", "Kiki's later chapter follows her first story, in 1947")
+	check(Data.npcs["odile"]["eras"].has("1947"), "the photographer Odile is there to meet her")
+	check(not Data.npcs["man_ray"]["eras"].has("1947"), "Man Ray is in Hollywood, not Paris, in 1947")

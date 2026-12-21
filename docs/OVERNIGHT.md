@@ -28,7 +28,7 @@ PC sync, CI green). Notify the owner's phone **only for problems**.
       - [x] Guest stories 1872, 1874, 1887: Jeanne's petition, Jules's master, Théo's strike (creative #2–4) — run 2
       - [x] Guest stories 1925, 1929, 1947 (Ruth, Léon, Odile; creative #5–7) — run 3
       - [ ] Morrison's second decision (deferred: his story has 6 steps and 1 decision, within the guideline)
-- [ ] Kiki's later chapter (1947), creative decision on direction
+- [x] Kiki's later chapter (1947), creative decision #8 — run 3
 - [ ] Dalí's later chapter, creative decision on era and direction
 - [ ] More life places, tied to lives and events (each new place's look is an art decision)
 - [ ] Day 203: progress report 199–203

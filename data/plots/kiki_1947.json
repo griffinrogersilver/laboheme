@@ -1,0 +1,165 @@
+{
+ "id": "kiki_1947",
+ "title": "Queen without a Court",
+ "character": "kiki",
+ "after": "kiki",
+ "era": "1947",
+ "ending_title": "Montparnasse remembers",
+ "summary": "Later chapter, 1947: after the war, Kiki still sings in the cafés of Montparnasse for whoever remembers her, while the young crowd goes to Saint-Germain.",
+ "steps": [
+  {
+   "id": "arrive",
+   "title": "Years on",
+   "intro": "The war is over. Man Ray is in Hollywood, Foujita in Japan, the Jockey long closed. The young people go to Saint-Germain now, and Montparnasse belongs to the tourists and to you.",
+   "objective": "Travel to 1947 through the clock at the Café des Heures Perdues.",
+   "conditions": [
+    {
+     "type": "total",
+     "key": "plot_done:kiki",
+     "value": 1,
+     "label": "Finish your first story"
+    },
+    {
+     "type": "era",
+     "era": "1947",
+     "label": "Be in 1947"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "You're heavier, and your voice is rougher, and when you walk into the Dôme somebody still stands up."
+  },
+  {
+   "id": "sing",
+   "title": "The old songs",
+   "intro": "You go from café to café with a friend on the accordion and sing the old songs, the bawdy ones, for whoever puts something in the hat.",
+   "objective": "Perform three times. You'll need Music 6.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:perform",
+     "delta": 3,
+     "label": "Perform"
+    },
+    {
+     "type": "skill",
+     "skill": "music",
+     "level": 6,
+     "label": "Music level 6"
+    }
+   ],
+   "rewards": {
+    "money": 40
+   },
+   "outro": "The Americans don't know who you are. The old waiters do, and they bring you a drink on the house."
+  },
+  {
+   "id": "odile",
+   "title": "A young photographer",
+   "intro": "A girl with a borrowed Rolleiflex asks if she can take your picture. She has never heard of Man Ray.",
+   "objective": "Talk to Odile twice.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:odile",
+     "delta": 2,
+     "label": "Talk to Odile"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 15
+    }
+   },
+   "outro": "You show her how to hold your chin, the way you learned in 1922. She is a quick study."
+  },
+  {
+   "id": "letter",
+   "title": "A letter to Hollywood",
+   "intro": "Someone has Man Ray's address in California. You could write. You haven't, in years.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:kiki_1947:letter",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "write",
+     "label": "Write to him, a short letter, all in capitals",
+     "text": "You tell him about the cafés and the songs, and nothing about the rest. (Man Ray lived in Hollywood from 1940 to 1951.)",
+     "rewards": {
+      "needs": {
+       "social": 10
+      }
+     }
+    },
+    {
+     "id": "no",
+     "label": "Don't write. That was another life",
+     "text": "You keep the address in your bag, all the same.",
+     "rewards": {
+      "needs": {
+       "inspiration": 5
+      }
+     }
+    },
+    {
+     "id": "photo",
+     "label": "Send him Odile's photograph of you, with one line",
+     "text": "'Still Kiki.' He sends back a print of you from 1924, signed. You pin it up above the bed.",
+     "requires": {
+      "rel:man_ray": 50
+     },
+     "rewards": {
+      "needs": {
+       "social": 15,
+       "inspiration": 15
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "paint",
+   "title": "Painting again",
+   "intro": "You painted once, and had a show, and sold every picture on the first day. Your hands still know how.",
+   "objective": "Make two works of any kind.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "create_any",
+     "delta": 2,
+     "label": "Make works"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 20
+    }
+   },
+   "outro": "Bright, flat colours, people you remember from the Jockey, painted from memory."
+  },
+  {
+   "id": "after",
+   "title": "Montparnasse remembers",
+   "intro": "The years are harder than the songs.",
+   "objective": "Reach reputation 35.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 35
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "Kiki dies in 1953, at fifty-one. A crowd follows her coffin through Montparnasse; of all the painters she posed for, Foujita is the one who comes. Man Ray's photographs of her are in every museum in the world."
+  }
+ ]
+}
