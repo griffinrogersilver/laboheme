@@ -102,6 +102,32 @@
    }
   },
   {
+   "id": "cadaques",
+   "title": "Cadaqués",
+   "intro": "Every summer of your life has been spent at your father's house in Cadaqués, above the beach at Es Llané. This August the house is full of guests from Paris.",
+   "objective": "Go home to Cadaqués and walk out to the rocks of Cap de Creus.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:cadaques",
+     "delta": 1,
+     "label": "Go to Cadaqués"
+    },
+    {
+     "type": "counter",
+     "key": "action:cq_rocks",
+     "delta": 1,
+     "label": "Walk to Cap de Creus"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 12
+    }
+   },
+   "outro": "Buñuel, Magritte and Goemans have come down from Paris, and a poet called Paul Éluard has taken rooms in the village with his wife."
+  },
+  {
    "id": "gala",
    "title": "Cadaqués",
    "intro": "In August, Paul Éluard and his wife Gala come to stay near your family's house in Cadaqués, with Magritte and Goemans. You fall for Gala at once and can't stop laughing when you see her.",

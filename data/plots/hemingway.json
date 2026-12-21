@@ -241,6 +241,32 @@
    "outro": "He is generous, charming and drunk by midnight. You like him and judge him at the same time."
   },
   {
+   "id": "pamplona",
+   "title": "San Fermín",
+   "intro": "Every July since 1923 you've gone to Pamplona for the fiesta. This year you bring Hadley, Duff Twysden, Harold Loeb and a crowd of friends who don't all like each other.",
+   "objective": "Go to Pamplona and watch a bullfight.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:pamplona",
+     "delta": 1,
+     "label": "Go to Pamplona"
+    },
+    {
+     "type": "counter",
+     "key": "action:pm_corrida",
+     "delta": 1,
+     "label": "Watch a bullfight"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 15
+    }
+   },
+   "outro": "A week of wine, quarrels and bulls. A young matador, Cayetano Ordóñez, fights beautifully, and Duff flirts with him. You start writing as soon as you're back in Paris."
+  },
+  {
    "id": "sun",
    "title": "The Sun Also Rises",
    "intro": "A summer trip to Pamplona for the bulls gives you your novel: Americans and English adrift in Paris and Spain.",

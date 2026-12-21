@@ -318,6 +318,15 @@ Bird of Three Mountains Press (1925), Gaston Gallimard and his reader Raymond Qu
 Antoine Bourdelle, who taught at the Grande Chaumière until 1929; and at Drouot the auctioneer
 Charles Pillet and the dealer Paul Durand-Ruel, who ran the 1875 sale. Their lines are invented.
 
+Some places belong to a single life's journeys (day 178). **Cadaqués**, for Dalí in 1929: his
+family's house at Es Llané above the beach, the bay, and the rocks of Cap de Creus; that summer
+Buñuel, Magritte, Goemans and Paul Éluard with Gala came to stay. **Pamplona**, for Hemingway in
+1925: the fiesta of San Fermín, which he went to every July from 1923; the Café Iruña, the Hotel
+Quintana where the bullfighters stayed, the running of the bulls and the ring; in 1925 he came
+with Hadley, Duff Twysden, Harold Loeb and others, and the young matador Cayetano Ordóñez fought
+there. **The hospital**: Broussais for Verlaine in 1887, Saint-Joseph for Satie in 1925. The
+layouts of all three are invented.
+
 ## 4. Choices that let you depart from history
 
 When a story offers a choice, the game tells you what the real person did. Whatever you

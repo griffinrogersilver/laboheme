@@ -1,0 +1,146 @@
+{
+ "id": "pamplona",
+ "name": "Pamplona",
+ "note": "Day 178, a life place: Pamplona at the fiesta of San Fermín in July, which Hemingway visited from 1923 and put into The Sun Also Rises.",
+ "map": [
+  "................................................",
+  ".rrrrrrrrrrrrrr...rrrrrrrrrrrrr..##############.",
+  ".rrrrrrrrrrrrrr...rrrrrrrrrrrrr..#ssssssssssss#.",
+  ".##############...#############..#ssssssssssss#.",
+  ".##############...#############..#ssssssssssss#.",
+  ".##############...#############..#ssssssssssss#.",
+  "........I...............Q........#ssssssssssss#.",
+  ".................................#ssssssssssss#.",
+  ".................................#ssssssssssss#.",
+  ".................................#ssssssssssss#.",
+  ".................................######.#######.",
+  ".......................................A........",
+  "................................................",
+  "................................................",
+  ".rrrrrrrrrrrrrr.................................",
+  ".rrrrrrrrrrrrrr.................................",
+  ".##############.................................",
+  ".##############.................................",
+  ".##############.................................",
+  "........N.......................................",
+  "................................................",
+  "................................................",
+  "........................J.......................",
+  "................................................"
+ ],
+ "legend": {
+  ".": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "s": {
+   "tile": "path"
+  }
+ },
+ "slots": {
+  "I": "cafe_iruna",
+  "Q": "hotel_quintana",
+  "A": "bullring",
+  "N": "encierro",
+  "J": "pamplona_stop"
+ },
+ "slot_tiles": {
+  "I": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "Q": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "A": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "N": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "J": {
+   "tile": "street",
+   "vary": "street3"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [
+  {
+   "x": 1,
+   "y": 1,
+   "w": 14,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 81
+  },
+  {
+   "x": 18,
+   "y": 1,
+   "w": 13,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 82
+  },
+  {
+   "x": 1,
+   "y": 14,
+   "w": 14,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 83
+  }
+ ],
+ "garlands": [
+  {
+   "from": [
+    1.0,
+    12.0
+   ],
+   "to": [
+    30.0,
+    12.0
+   ],
+   "sag": 0.4
+  }
+ ],
+ "exits": {},
+ "props": [
+  {
+   "kind": "poster_wall",
+   "x": 18,
+   "y": 13,
+   "note": "Posters for the fiesta of San Fermín: six days of bulls, from the seventh of July."
+  }
+ ],
+ "residents": [],
+ "reach": {
+  "label": "Take the train to Pamplona for the fiesta",
+  "from": "station",
+  "return_at": "pamplona_stop",
+  "back_label": "Take the train back to Paris",
+  "eras": [
+   "1925"
+  ],
+  "fare": 0,
+  "minutes": 720,
+  "lives": [
+   "hemingway"
+  ],
+  "hint": "San Fermín: the Café Iruña on the square, the bullfighters' hotel, the running of the bulls and the ring."
+ }
+}

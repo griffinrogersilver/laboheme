@@ -54,7 +54,7 @@
    "id": "hospital",
    "title": "Broussais",
    "intro": "When there's nothing left, there's the public hospital: a clean bed, soup and paper.",
-   "objective": "Check into the Hôpital Broussais.",
+   "objective": "Go to the Hôpital Broussais and take a bed on the ward.",
    "conditions": [
     {
      "type": "counter",
@@ -72,8 +72,8 @@
    "actions": [
     {
      "id": "ve87_hospital",
-     "label": "Check yourself into the Hôpital Broussais",
-     "location": "home",
+     "label": "Take a bed on the ward at Broussais",
+     "location": "ward",
      "minutes": 240,
      "requires": {
       "eras": [
