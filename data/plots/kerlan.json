@@ -109,6 +109,55 @@
    "outro": "Nobody at the fest-noz cares whether you're on the radio. They care whether they can dance to you. They can."
   },
   {
+   "id": "letter_home",
+   "title": "A letter from Brest",
+   "intro": "Your mother writes, as she does every month: your father's chest is bad again, the shop needs hands, and when are you coming home?",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:kerlan:letter_home",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "go",
+     "label": "Go home for the summer",
+     "text": "Six weeks behind the counter of a fishing-tackle shop in Recouvrance. You write four songs there, the best you have.",
+     "rewards": {
+      "needs": {
+       "inspiration": 20,
+       "social": 10
+      }
+     }
+    },
+    {
+     "id": "money",
+     "label": "Send money instead, and a long letter",
+     "text": "She writes back that money isn't the same thing. She keeps the letter.",
+     "rewards": {
+      "needs": {
+       "inspiration": 5
+      }
+     }
+    },
+    {
+     "id": "yann",
+     "label": "Ask Yann to go home in your place for a while",
+     "text": "He goes; his own mother lives two streets away. He comes back with news, smoked fish and a new tune.",
+     "rewards": {
+      "needs": {
+       "social": 10
+      }
+     },
+     "requires": {
+      "rel:yann": 40
+     }
+    }
+   ]
+  },
+  {
    "id": "hootenanny",
    "title": "The hootenanny",
    "intro": "Every Wednesday the American Center on boulevard Raspail opens its stage to anyone with a guitar. It's where the folk revival in Paris began.",

@@ -131,6 +131,57 @@
    ]
   },
   {
+   "id": "rozven",
+   "title": "Summer",
+   "intro": "Summer is coming. Your house at Rozven, on the Breton coast, is waiting, and so is your daughter, who you see too little.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:colette:rozven",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "rozven",
+     "label": "Go to Rozven with Bel-Gazou",
+     "text": "Shrimping nets, sea air, a daughter who watches you as if you were a visitor. You stay all summer.",
+     "rewards": {
+      "needs": {
+       "social": 15,
+       "inspiration": 15
+      }
+     }
+    },
+    {
+     "id": "paris",
+     "label": "Stay in Paris and play Léa again",
+     "text": "The applause is good. The letters from Brittany are polite.",
+     "rewards": {
+      "rep": 2,
+      "money": 30
+     }
+    },
+    {
+     "id": "book",
+     "label": "Go, and write the summer into a book",
+     "text": "Bel-Gazou, the sea and the garden find their way into your pages. (Colette wrote of Rozven and her daughter in La Maison de Claudine and elsewhere; she sold the house in 1926.)",
+     "rewards": {
+      "xp": {
+       "prose": 35
+      },
+      "needs": {
+       "inspiration": 15
+      }
+     },
+     "requires": {
+      "prose": 6
+     }
+    }
+   ]
+  },
+  {
    "id": "maurice",
    "title": "A pearl merchant",
    "intro": "At a friend's house you meet a quiet, clever man sixteen years younger than you, who deals in pearls and reads everything.",
