@@ -191,8 +191,11 @@ static func _work() -> void:
 	# Day 182: real work first (things that make or sell something), then anything that trains;
 	# otherwise the practice actions at home, which come first in the list, crowd the work out.
 	var done := 0
+	var away := _unreachable_locations()
 	for pass_ in 2:
 		for loc in Data.locations:
+			if away.has(loc):
+				continue   # day 204: a player can only work where they can get to
 			for a in Game.actions_at(loc):
 				if done >= 3:
 					return
@@ -289,3 +292,17 @@ static func _best_for(field: String) -> bool:
 	for i in 3:
 		_perform(best)
 	return true
+
+
+## Day 204: locations in places this life can't reach right now (another life's village,
+## another era's hotel). The bot stays out of them, as a player would have to.
+static func _unreachable_locations() -> Dictionary:
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	var out := {}
+	for sid in Data.scenes:
+		var sc: Dictionary = Data.scenes[sid]
+		if not sc.has("reach") or ST.reachable(sid):
+			continue
+		for k in sc.get("slots", {}):
+			out[String(sc["slots"][k])] = true
+	return out
