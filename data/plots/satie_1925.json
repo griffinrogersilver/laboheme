@@ -166,8 +166,14 @@
    "id": "hospital",
    "title": "Saint-Joseph",
    "intro": "In February Count Étienne de Beaumont arranges a private room for you at the Hôpital Saint-Joseph. Years of drinking have ruined your liver.",
-   "objective": "Let three days pass.",
+   "objective": "Go to the Hôpital Saint-Joseph, and let three days pass.",
    "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:hospital",
+     "delta": 1,
+     "label": "Go to Saint-Joseph"
+    },
     {
      "type": "days",
      "value": 3

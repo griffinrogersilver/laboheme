@@ -1,0 +1,134 @@
+{
+ "id": "cadaques",
+ "name": "Cadaqués",
+ "note": "Day 178, a life place: the fishing village on the Costa Brava where Dalí's family spent the summers, and the rocks of Cap de Creus.",
+ "map": [
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggggggggggggggggggggggggrrrrrrrrrrrggggggg",
+  "ggggrrrrrrrrrgggggggggggggggggrrrrrrrrrrrggggggg",
+  "ggggrrrrrrrrrggggggggggggggggg###########ggggggg",
+  "gggg#########ggggggggggggggggg###########ggggggg",
+  "gggg#########ggggggggggggggggg###########ggggggg",
+  "gggg#########ggggggggggggggggggggggggggggggggggg",
+  "ggggggggYggggggggggggggggggggggggggggggggggggggg",
+  "................................................",
+  "..Z.............................................",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqNqqq",
+  "qqqqqqqqqqqqqqqqqqqqTqqqqqqqqqqqqqqqqqkkkkkkkkkk",
+  "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqkkkkkkkkkk",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwkkkkkkkkkk",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwkkkkkkkkkk",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+ ],
+ "legend": {
+  "g": {
+   "tile": "path"
+  },
+  ".": {
+   "tile": "path"
+  },
+  "q": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "w": {
+   "tile": "water",
+   "vary": "water3",
+   "solid": true
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "k": {
+   "tile": "quay",
+   "vary": "checker2",
+   "solid": true
+  }
+ },
+ "slots": {
+  "Y": "dali_house",
+  "T": "llane_beach",
+  "N": "cap_de_creus",
+  "Z": "cadaques_stop"
+ },
+ "slot_tiles": {
+  "Y": {
+   "tile": "path"
+  },
+  "T": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "N": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "Z": {
+   "tile": "path"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [
+  {
+   "x": 4,
+   "y": 3,
+   "w": 9,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "wall": "#f2efe6",
+   "seed": 71
+  },
+  {
+   "x": 30,
+   "y": 2,
+   "w": 11,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "wall": "#efe8d8",
+   "seed": 72
+  }
+ ],
+ "garlands": [],
+ "exits": {},
+ "props": [
+  {
+   "kind": "crates",
+   "x": 24,
+   "y": 12,
+   "solid": true,
+   "note": "Fishing boats pulled up on the shingle, nets drying over the gunwales."
+  }
+ ],
+ "residents": [],
+ "reach": {
+  "label": "Take the train south to Cadaqués",
+  "from": "station",
+  "return_at": "cadaques_stop",
+  "back_label": "Take the train back to Paris",
+  "eras": [
+   "1929"
+  ],
+  "fare": 0,
+  "minutes": 600,
+  "lives": [
+   "dali"
+  ],
+  "hint": "Home: the white house above the beach at Es Llané, the bay, and the twisted rocks of Cap de Creus."
+ }
+}

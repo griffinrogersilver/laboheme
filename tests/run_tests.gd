@@ -142,6 +142,7 @@ func _ready() -> void:
 	test_montmartre_1925_map()
 	test_satie_1925()
 	test_life_places()
+	test_life_places_3()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3051,3 +3052,24 @@ func test_life_places() -> void:
 	ids = w.people_here().map(func(d): return d["id"])
 	check(ids.has("gallimard") and not ids.has("pillet"), "Gallimard at the printer's in 1947, and nobody from another era")
 	w.queue_free()
+
+
+## Day 178: places from the lives themselves: the hospital, Cadaqués, Pamplona.
+func test_life_places_3() -> void:
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	Game.new_game("hemingway", {})
+	Game.ui_lock = 0
+	check(ST.reachable("pamplona") and not ST.reachable("cadaques"), "Hemingway can take the train to Pamplona, not to Cadaqués")
+	check(Data.plots["hemingway"]["steps"].any(func(st): return st["id"] == "pamplona"), "and his story sends him there")
+	Game.new_game("dali", {})
+	Game.ui_lock = 0
+	check(ST.reachable("cadaques") and not ST.reachable("pamplona"), "Dalí goes home to Cadaqués")
+	Game.new_game("verlaine", {})
+	Game.ui_lock = 0
+	check(not ST.reachable("hospital"), "Verlaine in 1872 has no hospital to go to")
+	Game.era_id = "1887"
+	check(ST.reachable("hospital") and Data.location_name("ward", "1887") == "The ward at Broussais", "in 1887 he has Broussais")
+	Game.new_game("satie", {})
+	Game.ui_lock = 0
+	Game.era_id = "1925"
+	check(ST.reachable("hospital") and Data.location_name("ward", "1925") == "A private room at Saint-Joseph", "Satie's last hospital is Saint-Joseph")
