@@ -1,0 +1,156 @@
+{
+ "id": "vallauris",
+ "name": "Vallauris",
+ "note": "Day 203, a life place: Vallauris above Golfe-Juan, the potters' town where Picasso worked at the Madoura pottery from 1947.",
+ "map": [
+  "................................................",
+  "................................................",
+  "....rrrrrrrrrrrrrr........rrrrrrrrrr............",
+  "....rrrrrrrrrrrrrr........rrrrrrrrrr....t.......",
+  "....##############........##########............",
+  "....##############........##########............",
+  "....##############........##########............",
+  "...........M...................W............t...",
+  "................................................",
+  "................................................",
+  "................................................",
+  "................................................",
+  "..Z.............................................",
+  "................................................",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggggggggggggggggggFggggggggggggggggggggggg",
+  "ggggggggggggggggggggggggggggggggggggggggggtggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggtgggggggggggggggggggggggtggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggggggggggggggtggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg"
+ ],
+ "legend": {
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  ".": {
+   "tile": "path"
+  },
+  "q": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "w": {
+   "tile": "water",
+   "vary": "water3",
+   "solid": true
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "s": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "t": {
+   "tile": "tree",
+   "solid": true
+  },
+  "n": {
+   "tile": "sand",
+   "vary": "checker2"
+  }
+ },
+ "slots": {
+  "M": "madoura",
+  "W": "fort_house",
+  "F": "vallauris_square",
+  "Z": "vallauris_stop"
+ },
+ "slot_tiles": {
+  "M": {
+   "tile": "path"
+  },
+  "W": {
+   "tile": "path"
+  },
+  "F": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  "Z": {
+   "tile": "path"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [
+  {
+   "x": 4,
+   "y": 2,
+   "w": 14,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 191,
+   "wall": "#efe2c8"
+  },
+  {
+   "x": 26,
+   "y": 2,
+   "w": 10,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 192,
+   "wall": "#f2e6cc"
+  }
+ ],
+ "garlands": [],
+ "exits": {},
+ "props": [
+  {
+   "kind": "crates",
+   "x": 19,
+   "y": 8,
+   "solid": true,
+   "note": "Stacks of unfired plates and jugs, waiting for the kiln."
+  }
+ ],
+ "residents": [
+  {
+   "npc": "suzanne_ramie",
+   "at": "madoura",
+   "eras": [
+    "1947"
+   ]
+  },
+  {
+   "npc": "francoise",
+   "at": "fort_house",
+   "eras": [
+    "1947"
+   ]
+  }
+ ],
+ "reach": {
+  "label": "Take the train south to Vallauris",
+  "from": "station",
+  "return_at": "vallauris_stop",
+  "back_label": "Take the train back to Paris",
+  "eras": [
+   "1947"
+  ],
+  "fare": 0,
+  "minutes": 900,
+  "lives": [
+   "picasso"
+  ],
+  "hint": "The Madoura pottery, a town of kilns and clay, and the sea below at Golfe-Juan."
+ }
+}

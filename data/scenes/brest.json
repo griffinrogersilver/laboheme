@@ -1,0 +1,155 @@
+{
+ "id": "brest",
+ "name": "Brest",
+ "note": "Day 203, a life place (invented family): Brest in 1971, rebuilt in concrete after the war, and Annie Kerlan's family shop in Recouvrance. Only if she goes home.",
+ "map": [
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "sssrrrrrrrrrrrrrrsssssrrrrrrrrrrssssrrrrrrrrrrss",
+  "sssrrrrrrrrrrrrrrsssssrrrrrrrrrrssssrrrrrrrrrrss",
+  "sss##############sssss##########ssss##########ss",
+  "sss##############sssss##########ssss##########ss",
+  "sss##############sssss##########ssss##########ss",
+  "sssssssssSssssssssssssssssPsssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssZsssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqHqqqqqqqqqqqqqqqqq",
+  "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+ ],
+ "legend": {
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  ".": {
+   "tile": "path"
+  },
+  "q": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "w": {
+   "tile": "water",
+   "vary": "water3",
+   "solid": true
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "s": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "t": {
+   "tile": "tree",
+   "solid": true
+  },
+  "n": {
+   "tile": "sand",
+   "vary": "checker2"
+  }
+ },
+ "slots": {
+  "S": "kerlan_shop",
+  "P": "recouvrance_bar",
+  "H": "brest_harbour",
+  "Z": "brest_stop"
+ },
+ "slot_tiles": {
+  "S": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "P": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "H": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "Z": {
+   "tile": "street",
+   "vary": "street3"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [
+  {
+   "x": 3,
+   "y": 2,
+   "w": 14,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 211,
+   "wall": "#c8c4bc"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "w": 10,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 212,
+   "wall": "#d0c8bc"
+  },
+  {
+   "x": 36,
+   "y": 2,
+   "w": 10,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 213,
+   "wall": "#c4c0b8"
+  }
+ ],
+ "garlands": [],
+ "exits": {},
+ "props": [
+  {
+   "kind": "crates",
+   "x": 18,
+   "y": 14,
+   "solid": true,
+   "note": "Fish boxes stacked on the quay, smelling of the morning's catch."
+  }
+ ],
+ "residents": [],
+ "reach": {
+  "label": "Take the train home to Brest",
+  "from": "station",
+  "return_at": "brest_stop",
+  "back_label": "Take the train back to Paris",
+  "eras": [
+   "1971"
+  ],
+  "fare": 0,
+  "minutes": 360,
+  "lives": [
+   "kerlan"
+  ],
+  "requires_flag": "kerlan:go",
+  "hint": "The family shop in Recouvrance, the bar where you first sang, and the harbour."
+ }
+}

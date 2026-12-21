@@ -4069,5 +4069,230 @@
   "actions": [],
   "outdoor": true,
   "map_label": false
+ },
+ {
+  "id": "madoura",
+  "name": "The Madoura pottery",
+  "description": "Wheels, kilns, buckets of slip, and the Ramiés, who let you do whatever you like with their clay.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "pv_pottery",
+    "label": "Paint and shape plates at Madoura",
+    "minutes": 240,
+    "needs": {
+     "energy": -12,
+     "inspiration": -6
+    },
+    "produce": {
+     "type": "painting",
+     "skill": "painting",
+     "base_value": 90
+    },
+    "xp": {
+     "painting": 16
+    }
+   }
+  ]
+ },
+ {
+  "id": "fort_house",
+  "name": "Louis Fort's house",
+  "description": "The engraver Louis Fort's house at Golfe-Juan, where you are staying with Françoise and the baby.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "pv_home",
+    "label": "Spend the evening with Françoise and Claude",
+    "minutes": 150,
+    "needs": {
+     "social": 20,
+     "energy": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "vallauris_square",
+  "name": "The square",
+  "description": "Plane trees, the potters' shops, and the old men playing boules.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "pv_square",
+    "label": "Draw the boules players under the plane trees",
+    "minutes": 90,
+    "needs": {
+     "inspiration": 12
+    },
+    "xp": {
+     "painting": 8
+    }
+   }
+  ],
+  "outdoor": true
+ },
+ {
+  "id": "vallauris_stop",
+  "name": "Golfe-Juan station",
+  "description": "The station by the sea, and the night train to Paris.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
+ },
+ {
+  "id": "rozven_house",
+  "name": "The house at Rozven",
+  "description": "A low stone house above the sea, full of sand, books and the smell of the garden.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "rz_write",
+    "label": "Write in the morning, before the house wakes",
+    "minutes": 180,
+    "needs": {
+     "inspiration": -8
+    },
+    "xp": {
+     "prose": 16
+    }
+   },
+   {
+    "id": "rz_rest",
+    "label": "Sleep with the windows open to the sea",
+    "minutes": 420,
+    "needs": {
+     "energy": 45
+    }
+   }
+  ]
+ },
+ {
+  "id": "rozven_garden",
+  "name": "The garden",
+  "description": "Roses, fennel and sea-wind; you garden in bare feet.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "rz_garden",
+    "label": "Garden with Bel-Gazou",
+    "minutes": 120,
+    "needs": {
+     "social": 15,
+     "inspiration": 10
+    }
+   }
+  ],
+  "outdoor": true
+ },
+ {
+  "id": "rozven_beach",
+  "name": "The beach",
+  "description": "Rock pools, shrimping nets, and a cold, clean sea.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "rz_shrimp",
+    "label": "Go shrimping at low tide",
+    "minutes": 120,
+    "needs": {
+     "inspiration": 14,
+     "energy": -6,
+     "hunger": 10
+    }
+   }
+  ],
+  "outdoor": true
+ },
+ {
+  "id": "rozven_stop",
+  "name": "The lane to the station",
+  "description": "The lane inland to Saint-Malo and the Paris train.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
+ },
+ {
+  "id": "kerlan_shop",
+  "name": "The shop in Recouvrance",
+  "description": "Fishing tackle, oilskins and rope; your mother behind the counter, your father coughing in the back.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "bk_shop",
+    "label": "Mind the shop for your mother",
+    "minutes": 240,
+    "needs": {
+     "energy": -10,
+     "social": 10
+    },
+    "earn": {
+     "base": 4,
+     "per_level": 0,
+     "skill": "commerce"
+    },
+    "earn_label": "from the till"
+   },
+   {
+    "id": "bk_write",
+    "label": "Write songs in your old bedroom",
+    "minutes": 150,
+    "needs": {
+     "inspiration": -6
+    },
+    "xp": {
+     "music": 16
+    }
+   }
+  ]
+ },
+ {
+  "id": "recouvrance_bar",
+  "name": "The bar on the corner",
+  "description": "Where you first sang, at fifteen, for the dockers and their wives.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "bk_sing",
+    "label": "Sing in Breton for the dockers",
+    "minutes": 90,
+    "needs": {
+     "social": 18,
+     "inspiration": 10
+    },
+    "xp": {
+     "music": 8
+    },
+    "rep": 1
+   }
+  ]
+ },
+ {
+  "id": "brest_harbour",
+  "name": "The harbour",
+  "description": "Grey warships, fishing boats, and the wind straight off the Atlantic.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "bk_harbour",
+    "label": "Walk the harbour in the wind",
+    "minutes": 60,
+    "needs": {
+     "inspiration": 12
+    }
+   }
+  ],
+  "outdoor": true
+ },
+ {
+  "id": "brest_stop",
+  "name": "Brest station",
+  "description": "The concrete station, and the train back to Paris.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
  }
 ]

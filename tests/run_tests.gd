@@ -155,6 +155,7 @@ func _ready() -> void:
 	test_later_chapters_day194()
 	test_kiki_1947()
 	test_dali_1971()
+	test_life_places_6()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3355,3 +3356,20 @@ func test_dali_1971() -> void:
 	Game.new_game("kerlan", {})
 	Game.ui_lock = 0
 	check(not ST.reachable("meurice"), "but it's his place, not Annie Kerlan's")
+
+
+## Day 203: life places 6. Vallauris, Rozven, and Brest only if Annie goes home.
+func test_life_places_6() -> void:
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	Game.new_game("picasso", {})
+	Game.ui_lock = 0
+	Game.era_id = "1947"
+	check(ST.reachable("vallauris"), "Picasso can go to Vallauris in 1947")
+	Game.new_game("colette", {})
+	Game.ui_lock = 0
+	check(ST.reachable("rozven"), "Colette can go to Rozven")
+	Game.new_game("kerlan", {})
+	Game.ui_lock = 0
+	check(not ST.reachable("brest"), "Brest waits until Annie decides to go home")
+	Game.set_flag("kerlan:go")
+	check(ST.reachable("brest"), "and then she can take the train home")
