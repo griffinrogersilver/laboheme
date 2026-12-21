@@ -142,6 +142,14 @@ jobs:
           /tmp/butler/butler push export/windows-x86_64 "$T:windows"       --userversion "${{ steps.ver.outputs.num }}"
           /tmp/butler/butler push export/windows-arm64  "$T:windows-arm64" --userversion "${{ steps.ver.outputs.num }}"
 
+      # Day 204: the release's description is docs/release-notes-<tag>.md (minus its title),
+      # followed by GitHub's changelog link; an empty description if there are no notes.
+      - name: Release notes
+        if: github.event_name != 'workflow_dispatch'
+        run: |
+          N="docs/release-notes-${{ steps.ver.outputs.tag }}.md"
+          if [ -f "$N" ]; then tail -n +2 "$N" > /tmp/release-notes.md; else : > /tmp/release-notes.md; fi
+
       - name: Create GitHub release
         if: github.event_name != 'workflow_dispatch'
         uses: softprops/action-gh-release@v2
@@ -149,5 +157,6 @@ jobs:
           tag_name: ${{ steps.ver.outputs.tag }}
           target_commitish: ${{ github.sha }}
           name: Bohemian Paris ${{ steps.ver.outputs.tag }}
+          body_path: /tmp/release-notes.md
           files: export/*.zip
           generate_release_notes: true
