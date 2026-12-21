@@ -85,6 +85,57 @@
    "outro": "Pablo is the one who stays. It was always going to be Pablo."
   },
   {
+   "id": "portrait",
+   "title": "A portrait",
+   "intro": "You write portraits in words, of people you know: repetitions, rhythms, nothing a painter would recognise.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:stein_1929:portrait",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "pablo",
+     "label": "Write another portrait of Pablo",
+     "text": "He reads it, laughs, and says it looks like him.",
+     "rewards": {
+      "xp": {
+       "prose": 20
+      }
+     }
+    },
+    {
+     "id": "alice",
+     "label": "Write one of Alice",
+     "text": "She pretends not to be pleased.",
+     "rewards": {
+      "needs": {
+       "social": 10
+      },
+      "xp": {
+       "prose": 15
+      }
+     }
+    },
+    {
+     "id": "autobiography",
+     "label": "Try writing a page in Alice's voice",
+     "text": "You write a page about yourself, as she would, and put it in a drawer. Three years later you finish it in six weeks: The Autobiography of Alice B. Toklas.",
+     "rewards": {
+      "xp": {
+       "prose": 40
+      }
+     },
+     "requires": {
+      "prose": 8
+     }
+    }
+   ]
+  },
+  {
    "id": "lucy",
    "title": "Lucy Church Amiably",
    "intro": "A novel about Bilignin, the river and the church: a novel like a landscape, you call it.",

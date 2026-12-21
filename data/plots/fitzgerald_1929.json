@@ -53,6 +53,55 @@
    "outro": "She is twenty-eight and wants to be a ballerina. She is very good, and too late, and won't hear it."
   },
   {
+   "id": "dancing",
+   "title": "Zelda's dancing",
+   "intro": "She practises until she faints, and gets up and practises again.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:fitzgerald_1929:dancing",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "encourage",
+     "label": "Tell her she's wonderful, and pay for the lessons",
+     "text": "She is grateful and doesn't believe you.",
+     "rewards": {
+      "needs": {
+       "social": 10
+      }
+     }
+    },
+    {
+     "id": "slow",
+     "label": "Ask her to slow down",
+     "text": "She looks at you as if you'd asked her to stop breathing.",
+     "rewards": {
+      "needs": {
+       "inspiration": -5
+      }
+     }
+    },
+    {
+     "id": "watch",
+     "label": "Go to the studio and watch her work",
+     "text": "You sit in the corner for an hour. She's better than you knew, and so tired. (Zelda trained with Egorova until her breakdown in April 1930.)",
+     "rewards": {
+      "needs": {
+       "social": 15,
+       "inspiration": 10
+      }
+     },
+     "requires": {
+      "rel:zelda": 60
+     }
+    }
+   ]
+  },
+  {
    "id": "timekeeper",
    "title": "Timekeeper",
    "intro": "Ernest wants you to keep time while he boxes Morley Callaghan at the American Club.",

@@ -91,6 +91,55 @@
    "outro": "Two of the Illuminations survive in Nouveau's handwriting. Then he goes home, and you are alone again."
   },
   {
+   "id": "nouveau_leaves",
+   "title": "Nouveau goes home",
+   "intro": "In June Nouveau has had enough of London fog and of you. He's going back to Paris.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:rimbaud_1874:nouveau_leaves",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "alone",
+     "label": "Let him go, and work alone",
+     "text": "You keep the room in Stamford Street for a while, and then you don't. (Nouveau left London that summer; they hardly met again.)",
+     "rewards": {
+      "xp": {
+       "poetry": 20
+      }
+     }
+    },
+    {
+     "id": "quarrel",
+     "label": "Tell him he never understood a word",
+     "text": "He goes anyway, hurt. You regret it a little, later.",
+     "rewards": {
+      "needs": {
+       "inspiration": 10
+      }
+     }
+    },
+    {
+     "id": "publisher",
+     "label": "Ask him to take the clean copies to a publisher in Paris",
+     "text": "He tries, honestly. Nobody wants them. (The Illuminations weren't published until 1886.)",
+     "rewards": {
+      "rep": 1,
+      "xp": {
+       "poetry": 30
+      }
+     },
+     "requires": {
+      "rel:nouveau": 40
+     }
+    }
+   ]
+  },
+  {
    "id": "work",
    "title": "Situations wanted",
    "intro": "You put advertisements in the London papers, offering lessons in French and conversation.",
