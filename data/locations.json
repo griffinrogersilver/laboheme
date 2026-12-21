@@ -4294,5 +4294,91 @@
   "actions": [],
   "outdoor": true,
   "map_label": false
+ },
+ {
+  "id": "charigot_house",
+  "name": "The Charigot house",
+  "description": "Aline's mother's house in the village, with a garden of beans and roses.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "es_paint_aline",
+    "label": "Paint Aline in the garden",
+    "minutes": 180,
+    "needs": {
+     "energy": -10,
+     "inspiration": -6
+    },
+    "produce": {
+     "type": "painting",
+     "skill": "painting",
+     "base_value": 70
+    },
+    "xp": {
+     "painting": 14
+    }
+   },
+   {
+    "id": "es_rest",
+    "label": "Sleep in the cool house",
+    "minutes": 420,
+    "needs": {
+     "energy": 45
+    }
+   }
+  ]
+ },
+ {
+  "id": "ource_washhouse",
+  "name": "The washhouse on the Ource",
+  "description": "Women kneeling at the river's edge, beating sheets, talking all at once.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "es_washers",
+    "label": "Paint the washerwomen on the Ource",
+    "minutes": 180,
+    "needs": {
+     "energy": -10,
+     "inspiration": -4
+    },
+    "produce": {
+     "type": "painting",
+     "skill": "painting",
+     "base_value": 65
+    },
+    "xp": {
+     "painting": 12
+    },
+    "weather": "dry"
+   }
+  ],
+  "outdoor": true
+ },
+ {
+  "id": "essoyes_vines",
+  "name": "The vines",
+  "description": "Rows of vines up the slope, and poppies along the edges.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "es_walk",
+    "label": "Walk up through the vines in the evening",
+    "minutes": 60,
+    "needs": {
+     "inspiration": 14
+    }
+   }
+  ],
+  "outdoor": true
+ },
+ {
+  "id": "essoyes_stop",
+  "name": "The road to the station",
+  "description": "The road down the valley to the railway.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
  }
 ]

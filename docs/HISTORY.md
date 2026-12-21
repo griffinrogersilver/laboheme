@@ -538,6 +538,12 @@ café can play it.
   Thurman, *Secrets of the Flesh*, 2000).
 - Brest, rebuilt after 1944; Recouvrance (the Kerlan family and shop are invented).
 
+## Day 204: Essoyes; Pamplona and the Riviera in 1929
+
+- Renoir at Essoyes from summer 1888; house bought 1896; buried there, 1919 (Musée d'Orsay;
+  Barbara Ehrlich White, *Renoir*, 1984). Hemingway at San Fermín, July 1929; the Fitzgeralds at
+  Cannes, summer 1929 (Bruccoli).
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.

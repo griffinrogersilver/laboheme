@@ -187,6 +187,17 @@ Where: `data/scenes/vallauris.json`, `rozven.json`, `brest.json`.
 
 Swap: redraw the scene file; half an hour each with a screenshot check.
 
+### 12. Essoyes: how the new place looks (art)
+
+Where: `data/scenes/essoyes.json` (Renoir, 1887).
+
+- **A.** *(built)* A village lane with two timber-and-plaster houses (Aline's family's), the
+  Ource below with its washhouse, and vines with poppies on the slope.
+- **B.** The riverbank close up: the washhouse, women at the water, willows, the bridge.
+- **C.** The vineyard at harvest: pickers, carts of barrels, the village roofs in the distance.
+
+Swap: redraw the scene file; half an hour with a screenshot check.
+
 ## Settled
 
 (none yet)
