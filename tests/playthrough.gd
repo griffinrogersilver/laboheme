@@ -138,6 +138,8 @@ static func _do_action_for(key: String) -> bool:
 			var kind := key.substr(7) if key.begins_with("create:") else ""
 			var hit: bool = (want != "" and a.get("id", "") == want) or a.get("counter", "") == key \
 				or (key.begins_with("create") and a.has("produce") and (kind == "" or String(a["produce"].get("type", "")) == kind))
+			if hit and a.get("unlock", false) and Game.action_blocker(a) != "":
+				continue   # day 187: a skill unlock you don't have yet isn't an option, as for a player
 			if hit:
 				_perform(a)
 				return true
