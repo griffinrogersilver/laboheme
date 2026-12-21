@@ -42,6 +42,7 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 164–168](days-164-168.md) | 164-168 | Every life deeper; painters rebalanced; clearer choices | 5 |
 | [Days 169–173](days-169-173.md) | 169-173 | Annie Kerlan; Montmartre in 1925; Satie's last year | 5 |
 | [Days 174–178](days-174-178.md) | 174-178 | A bot that plays every story; life places for every career | 5 |
+| [Days 179–183](days-179-183.md) | 179-183 | Places that follow the lives; skill gates, Sims-style | 5 |
 
 ## Long-lived branches
 
@@ -67,5 +68,3 @@ Each report covers five planned development days: what was done, the decisions m
 | `release/v2.3.0` | the 2.3 release |
 | `release/v2.4.0` | the 2.4 release |
 | `backups` | git bundles of every checkpoint (these include the tags) |
-
-- [Days 179–183](days-179-183.md): places that follow the lives (Asnières, London, the Riviera, Chicago, Arcueil, Saint-Bernard, Malromé, Belley); skill gates, Sims-style.
