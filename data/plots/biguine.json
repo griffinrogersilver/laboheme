@@ -97,6 +97,53 @@
    ]
   },
   {
+   "id": "contract",
+   "title": "The contract",
+   "intro": "A bandleader from the Champs-Élysées heard Léon at the Jockey. He offers him a season in his jazz orchestra: good money, a dinner jacket, no biguine.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:biguine:contract",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "biguine",
+     "label": "Tell him to stay with the biguine",
+     "text": "He stays at La Coupole for half the money and all of his own music.",
+     "rewards": {
+      "needs": {
+       "inspiration": 10
+      }
+     }
+    },
+    {
+     "id": "jazz",
+     "label": "Tell him to take the money",
+     "text": "He plays jazz all winter and sends money home to Fort-de-France every week.",
+     "rewards": {
+      "money": 20
+     }
+    },
+    {
+     "id": "both",
+     "label": "Write a tune with him that's both at once",
+     "text": "A biguine with a hot chorus. The bandleader plays it every night, and asks for Léon by name. (Biguine and jazz mixed constantly in Paris dance halls of the time.)",
+     "rewards": {
+      "rep": 2,
+      "needs": {
+       "inspiration": 15
+      }
+     },
+     "requires": {
+      "music": 5
+     }
+    }
+   ]
+  },
+  {
    "id": "circus",
    "title": "A wire circus",
    "intro": "Léon has heard of an American sculptor who puts on a circus made of wire, in his studio, for anyone who turns up.",

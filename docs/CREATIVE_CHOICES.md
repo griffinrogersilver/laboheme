@@ -69,6 +69,48 @@ Where: `data/plots/iron_tower.json`, after the artists' protest.
 
 Swap for 2–4: replace the one decision step in each guest story (one JSON object each).
 
+### 5. Left Bank (1925, Ruth Ames): a decision for the guest story
+
+Where: `data/plots/lost_generation.json`, after she takes the room.
+
+- **A. Six months' money** *(built)*. The money runs out early: cable home, proofread nights
+  at the Paris Tribune, or (Prose 4) sell the paper a sketch of Paris under her own name.
+- **B. The married writer.** A famous married writer takes an interest in Ruth's pages, and
+  in Ruth. Warn her off, let her decide, or make sure she keeps the pages.
+- **C. The cable.** Her father cables: come home or be cut off. Go, stay, or wire a reply in
+  French that he can't read.
+- **D. French.** Ruth decides to write in French. Discourage her, encourage her, or find her
+  a tutor at the Sorbonne.
+
+### 6. Biguine (1929, Léon Dorval)
+
+Where: `data/plots/biguine.json`, after the Jockey.
+
+- **A. The contract** *(built)*. A Champs-Élysées bandleader offers a jazz season, no biguine.
+  Stay with the biguine, take the money, or (Music 5) write a tune that's both.
+- **B. Rue Blomet.** The Bal Nègre on rue Blomet, where the Caribbean community dances,
+  against La Coupole where the tourists do. Where should Léon play?
+- **C. Home.** A letter from Fort-de-France: his mother is ill. Go home, send money, or
+  persuade the band to raise a collection.
+- **D. The record label.** A label wants to record him but rename the band something
+  "exotic". Accept, refuse, or negotiate his own name on the label.
+
+### 7. Contact Sheets (1947, Odile Marchal)
+
+Where: `data/plots/contact_sheets.json`, after the Latin Quarter.
+
+- **A. The magazine** *(built)*. A picture magazine wants posed pictures of young Paris.
+  Shoot only what she sees, give them what they want, or (Painting 4) find real moments that
+  look as good as staged.
+- **B. Her brother.** Her brother comes home from forced labour in Germany, changed. Photograph
+  his return, leave the camera at home, or let him take the pictures.
+- **C. The studio job.** A portrait studio offers steady work: weddings and communions. Take
+  it, refuse, or do both.
+- **D. The famous face.** A famous writer at the Flore asks her not to publish a photo of
+  him. Destroy the negative, keep it, or show him the print first.
+
+Swap for 5–7: replace the one decision step in each guest story.
+
 ## Settled
 
 (none yet)
