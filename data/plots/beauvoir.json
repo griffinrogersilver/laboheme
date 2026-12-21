@@ -97,13 +97,25 @@
    "id": "chicago",
    "title": "Chicago",
    "intro": "In Chicago in February you met a writer, Nelson Algren, who showed you the city's bars and back streets. Now there is an ocean between you.",
-   "objective": "Write to Nelson Algren three times from home.",
+   "objective": "Write to Nelson Algren three times from home, or fly to Chicago and see him.",
    "conditions": [
     {
-     "type": "counter",
-     "key": "beau_letter",
-     "delta": 3,
-     "label": "Letters to Chicago"
+     "type": "any",
+     "label": "Letters, or a visit",
+     "of": [
+      {
+       "type": "counter",
+       "key": "beau_letter",
+       "delta": 3,
+       "label": "Letters to Chicago"
+      },
+      {
+       "type": "counter",
+       "key": "action:ch_algren",
+       "delta": 1,
+       "label": "See Algren in Chicago"
+      }
+     ]
     }
    ],
    "rewards": {
@@ -111,7 +123,7 @@
      "inspiration": 20
     }
    },
-   "outro": "You will write him some three hundred letters over the years, in English, and see him again in Chicago in September.",
+   "outro": "You will write him some three hundred letters over the years, in English. In September you fly back to Chicago, and the two of you ride the El and sit in the Polish bars until it is time to go home.",
    "actions": [
     {
      "id": "beau_letter",

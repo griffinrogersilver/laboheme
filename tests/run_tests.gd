@@ -143,6 +143,7 @@ func _ready() -> void:
 	test_satie_1925()
 	test_life_places()
 	test_life_places_3()
+	test_life_places_4()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3073,3 +3074,27 @@ func test_life_places_3() -> void:
 	Game.ui_lock = 0
 	Game.era_id = "1925"
 	check(ST.reachable("hospital") and Data.location_name("ward", "1925") == "A private room at Saint-Joseph", "Satie's last hospital is Saint-Joseph")
+
+
+## Day 179: life places 4. Asnières, London, the Riviera, and Chicago only if Beauvoir went.
+func test_life_places_4() -> void:
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	Game.new_game("van_gogh", {})
+	Game.ui_lock = 0
+	check(ST.reachable("asnieres") and not ST.reachable("london"), "Van Gogh can walk out to Asnières")
+	Game.new_game("rimbaud", {})
+	Game.ui_lock = 0
+	check(ST.reachable("london"), "Rimbaud can take the boat train to London")
+	check(Data.plots["verlaine"]["steps"][-1]["id"] == "london", "and Verlaine's story ends there")
+	Game.new_game("fitzgerald", {})
+	Game.ui_lock = 0
+	check(ST.reachable("riviera") and not ST.reachable("chicago"), "Fitzgerald can go south to the Riviera")
+	Game.new_game("beauvoir", {})
+	Game.ui_lock = 0
+	check(not ST.reachable("chicago"), "Chicago waits until Beauvoir decides to go to America")
+	Game.set_flag("beauvoir:go")
+	check(ST.reachable("chicago"), "after she goes, she can fly back to Chicago")
+	Game.new_game("beauvoir", {})
+	Game.ui_lock = 0
+	Game.set_flag("beauvoir:stay")
+	check(not ST.reachable("chicago"), "if she stays in Paris, there is no Chicago")

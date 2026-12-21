@@ -134,6 +134,39 @@
    "rewards": {}
   },
   {
+   "id": "garoupe",
+   "title": "La Garoupe",
+   "intro": "In August you take the Blue Train south. Gerald and Sara Murphy have raked a little beach clean of seaweed at the Cap d'Antibes, and every afternoon the whole crowd from Paris lies on it.",
+   "intro_if": [
+    {
+     "flag": "fitzgerald:stay",
+     "text": "Zelda writes from the Riviera: the Murphys, the beach, the parties. You could still go down for a few days."
+    }
+   ],
+   "objective": "Take the train to the Riviera and dine on the terrace at Villa America.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:riviera",
+     "delta": 1,
+     "label": "Go to the Riviera"
+    },
+    {
+     "type": "counter",
+     "key": "action:rv_dinner",
+     "delta": 1,
+     "label": "Dine at Villa America"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 15,
+     "social": 10
+    }
+   },
+   "outro": "Gerald Murphy's gate says “Villa America”. Years later, the Murphys and their beach become the Divers and theirs, on the first page of Tender Is the Night."
+  },
+  {
    "id": "dingo",
    "title": "The Dingo Bar",
    "intro": "There's a young writer named Hemingway everyone is talking about. You go to find him.",

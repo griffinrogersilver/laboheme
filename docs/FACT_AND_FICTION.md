@@ -327,6 +327,20 @@ with Hadley, Duff Twysden, Harold Loeb and others, and the young matador Cayetan
 there. **The hospital**: Broussais for Verlaine in 1887, Saint-Joseph for Satie in 1925. The
 layouts of all three are invented.
 
+More of the same (day 179). **Asnières**, for Van Gogh in 1887: he painted there in the spring
+and summer, the bridges, the Restaurant de la Sirène and the riverbank, often beside Émile
+Bernard, whose parents had a house there with a wooden studio in the garden. **London**, for
+Verlaine and Rimbaud from September 1872: they took the room the Communard exile Eugène
+Vermersch had left at 34 Howland Street, met the French refugees in Soho, and Rimbaud had a
+British Museum reader's ticket by March 1873 (the game lets you use it in 1872). **The Riviera**
+in 1925: Gerald and Sara Murphy's Villa America at the Cap d'Antibes and the little beach at
+La Garoupe they cleared themselves; the Hôtel du Cap had stayed open for them since the summer
+of 1923; the Fitzgeralds went down in August 1925, and Picasso spent that summer at
+Juan-les-Pins. **Chicago**, for Beauvoir in 1947, and only if she chose to go to America:
+Nelson Algren's cold-water flat on Wabansia Avenue, the El and the Polish bars; she really did
+fly back to see him in September 1947. The layouts are invented, and so is anything said in
+these places.
+
 ## 4. Choices that let you depart from history
 
 When a story offers a choice, the game tells you what the real person did. Whatever you

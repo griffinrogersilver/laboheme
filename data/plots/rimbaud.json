@@ -247,7 +247,7 @@
    "rewards": {
     "rep": 5
    },
-   "outro": "July 1872: you and Verlaine leave for Brussels, then London. A year later, in a Brussels hotel, after a drunken quarrel, Verlaine fires a revolver and wounds you in the wrist; he is sentenced to two years in prison. That same year you print “Une Saison en enfer”. Then, at about twenty, you stop writing poetry altogether. You become a trader in Aden and Harar, and die in Marseille in 1891, aged 37 — while “Illuminations”, published through Verlaine's efforts, makes you a legend you never cared to be.",
+   "outro": "July 1872: you and Verlaine leave for Brussels, then London.",
    "choices": [
     {
      "id": "go",
@@ -271,9 +271,44 @@
    "outro_if": [
     {
      "flag": "rimbaud:mathilde",
-     "text": "You told him to go home. He did, for a while. Then in July 1872 he walked out of the house on rue Nicolet to buy medicine for Mathilde and met you instead, and the two of you took the train to Brussels. A year later, in a Brussels hotel, he fires a revolver and wounds you in the wrist; he is sentenced to two years. You print “Une Saison en enfer”, stop writing poetry at about twenty, trade in Aden and Harar, and die in Marseille in 1891, aged 37."
+     "text": "You told him to go home. He did, for a while. Then in July 1872 he walked out of the house on rue Nicolet to buy medicine for Mathilde and met you instead, and the two of you took the train to Brussels, and then on to London."
     }
    ]
+  },
+  {
+   "id": "london",
+   "title": "London",
+   "intro": "In September you cross to London and take the room that the exiled Communard Eugène Vermersch has left, at 34 Howland Street. The fog, the docks, the gin palaces: a city ten times bigger than Paris, and nobody knows who you are.",
+   "objective": "Take the boat train to London, write in Howland Street, and read under the dome of the British Museum.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:london",
+     "delta": 1,
+     "label": "Go to London"
+    },
+    {
+     "type": "counter",
+     "key": "action:ld_write",
+     "delta": 1,
+     "label": "Write in Howland Street"
+    },
+    {
+     "type": "counter",
+     "key": "action:ld_reading",
+     "delta": 1,
+     "label": "Read at the British Museum"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "poetry": 20
+    },
+    "needs": {
+     "inspiration": 15
+    }
+   },
+   "outro": "A year later, in a Brussels hotel, after a drunken quarrel, Verlaine fires a revolver and wounds you in the wrist; he is sentenced to two years in prison. That same year you print “Une Saison en enfer”. Then, at about twenty, you stop writing poetry altogether. You become a trader in Aden and Harar, and die in Marseille in 1891, aged 37 — while “Illuminations”, published through Verlaine's efforts, makes you a legend you never cared to be."
   }
  ]
 }
