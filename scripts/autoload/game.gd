@@ -9,6 +9,7 @@ const Leveling = preload("res://scripts/systems/leveling.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
 const LifeThreads = preload("res://scripts/systems/life_threads.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
+const SkillGates = preload("res://scripts/systems/skill_gates.gd")
 const RandomEvents = preload("res://scripts/systems/random_events.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const Relationships = preload("res://scripts/systems/relationships.gd")
@@ -283,7 +284,15 @@ func add_skill_xp(skill: String, xp: int) -> void:
 	skills_xp[skill] = int(skills_xp.get(skill, 0)) + xp
 	var after := skill_level(skill)
 	if after > before:
-		Events.toast.emit("%s skill rose to level %d!" % [Data.skills.get(skill, {}).get("name", skill), after])
+		# Day 185: say what the new level opens, Sims-style.
+		var opened: Array = []
+		for lv in range(before + 1, after + 1):
+			for u in SkillGates.unlocks_at(skill, lv):
+				opened.append("%s (%s)" % [u["label"], u["location"]])
+		var msg := "%s skill rose to level %d!" % [Data.skills.get(skill, {}).get("name", skill), after]
+		if not opened.is_empty():
+			msg += " New: " + "; ".join(opened)
+		Events.toast.emit(msg)
 		bump("skill_up:" + skill, after - before)
 		Audio.play_sfx("levelup")
 
