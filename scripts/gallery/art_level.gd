@@ -63,7 +63,10 @@ func step(delta: float, dir: Vector2, act: bool) -> void:
 		return
 	t += delta
 	time_left -= delta
+	var before := _progress()
 	_step(delta, dir, act)
+	if _progress() > before:
+		_sfx("click")   # a small tick whenever the score rises
 	if time_left <= 0.0 or _done():
 		finish()
 
@@ -73,7 +76,13 @@ func finish() -> void:
 		return
 	state = "end"
 	score = clampi(int(round(_progress() * 100.0)), 0, 100)
+	_sfx("levelup" if score >= 60 else "page")
 	new_best = Gallery.record(String(work.get("id", "")), score)
+
+
+func _sfx(name: String) -> void:
+	if is_inside_tree():
+		Audio.play_sfx(name)
 
 
 func leave() -> void:
