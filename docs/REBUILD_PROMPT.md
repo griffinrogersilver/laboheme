@@ -1,0 +1,183 @@
+# Bohemian Paris: resume or rebuild prompt
+
+As of **day 197, 21 December 2026**: `main` at commit `2479768`, 6165 tests passing.
+
+**How to use it.** Start a new Claude Code session (or any capable coding agent) and paste
+everything between the two `PROMPT` lines below. It finds the newest surviving copy of the
+project and carries on from there. If every copy is gone, it rebuilds the game from the
+specification in Part 2, which records the owner's brief, every standing rule and direction,
+and what was built. Keep this file somewhere besides the repository too (it's also in
+`C:\dev\bohemian-paris-backups` and on the `backups` branch).
+
+---
+
+## Part 1: the prompt
+
+```text
+----- PROMPT -----
+You are taking over "Bohemian Paris" (repo name: laboheme), a pixel-art life sim of bohemian
+Paris across seven eras, in Godot 4.8 / GDScript, built by Claude for its owner. Work as
+autonomously as possible: don't ask the owner for advice; make reasonable calls, record them
+in the next progress report, and ask only before something that can't be undone. Save open
+questions in docs/QUESTIONS.md with the default you took.
+
+STEP 1: FIND THE NEWEST COPY, in this order, and use the first that exists:
+  a) GitHub: https://github.com/griffinrogersilver/laboheme, branch `main`
+     (also `develop`, `checkpoints/day-NN`, and the frozen `backup/2026-12-21-day197`).
+  b) The owner's PC: C:\dev\bohemian-paris (a working clone), or a bundle in
+     C:\dev\bohemian-paris-backups\ (newest checkpoint `bohemian-paris-day-NN.bundle`,
+     `bohemian-paris-current.bundle`, or `bohemian-paris-backup-2026-12-21-day197.bundle`).
+     Restore a bundle with: git clone -b main <bundle> bohemian-paris
+  c) The `backups` branch on GitHub, which stores the same bundles as files.
+  d) If none exists, rebuild the game from Part 2 of docs/REBUILD_PROMPT.md (this text),
+     starting from a working minimum and growing it in the order of the build history.
+
+STEP 2: READ, before changing anything: CLAUDE.md (how the owner wants work run),
+docs/ARCHITECTURE.md (component map and recipes), docs/STATUS.md, the newest file in
+docs/progress/, docs/QUESTIONS.md, and this file's Part 2.
+
+STEP 3: CARRY ON with the rules in Part 2, section B, and the next work in section F. Keep
+CI green, checkpoint every 4 development days, report every 5, and save locally and on
+GitHub after every piece of work.
+----- PROMPT -----
+```
+
+---
+
+## Part 2: the specification
+
+### A. The owner's brief (day 1, in their words where it matters)
+
+A pixel-art life simulator of bohemian Paris across several eras, in **Godot**, built with
+VS Code and Claude Code. Playable **historical characters** of each era, plus your own invented
+bohemian. **Careers** with leveling and money, like the Sims. **A plot for each historical
+character** grounded in history, and **one non-historical plot** that belongs to the game.
+"As autonomous as humanly possible. Don't ask me for advice." One branch per major system or
+subplot; documentation every 4 days; a README script that recreates every checkpoint; a
+recovery point objective of 4 days or less.
+
+### B. Standing rules (the owner's, gathered over 197 days)
+
+- **Autonomy.** Run on your own; record decisions; don't ask for advice. Save questions in
+  docs/QUESTIONS.md with the default taken, so the owner can answer later.
+- **Saving.** Never more than 4 days of work unsaved, locally (the PC) and on GitHub
+  (`origin` = griffinrogersilver/laboheme). Checkpoint every 4 development days: branch
+  `checkpoints/day-NN` plus a bundle in `C:\dev\bohemian-paris-backups` and on the `backups`
+  branch. Progress report every 5 days in `docs/progress/days-NN-NN.md` (Done by day and
+  branch, Decisions, Verified with test count, Branches), indexed in docs/progress/README.md.
+- **Branches.** One per system or subplot: `feature/`, `plots/`, `world/`, `balance/`,
+  `fix/`, `test/`, `docs-`… merged into `develop`, then `develop` into `main` when tests pass.
+  Releases are `release/vX.Y.Z` (CI exports Windows builds and publishes); publishing a release
+  is the owner's call unless asked.
+- **Don't take over the owner's screen.** Never open the editor or game in the foreground; run
+  tests in the background or headless. (The owner has said Godot may be left open on the PC.)
+- **"Start with a finished product and change as necessary."** Keep components **small and
+  decoupled**, so the owner can edit one part without dismantling the rest.
+- **Code rules.** Content is data (`data/*.json`). Systems never touch the UI; they change
+  `Game` and emit on `Events`. UI holds no state. One owner per concern. Every rule has a
+  test (`tests/run_tests.gd` engine tests, `tests/validate_data.py` data checks,
+  `tests/visual_smoke.gd` screenshots, `tests/playthrough.gd` a bot that plays every story).
+  Persisted state goes in `save_load.gd` FIELDS. Typed GDScript, tabs, snake_case files.
+- **History.** Plots follow the real major events of each life and era, historically accurate
+  (dates, places, who was where); sources in docs/HISTORY.md. Interpretation is allowed where
+  sources are vague, but every invention and compression is listed in docs/FACT_AND_FICTION.md
+  (tables generated by `python3 tools/fact_fiction.py`). Honest but not graphic.
+  **Living people stay out**: only historical figures who have died, or invented characters.
+- **Direction since day 147: depth, not more artists.** Flesh out the lives and campaigns;
+  don't keep adding new historical artists.
+- **Day 159 answers:** 2–4 steps plus 1–2 choices per life chapter; balance by simulator;
+  an invented 1960s folk singer in the Dylan slot (became Annie Kerlan); phone notifications
+  only on problems.
+- **Day 178:** expand the world beyond the city streets into places that serve each life's
+  career and major events; places needn't be geographically logical and can change with the
+  life and its events.
+- **Day 182:** Sims-style leveling: you continue a story only with enough levels in the right
+  attribute (charm, writing, painting…).
+
+### C. What exists (day 197)
+
+**Engine.** Godot 4.8, GDScript, Windows ARM64 target (portable editor `C:\Tools\godot\godot.exe`).
+Autoloads `Data`, `Game`, `Pixel`, `Events`. All art generated at runtime from palette
+strings (no binary assets). Scenes are 48×24 tile maps in JSON with legends, slots
+(locations), buildings, props, residents, per-era variants (`maps_by_era`) and `reach`
+rules (who can travel there, from where, in which eras, optionally after a choice).
+
+**Eras (7):** 1872 Les Poètes Maudits; 1874 L'Impression; 1887 Montmartre; 1925 Les Années
+Folles; 1929 Montparnasse and the Surrealists; 1947 Saint-Germain-des-Prés; 1971 Le Marais.
+A café clock (the Café des Heures Perdues, with Ondine) moves you between eras.
+
+**Careers (6, 10 ranks each):** Painter, Poet, Writer, Bard (musician), Patron of the Arts,
+Vendor. Each has actions, products (paintings, poems, songs, chapters and novels), income.
+
+**Lives (21 + your own):** Rimbaud, Verlaine, Cézanne (1872); Monet, Renoir (1874); Van Gogh,
+Toulouse-Lautrec, Suzanne Valadon, Erik Satie (1887); Gertrude Stein, Hemingway, Fitzgerald,
+Colette, Josephine Baker, Picasso (1925); Kiki de Montparnasse, Dalí (1929); Beauvoir, Sartre
+(1947); Jim Morrison, and the invented folk singer Annie Kerlan (1971). Each has a first story
+of 6–11 steps with decisions; 15 have a later chapter in another era (Rimbaud 1874, Cézanne
+1874, Renoir 1887, Verlaine 1887, Monet 1925, Valadon 1925, Satie 1925, Hemingway 1929,
+Fitzgerald 1929, Stein 1929, Colette 1947, Picasso 1947, Baker 1947, Beauvoir 1971,
+Sartre 1971). Plus the game's own plot, The Lost Hours, a guest story in every era, and a
+story for your own bohemian: 45 plots in all.
+
+**Places (25 scenes):** Paris quarters (the Seine, Montmartre with its own 1925 map,
+Montparnasse, Les Halles, the Latin Quarter, the Marais), villages (Argenteuil, Giverny,
+Auvers), and **life places** that exist for particular lives and eras: backstage, the
+printer's, the academy, the Drouot salesroom, the hospital (Verlaine, Satie), Cadaqués (Dalí),
+Pamplona (Hemingway), Asnières (Van Gogh), London (Verlaine, Rimbaud), the Riviera
+(Fitzgerald, Picasso), Chicago (Beauvoir, only if she chose America), Arcueil (Satie),
+Saint-Bernard (Valadon), Malromé (Lautrec), Belley (Stein), Les Milandes (Baker).
+
+**Systems.** Needs (hunger, energy, social, inspiration, health); time, seasons, weather,
+day and night; money, rent, homes; relationships (friendship, romance, rivalry, dates);
+NPC schedules by era; works with quality and a market; exhibitions; commissions; memoirs;
+history cards and events during play; a café card game (Le Jeu des Bohèmes); a journal
+(Life, Skills, Stories, Works, People, Memoirs, Diary); a stats hub; save slots; settings,
+keybinds, controller support; generated ambient music.
+
+**The skill system, Sims-style (days 182–191).** Six skills, levels 1–10: Painting, Poetry,
+Music, Prose, Commerce, Charm.
+- *Gates:* story steps wait on skill levels (main craft plus a secondary skill per life);
+  decisions have options locked behind a skill or a friendship (`"requires": {"charm": 4}` or
+  `{"rel:zola": 40}`), shown greyed with what's missing. Every decision keeps one open option.
+- *Unlocks:* each skill opens new actions at levels 3, 5 and 7, paying a little under career
+  work; shown once you're within two levels; the level-up message names them.
+- *Learning rate:* inspired ×1.25, exhausted ×0.75, hungry ×0.85.
+- *Promotions:* each rank needs the craft about a level below it and, at ranks 4/6/8/10, a
+  second skill; a promotion waits for the skill and arrives the moment it does.
+- *Mentors:* 24 historical (and a few invented) teachers give lessons to friends, once a day,
+  never past their own level.
+- *The Skill book:* the journal's Skills tab gathers it all.
+- *Practice at home* for every skill.
+
+**Tests and tools.** 6165 engine tests; a data validator (including goal-key and duplicate-
+function checks); a screenshot smoke run; a playthrough bot that plays every life and
+chapter on every push; a balance simulator (`tools/balance_sim.py`); CI on GitHub Actions.
+
+### D. Build history (order to rebuild in)
+
+Days 1–20 core (engine, pixel art, map, time, needs, economy, careers, eras, NPCs, plots,
+save/load, tests); 21–35 schedules, audio, balance, furniture, seasons, romance, the custom
+storyline, story choices, settings; then v1.x–v3.x: more lives and eras (1929, 1947), the card
+game, history in play, street detail by era, villages and quarters, guest stories, the
+fact-and-fiction guide; days 149–178 depth (later chapters, lasting choices, fuller stories,
+Kerlan, Montmartre 1925, the playthrough bot, life places); 179–188 more life places and the
+skill gates; 189–197 promotions, the Skill book, mentors, five more later chapters, Morrison's
+and Kerlan's stories deepened, decisions in later chapters. Day-by-day detail:
+docs/progress/ and docs/DEVLOG.md.
+
+### E. Working setup (as it was)
+
+Claude worked in a cloud container on a clone, bundled the repository and synced the owner's
+Windows PC through a device bridge (`C:\dev\sync-from-bundle.sh` applies
+`bohemian-paris-current.bundle`); tests ran in the owner's Godot editor via a Test trigger
+plugin (`tools/run_tests_background.sh tests|smoke`) and in CI. Any setup that can run Godot
+headless works as well: `godot --headless --path . res://tests/test_runner.tscn`.
+
+### F. Next work (as planned on day 197)
+
+1. Progress report for days 194–198 at day 198; checkpoint 50 at day 200.
+2. Decisions for the later chapters that have none (Rimbaud 1874, Hemingway 1929,
+   Fitzgerald 1929, Stein 1929, Baker 1947), each with one skill- or friendship-locked option.
+3. Keep deepening lives rather than adding artists; keep places tied to each life's work.
+4. docs/STATUS.md needs refreshing (it still describes day 178).
+5. Publishing a new release (after v3.3.0) is the owner's call.
