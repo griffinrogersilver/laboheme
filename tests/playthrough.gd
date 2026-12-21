@@ -159,16 +159,20 @@ static func _do_action_setting(flag: String) -> void:
 
 ## The career's ordinary work: whatever makes things, earns or teaches, wherever it's offered.
 static func _work() -> void:
+	# Day 182: real work first (things that make or sell something), then anything that trains;
+	# otherwise the practice actions at home, which come first in the list, crowd the work out.
 	var done := 0
-	for loc in Data.locations:
-		for a in Game.actions_at(loc):
-			if done >= 3:
-				return
-			if a.has("produce") or a.has("xp") or String(a.get("id", "")).contains("sell"):
-				if Game.action_blocker(a) == "":
-					Game.do_action(a)
-					Game.ui_lock = 0
-					done += 1
+	for pass_ in 2:
+		for loc in Data.locations:
+			for a in Game.actions_at(loc):
+				if done >= 3:
+					return
+				var makes: bool = a.has("produce") or String(a.get("id", "")).contains("sell")
+				if (pass_ == 0 and makes) or (pass_ == 1 and not makes and a.has("xp")):
+					if Game.action_blocker(a) == "":
+						Game.do_action(a)
+						Game.ui_lock = 0
+						done += 1
 
 
 static func _perform(a: Dictionary) -> void:
