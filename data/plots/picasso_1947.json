@@ -155,11 +155,19 @@
    "id": "south",
    "title": "The pottery",
    "intro": "Last summer at Vallauris you met the Ramiés, who run the Madoura pottery.",
-   "objective": "Reach reputation 18.",
+   "objective": "Go to Vallauris and work at the Madoura pottery.",
    "conditions": [
     {
-     "type": "rep",
-     "value": 18
+     "type": "counter",
+     "key": "visit_scene:vallauris",
+     "delta": 1,
+     "label": "Go to Vallauris"
+    },
+    {
+     "type": "counter",
+     "key": "action:pv_pottery",
+     "delta": 1,
+     "label": "Work at Madoura"
     }
    ],
    "rewards": {

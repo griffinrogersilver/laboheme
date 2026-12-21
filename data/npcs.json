@@ -3994,5 +3994,33 @@
    "area": "Marais",
    "exit": "east"
   }
+ },
+ {
+  "id": "suzanne_ramie",
+  "name": "Suzanne Ramié",
+  "role": "Potter, of the Madoura pottery",
+  "eras": [
+   "1947"
+  ],
+  "haunt": "home",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#e8c8a8",
+   "hair": "#4a3a2a",
+   "coat": "#6a5a4a",
+   "dress": true
+  },
+  "lines": [
+   "Take whatever clay you want. Georges will fire anything you make.",
+   "You hold a plate like a canvas. Try holding it like a plate.",
+   "Vallauris was dying before you came. The potters were closing one by one."
+  ],
+  "schedule": "host",
+  "home": {
+   "address": "Atelier Madoura, Vallauris",
+   "area": "Vallauris",
+   "exit": "south"
+  }
  }
 ]

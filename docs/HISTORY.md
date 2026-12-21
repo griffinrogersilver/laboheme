@@ -529,6 +529,15 @@ café can play it.
   Gala's death in 1982; Dalí's in 1989 and burial in the museum (Ian Gibson, *The Shameful
   Life of Salvador Dalí*, 1997; Meryle Secrest, *Salvador Dalí*, 1986).
 
+## Day 203: Vallauris, Rozven, Brest
+
+- Picasso at the Madoura pottery of Suzanne and Georges Ramié, Vallauris, from the summer of
+  1946, working there seriously from 1947; staying at Louis Fort's house, Golfe-Juan; La
+  Galloise from 1948 (John Richardson; Françoise Gilot, *Life with Picasso*, 1964).
+- Colette's house at Rozven, Saint-Coulomb, 1910–1926; her daughter "Bel-Gazou" (Judith
+  Thurman, *Secrets of the Flesh*, 2000).
+- Brest, rebuilt after 1944; Recouvrance (the Kerlan family and shop are invented).
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.

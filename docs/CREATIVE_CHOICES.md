@@ -161,6 +161,30 @@ Where: `data/scenes/meurice.json`.
 
 Swap: redraw one scene file; about half an hour with a screenshot check.
 
+### 11. Three new places' looks (art): Vallauris, Rozven, Brest
+
+Where: `data/scenes/vallauris.json`, `rozven.json`, `brest.json`.
+
+**Vallauris (Picasso, 1947)**
+- **A.** *(built)* A street of potters' workshops (Madoura on the left, the house he's
+  staying in on the right) above a square of plane trees, with stacks of unfired plates.
+- **B.** Inside Madoura: wheels, the kiln, shelves of drying pots, the Ramiés at work.
+- **C.** The hillside: terraces of clay pits and kiln chimneys, the sea at Golfe-Juan below.
+
+**Rozven (Colette, 1925)**
+- **A.** *(built)* A low stone house in a garden above a sand beach and the sea.
+- **B.** The cliff path: heather, the house small in the distance, rock pools below.
+- **C.** Inside the house: the writing table by the window, sand on the floor, the garden door.
+
+**Brest (Kerlan, 1971)**
+- **A.** *(built)* A grey rebuilt street of shops and a bar above the stone quay and the
+  harbour; fish boxes on the quay.
+- **B.** Recouvrance's old streets, the part of Brest that survived the bombing, steep and
+  crooked down to the river Penfeld.
+- **C.** The harbour itself: warships, fishing boats, cranes, the bar at the end of the jetty.
+
+Swap: redraw the scene file; half an hour each with a screenshot check.
+
 ## Settled
 
 (none yet)

@@ -558,6 +558,7 @@ unless the game says so.
 | Rolf de Maré | Swedish collector, director of the Ballets suédois | 1925 |
 | Salvador Dalí | Young Catalan painter | 1929 |
 | Simone de Beauvoir | Novelist and philosopher | 1947, 1971 |
+| Suzanne Ramié | Potter, of the Madoura pottery | 1947 |
 | Suzanne Valadon | Model and painter | 1887 |
 | Sylvia Beach | Owner of Shakespeare and Company | 1925 |
 | Theo van Gogh | Art dealer at Boussod, Valadon | 1887 |
@@ -680,3 +681,10 @@ Durand-Ruel, Foujita, Man Ray, Éluard, Breton, Cocteau, Queneau, Camus) gave ad
 or ran circles where people learned, and the game turns that into lessons. In 1971, George Whitman really did lodge young writers among the books at Shakespeare
 and Company; Sartre and Beauvoir teaching is the game's licence; the poster artist, the gallerist
 and Yann are invented. The lines they say are invented.
+
+## More places (day 203)
+
+**Vallauris** (Picasso, 1947): the Madoura pottery is real, and so is Suzanne Ramié; her lines
+are invented. **Rozven** (Colette, 1925): her real house on the Breton coast; the layout is
+invented. **Brest** (Annie Kerlan, 1971): the city is real, the family shop invented; it
+appears only if she goes home.
