@@ -79,6 +79,27 @@
    "outro": "You read the “Saison en enfer” again on the quai, slowly."
   },
   {
+   "id": "beautreillis",
+   "title": "Rue Beautreillis",
+   "intro": "Pamela found the flat: high ceilings, a marble fireplace, a balcony over the roofs of the Marais. She's happier here than you've seen her in years.",
+   "objective": "Spend time with Pamela.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:pamela",
+     "delta": 2,
+     "label": "Talk to Pamela"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 15,
+     "inspiration": 10
+    }
+   },
+   "outro": "In April the two of you drive south, through Spain to Morocco, and come back brown and quiet."
+  },
+  {
    "id": "reading",
    "title": "A poet, not a singer",
    "intro": "You want someone to hear the poems without the band.",
@@ -124,6 +145,60 @@
     "rep": 4
    },
    "outro": "It's a small audience. It's yours."
+  },
+  {
+   "id": "la_woman",
+   "title": "L.A. Woman",
+   "intro": "April 1971. The new Doors album comes out in America, and the single climbs the charts. The band call: when are you coming back?",
+   "objective": "Decide what to tell the band.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:morrison:la_woman",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "stay",
+     "label": "Tell them you'll be back in the autumn, and keep writing",
+     "text": "You hang up and go back to the notebooks. (Morrison told the band he would return; he never recorded with them again.)",
+     "rewards": {
+      "xp": {
+       "poetry": 30
+      },
+      "needs": {
+       "inspiration": 15
+      }
+     }
+    },
+    {
+     "id": "listen",
+     "label": "Put the record on, once, loud",
+     "text": "It sounds like someone else, from a long way away. Then you turn it off and write.",
+     "rewards": {
+      "xp": {
+       "music": 20
+      },
+      "needs": {
+       "inspiration": 10
+      }
+     }
+    },
+    {
+     "id": "poems",
+     "label": "Tell them you want to make a record of poems instead",
+     "requires": {
+      "poetry": 7
+     },
+     "text": "They're kind about it. Years later they make that record, with your voice from old tapes: An American Prayer, 1978.",
+     "rewards": {
+      "xp": {
+       "poetry": 40
+      }
+     }
+    }
+   ]
   },
   {
    "id": "circus",

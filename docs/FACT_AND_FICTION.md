@@ -544,6 +544,7 @@ unless the game says so.
 | Nina de Villard | Pianist and salon hostess | 1872 |
 | Olga Khokhlova | Picasso's wife, once a Ballets Russes dancer | 1925 |
 | Pablo Picasso | Painter | 1925, 1929 |
+| Pamela Courson | Jim Morrison's companion | 1971 |
 | Paul Colin | Young poster artist, designer of the Revue nègre poster | 1925 |
 | Paul Cézanne | Painter from Aix | 1872, 1874 |
 | Paul Durand-Ruel | Picture dealer, champion of the Impressionists | 1872, 1874, 1887 |
