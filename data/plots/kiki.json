@@ -91,6 +91,20 @@
        "inspiration": 6
       }
      }
+    },
+    {
+     "id": "portrait",
+     "label": "Ask him to photograph you one last time",
+     "requires": {
+      "rel:man_ray": 50
+     },
+     "text": "He does, and it's one of the best he ever took of you. (Man Ray photographed Kiki throughout their years together, 1921–29.)",
+     "rewards": {
+      "rep": 2,
+      "needs": {
+       "social": 8
+      }
+     }
     }
    ]
   },

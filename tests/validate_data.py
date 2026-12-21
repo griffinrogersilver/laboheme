@@ -390,6 +390,12 @@ for _pid, _p in plots.items():
             errors.append(f"plot {_pid} step {_s['id']}: every choice is skill-locked")
         for _c in _ch:
             for _sk, _lv in (_c.get("requires") or {}).items():
+                if _sk.startswith("rel:"):   # day 187: friendship gates
+                    if _sk[4:] not in npcs:
+                        errors.append(f"plot {_pid} step {_s['id']} choice {_c['id']}: unknown person {_sk[4:]}")
+                    elif not (isinstance(_lv, int) and 10 <= _lv <= 100):
+                        errors.append(f"plot {_pid} step {_s['id']} choice {_c['id']}: friendship {_lv} not in 10-100")
+                    continue
                 if _sk not in _skill_ids:
                     errors.append(f"plot {_pid} step {_s['id']} choice {_c['id']}: unknown skill {_sk}")
                 elif not (isinstance(_lv, int) and 2 <= _lv <= 10):

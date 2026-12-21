@@ -157,6 +157,20 @@
      "rewards": {
       "rep": 3
      }
+    },
+    {
+     "id": "yann",
+     "label": "Make the record with Yann and his friends, in a barn in Brittany",
+     "requires": {
+      "rel:yann": 30
+     },
+     "text": "It sounds like a barn in Brittany, and people love it for that.",
+     "rewards": {
+      "rep": 2,
+      "needs": {
+       "inspiration": 15
+      }
+     }
     }
    ]
   },

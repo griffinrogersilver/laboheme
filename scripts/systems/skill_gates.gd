@@ -7,9 +7,16 @@ extends RefCounted
 ## True when every skill in `req` is at least the level asked.
 static func met(req: Dictionary) -> bool:
 	for s in req:
-		if Game.skill_level(s) < int(req[s]):
+		if have(s) < int(req[s]):
 			return false
 	return true
+
+
+## Day 187: a requirement key is a skill ("charm") or a friendship ("rel:zola").
+static func have(key: String) -> int:
+	if key.begins_with("rel:"):
+		return Game.relationship(key.substr(4))
+	return Game.skill_level(key)
 
 
 ## "Charm 4, Prose 3": the requirement as a player reads it.
@@ -24,13 +31,15 @@ static func text(req: Dictionary) -> String:
 static func missing(req: Dictionary) -> String:
 	var parts: Array = []
 	for s in req:
-		var have := Game.skill_level(s)
-		if have < int(req[s]):
-			parts.append("%s %d (you: %d)" % [skill_name(s), int(req[s]), have])
+		var got := have(s)
+		if got < int(req[s]):
+			parts.append("%s %d (you: %d)" % [skill_name(s), int(req[s]), got])
 	return ", ".join(parts)
 
 
 static func skill_name(s: String) -> String:
+	if s.begins_with("rel:"):   # day 187: "Friendship with Émile Zola"
+		return "Friendship with " + String(Data.npcs.get(s.substr(4), {}).get("name", s.substr(4)))
 	return String(Data.skills.get(s, {}).get("name", s.capitalize()))
 
 
@@ -61,6 +70,8 @@ static func story_needs() -> Dictionary:
 			reqs.append(choice_req(ch))
 		for r in reqs:
 			for s in r:
+				if String(s).begins_with("rel:"):
+					continue
 				if Game.skill_level(s) < int(r[s]):
 					out[s] = maxi(int(out.get(s, 0)), int(r[s]))
 	return out

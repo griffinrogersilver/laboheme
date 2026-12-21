@@ -365,6 +365,22 @@
       },
       "rep": 2
      }
+    },
+    {
+     "id": "promise",
+     "label": "Promise Theo you'll write to him every week from the south",
+     "requires": {
+      "rel:theo": 60
+     },
+     "text": "He holds you to it, and you keep the promise better than any other. (Van Gogh's letters to Theo from Arles run to hundreds.)",
+     "rewards": {
+      "xp": {
+       "prose": 20
+      },
+      "needs": {
+       "social": 10
+      }
+     }
     }
    ]
   },
