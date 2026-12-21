@@ -64,3 +64,52 @@ static func story_needs() -> Dictionary:
 				if Game.skill_level(s) < int(r[s]):
 					out[s] = maxi(int(out.get(s, 0)), int(r[s]))
 	return out
+
+
+## Day 185: skill unlocks. Actions marked "unlock": true open at a skill level, like the Sims.
+## An unlock stays hidden until you're within two levels of it, so menus don't fill with
+## things a beginner can't do; once near, it shows greyed out with what it needs.
+const UNLOCK_SHOW_WITHIN := 2
+
+
+static func unlock_req(a: Dictionary) -> Dictionary:
+	return a.get("requires", {}).get("skill", {})
+
+
+static func unlock_visible(a: Dictionary) -> bool:
+	if not a.get("unlock", false):
+		return true
+	var req := unlock_req(a)
+	for s in req:
+		if Game.skill_level(s) + UNLOCK_SHOW_WITHIN < int(req[s]):
+			return false
+	return true
+
+
+## Every unlock in the game: [{skill, level, label, location}], sorted by skill then level.
+static func all_unlocks() -> Array:
+	var out: Array = []
+	for loc_id in Data.locations:
+		for a in Data.locations[loc_id].get("actions", []):
+			if not a.get("unlock", false):
+				continue
+			var req := unlock_req(a)
+			for s in req:
+				out.append({"skill": s, "level": int(req[s]), "label": String(a.get("label", "")),
+					"location": String(Data.locations[loc_id].get("name", loc_id))})
+	out.sort_custom(func(x, y): return [x["skill"], x["level"]] < [y["skill"], y["level"]])
+	return out
+
+
+## Unlocks that open at exactly `level` of `skill` (for the level-up message).
+static func unlocks_at(skill: String, level: int) -> Array:
+	return all_unlocks().filter(func(u): return u["skill"] == skill and u["level"] == level)
+
+
+## The next unlock above your current level in `skill`, or {} when there is none.
+static func next_unlock(skill: String) -> Dictionary:
+	var have := Game.skill_level(skill)
+	for u in all_unlocks():
+		if u["skill"] == skill and u["level"] > have:
+			return u
+	return {}

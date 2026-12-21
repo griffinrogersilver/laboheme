@@ -4,6 +4,7 @@ extends "res://scripts/ui/modal.gd"
 const Careers = preload("res://scripts/systems/careers.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
+const SkillGates = preload("res://scripts/systems/skill_gates.gd")
 const Effects = preload("res://scripts/ui/effects.gd")
 const EffectChips = preload("res://scripts/ui/effect_chips.gd")
 ## Width of the icon column in front of each action (day 97).
@@ -88,6 +89,8 @@ func _fit(scroll: ScrollContainer) -> void:
 
 
 func _add_action(a: Dictionary) -> void:
+	if not SkillGates.unlock_visible(a):
+		return   # day 185: a skill unlock far above your level stays out of the menu
 	var blocker := Careers.action_blocker(a)
 	var desc := Careers.describe(a)
 	var text: String = a.get("label", a.get("id", "?"))
