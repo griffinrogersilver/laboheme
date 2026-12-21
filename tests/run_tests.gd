@@ -301,6 +301,8 @@ func _force(c: Dictionary) -> void:
 			Game.career_rank = maxi(Game.career_rank, int(c["rank"]))
 		"home":
 			Game.home_level = maxi(Game.home_level, int(c["level"]))
+		"skill":   # day 182
+			Game.skills_xp[c["skill"]] = maxi(int(Game.skills_xp.get(c["skill"], 0)), Leveling.xp_for_level(int(c["level"])))
 
 
 func test_travel_and_bard_evolution() -> void:
