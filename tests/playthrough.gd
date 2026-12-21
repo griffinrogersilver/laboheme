@@ -95,6 +95,12 @@ static func _try(c: Dictionary, report: Dictionary, where: String) -> void:
 					report["dead_ends"].append(tag)
 		"era":
 			Game.travel_to_era(c["era"])
+		"rep":   # day 184: chase reputation the way a player would: the actions that bring it
+			if not _best_for("rep"):
+				_work()
+		"money":   # day 184: sell what you have, or work
+			if not _sell():
+				_work()
 		"skill":   # day 182: train the skill the way a player would
 			if not _practise(c["skill"]):
 				_work()
@@ -234,6 +240,23 @@ static func _practise(skill: String) -> bool:
 	for loc in Data.locations:
 		for a in Game.actions_at(loc):
 			if int(a.get("xp", {}).get(skill, 0)) <= int(best.get("xp", {}).get(skill, 0)):
+				continue
+			if Game.action_blocker(a) != "":
+				continue
+			best = a
+	if best.is_empty():
+		return false
+	for i in 3:
+		_perform(best)
+	return true
+
+
+## Day 184: does the available action with the most of `field` (e.g. "rep") three times.
+static func _best_for(field: String) -> bool:
+	var best: Dictionary = {}
+	for loc in Data.locations:
+		for a in Game.actions_at(loc):
+			if float(a.get(field, 0.0)) <= float(best.get(field, 0.0)):
 				continue
 			if Game.action_blocker(a) != "":
 				continue
