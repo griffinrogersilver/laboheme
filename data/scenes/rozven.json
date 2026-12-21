@@ -6,12 +6,12 @@
   "gggggggggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggg",
-  "ggggggggrrrrrrrrrrrrgggggggggggggggggggggggggggg",
-  "ggggggggrrrrrrrrrrrrggggggtggggggggggggggggggggg",
-  "gggggggg############ggggggggggggggggtggggggggggg",
-  "gggggggg############gggggggggggggggggggggggggggg",
-  "gggggggg############gggggggggggggggggggggggggggg",
-  "ggggtgggggggggHgggggggggggggggtggggggggggggggggg",
+  "ggggggggggrrrrrrrrgggggggggggggggggggggggggggggg",
+  "ggggggggggrrrrrrrrggggggggtggggggggggggggggggggg",
+  "gggggggggg########ggggggggggggggggggtggggggggggg",
+  "gggggggggg###H####gggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggtgggggggggggggggggggggggggtggggggggggggggggg",
   "ggggggggggggggggggggggggggggggggggggggggggtggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggg",
   "ggggggggggggggggggggggggggggggggGggggggggggggggg",
@@ -91,17 +91,20 @@
    "vary": "checker2"
   }
  },
- "solid_slots": [],
+ "solid_slots": [
+  "H"
+ ],
  "buildings": [
   {
-   "x": 8,
+   "x": 10,
    "y": 3,
-   "w": 12,
-   "h": 5,
-   "style": "plaster",
+   "w": 8,
+   "h": 4,
+   "style": "cottage",
    "shop": "",
    "seed": 201,
-   "wall": "#e8e0d0"
+   "shutter": "#3f5f7a",
+   "door": 3
   }
  ],
  "garlands": [],
