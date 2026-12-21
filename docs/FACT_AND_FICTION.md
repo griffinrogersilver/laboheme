@@ -693,3 +693,19 @@ appears only if she goes home.
 in the summer of 1888, so the game brings it forward a year. He kept a house there and is buried
 there. **Pamplona and the Riviera in 1929:** Hemingway went back to San Fermín in July 1929,
 and the Fitzgeralds spent the summer of 1929 on the Riviera, so both places are open that year.
+
+## The Gallery (day 206)
+
+Post-game art levels, opened when a life's story ends. They are games, not reproductions:
+
+- **Public-domain works** (The Starry Night, Impression, Sunrise, Lautrec's Moulin Rouge poster,
+  Gymnopédie No. 1, Le Bateau ivre, The Great Gatsby) are drawn freely in the game's own flat
+  style; layouts are loose, not copies. Gymnopédie plays Satie's opening phrase from his score
+  (simplified: the long held note is shortened). Le Bateau ivre quotes three of Rimbaud's lines
+  in French; the English beside them is the game's own gloss. The Gatsby rumours are written
+  for the game in the spirit of the novel's.
+- **Works still under copyright** (Guernica, Dalí's paintings, For Whom the Bell Tolls) get
+  original levels built from history only: *A Spanish Dispatch* (Hemingway's Madrid of 1937:
+  the Hotel Florida, the Telefónica, the shelled Gran Vía; the courier game is invented),
+  *Market Day, 1937* (Gernika's market day; the rescue is invented and shows no planes and no
+  harm) and *A Dream at Portlligat* (an invented dream; none of Dalí's images).
