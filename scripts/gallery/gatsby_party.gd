@@ -105,4 +105,4 @@ func _draw_level() -> void:
 	var hint := "%d / %d rumours" % [heard, RUMOURS.size()]
 	if heard >= RUMOURS.size() and not at_dock:
 		hint += "   · now go down to the dock"
-	draw_string(font, Vector2(6, 28), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, PAPER)
+	draw_string(font, Vector2(6, 30), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("#2a1e10"))   # dark on the lamp-lit house

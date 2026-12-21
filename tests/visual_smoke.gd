@@ -280,6 +280,7 @@ func _ready() -> void:
 
 	# Day 206: a Gallery level, its intro card and half-way through play.
 	var G = load("res://scripts/systems/gallery.gd")
+	G.record_path = "user://gallery_smoke.json"   # the smoke run never touches real scores
 	var lv = G.script_for(G.work("starry_night")).new()
 	lv.setup(G.work("starry_night"), 3)
 	main.ui_root.add_child(lv)
