@@ -9,8 +9,8 @@
   "ggggggggggrrrrrrrrgggggggggggggggggggggggggggggg",
   "ggggggggggrrrrrrrrggggggggtggggggggggggggggggggg",
   "gggggggggg########ggggggggggggggggggtggggggggggg",
-  "gggggggggg########gggggggggggggggggggggggggggggg",
-  "gggggggggggggHgggggggggggggggggggggggggggggggggg",
+  "gggggggggg###H####gggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
   "ggggtgggggggggggggggggggggggggtggggggggggggggggg",
   "ggggggggggggggggggggggggggggggggggggggggggtggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggg",
@@ -91,7 +91,9 @@
    "vary": "checker2"
   }
  },
- "solid_slots": [],
+ "solid_slots": [
+  "H"
+ ],
  "buildings": [
   {
    "x": 10,
