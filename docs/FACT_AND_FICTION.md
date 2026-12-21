@@ -688,3 +688,8 @@ and Yann are invented. The lines they say are invented.
 are invented. **Rozven** (Colette, 1925): her real house on the Breton coast; the layout is
 invented. **Brest** (Annie Kerlan, 1971): the city is real, the family shop invented; it
 appears only if she goes home.
+
+**Essoyes** (Renoir, 1887): Aline Charigot's real village on the Ource; Renoir first went there
+in the summer of 1888, so the game brings it forward a year. He kept a house there and is buried
+there. **Pamplona and the Riviera in 1929:** Hemingway went back to San Fermín in July 1929,
+and the Fitzgeralds spent the summer of 1929 on the Riviera, so both places are open that year.
