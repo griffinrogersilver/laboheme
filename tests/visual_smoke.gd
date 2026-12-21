@@ -35,6 +35,8 @@ func _ready() -> void:
 	_close_cards()
 	main.journal.open_journal()
 	await _shot("08_journal_life")
+	main.journal._switch("skills")   # day 190: the Skill book
+	await _shot("08b_journal_skills")
 	main.journal._switch("stories")
 	await _shot("09_journal_stories")
 	main.journal.close_modal()

@@ -150,6 +150,7 @@ func _ready() -> void:
 	test_learning_mood()
 	test_friendship_gates()
 	test_promotion_skills()
+	test_skill_book()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3268,3 +3269,17 @@ func test_promotion_skills() -> void:
 			if int(c.get("skills", {}).get(sk, 0)) < int(r["skills"][sk]):
 				ok = false
 		check(ok, "%s already has the skills for the rank they start at" % ch)
+
+
+## Day 190: the Skill book (the journal's Skills tab) gathers everything about skills.
+func test_skill_book() -> void:
+	var SB = load("res://scripts/systems/skill_book.gd")
+	Game.new_game("rimbaud", {})
+	Game.ui_lock = 0
+	var t: String = SB.text()
+	check(t.contains("Skill book") and t.contains("Poetry") and t.contains("Charm"), "every skill is in the book")
+	check(t.contains("✓ 3 Write verses to order"), "Rimbaud (Poetry 4) has opened verses to order")
+	check(t.contains("🔒 7 Write the long poem"), "and sees the long poem still locked")
+	Careers.add_xp(Careers.rank_threshold("poet", 4) - Game.career_xp)
+	check(SB.text().contains("your next promotion needs 2"), "a waiting promotion shows under Charm")
+	check(SB.text().contains("xp to"), "with how far to the next level")
