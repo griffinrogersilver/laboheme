@@ -90,12 +90,13 @@ static func building(spec: Dictionary, pal: Dictionary, lit: bool) -> ImageTextu
 		"cottage":   # day 205 (owner's choice for Rozven): granite and slate
 			_slate_roof(img, w, roof_h, rng)
 			_granite(img, 0, roof_h, w, h - roof_h, wall, rng)
-			_floors(img, w, roof_h + 4, h - shop_h, wall, rng, lit, 14, 7, 14, false, shutter, false)
+			_floors(img, w, roof_h + 6, h - 4, wall, rng, lit, 26, 8, 18, false, shutter, false)   # one row of shuttered windows
 		"cafe":
 			_mansard(img, w, roof_h, rng)
 			_floors(img, w, roof_h, h - shop_h, wall, rng, lit, 11, 7, 12, true, Color(), false)
 			_cornice(img, w, roof_h, wall)
-	_shopfront(img, w, h, shop_h, spec, style, wall, rng, lit)
+	if style != "cottage":   # a cottage has no shop row
+		_shopfront(img, w, h, shop_h, spec, style, wall, rng, lit)
 	if spec.has("door"):
 		_door(img, int(spec["door"]) * T, h, wall, rng)
 	var tex := ImageTexture.create_from_image(img)
