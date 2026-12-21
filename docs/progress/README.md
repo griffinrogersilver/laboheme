@@ -68,3 +68,4 @@ Each report covers five planned development days: what was done, the decisions m
 | `release/v2.4.0` | the 2.4 release |
 | `backups` | git bundles of every checkpoint (these include the tags) |
 
+- [Days 179–183](days-179-183.md): places that follow the lives (Asnières, London, the Riviera, Chicago, Arcueil, Saint-Bernard, Malromé, Belley); skill gates, Sims-style.

@@ -1,4 +1,5 @@
 extends Node
+const Leveling = preload("res://scripts/systems/leveling.gd")
 ## Visual smoke test: drives the real game UI and saves screenshots to res://screenshots/.
 ## Run this scene from the editor (F6) or:
 ##   godot --path . res://tests/visual_smoke.tscn
@@ -86,15 +87,27 @@ func _ready() -> void:
 	# Day 33: a story choice card.
 	Game.new_game("monet")
 	_close_cards()
-	for i in 4:
+	# Day 183: walk until the decision itself (a fixed count broke when Monet's story grew).
+	for i in 12:
+		if main.Plots.current_step("monet").get("id", "") == "offer":
+			break
 		for c in main.Plots.current_step("monet").get("conditions", []):
 			if c.get("type", "") == "counter":
 				Game.bump(c["key"], int(c.get("delta", 1)))
+			elif c.get("type", "") == "skill":   # day 182: skill gates
+				Game.skills_xp[c["skill"]] = maxi(int(Game.skills_xp.get(c["skill"], 0)), Leveling.xp_for_level(int(c["level"])))
 		main.Plots.check()
 		_close_cards()
 	Events.story_choice.emit("monet", "offer")
 	await _shot("18_story_choice")
 	_close_cards()
+	# Day 183: the same decision with Commerce too low: the haggling option shows, locked.
+	var had: int = int(Game.skills_xp.get("commerce", 0))
+	Game.skills_xp["commerce"] = Leveling.xp_for_level(2)
+	Events.story_choice.emit("monet", "offer")
+	await _shot("18b_story_choice_locked")
+	_close_cards()
+	Game.skills_xp["commerce"] = had
 	# Day 36: the memoirs page, with a few milestones of Monet's life written in.
 	Game.bump("create_any")
 	Game.bump("sell_any")
