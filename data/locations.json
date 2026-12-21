@@ -203,8 +203,8 @@
     "unlock": true,
     "hint": "His life, your sentences, his name on the cover.",
     "earn": {
-     "base": 60,
-     "per_level": 5,
+     "base": 30,
+     "per_level": 3,
      "skill": "prose"
     },
     "earn_label": "for the memoirs",
@@ -335,8 +335,8 @@
     "unlock": true,
     "hint": "Cheap rhymes for other people's feelings.",
     "earn": {
-     "base": 6,
-     "per_level": 1,
+     "base": 3,
+     "per_level": 0.8,
      "skill": "poetry"
     },
     "earn_label": "for verses",
@@ -393,8 +393,8 @@
     "unlock": true,
     "hint": "The students are bad and pay well.",
     "earn": {
-     "base": 20,
-     "per_level": 2,
+     "base": 14,
+     "per_level": 1.5,
      "skill": "painting"
     },
     "earn_label": "for the class",
@@ -517,7 +517,7 @@
    {
     "id": "com_broker",
     "label": "Broker a sale between two friends",
-    "minutes": 120,
+    "minutes": 150,
     "requires": {
      "skill": {
       "commerce": 5
@@ -526,8 +526,8 @@
     "unlock": true,
     "hint": "A painter who needs money, a doctor who wants a picture, and you in between.",
     "earn": {
-     "base": 25,
-     "per_level": 3,
+     "base": 12,
+     "per_level": 1.5,
      "skill": "commerce"
     },
     "earn_label": "commission on the sale",
@@ -551,8 +551,8 @@
     "unlock": true,
     "hint": "Discreet, well paid, and nobody's business.",
     "earn": {
-     "base": 60,
-     "per_level": 6,
+     "base": 25,
+     "per_level": 2.5,
      "skill": "commerce"
     },
     "earn_label": "from the private sale",
@@ -640,8 +640,8 @@
     "unlock": true,
     "hint": "Kind or cruel, they read you now.",
     "earn": {
-     "base": 15,
-     "per_level": 1.5,
+     "base": 10,
+     "per_level": 1,
      "skill": "prose"
     },
     "earn_label": "for the review",
@@ -715,8 +715,8 @@
     "unlock": true,
     "hint": "You know what things are worth now.",
     "earn": {
-     "base": 12,
-     "per_level": 1.5,
+     "base": 6,
+     "per_level": 1,
      "skill": "commerce"
     },
     "earn_label": "at the flea market",
@@ -799,8 +799,8 @@
     "unlock": true,
     "hint": "Anyone can play; you make them sound better.",
     "earn": {
-     "base": 20,
-     "per_level": 2,
+     "base": 12,
+     "per_level": 1.5,
      "skill": "music"
     },
     "earn_label": "for the evening",
@@ -944,7 +944,7 @@
     "unlock": true,
     "hint": "An open case and a good spot by the bridge.",
     "earn": {
-     "base": 7,
+     "base": 4,
      "per_level": 1,
      "skill": "music"
     },
