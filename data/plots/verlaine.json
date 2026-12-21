@@ -183,18 +183,12 @@
    "id": "romances",
    "title": "Romances sans paroles",
    "intro": "The poems come now as pure music: rain on the town, weeping in the heart.",
-   "objective": "Create a poem of quality 50 or more. You'll need Poetry 6.",
+   "objective": "Create a poem of quality 50 or more.",
    "conditions": [
     {
      "type": "best",
      "work": "poem",
      "min": 50
-    },
-    {
-     "type": "skill",
-     "skill": "poetry",
-     "level": 6,
-     "label": "Poetry level 6"
     }
    ],
    "rewards": {
