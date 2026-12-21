@@ -99,6 +99,13 @@ func nearest_unpainted(from: Vector2) -> Vector2:
 	return best
 
 
+func autopilot() -> Array:
+	var target := nearest_unpainted(brush)
+	if target.x < 0.0 or target.distance_to(brush) < 2.0:
+		return [Vector2.ZERO, true]
+	return [(target - brush).normalized(), true]
+
+
 func _progress() -> float:
 	return float(_painted) / float(maxi(1, guides.size()))
 

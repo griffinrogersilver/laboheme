@@ -284,16 +284,24 @@ func _ready() -> void:
 	lv.setup(G.work("starry_night"), 3)
 	main.ui_root.add_child(lv)
 	await _shot("40_gallery_intro")
-	lv.begin()
-	lv.set_process(false)
-	for i in 600:
-		var target: Vector2 = lv.nearest_unpainted(lv.brush)
-		if target.x < 0 or lv._progress() > 0.55:
-			break
-		lv.step(1.0 / 30.0, (target - lv.brush).normalized(), true)
-	lv.queue_redraw()
-	await _shot("41_gallery_starry_night")
 	lv.queue_free()
+	var shot := 41
+	for w in G.works():
+		var l2 = G.script_for(w).new()
+		l2.setup(w, 3)
+		main.ui_root.add_child(l2)
+		l2.set_process(false)
+		l2.begin()
+		var target_t := float(w.get("seconds", 60)) * 0.3
+		while l2.state == "play" and l2.t < target_t:
+			var a: Array = l2.autopilot()
+			l2.step(1.0 / 30.0, a[0], a[1])
+		if w["id"] == "gymnopedie":
+			l2._player.stop()   # no sound from the smoke run
+		l2.queue_redraw()
+		await _shot("%d_gallery_%s" % [shot, w["id"]])
+		shot += 1
+		l2.queue_free()
 
 	var f := FileAccess.open("res://screenshots/smoke_log.txt", FileAccess.WRITE)
 	f.store_string("\n".join(PackedStringArray(log_lines)) + "\nui_lock=%d\nDONE\n" % Game.ui_lock)

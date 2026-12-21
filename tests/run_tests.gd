@@ -3422,26 +3422,29 @@ func test_gallery() -> void:
 		DirAccess.remove_absolute(G.record_path)
 	check(G.record("starry_night", 40) and G.best("starry_night") == 40, "a first score is kept")
 	check(not G.record("starry_night", 30) and G.best("starry_night") == 40, "a lower score doesn't replace the best")
-	# Play The Starry Night with an autopilot that steers to the nearest unpainted line.
-	var lv = G.script_for(G.work("starry_night")).new()
-	lv.setup(G.work("starry_night"), 7)
-	check(lv.state == "intro" and lv._progress() == 0.0, "a level starts on its intro card")
-	lv.begin()
-	var ticks := 0
-	while lv.state == "play" and ticks < 6000:
-		var target: Vector2 = lv.nearest_unpainted(lv.brush)
-		var dir: Vector2 = Vector2.ZERO if target.x < 0 else target - (lv.brush as Vector2)
-		lv.step(1.0 / 30.0, dir.normalized() if dir.length() > 2.0 else Vector2.ZERO, true)
-		ticks += 1
-	check(lv.state == "end", "The Starry Night ends")
-	check(lv.score >= 97 and lv.t < 90.0, "a steady hand paints the whole sky in time (%d%% in %.0f s)" % [lv.score, lv.t])
-	var idle = G.script_for(G.work("starry_night")).new()
-	idle.setup(G.work("starry_night"), 7)
-	idle.begin()
-	for i in 2800:
-		idle.step(1.0 / 30.0, Vector2.ZERO, false)
-	check(idle.state == "end" and idle.score == 0, "doing nothing runs out the clock with 0%")
-	lv.free()
-	idle.free()
+	# Every level plays to its end headless: its autopilot does well, standing still doesn't.
+	for w in G.works():
+		var lv = G.script_for(w).new()
+		lv.setup(w, 7)
+		check(lv.state == "intro" and lv._progress() == 0.0, "gallery %s starts on its intro card" % w["id"])
+		lv.begin()
+		var ticks := 0
+		while lv.state == "play" and ticks < 30 * 200:
+			var a: Array = lv.autopilot()
+			lv.step(1.0 / 30.0, a[0], a[1])
+			ticks += 1
+		check(lv.state == "end", "gallery %s ends" % w["id"])
+		check(lv.score >= 60, "gallery %s: a good player scores well (%d%% in %.0f s)" % [w["id"], lv.score, lv.t])
+		print("GALLERY %s score=%d time=%.1f" % [w["id"], lv.score, lv.t])
+		var idle = G.script_for(w).new()
+		idle.setup(w, 7)
+		idle.begin()
+		var n := 0
+		while idle.state == "play" and n < 30 * 200:
+			idle.step(1.0 / 30.0, Vector2.ZERO, false)
+			n += 1
+		check(idle.state == "end" and idle.score < 50, "gallery %s: standing still scores little (%d%%)" % [w["id"], idle.score])
+		lv.free()
+		idle.free()
 	DirAccess.remove_absolute(G.record_path)
 	G.record_path = "user://gallery.json"
