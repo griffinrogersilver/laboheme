@@ -2537,8 +2537,8 @@
    }
   ],
   "life_names": {
-   "verlaine": "The ward at Broussais",
-   "satie": "A private room at Saint-Joseph"
+   "verlaine:1887": "The ward at Broussais",
+   "satie:1925": "A private room at Saint-Joseph"
   }
  },
  {
@@ -2575,8 +2575,8 @@
    }
   ],
   "life_names": {
-   "verlaine": "The young poets' bench",
-   "satie": "Milhaud's chair by the window"
+   "verlaine:1887": "The young poets' bench",
+   "satie:1925": "Milhaud's chair by the window"
   }
  },
  {
