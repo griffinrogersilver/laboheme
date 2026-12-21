@@ -449,6 +449,17 @@ for _pid, _p in plots.items():
     for _s in _p.get("steps", []):
         for _c in _s.get("conditions", []):
             _check_cond(_pid, _s["id"], _c)
+# Day 194: a GDScript file with two functions of the same name doesn't load, and Godot then
+# waits forever instead of failing; catch it here in a second.
+import glob as _g2
+for _gd in _g2.glob(os.path.join(ROOT, "..", "tests", "*.gd")) + _g2.glob(os.path.join(ROOT, "..", "scripts", "**", "*.gd"), recursive=True):
+    _seen = {}
+    for _ln, _line in enumerate(open(_gd, encoding="utf-8"), 1):
+        _m = re.match(r"^(?:static\s+)?func\s+(\w+)\s*\(", _line)
+        if _m:
+            if _m.group(1) in _seen:
+                errors.append(f"{os.path.relpath(_gd, os.path.join(ROOT, '..'))}:{_ln}: function {_m.group(1)} already declared at line {_seen[_m.group(1)]}")
+            _seen[_m.group(1)] = _ln
 _choice_flags = {f"{_pid}:{_c['id']}" for _pid, _p in plots.items() for _s in _p.get("steps", []) for _c in _s.get("choices", [])}
 # day 159: flags that story actions set count as choices too (e.g. Verlaine's evening at home)
 _choice_flags |= {_f for _p in plots.values() for _s in _p.get("steps", []) for _a in _s.get("actions", []) for _f in _a.get("set_flags", [])}
