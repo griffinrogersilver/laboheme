@@ -79,6 +79,50 @@
    "outro": "You marry on 3 June 1947, at Les Milandes, in the village church."
   },
   {
+   "id": "plan",
+   "title": "Plans for Les Milandes",
+   "intro": "Three hundred hectares, a château, a village: what should it be?",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:baker_1947:plan",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "village",
+     "label": "Open it to visitors: a hotel, a farm, a village of your own",
+     "text": "Tourists come by the coachload. (Baker turned Les Milandes into a holiday village and attraction in the 1950s.)",
+     "rewards": {
+      "rep": 2
+     }
+    },
+    {
+     "id": "home",
+     "label": "Keep it private, a home for the family you want",
+     "text": "Quiet, and very expensive to heat.",
+     "rewards": {
+      "needs": {
+       "inspiration": 10
+      }
+     }
+    },
+    {
+     "id": "business",
+     "label": "Hire a manager and run it as a business",
+     "text": "He's good. It still costs more than it earns, and you go on singing to pay for it.",
+     "rewards": {
+      "money": 60
+     },
+     "requires": {
+      "commerce": 5
+     }
+    }
+   ]
+  },
+  {
    "id": "show",
    "title": "Back on stage",
    "intro": "Les Milandes needs money: for the roofs, the farm, and everything you mean to build there.",

@@ -102,6 +102,54 @@
    "outro": "The story gets into the New York papers, wrong. Scott sends a cable; you blame him anyway."
   },
   {
+   "id": "cable",
+   "title": "The cable",
+   "intro": "The story of the fight reaches the New York papers, wrong, and Scott sends Callaghan a cable demanding he set it straight. Everyone is furious with everyone.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:hemingway_1929:cable",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "blame",
+     "label": "Blame Scott, quietly, for the long round",
+     "text": "You never quite forgive him. (Hemingway suspected Fitzgerald had let the round run on purpose.)",
+     "rewards": {
+      "needs": {
+       "inspiration": 5
+      }
+     }
+    },
+    {
+     "id": "laugh",
+     "label": "Laugh it off",
+     "text": "It was a good fight. You got knocked down; it happens.",
+     "rewards": {
+      "needs": {
+       "social": 10
+      }
+     }
+    },
+    {
+     "id": "letter",
+     "label": "Write Scott a long letter, and mean it",
+     "text": "He writes back four pages. For a while it's like it was. (The two stayed in touch, warily, until Fitzgerald's death.)",
+     "rewards": {
+      "needs": {
+       "social": 15
+      }
+     },
+     "requires": {
+      "rel:fitzgerald": 50
+     }
+    }
+   ]
+  },
+  {
    "id": "published",
    "title": "Published",
    "intro": "Scribner's will serialise the novel and bring it out in September.",
