@@ -1,15 +1,14 @@
-# Status — v3.2.0 published; v3.3.0 published; work continues on main (day 178), 2026-12-19
+# Status — day 204, 21 December 2026 (morning, after the first overnight)
 
-**Stopping point:** v3.1 is complete, tested on the target machine and merged to `main`.
-It is ready but not published: publishing is the owner's call (see below). Nothing is half-done.
+**Stopping point:** `main` is green (6336/6336 tests in Godot on the target machine and in CI;
+smoke run clean). Nothing is half-done. v3.4.0 is ready (docs/release-notes-v3.4.0.md) and is
+published at the end of the overnight run, as the owner asked.
 
 | Item | State |
 |---|---|
-| Game | v3.0 plus: eras 1929 and 1947; playable Picasso, Dalí, Beauvoir and Sartre; the café card game Le Jeu des Bohèmes; history during play. **2979/2979 tests passed** in Godot 4.8 on the target machine; smoke test clean (24 screens) |
-| Where to start editing | **docs/ARCHITECTURE.md** (components and recipes), **CLAUDE.md** (how the work is run), **docs/HISTORY.md** (history cards and sources), `data/cards.json` (the card deck) |
-| Testing | `tools/run_tests_background.sh tests` / `smoke` with the editor open, or CI on every push |
-| GitHub | https://github.com/griffinrogersilver/laboheme: `checkpoints/day-04` … `day-108`, `release/v1.0.0` … `v3.0.0`, `backups` branch with bundles |
-| Waiting on the owner | Nothing. v3.3.0 was published on day 173 (`release/v3.3.0`). |
-| Since v3.1 (v3.2, on `main`) | Out of Paris: Argenteuil (1872, 1874), Giverny (1925, 1929), Montmartre (1874, 1887) and Auvers-sur-Oise (1872, 1874), each with its people and places; Montparnasse (1925, 1929, 1947, 1971), Les Halles, the Latin Quarter and the Marais (every era); flâneur memoirs for reading the streets; street furniture by era with historical captions (in Paris and the villages), glowing at night; the guest story Left Bank (1925); new lives: Paul Cézanne (1872), Toulouse-Lautrec, Suzanne Valadon, Erik Satie (1887), Colette and Josephine Baker (1925); a guest story in every era (After the Fire, The Hanging, The Iron Tower, Left Bank, Biguine, Contact Sheets, and the 1971 Poet on Sabbatical); the players' guide docs/FACT_AND_FICTION.md; 4713/4713 tests (CI); **since day 149:** later chapters for ten lives (Monet, Cézanne, Renoir, Verlaine, Valadon, Colette, Picasso, Beauvoir, Sartre), Montmartre in 1925, life threads by era, choices remembered in dialogue, chapters and threads; choices with lasting effects in every story and in later chapters; 4883/4883 tests (CI); **days 159–163:** fuller first stories for Verlaine, Renoir, Colette, Kiki, Baker, Rimbaud, Monet, Lautrec, Cézanne and Satie; 4957/4957 tests in Godot on the target machine and in CI; **days 164–168:** fuller stories for every life, painters rebalanced, clearer choices, draft notes for v3.3.0; 4972/4972 tests; **days 169–173:** Annie Kerlan (invented, 1971), Montmartre's own 1925 map, Satie's last year; 5019/5019 tests in Godot and CI; **days 174–178:** a playthrough bot on every push, and life places (backstage, the printer's, the academy, Drouot) that change with each life; 5463/5463 tests. Open questions: docs/QUESTIONS.md |
-| v3.2 | Ready to publish whenever the owner wants: release notes in docs/release-notes-v3.2.0.md; `git push origin main:release/v3.2.0` (after v3.1.0, or instead of it) |
-| Next | Depth, not more artists (owner, day 147): later chapters for lives in other eras, then choices with lasting consequences — see docs/LIFE_DEPTH.md; more lives; v3.2 release when the owner wants it |
+| Waiting on the owner | **12 creative choices** in docs/CREATIVE_CHOICES.md, each with 3+ alternatives and a playable placeholder (Kerlan's decision, six guest-story decisions, Kiki's and Dalí's later chapters, five new places' looks). Ask these first. |
+| Game | 7 eras, 6 careers, 21 lives + your own, 47 stories (every life that lived on has a later chapter; every chapter and guest story has a decision), 31 places (13 city and village scenes, 18 life places), the Sims-style skill system (gates, unlocks, learning rate, promotions, mentors, the Skill book) |
+| Where to start | CLAUDE.md, docs/ARCHITECTURE.md, docs/REBUILD_PROMPT.md (resume or rebuild), docs/OVERNIGHT.md (last night's plan) |
+| Testing | `tools/run_tests_background.sh tests` / `smoke` with the editor open, or CI on every push (engine tests, data checks, a bot that plays every story) |
+| Saves | GitHub griffinrogersilver/laboheme (`main`, `develop`, `checkpoints/day-NN` to day 200, `backup/2026-12-21-day197`, `backups` with bundles); PC `C:\dev\bohemian-paris` and `C:\dev\bohemian-paris-backups` |
+| Next | The owner's answers to the creative choices; checkpoint 51 at day 204/208; report 204–208 |
