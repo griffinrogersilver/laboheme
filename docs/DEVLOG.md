@@ -901,3 +901,13 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 - Day 196: checkpoint.
 
 **Verified:** 6159/6159 tests in CI; 6132 in the Godot editor on the target machine before Morrison's two steps; every life's playthrough clean.
+
+## Checkpoint 50 — Day 200 (decisions in every later chapter; backups; the rebuild prompt)
+
+**Built**
+- Day 197: decisions in six later chapters; three extra backups (PC, a frozen GitHub branch, a bundle on the backups branch); docs/REBUILD_PROMPT.md.
+- Day 198: progress report 194–198.
+- Day 199: decisions in the five newest later chapters; every later chapter now has one, each with a skill- or friendship-locked option. Overnight plan (docs/OVERNIGHT.md) and the creative-choices log for the owner.
+- Day 200: checkpoint.
+
+**Verified:** 6170/6170 tests in CI; every life and chapter played through by the bot.
