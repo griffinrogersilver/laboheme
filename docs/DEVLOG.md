@@ -891,3 +891,13 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 - Day 192: mentors in 1971; checkpoint.
 
 **Verified:** 5996/5996 tests in the Godot editor on the target machine and in CI; every life's playthrough clean.
+
+## Checkpoint 49 — Day 196 (later chapters; Morrison)
+
+**Built**
+- Day 193: progress report 189–193.
+- Day 194: later chapters for Rimbaud (1874), Hemingway (1929), Fitzgerald (1929), Stein (1929) and Baker (1947), with Nouveau, Callaghan, Bouillon and Pauline Pfeiffer, and Les Milandes. Two safety nets in the validator: every story goal carries its keys, and no .gd file declares a function twice (a duplicate test name had hung CI).
+- Day 195: Morrison's spring 1971: Pamela and the rue Beautreillis; L.A. Woman and a decision about the band.
+- Day 196: checkpoint.
+
+**Verified:** 6159/6159 tests in CI; 6132 in the Godot editor on the target machine before Morrison's two steps; every life's playthrough clean.
