@@ -29,7 +29,7 @@ PC sync, CI green). Notify the owner's phone **only for problems**.
       - [x] Guest stories 1925, 1929, 1947 (Ruth, Léon, Odile; creative #5–7) — run 3
       - [ ] Morrison's second decision (deferred: his story has 6 steps and 1 decision, within the guideline)
 - [x] Kiki's later chapter (1947), creative decision #8 — run 3
-- [ ] Dalí's later chapter, creative decision on era and direction
+- [x] Dalí's later chapter (1971, the Meurice), creative decision #9 — run 4
 - [ ] More life places, tied to lives and events (each new place's look is an art decision)
 - [ ] Day 203: progress report 199–203
 - [ ] Release notes for v3.4.0 (everything since v3.3.0), publish `release/v3.4.0`, check CI

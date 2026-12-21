@@ -154,6 +154,7 @@ func _ready() -> void:
 	test_mentors()
 	test_later_chapters_day194()
 	test_kiki_1947()
+	test_dali_1971()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3340,3 +3341,17 @@ func test_kiki_1947() -> void:
 	check(p["character"] == "kiki" and p["after"] == "kiki" and p["era"] == "1947", "Kiki's later chapter follows her first story, in 1947")
 	check(Data.npcs["odile"]["eras"].has("1947"), "the photographer Odile is there to meet her")
 	check(not Data.npcs["man_ray"]["eras"].has("1947"), "Man Ray is in Hollywood, not Paris, in 1947")
+
+
+## Day 202: Dalí's later chapter, 1971, and the Meurice (creative choice #9).
+func test_dali_1971() -> void:
+	var p: Dictionary = Data.plots["dali_1971"]
+	check(p["character"] == "dali" and p["after"] == "dali" and p["era"] == "1971", "Dalí's later chapter follows his first story, in 1971")
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	Game.new_game("dali", {})
+	Game.ui_lock = 0
+	Game.era_id = "1971"
+	check(ST.reachable("meurice"), "Dalí can go to the Meurice in 1971")
+	Game.new_game("kerlan", {})
+	Game.ui_lock = 0
+	check(not ST.reachable("meurice"), "but it's his place, not Annie Kerlan's")
