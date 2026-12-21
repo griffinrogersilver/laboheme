@@ -120,6 +120,52 @@
    ]
   },
   {
+   "id": "master",
+   "title": "Jules's master",
+   "intro": "Jules's master has read Le Charivari too. Framing for laughing-stocks is bad for business, he says, and tells Jules to stop running about after them.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:the_hanging:master",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "stand",
+     "label": "Tell Jules to stand by the painters",
+     "text": "He does, and gets his ears boxed, and keeps carrying frames up the stairs at night.",
+     "rewards": {
+      "needs": {
+       "social": 10
+      }
+     }
+    },
+    {
+     "id": "obey",
+     "label": "Tell him to keep his job",
+     "text": "He sulks, and does as he's told, and comes to the show on his day off anyway.",
+     "rewards": {
+      "needs": {
+       "inspiration": 5
+      }
+     }
+    },
+    {
+     "id": "cash",
+     "label": "Find painters who'll pay the master cash",
+     "text": "You go round the exhibitors with the bills. Two of them pay. The master stops complaining.",
+     "rewards": {
+      "money": 15
+     },
+     "requires": {
+      "commerce": 3
+     }
+    }
+   ]
+  },
+  {
    "id": "argenteuil",
    "title": "A summer on the river",
    "intro": "\"One of the painters lives at Argenteuil,\" says Jules. \"He owes my master for the frames. Come with me to collect.\"",
