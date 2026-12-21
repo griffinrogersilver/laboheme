@@ -140,7 +140,7 @@ static func unlocks() -> Array:
 	return parsed if parsed is Array else []
 
 
-static func add_unlock(id: String) -> void:
+static func add_unlock(id: String, shown: String = "") -> void:
 	var u := unlocks()
 	if u.has(id):
 		return
@@ -149,4 +149,4 @@ static func add_unlock(id: String) -> void:
 	if f != null:
 		f.store_string(JSON.stringify(u))
 		f.close()
-	Events.toast.emit("Unlocked: %s" % id)
+	Events.toast.emit(shown if shown != "" else "Unlocked: %s" % id)

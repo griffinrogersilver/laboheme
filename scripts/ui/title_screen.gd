@@ -5,6 +5,7 @@ const Lives = preload("res://scripts/systems/lives.gd")
 const Help = preload("res://scripts/systems/help.gd")
 const UiKit = preload("res://scripts/ui/ui_kit.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
+const Gallery = preload("res://scripts/systems/gallery.gd")
 
 const LOOK_PRESETS := [
 	{"name": "Dark coat, top hat", "look": {"skin": "#e8b896", "hair": "#3a2418", "coat": "#2a2a3a", "hat": "#1a1a22"}},
@@ -83,6 +84,8 @@ func show_main() -> void:
 	_content.add_child(_big_button("Begin a new life", show_characters))
 	if not Lives.all().is_empty():
 		_content.add_child(_big_button("Past lives", show_past_lives))
+	if Gallery.any_unlocked():
+		_content.add_child(_big_button("Gallery", show_gallery))
 	_content.add_child(_big_button("How to play", show_help))
 	_content.add_child(_big_button("Quit", func(): get_tree().quit()))
 	_focus_first.call_deferred()
@@ -100,6 +103,45 @@ func show_slots() -> void:
 			_content.add_child(_big_button(SaveLoad.slot_info(s), SaveLoad.load_game.bind(s)))
 	_content.add_child(_back_button(show_main))
 	_focus_first.call_deferred()
+
+
+## Day 206: the Gallery, post-game art levels. A finished life opens its artist's works;
+## the rest show who unlocks them.
+var level: Control = null
+
+
+func show_gallery() -> void:
+	UiKit.clear(_content)
+	_content.add_child(UiKit.label("The Gallery", 14, UiKit.GOLD))
+	_content.add_child(UiKit.wrap_label(String(Gallery.cfg().get("intro", "")), 7, 600))
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 3)
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(600, PAGE_HEIGHT - 40)
+	scroll.add_child(box)
+	_content.add_child(scroll)
+	for w in Gallery.works():
+		var line := "%s — %s, %s" % [w.get("title", ""), w.get("artist", ""), w.get("year", "")]
+		if Gallery.is_unlocked(w):
+			var best := Gallery.best(String(w["id"]))
+			box.add_child(UiKit.button(line + ("   · best %d%%" % best if best >= 0 else ""), open_level.bind(String(w["id"])), 9))
+		else:
+			var who := String(Data.characters.get(w.get("unlock_by", ""), {}).get("name", w.get("unlock_by", "")))
+			box.add_child(UiKit.label("%s   · finish %s's story to open" % [line, who], 8, UiKit.DIM))
+	_content.add_child(_back_button(show_main))
+	_focus_first.call_deferred()
+
+
+func open_level(id: String) -> Control:
+	var w := Gallery.work(id)
+	var script := Gallery.script_for(w)
+	if script == null:
+		return null
+	level = script.new()
+	level.setup(w)
+	level.left.connect(func(_s): level = null; show_gallery())
+	get_parent().add_child(level)
+	return level
 
 
 ## Day 77: the manual.

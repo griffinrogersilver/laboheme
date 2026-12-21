@@ -1,0 +1,18 @@
+{
+ "intro": "After a life is finished, its art stays open here. You are no longer the artist: you step into the work itself, played as a short game. Works still under copyright are not copied; their levels are original, built from the history around them.",
+ "works": [
+  {
+   "id": "starry_night",
+   "title": "The Starry Night",
+   "artist": "Vincent van Gogh",
+   "year": "1889",
+   "unlock_by": "van_gogh",
+   "kind": "Painting game",
+   "public_domain": true,
+   "seconds": 90,
+   "how": "Move the brush with WASD or the stick, or drag with the mouse. Hold E (or the mouse button) to lay paint along the faint lines of the sky: the great swirl, the stars, the moon.",
+   "blurb": "Paint the night sky over a sleeping village, one thick stroke at a time.",
+   "about": "Van Gogh painted The Starry Night in June 1889 at the asylum of Saint-Paul at Saint-Rémy-de-Provence. The view is the one east from his bedroom window before sunrise, but he painted it by day, in his studio, from memory and drawings; the village and the cypress are his own additions. He thought little of it in a letter to his brother Theo. It has hung in the Museum of Modern Art in New York since 1941."
+  }
+ ]
+}

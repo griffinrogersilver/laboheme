@@ -898,6 +898,25 @@ _uncalled = sorted(set(re.findall(r"^func (test_\w+)\(", _src, re.M)) - set(re.f
 for t in _uncalled:
     errors.append(f"run_tests.gd: {t} is never called")
 
+# Day 206: the Gallery. Every work has a unique id, a level script, a real life that
+# unlocks it, and the fields its intro and end cards show.
+_gallery = load("gallery.json") or {}
+_gids = set()
+for _w in _gallery.get("works", []):
+    _gid = _w.get("id", "")
+    if _gid in _gids:
+        errors.append(f"gallery: duplicate id {_gid}")
+    _gids.add(_gid)
+    if not os.path.exists(os.path.join(ROOT, "..", "scripts", "gallery", f"{_gid}.gd")):
+        errors.append(f"gallery {_gid}: no scripts/gallery/{_gid}.gd")
+    if _w.get("unlock_by") not in characters:
+        errors.append(f"gallery {_gid}: unlock_by {_w.get('unlock_by')!r} isn't a character")
+    for _k in ("title", "artist", "year", "kind", "how", "blurb", "about"):
+        if not _w.get(_k):
+            errors.append(f"gallery {_gid}: missing {_k}")
+    if not isinstance(_w.get("public_domain"), bool):
+        errors.append(f"gallery {_gid}: public_domain must be true or false")
+
 if errors:
     print("DATA ERRORS:")
     for e in errors:
