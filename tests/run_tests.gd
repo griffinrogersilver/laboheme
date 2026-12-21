@@ -152,6 +152,7 @@ func _ready() -> void:
 	test_promotion_skills()
 	test_skill_book()
 	test_mentors()
+	test_later_chapters_3()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3310,3 +3311,20 @@ func test_mentors() -> void:
 		if Data.npcs[n].has("teaches"):
 			teachers += 1
 	check(teachers >= 15, "plenty of teachers across the eras (%d)" % teachers)
+
+
+## Day 194: later chapters 3. Rimbaud 1874, Hemingway 1929, Fitzgerald 1929, Stein 1929, Baker 1947.
+func test_later_chapters_3() -> void:
+	for pair in [["rimbaud_1874", "rimbaud", "1874"], ["hemingway_1929", "hemingway", "1929"], ["fitzgerald_1929", "fitzgerald", "1929"], ["stein_1929", "stein", "1929"], ["baker_1947", "baker", "1947"]]:
+		var p: Dictionary = Data.plots[pair[0]]
+		check(p.get("character", "") == pair[1] and p.get("after", "") == pair[1] and p.get("era", "") == pair[2], "%s follows %s's first story, in %s" % pair)
+	check(not Data.npcs["verlaine"]["eras"].has("1874"), "Verlaine is in prison in 1874, not in Paris or London")
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	Game.new_game("baker", {})
+	Game.ui_lock = 0
+	Game.era_id = "1947"
+	check(ST.reachable("milandes"), "Baker can go to Les Milandes in 1947")
+	Game.new_game("rimbaud", {})
+	Game.ui_lock = 0
+	Game.era_id = "1874"
+	check(ST.reachable("london"), "and Rimbaud back to London in 1874")

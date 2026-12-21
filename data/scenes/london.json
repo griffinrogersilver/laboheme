@@ -1,7 +1,7 @@
 {
  "id": "london",
  "name": "London",
- "note": "Day 179, a life place: London, where Verlaine and Rimbaud lived from September 1872, among the French exiles of the Commune.",
+ "note": "Day 179, a life place: London, where Verlaine and Rimbaud lived from September 1872, among the French exiles of the Commune. In 1874 Rimbaud returns with Germain Nouveau (they lodged at 178 Stamford Street; the game keeps the Howland Street room).",
  "map": [
   "ssssssssssssssssssssssssssssssssssssssssssssssss",
   "srrrrrrrrrrrrrrsssrrrrrrrrrrrrsssrrrrrrrrrrrrrrs",
@@ -136,14 +136,23 @@
    "note": "The British Museum, its reading room under the great dome. You can get a reader's ticket if someone vouches for you."
   }
  ],
- "residents": [],
+ "residents": [
+  {
+   "npc": "nouveau",
+   "at": "howland_street",
+   "eras": [
+    "1874"
+   ]
+  }
+ ],
  "reach": {
   "label": "Take the boat train to London",
   "from": "station",
   "return_at": "london_stop",
   "back_label": "Take the boat train back to Paris",
   "eras": [
-   "1872"
+   "1872",
+   "1874"
   ],
   "fare": 0,
   "minutes": 720,

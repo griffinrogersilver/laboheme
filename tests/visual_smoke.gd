@@ -200,7 +200,7 @@ func _ready() -> void:
 		Events.time_changed.emit()
 		await _shot(sc[2])
 	# Day 179: life places 4 in their own eras
-	for sc in [["1887", "asnieres", "la_sirene", "28k_asnieres"], ["1872", "london", "howland_street", "28l_london"], ["1947", "chicago", "polish_bar", "28m_chicago"], ["1925", "arcueil", "aqueduct", "28n_arcueil"], ["1925", "saint_bernard", "saone_bank", "28o_saint_bernard"], ["1887", "malrome", "malrome_salon", "28p_malrome"], ["1925", "belley", "hotel_pernollet", "28q_belley"]]:
+	for sc in [["1887", "asnieres", "la_sirene", "28k_asnieres"], ["1872", "london", "howland_street", "28l_london"], ["1947", "chicago", "polish_bar", "28m_chicago"], ["1925", "arcueil", "aqueduct", "28n_arcueil"], ["1925", "saint_bernard", "saone_bank", "28o_saint_bernard"], ["1887", "malrome", "malrome_salon", "28p_malrome"], ["1925", "belley", "hotel_pernollet", "28q_belley"], ["1947", "milandes", "milandes_chateau", "28r_milandes"]]:
 		Game.era_id = sc[0]
 		main.world._on_era_changed(sc[0])
 		Game.scene_id = sc[1]

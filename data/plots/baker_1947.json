@@ -1,0 +1,123 @@
+{
+ "id": "baker_1947",
+ "title": "Les Milandes",
+ "character": "baker",
+ "after": "baker",
+ "era": "1947",
+ "ending_title": "The Rainbow Tribe",
+ "summary": "Later chapter, 1947: after the war, Joséphine Baker marries the bandleader Jo Bouillon at her château of Les Milandes in the Dordogne, and dreams of filling it with children.",
+ "steps": [
+  {
+   "id": "arrive",
+   "title": "Years on",
+   "intro": "The war is over. You carried messages for the Resistance in your sheet music, written in invisible ink, and you sang for the troops in North Africa.",
+   "objective": "Travel to 1947 through the clock at the Café des Heures Perdues.",
+   "conditions": [
+    {
+     "type": "total",
+     "key": "plot_done:baker",
+     "value": 1,
+     "label": "Finish your first story"
+    },
+    {
+     "type": "era",
+     "era": "1947",
+     "label": "Be in 1947"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "In 1946 the government gives you the Resistance Medal. You are a sub-lieutenant in the women's auxiliary of the Air Force, and you wear the uniform with pride."
+  },
+  {
+   "id": "milandes",
+   "title": "Les Milandes",
+   "intro": "You have rented the château of Les Milandes in the Dordogne since before the war. Now you can buy it.",
+   "objective": "Go to Les Milandes and walk the estate.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:milandes",
+     "delta": 1,
+     "label": "Go to Les Milandes"
+    },
+    {
+     "type": "counter",
+     "key": "action:mi_walk",
+     "delta": 1,
+     "label": "Walk the estate"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 15
+    }
+   },
+   "outro": "A château with towers, farmland and a village below. It is the first home you have ever owned."
+  },
+  {
+   "id": "jo",
+   "title": "Jo",
+   "intro": "Jo Bouillon leads the orchestra you sing with. He is kind, and patient, and wants what you want.",
+   "objective": "Talk to Jo Bouillon three times.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:bouillon",
+     "delta": 3,
+     "label": "Talk to Jo"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 20
+    }
+   },
+   "outro": "You marry on 3 June 1947, at Les Milandes, in the village church."
+  },
+  {
+   "id": "show",
+   "title": "Back on stage",
+   "intro": "Les Milandes needs money: for the roofs, the farm, and everything you mean to build there.",
+   "objective": "Perform three times. You'll need Music 7.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:perform",
+     "delta": 3,
+     "label": "Perform"
+    },
+    {
+     "type": "skill",
+     "skill": "music",
+     "level": 7,
+     "label": "Music level 7"
+    }
+   ],
+   "rewards": {
+    "rep": 3,
+    "money": 120
+   },
+   "outro": "Paris still wants you. You sing at the Folies again, and send every franc to the Dordogne."
+  },
+  {
+   "id": "after",
+   "title": "The Rainbow Tribe",
+   "intro": "You want children, many, from everywhere, to show the world that people can live together.",
+   "objective": "Reach reputation 45.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 45
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "From 1954 you adopt twelve children from around the world: your Rainbow Tribe. You speak at the March on Washington in 1963, in your Free French uniform. Les Milandes ruins you, but you go on singing; you die in 1975, days after a triumphant comeback at Bobino. In 2021 France buries you in the Panthéon."
+  }
+ ]
+}

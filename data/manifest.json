@@ -47,7 +47,12 @@
     "beauvoir_1971",
     "sartre_1971",
     "kerlan",
-    "satie_1925"
+    "satie_1925",
+    "rimbaud_1874",
+    "hemingway_1929",
+    "fitzgerald_1929",
+    "stein_1929",
+    "baker_1947"
   ],
   "scenes": [
     "seine",
@@ -73,7 +78,8 @@
     "arcueil",
     "saint_bernard",
     "malrome",
-    "belley"
+    "belley",
+    "milandes"
   ],
   "history": [
     "stein",

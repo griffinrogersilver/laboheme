@@ -1,0 +1,140 @@
+{
+ "id": "hemingway_1929",
+ "title": "A Farewell to Arms",
+ "character": "hemingway",
+ "after": "hemingway",
+ "era": "1929",
+ "ending_title": "A Farewell to Arms",
+ "summary": "Later chapter, 1929: married to Pauline, famous since The Sun Also Rises, Hemingway finishes A Farewell to Arms in Paris and boxes with Morley Callaghan.",
+ "steps": [
+  {
+   "id": "arrive",
+   "title": "Years on",
+   "intro": "You have a new wife, Pauline, a new flat on the rue Férou, and a reputation that walks into cafés ahead of you.",
+   "objective": "Travel to 1929 through the clock at the Café des Heures Perdues.",
+   "conditions": [
+    {
+     "type": "total",
+     "key": "plot_done:hemingway",
+     "value": 1,
+     "label": "Finish your first story"
+    },
+    {
+     "type": "era",
+     "era": "1929",
+     "label": "Be in 1929"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "Hadley and Bumby live nearby. You see the boy often. You do not go to the Dôme any more: too many people know you there."
+  },
+  {
+   "id": "ending",
+   "title": "The ending",
+   "intro": "The war novel is done except for the last page. You have rewritten it more times than you can count.",
+   "objective": "Write three chapters. You'll need Prose 7.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "chapter",
+     "delta": 3,
+     "label": "Write chapters"
+    },
+    {
+     "type": "skill",
+     "skill": "prose",
+     "level": 7,
+     "label": "Prose level 7"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "prose": 20
+    }
+   },
+   "outro": "Later you will say you rewrote the last page thirty-nine times. Asked what the trouble was, you'll say: getting the words right."
+  },
+  {
+   "id": "callaghan",
+   "title": "The long round",
+   "intro": "Morley Callaghan, the young Canadian you knew in Toronto, is in Paris and boxes. You meet at the American Club; Scott comes along to keep time.",
+   "objective": "Talk to Morley Callaghan, then box with him.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:callaghan",
+     "delta": 1,
+     "label": "Talk to Callaghan"
+    },
+    {
+     "type": "counter",
+     "key": "action:hw_box",
+     "delta": 1,
+     "label": "Box with Callaghan"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 10
+    }
+   },
+   "actions": [
+    {
+     "id": "hw_box",
+     "label": "Box three rounds with Morley Callaghan at the American Club",
+     "location": "cafe",
+     "minutes": 120,
+     "once": true,
+     "needs": {
+      "energy": -20,
+      "social": 10
+     },
+     "story": {
+      "title": "The long round",
+      "body": "Scott is so absorbed that he lets the round run four minutes, and Callaghan knocks you down. You tell Scott, very coldly, that if he wanted to watch you get hurt he only had to say so. He goes white. Neither of you forgets it."
+     }
+    }
+   ],
+   "outro": "The story gets into the New York papers, wrong. Scott sends a cable; you blame him anyway."
+  },
+  {
+   "id": "published",
+   "title": "Published",
+   "intro": "Scribner's will serialise the novel and bring it out in September.",
+   "objective": "Finish the novel.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "novel",
+     "delta": 1,
+     "label": "Finish a novel"
+    }
+   ],
+   "rewards": {
+    "rep": 4,
+    "money": 120
+   },
+   "outro": "A Farewell to Arms sells eighty thousand copies in four months, in the autumn of the Wall Street crash."
+  },
+  {
+   "id": "after",
+   "title": "A farewell",
+   "intro": "Paris is a place you used to live. Key West is warm, and there is Spain.",
+   "objective": "Reach reputation 40.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 40
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "You report the Spanish Civil War, write For Whom the Bell Tolls, ride into liberated Paris in 1944, and win the Nobel Prize in 1954. The Paris years you write last, in A Moveable Feast, published after your death in 1961."
+  }
+ ]
+}

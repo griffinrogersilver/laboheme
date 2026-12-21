@@ -834,7 +834,8 @@
   "name": "Gertrude Stein",
   "role": "Writer and collector",
   "eras": [
-   "1925"
+   "1925",
+   "1929"
   ],
   "haunt": "salon",
   "historical": true,
@@ -862,6 +863,13 @@
    "skill": "prose",
    "level": 7,
    "how": "Begin over again, she says, and concentrate."
+  },
+  "lines_by_era": {
+   "1929": [
+    "We have found a house at Bilignin, with a terrace over the valley.",
+    "The young men all quarrel with me. Then new young men come.",
+    "Pablo still comes. Pablo is the one who stays."
+   ]
   }
  },
  {
@@ -869,7 +877,8 @@
   "name": "Alice B. Toklas",
   "role": "Gertrude Stein's partner",
   "eras": [
-   "1925"
+   "1925",
+   "1929"
   ],
   "haunt": "salon",
   "historical": true,
@@ -890,6 +899,12 @@
    "address": "27 rue de Fleurus",
    "area": "Luxembourg",
    "exit": "south"
+  },
+  "lines_by_era": {
+   "1929": [
+    "The garden at Bilignin will give us beans by July.",
+    "Gertrude is writing a novel like a landscape."
+   ]
   }
  },
  {
@@ -897,7 +912,8 @@
   "name": "Ernest Hemingway",
   "role": "Young American writer",
   "eras": [
-   "1925"
+   "1925",
+   "1929"
   ],
   "haunt": "cafe",
   "historical": true,
@@ -936,14 +952,29 @@
      "Alice never liked me. Now she's won."
     ]
    }
-  ]
+  ],
+  "homes_by_era": {
+   "1929": {
+    "address": "6 rue Férou, with Pauline",
+    "area": "Saint-Sulpice",
+    "exit": "south"
+   }
+  },
+  "lines_by_era": {
+   "1929": [
+    "The last page is the hardest. I've rewritten it more times than I can count.",
+    "Callaghan boxes well. Better than I'd like.",
+    "Paris was better when we were poor."
+   ]
+  }
  },
  {
   "id": "fitzgerald",
   "name": "F. Scott Fitzgerald",
   "role": "Novelist",
   "eras": [
-   "1925"
+   "1925",
+   "1929"
   ],
   "haunt": "cabaret",
   "historical": true,
@@ -966,6 +997,13 @@
    "address": "14 rue de Tilsitt, by the Étoile",
    "area": "Étoile",
    "exit": "west"
+  },
+  "lines_by_era": {
+   "1929": [
+    "The Post pays four thousand a story. I need every one of them.",
+    "Zelda dances all day. I don't know how to stop her.",
+    "The novel is going badly. Don't ask."
+   ]
   }
  },
  {
@@ -973,7 +1011,8 @@
   "name": "Zelda Fitzgerald",
   "role": "Writer, dancer, Scott's wife",
   "eras": [
-   "1925"
+   "1925",
+   "1929"
   ],
   "haunt": "cabaret",
   "historical": true,
@@ -1024,7 +1063,14 @@
      "I'll dance without your blessing, then."
     ]
    }
-  ]
+  ],
+  "lines_by_era": {
+   "1929": [
+    "Madame Egorova says I have the feet. Eight hours a day, and I'll be ready.",
+    "I'm too old, they say. I'm twenty-eight.",
+    "Scott writes. I dance. It's only fair."
+   ]
+  }
  },
  {
   "id": "sylvia",
@@ -1058,7 +1104,8 @@
   "name": "Pablo Picasso",
   "role": "Painter",
   "eras": [
-   "1925"
+   "1925",
+   "1929"
   ],
   "haunt": "studio",
   "historical": true,
@@ -1097,7 +1144,13 @@
      "Matisse and me on one wall. Someone will get hurt."
     ]
    }
-  ]
+  ],
+  "lines_by_era": {
+   "1929": [
+    "The Surrealists want me. Everyone wants me.",
+    "Gertrude and I are the only ones left from the old days."
+   ]
+  }
  },
  {
   "id": "jacques",
@@ -3805,6 +3858,113 @@
   "home": {
    "address": "Château de Malromé",
    "area": "Gironde",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "nouveau",
+  "name": "Germain Nouveau",
+  "role": "Young poet from Provence",
+  "eras": [
+   "1874"
+  ],
+  "haunt": "cafe",
+  "historical": true,
+  "look": {
+   "skin": "#e6c8a8",
+   "hair": "#3a2a20",
+   "coat": "#3a3a4a",
+   "beard": true
+  },
+  "lines": [
+   "Your poems are the best thing I've ever read. Let me copy them out for you.",
+   "London is grey, but the Museum is warm.",
+   "I'll go home to Provence and become a saint, probably."
+  ],
+  "schedule": "writer",
+  "home": {
+   "address": "178 Stamford Street, London",
+   "area": "London",
+   "exit": "north"
+  },
+  "scene_only": true
+ },
+ {
+  "id": "callaghan",
+  "name": "Morley Callaghan",
+  "role": "Canadian writer, and a good boxer",
+  "eras": [
+   "1929"
+  ],
+  "haunt": "cafe",
+  "historical": true,
+  "look": {
+   "skin": "#e8c8a8",
+   "hair": "#5a3a20",
+   "coat": "#4a4a5a"
+  },
+  "lines": [
+   "Ernest and I box at the American Club. Want to come and watch?",
+   "Paris is wonderful, but I keep thinking about Toronto.",
+   "Scott keeps time. Badly."
+  ],
+  "schedule": "writer",
+  "home": {
+   "address": "A hotel on the rue Notre-Dame-des-Champs",
+   "area": "Montparnasse",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "bouillon",
+  "name": "Jo Bouillon",
+  "role": "Bandleader",
+  "eras": [
+   "1947"
+  ],
+  "haunt": "home",
+  "historical": true,
+  "look": {
+   "skin": "#ecd0b4",
+   "hair": "#2a2a2a",
+   "coat": "#2a2a3a"
+  },
+  "lines": [
+   "The orchestra plays better when you sing with it.",
+   "Les Milandes will need a great deal of work. I don't mind.",
+   "Children? As many as you like."
+  ],
+  "schedule": "host",
+  "home": {
+   "address": "Château des Milandes",
+   "area": "Dordogne",
+   "exit": "south"
+  },
+  "scene_only": true
+ },
+ {
+  "id": "pauline",
+  "name": "Pauline Pfeiffer",
+  "role": "Fashion writer, Hemingway's second wife",
+  "eras": [
+   "1929"
+  ],
+  "haunt": "salon",
+  "historical": true,
+  "look": {
+   "skin": "#f0d4bc",
+   "hair": "#2a1a12",
+   "coat": "#5a3a4a",
+   "dress": true
+  },
+  "lines": [
+   "Ernest works in the mornings. Don't call before noon.",
+   "Vogue taught me to know a good coat when I see one."
+  ],
+  "schedule": "host",
+  "home": {
+   "address": "6 rue Férou",
+   "area": "Saint-Sulpice",
    "exit": "south"
   }
  }

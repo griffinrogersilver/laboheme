@@ -1,0 +1,123 @@
+{
+ "id": "fitzgerald_1929",
+ "title": "The Long Round",
+ "character": "fitzgerald",
+ "after": "fitzgerald",
+ "era": "1929",
+ "ending_title": "The crack-up",
+ "summary": "Later chapter, 1929: back in Paris, Fitzgerald writes stories for the Saturday Evening Post to pay for everything, while Zelda dances eight hours a day and the novel won't come.",
+ "steps": [
+  {
+   "id": "arrive",
+   "title": "Years on",
+   "intro": "Four years after Gatsby, the new novel is still a pile of drafts. The Post pays four thousand dollars a story, and you need every one.",
+   "objective": "Travel to 1929 through the clock at the Café des Heures Perdues.",
+   "conditions": [
+    {
+     "type": "total",
+     "key": "plot_done:fitzgerald",
+     "value": 1,
+     "label": "Finish your first story"
+    },
+    {
+     "type": "era",
+     "era": "1929",
+     "label": "Be in 1929"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "You take a flat near the Étoile. Scottie has a governess. Zelda has a ballet teacher."
+  },
+  {
+   "id": "egorova",
+   "title": "The studio",
+   "intro": "Zelda goes every day to Lubov Egorova's studio above the Olympia music hall, and practises at home until her feet bleed.",
+   "objective": "Talk to Zelda three times.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:zelda",
+     "delta": 3,
+     "label": "Talk to Zelda"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 10
+    }
+   },
+   "outro": "She is twenty-eight and wants to be a ballerina. She is very good, and too late, and won't hear it."
+  },
+  {
+   "id": "timekeeper",
+   "title": "Timekeeper",
+   "intro": "Ernest wants you to keep time while he boxes Morley Callaghan at the American Club.",
+   "objective": "Talk to Hemingway and to Callaghan.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:hemingway",
+     "delta": 1,
+     "label": "Talk to Hemingway"
+    },
+    {
+     "type": "counter",
+     "key": "talk:callaghan",
+     "delta": 1,
+     "label": "Talk to Callaghan"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 5
+    }
+   },
+   "outro": "You are so caught up that you let a round run four minutes, and Callaghan knocks Ernest down. He thinks you did it on purpose. The friendship never quite recovers."
+  },
+  {
+   "id": "post",
+   "title": "For the Post",
+   "intro": "The stories pay for the flat, the governess, the lessons, the parties.",
+   "objective": "Write two chapters and earn ₣ 600.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "chapter",
+     "delta": 2,
+     "label": "Write chapters"
+    },
+    {
+     "type": "money",
+     "value": 600,
+     "label": "₣ 600 in hand"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "prose": 15
+    }
+   },
+   "outro": "Some of the stories are among the best things you ever write. You still feel you are selling yourself."
+  },
+  {
+   "id": "after",
+   "title": "The crack-up",
+   "intro": "In April 1930 Zelda breaks down. The doctors in Switzerland call it schizophrenia.",
+   "objective": "Reach reputation 60.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 60
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "Tender Is the Night comes out in 1934 and sells poorly. You go to Hollywood, stop drinking, start a novel about it, and die in 1940, believing yourself a failure. Gatsby is rediscovered after your death."
+  }
+ ]
+}
