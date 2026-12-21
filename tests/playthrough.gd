@@ -86,6 +86,8 @@ static func _try(c: Dictionary, report: Dictionary, where: String) -> void:
 					_work()
 			elif key.begins_with("submit:"):
 				_do_special("enter_exhibition", key.substr(7))
+			elif key == "novel" and Game.chapters.size() < 8:
+				_do_special("write_chapter", "")   # day 194: a novel needs a full draft first
 			elif key == "chapter" and Game.chapters.size() >= 8:
 				_do_special("finish_novel", "")   # day 184: the draft is full; a player finishes it
 			elif SPECIALS.has(key):
