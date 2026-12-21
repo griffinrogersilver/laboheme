@@ -179,7 +179,7 @@ func _ready() -> void:
 	Events.scene_changed.emit("backstage", "wings")
 	Events.time_changed.emit()
 	await _shot("28c_backstage_baker")
-	for sc in [["printworks", "editor_office", "28d_printworks"], ["academy", "critique_room", "28e_academy"], ["salesroom", "auction_floor", "28f_drouot"]]:
+	for sc in [["printworks", "editor_office", "28d_printworks"], ["academy", "critique_room", "28e_academy"], ["salesroom", "auction_floor", "28f_drouot"], ["hospital", "visitors_bench", "28g_hospital"], ["cadaques", "llane_beach", "28h_cadaques"], ["pamplona", "cafe_iruna", "28i_pamplona"]]:
 		Game.scene_id = sc[0]
 		Events.scene_changed.emit(sc[0], sc[1])
 		Events.time_changed.emit()

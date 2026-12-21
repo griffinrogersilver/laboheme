@@ -2507,5 +2507,241 @@
   "actions": [],
   "outdoor": true,
   "map_label": false
+ },
+ {
+  "id": "ward",
+  "name": "The ward",
+  "description": "A long room of iron beds, white curtains and the sound of coughing. It's warm, and there's soup.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "ward_rest",
+    "label": "Rest in your bed on the ward",
+    "minutes": 240,
+    "needs": {
+     "energy": 25,
+     "hunger": 15
+    }
+   },
+   {
+    "id": "ward_write",
+    "label": "Write on hospital paper",
+    "minutes": 120,
+    "needs": {
+     "inspiration": -6
+    },
+    "xp": {
+     "poetry": 10,
+     "music": 4
+    }
+   }
+  ],
+  "life_names": {
+   "verlaine:1887": "The ward at Broussais",
+   "satie:1925": "A private room at Saint-Joseph"
+  }
+ },
+ {
+  "id": "hospital_chapel",
+  "name": "The chapel",
+  "description": "A small chapel off the corridor, quiet as the bottom of a well.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "chapel_sit",
+    "label": "Sit in the chapel for a while",
+    "minutes": 45,
+    "needs": {
+     "inspiration": 8,
+     "social": -2
+    }
+   }
+  ]
+ },
+ {
+  "id": "visitors_bench",
+  "name": "The visitors' bench",
+  "description": "A bench in the hospital garden where the young ones come to sit with you in the afternoons.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "bench_visitors",
+    "label": "Receive visitors in the garden",
+    "minutes": 90,
+    "needs": {
+     "social": 20
+    },
+    "rep": 1
+   }
+  ],
+  "life_names": {
+   "verlaine:1887": "The young poets' bench",
+   "satie:1925": "Milhaud's chair by the window"
+  }
+ },
+ {
+  "id": "hospital_gate",
+  "name": "The hospital gate",
+  "description": "A porter's lodge and a gate onto the street.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
+ },
+ {
+  "id": "dali_house",
+  "name": "The family house at Es Llané",
+  "description": "Your father's white house above the beach, where you've spent every summer of your life.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "cq_paint",
+    "label": "Paint in the summer studio",
+    "minutes": 180,
+    "needs": {
+     "energy": -10,
+     "inspiration": -6
+    },
+    "produce": {
+     "type": "painting",
+     "skill": "painting",
+     "base_value": 46
+    },
+    "xp": {
+     "painting": 14
+    }
+   }
+  ]
+ },
+ {
+  "id": "llane_beach",
+  "name": "Es Llané beach",
+  "description": "Shingle, fishing boats, and the bay so still the hills stand upside down in it.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "cq_swim",
+    "label": "Swim in the bay",
+    "minutes": 60,
+    "needs": {
+     "energy": -4,
+     "inspiration": 12
+    }
+   }
+  ]
+ },
+ {
+  "id": "cap_de_creus",
+  "name": "Cap de Creus",
+  "description": "Rocks eaten into monsters by the wind: the shapes you'll paint for the rest of your life.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "cq_rocks",
+    "label": "Walk out to the rocks of Cap de Creus",
+    "minutes": 150,
+    "needs": {
+     "energy": -10,
+     "inspiration": 20
+    },
+    "xp": {
+     "painting": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "cadaques_stop",
+  "name": "The road to Figueres",
+  "description": "The road over the hills to the railway at Figueres.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
+ },
+ {
+  "id": "cafe_iruna",
+  "name": "The Café Iruña",
+  "description": "The big café on the Plaza del Castillo, packed from morning to night during the fiesta.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "pm_iruna",
+    "label": "Drink with your friends at the Iruña",
+    "minutes": 120,
+    "cost": 3,
+    "needs": {
+     "social": 20,
+     "inspiration": 8,
+     "energy": -6
+    }
+   }
+  ]
+ },
+ {
+  "id": "hotel_quintana",
+  "name": "The Hotel Quintana",
+  "description": "The hotel where the bullfighters stay. Señor Quintana keeps a room for real aficionados.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "pm_quintana",
+    "label": "Talk bulls with the aficionados at the Quintana",
+    "minutes": 90,
+    "needs": {
+     "social": 12
+    },
+    "xp": {
+     "prose": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "bullring",
+  "name": "The bullring",
+  "description": "The Plaza de Toros, sand and sun and shade, and the young matador everyone is talking about.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "pm_corrida",
+    "label": "Watch the afternoon's bullfight",
+    "minutes": 180,
+    "cost": 5,
+    "needs": {
+     "inspiration": 20,
+     "energy": -8
+    },
+    "xp": {
+     "prose": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "encierro",
+  "name": "The running of the bulls",
+  "description": "The narrow street the bulls run down every morning at seven, with the young men running ahead of them.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "pm_encierro",
+    "label": "Watch the bulls run through the streets at dawn",
+    "minutes": 60,
+    "needs": {
+     "inspiration": 16,
+     "energy": -6
+    }
+   }
+  ]
+ },
+ {
+  "id": "pamplona_stop",
+  "name": "The station",
+  "description": "The little station, and the train back to France.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
  }
 ]

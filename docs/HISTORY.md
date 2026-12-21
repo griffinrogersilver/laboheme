@@ -449,6 +449,13 @@ café can play it.
   Orledge in *Erik Satie* (Cambridge, 2021 ed.); Gresham College lecture "Erik Satie: Poet,
   Playwright and Composer").
 
+## Day 178: Cadaqués, Pamplona, the hospital
+
+- Dalí's summer of 1929 at Cadaqués with Buñuel, Magritte, Goemans, Éluard and Gala (Fundació
+  Gala-Salvador Dalí chronology).
+- Hemingway at San Fermín, 1923–27; the 1925 party and Cayetano Ordóñez as the model for Pedro
+  Romero (Lesley M. M. Blume, *Everybody Behaves Badly*, 2016).
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.

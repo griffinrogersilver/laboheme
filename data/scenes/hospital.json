@@ -1,0 +1,114 @@
+{
+ "id": "hospital",
+ "name": "The hospital",
+ "note": "Day 178, a life place: a public ward, a garden for convalescents and a bench for visitors. It's Broussais for Verlaine in 1887 and Saint-Joseph for Satie in 1925.",
+ "map": [
+  "################################################",
+  "#ddddddddddddddd#dddddddddddddddddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddddddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddddddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddddddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddddddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddddGdddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddddddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddddddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddddddddddddddddddd#",
+  "#ddddddddddddddd#dddddddddddddddddddddddddddddd#",
+  "#dddddddWdddddddddddddddddddddddddddddddddddddd#",
+  "#ddddddddddddddd################d###############",
+  "#ddddddddddddddd#gggggggggggggggggggggggggggggg#",
+  "#ddddddddddddddd#gggggggggggggggggggggggggggggg#",
+  "#ddddddddddddddd#gggggggggggggggggggggggggggggg#",
+  "#ddddddddddddddd#gggggggggggggggggggggggggggggg#",
+  "#ddddddddddddddd#gggggggggggggggggggggggggggggg#",
+  "#ddddddddddddddd#gggggggggggggggBgggggggggggggg#",
+  "#ddddddddddddddd#gggggggggggggggggggggggggggggg#",
+  "#ddddddddddddddd#gggggggggggggggggggggggggggggg#",
+  "#dddddddHddddddd#gggggggggggggggggggggggggggggg#",
+  "#ddddddddddddddd#gggggggggggggggggggggggggggggg#",
+  "################################################"
+ ],
+ "legend": {
+  "d": {
+   "tile": "boards",
+   "vary": "street3"
+  },
+  "#": {
+   "tile": "inner_wall",
+   "solid": true
+  },
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  }
+ },
+ "slots": {
+  "W": "ward",
+  "G": "hospital_chapel",
+  "B": "visitors_bench",
+  "H": "hospital_gate"
+ },
+ "slot_tiles": {
+  "W": {
+   "tile": "boards",
+   "vary": "street3"
+  },
+  "G": {
+   "tile": "boards",
+   "vary": "street3"
+  },
+  "B": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  "H": {
+   "tile": "boards",
+   "vary": "street3"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [],
+ "garlands": [],
+ "exits": {},
+ "props": [
+  {
+   "kind": "crates",
+   "x": 3,
+   "y": 3,
+   "solid": true,
+   "note": "Clean sheets folded in piles, and a nun counting them."
+  },
+  {
+   "kind": "statue",
+   "x": 40,
+   "y": 15,
+   "note": "A small stone Virgin in the garden, with a jam jar of daisies at her feet."
+  }
+ ],
+ "residents": [],
+ "reach": {
+  "label": "Go to the hospital",
+  "from": "home",
+  "return_at": "hospital_gate",
+  "back_label": "Go home",
+  "eras": [
+   "1887",
+   "1925"
+  ],
+  "fare": 0,
+  "minutes": 30,
+  "lives": [
+   "verlaine",
+   "satie"
+  ],
+  "hint": "A clean bed, soup, paper, and visitors in the afternoons.",
+  "by_life": {
+   "verlaine": {
+    "label": "Go to the Hôpital Broussais"
+   },
+   "satie": {
+    "label": "Go to the Hôpital Saint-Joseph"
+   }
+  }
+ }
+}
