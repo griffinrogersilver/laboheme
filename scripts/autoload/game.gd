@@ -281,6 +281,8 @@ func skill_level(skill: String) -> int:
 
 func add_skill_xp(skill: String, xp: int) -> void:
 	var before := skill_level(skill)
+	if xp > 0:   # day 186: mood changes how fast you learn
+		xp = maxi(1, int(round(xp * float(Leveling.learning()["rate"]))))
 	skills_xp[skill] = int(skills_xp.get(skill, 0)) + xp
 	var after := skill_level(skill)
 	if after > before:

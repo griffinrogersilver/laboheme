@@ -29,6 +29,28 @@ static func progress(xp: int) -> float:
 	return float(xp - a) / float(b - a)
 
 
+## Day 186: how fast you learn right now, Sims-style: inspired and rested people learn faster,
+## exhausted or starving people slower. Returns {"rate": float, "why": String}.
+const INSPIRED_AT := 75.0
+const EXHAUSTED_BELOW := 20.0
+const HUNGRY_BELOW := 15.0
+
+
+static func learning() -> Dictionary:
+	var rate := 1.0
+	var why: Array = []
+	if float(Game.needs.get("inspiration", 0.0)) >= INSPIRED_AT:
+		rate += 0.25
+		why.append("inspired")
+	if float(Game.needs.get("energy", 100.0)) < EXHAUSTED_BELOW:
+		rate -= 0.25
+		why.append("exhausted")
+	if float(Game.needs.get("hunger", 100.0)) < HUNGRY_BELOW:
+		rate -= 0.15
+		why.append("hungry")
+	return {"rate": clampf(rate, 0.5, 1.5), "why": ", ".join(why)}
+
+
 ## Overall "bohemian level": a single number summarising your life so far.
 static func bohemian_level() -> int:
 	var total := 0

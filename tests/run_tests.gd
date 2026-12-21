@@ -147,6 +147,7 @@ func _ready() -> void:
 	test_life_places_5()
 	test_skill_gates()
 	test_skill_unlocks()
+	test_learning_mood()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3194,3 +3195,27 @@ func test_skill_unlocks() -> void:
 	check(not SG.unlock_visible(salon), "Van Gogh (Charm 1) doesn't see holding court (Charm 7) at all")
 	check(SG.next_unlock("charm").get("level", 0) == 3, "his next Charm unlock is at 3")
 	check(SG.unlocks_at("charm", 3).size() >= 1, "level 3 opens something")
+
+
+## Day 186: mood changes how fast you learn.
+func test_learning_mood() -> void:
+	Game.new_game("monet")
+	Game.ui_lock = 0
+	Game.needs["inspiration"] = 50.0
+	Game.needs["energy"] = 80.0
+	Game.needs["hunger"] = 80.0
+	check(Leveling.learning()["rate"] == 1.0, "an ordinary day: normal learning")
+	var x0 := int(Game.skills_xp.get("prose", 0))
+	Game.add_skill_xp("prose", 40)
+	check(int(Game.skills_xp["prose"]) - x0 == 40, "40 xp is 40 xp")
+	Game.needs["inspiration"] = 90.0
+	x0 = int(Game.skills_xp["prose"])
+	Game.add_skill_xp("prose", 40)
+	check(int(Game.skills_xp["prose"]) - x0 == 50, "inspired: a quarter more")
+	Game.needs["inspiration"] = 50.0
+	Game.needs["energy"] = 10.0
+	Game.needs["hunger"] = 5.0
+	x0 = int(Game.skills_xp["prose"])
+	Game.add_skill_xp("prose", 40)
+	check(int(Game.skills_xp["prose"]) - x0 == 24, "exhausted and hungry: much less")
+	check(String(Leveling.learning()["why"]).contains("exhausted"), "and the game says why")
