@@ -21,9 +21,10 @@ PC sync, CI green). Notify the owner's phone **only for problems**.
 ## Queue
 
 - [x] Decisions in all eleven later chapters (days 197, 199)
-- [ ] Day 200: checkpoint 50
+- [x] Day 200: checkpoint 50 (run 1)
 - [ ] Deepen stories: a second decision in the first stories that have only one, starting with
       the shortest; keep 2–4 steps plus 1–2 choices per chapter
+      - [x] Verlaine (Rimbaud's lodging), Renoir (the Bal), Colette (Rozven), Kerlan (creative #1) — run 1
 - [ ] Kiki's later chapter (1947), creative decision on direction
 - [ ] Dalí's later chapter, creative decision on era and direction
 - [ ] More life places, tied to lives and events (each new place's look is an art decision)
