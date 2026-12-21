@@ -87,7 +87,10 @@ func _ready() -> void:
 	# Day 33: a story choice card.
 	Game.new_game("monet")
 	_close_cards()
-	for i in 4:
+	# Day 183: walk until the decision itself (a fixed count broke when Monet's story grew).
+	for i in 12:
+		if main.Plots.current_step("monet").get("id", "") == "offer":
+			break
 		for c in main.Plots.current_step("monet").get("conditions", []):
 			if c.get("type", "") == "counter":
 				Game.bump(c["key"], int(c.get("delta", 1)))
