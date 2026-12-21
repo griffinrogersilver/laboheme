@@ -69,6 +69,7 @@ to GitHub from the build session.
 | `bohemian-paris-day-192.bundle` | checkpoint (day 192: promotions, the Skill book, mentors) |
 | `bohemian-paris-day-196.bundle` | checkpoint (day 196: later chapters; Morrison) |
 | `bohemian-paris-day-200.bundle` | checkpoint (day 200: decisions in every later chapter) |
+| `bohemian-paris-day-204.bundle` | checkpoint (day 204: Gallery and creative choices) |
 | `bohemian-paris-latest.bundle` | everything, including the GitHub upload and the 5-day progress reports |
 
 Restore:
