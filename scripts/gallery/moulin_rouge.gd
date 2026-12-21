@@ -20,8 +20,10 @@ func _setup() -> void:
 	notes.clear()
 	var beat := 60.0 / BPM
 	var lanes := LANES.keys()
+	var at := 2.0
 	for i in NOTES:
-		notes.append({"time": 2.0 + i * beat * (1.0 if i % 8 < 6 else 0.5), "lane": lanes[rng.randi() % lanes.size()], "state": "wait"})
+		notes.append({"time": at, "lane": lanes[rng.randi() % lanes.size()], "state": "wait"})
+		at += beat * (0.5 if i % 8 >= 6 else 1.0)   # two quick steps closing every eight
 	time_left = minf(time_left, float(notes[-1]["time"]) + 2.0)
 
 
