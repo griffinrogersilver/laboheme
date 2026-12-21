@@ -92,8 +92,8 @@
     },
     {
      "type": "money",
-     "value": 600,
-     "label": "₣ 600 in hand"
+     "label": "₣ 600 in hand",
+     "amount": 600
     }
    ],
    "rewards": {
