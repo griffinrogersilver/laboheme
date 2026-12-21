@@ -67,6 +67,7 @@ to GitHub from the build session.
 | `bohemian-paris-day-184.bundle` | checkpoint (day 184: skill gates; a bot that plays like a player) |
 | `bohemian-paris-day-188.bundle` | checkpoint (day 188: skills, the Sims way) |
 | `bohemian-paris-day-192.bundle` | checkpoint (day 192: promotions, the Skill book, mentors) |
+| `bohemian-paris-day-196.bundle` | checkpoint (day 196: later chapters; Morrison) |
 | `bohemian-paris-latest.bundle` | everything, including the GitHub upload and the 5-day progress reports |
 
 Restore:
