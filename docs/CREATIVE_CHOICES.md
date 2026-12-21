@@ -172,7 +172,9 @@ Where: `data/scenes/vallauris.json`, `rozven.json`, `brest.json`.
 - **C.** The hillside: terraces of clay pits and kiln chimneys, the sea at Golfe-Juan below.
 
 **Rozven (Colette, 1925)**
-- **A.** *(built)* A low stone house in a garden above a sand beach and the sea.
+- **A.** *(built)* A house in a garden above a sand beach and the sea. Note: the game has no
+  Breton-cottage façade yet, so the house is drawn with the plaster style and looks more like a
+  town building than a low stone house; a granite-cottage façade would fix it (an art job).
 - **B.** The cliff path: heather, the house small in the distance, rock pools below.
 - **C.** Inside the house: the writing table by the window, sand on the floor, the garden door.
 
