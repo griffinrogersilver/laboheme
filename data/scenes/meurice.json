@@ -17,16 +17,16 @@
   "ssZsssssssssssssssssssssssssssssssssssssssssssss",
   "................................................",
   "................................................",
-  "ggggggggggggggggggggggggTggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggg",
-  "ggggtgggggggggggtgggggggggggtgggggggggggtggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggg",
-  "ggggggggggtgggggggggggggggggggggggtggggggggggggg",
-  "ggggggggggggggggggggggtggggggggggggggggggggggtgg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggg",
-  "gggggggggggggggggggggggggggggggggggggggggggggggg"
+  "........................T.......................",
+  "................................................",
+  "...t...t...t...t...t...t...t...t...t...t...t....",
+  "................................................",
+  "................................................",
+  "................................................",
+  "...t...t...t...t...t...t...t...t...t...t...t....",
+  "................................................",
+  "................................................",
+  "................................................"
  ],
  "legend": {
   "g": {
@@ -99,6 +99,20 @@
    "y": 10,
    "solid": true,
    "note": "A long white Cadillac at the kerb, with Spanish plates."
+  },
+  {
+   "kind": "wallace_fountain",
+   "x": 12,
+   "y": 18,
+   "solid": true,
+   "note": "A stone basin in the Tuileries, where children sail boats on Sundays."
+  },
+  {
+   "kind": "statue",
+   "x": 36,
+   "y": 18,
+   "solid": true,
+   "note": "A bronze woman by Maillol, one of the figures set among the Tuileries walks in the 1960s."
   }
  ],
  "residents": [],
