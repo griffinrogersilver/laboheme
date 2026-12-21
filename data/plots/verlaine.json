@@ -210,7 +210,42 @@
    "rewards": {
     "rep": 5
    },
-   "outro": "In July 1872 you leave Mathilde and follow Rimbaud to Brussels and London. In 1873, in Brussels, you shoot him in the wrist during a quarrel and are sentenced to two years in prison at Mons. There you write some of your finest poems and return to the Catholic faith. Years of poverty and drink follow — but in 1894 the young poets of Paris elect you their Prince of Poets. You die in 1896 in the Latin Quarter."
+   "outro": "In July 1872 you leave Mathilde and follow Rimbaud to Brussels, and in September to London."
+  },
+  {
+   "id": "london",
+   "title": "London",
+   "intro": "You and Rimbaud take the room a fellow exile has left at 34 Howland Street. The French refugees of the Commune meet in Soho to argue and read the Paris papers; you write to Mathilde, and to her lawyers.",
+   "objective": "Take the boat train to London, write in Howland Street, and spend an evening with the Communard exiles in Soho.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:london",
+     "delta": 1,
+     "label": "Go to London"
+    },
+    {
+     "type": "counter",
+     "key": "action:ld_write",
+     "delta": 1,
+     "label": "Write in Howland Street"
+    },
+    {
+     "type": "counter",
+     "key": "action:ld_exiles",
+     "delta": 1,
+     "label": "Talk with the exiles"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "poetry": 20
+    },
+    "needs": {
+     "social": 10
+    }
+   },
+   "outro": "In 1873, in Brussels, you shoot Rimbaud in the wrist during a quarrel and are sentenced to two years in prison at Mons. There you write some of your finest poems and return to the Catholic faith. Years of poverty and drink follow — but in 1894 the young poets of Paris elect you their Prince of Poets. You die in 1896 in the Latin Quarter."
   }
  ]
 }

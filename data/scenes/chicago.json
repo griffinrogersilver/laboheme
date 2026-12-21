@@ -1,0 +1,150 @@
+{
+ "id": "chicago",
+ "name": "Chicago",
+ "note": "Day 179, a life place: Chicago in 1947, Nelson Algren's city, for Beauvoir if she went to America.",
+ "map": [
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "srrrrrrrrrrrrrrsssrrrrrrrrrrrrsssrrrrrrrrrrrrrrs",
+  "srrrrrrrrrrrrrrsssrrrrrrrrrrrrsssrrrrrrrrrrrrrrs",
+  "s##############sss############sss##############s",
+  "s##############sss############sss##############s",
+  "s##############sss############sss##############s",
+  "ssssssssAsssssssssssssssssssssssssssssssLsssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssKsssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "srrrrrrrrrrrrrrssssssssssssssssssrrrrrrrrrrrrrrs",
+  "srrrrrrrrrrrrrrssssssssssssssssssrrrrrrrrrrrrrrs",
+  "s##############sssrrrrrrrrrrrrrss##############s",
+  "s##############sss#############ss##############s",
+  "s##############sss#############ss##############s",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssZsssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss"
+ ],
+ "legend": {
+  "s": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  }
+ },
+ "slots": {
+  "A": "algren_flat",
+  "K": "polish_bar",
+  "L": "el_station",
+  "Z": "chicago_stop"
+ },
+ "slot_tiles": {
+  "A": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "K": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "L": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "Z": {
+   "tile": "street",
+   "vary": "street3"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [
+  {
+   "x": 1,
+   "y": 1,
+   "w": 14,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 121,
+   "wall": "#8a5a48"
+  },
+  {
+   "x": 18,
+   "y": 1,
+   "w": 12,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 122,
+   "wall": "#7a5040"
+  },
+  {
+   "x": 33,
+   "y": 1,
+   "w": 14,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 123,
+   "wall": "#8a6250"
+  },
+  {
+   "x": 1,
+   "y": 14,
+   "w": 14,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 124,
+   "wall": "#7e5444"
+  },
+  {
+   "x": 33,
+   "y": 14,
+   "w": 14,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 125,
+   "wall": "#865a4a"
+  }
+ ],
+ "garlands": [],
+ "exits": {},
+ "props": [
+  {
+   "kind": "poster_wall",
+   "x": 20,
+   "y": 13,
+   "note": "Fight posters, a bill for a burlesque house, and a notice that the El runs all night."
+  }
+ ],
+ "residents": [],
+ "reach": {
+  "label": "Fly to Chicago",
+  "from": "station",
+  "return_at": "chicago_stop",
+  "back_label": "Fly back to Paris",
+  "eras": [
+   "1947"
+  ],
+  "fare": 0,
+  "minutes": 1200,
+  "requires_flag": "beauvoir:go",
+  "lives": [
+   "beauvoir"
+  ],
+  "hint": "The El, the Polish bars, the burlesque houses, and a cold-water flat on Wabansia Avenue."
+ }
+}

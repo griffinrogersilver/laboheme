@@ -165,6 +165,10 @@ func tile(kind: String, pal: Dictionary, variant: int = 0) -> ImageTexture:
 			_boards(img, Color(pal.get("stage", "#b08a58")), rng, variant)
 		"inner_wall":   # day 176: a plain painted interior wall with a skirting board
 			_inner_wall(img, Color(pal.get("inner_wall", "#4a3a3a")))
+		"sand":   # day 179: a beach (Cadaqués, La Garoupe, Asnières towpath)
+			_speckle(img, Color(pal.get("sand", "#d8c490")), rng, 0.08)
+			for i in 3 + variant:
+				img.set_pixel(rng.randi_range(1, 14), rng.randi_range(1, 14), Color(0.62, 0.55, 0.42))
 		"path":   # v3.2: a country lane of packed earth
 			_speckle(img, Color(pal.get("quay", "#9a8f80")).lerp(Color(0.62, 0.5, 0.34), 0.55), rng, 0.1)
 		"poppies":   # v3.2: Monet's poppy fields

@@ -1,0 +1,150 @@
+{
+ "id": "riviera",
+ "name": "The Riviera",
+ "note": "Day 179, a life place: Juan-les-Pins and the Cap d'Antibes in summer, where Gerald and Sara Murphy kept open house and the Paris crowd came south.",
+ "map": [
+  "................................................",
+  "................................................",
+  "....rrrrrrrrrrr...............rrrrrrrrrrrr......",
+  "....rrrrrrrrrrr...............rrrrrrrrrrrr......",
+  "....###########...t.......t...############......",
+  "....###########...............############......",
+  "....###########...............############......",
+  ".........V............t.............C...........",
+  "................................................",
+  "................................................",
+  "..Z.............................................",
+  "................................................",
+  "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "qqqqqqqqqqqqqqqqqqqqqqqqGqqqqqqqqqqqqqqqqqqqqqqq",
+  "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+ ],
+ "legend": {
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  ".": {
+   "tile": "path"
+  },
+  "q": {
+   "tile": "sand",
+   "vary": "checker2"
+  },
+  "w": {
+   "tile": "water",
+   "vary": "water3",
+   "solid": true
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "s": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "t": {
+   "tile": "tree",
+   "solid": true
+  }
+ },
+ "slots": {
+  "V": "villa_america",
+  "G": "garoupe_beach",
+  "C": "hotel_du_cap",
+  "Z": "riviera_stop"
+ },
+ "slot_tiles": {
+  "V": {
+   "tile": "path"
+  },
+  "G": {
+   "tile": "sand",
+   "vary": "checker2"
+  },
+  "C": {
+   "tile": "path"
+  },
+  "Z": {
+   "tile": "path"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [
+  {
+   "x": 4,
+   "y": 2,
+   "w": 11,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 111,
+   "wall": "#f2ead8"
+  },
+  {
+   "x": 30,
+   "y": 2,
+   "w": 12,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 112,
+   "wall": "#f0e0c8"
+  }
+ ],
+ "garlands": [
+  {
+   "from": [
+    30.0,
+    8.0
+   ],
+   "to": [
+    42.0,
+    8.0
+   ],
+   "sag": 0.3
+  }
+ ],
+ "exits": {},
+ "props": [
+  {
+   "kind": "crates",
+   "x": 14,
+   "y": 13,
+   "solid": true,
+   "note": "Beach umbrellas and straw mats, laid out by the Murphys' gardeners every morning."
+  }
+ ],
+ "residents": [],
+ "reach": {
+  "label": "Take the Blue Train south to the Riviera",
+  "from": "station",
+  "return_at": "riviera_stop",
+  "back_label": "Take the train back to Paris",
+  "eras": [
+   "1925"
+  ],
+  "fare": 0,
+  "minutes": 900,
+  "lives": [
+   "fitzgerald",
+   "picasso"
+  ],
+  "hint": "La Garoupe beach, the Murphys' Villa America, the Hôtel du Cap and the warm sea."
+ }
+}

@@ -849,3 +849,13 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 - Day 176: more life events shown in those places; smoke shots for all four.
 
 **Verified:** 5175+ engine tests in CI (headless Godot 4.8); validator clean. Editor check of the life places pending (the target machine wasn't reachable).
+
+## Checkpoint 45 — Day 180 (places that follow the lives)
+
+**Built**
+- Day 177: life places got their people (Salis, de Maré, Colin, Lemerre, Vanier, Bird, Gallimard, Queneau, Cormon, Bourdelle, Pillet, Durand-Ruel); new floor and wall tiles for interiors.
+- Day 178: the hospital (Verlaine 1887, Satie 1925), Cadaqués (Dalí 1929), Pamplona (Hemingway 1925), each with a story step that sends the life there.
+- Day 179: Asnières (Van Gogh 1887), London (Verlaine and Rimbaud 1872), the Riviera (Fitzgerald and Picasso 1925), and Chicago, which exists only if Beauvoir chose to go to America (`reach.requires_flag`, checked by the validator). A sand tile for the beaches.
+- Day 180: checkpoint.
+
+**Verified:** 5644/5644 tests in the Godot editor on the target machine, including every life's playthrough; CI green; smoke shots of all seven new places checked by eye.

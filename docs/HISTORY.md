@@ -456,6 +456,18 @@ café can play it.
 - Hemingway at San Fermín, 1923–27; the 1925 party and Cayetano Ordóñez as the model for Pedro
   Romero (Lesley M. M. Blume, *Everybody Behaves Badly*, 2016).
 
+## Day 179: Asnières, London, the Riviera, Chicago
+
+- Van Gogh at Asnières with Émile Bernard, spring–summer 1887; *Restaurant de la Sirène* (1887,
+  Musée d'Orsay and Ashmolean versions) (Van Gogh Museum, letters edition notes).
+- Verlaine and Rimbaud at 34 Howland Street from September 1872, in Vermersch's old room;
+  Rimbaud's British Museum reader's ticket, 1873 (Graham Robb, *Rimbaud*, 2000).
+- The Murphys, Villa America, La Garoupe and the Hôtel du Cap; the Fitzgeralds at Antibes in
+  August 1925 (Amanda Vaill, *Everybody Was So Young*, 1998); Picasso at Juan-les-Pins, summer
+  1925 (John Richardson, *A Life of Picasso*, vol. 4).
+- Beauvoir and Algren: Chicago, February and September 1947; Wabansia Avenue (Beauvoir,
+  *Beloved Chicago Man*, letters, 1998).
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.

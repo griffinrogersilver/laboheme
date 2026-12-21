@@ -22,6 +22,9 @@ static func reachable(scene_id: String) -> bool:
 	if r.is_empty() or not r.get("eras", []).has(Game.era_id):
 		return false
 	# Day 175: a life place is only for the careers or lives it serves.
+	# Day 179: some places exist only after a choice (Chicago, if Beauvoir went to America).
+	if r.has("requires_flag") and not Game.has_flag(String(r["requires_flag"])):
+		return false
 	var careers: Array = r.get("careers", [])
 	var lives: Array = r.get("lives", [])
 	if careers.is_empty() and lives.is_empty():
