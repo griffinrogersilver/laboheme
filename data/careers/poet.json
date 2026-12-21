@@ -18,42 +18,70 @@
   {
    "title": "Published in a little review",
    "xp": 400,
-   "text": "Your name in print, in a review with forty subscribers."
+   "text": "Your name in print, in a review with forty subscribers.",
+   "skills": {
+    "poetry": 2
+   }
   },
   {
    "title": "Parnassian hopeful",
    "xp": 800,
-   "text": "The established poets notice you — and disapprove."
+   "text": "The established poets notice you — and disapprove.",
+   "skills": {
+    "poetry": 3,
+    "charm": 2
+   }
   },
   {
    "title": "Poète maudit",
    "xp": 1400,
-   "text": "Cursed, celebrated, and broke."
+   "text": "Cursed, celebrated, and broke.",
+   "skills": {
+    "poetry": 4
+   }
   },
   {
    "title": "Voice of a generation",
    "xp": 2200,
-   "text": "Students carry your poems in their pockets."
+   "text": "Students carry your poems in their pockets.",
+   "skills": {
+    "poetry": 5,
+    "charm": 3
+   }
   },
   {
    "title": "Symbolist master",
    "xp": 3300,
-   "text": "A whole school of poets calls you master."
+   "text": "A whole school of poets calls you master.",
+   "skills": {
+    "poetry": 6
+   }
   },
   {
    "title": "Prince of Poets",
    "xp": 4700,
-   "text": "The young poets of Paris elect you their prince."
+   "text": "The young poets of Paris elect you their prince.",
+   "skills": {
+    "poetry": 7,
+    "charm": 4
+   }
   },
   {
    "title": "Immortal of verse",
    "xp": 6400,
-   "text": "Your lines are taught in lycées."
+   "text": "Your lines are taught in lycées.",
+   "skills": {
+    "poetry": 8
+   }
   },
   {
    "title": "Legend",
    "xp": 8500,
-   "text": "Paris names a street after you."
+   "text": "Paris names a street after you.",
+   "skills": {
+    "poetry": 9,
+    "charm": 5
+   }
   }
  ],
  "actions": [

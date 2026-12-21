@@ -19,42 +19,70 @@
   {
    "title": "Hostess / Host",
    "xp": 400,
-   "text": "People ask to be invited on your evenings."
+   "text": "People ask to be invited on your evenings.",
+   "skills": {
+    "charm": 2
+   }
   },
   {
    "title": "Benefactor",
    "xp": 800,
-   "text": "Starving painters thank you by name."
+   "text": "Starving painters thank you by name.",
+   "skills": {
+    "charm": 3,
+    "commerce": 2
+   }
   },
   {
    "title": "Patron of note",
    "xp": 1400,
-   "text": "Your patronage is a recommendation in itself."
+   "text": "Your patronage is a recommendation in itself.",
+   "skills": {
+    "charm": 4
+   }
   },
   {
    "title": "Arbiter of taste",
    "xp": 2200,
-   "text": "When you praise a painter, prices rise."
+   "text": "When you praise a painter, prices rise.",
+   "skills": {
+    "charm": 5,
+    "commerce": 3
+   }
   },
   {
    "title": "Kingmaker",
    "xp": 3300,
-   "text": "You make careers with a word."
+   "text": "You make careers with a word.",
+   "skills": {
+    "charm": 6
+   }
   },
   {
    "title": "Legend of the salons",
    "xp": 4700,
-   "text": "Every memoir of the age mentions your evenings."
+   "text": "Every memoir of the age mentions your evenings.",
+   "skills": {
+    "charm": 7,
+    "commerce": 4
+   }
   },
   {
    "title": "Muse of an era",
    "xp": 6400,
-   "text": "An era is named after the people you gathered."
+   "text": "An era is named after the people you gathered.",
+   "skills": {
+    "charm": 8
+   }
   },
   {
    "title": "Immortal patron",
    "xp": 8500,
-   "text": "The museum wing bears your name."
+   "text": "The museum wing bears your name.",
+   "skills": {
+    "charm": 9,
+    "commerce": 5
+   }
   }
  ],
  "actions": [

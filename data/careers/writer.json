@@ -18,42 +18,70 @@
   {
    "title": "Columnist",
    "xp": 400,
-   "text": "You have a column, a byline and a deadline."
+   "text": "You have a column, a byline and a deadline.",
+   "skills": {
+    "prose": 2
+   }
   },
   {
    "title": "Short-story writer",
    "xp": 800,
-   "text": "Magazines pay for your stories."
+   "text": "Magazines pay for your stories.",
+   "skills": {
+    "prose": 3,
+    "charm": 2
+   }
   },
   {
    "title": "Published novelist",
    "xp": 1400,
-   "text": "There is a book with your name on its spine."
+   "text": "There is a book with your name on its spine.",
+   "skills": {
+    "prose": 4
+   }
   },
   {
    "title": "Respected novelist",
    "xp": 2200,
-   "text": "Critics take you seriously."
+   "text": "Critics take you seriously.",
+   "skills": {
+    "prose": 5,
+    "charm": 3
+   }
   },
   {
    "title": "Literary lion",
    "xp": 3300,
-   "text": "Young writers come to you for advice you never follow yourself."
+   "text": "Young writers come to you for advice you never follow yourself.",
+   "skills": {
+    "prose": 6
+   }
   },
   {
    "title": "Great writer",
    "xp": 4700,
-   "text": "Your books are translated."
+   "text": "Your books are translated.",
+   "skills": {
+    "prose": 7,
+    "charm": 4
+   }
   },
   {
    "title": "Nobel hopeful",
    "xp": 6400,
-   "text": "The Swedes are said to be reading you."
+   "text": "The Swedes are said to be reading you.",
+   "skills": {
+    "prose": 8
+   }
   },
   {
    "title": "Immortal",
    "xp": 8500,
-   "text": "Your sentences are quoted by people who never read your books."
+   "text": "Your sentences are quoted by people who never read your books.",
+   "skills": {
+    "prose": 9,
+    "charm": 5
+   }
   }
  ],
  "actions": [

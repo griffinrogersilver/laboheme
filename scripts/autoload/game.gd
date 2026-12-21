@@ -295,6 +295,8 @@ func add_skill_xp(skill: String, xp: int) -> void:
 		if not opened.is_empty():
 			msg += " New: " + "; ".join(opened)
 		Events.toast.emit(msg)
+		# Day 189: a promotion waiting on this skill comes through now.
+		Careers.add_xp(0)
 		bump("skill_up:" + skill, after - before)
 		Audio.play_sfx("levelup")
 

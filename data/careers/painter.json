@@ -18,42 +18,70 @@
   {
    "title": "Copyist at the Louvre",
    "xp": 400,
-   "text": "You copy old masters for a few francs and learn their secrets."
+   "text": "You copy old masters for a few francs and learn their secrets.",
+   "skills": {
+    "painting": 2
+   }
   },
   {
    "title": "Plein-air painter",
    "xp": 800,
-   "text": "You carry your easel out into the light."
+   "text": "You carry your easel out into the light.",
+   "skills": {
+    "painting": 3,
+    "charm": 2
+   }
   },
   {
    "title": "Exhibited painter",
    "xp": 1400,
-   "text": "Your canvases hang in public at last, even if the critics laugh."
+   "text": "Your canvases hang in public at last, even if the critics laugh.",
+   "skills": {
+    "painting": 4
+   }
   },
   {
    "title": "Recognised painter",
    "xp": 2200,
-   "text": "Dealers know your name."
+   "text": "Dealers know your name.",
+   "skills": {
+    "painting": 5,
+    "charm": 3
+   }
   },
   {
    "title": "Leader of the avant-garde",
    "xp": 3300,
-   "text": "Younger painters copy your brushwork."
+   "text": "Younger painters copy your brushwork.",
+   "skills": {
+    "painting": 6
+   }
   },
   {
    "title": "Celebrated master",
    "xp": 4700,
-   "text": "Collectors queue at your studio door."
+   "text": "Collectors queue at your studio door.",
+   "skills": {
+    "painting": 7,
+    "charm": 4
+   }
   },
   {
    "title": "Living legend",
    "xp": 6400,
-   "text": "Your early sketches sell for small fortunes."
+   "text": "Your early sketches sell for small fortunes.",
+   "skills": {
+    "painting": 8
+   }
   },
   {
    "title": "Immortal of the museums",
    "xp": 8500,
-   "text": "Your paintings belong to the ages now."
+   "text": "Your paintings belong to the ages now.",
+   "skills": {
+    "painting": 9,
+    "charm": 5
+   }
   }
  ],
  "actions": [
