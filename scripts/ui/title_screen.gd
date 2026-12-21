@@ -107,7 +107,7 @@ func show_slots() -> void:
 
 ## Day 206: the Gallery, post-game art levels. A finished life opens its artist's works;
 ## the rest show who unlocks them.
-var level: Control = null
+var level = null   # the open Gallery level (an art_level.gd), or null
 
 
 func show_gallery() -> void:
@@ -132,16 +132,21 @@ func show_gallery() -> void:
 	_focus_first.call_deferred()
 
 
-func open_level(id: String) -> Control:
+func open_level(id: String):
 	var w := Gallery.work(id)
-	var script := Gallery.script_for(w)
-	if script == null:
+	var sc := Gallery.script_for(w)
+	if sc == null:
 		return null
-	level = script.new()
+	level = sc.new()
 	level.setup(w)
-	level.left.connect(func(_s): level = null; show_gallery())
+	level.left.connect(_on_level_left)
 	get_parent().add_child(level)
 	return level
+
+
+func _on_level_left(_score: int) -> void:
+	level = null
+	show_gallery()
 
 
 ## Day 77: the manual.
