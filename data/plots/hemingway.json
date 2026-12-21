@@ -58,6 +58,20 @@
       },
       "money": -10
      }
+    },
+    {
+     "id": "stories",
+     "label": "Sell the stories instead of the dispatches",
+     "requires": {
+      "prose": 5
+     },
+     "text": "A little magazine takes one, and pays almost nothing. You are a writer of fiction now. (Hemingway quit the Star in January 1924.)",
+     "rewards": {
+      "money": 10,
+      "xp": {
+       "prose": 30
+      }
+     }
     }
    ],
    "rewards": {}
@@ -66,7 +80,7 @@
    "id": "sylvia",
    "title": "Shakespeare and Company",
    "intro": "On rue de l'Odéon there is a lending library and bookshop run by an American, Sylvia Beach.",
-   "objective": "Talk to Sylvia Beach and borrow a book.",
+   "objective": "Talk to Sylvia Beach and borrow a book. You'll need Charm 3.",
    "conditions": [
     {
      "type": "counter",
@@ -79,6 +93,12 @@
      "key": "action:borrow",
      "delta": 1,
      "label": "Borrow a book"
+    },
+    {
+     "type": "skill",
+     "skill": "charm",
+     "level": 3,
+     "label": "Charm level 3"
     }
    ],
    "dialogue": {
@@ -95,13 +115,19 @@
    "id": "pound",
    "title": "Ezra",
    "intro": "Ezra Pound lives in a studio on rue Notre-Dame-des-Champs, full of Japanese prints and his wife's paintings. He wants to learn to box, and he wants to read everything you write.",
-   "objective": "Box with Ezra Pound.",
+   "objective": "Box with Ezra Pound. You'll need Prose 5.",
    "conditions": [
     {
      "type": "counter",
      "key": "action:eh_pound",
      "delta": 1,
      "label": "Box with Pound"
+    },
+    {
+     "type": "skill",
+     "skill": "prose",
+     "level": 5,
+     "label": "Prose level 5"
     }
    ],
    "rewards": {
@@ -270,13 +296,19 @@
    "id": "sun",
    "title": "The Sun Also Rises",
    "intro": "A summer trip to Pamplona for the bulls gives you your novel: Americans and English adrift in Paris and Spain.",
-   "objective": "Write eight chapters and finish the novel at home.",
+   "objective": "Write eight chapters and finish the novel at home. You'll need Prose 6.",
    "conditions": [
     {
      "type": "counter",
      "key": "novel",
      "delta": 1,
      "label": "Finish a novel"
+    },
+    {
+     "type": "skill",
+     "skill": "prose",
+     "level": 6,
+     "label": "Prose level 6"
     }
    ],
    "rewards": {

@@ -139,6 +139,20 @@
      "rewards": {
       "rep": 1
      }
+    },
+    {
+     "id": "verse",
+     "label": "Write Émile a letter in verse, as you did at school",
+     "requires": {
+      "poetry": 2
+     },
+     "text": "He laughs, and writes back in verse. (Cézanne and Zola wrote each other verse letters as young men in Aix.)",
+     "rewards": {
+      "needs": {
+       "social": 12,
+       "inspiration": 8
+      }
+     }
     }
    ]
   },
@@ -146,7 +160,7 @@
    "id": "gachet",
    "title": "Dr Gachet",
    "intro": "The doctor in the big house on the hill paints, etches and collects. He has heard of you.",
-   "objective": "Visit Dr Gachet and work in his studio.",
+   "objective": "Visit Dr Gachet and work in his studio. You'll need Charm 2.",
    "conditions": [
     {
      "type": "counter",
@@ -159,6 +173,12 @@
      "key": "action:cz_gachet",
      "delta": 1,
      "label": "Work in Gachet's studio"
+    },
+    {
+     "type": "skill",
+     "skill": "charm",
+     "level": 2,
+     "label": "Charm level 2"
     }
    ],
    "rewards": {
@@ -231,13 +251,19 @@
    "id": "etching",
    "title": "The etching press",
    "intro": "Dr Gachet has an etching press in his attic and wants all his painter friends to try it.",
-   "objective": "Make an etching at Dr Gachet's.",
+   "objective": "Make an etching at Dr Gachet's. You'll need Painting 5.",
    "conditions": [
     {
      "type": "counter",
      "key": "action:cz_etch",
      "delta": 1,
      "label": "Make an etching"
+    },
+    {
+     "type": "skill",
+     "skill": "painting",
+     "level": 5,
+     "label": "Painting level 5"
     }
    ],
    "rewards": {

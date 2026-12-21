@@ -107,13 +107,19 @@
    "id": "blue",
    "title": "The Blue Room",
    "intro": "Two years ago you painted a woman in striped trousers lying on a blue bed with a cigarette: no odalisque, no apology.",
-   "objective": "Paint at the easel in rue Cortot three times.",
+   "objective": "Paint at the easel in rue Cortot three times. You'll need Painting 5.",
    "conditions": [
     {
      "type": "counter",
      "key": "vl25_paint",
      "delta": 3,
      "label": "Days at the easel"
+    },
+    {
+     "type": "skill",
+     "skill": "painting",
+     "level": 5,
+     "label": "Painting level 5"
     }
    ],
    "rewards": {

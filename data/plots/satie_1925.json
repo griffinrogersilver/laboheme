@@ -110,13 +110,19 @@
    "id": "school",
    "title": "The École d'Arcueil",
    "intro": "A handful of young composers, Henri Sauguet and Roger Désormière among them, have named themselves after your suburb.",
-   "objective": "Meet the young composers of the École d'Arcueil.",
+   "objective": "Meet the young composers of the École d'Arcueil. You'll need Charm 3.",
    "conditions": [
     {
      "type": "counter",
      "key": "action:es25_school",
      "delta": 1,
      "label": "Meet them"
+    },
+    {
+     "type": "skill",
+     "skill": "charm",
+     "level": 3,
+     "label": "Charm level 3"
     }
    ],
    "rewards": {

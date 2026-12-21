@@ -64,6 +64,84 @@
     "special": "upgrade_home",
     "minutes": 60,
     "hint": "Raises weekly rent but improves sleep. If homeless, rents a garret again."
+   },
+   {
+    "id": "practise_charm",
+    "label": "Practise your conversation in the mirror",
+    "minutes": 60,
+    "needs": {
+     "energy": -5,
+     "inspiration": -2
+    },
+    "xp": {
+     "charm": 10
+    },
+    "note": "Day 182: practice at home, Sims-style: slow but always there."
+   },
+   {
+    "id": "practise_painting",
+    "label": "Draw from life at the window",
+    "minutes": 60,
+    "needs": {
+     "energy": -5,
+     "inspiration": -2
+    },
+    "xp": {
+     "painting": 10
+    },
+    "note": "Day 182: practice at home, Sims-style: slow but always there."
+   },
+   {
+    "id": "practise_poetry",
+    "label": "Read poems aloud and learn them by heart",
+    "minutes": 60,
+    "needs": {
+     "energy": -5,
+     "inspiration": -2
+    },
+    "xp": {
+     "poetry": 10
+    },
+    "note": "Day 182: practice at home, Sims-style: slow but always there."
+   },
+   {
+    "id": "practise_music",
+    "label": "Practise scales and sing",
+    "minutes": 60,
+    "needs": {
+     "energy": -5,
+     "inspiration": -2
+    },
+    "xp": {
+     "music": 10
+    },
+    "note": "Day 182: practice at home, Sims-style: slow but always there."
+   },
+   {
+    "id": "practise_prose",
+    "label": "Copy out good sentences and write your own",
+    "minutes": 60,
+    "needs": {
+     "energy": -5,
+     "inspiration": -2
+    },
+    "xp": {
+     "prose": 10
+    },
+    "note": "Day 182: practice at home, Sims-style: slow but always there."
+   },
+   {
+    "id": "practise_commerce",
+    "label": "Study the prices in the papers",
+    "minutes": 60,
+    "needs": {
+     "energy": -5,
+     "inspiration": -2
+    },
+    "xp": {
+     "commerce": 10
+    },
+    "note": "Day 182: practice at home, Sims-style: slow but always there."
    }
   ]
  },

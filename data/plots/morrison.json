@@ -82,7 +82,7 @@
    "id": "reading",
    "title": "A poet, not a singer",
    "intro": "You want someone to hear the poems without the band.",
-   "objective": "Read your poems at the café, and sell a poem at the bookshop.",
+   "objective": "Read your poems at the café, and sell a poem at the bookshop. You'll need Poetry 6.",
    "actions": [
     {
      "id": "jmp_read",
@@ -112,6 +112,12 @@
      "key": "sell:poem",
      "delta": 1,
      "label": "Sell a poem"
+    },
+    {
+     "type": "skill",
+     "skill": "poetry",
+     "level": 6,
+     "label": "Poetry level 6"
     }
    ],
    "rewards": {
@@ -123,13 +129,19 @@
    "id": "circus",
    "title": "One more set",
    "intro": "Musicians recognise you in the Left Bank clubs. Someone hands you a microphone.",
-   "objective": "Perform a set on stage at the Rock'n'Roll Circus.",
+   "objective": "Perform a set on stage at the Rock'n'Roll Circus. You'll need Music 7.",
    "conditions": [
     {
      "type": "counter",
      "key": "action:perform",
      "delta": 1,
      "label": "Perform"
+    },
+    {
+     "type": "skill",
+     "skill": "music",
+     "level": 7,
+     "label": "Music level 7"
     }
    ],
    "rewards": {},

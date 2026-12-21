@@ -93,13 +93,19 @@
    "id": "cocteau",
    "title": "The neighbour",
    "intro": "Jean Cocteau lives in the same arcades.",
-   "objective": "Talk to Cocteau.",
+   "objective": "Talk to Cocteau. You'll need Charm 4.",
    "conditions": [
     {
      "type": "counter",
      "key": "talk:cocteau",
      "delta": 1,
      "label": "Talk to Cocteau"
+    },
+    {
+     "type": "skill",
+     "skill": "charm",
+     "level": 4,
+     "label": "Charm level 4"
     }
    ],
    "rewards": {

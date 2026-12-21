@@ -94,7 +94,7 @@
    "id": "impressionists",
    "title": "Impressionists!",
    "intro": "In Le Charivari the critic Louis Leroy mocks the show in a satirical piece titled “The Exhibition of the Impressionists”. The insult sticks — and you decide to wear it.",
-   "objective": "Confront Louis Leroy at the café and sell two paintings.",
+   "objective": "Confront Louis Leroy at the café and sell two paintings. You'll need Commerce 3.",
    "conditions": [
     {
      "type": "counter",
@@ -107,6 +107,12 @@
      "key": "sell:painting",
      "delta": 2,
      "label": "Sell paintings"
+    },
+    {
+     "type": "skill",
+     "skill": "commerce",
+     "level": 3,
+     "label": "Commerce level 3"
     }
    ],
    "dialogue": {
@@ -195,6 +201,17 @@
       "xp": {
        "painting": 40
       }
+     }
+    },
+    {
+     "id": "haggle",
+     "label": "Haggle him up to a fair price",
+     "requires": {
+      "commerce": 3
+     },
+     "text": "He grumbles, and pays a third more than he offered. (In the 1870s Monet sold where he could, often cheaply.)",
+     "rewards": {
+      "money": 162
      }
     }
    ],

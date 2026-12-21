@@ -87,13 +87,19 @@
    "id": "sarabandes",
    "title": "Sarabandes",
    "intro": "Slow chords that don't resolve the way the Conservatoire taught. You write them anyway.",
-   "objective": "Compose at home three times.",
+   "objective": "Compose at home three times. You'll need Music 5.",
    "conditions": [
     {
      "type": "counter",
      "key": "es_compose",
      "delta": 3,
      "label": "Composing sessions"
+    },
+    {
+     "type": "skill",
+     "skill": "music",
+     "level": 5,
+     "label": "Music level 5"
     }
    ],
    "rewards": {
@@ -208,6 +214,17 @@
      "rewards": {
       "money": 10
      }
+    },
+    {
+     "id": "pay",
+     "label": "Make Salis pay you like a composer",
+     "requires": {
+      "music": 5
+     },
+     "text": "He pays, and sulks. (Satie in fact quarrelled with Salis and left the Chat Noir.)",
+     "rewards": {
+      "money": 14
+     }
     }
    ]
   },
@@ -215,13 +232,19 @@
    "id": "latour",
    "title": "Les Antiques",
    "intro": "Your friend the poet Contamine de Latour shows you a poem about ancient dancers, slow and grave.",
-   "objective": "Read your friend's poem.",
+   "objective": "Read your friend's poem. You'll need Charm 3.",
    "conditions": [
     {
      "type": "counter",
      "key": "action:es_latour",
      "delta": 1,
      "label": "Read the poem"
+    },
+    {
+     "type": "skill",
+     "skill": "charm",
+     "level": 3,
+     "label": "Charm level 3"
     }
    ],
    "rewards": {

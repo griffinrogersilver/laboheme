@@ -6,6 +6,7 @@ extends RefCounted
 ## first option at every decision. Anything it can only meet by forcing a counter is a dead end.
 
 const Plots := preload("res://scripts/systems/plots.gd")
+const SkillGates := preload("res://scripts/systems/skill_gates.gd")
 const Economy := preload("res://scripts/systems/economy.gd")
 const SPECIALS := {"chapter": "write_chapter", "novel": "finish_novel"}
 
@@ -31,7 +32,7 @@ static func run(char_id: String) -> Dictionary:
 			Game.ui_lock = 0
 			for pending in Plots.pending_choices():
 				var st: Dictionary = pending[1]
-				Plots.choose(pending[0], st["id"], st["choices"][0]["id"])
+				Plots.choose(pending[0], st["id"], _first_open(st["choices"]))
 				Game.ui_lock = 0
 			var pid := _current_plot(mine)
 			if pid == "":
@@ -94,6 +95,9 @@ static func _try(c: Dictionary, report: Dictionary, where: String) -> void:
 					report["dead_ends"].append(tag)
 		"era":
 			Game.travel_to_era(c["era"])
+		"skill":   # day 182: train the skill the way a player would
+			if not _practise(c["skill"]):
+				_work()
 		"rel":
 			Game.talk_to(c["npc"])
 		"days", "total":
@@ -210,3 +214,28 @@ static func _force_all(step: Dictionary) -> void:
 			"collection":
 				for i in int(c["count"]):
 					Game.collection.append({"id": "bot_%d" % i})
+
+
+## Day 182: the first option the bot is allowed to take (skill-locked ones may be closed).
+static func _first_open(choices: Array) -> String:
+	for c in choices:
+		if SkillGates.choice_open(c):
+			return c["id"]
+	return choices[0]["id"]
+
+
+## Does the best available action that trains `skill`; false if none can be done here and now.
+static func _practise(skill: String) -> bool:
+	var best: Dictionary = {}
+	for loc in Data.locations:
+		for a in Game.actions_at(loc):
+			if int(a.get("xp", {}).get(skill, 0)) <= int(best.get("xp", {}).get(skill, 0)):
+				continue
+			if Game.action_blocker(a) != "":
+				continue
+			best = a
+	if best.is_empty():
+		return false
+	for i in 3:
+		_perform(best)
+	return true

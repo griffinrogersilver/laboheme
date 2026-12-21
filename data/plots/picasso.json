@@ -153,6 +153,17 @@
       "money": 30,
       "rep": 1
      }
+    },
+    {
+     "id": "terms",
+     "label": "Hold out for better terms, and get them",
+     "requires": {
+      "commerce": 4
+     },
+     "text": "Doucet pays more, still in instalments. (Picasso sold Les Demoiselles d'Avignon to Doucet in 1924 for 25,000 francs, and later thought the price too low.)",
+     "rewards": {
+      "money": 54
+     }
     }
    ]
   },
@@ -160,13 +171,19 @@
    "id": "rosenberg",
    "title": "Next door",
    "intro": "Paul Rosenberg has collectors waiting: Americans with dollars, now that the franc is falling.",
-   "objective": "Sell a work.",
+   "objective": "Sell a work. You'll need Commerce 4.",
    "conditions": [
     {
      "type": "counter",
      "key": "sell_any",
      "delta": 1,
      "label": "Sell something"
+    },
+    {
+     "type": "skill",
+     "skill": "commerce",
+     "level": 4,
+     "label": "Commerce level 4"
     }
    ],
    "rewards": {

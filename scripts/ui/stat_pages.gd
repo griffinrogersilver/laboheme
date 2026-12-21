@@ -6,6 +6,7 @@ extends RefCounted
 const UiKit = preload("res://scripts/ui/ui_kit.gd")
 const Needs = preload("res://scripts/systems/needs_system.gd")
 const Leveling = preload("res://scripts/systems/leveling.gd")
+const SkillGates = preload("res://scripts/systems/skill_gates.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
@@ -60,11 +61,17 @@ static func _mood() -> Array:
 
 static func _skills() -> Array:
 	var keys: Array = Game.SKILL_KEYS.duplicate()
-	keys.sort_custom(func(a, b): return int(Game.skills_xp.get(a, 0)) > int(Game.skills_xp.get(b, 0)))
+	# Day 182: skills your story is waiting on come first, marked with the level it needs.
+	var needs: Dictionary = SkillGates.story_needs()
+	keys.sort_custom(func(a, b):
+		if needs.has(a) != needs.has(b):
+			return needs.has(a)
+		return int(Game.skills_xp.get(a, 0)) > int(Game.skills_xp.get(b, 0)))
 	var out: Array = []
 	for k in keys:
 		var xp := int(Game.skills_xp.get(k, 0))
-		out.append(row("%s %d" % [String(k).capitalize(), Leveling.level_for_xp(xp)], Leveling.progress(xp)))
+		var note := ("story needs %d" % int(needs[k])) if needs.has(k) else ""
+		out.append(row("%s %d" % [String(k).capitalize(), Leveling.level_for_xp(xp)], Leveling.progress(xp), note, BAD if needs.has(k) else UiKit.GOLD))
 	return out
 
 

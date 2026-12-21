@@ -50,13 +50,19 @@
    "id": "lines",
    "title": "Stolen lines",
    "intro": "At night, while Maurice sleeps, you draw: your mother, the boy, yourself in the mirror. You show no one.",
-   "objective": "Draw at home three times.",
+   "objective": "Draw at home three times. You'll need Painting 3.",
    "conditions": [
     {
      "type": "counter",
      "key": "val_draw",
      "delta": 3,
      "label": "Drawings"
+    },
+    {
+     "type": "skill",
+     "skill": "painting",
+     "level": 3,
+     "label": "Painting level 3"
     }
    ],
    "rewards": {
@@ -175,6 +181,19 @@
        "social": -5
       }
      }
+    },
+    {
+     "id": "trade",
+     "label": "Show him your drawings and ask to see his",
+     "requires": {
+      "painting": 3
+     },
+     "text": "You trade drawings, and each of you learns something. (Lautrec admired Valadon's drawings.)",
+     "rewards": {
+      "xp": {
+       "painting": 30
+      }
+     }
     }
    ]
   },
@@ -182,13 +201,19 @@
    "id": "butte",
    "title": "The Butte",
    "intro": "Montmartre is your village: the windmills, the dance garden of the Moulin de la Galette, the maquis.",
-   "objective": "Take the omnibus up to Montmartre.",
+   "objective": "Take the omnibus up to Montmartre. You'll need Charm 4.",
    "conditions": [
     {
      "type": "counter",
      "key": "visit_scene:montmartre",
      "delta": 1,
      "label": "Go up to Montmartre"
+    },
+    {
+     "type": "skill",
+     "skill": "charm",
+     "level": 4,
+     "label": "Charm level 4"
     }
    ],
    "rewards": {

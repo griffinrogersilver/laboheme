@@ -66,13 +66,19 @@
    "id": "pond",
    "title": "The water garden",
    "intro": "Since the cataract operation in 1923 and the new glasses, the colours have come back, more or less.",
-   "objective": "Paint the lily pond in the morning light.",
+   "objective": "Paint the lily pond in the morning light. You'll need Painting 7.",
    "conditions": [
     {
      "type": "counter",
      "key": "action:mo25_pond",
      "delta": 1,
      "label": "Paint the pond"
+    },
+    {
+     "type": "skill",
+     "skill": "painting",
+     "level": 7,
+     "label": "Painting level 7"
     }
    ],
    "rewards": {
@@ -191,6 +197,19 @@
      "text": "It stays against the wall, half-finished, looking at you. (Many of the late panels survive unfinished.)",
      "rewards": {
       "rep": 1
+     }
+    },
+    {
+     "id": "rework",
+     "label": "Paint over it until it's right",
+     "requires": {
+      "painting": 8
+     },
+     "text": "You work on it all winter. (Monet destroyed many canvases, and reworked the panels until his death.)",
+     "rewards": {
+      "xp": {
+       "painting": 40
+      }
      }
     }
    ]

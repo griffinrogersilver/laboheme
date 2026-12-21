@@ -87,13 +87,19 @@
    "id": "fernando",
    "title": "Cirque Fernando",
    "intro": "At the Cirque Fernando on boulevard Rochechouart, a rider stands on a galloping horse while the ringmaster cracks his whip.",
-   "objective": "Sketch the riders at the Cirque Fernando.",
+   "objective": "Sketch the riders at the Cirque Fernando. You'll need Painting 6.",
    "conditions": [
     {
      "type": "counter",
      "key": "action:tl_fernando",
      "delta": 1,
      "label": "Sketch at the circus"
+    },
+    {
+     "type": "skill",
+     "skill": "painting",
+     "level": 6,
+     "label": "Painting level 6"
     }
    ],
    "rewards": {
@@ -150,13 +156,19 @@
    "id": "goupil",
    "title": "Rice powder",
    "intro": "Theo van Gogh runs a branch of the dealers Goupil, and he's looking at your work.",
-   "objective": "Sell a work.",
+   "objective": "Sell a work. You'll need Commerce 2.",
    "conditions": [
     {
      "type": "counter",
      "key": "sell_any",
      "delta": 1,
      "label": "Sell something"
+    },
+    {
+     "type": "skill",
+     "skill": "commerce",
+     "level": 2,
+     "label": "Commerce level 2"
     }
    ],
    "rewards": {
@@ -259,6 +271,17 @@
        "painting": 15
       }
      }
+    },
+    {
+     "id": "centre",
+     "label": "Send the circus picture, and ask for the middle of the wall",
+     "requires": {
+      "painting": 6
+     },
+     "text": "Les XX hang it where nobody can miss it. (Lautrec showed with Les XX in Brussels in 1888, including his Cirque Fernando.)",
+     "rewards": {
+      "rep": 4
+     }
     }
    ]
   },
@@ -266,11 +289,17 @@
    "id": "moulin",
    "title": "Next year",
    "intro": "Everyone says a new dance hall is coming to the boulevard de Clichy, with a red windmill on the roof.",
-   "objective": "Reach reputation 14.",
+   "objective": "Reach reputation 14. You'll need Painting 7.",
    "conditions": [
     {
      "type": "rep",
      "value": 14
+    },
+    {
+     "type": "skill",
+     "skill": "painting",
+     "level": 7,
+     "label": "Painting level 7"
     }
    ],
    "rewards": {

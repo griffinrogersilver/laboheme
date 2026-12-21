@@ -145,6 +145,17 @@ in `scripts/world/name_tag.gd`, and title-screen layout constants at the top of
 
 **…remove a system?** Undo those same lines; nothing else refers to it.
 
+### …gate a story on a skill (day 182)
+
+- A step: add `{"type": "skill", "skill": "prose", "level": 5, "label": "Prose level 5"}` to its
+  conditions and say so in the objective ("You'll need Prose 5."). The journal adds "(you: 4)".
+- A decision: add an option with `"requires": {"charm": 4}`. The story card shows it locked with
+  what's missing ("🔒 … [needs Charm 4 (you: 2)]") until you have it; `Plots.choose` refuses it.
+  Every decision must keep one option anyone can take (the validator checks), and the label must
+  not carry its own `[...]` tag: the game adds it.
+- `scripts/systems/skill_gates.gd` answers the questions (met, missing, story_needs) and changes
+  nothing. The playthrough bot trains a gated skill with the best action that raises it.
+
 ## Testing and safety nets
 
 **Every story can be finished.** `tests/validate_data.py` follows each step's conditions and

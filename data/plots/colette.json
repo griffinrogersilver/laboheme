@@ -66,13 +66,19 @@
    "id": "music_hall",
    "title": "The music hall",
    "intro": "An old friend from your mime years drags you to a show. Twenty years ago you were on those boards yourself, half-dressed and scandalous.",
-   "objective": "Spend an evening at the cabaret.",
+   "objective": "Spend an evening at the cabaret. You'll need Music 2.",
    "conditions": [
     {
      "type": "counter",
      "key": "visit:cabaret",
      "delta": 1,
      "label": "A night out"
+    },
+    {
+     "type": "skill",
+     "skill": "music",
+     "level": 2,
+     "label": "Music level 2"
     }
    ],
    "rewards": {
@@ -86,13 +92,19 @@
    "id": "lea",
    "title": "Léa",
    "intro": "The stage version of Chéri needs a Léa, and who knows her better than you?",
-   "objective": "Play Léa on stage.",
+   "objective": "Play Léa on stage. You'll need Prose 5.",
    "conditions": [
     {
      "type": "counter",
      "key": "action:co_lea",
      "delta": 1,
      "label": "Play Léa"
+    },
+    {
+     "type": "skill",
+     "skill": "prose",
+     "level": 5,
+     "label": "Prose level 5"
     }
    ],
    "rewards": {
@@ -164,6 +176,19 @@
      "rewards": {
       "needs": {
        "social": 10
+      }
+     }
+    },
+    {
+     "id": "story",
+     "label": "Write him into a story before you let him into your life",
+     "requires": {
+      "prose": 5
+     },
+     "text": "He reads it, and understands, and waits. (Colette met Maurice Goudeket in 1925; they married in 1935.)",
+     "rewards": {
+      "xp": {
+       "prose": 30
       }
      }
     }
