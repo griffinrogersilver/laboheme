@@ -172,7 +172,32 @@
   }
  ],
  "exits": {},
- "residents": [],
+ "residents": [
+  {
+   "npc": "salis",
+   "at": "wings",
+   "eras": [
+    "1887"
+   ],
+   "home": "wings"
+  },
+  {
+   "npc": "de_mare",
+   "at": "wings",
+   "eras": [
+    "1925"
+   ],
+   "home": "wings"
+  },
+  {
+   "npc": "colin",
+   "at": "dressing_room",
+   "eras": [
+    "1925"
+   ],
+   "home": "dressing_room"
+  }
+ ],
  "reach": {
   "label": "Go backstage",
   "from": "cabaret",

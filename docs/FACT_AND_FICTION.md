@@ -310,6 +310,13 @@ Lautrec's pastel of Van Gogh (1887) at Cormon's, the proofs of *La Fin de Chéri
 Victor Llona, who translated *Gatsby* into French in 1926, and the *Relâche* poster: on the
 first night, 27 November 1924, the ballet really was cancelled because its lead dancer was ill.
 Valadon's drawings pinned up at the academy are invented.
+The places have their people, in the eras they were there: Rodolphe Salis of the Chat Noir
+(1887); Rolf de Maré of the Ballets suédois, whose last ballet was *Relâche*, and the poster
+artist Paul Colin (1925); the publishers Alphonse Lemerre (1870s), Léon Vanier (1887), William
+Bird of Three Mountains Press (1925), Gaston Gallimard and his reader Raymond Queneau, whose
+*Exercices de style* came out in 1947; Fernand Cormon and his student Émile Bernard (1887);
+Antoine Bourdelle, who taught at the Grande Chaumière until 1929; and at Drouot the auctioneer
+Charles Pillet and the dealer Paul Durand-Ruel, who ran the 1875 sale. Their lines are invented.
 
 ## 4. Choices that let you depart from history
 
@@ -453,8 +460,10 @@ unless the game says so.
 | Alexander Calder | Sculptor, from New York | 1929 |
 | Alice B. Toklas | Gertrude Stein's partner | 1925 |
 | Aline Charigot | Renoir's companion and model, mother of his son Pierre | 1887 |
+| Alphonse Lemerre | Publisher of the Parnassian poets, passage Choiseul | 1872, 1874 |
 | André Breton | Leader of the Surrealists | 1929 |
 | André Utter | Painter, Valadon's husband, who sells the family's pictures | 1925 |
+| Antoine Bourdelle | Sculptor, teacher at the Grande Chaumière | 1925, 1929 |
 | Arthur Rimbaud | Poet from Charleville, 17 | 1872 |
 | Berthe Morisot | Painter | 1874 |
 | Blanche Hoschedé-Monet | Painter; Monet's stepdaughter | 1925, 1929 |
@@ -462,6 +471,7 @@ unless the game says so.
 | Camille Doncieux | Monet's wife and favourite model | 1874 |
 | Camille Goemans | Art dealer | 1929 |
 | Camille Pissarro | Painter, from Pontoise | 1872, 1874 |
+| Charles Pillet | Auctioneer at the Hôtel Drouot | 1872, 1874, 1887 |
 | Charles-François Daubigny | Landscape painter | 1872, 1874 |
 | Claude Monet | Painter of light | 1874 |
 | Claude Monet | Painter, eighty-five | 1925 |
@@ -469,8 +479,10 @@ unless the game says so.
 | Dr Paul Gachet | Doctor and amateur etcher | 1872, 1874 |
 | Ernest Hemingway | Young American writer | 1925 |
 | F. Scott Fitzgerald | Novelist | 1925 |
+| Fernand Cormon | Painter and teacher, master of the Atelier Cormon | 1887 |
 | Françoise Gilot | A young painter, living with Picasso at the rue des Grands-Augustins | 1947 |
 | Gala | Wife of the poet Paul Éluard | 1929 |
+| Gaston Gallimard | Publisher, Éditions Gallimard | 1947 |
 | George Whitman | Owner of Shakespeare and Company | 1971 |
 | Georges Clemenceau | Former prime minister, Monet's friend | 1925 |
 | Georges Simenon | Young Belgian writer of popular novels | 1925 |
@@ -495,11 +507,16 @@ unless the game says so.
 | Nina de Villard | Pianist and salon hostess | 1872 |
 | Olga Khokhlova | Picasso's wife, once a Ballets Russes dancer | 1925 |
 | Pablo Picasso | Painter | 1925 |
+| Paul Colin | Young poster artist, designer of the Revue nègre poster | 1925 |
 | Paul Cézanne | Painter from Aix | 1872, 1874 |
+| Paul Durand-Ruel | Picture dealer, champion of the Impressionists | 1872, 1874, 1887 |
 | Paul Verlaine | Poet, 27 | 1872 |
 | Paul Éluard | Surrealist poet | 1929 |
 | Pierre-Auguste Renoir | Painter, Monet's friend | 1874 |
 | Père Tanguy | Colour merchant, friend to painters | 1887 |
+| Raymond Queneau | Novelist and reader at Gallimard | 1947 |
+| Rodolphe Salis | Founder and owner of the Chat Noir cabaret | 1887 |
+| Rolf de Maré | Swedish collector, director of the Ballets suédois | 1925 |
 | Salvador Dalí | Young Catalan painter | 1929 |
 | Simone de Beauvoir | Novelist and philosopher | 1947, 1971 |
 | Suzanne Valadon | Model and painter | 1887 |
@@ -508,6 +525,7 @@ unless the game says so.
 | Théodore de Banville | Established Parnassian poet | 1872 |
 | Tsuguharu Foujita | Painter, from Tokyo | 1925, 1929 |
 | Vincent van Gogh | Dutch painter | 1887 |
+| William Bird | American journalist and hand-press printer, Three Mountains Press | 1925 |
 | Zelda Fitzgerald | Writer, dancer, Scott's wife | 1925 |
 | Émile Bernard | Young painter | 1887 |
 | Émile Zola | Novelist | 1872 |
