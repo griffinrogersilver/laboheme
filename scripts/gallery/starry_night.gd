@@ -5,8 +5,8 @@ extends "res://scripts/gallery/art_level.gd"
 
 const BRUSH_SPEED := 170.0
 const REACH := 12.0
-const SWIRL := [Color("#dfe8f0"), Color("#9ec3e6"), Color("#5f8fcf"), Color("#f2f0d6")]
-const STAR := [Color("#f6e27a"), Color("#fff6c8"), Color("#e9c54a")]
+var SWIRL: Array = [Color("#dfe8f0"), Color("#9ec3e6"), Color("#5f8fcf"), Color("#f2f0d6")]
+var STAR: Array = [Color("#f6e27a"), Color("#fff6c8"), Color("#e9c54a")]
 
 var brush := Vector2(320, 200)
 var guides: Array = []      # each: {pos: Vector2, tan: Vector2, gold: bool, done: bool}
@@ -81,9 +81,9 @@ func _paint_at(p: Vector2) -> void:
 		_painted += 1
 		var pal: Array = STAR if g["gold"] else SWIRL
 		var col: Color = pal[rng.randi() % pal.size()]
-		var tan: Vector2 = g["tan"]
+		var tg: Vector2 = g["tan"]
 		var gp: Vector2 = g["pos"]
-		strokes.append([gp - tan * 4.0, gp + tan * 4.0, col])
+		strokes.append([gp - tg * 4.0, gp + tg * 4.0, col])
 
 
 ## The nearest unpainted guide point (for the tests' autopilot and the hint ring).

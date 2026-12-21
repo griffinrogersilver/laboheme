@@ -3430,7 +3430,7 @@ func test_gallery() -> void:
 	var ticks := 0
 	while lv.state == "play" and ticks < 6000:
 		var target: Vector2 = lv.nearest_unpainted(lv.brush)
-		var dir := Vector2.ZERO if target.x < 0 else (target - lv.brush)
+		var dir: Vector2 = Vector2.ZERO if target.x < 0 else target - (lv.brush as Vector2)
 		lv.step(1.0 / 30.0, dir.normalized() if dir.length() > 2.0 else Vector2.ZERO, true)
 		ticks += 1
 	check(lv.state == "end", "The Starry Night ends")
