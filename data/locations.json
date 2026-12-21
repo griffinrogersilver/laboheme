@@ -64,6 +64,84 @@
     "special": "upgrade_home",
     "minutes": 60,
     "hint": "Raises weekly rent but improves sleep. If homeless, rents a garret again."
+   },
+   {
+    "id": "practise_charm",
+    "label": "Practise your conversation in the mirror",
+    "minutes": 60,
+    "needs": {
+     "energy": -5,
+     "inspiration": -2
+    },
+    "xp": {
+     "charm": 10
+    },
+    "note": "Day 182: practice at home, Sims-style: slow but always there."
+   },
+   {
+    "id": "practise_painting",
+    "label": "Draw from life at the window",
+    "minutes": 60,
+    "needs": {
+     "energy": -5,
+     "inspiration": -2
+    },
+    "xp": {
+     "painting": 10
+    },
+    "note": "Day 182: practice at home, Sims-style: slow but always there."
+   },
+   {
+    "id": "practise_poetry",
+    "label": "Read poems aloud and learn them by heart",
+    "minutes": 60,
+    "needs": {
+     "energy": -5,
+     "inspiration": -2
+    },
+    "xp": {
+     "poetry": 10
+    },
+    "note": "Day 182: practice at home, Sims-style: slow but always there."
+   },
+   {
+    "id": "practise_music",
+    "label": "Practise scales and sing",
+    "minutes": 60,
+    "needs": {
+     "energy": -5,
+     "inspiration": -2
+    },
+    "xp": {
+     "music": 10
+    },
+    "note": "Day 182: practice at home, Sims-style: slow but always there."
+   },
+   {
+    "id": "practise_prose",
+    "label": "Copy out good sentences and write your own",
+    "minutes": 60,
+    "needs": {
+     "energy": -5,
+     "inspiration": -2
+    },
+    "xp": {
+     "prose": 10
+    },
+    "note": "Day 182: practice at home, Sims-style: slow but always there."
+   },
+   {
+    "id": "practise_commerce",
+    "label": "Study the prices in the papers",
+    "minutes": 60,
+    "needs": {
+     "energy": -5,
+     "inspiration": -2
+    },
+    "xp": {
+     "commerce": 10
+    },
+    "note": "Day 182: practice at home, Sims-style: slow but always there."
    }
   ]
  },
@@ -3075,6 +3153,332 @@
   "id": "chicago_stop",
   "name": "The Municipal Airport",
   "description": "Chicago's airport on the South Side (renamed Midway in 1949), and the long flight back to Paris.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
+ },
+ {
+  "id": "satie_room",
+  "name": "22 rue Cauchy",
+  "description": "The house of the four chimneys. Your room is on the second floor, and nobody else has been inside it since 1898.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "ar_compose",
+    "label": "Compose by candlelight in your room",
+    "minutes": 150,
+    "needs": {
+     "inspiration": -8,
+     "energy": -6
+    },
+    "xp": {
+     "music": 14
+    }
+   },
+   {
+    "id": "ar_sleep",
+    "label": "Sleep in your room",
+    "minutes": 420,
+    "needs": {
+     "energy": 45
+    }
+   }
+  ]
+ },
+ {
+  "id": "arcueil_cafe",
+  "name": "The café on the square",
+  "description": "A suburban café, where the waiter knows to bring your order before you ask for it.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "ar_cafe",
+    "label": "Eat at the café, alone and exactly on time",
+    "minutes": 60,
+    "cost": 2,
+    "needs": {
+     "hunger": 40,
+     "social": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "aqueduct",
+  "name": "The aqueduct",
+  "description": "Two aqueducts, one on top of the other, crossing the valley of the Bièvre: the Medici's, and the new one built over it.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "ar_walk",
+    "label": "Walk the road under the aqueduct, writing in your notebook",
+    "minutes": 120,
+    "needs": {
+     "inspiration": 14,
+     "energy": -10
+    },
+    "xp": {
+     "music": 6
+    }
+   }
+  ],
+  "outdoor": true
+ },
+ {
+  "id": "arcueil_stop",
+  "name": "The road into Paris",
+  "description": "The long road north to the Porte d'Orléans.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
+ },
+ {
+  "id": "chateau_st_bernard",
+  "name": "The château",
+  "description": "A small château with a round tower, bought with Maurice's pictures. Too big to heat, perfect in summer.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "sb_paint",
+    "label": "Paint in the big room upstairs",
+    "minutes": 180,
+    "needs": {
+     "energy": -10,
+     "inspiration": -6
+    },
+    "produce": {
+     "type": "painting",
+     "skill": "painting",
+     "base_value": 60
+    },
+    "xp": {
+     "painting": 14
+    }
+   },
+   {
+    "id": "sb_rest",
+    "label": "Rest in the garden",
+    "minutes": 120,
+    "needs": {
+     "energy": 20,
+     "inspiration": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "st_bernard_inn",
+  "name": "The village inn",
+  "description": "The inn on the river road, where everyone knows whose son Maurice is.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "sb_inn",
+    "label": "Eat at the inn",
+    "minutes": 60,
+    "cost": 2,
+    "needs": {
+     "hunger": 40,
+     "social": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "saone_bank",
+  "name": "The banks of the Saône",
+  "description": "Poplars, cows, washing hung out to dry, and the flat light of the river.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "sb_landscape",
+    "label": "Paint the river and the trees",
+    "minutes": 180,
+    "needs": {
+     "energy": -10,
+     "inspiration": -4
+    },
+    "produce": {
+     "type": "painting",
+     "skill": "painting",
+     "base_value": 55
+    },
+    "xp": {
+     "painting": 12
+    },
+    "weather": "dry"
+   }
+  ],
+  "outdoor": true
+ },
+ {
+  "id": "st_bernard_stop",
+  "name": "Anse station",
+  "description": "The little station across the river, and the train to Paris.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
+ },
+ {
+  "id": "malrome_salon",
+  "name": "The salon at Malromé",
+  "description": "Your mother's salon: books, embroidery, a piano nobody plays, and the light through tall windows.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "ml_portrait",
+    "label": "Paint your mother reading in the salon",
+    "minutes": 180,
+    "needs": {
+     "energy": -8,
+     "inspiration": -6
+    },
+    "produce": {
+     "type": "painting",
+     "skill": "painting",
+     "base_value": 55
+    },
+    "xp": {
+     "painting": 14
+    }
+   },
+   {
+    "id": "ml_rest",
+    "label": "Rest and be looked after",
+    "minutes": 240,
+    "needs": {
+     "energy": 30,
+     "hunger": 30
+    }
+   }
+  ]
+ },
+ {
+  "id": "malrome_vines",
+  "name": "The vineyards",
+  "description": "Rows of vines down to the road, and the pickers in September.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "ml_sketch",
+    "label": "Sketch the pickers in the vines",
+    "minutes": 120,
+    "needs": {
+     "inspiration": 10,
+     "energy": -6
+    },
+    "xp": {
+     "painting": 8
+    }
+   }
+  ],
+  "outdoor": true
+ },
+ {
+  "id": "malrome_park",
+  "name": "The park",
+  "description": "Old trees, a pond, the dogs and the horses you drew before you ever drew a dancer.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "ml_horses",
+    "label": "Draw the horses in the park",
+    "minutes": 120,
+    "needs": {
+     "inspiration": 8,
+     "energy": -4
+    },
+    "xp": {
+     "painting": 8
+    }
+   }
+  ],
+  "outdoor": true
+ },
+ {
+  "id": "malrome_stop",
+  "name": "Langon station",
+  "description": "The station down in the valley, and the night train to Paris.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
+ },
+ {
+  "id": "hotel_pernollet",
+  "name": "The Hôtel Pernollet",
+  "description": "A country hotel famous for its cooking. Alice spends half the day in the kitchen with the chef.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "bl_write",
+    "label": "Write in your room in the morning",
+    "minutes": 150,
+    "needs": {
+     "inspiration": -8
+    },
+    "xp": {
+     "prose": 14
+    }
+   },
+   {
+    "id": "bl_dinner",
+    "label": "Dine at the Pernollet",
+    "minutes": 90,
+    "cost": 6,
+    "needs": {
+     "hunger": 50,
+     "social": 10
+    }
+   }
+  ]
+ },
+ {
+  "id": "belley_market",
+  "name": "The market",
+  "description": "Cheeses, poultry from the Bresse, peaches, and a great deal of Alice's opinion about all of them.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "bl_market",
+    "label": "Walk round the market with Alice",
+    "minutes": 60,
+    "needs": {
+     "social": 10,
+     "inspiration": 6
+    }
+   }
+  ]
+ },
+ {
+  "id": "bugey_hills",
+  "name": "The hills",
+  "description": "Meadows, cows, and a folding stool. You write sitting in a field and stop to look at the cows.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "bl_hills",
+    "label": "Write sitting in a field",
+    "minutes": 150,
+    "needs": {
+     "inspiration": 10,
+     "energy": -6
+    },
+    "xp": {
+     "prose": 10
+    },
+    "weather": "dry"
+   }
+  ],
+  "outdoor": true
+ },
+ {
+  "id": "belley_stop",
+  "name": "The Paris road",
+  "description": "Where you park the Ford before the long drive back.",
   "buys": {},
   "actions": [],
   "outdoor": true,

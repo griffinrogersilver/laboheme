@@ -126,13 +126,19 @@
    "id": "grand_duc",
    "title": "Le Grand Duc",
    "intro": "After the show the Americans in Paris go up to Montmartre, to a tiny bar on rue Pigalle where a red-haired singer called Bricktop keeps the room.",
-   "objective": "Go and hear Bricktop sing.",
+   "objective": "Go and hear Bricktop sing. You'll need Music 6.",
    "conditions": [
     {
      "type": "counter",
      "key": "action:jb_bricktop",
      "delta": 1,
      "label": "Hear Bricktop"
+    },
+    {
+     "type": "skill",
+     "skill": "music",
+     "level": 6,
+     "label": "Music level 6"
     }
    ],
    "rewards": {
@@ -164,12 +170,18 @@
    "id": "talk",
    "title": "The talk of Paris",
    "intro": "Painters want to draw you, writers want to meet you, couturiers want to dress you.",
-   "objective": "Reach a reputation of 30.",
+   "objective": "Reach a reputation of 30. You'll need Charm 6.",
    "conditions": [
     {
      "type": "rep",
      "value": 30,
      "label": "Reputation 30"
+    },
+    {
+     "type": "skill",
+     "skill": "charm",
+     "level": 6,
+     "label": "Charm level 6"
     }
    ],
    "rewards": {
@@ -256,6 +268,17 @@
        "music": 20
       }
      }
+    },
+    {
+     "id": "terms",
+     "label": "Sign with the Folies, on your own terms",
+     "requires": {
+      "commerce": 3
+     },
+     "text": "You negotiate your own contract: more money, and the last word on your costumes. (Baker signed with the Folies Bergère in 1926.)",
+     "rewards": {
+      "money": 108
+     }
     }
    ]
   },
@@ -263,12 +286,18 @@
    "id": "club",
    "title": "Chez Joséphine",
    "intro": "Your manager, Pepito Abatino, says you should have your own club.",
-   "objective": "Save 300 ₣ to open it.",
+   "objective": "Save 300 ₣ to open it. You'll need Commerce 2.",
    "conditions": [
     {
      "type": "money",
      "amount": 300,
      "label": "300 ₣"
+    },
+    {
+     "type": "skill",
+     "skill": "commerce",
+     "level": 2,
+     "label": "Commerce level 2"
     }
    ],
    "rewards": {

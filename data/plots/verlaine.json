@@ -29,13 +29,19 @@
    "id": "letters",
    "title": "Letters from Charleville",
    "intro": "The extraordinary boy whose poems you invited to Paris is here.",
-   "objective": "Meet Arthur Rimbaud at the café.",
+   "objective": "Meet Arthur Rimbaud at the café. You'll need Prose 3.",
    "conditions": [
     {
      "type": "counter",
      "key": "talk:rimbaud",
      "delta": 1,
      "label": "Talk to Rimbaud"
+    },
+    {
+     "type": "skill",
+     "skill": "prose",
+     "level": 3,
+     "label": "Prose level 3"
     }
    ],
    "dialogue": {

@@ -46,7 +46,7 @@
    "id": "post",
    "title": "The Post pays",
    "intro": "Short stories for the Saturday Evening Post pay thousands of dollars apiece. You write them fast and resent it.",
-   "objective": "Write two magazine stories and sell one at the bookshop.",
+   "objective": "Write two magazine stories and sell one at the bookshop. You'll need Prose 7.",
    "conditions": [
     {
      "type": "counter",
@@ -59,6 +59,12 @@
      "key": "sell:story",
      "delta": 1,
      "label": "Sell a story"
+    },
+    {
+     "type": "skill",
+     "skill": "prose",
+     "level": 7,
+     "label": "Prose level 7"
     }
    ],
    "rewards": {
@@ -70,7 +76,7 @@
    "id": "zelda",
    "title": "Zelda",
    "intro": "Zelda wants to dance, and so do you — every night.",
-   "objective": "Watch the show at the cabaret twice and talk to Zelda twice.",
+   "objective": "Watch the show at the cabaret twice and talk to Zelda twice. You'll need Charm 6.",
    "conditions": [
     {
      "type": "counter",
@@ -83,6 +89,12 @@
      "key": "talk:zelda",
      "delta": 2,
      "label": "Talk to Zelda"
+    },
+    {
+     "type": "skill",
+     "skill": "charm",
+     "level": 6,
+     "label": "Charm level 6"
     }
    ],
    "rewards": {
@@ -251,6 +263,19 @@
      "rewards": {
       "needs": {
        "inspiration": -4
+      }
+     }
+    },
+    {
+     "id": "lesson",
+     "label": "Go with her to the first lesson and win Egorova over",
+     "requires": {
+      "charm": 6
+     },
+     "text": "Egorova takes her seriously, and is kind to you both. (Zelda trained with Egorova from 1927; it ended in her breakdown in 1930.)",
+     "rewards": {
+      "needs": {
+       "social": 10
       }
      }
     }

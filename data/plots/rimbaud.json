@@ -71,7 +71,7 @@
    "id": "zutistes",
    "title": "The Zutistes",
    "intro": "In a room at the Hôtel des Étrangers, a group of rebel poets — the Cercle Zutique — keep an album of parodies and insults aimed at famous poets. You are its youngest and fiercest contributor.",
-   "objective": "Write three poems and recite twice at the café.",
+   "objective": "Write three poems and recite twice at the café. You'll need Charm 2.",
    "conditions": [
     {
      "type": "counter",
@@ -84,6 +84,12 @@
      "key": "action:recite",
      "delta": 2,
      "label": "Recite at the café"
+    },
+    {
+     "type": "skill",
+     "skill": "charm",
+     "level": 2,
+     "label": "Charm level 2"
     }
    ],
    "rewards": {
@@ -218,6 +224,22 @@
      "rewards": {
       "xp": {
        "poetry": 15
+      }
+     }
+    },
+    {
+     "id": "both",
+     "label": "Send him furious letters with the new poems inside",
+     "requires": {
+      "poetry": 6
+     },
+     "text": "He gets both: the rage and the songs, folded together. (Rimbaud's short, songlike poems of 1872 date from this spring.)",
+     "rewards": {
+      "xp": {
+       "poetry": 40
+      },
+      "needs": {
+       "inspiration": 15
       }
      }
     }

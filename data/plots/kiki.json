@@ -133,13 +133,19 @@
    "id": "paint",
    "title": "Your own pictures",
    "intro": "Two years ago your paintings sold out at the Galerie au Sacre du Printemps. You haven't stopped painting since.",
-   "objective": "Paint two pictures.",
+   "objective": "Paint two pictures. You'll need Painting 3.",
    "conditions": [
     {
      "type": "counter",
      "key": "create_any",
      "delta": 2,
      "label": "Works made"
+    },
+    {
+     "type": "skill",
+     "skill": "painting",
+     "level": 3,
+     "label": "Painting level 3"
     }
    ],
    "rewards": {
@@ -189,6 +195,17 @@
      "rewards": {
       "money": 15
      }
+    },
+    {
+     "id": "split",
+     "label": "Let Henri publish, but keep the accounts yourself",
+     "requires": {
+      "commerce": 2
+     },
+     "text": "The book sells and the money is yours. (Kiki's Souvenirs came out in 1929 with Broca; the money did not last.)",
+     "rewards": {
+      "money": 20
+     }
     }
    ]
   },
@@ -196,13 +213,19 @@
    "id": "memoirs",
    "title": "Souvenirs",
    "intro": "A publisher wants your memories: Châtillon, the hungry years, the studios, the Jockey.",
-   "objective": "Write your memoirs at home.",
+   "objective": "Write your memoirs at home. You'll need Prose 2.",
    "conditions": [
     {
      "type": "counter",
      "key": "action:kk_memoirs",
      "delta": 1,
      "label": "Write your memoirs"
+    },
+    {
+     "type": "skill",
+     "skill": "prose",
+     "level": 2,
+     "label": "Prose level 2"
     }
    ],
    "rewards": {
@@ -234,11 +257,17 @@
    "id": "crowned",
    "title": "The crowning",
    "intro": "There's to be a charity gala at the Bobino music hall, on rue de la Gaîté, and Montparnasse is going to elect a queen.",
-   "objective": "Reach reputation 26.",
+   "objective": "Reach reputation 26. You'll need Music 5.",
    "conditions": [
     {
      "type": "rep",
      "value": 26
+    },
+    {
+     "type": "skill",
+     "skill": "music",
+     "level": 5,
+     "label": "Music level 5"
     }
    ],
    "rewards": {

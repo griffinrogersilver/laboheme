@@ -59,7 +59,7 @@
    "id": "colour",
    "title": "Colour!",
    "intro": "The browns of Holland fall away. You paint flowers, windmills and yourself, again and again, in pure bright colour.",
-   "objective": "Paint three canvases, one of quality 45 or more.",
+   "objective": "Paint three canvases, one of quality 45 or more. You'll need Painting 4.",
    "conditions": [
     {
      "type": "counter",
@@ -71,6 +71,12 @@
      "type": "best",
      "work": "painting",
      "min": 45
+    },
+    {
+     "type": "skill",
+     "skill": "painting",
+     "level": 4,
+     "label": "Painting level 4"
     }
    ],
    "rewards": {
@@ -83,7 +89,7 @@
    "id": "tanguy",
    "title": "Père Tanguy",
    "intro": "A kindly colour merchant who sells paint on credit and takes canvases as payment. His shop is full of unsold Cézannes.",
-   "objective": "Befriend Père Tanguy (25) at the market and trade him a canvas.",
+   "objective": "Befriend Père Tanguy (25) at the market and trade him a canvas. You'll need Commerce 2.",
    "actions": [
     {
      "id": "vg_trade",
@@ -117,6 +123,12 @@
      "key": "action:vg_trade",
      "delta": 1,
      "label": "Trade a canvas"
+    },
+    {
+     "type": "skill",
+     "skill": "commerce",
+     "level": 2,
+     "label": "Commerce level 2"
     }
    ],
    "rewards": {
@@ -237,6 +249,19 @@
        "inspiration": 4
       }
      }
+    },
+    {
+     "id": "talk",
+     "label": "Talk her into keeping a few on the wall",
+     "requires": {
+      "charm": 3
+     },
+     "text": "She keeps two of your flower pieces up, for old times' sake. (In fact the canvases left at the Tambourin were sold off cheaply.)",
+     "rewards": {
+      "needs": {
+       "social": 12
+      }
+     }
     }
    ]
   },
@@ -279,7 +304,7 @@
    "id": "petit",
    "title": "Painters of the Petit Boulevard",
    "intro": "You organise a show with Bernard, Anquetin and Toulouse-Lautrec in a big working-class restaurant, calling yourselves painters of the “Petit Boulevard”, as opposed to the established Impressionists of the grand boulevards.",
-   "objective": "Reach reputation 15 and talk to Émile Bernard at the studio.",
+   "objective": "Reach reputation 15 and talk to Émile Bernard at the studio. You'll need Painting 5.",
    "conditions": [
     {
      "type": "rep",
@@ -290,6 +315,12 @@
      "key": "talk:bernard",
      "delta": 1,
      "label": "Talk to Bernard"
+    },
+    {
+     "type": "skill",
+     "skill": "painting",
+     "level": 5,
+     "label": "Painting level 5"
     }
    ],
    "rewards": {

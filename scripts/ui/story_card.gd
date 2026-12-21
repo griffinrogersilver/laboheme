@@ -1,6 +1,7 @@
 extends "res://scripts/ui/modal.gd"
 ## Queued narrative cards: plot beats, promotions, random events, and story choices.
 ## A choice card has one button per option and no Continue: the story waits for a decision.
+const SkillGates = preload("res://scripts/systems/skill_gates.gd")
 
 const Plots = preload("res://scripts/systems/plots.gd")
 const History = preload("res://scripts/systems/history.gd")
@@ -82,7 +83,15 @@ func _show_next() -> void:
 			var pid: String = item[1]
 			var sid: String = item[2]
 			var cid: String = c["id"]
-			_choices.add_child(UiKit.button("➤ " + c.get("label", cid), func(): _choose(pid, sid, cid)))
+			var req: Dictionary = SkillGates.choice_req(c)
+			if req.is_empty():
+				_choices.add_child(UiKit.button("➤ " + c.get("label", cid), func(): _choose(pid, sid, cid)))
+			elif SkillGates.met(req):
+				_choices.add_child(UiKit.button("➤ %s  [%s]" % [c.get("label", cid), SkillGates.text(req)], func(): _choose(pid, sid, cid)))
+			else:   # day 182: shown but locked, so you can see what a better skill would open
+				var b: Button = UiKit.button("🔒 %s  [needs %s]" % [c.get("label", cid), SkillGates.missing(req)], func(): pass)
+				b.disabled = true
+				_choices.add_child(b)
 		_continue.visible = false
 		_choosing = true
 	else:

@@ -341,6 +341,16 @@ Nelson Algren's cold-water flat on Wabansia Avenue, the El and the Polish bars; 
 fly back to see him in September 1947. The layouts are invented, and so is anything said in
 these places.
 
+And (day 181): **Arcueil**, for Satie in 1925: he lived alone at 22 rue Cauchy from 1898 and
+walked into Paris and back every day; nobody entered his room until after his death. The
+double aqueduct over the Bièvre (the 17th-century Medici aqueduct, with the Vanne aqueduct
+built over it in the 1870s) is real; the café is invented. **Saint-Bernard**, for Valadon in
+1925: the château on the Saône that André Utter bought in 1923, where the family spent summers.
+**Malromé**, for Lautrec in 1887: his mother's château in the Gironde, bought in 1883, where he
+spent his summers and painted her in the salon (*La Comtesse de Toulouse-Lautrec dans le salon
+du château de Malromé*, 1886–87). **Belley**, for Stein in 1925: she and Toklas summered at the
+Hôtel Pernollet from 1924 and rented the house at Bilignin from 1929. Layouts invented.
+
 ## 4. Choices that let you depart from history
 
 When a story offers a choice, the game tells you what the real person did. Whatever you
@@ -499,6 +509,7 @@ unless the game says so.
 | Claude Monet | Painter of light | 1874 |
 | Claude Monet | Painter, eighty-five | 1925 |
 | Colette | Writer | 1925 |
+| Countess Adèle de Toulouse-Lautrec | Lautrec's mother | 1887 |
 | Dr Paul Gachet | Doctor and amateur etcher | 1872, 1874 |
 | Ernest Hemingway | Young American writer | 1925 |
 | F. Scott Fitzgerald | Novelist | 1925 |

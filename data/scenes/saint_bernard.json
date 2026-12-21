@@ -1,0 +1,156 @@
+{
+ "id": "saint_bernard",
+ "name": "Saint-Bernard",
+ "note": "Day 181, a life place: the château at Saint-Bernard on the Saône, which André Utter bought in 1923, where the family spent summers.",
+ "map": [
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggrrrrrrrrrrrrrrgggggggggggggggggggggggggggggg",
+  "ggggrrrrrrrrrrrrrrggggggggggggrrrrrrrrgggggggggg",
+  "gggg##############ggggtgggggggrrrrrrrrggggtggggg",
+  "gggg##############gggggggggggg########gggggggggg",
+  "gggg##############gggggggggggg########gggggggggg",
+  "gggggggggggHgggggggggggggggggg########gggggggggg",
+  "ggggggggggggggggggggggggtgggggggggVggggggggggggg",
+  "ggggggggggggggggggggggggggggggggggggggggggggtggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggggggggggggggtggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggZggggggggggggggggggggggggggggggggggggggggggggg",
+  "................................................",
+  "................................................",
+  "ggggggggggggggggggggggggggBggggggggggggggggggggg",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+ ],
+ "legend": {
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  ".": {
+   "tile": "path"
+  },
+  "q": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "w": {
+   "tile": "water",
+   "vary": "water3",
+   "solid": true
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "s": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "t": {
+   "tile": "tree",
+   "solid": true
+  },
+  "v": {
+   "tile": "poppies"
+  }
+ },
+ "slots": {
+  "H": "chateau_st_bernard",
+  "V": "st_bernard_inn",
+  "B": "saone_bank",
+  "Z": "st_bernard_stop"
+ },
+ "slot_tiles": {
+  "H": {
+   "tile": "path"
+  },
+  "V": {
+   "tile": "path"
+  },
+  "B": {
+   "tile": "path"
+  },
+  "Z": {
+   "tile": "path"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [
+  {
+   "x": 4,
+   "y": 2,
+   "w": 14,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 141,
+   "wall": "#e8dcc4"
+  },
+  {
+   "x": 30,
+   "y": 3,
+   "w": 8,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 142,
+   "wall": "#e0d0b0"
+  }
+ ],
+ "garlands": [],
+ "exits": {},
+ "props": [
+  {
+   "kind": "cart",
+   "x": 40,
+   "y": 14,
+   "solid": true,
+   "note": "A hay cart on the river road. The Saône is wide and slow here, and floods in winter."
+  }
+ ],
+ "residents": [
+  {
+   "npc": "utter",
+   "at": "chateau_st_bernard",
+   "eras": [
+    "1925"
+   ],
+   "home": "chateau_st_bernard"
+  },
+  {
+   "npc": "utrillo",
+   "at": "st_bernard_inn",
+   "eras": [
+    "1925"
+   ],
+   "home": "chateau_st_bernard"
+  }
+ ],
+ "reach": {
+  "label": "Take the train to Saint-Bernard",
+  "from": "station",
+  "return_at": "st_bernard_stop",
+  "back_label": "Take the train back to Paris",
+  "eras": [
+   "1925"
+  ],
+  "fare": 0,
+  "minutes": 360,
+  "lives": [
+   "valadon"
+  ],
+  "hint": "A château with a tower, the Saône, and the summer away from Montmartre."
+ }
+}

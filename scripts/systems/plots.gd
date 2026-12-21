@@ -10,6 +10,7 @@ extends RefCounted
 ##   days {value}           days elapsed since the step began
 ##   home {level}           collection {count}     any {of: [conditions]}   all {of: [conditions]}
 ##   need_below {need, value}  (day 39, used by the guide)
+const SkillGates = preload("res://scripts/systems/skill_gates.gd")
 
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 
@@ -166,6 +167,8 @@ static func cond_progress(pid: String, c: Dictionary) -> String:
 			extra = " (%d/%d)" % [Game.relationship(c["npc"]), int(c["value"])]
 		"days":
 			extra = " (%d/%d)" % [mini(Game.day - int(st.get("base_day", Game.day)), int(c["value"])), int(c["value"])]
+		"skill":
+			extra = " (you: %d)" % Game.skill_level(c["skill"])
 	return "%s %s%s" % [mark, label, extra]
 
 
@@ -275,6 +278,8 @@ static func choose(pid: String, step_id: String, choice_id: String) -> String:
 		return ""
 	for c in step.get("choices", []):
 		if c["id"] == choice_id:
+			if not SkillGates.choice_open(c):
+				return ""   # day 182: a skill-locked option can't be taken yet
 			apply_rewards(c.get("rewards", {}))
 			Game.set_flag("%s:%s" % [pid, choice_id])
 			Game.set_flag(choice_flag(pid, step_id))

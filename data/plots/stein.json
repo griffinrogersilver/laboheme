@@ -49,7 +49,7 @@
    "id": "making",
    "title": "The Making of Americans",
    "intro": "Your enormous novel — years of work — still has no publisher. Parts of it appear in a little review thanks to Hemingway's help.",
-   "objective": "Write at your desk at home three times.",
+   "objective": "Write at your desk at home three times. You'll need Prose 5.",
    "actions": [
     {
      "id": "gs_write",
@@ -73,12 +73,53 @@
      "key": "gs_write",
      "delta": 3,
      "label": "Writing sessions"
+    },
+    {
+     "type": "skill",
+     "skill": "prose",
+     "level": 5,
+     "label": "Prose level 5"
     }
    ],
    "rewards": {
     "rep": 3
    },
    "outro": "In 1925 a small Paris press finally publishes the whole of “The Making of Americans”. Almost no one reads it all."
+  },
+  {
+   "id": "belley",
+   "title": "Belley",
+   "intro": "For the summer, you and Alice drive south to Belley, in the hills of the Bugey, and take rooms at the Hôtel Pernollet. Alice has discovered the kitchen.",
+   "objective": "Drive to Belley, write in a field in the hills, and dine at the Pernollet.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:belley",
+     "delta": 1,
+     "label": "Drive to Belley"
+    },
+    {
+     "type": "counter",
+     "key": "action:bl_hills",
+     "delta": 1,
+     "label": "Write in the hills"
+    },
+    {
+     "type": "counter",
+     "key": "action:bl_dinner",
+     "delta": 1,
+     "label": "Dine at the Pernollet"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "prose": 15
+    },
+    "needs": {
+     "inspiration": 12
+    }
+   },
+   "outro": "You will come back every summer, and in 1929 take a house nearby at Bilignin."
   },
   {
    "id": "composition",
@@ -181,6 +222,17 @@
        "picasso": 5
       }
      }
+    },
+    {
+     "id": "dinner",
+     "label": "Seat Matisse and Picasso side by side at dinner",
+     "requires": {
+      "charm": 7
+     },
+     "text": "They are perfectly polite to each other all evening, and Paris talks of nothing else. (They did meet at the rue de Fleurus; the rivalry outlived every dinner.)",
+     "rewards": {
+      "rep": 3
+     }
     }
    ],
    "rewards": {}
@@ -189,11 +241,17 @@
    "id": "new",
    "title": "New painters",
    "intro": "Matisse and Picasso are famous now. Your eye wants something new.",
-   "objective": "Grow your collection to five works (commission a portrait at the studio, or buy from a hungry artist at the café).",
+   "objective": "Grow your collection to five works (commission a portrait at the studio, or buy from a hungry artist at the café). You'll need Commerce 5.",
    "conditions": [
     {
      "type": "collection",
      "count": 5
+    },
+    {
+     "type": "skill",
+     "skill": "commerce",
+     "level": 5,
+     "label": "Commerce level 5"
     }
    ],
    "rewards": {

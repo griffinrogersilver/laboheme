@@ -144,6 +144,8 @@ func _ready() -> void:
 	test_life_places()
 	test_life_places_3()
 	test_life_places_4()
+	test_life_places_5()
+	test_skill_gates()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -299,6 +301,8 @@ func _force(c: Dictionary) -> void:
 			Game.career_rank = maxi(Game.career_rank, int(c["rank"]))
 		"home":
 			Game.home_level = maxi(Game.home_level, int(c["level"]))
+		"skill":   # day 182
+			Game.skills_xp[c["skill"]] = maxi(int(Game.skills_xp.get(c["skill"], 0)), Leveling.xp_for_level(int(c["level"])))
 
 
 func test_travel_and_bard_evolution() -> void:
@@ -3098,3 +3102,58 @@ func test_life_places_4() -> void:
 	Game.ui_lock = 0
 	Game.set_flag("beauvoir:stay")
 	check(not ST.reachable("chicago"), "if she stays in Paris, there is no Chicago")
+
+
+## Day 181: life places 5. Arcueil, Saint-Bernard, Malromé, Belley.
+func test_life_places_5() -> void:
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	for pair in [["satie", "1925", "arcueil"], ["valadon", "1925", "saint_bernard"], ["lautrec", "1887", "malrome"], ["stein", "1925", "belley"]]:
+		Game.new_game(pair[0], {})
+		Game.ui_lock = 0
+		Game.era_id = pair[1]
+		check(ST.reachable(pair[2]), "%s can go to %s" % [pair[0], pair[2]])
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	check(not ST.reachable("malrome") and not ST.reachable("belley"), "and Monet can't")
+
+
+## Day 182: skill gates, Sims-style. A locked option can't be taken until the skill is there;
+## story steps wait on the right skill; every skill can be practised at home.
+func test_skill_gates() -> void:
+	var SG = load("res://scripts/systems/skill_gates.gd")
+	Game.new_game("lautrec", {})
+	Game.ui_lock = 0
+	check(SG.met({"painting": 5}) and not SG.met({"painting": 6}), "Lautrec starts at Painting 5")
+	check(SG.missing({"painting": 6}) == "Painting 6 (you: 5)", "a locked option says what it needs and where you are")
+	check(SG.text({"charm": 4, "prose": 3}) == "Charm 4, Prose 3", "requirements read naturally")
+	var step: Dictionary = {}
+	for st in Data.plots["lautrec"]["steps"]:
+		if st["id"] == "brussels":
+			step = st
+	var centre: Dictionary = step["choices"].filter(func(c): return c["id"] == "centre")[0]
+	check(not SG.choice_open(centre), "the Les XX option is locked at Painting 5")
+	Game.skills_xp["painting"] = Leveling.xp_for_level(6)
+	check(SG.choice_open(centre), "and opens at Painting 6")
+	# the engine refuses a locked choice even if asked directly
+	Game.new_game("lautrec", {})
+	Game.ui_lock = 0
+	check(Plots.choose("lautrec", "brussels", "centre") == "", "a locked or not-yet-reached choice does nothing")
+	# step gates
+	var gated := 0
+	for pid in Data.plots:
+		for st in Data.plots[pid]["steps"]:
+			for c in st.get("conditions", []):
+				if c.get("type", "") == "skill":
+					gated += 1
+	check(gated >= 60, "stories gate on skills throughout (%d gates)" % gated)
+	# practice at home for every skill
+	for s in Game.SKILL_KEYS:
+		var found := false
+		for a in Game.actions_at("home"):
+			if int(a.get("xp", {}).get(s, 0)) > 0:
+				found = true
+		check(found, "%s can be practised at home" % s)
+	# the journal shows your level against the gate
+	Game.new_game("hemingway", {})
+	Game.ui_lock = 0
+	check(Plots.cond_progress("hemingway", {"type": "skill", "skill": "prose", "level": 6, "label": "Prose level 6"}).ends_with("(you: 4)"), "the journal shows where you are")

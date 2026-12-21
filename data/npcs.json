@@ -3659,5 +3659,33 @@
    "area": "Ninth arrondissement",
    "exit": "south"
   }
+ },
+ {
+  "id": "adele",
+  "name": "Countess Adèle de Toulouse-Lautrec",
+  "role": "Lautrec's mother",
+  "eras": [
+   "1887"
+  ],
+  "haunt": "home",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#ecd2bc",
+   "hair": "#5a4a40",
+   "coat": "#2a2a3a",
+   "dress": true
+  },
+  "lines": [
+   "Henri, you look tired. Paris doesn't feed you properly.",
+   "Sit by the window, darling. The light is better there.",
+   "Your father is out hunting, of course. He sends his regards, I suppose."
+  ],
+  "schedule": "host",
+  "home": {
+   "address": "Château de Malromé",
+   "area": "Gironde",
+   "exit": "south"
+  }
  }
 ]
