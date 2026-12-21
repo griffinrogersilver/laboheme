@@ -138,3 +138,11 @@ plein air). Nothing else changes.
 Evictions stay at 0% in every era and career. The bot plays efficiently; a real player sells less
 often and spends more, so the margin over rent is smaller in play than here. Life threads (debts,
 allowances) are not modelled in the simulator; their sums are small next to these totals.
+
+## Day 185: skill unlocks pay below the job
+
+The 18 skill unlocks (levels 3, 5, 7 of each skill) that earn money pay a little under career
+work of a similar level, at level 6: 6–8 ₣/hour for the level-3 and level-5 unlocks, about
+10–13 for level 7, against up to 18 for a rank-6 career job (music lessons). First draft had
+the Commerce level-7 private sale at 32/hour, which would have made every life a dealer. The
+balance simulator models career work only, so unlocks were checked by this hand table.
