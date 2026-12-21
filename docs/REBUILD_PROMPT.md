@@ -94,7 +94,7 @@ recovery point objective of 4 days or less.
 - **Day 182:** Sims-style leveling: you continue a story only with enough levels in the right
   attribute (charm, writing, painting…).
 
-### C. What exists (day 197)
+### C. What exists (day 206)
 
 **Engine.** Godot 4.8, GDScript, Windows ARM64 target (portable editor `C:\Tools\godot\godot.exe`).
 Autoloads `Data`, `Game`, `Pixel`, `Events`. All art generated at runtime from palette
@@ -149,7 +149,16 @@ Music, Prose, Commerce, Charm.
 - *The Skill book:* the journal's Skills tab gathers it all.
 - *Practice at home* for every skill.
 
-**Tests and tools.** 6165 engine tests; a data validator (including goal-key and duplicate-
+**The Gallery (day 206), post-game.** Finishing a life's story opens that artist's work on the
+title screen as a short game with its own genre: The Starry Night (paint the swirls), Impression,
+Sunrise (row for the sun's glints), Lautrec's Moulin Rouge poster (a dance), Gymnopédie No. 1
+(play the melody), Le Bateau ivre (drift and gather the poem), The Great Gatsby (overhear the
+rumours, reach the green light). Works still under copyright get original levels built only
+from history: A Spanish Dispatch (Hemingway's Madrid, 1937), Market Day, 1937 (Gernika, no
+harm shown), A Dream at Portlligat (Dalí's home; invented imagery). Data in
+`data/gallery.json`, levels in `scripts/gallery/`, each with an autopilot the tests use.
+
+**Tests and tools.** 6396 engine tests; a data validator (including goal-key and duplicate-
 function checks); a screenshot smoke run; a playthrough bot that plays every life and
 chapter on every push; a balance simulator (`tools/balance_sim.py`); CI on GitHub Actions.
 
@@ -173,12 +182,10 @@ Windows PC through a device bridge (`C:\dev\sync-from-bundle.sh` applies
 plugin (`tools/run_tests_background.sh tests|smoke`) and in CI. Any setup that can run Godot
 headless works as well: `godot --headless --path . res://tests/test_runner.tscn`.
 
-### F. Next work (as planned on day 197)
+### F. Next work (as planned on day 206)
 
-1. Overnight plan of 21 Dec 2026: docs/OVERNIGHT.md; open creative questions for the owner:
-   docs/CREATIVE_CHOICES.md. Checkpoint 50 at day 200; progress report 199–203 at day 203.
-2. Decisions for the later chapters that have none (Rimbaud 1874, Hemingway 1929,
-   Fitzgerald 1929, Stein 1929, Baker 1947), each with one skill- or friendship-locked option.
+1. The owner playtests the Gallery; more works can follow the recipe in docs/ARCHITECTURE.md.
+2. Progress report 204–208 at day 208; checkpoint 52 at day 208.
 3. Keep deepening lives rather than adding artists; keep places tied to each life's work.
-4. docs/STATUS.md needs refreshing (it still describes day 178).
-5. Publishing a new release (after v3.3.0) is the owner's call.
+4. Works still under copyright never get copied: original, history-based levels only.
+5. Publishing a new release (after v3.4.0) is the owner's call.

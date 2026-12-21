@@ -45,6 +45,8 @@ func _ready() -> void:
 func begin() -> void:
 	if state == "intro":
 		state = "play"
+		if work.has("music") and is_inside_tree():
+			Audio.play_theme(String(work["music"]))   # the era's tune under the level
 
 
 func _process(delta: float) -> void:

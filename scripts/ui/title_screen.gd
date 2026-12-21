@@ -146,6 +146,7 @@ func open_level(id: String):
 
 func _on_level_left(_score: int) -> void:
 	level = null
+	Audio.play_theme("1887")
 	show_gallery()
 
 
