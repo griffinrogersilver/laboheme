@@ -45,6 +45,7 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 179–183](days-179-183.md) | 179-183 | Places that follow the lives; skill gates, Sims-style | 5 |
 | [Days 184–188](days-184-188.md) | 184-188 | Skills the Sims way: unlocks, mood, friendship gates | 5 |
 | [Days 189–193](days-189-193.md) | 189-193 | Promotions need skills; the Skill book; mentors | 5 |
+| [Days 194–198](days-194-198.md) | 194-198 | Later chapters and decisions; three backups; the rebuild prompt | 5 |
 
 ## Long-lived branches
 
