@@ -87,13 +87,19 @@
    "id": "street",
    "title": "Afternoons",
    "intro": "In the afternoons you do what the young militants ask.",
-   "objective": "Hand out La Cause du peuple in the street.",
+   "objective": "Hand out La Cause du peuple in the street. You'll need Charm 5.",
    "conditions": [
     {
      "type": "counter",
      "key": "action:sa71_paper",
      "delta": 1,
      "label": "Hand out the paper"
+    },
+    {
+     "type": "skill",
+     "skill": "charm",
+     "level": 5,
+     "label": "Charm level 5"
     }
    ],
    "rewards": {

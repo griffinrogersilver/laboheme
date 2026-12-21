@@ -122,6 +122,17 @@
        "prose": 10
       }
      }
+    },
+    {
+     "id": "lecture",
+     "label": "Answer them all at once, in a public lecture",
+     "requires": {
+      "charm": 5
+     },
+     "text": "The hall is so crowded that people faint. (The lecture 'Existentialism Is a Humanism' was given in October 1945; the game borrows it.)",
+     "rewards": {
+      "rep": 5
+     }
     }
    ]
   },
@@ -166,12 +177,18 @@
    "id": "camus",
    "title": "Camus",
    "intro": "Albert Camus, editor of Combat in the Resistance, is the other famous name in Saint-Germain. His novel The Plague is a triumph this summer.",
-   "objective": "Become friends with Camus (30).",
+   "objective": "Become friends with Camus (30). You'll need Charm 5.",
    "conditions": [
     {
      "type": "rel",
      "npc": "camus",
      "value": 30
+    },
+    {
+     "type": "skill",
+     "skill": "charm",
+     "level": 5,
+     "label": "Charm level 5"
     }
    ],
    "rewards": {
@@ -185,13 +202,19 @@
    "id": "play",
    "title": "Dirty Hands",
    "intro": "A play is forming in your head: a young communist ordered to kill a party leader, in a country like Hungary at the end of the war.",
-   "objective": "Write the play at home three times.",
+   "objective": "Write the play at home three times. You'll need Prose 8.",
    "conditions": [
     {
      "type": "counter",
      "key": "sartre_play",
      "delta": 3,
      "label": "Writing the play"
+    },
+    {
+     "type": "skill",
+     "skill": "prose",
+     "level": 8,
+     "label": "Prose level 8"
     }
    ],
    "rewards": {

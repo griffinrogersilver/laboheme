@@ -47,13 +47,19 @@
    "id": "yann",
    "title": "Yann",
    "intro": "Yann has played the accordion beside you since you were both sixteen in Brest.",
-   "objective": "Talk to Yann.",
+   "objective": "Talk to Yann. You'll need Charm 4.",
    "conditions": [
     {
      "type": "counter",
      "key": "talk:yann",
      "delta": 1,
      "label": "Talk to Yann"
+    },
+    {
+     "type": "skill",
+     "skill": "charm",
+     "level": 4,
+     "label": "Charm level 4"
     }
    ],
    "rewards": {
@@ -67,13 +73,19 @@
    "id": "hootenanny",
    "title": "The hootenanny",
    "intro": "Every Wednesday the American Center on boulevard Raspail opens its stage to anyone with a guitar. It's where the folk revival in Paris began.",
-   "objective": "Play the Wednesday hootenanny.",
+   "objective": "Play the Wednesday hootenanny. You'll need Music 5.",
    "conditions": [
     {
      "type": "counter",
      "key": "action:ak_hoot",
      "delta": 1,
      "label": "Play the hootenanny"
+    },
+    {
+     "type": "skill",
+     "skill": "music",
+     "level": 5,
+     "label": "Music level 5"
     }
    ],
    "rewards": {
@@ -133,6 +145,17 @@
       "needs": {
        "inspiration": 12
       }
+     }
+    },
+    {
+     "id": "both",
+     "label": "Sing your own songs, in French, on the big label",
+     "requires": {
+      "music": 6
+     },
+     "text": "They let you, because they don't want to lose you. It sells less, and you don't care.",
+     "rewards": {
+      "rep": 3
      }
     }
    ]

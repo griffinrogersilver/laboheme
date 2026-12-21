@@ -39,13 +39,19 @@
    "id": "film",
    "title": "Un Chien Andalou",
    "intro": "The film is seventeen minutes of dream: a razor and an eye, ants in a palm, dead donkeys on pianos. Buñuel directs; you help on set.",
-   "objective": "Help on the film twice at the studios.",
+   "objective": "Help on the film twice at the studios. You'll need Charm 3.",
    "conditions": [
     {
      "type": "counter",
      "key": "dali_film",
      "delta": 2,
      "label": "Days on set"
+    },
+    {
+     "type": "skill",
+     "skill": "charm",
+     "level": 3,
+     "label": "Charm level 3"
     }
    ],
    "rewards": {
@@ -168,13 +174,19 @@
    "id": "lugubrious",
    "title": "The Lugubrious Game",
    "intro": "A canvas full of strange figures, a staircase and a man in soiled trousers. Breton is fascinated; Georges Bataille writes about it; the Surrealists argue over what it means.",
-   "objective": "Work on the canvas three times at the studio.",
+   "objective": "Work on the canvas three times at the studio. You'll need Painting 6.",
    "conditions": [
     {
      "type": "counter",
      "key": "dali_jeu",
      "delta": 3,
      "label": "Sessions on the canvas"
+    },
+    {
+     "type": "skill",
+     "skill": "painting",
+     "level": 6,
+     "label": "Painting level 6"
     }
    ],
    "rewards": {
@@ -267,6 +279,20 @@
        "inspiration": 6
       }
      }
+    },
+    {
+     "id": "charm",
+     "label": "Be outrageous and charming at once",
+     "requires": {
+      "charm": 3
+     },
+     "text": "Marie-Laure de Noailles laughs all evening. (The Noailles became Dalí's first great patrons.)",
+     "rewards": {
+      "rep": 3,
+      "needs": {
+       "social": 10
+      }
+     }
     }
    ]
   },
@@ -274,13 +300,19 @@
    "id": "goemans",
    "title": "Rue de Seine",
    "intro": "Camille Goemans will give you your first Paris exhibition, eleven works from 20 November to 5 December, with a catalogue preface by Breton himself.",
-   "objective": "Submit a painting to the Galerie Goemans.",
+   "objective": "Submit a painting to the Galerie Goemans. You'll need Commerce 2.",
    "conditions": [
     {
      "type": "counter",
      "key": "submit:goemans_1929",
      "delta": 1,
      "label": "Submit to Goemans"
+    },
+    {
+     "type": "skill",
+     "skill": "commerce",
+     "level": 2,
+     "label": "Commerce level 2"
     }
    ],
    "rewards": {

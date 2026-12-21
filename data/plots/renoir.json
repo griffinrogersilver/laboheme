@@ -113,6 +113,17 @@
        "inspiration": 4
       }
      }
+    },
+    {
+     "id": "price",
+     "label": "Ask père Martin for more",
+     "requires": {
+      "commerce": 3
+     },
+     "text": "He goes up to 500 francs and complains about it for years. (Renoir sold La Loge to Martin for 425 francs to pay his rent.)",
+     "rewards": {
+      "money": 54
+     }
     }
    ]
   },
@@ -120,13 +131,19 @@
    "id": "argenteuil",
    "title": "Summer at Argenteuil",
    "intro": "Monet has a house at Argenteuil and a boat to paint from. \"Come for the summer,\" he says.",
-   "objective": "Paint beside Monet on the riverbank at Argenteuil twice.",
+   "objective": "Paint beside Monet on the riverbank at Argenteuil twice. You'll need Painting 5.",
    "conditions": [
     {
      "type": "counter",
      "key": "rn_beside",
      "delta": 2,
      "label": "Days painting beside Monet"
+    },
+    {
+     "type": "skill",
+     "skill": "painting",
+     "level": 5,
+     "label": "Painting level 5"
     }
    ],
    "rewards": {
@@ -160,13 +177,19 @@
    "id": "galette",
    "title": "Sunday dancing",
    "intro": "Up on Montmartre, the Moulin de la Galette fills with dancers every Sunday afternoon, under the trees, in spotted light.",
-   "objective": "Sketch the dancers at the Moulin de la Galette.",
+   "objective": "Sketch the dancers at the Moulin de la Galette. You'll need Charm 4.",
    "conditions": [
     {
      "type": "counter",
      "key": "action:galette_sketch",
      "delta": 1,
      "label": "Sketch the dancers"
+    },
+    {
+     "type": "skill",
+     "skill": "charm",
+     "level": 4,
+     "label": "Charm level 4"
     }
    ],
    "rewards": {
@@ -180,13 +203,19 @@
    "id": "drouot",
    "title": "The auction",
    "intro": "Next spring you, Monet, Sisley and Berthe Morisot will put seventy pictures up for auction at the Hôtel Drouot. You start getting yours ready.",
-   "objective": "Prepare your pictures for the sale.",
+   "objective": "Prepare your pictures for the sale. You'll need Commerce 2.",
    "conditions": [
     {
      "type": "counter",
      "key": "action:rn_drouot",
      "delta": 1,
      "label": "Prepare for the sale"
+    },
+    {
+     "type": "skill",
+     "skill": "commerce",
+     "level": 2,
+     "label": "Commerce level 2"
     }
    ],
    "rewards": {

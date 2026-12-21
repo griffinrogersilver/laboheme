@@ -56,13 +56,19 @@
    "id": "bathers",
    "title": "Three years on one canvas",
    "intro": "Every figure traced from exact drawings, outlines hard as a fresco.",
-   "objective": "Work on the bathers four times.",
+   "objective": "Work on the bathers four times. You'll need Painting 6.",
    "conditions": [
     {
      "type": "counter",
      "key": "re87_bathers",
      "delta": 4,
      "label": "Days on the bathers"
+    },
+    {
+     "type": "skill",
+     "skill": "painting",
+     "level": 6,
+     "label": "Painting level 6"
     }
    ],
    "rewards": {

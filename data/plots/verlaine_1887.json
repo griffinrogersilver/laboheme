@@ -36,13 +36,19 @@
    "id": "vanier",
    "title": "Vanier",
    "intro": "Léon Vanier publishes the young poets from his shop on the quai Saint-Michel, and you most of all.",
-   "objective": "Talk to Vanier.",
+   "objective": "Talk to Vanier. You'll need Poetry 6.",
    "conditions": [
     {
      "type": "counter",
      "key": "talk:vanier",
      "delta": 1,
      "label": "Talk to Vanier"
+    },
+    {
+     "type": "skill",
+     "skill": "poetry",
+     "level": 6,
+     "label": "Poetry level 6"
     }
    ],
    "rewards": {

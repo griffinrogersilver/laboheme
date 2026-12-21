@@ -123,11 +123,17 @@
    "id": "sold",
    "title": "A buyer",
    "intro": "Not everyone laughs. A collector has been back three times to look at the cottage in the lane.",
-   "objective": "Reach reputation 12.",
+   "objective": "Reach reputation 12. You'll need Commerce 2.",
    "conditions": [
     {
      "type": "rep",
      "value": 12
+    },
+    {
+     "type": "skill",
+     "skill": "commerce",
+     "level": 2,
+     "label": "Commerce level 2"
     }
    ],
    "rewards": {

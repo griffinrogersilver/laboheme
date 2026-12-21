@@ -46,13 +46,19 @@
    "id": "manifesto",
    "title": "The appeal",
    "intro": "Three hundred and forty-three women are ready to declare, in print, that they have had an abortion, which is still a crime.",
-   "objective": "Write the appeal.",
+   "objective": "Write the appeal. You'll need Charm 5.",
    "conditions": [
     {
      "type": "counter",
      "key": "action:be71_appeal",
      "delta": 1,
      "label": "Write the appeal"
+    },
+    {
+     "type": "skill",
+     "skill": "charm",
+     "level": 5,
+     "label": "Charm level 5"
     }
    ],
    "rewards": {

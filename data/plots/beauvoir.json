@@ -29,7 +29,7 @@
    "id": "family",
    "title": "The family",
    "intro": "Sartre, Camus, the editors of Les Temps modernes: you call the little circle around you and Sartre \"the family\".",
-   "objective": "Talk with Sartre at the Flore and Camus at the Deux Magots.",
+   "objective": "Talk with Sartre at the Flore and Camus at the Deux Magots. You'll need Charm 4.",
    "conditions": [
     {
      "type": "counter",
@@ -42,6 +42,12 @@
      "key": "talk:camus",
      "delta": 1,
      "label": "Talk to Camus"
+    },
+    {
+     "type": "skill",
+     "skill": "charm",
+     "level": 4,
+     "label": "Charm level 4"
     }
    ],
    "rewards": {
@@ -238,6 +244,20 @@
        "prose": 10
       }
      }
+    },
+    {
+     "id": "court",
+     "label": "Hold court at the bar with Vian and Gréco",
+     "requires": {
+      "charm": 4
+     },
+     "text": "You talk till dawn and dance once. (Beauvoir went to the Saint-Germain cellars and wrote about them.)",
+     "rewards": {
+      "needs": {
+       "social": 20,
+       "inspiration": 10
+      }
+     }
     }
    ]
   },
@@ -245,7 +265,7 @@
    "id": "review",
    "title": "Les Temps modernes",
    "intro": "The monthly you founded with Sartre and Merleau-Ponty meets in Sartre's study on rue Bonaparte and argues about everything.",
-   "objective": "Become friends with Sartre (40) and submit work to Les Temps modernes once.",
+   "objective": "Become friends with Sartre (40) and submit work to Les Temps modernes once. You'll need Prose 7.",
    "conditions": [
     {
      "type": "rel",
@@ -257,6 +277,12 @@
      "key": "submit:temps_modernes_1947",
      "delta": 1,
      "label": "Submit to Les Temps modernes"
+    },
+    {
+     "type": "skill",
+     "skill": "prose",
+     "level": 7,
+     "label": "Prose level 7"
     }
    ],
    "rewards": {
