@@ -27,6 +27,48 @@ Where: `data/plots/kerlan.json`, a new step after the fest-noz. Kerlan's story h
 
 Swap: replace the `letter_home` step (one JSON object); about ten minutes, plus a test run.
 
+### 2. After the Fire (1872, Jeanne Fabre): a decision for the guest story
+
+Where: `data/plots/after_the_fire.json`, after the letter to her deported brother.
+
+- **A. The petition** *(built)*. Sign a petition for mercy for the deported Communards with
+  her, tell her to wait, or (Charm 4) speak for Gabriel to a deputy's office.
+- **B. A fugitive at the stall.** One of Gabriel's comrades, still wanted, asks to hide
+  among her book crates. Hide him, turn him away, or find him a way out of Paris.
+- **C. A proposal.** A widowed grocer offers to marry Jeanne and keep the family. Advise her
+  to accept, to refuse, or to bargain for the stall to stay hers.
+- **D. A dead man's library.** She's offered the books of a Communard shot in May. Buy them,
+  refuse, or find his family first.
+
+### 3. The Hanging (1874, Jules the framer's apprentice)
+
+Where: `data/plots/the_hanging.json`, after Le Charivari's review.
+
+- **A. Jules's master** *(built)*. The master forbids Jules to help "the laughing-stocks".
+  Stand by the painters, keep the job, or (Commerce 3) make the painters pay their bills.
+- **B. A cheap offer.** A dealer offers to buy the most jeered-at picture for almost nothing.
+  Take it for the painter, refuse, or (Charm) talk him up.
+- **C. Jules paints.** Jules admits he wants to paint, not frame. Encourage him, warn him,
+  or take him to watch Pissarro work.
+- **D. The critic.** A critic mocks the pictures to the painters' faces at the show. Answer
+  him, ignore him, or get him to look again.
+
+### 4. The Iron Tower (1887, Théo Barrault the riveter)
+
+Where: `data/plots/iron_tower.json`, after the artists' protest.
+
+- **A. The strike** *(built; historical: the tower's workers struck in 1888 and won a raise
+  and a bonus for staying to the end)*. Strike, keep working, or (Prose 4) put the men's case
+  to the engineers in writing.
+- **B. A safer job.** His mother wants him in a factory, on the ground. Tell him to stay on
+  the tower, to take the job, or to ask for work in the drawing office.
+- **C. A girl at the Galette.** Théo falls for a dancer who thinks the tower is ugly.
+  Encourage, tease, or take them both up the scaffolding to see the view.
+- **D. The opening.** Jump to the 1889 opening: climb the tower with him on the first day, or
+  watch from the Trocadéro.
+
+Swap for 2–4: replace the one decision step in each guest story (one JSON object each).
+
 ## Settled
 
 (none yet)
