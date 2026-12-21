@@ -175,7 +175,7 @@ headless works as well: `godot --headless --path . res://tests/test_runner.tscn`
 
 ### F. Next work (as planned on day 197)
 
-1. Progress report for days 194–198 at day 198; checkpoint 50 at day 200.
+1. Checkpoint 50 at day 200; progress report for days 199–203 at day 203.
 2. Decisions for the later chapters that have none (Rimbaud 1874, Hemingway 1929,
    Fitzgerald 1929, Stein 1929, Baker 1947), each with one skill- or friendship-locked option.
 3. Keep deepening lives rather than adding artists; keep places tied to each life's work.
