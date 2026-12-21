@@ -281,6 +281,19 @@ func _ready() -> void:
 	# Day 206: a Gallery level, its intro card and half-way through play.
 	var G = load("res://scripts/systems/gallery.gd")
 	G.record_path = "user://gallery_smoke.json"   # the smoke run never touches real scores
+	var SL = load("res://scripts/systems/save_load.gd")
+	var real_unlocks: String = SL.unlock_path
+	SL.unlock_path = "user://unlocks_smoke.json"
+	var uf := FileAccess.open(SL.unlock_path, FileAccess.WRITE)
+	uf.store_string(JSON.stringify(["gallery:van_gogh", "gallery:monet", "gallery:satie", "gallery:dali"]))
+	uf.close()
+	var title_was: bool = main.title.visible
+	main.title.visible = true
+	main.title.move_to_front()
+	main.title.show_gallery()
+	await _shot("39_gallery_menu")
+	main.title.visible = title_was
+	SL.unlock_path = real_unlocks
 	var lv = G.script_for(G.work("starry_night")).new()
 	lv.setup(G.work("starry_night"), 3)
 	main.ui_root.add_child(lv)

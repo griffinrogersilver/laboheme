@@ -12,7 +12,8 @@
    "seconds": 90,
    "how": "Move the brush with WASD or the stick, or drag with the mouse. Hold E (or the mouse button) to lay paint along the faint lines of the sky: the great swirl, the stars, the moon.",
    "blurb": "Paint the night sky over a sleeping village, one thick stroke at a time.",
-   "about": "Van Gogh painted The Starry Night in June 1889 at the asylum of Saint-Paul at Saint-Rémy-de-Provence. The view is the one east from his bedroom window before sunrise, but he painted it by day, in his studio, from memory and drawings; the village and the cypress are his own additions. He thought little of it in a letter to his brother Theo. It has hung in the Museum of Modern Art in New York since 1941."
+   "about": "Van Gogh painted The Starry Night in June 1889 at the asylum of Saint-Paul at Saint-Rémy-de-Provence. The view is the one east from his bedroom window before sunrise, but he painted it by day, in his studio, from memory and drawings; the village and the cypress are his own additions. He thought little of it in a letter to his brother Theo. It has hung in the Museum of Modern Art in New York since 1941.",
+   "music": "1887"
   },
   {
    "id": "impression_sunrise",
@@ -25,7 +26,8 @@
    "seconds": 75,
    "how": "Row with WASD or the stick. Catch the orange glints of the sun on the water before they fade, and keep clear of the steamers.",
    "blurb": "A small boat in the harbour of Le Havre at dawn, and the sun coming up through the smoke.",
-   "about": "Monet painted the harbour of Le Havre from a hotel window in 1872. Shown at the first Impressionist exhibition in Nadar's old studio in 1874, its title was mocked by the critic Louis Leroy, and his mockery gave the whole movement its name. The painting is in the Musée Marmottan Monet in Paris."
+   "about": "Monet painted the harbour of Le Havre from a hotel window in 1872. Shown at the first Impressionist exhibition in Nadar's old studio in 1874, its title was mocked by the critic Louis Leroy, and his mockery gave the whole movement its name. The painting is in the Musée Marmottan Monet in Paris.",
+   "music": "1874"
   },
   {
    "id": "moulin_rouge",
@@ -38,7 +40,8 @@
    "seconds": 60,
    "how": "Steps fall toward the line. Press the matching direction (WASD, arrows or the stick) as each one lands.",
    "blurb": "Dance the quadrille in a poster's flat colours, in front of a crowd of black silhouettes.",
-   "about": "Lautrec's first poster, printed in colour lithography in 1891 for the Moulin Rouge, shows the dancer La Goulue (Louise Weber) in the quadrille, with her partner Valentin le Désossé as a grey silhouette in front and the crowd in flat black behind. Pasted up across Paris, it made Lautrec famous overnight."
+   "about": "Lautrec's first poster, printed in colour lithography in 1891 for the Moulin Rouge, shows the dancer La Goulue (Louise Weber) in the quadrille, with her partner Valentin le Désossé as a grey silhouette in front and the crowd in flat black behind. Pasted up across Paris, it made Lautrec famous overnight.",
+   "music": "1887"
   },
   {
    "id": "gymnopedie",
@@ -64,7 +67,8 @@
    "seconds": 80,
    "how": "Steer between lanes with W and S (or up and down). Pass through the glowing words and miss the rocks; the poem's lines appear as you gather them.",
    "blurb": "Be the drunken boat, freed of its haulers, drifting down the rivers and out to sea.",
-   "about": "Rimbaud wrote Le Bateau ivre in 1871, aged sixteen, before he had ever seen the sea, and brought it to Paris that September to win over Verlaine's circle. A hundred lines long, told by a boat adrift, it was first printed by Verlaine in Les Poètes maudits in 1883. The French lines shown are Rimbaud's; the English gloss is the game's."
+   "about": "Rimbaud wrote Le Bateau ivre in 1871, aged sixteen, before he had ever seen the sea, and brought it to Paris that September to win over Verlaine's circle. A hundred lines long, told by a boat adrift, it was first printed by Verlaine in Les Poètes maudits in 1883. The French lines shown are Rimbaud's; the English gloss is the game's.",
+   "music": "1872"
   },
   {
    "id": "gatsby_party",
@@ -77,7 +81,8 @@
    "seconds": 120,
    "how": "Walk with WASD or the stick. Stand beside a guest until you've heard their rumour about the host, then go down to the dock.",
    "blurb": "A summer night on the lawn at West Egg. Everyone has a story about the man who throws the parties.",
-   "about": "Fitzgerald finished much of The Great Gatsby on the French Riviera in 1924, and it was published in April 1925. It sold modestly in his lifetime and became a classic only after his death in 1940. In the US it entered the public domain in 2021. The rumours here are in the spirit of the novel's own."
+   "about": "Fitzgerald finished much of The Great Gatsby on the French Riviera in 1924, and it was published in April 1925. It sold modestly in his lifetime and became a classic only after his death in 1940. In the US it entered the public domain in 2021. The rumours here are in the spirit of the novel's own.",
+   "music": "1925"
   },
   {
    "id": "spanish_dispatch",
@@ -90,7 +95,8 @@
    "seconds": 90,
    "how": "Walk with WASD or the stick. Carry each dispatch from the Hotel Florida to the Telefónica. A ring on the ground warns where a shell will land: keep out of it.",
    "blurb": "Madrid under siege: carry a war correspondent's stories up the Gran Vía to the censors.",
-   "about": "Hemingway reached Madrid in March 1937 to report the Spanish Civil War for the North American Newspaper Alliance. He lived at the Hotel Florida, and correspondents filed through the censors' press office in the Telefónica building on the Gran Vía, a street shelled so often that people called it shell avenue. His novel of the war, For Whom the Bell Tolls, came out in 1940; it is still under copyright, so this level borrows nothing from it."
+   "about": "Hemingway reached Madrid in March 1937 to report the Spanish Civil War for the North American Newspaper Alliance. He lived at the Hotel Florida, and correspondents filed through the censors' press office in the Telefónica building on the Gran Vía, a street shelled so often that people called it shell avenue. His novel of the war, For Whom the Bell Tolls, came out in 1940; it is still under copyright, so this level borrows nothing from it.",
+   "music": "1929"
   },
   {
    "id": "market_day",
@@ -103,7 +109,8 @@
    "seconds": 75,
    "how": "Walk with WASD or the stick. Walk past people to have them follow you, then lead them to a refugio (shelter).",
    "blurb": "The church bell of Gernika sounds the alarm on a Monday market day. Get everyone to the shelters.",
-   "about": "On Monday 26 April 1937, market day, the Basque town of Gernika was bombed for hours by the German Condor Legion and Italian aircraft fighting for Franco. Picasso, already asked to paint a mural for the Spanish Republic's pavilion at the Paris Exposition, began Guernica within days and finished it in about five weeks. It has hung in Madrid since 1981, in the Museo Reina Sofía since 1992. The mural is still under copyright, so this level copies nothing from it."
+   "about": "On Monday 26 April 1937, market day, the Basque town of Gernika was bombed for hours by the German Condor Legion and Italian aircraft fighting for Franco. Picasso, already asked to paint a mural for the Spanish Republic's pavilion at the Paris Exposition, began Guernica within days and finished it in about five weeks. It has hung in Madrid since 1981, in the Museo Reina Sofía since 1992. The mural is still under copyright, so this level copies nothing from it.",
+   "music": "1947"
   },
   {
    "id": "portlligat_dream",
@@ -116,7 +123,8 @@
    "seconds": 70,
    "how": "Move with A and D (or the stick). Press E to swap whether you fall to the beach or up to the sea overhead, and gather the keys drifting in between.",
    "blurb": "A dream on the beach where the sea hangs in the sky and doors stand open in the air.",
-   "about": "In 1930 Dalí bought a fisherman's hut at Portlligat, by Cadaqués on the Costa Brava, and with Gala grew it over the years into a house of whitewashed rooms. The wind-carved rocks of nearby Cap de Creus turn up again and again in his paintings. His pictures are still under copyright, so this dream is the game's own: none of its images are his."
+   "about": "In 1930 Dalí bought a fisherman's hut at Portlligat, by Cadaqués on the Costa Brava, and with Gala grew it over the years into a house of whitewashed rooms. The wind-carved rocks of nearby Cap de Creus turn up again and again in his paintings. His pictures are still under copyright, so this dream is the game's own: none of its images are his.",
+   "music": "1971"
   }
  ]
 }
