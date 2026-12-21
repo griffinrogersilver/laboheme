@@ -139,6 +139,53 @@
    ]
   },
   {
+   "id": "dealers",
+   "title": "The old Renoir",
+   "intro": "Durand-Ruel says, kindly, that the Americans want the pictures they know: sunlight, dancers, pretty girls.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:renoir_1887:dealers",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "old",
+     "label": "Paint them the old Renoir",
+     "text": "They sell. You hate yourself a little, and pay the rent.",
+     "rewards": {
+      "money": 60
+     }
+    },
+    {
+     "id": "hard",
+     "label": "Keep on with the hard, drawn style",
+     "text": "Another year, another cold, careful picture, and nobody buying.",
+     "rewards": {
+      "xp": {
+       "painting": 25
+      }
+     }
+    },
+    {
+     "id": "between",
+     "label": "Find a way between the two",
+     "text": "Warm colour over a firm drawing: soft, but not shapeless. (Renoir's 'pearly' manner of the 1890s came out of this.)",
+     "rewards": {
+      "xp": {
+       "painting": 40
+      },
+      "rep": 2
+     },
+     "requires": {
+      "painting": 8
+     }
+    }
+   ]
+  },
+  {
    "id": "after",
    "title": "Never again",
    "intro": "You're exhausted, and the dealers want the old Renoir back.",

@@ -503,6 +503,17 @@ café can play it.
   *An American Prayer* (1978), the surviving Doors setting his 1970 poetry recordings to music
   (Stephen Davis, *Jim Morrison: Life, Death, Legend*, 2004).
 
+## Day 197: decisions in later chapters
+
+- Cézanne and Pissarro painting side by side at Pontoise and Auvers, 1872–74 (Joachim Pissarro,
+  *Cézanne and Pissarro: Pioneering Modern Painting*, MoMA, 2005).
+- Renoir's "pearly" manner after the dry period (Barbara Ehrlich White, *Renoir*, 1984).
+- Picasso's gift of ten paintings to the Musée national d'art moderne, 1947 (Jean Cassou,
+  director).
+- *L'Idiot de la famille* vol. 3, 1972; no fourth volume.
+- The 343 and the insults, Charlie Hebdo cover of 12 April 1971; Beauvoir at 11 bis rue
+  Schœlcher.
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.

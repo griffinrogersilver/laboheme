@@ -92,6 +92,50 @@
    ]
   },
   {
+   "id": "insults",
+   "title": "The insults",
+   "intro": "Some papers call the 343 the 'sluts'. Letters arrive at the rue Schœlcher that you read once and burn.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:beauvoir_1971:insults",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "answer",
+     "label": "Answer them in the press",
+     "text": "You write a short, cold reply. It's printed, and changes nobody's mind, but it's said.",
+     "rewards": {
+      "rep": 2
+     }
+    },
+    {
+     "id": "work",
+     "label": "Say nothing and keep working",
+     "text": "The insults are the point: they show what women are up against.",
+     "rewards": {
+      "xp": {
+       "prose": 25
+      }
+     }
+    },
+    {
+     "id": "sartre",
+     "label": "Ask Sartre to defend the manifesto publicly",
+     "text": "He does, the next day, and the argument becomes front-page news.",
+     "rewards": {
+      "rep": 3
+     },
+     "requires": {
+      "rel:sartre": 60
+     }
+    }
+   ]
+  },
+  {
    "id": "sartre",
    "title": "Sartre",
    "intro": "Sartre works on Flaubert in the mornings and for the Maoists in the afternoons.",
