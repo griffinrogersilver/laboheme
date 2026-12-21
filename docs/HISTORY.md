@@ -496,6 +496,13 @@ café can play it.
   death, April 1975; Panthéon, 30 November 2021 (Jean-Claude Baker and Chris Chase,
   *Josephine: The Hungry Heart*, 1993).
 
+## Day 195: Morrison's spring 1971
+
+- Pamela Courson and the flat at 17–19 rue Beautreillis; the trip through Spain to Morocco,
+  April 1971; *L.A. Woman* released April 1971; Morrison told the band he would return;
+  *An American Prayer* (1978), the surviving Doors setting his 1970 poetry recordings to music
+  (Stephen Davis, *Jim Morrison: Life, Death, Legend*, 2004).
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.

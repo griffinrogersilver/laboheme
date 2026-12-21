@@ -3967,5 +3967,32 @@
    "area": "Saint-Sulpice",
    "exit": "south"
   }
+ },
+ {
+  "id": "pamela",
+  "name": "Pamela Courson",
+  "role": "Jim Morrison's companion",
+  "eras": [
+   "1971"
+  ],
+  "haunt": "cafe",
+  "historical": true,
+  "look": {
+   "skin": "#f2d6c0",
+   "hair": "#b0502a",
+   "coat": "#6a4a3a",
+   "dress": true
+  },
+  "lines": [
+   "Jim's writing again. Really writing. Don't tell anyone in LA.",
+   "The flat on the rue Beautreillis has a marble fireplace and a view of the roofs.",
+   "I want to open a boutique here one day. Paris suits me."
+  ],
+  "schedule": "bohemian",
+  "home": {
+   "address": "17–19 rue Beautreillis",
+   "area": "Marais",
+   "exit": "east"
+  }
  }
 ]
