@@ -120,6 +120,58 @@
    ]
   },
   {
+   "id": "answer",
+   "title": "The answer",
+   "intro": "The papers call you a madman. How do you answer?",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:cezanne_1874:answer",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "auvers",
+     "label": "Say nothing, and go back to Auvers to paint",
+     "text": "You paint the lane, the cottages, the hill, every day until the light goes. (That was Cézanne's way: he answered with work.)",
+     "rewards": {
+      "xp": {
+       "painting": 25
+      },
+      "needs": {
+       "inspiration": 10
+      }
+     }
+    },
+    {
+     "id": "letter",
+     "label": "Write a furious letter to the editor",
+     "text": "It's never printed. You feel better for a day.",
+     "rewards": {
+      "needs": {
+       "inspiration": 5,
+       "social": 5
+      }
+     }
+    },
+    {
+     "id": "pontoise",
+     "label": "Spend the summer painting beside Pissarro at Pontoise",
+     "text": "Side by side at your easels, the same hillside, two different pictures. (Cézanne and Pissarro painted together at Pontoise and Auvers in the early 1870s.)",
+     "rewards": {
+      "xp": {
+       "painting": 40
+      }
+     },
+     "requires": {
+      "rel:pissarro": 40
+     }
+    }
+   ]
+  },
+  {
    "id": "sold",
    "title": "A buyer",
    "intro": "Not everyone laughs. A collector has been back three times to look at the cottage in the lane.",

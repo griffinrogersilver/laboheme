@@ -57,6 +57,56 @@
    "outro": "An advance for the portraits in Les Hommes d'aujourd'hui. It won't last the week."
   },
   {
+   "id": "advance",
+   "title": "The advance",
+   "intro": "Vanier's money is in your pocket, and the café is on the corner.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:verlaine_1887:advance",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "absinthe",
+     "label": "Spend it on absinthe with the young poets",
+     "text": "A magnificent evening. Nothing left by Thursday.",
+     "rewards": {
+      "needs": {
+       "social": 25,
+       "energy": -10
+      }
+     }
+    },
+    {
+     "id": "doctor",
+     "label": "Pay the doctor for your leg",
+     "text": "Your leg is dressed properly for once.",
+     "rewards": {
+      "needs": {
+       "energy": 15
+      }
+     }
+    },
+    {
+     "id": "weekly",
+     "label": "Ask Vanier to pay it to you weekly instead",
+     "text": "He agrees, and you curse him every Monday, and eat every day. (Vanier did keep Verlaine going for years with small sums.)",
+     "rewards": {
+      "needs": {
+       "hunger": 30,
+       "energy": 10
+      }
+     },
+     "requires": {
+      "rel:vanier": 40
+     }
+    }
+   ]
+  },
+  {
    "id": "hospital",
    "title": "Broussais",
    "intro": "When there's nothing left, there's the public hospital: a clean bed, soup and paper.",

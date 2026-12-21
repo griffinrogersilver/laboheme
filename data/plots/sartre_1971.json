@@ -130,6 +130,55 @@
    ]
   },
   {
+   "id": "priority",
+   "title": "Mornings",
+   "intro": "There aren't enough hours, and fewer every year with your eyes as they are.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:sartre_1971:priority",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "flaubert",
+     "label": "Flaubert in the mornings, as always",
+     "text": "Ten pages a day, by hand, in the same café.",
+     "rewards": {
+      "xp": {
+       "prose": 25
+      }
+     }
+    },
+    {
+     "id": "militants",
+     "label": "Give the mornings to the militants too",
+     "text": "Leaflets, meetings, interviews. Flaubert waits.",
+     "rewards": {
+      "rep": 2,
+      "needs": {
+       "social": 15
+      }
+     }
+    },
+    {
+     "id": "volume",
+     "label": "Push to finish the third volume while you still can",
+     "text": "It appears in 1972. There will not be a fourth.",
+     "rewards": {
+      "xp": {
+       "prose": 40
+      }
+     },
+     "requires": {
+      "prose": 9
+     }
+    }
+   ]
+  },
+  {
    "id": "castor",
    "title": "The Beaver",
    "intro": "Beauvoir has written an appeal that half France will call obscene.",

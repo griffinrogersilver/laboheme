@@ -94,6 +94,46 @@
    "outro": "You argue about painting all night. She's the only one who argues back."
   },
   {
+   "id": "gift",
+   "title": "The gift",
+   "intro": "The National Museum of Modern Art has almost nothing of yours. Its director asks whether you would give some pictures.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:picasso_1947:gift",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "give",
+     "label": "Give them ten paintings",
+     "text": "Ten pictures to the nation, the first of yours in a French public collection in years. (Picasso gave ten paintings to the Musée national d'art moderne in 1947.)",
+     "rewards": {
+      "rep": 4
+     }
+    },
+    {
+     "id": "keep",
+     "label": "Keep them",
+     "text": "They'll want them more later.",
+     "rewards": {}
+    },
+    {
+     "id": "sell",
+     "label": "Let Kahnweiler sell them in New York instead",
+     "text": "He gets a very good price. The French papers are not pleased.",
+     "rewards": {
+      "money": 120
+     },
+     "requires": {
+      "commerce": 6
+     }
+    }
+   ]
+  },
+  {
    "id": "claude",
    "title": "Claude",
    "intro": "In May 1947 Françoise gives birth to a son, Claude.",
