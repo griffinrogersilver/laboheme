@@ -10,6 +10,7 @@ const Relationships = preload("res://scripts/systems/relationships.gd")
 const Memoirs = preload("res://scripts/systems/memoirs.gd")
 const Exhibitions = preload("res://scripts/systems/exhibitions.gd")
 const JournalSections = preload("res://scripts/ui/journal_sections.gd")
+const SkillBook = preload("res://scripts/systems/skill_book.gd")
 
 var _text: RichTextLabel
 var _tab := "life"
@@ -28,7 +29,7 @@ func _build() -> void:
 	UiKit.clear(body)
 	var tabs := HBoxContainer.new()
 	body.add_child(tabs)
-	for t in [["life", "Life"], ["stories", "Stories"], ["works", "Works"], ["people", "People"], ["memoirs", "Memoirs"], ["diary", "Diary"]]:
+	for t in [["life", "Life"], ["skills", "Skills"], ["stories", "Stories"], ["works", "Works"], ["people", "People"], ["memoirs", "Memoirs"], ["diary", "Diary"]]:
 		var key: String = t[0]
 		var b := UiKit.button(t[1], func(): _switch(key))
 		b.disabled = key == _tab
@@ -63,6 +64,8 @@ func _switch(key: String) -> void:
 
 func _content() -> String:
 	match _tab:
+		"skills":   # day 190: the Skill book
+			return SkillBook.text()
 		"stories":
 			return _stories()
 		"works":
