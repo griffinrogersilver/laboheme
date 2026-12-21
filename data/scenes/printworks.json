@@ -177,7 +177,49 @@
  ],
  "garlands": [],
  "exits": {},
- "residents": [],
+ "residents": [
+  {
+   "npc": "lemerre",
+   "at": "editor_office",
+   "eras": [
+    "1872",
+    "1874"
+   ],
+   "home": "editor_office"
+  },
+  {
+   "npc": "vanier",
+   "at": "editor_office",
+   "eras": [
+    "1887"
+   ],
+   "home": "editor_office"
+  },
+  {
+   "npc": "bird",
+   "at": "press_room",
+   "eras": [
+    "1925"
+   ],
+   "home": "press_room"
+  },
+  {
+   "npc": "gallimard",
+   "at": "editor_office",
+   "eras": [
+    "1947"
+   ],
+   "home": "editor_office"
+  },
+  {
+   "npc": "queneau",
+   "at": "proof_room",
+   "eras": [
+    "1947"
+   ],
+   "home": "proof_room"
+  }
+ ],
  "reach": {
   "label": "Go round to the printer's",
   "from": "bookshop",

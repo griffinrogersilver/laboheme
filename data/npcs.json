@@ -3356,5 +3356,308 @@
     ]
    }
   ]
+ },
+ {
+  "id": "salis",
+  "name": "Rodolphe Salis",
+  "role": "Founder and owner of the Chat Noir cabaret",
+  "eras": [
+   "1887"
+  ],
+  "haunt": "cafe",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#ecd2bc",
+   "hair": "#7a3a1a",
+   "coat": "#2a2a2a"
+  },
+  "lines": [
+   "Gentlemen, the Chat Noir is the most extraordinary cabaret in the world. I say so myself.",
+   "The shadow play starts at ten. The pianist starts when I say.",
+   "Pay? You'll be paid in glory, my friend."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "Rue Victor-Massé",
+   "area": "Montmartre",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "de_mare",
+  "name": "Rolf de Maré",
+  "role": "Swedish collector, director of the Ballets suédois",
+  "eras": [
+   "1925"
+  ],
+  "haunt": "cafe",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#f0d8c4",
+   "hair": "#c8b080",
+   "coat": "#3a3a4a"
+  },
+  "lines": [
+   "Relâche was the last ballet we'll do. I'm proud of it.",
+   "Picabia wanted a wall of headlamps pointed at the audience, so we gave him one.",
+   "Satie writes music like nobody else: short, clear, and impossible to argue with."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "Avenue Montaigne",
+   "area": "Eighth arrondissement",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "colin",
+  "name": "Paul Colin",
+  "role": "Young poster artist, designer of the Revue nègre poster",
+  "eras": [
+   "1925"
+  ],
+  "haunt": "cafe",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#ecd2bc",
+   "hair": "#3a2a1a",
+   "coat": "#4a3a5a"
+  },
+  "lines": [
+   "Hold still: I want the line of your arm for the poster.",
+   "Everyone in Paris will have this face on their wall by Christmas.",
+   "Posters should hit like a trumpet."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "Rue Saint-Placide",
+   "area": "Sixth arrondissement",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "lemerre",
+  "name": "Alphonse Lemerre",
+  "role": "Publisher of the Parnassian poets, passage Choiseul",
+  "eras": [
+   "1872",
+   "1874"
+  ],
+  "haunt": "cafe",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#ecd2bc",
+   "hair": "#8a8a8a",
+   "coat": "#2a2a32"
+  },
+  "lines": [
+   "My poets print on good paper, with good margins. Bring me something worth the paper.",
+   "Leconte de Lisle, Coppée, Sully Prudhomme: all of them started here.",
+   "A new collection? Leave it with me. I read everything myself."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "Passage Choiseul",
+   "area": "Second arrondissement",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "bird",
+  "name": "William Bird",
+  "role": "American journalist and hand-press printer, Three Mountains Press",
+  "eras": [
+   "1925"
+  ],
+  "haunt": "cafe",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#f0d8c4",
+   "hair": "#6a4a2a",
+   "coat": "#4a4a3a"
+  },
+  "lines": [
+   "Every letter set by hand. It takes forever and it's worth it.",
+   "Hemingway's little book is thirty-two pages and the best thing I've printed.",
+   "Mind the press. It's older than both of us."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "Quai d'Anjou",
+   "area": "Île Saint-Louis",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "gallimard",
+  "name": "Gaston Gallimard",
+  "role": "Publisher, Éditions Gallimard",
+  "eras": [
+   "1947"
+  ],
+  "haunt": "cafe",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#ecd2bc",
+   "hair": "#9a9a9a",
+   "coat": "#2a2a2a"
+  },
+  "lines": [
+   "We publish the books that last. The others we publish too, so we can afford those.",
+   "Your contract is on my desk. So is everyone else's.",
+   "Paris reads again. Thank God."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "Gallimard's offices, Saint-Germain",
+   "area": "Seventh arrondissement",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "queneau",
+  "name": "Raymond Queneau",
+  "role": "Novelist and reader at Gallimard",
+  "eras": [
+   "1947"
+  ],
+  "haunt": "cafe",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#f0d8c4",
+   "hair": "#2a2a2a",
+   "coat": "#3a3a3a"
+  },
+  "lines": [
+   "I've read your manuscript. Twice. Once for pleasure.",
+   "I'm writing the same little story ninety-nine different ways. Don't ask.",
+   "The proofs are back. The printer has improved your commas."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "Neuilly",
+   "area": "Neuilly",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "cormon",
+  "name": "Fernand Cormon",
+  "role": "Painter and teacher, master of the Atelier Cormon",
+  "eras": [
+   "1887"
+  ],
+  "haunt": "cafe",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#ecd2bc",
+   "hair": "#3a2a1a",
+   "coat": "#2a2a2a"
+  },
+  "lines": [
+   "Draw the figure first. Colour later. Much later.",
+   "Your outline wanders, Monsieur. Bring it back.",
+   "I painted cavemen for the Salon. My students paint the boulevard."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "Boulevard de Clichy",
+   "area": "Montmartre",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "bourdelle",
+  "name": "Antoine Bourdelle",
+  "role": "Sculptor, teacher at the Grande Chaumière",
+  "eras": [
+   "1925",
+   "1929"
+  ],
+  "haunt": "cafe",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#e8ccb4",
+   "hair": "#5a4a3a",
+   "coat": "#4a3a2a"
+  },
+  "lines": [
+   "Look for the architecture in a body, not the anecdote.",
+   "Clay forgives. Stone doesn't. Learn on clay.",
+   "Rodin taught me what not to do. That's the best lesson."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "Impasse du Maine",
+   "area": "Montparnasse",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "pillet",
+  "name": "Charles Pillet",
+  "role": "Auctioneer at the Hôtel Drouot",
+  "eras": [
+   "1872",
+   "1874",
+   "1887"
+  ],
+  "haunt": "cafe",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#ecd2bc",
+   "hair": "#8a8a8a",
+   "coat": "#1a1a1a"
+  },
+  "lines": [
+   "Lot forty-two. Do I hear a hundred francs? Fifty? Gentlemen, please.",
+   "I've sold Delacroix in this room. I can sell anything.",
+   "Order in the room, or I call the police. I've done it before."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "Rue Drouot",
+   "area": "Ninth arrondissement",
+   "exit": "south"
+  }
+ },
+ {
+  "id": "durand_ruel",
+  "name": "Paul Durand-Ruel",
+  "role": "Picture dealer, champion of the Impressionists",
+  "eras": [
+   "1872",
+   "1874",
+   "1887"
+  ],
+  "haunt": "cafe",
+  "historical": true,
+  "scene_only": true,
+  "look": {
+   "skin": "#ecd2bc",
+   "hair": "#6a5a4a",
+   "coat": "#2a2a2a"
+  },
+  "lines": [
+   "I've bought more of your pictures than anyone. I'm also more in debt than anyone.",
+   "Someone will buy what Paris laughs at today. Wait and see.",
+   "Don't sell cheap at Drouot unless you must. Talk to me first."
+  ],
+  "schedule": "stroller",
+  "home": {
+   "address": "Rue Laffitte",
+   "area": "Ninth arrondissement",
+   "exit": "south"
+  }
  }
 ]
