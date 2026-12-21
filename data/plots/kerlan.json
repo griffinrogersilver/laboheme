@@ -70,6 +70,45 @@
    "outro": "He's heard there's a man from a record company coming to the hootenanny on Wednesday."
   },
   {
+   "id": "fest_noz",
+   "title": "Fest-noz",
+   "intro": "The Bretons of Montparnasse, who came up on the trains from Brest and Quimper and never went home, hold a fest-noz in a hall near the station: a night of dancing in long linked lines.",
+   "objective": "Play the fest-noz with Yann.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:ak_festnoz",
+     "delta": 1,
+     "label": "Play the fest-noz"
+    }
+   ],
+   "actions": [
+    {
+     "id": "ak_festnoz",
+     "label": "Play a fest-noz for the Bretons of Montparnasse",
+     "location": "cafe",
+     "minutes": 240,
+     "once": true,
+     "needs": {
+      "energy": -20,
+      "social": 25,
+      "inspiration": 15
+     },
+     "xp": {
+      "music": 20
+     },
+     "story": {
+      "title": "Fest-noz",
+      "body": "Four hours of an dro and gavotte, the lines of dancers winding round the hall arm in arm, the old men singing the answers back to you. Your voice is gone by midnight and you keep singing anyway."
+     }
+    }
+   ],
+   "rewards": {
+    "rep": 2
+   },
+   "outro": "Nobody at the fest-noz cares whether you're on the radio. They care whether they can dance to you. They can."
+  },
+  {
    "id": "hootenanny",
    "title": "The hootenanny",
    "intro": "Every Wednesday the American Center on boulevard Raspail opens its stage to anyone with a guitar. It's where the folk revival in Paris began.",
@@ -173,6 +212,82 @@
      }
     }
    ]
+  },
+  {
+   "id": "record",
+   "title": "The record",
+   "intro": "You chose what kind of record to make. Now you have to make it.",
+   "intro_if": [
+    {
+     "flag": "kerlan:english",
+     "text": "Strings, a producer from London, songs in English you learned phonetically. The studio is cold and very expensive."
+    },
+    {
+     "flag": "kerlan:own",
+     "text": "The bookshop's back room, two microphones, egg boxes on the walls. Your songs, your way."
+    },
+    {
+     "flag": "kerlan:both",
+     "text": "The big studio, a real band, and your own songs in French. The producer winces at the Breton one and lets you keep it."
+    },
+    {
+     "flag": "kerlan:yann",
+     "text": "A barn in Finistère, Yann's friends, one microphone hung from a beam. The cows can be heard on side two."
+    }
+   ],
+   "objective": "Rehearse twice, then record.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "ak_rehearse",
+     "delta": 2,
+     "label": "Rehearse"
+    },
+    {
+     "type": "counter",
+     "key": "action:ak_record",
+     "delta": 1,
+     "label": "Record"
+    }
+   ],
+   "actions": [
+    {
+     "id": "ak_rehearse",
+     "label": "Rehearse the songs for the record",
+     "location": "home",
+     "minutes": 120,
+     "needs": {
+      "energy": -8,
+      "inspiration": -4
+     },
+     "xp": {
+      "music": 12
+     },
+     "counter": "ak_rehearse"
+    },
+    {
+     "id": "ak_record",
+     "label": "Record the album",
+     "location": "home",
+     "minutes": 360,
+     "once": true,
+     "needs": {
+      "energy": -25,
+      "inspiration": -10
+     },
+     "xp": {
+      "music": 30
+     },
+     "story": {
+      "title": "Twelve songs",
+      "body": "Twelve songs in two days. On the last take of the last song you forget the second verse and sing the first one again, and that's the take they keep."
+     }
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "The record comes out in the spring. You hear it once on the radio, in a taxi, and ask the driver to turn it up."
   },
   {
    "id": "bobino",
