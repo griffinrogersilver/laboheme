@@ -125,6 +125,76 @@
    "blurb": "A dream on the beach where the sea hangs in the sky and doors stand open in the air.",
    "about": "In 1930 Dalí bought a fisherman's hut at Portlligat, by Cadaqués on the Costa Brava, and with Gala grew it over the years into a house of whitewashed rooms. The wind-carved rocks of nearby Cap de Creus turn up again and again in his paintings. His pictures are still under copyright, so this dream is the game's own: none of its images are his.",
    "music": "1971"
+  },
+  {
+   "id": "moulin_galette",
+   "title": "Bal du moulin de la Galette",
+   "artist": "Pierre-Auguste Renoir",
+   "year": "1876",
+   "unlock_by": "renoir",
+   "kind": "Dance game",
+   "public_domain": true,
+   "seconds": 75,
+   "music": "1874",
+   "how": "Waltz with WASD or the stick. Keep your couple in the patches of sunlight as they drift across the floor; the other dancers bump you aside.",
+   "blurb": "A Sunday afternoon dance in Montmartre, with sunlight falling through the leaves.",
+   "about": "Renoir painted the Sunday dances at the Moulin de la Galette in Montmartre in 1876, carrying the big canvas up the hill and posing his friends among the dancers. Shown at the third Impressionist exhibition in 1877, it was bought by Gustave Caillebotte and came to the French state with his bequest. It hangs in the Musée d'Orsay."
+  },
+  {
+   "id": "sainte_victoire",
+   "title": "Mont Sainte-Victoire",
+   "artist": "Paul Cézanne",
+   "year": "1880s–1906",
+   "unlock_by": "cezanne",
+   "kind": "Colour puzzle",
+   "public_domain": true,
+   "seconds": 120,
+   "music": "1874",
+   "how": "Move the brush with WASD, the stick or the mouse. The brush carries one colour; press E (or click) on a cell of the canvas that wants it. Wrong patches cost a little.",
+   "blurb": "Build the mountain above Aix the way Cézanne did, patch of colour by patch of colour.",
+   "about": "The limestone mountain east of Aix-en-Provence was Cézanne's subject again and again, in dozens of oils and watercolours from the 1880s until his death in 1906. He built it from patches of colour laid side by side. In a 1904 letter to the painter Émile Bernard he advised treating nature by the cylinder, the sphere and the cone."
+  },
+  {
+   "id": "chanson_automne",
+   "title": "Chanson d'automne",
+   "artist": "Paul Verlaine",
+   "year": "1866",
+   "unlock_by": "verlaine",
+   "kind": "Catching game",
+   "public_domain": true,
+   "seconds": 100,
+   "music": "1872",
+   "how": "Move along the path with A and D (or the stick). Catch the falling leaves in the poem's order; the dark red leaf carries the line you need next.",
+   "blurb": "Autumn leaves fall, each carrying a line. Catch them in order and the poem comes back.",
+   "about": "Verlaine published Chanson d'automne in his first collection, Poèmes saturniens, in 1866, when he was twenty-two. In June 1944 the BBC broadcast its opening lines to the French Resistance as coded signals that the Allied landings were coming. The French is Verlaine's own."
+  },
+  {
+   "id": "sacred_emily",
+   "title": "Rose is a rose is a rose",
+   "artist": "Gertrude Stein",
+   "year": "1913",
+   "unlock_by": "stein",
+   "kind": "Word snake",
+   "public_domain": true,
+   "seconds": 120,
+   "music": "1925",
+   "how": "Steer with WASD or the stick. Eat the word that comes next in the line (it's outlined in gold); a wrong word scatters elsewhere. Say the line twice.",
+   "blurb": "A word snake: eat rose, is, a in the right order and the sentence grows.",
+   "about": "The line comes from Stein's poem Sacred Emily, written in 1913 and published in Geography and Plays in 1922. It became her emblem: Alice Toklas had it put in a ring on their writing paper. In a lecture in 1935 Stein said that in that line the rose was red for the first time in English poetry for a hundred years."
+  },
+  {
+   "id": "blue_room",
+   "title": "The Blue Room",
+   "artist": "Suzanne Valadon",
+   "year": "1923",
+   "unlock_by": "valadon",
+   "kind": "Pattern game",
+   "public_domain": true,
+   "seconds": 100,
+   "music": "1925",
+   "how": "Each gap in a pattern shows three motifs. Press left, up or right for the one that continues the repeat before the gold square times out.",
+   "blurb": "Finish the patterns of a room: the blue spread, the striped trousers, the wallpaper.",
+   "about": "Valadon painted The Blue Room in 1923: a woman in a camisole and striped trousers lounging on a patterned blue bed with a cigarette and books, taking the old pose of the reclining nude and making it her own. Valadon had begun as a model for Renoir, Puvis de Chavannes and Lautrec before becoming a painter. The picture is in the Centre Pompidou in Paris."
   }
  ]
 }
