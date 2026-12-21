@@ -151,6 +151,7 @@ func _ready() -> void:
 	test_friendship_gates()
 	test_promotion_skills()
 	test_skill_book()
+	test_mentors()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3283,3 +3284,29 @@ func test_skill_book() -> void:
 	Careers.add_xp(Careers.rank_threshold("poet", 4) - Game.career_xp)
 	check(SB.text().contains("your next promotion needs 2"), "a waiting promotion shows under Charm")
 	check(SB.text().contains("xp to"), "with how far to the next level")
+
+
+## Day 191: mentors. A friend who teaches gives a lesson: once a day, never past their level.
+func test_mentors() -> void:
+	Game.new_game("cezanne", {})
+	Game.ui_lock = 0
+	Game.relationships["pissarro"] = 10
+	var opt: Array = Relationships.options("pissarro").filter(func(o): return o[0] == "lesson")
+	check(opt.size() == 1 and not opt[0][2] and opt[0][3] == "needs friendship 30", "Pissarro teaches friends only")
+	Game.relationships["pissarro"] = 40
+	opt = Relationships.options("pissarro").filter(func(o): return o[0] == "lesson")
+	check(opt[0][2], "a friend can ask for a lesson")
+	var before := int(Game.skills_xp.get("painting", 0))
+	Relationships.act("lesson", "pissarro")
+	check(int(Game.skills_xp["painting"]) > before, "the lesson teaches painting")
+	opt = Relationships.options("pissarro").filter(func(o): return o[0] == "lesson")
+	check(not opt[0][2] and opt[0][3] == "one lesson a day", "one lesson a day")
+	Game.day += 1
+	Game.skills_xp["painting"] = Leveling.xp_for_level(8)
+	opt = Relationships.options("pissarro").filter(func(o): return o[0] == "lesson")
+	check(not opt[0][2] and opt[0][3] == "nothing left to teach you", "nobody teaches past their own level")
+	var teachers := 0
+	for n in Data.npcs:
+		if Data.npcs[n].has("teaches"):
+			teachers += 1
+	check(teachers >= 15, "plenty of teachers across the eras (%d)" % teachers)

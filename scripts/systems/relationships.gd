@@ -47,7 +47,25 @@ static func options(id: String) -> Array:
 				out.append(["declare", "Declare your love", true, ""])
 	if can_rival(id):
 		out.append(["argue", "Argue about art", true, ""])
+	# Day 191: mentoring, Sims-style. A friend who teaches can give you a lesson.
+	var t: Dictionary = Data.npcs.get(id, {}).get("teaches", {})
+	if not t.is_empty():
+		var sk: String = t["skill"]
+		var label := "Ask for a lesson in %s (2h)" % Data.skills.get(sk, {}).get("name", sk)
+		var need := LESSON_MIN_FRIENDSHIP
+		if Game.relationship(id) < need:
+			out.append(["lesson", label, false, "needs friendship %d" % need])
+		elif Game.skill_level(sk) >= int(t["level"]):
+			out.append(["lesson", label, false, "nothing left to teach you"])
+		elif Game.has_flag("lesson:%s:%d" % [id, Game.day]):
+			out.append(["lesson", label, false, "one lesson a day"])
+		else:
+			out.append(["lesson", label, true, ""])
 	return out
+
+
+const LESSON_MIN_FRIENDSHIP := 30
+const LESSON_XP := 40
 
 
 static func act(kind: String, id: String) -> String:
@@ -83,6 +101,17 @@ static func act(kind: String, id: String) -> String:
 			else:
 				Game.romance[id] = maxi(0, romance(id) - 10)
 				line = _line("declare_no")
+		"lesson":   # day 191
+			var t: Dictionary = Data.npcs[id]["teaches"]
+			Game.advance_time(120)
+			Game.set_flag("lesson:%s:%d" % [id, Game.day])
+			Game.add_skill_xp(t["skill"], LESSON_XP)
+			Game.change_need("energy", -8.0)
+			Game.change_need("inspiration", 6.0)
+			Game.relationships[id] = clampi(Game.relationship(id) + 2, -100, 100)
+			Game.last_seen[id] = Game.day
+			Game.bump("lesson")
+			line = String(t.get("how", "You learn something."))
 		"argue":
 			Game.advance_time(45)
 			Game.rivalry[id] = mini(100, rivalry(id) + 15)

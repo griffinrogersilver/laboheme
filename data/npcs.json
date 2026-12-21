@@ -171,7 +171,12 @@
      "Mathilde cries. The baby cries. I think of you."
     ]
    }
-  ]
+  ],
+  "teaches": {
+   "skill": "poetry",
+   "level": 7,
+   "how": "He reads your poem aloud, crosses out half, and the rest sings."
+  }
  },
  {
   "id": "mathilde",
@@ -250,6 +255,11 @@
    "address": "10 rue de Buci",
    "area": "Saint-Germain",
    "exit": "south"
+  },
+  "teaches": {
+   "skill": "poetry",
+   "level": 8,
+   "how": "He goes through your lines one syllable at a time, and is kinder than you deserve."
   }
  },
  {
@@ -847,6 +857,11 @@
    "address": "27 rue de Fleurus",
    "area": "Luxembourg",
    "exit": "south"
+  },
+  "teaches": {
+   "skill": "prose",
+   "level": 7,
+   "how": "Begin over again, she says, and concentrate."
   }
  },
  {
@@ -1110,6 +1125,11 @@
    "address": "A hotel room in Pigalle, paid by the week",
    "area": "Pigalle",
    "exit": "north"
+  },
+  "teaches": {
+   "skill": "music",
+   "level": 6,
+   "how": "He taps out the rhythm on the table until you feel it in your shoulders."
   }
  },
  {
@@ -1337,6 +1357,11 @@
    "address": "A room in Pigalle",
    "area": "Pigalle",
    "exit": "north"
+  },
+  "teaches": {
+   "skill": "music",
+   "level": 5,
+   "how": "He teaches you to put a song across to a room that's still eating."
   }
  },
  {
@@ -1527,6 +1552,11 @@
    "address": "18 rue Séguier",
    "area": "Saint-Germain",
    "exit": "south"
+  },
+  "teaches": {
+   "skill": "prose",
+   "level": 7,
+   "how": "Write simply, he says, and mean it."
   }
  },
  {
@@ -1645,6 +1675,11 @@
    "address": "36 rue de Montpensier, Palais-Royal",
    "area": "Palais-Royal",
    "exit": "north"
+  },
+  "teaches": {
+   "skill": "poetry",
+   "level": 8,
+   "how": "He talks for two hours and you remember all of it."
   }
  },
  {
@@ -1782,6 +1817,11 @@
    "address": "42 rue Fontaine",
    "area": "Pigalle",
    "exit": "north"
+  },
+  "teaches": {
+   "skill": "poetry",
+   "level": 7,
+   "how": "He lectures you on automatic writing, then makes you do it."
   }
  },
  {
@@ -1851,6 +1891,11 @@
    "address": "A flat in the north of Paris",
    "area": "",
    "exit": "north"
+  },
+  "teaches": {
+   "skill": "poetry",
+   "level": 7,
+   "how": "He talks about images: two far-apart things set side by side."
   }
  },
  {
@@ -1893,7 +1938,12 @@
      "You were always the best thing in the photographs, Kiki."
     ]
    }
-  ]
+  ],
+  "teaches": {
+   "skill": "painting",
+   "level": 6,
+   "how": "He shows you how to see a picture before you make it."
+  }
  },
  {
   "id": "kiki",
@@ -2055,7 +2105,12 @@
    "address": "The pink house at Giverny",
    "door": "giverny_house"
   },
-  "character": "monet"
+  "character": "monet",
+  "teaches": {
+   "skill": "painting",
+   "level": 9,
+   "how": "He sits you in front of the pond and says nothing for an hour, then one sentence."
+  }
  },
  {
   "id": "blanche",
@@ -2355,7 +2410,12 @@
      "Half an allowance is still an allowance, Paul. Paint."
     ]
    }
-  ]
+  ],
+  "teaches": {
+   "skill": "painting",
+   "level": 8,
+   "how": "He walks you out into the fields and makes you look at the colour of shadows."
+  }
  },
  {
   "id": "foujita",
@@ -2383,6 +2443,11 @@
   "home": {
    "address": "A studio near the carrefour Vavin",
    "exit": "east"
+  },
+  "teaches": {
+   "skill": "painting",
+   "level": 7,
+   "how": "He shows you his fine line and his white, and won't say how he makes it."
   }
  },
  {
@@ -2514,7 +2579,12 @@
      "Paint, then. We'll talk when you're ready."
     ]
    }
-  ]
+  ],
+  "teaches": {
+   "skill": "prose",
+   "level": 7,
+   "how": "He shows you his notebooks: everything observed, nothing invented."
+  }
  },
  {
   "id": "bastien",
@@ -3382,6 +3452,11 @@
    "address": "Rue Victor-Massé",
    "area": "Montmartre",
    "exit": "south"
+  },
+  "teaches": {
+   "skill": "charm",
+   "level": 7,
+   "how": "He shows you how to hold a room: insult it, flatter it, never let it go."
   }
  },
  {
@@ -3545,6 +3620,11 @@
    "address": "Neuilly",
    "area": "Neuilly",
    "exit": "south"
+  },
+  "teaches": {
+   "skill": "prose",
+   "level": 7,
+   "how": "He shows you a hundred ways to tell the same story."
   }
  },
  {
@@ -3572,6 +3652,11 @@
    "address": "Boulevard de Clichy",
    "area": "Montmartre",
    "exit": "south"
+  },
+  "teaches": {
+   "skill": "painting",
+   "level": 6,
+   "how": "Correct the drawing, then the drawing, then the drawing."
   }
  },
  {
@@ -3658,6 +3743,11 @@
    "address": "Rue Laffitte",
    "area": "Ninth arrondissement",
    "exit": "south"
+  },
+  "teaches": {
+   "skill": "commerce",
+   "level": 8,
+   "how": "He explains how to make a market for pictures nobody wants yet."
   }
  },
  {
