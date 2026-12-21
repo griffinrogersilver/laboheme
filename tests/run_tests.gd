@@ -146,6 +146,7 @@ func _ready() -> void:
 	test_life_places_4()
 	test_life_places_5()
 	test_skill_gates()
+	test_skill_unlocks()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3157,3 +3158,39 @@ func test_skill_gates() -> void:
 	Game.new_game("hemingway", {})
 	Game.ui_lock = 0
 	check(Plots.cond_progress("hemingway", {"type": "skill", "skill": "prose", "level": 6, "label": "Prose level 6"}).ends_with("(you: 4)"), "the journal shows where you are")
+
+
+## Day 185: skill unlocks open at levels 3, 5 and 7 of every skill, hidden until you're close.
+func test_skill_unlocks() -> void:
+	var SG = load("res://scripts/systems/skill_gates.gd")
+	for s in Game.SKILL_KEYS:
+		var lv: Array = SG.all_unlocks().filter(func(u): return u["skill"] == s).map(func(u): return u["level"])
+		check(lv.has(3) and lv.has(5) and lv.has(7), "%s opens something at 3, 5 and 7" % s)
+	Game.new_game("hemingway", {})
+	Game.ui_lock = 0
+	var col: Dictionary = {}
+	var ghost: Dictionary = {}
+	for a in Game.actions_at("bookshop"):
+		if a["id"] == "prose_column":
+			col = a
+	for a in Game.actions_at("home"):
+		if a["id"] == "prose_ghost":
+			ghost = a
+	check(Careers.action_blocker(col) == "", "Hemingway (Prose 4) can write a column")
+	check(not SG.unlock_visible(ghost), "ghost-writing (Prose 7) is hidden three levels away")
+	Game.skills_xp["prose"] = Leveling.xp_for_level(5)
+	check(SG.unlock_visible(ghost) and Careers.action_blocker(ghost) != "", "at Prose 5 it shows, locked")
+	Game.skills_xp["prose"] = Leveling.xp_for_level(7)
+	check(Careers.action_blocker(ghost) == "", "and opens at Prose 7")
+	Game.new_game("van_gogh", {})
+	Game.ui_lock = 0
+	var salon: Dictionary = {}
+	for a in Game.actions_at("salon"):
+		if a["id"] == "charm_court":
+			salon = a
+	for a in Game.actions_at("cafe"):
+		if a["id"] == "charm_court":
+			salon = a
+	check(not SG.unlock_visible(salon), "Van Gogh (Charm 1) doesn't see holding court (Charm 7) at all")
+	check(SG.next_unlock("charm").get("level", 0) == 3, "his next Charm unlock is at 3")
+	check(SG.unlocks_at("charm", 3).size() >= 1, "level 3 opens something")

@@ -399,6 +399,16 @@ for _pid, _p in plots.items():
         for _cd in _s.get("conditions", []):
             if _cd.get("type") == "skill" and _cd.get("skill") not in _skill_ids:
                 errors.append(f"plot {_pid} step {_s['id']}: unknown skill {_cd.get('skill')}")
+# Day 185: skill unlocks carry exactly the skill they open on, at levels 2-10.
+for _l in load("locations.json") or []:
+    for _a in _l.get("actions", []):
+        if _a.get("unlock"):
+            _sk = (_a.get("requires") or {}).get("skill") or {}
+            if len(_sk) != 1:
+                errors.append(f"location {_l['id']} action {_a['id']}: an unlock needs exactly one skill")
+            for _s, _lv in _sk.items():
+                if _s not in _skill_ids or not (isinstance(_lv, int) and 2 <= _lv <= 10):
+                    errors.append(f"location {_l['id']} action {_a['id']}: bad unlock {_s} {_lv}")
 _choice_flags = {f"{_pid}:{_c['id']}" for _pid, _p in plots.items() for _s in _p.get("steps", []) for _c in _s.get("choices", [])}
 # day 159: flags that story actions set count as choices too (e.g. Verlaine's evening at home)
 _choice_flags |= {_f for _p in plots.values() for _s in _p.get("steps", []) for _a in _s.get("actions", []) for _f in _a.get("set_flags", [])}

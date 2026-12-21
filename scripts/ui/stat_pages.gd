@@ -71,6 +71,10 @@ static func _skills() -> Array:
 	for k in keys:
 		var xp := int(Game.skills_xp.get(k, 0))
 		var note := ("story needs %d" % int(needs[k])) if needs.has(k) else ""
+		if note == "":   # day 185: otherwise, what the next level opens
+			var nu: Dictionary = SkillGates.next_unlock(k)
+			if not nu.is_empty():
+				note = "unlock at %d" % int(nu["level"])
 		out.append(row("%s %d" % [String(k).capitalize(), Leveling.level_for_xp(xp)], Leveling.progress(xp), note, BAD if needs.has(k) else UiKit.GOLD))
 	return out
 

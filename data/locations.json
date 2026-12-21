@@ -142,6 +142,79 @@
      "commerce": 10
     },
     "note": "Day 182: practice at home, Sims-style: slow but always there."
+   },
+   {
+    "id": "poet_long",
+    "label": "Write the long poem",
+    "minutes": 300,
+    "requires": {
+     "skill": {
+      "poetry": 7
+     }
+    },
+    "unlock": true,
+    "hint": "Hundreds of lines, all of them yours.",
+    "needs": {
+     "energy": -20,
+     "inspiration": -25
+    },
+    "produce": {
+     "type": "poem",
+     "skill": "poetry",
+     "base_value": 110
+    },
+    "xp": {
+     "poetry": 20
+    }
+   },
+   {
+    "id": "music_cycle",
+    "label": "Compose a song cycle",
+    "minutes": 300,
+    "requires": {
+     "skill": {
+      "music": 7
+     }
+    },
+    "unlock": true,
+    "hint": "Eight songs that belong together.",
+    "needs": {
+     "energy": -18,
+     "inspiration": -25
+    },
+    "produce": {
+     "type": "song",
+     "skill": "music",
+     "base_value": 110
+    },
+    "xp": {
+     "music": 20
+    }
+   },
+   {
+    "id": "prose_ghost",
+    "label": "Ghost-write a rich man's memoirs",
+    "minutes": 300,
+    "requires": {
+     "skill": {
+      "prose": 7
+     }
+    },
+    "unlock": true,
+    "hint": "His life, your sentences, his name on the cover.",
+    "earn": {
+     "base": 30,
+     "per_level": 3,
+     "skill": "prose"
+    },
+    "earn_label": "for the memoirs",
+    "needs": {
+     "energy": -18,
+     "inspiration": -10
+    },
+    "xp": {
+     "prose": 12
+    }
    }
   ]
  },
@@ -210,6 +283,69 @@
     "xp": {
      "prose": 3
     }
+   },
+   {
+    "id": "charm_meal",
+    "label": "Charm a free supper out of the regulars",
+    "minutes": 90,
+    "requires": {
+     "skill": {
+      "charm": 3
+     }
+    },
+    "unlock": true,
+    "hint": "They like you now. Someone always buys.",
+    "needs": {
+     "hunger": 35,
+     "social": 12
+    },
+    "xp": {
+     "charm": 4
+    }
+   },
+   {
+    "id": "charm_court",
+    "label": "Hold court at your table",
+    "minutes": 120,
+    "requires": {
+     "skill": {
+      "charm": 7
+     }
+    },
+    "unlock": true,
+    "hint": "People come to the café to hear you talk.",
+    "needs": {
+     "social": 30,
+     "inspiration": 12
+    },
+    "rep": 3,
+    "xp": {
+     "charm": 4
+    }
+   },
+   {
+    "id": "poet_order",
+    "label": "Write verses to order: weddings, birthdays, love letters",
+    "minutes": 60,
+    "requires": {
+     "skill": {
+      "poetry": 3
+     }
+    },
+    "unlock": true,
+    "hint": "Cheap rhymes for other people's feelings.",
+    "earn": {
+     "base": 3,
+     "per_level": 0.8,
+     "skill": "poetry"
+    },
+    "earn_label": "for verses",
+    "needs": {
+     "inspiration": -4
+    },
+    "xp": {
+     "poetry": 6
+    }
    }
   ]
  },
@@ -243,6 +379,56 @@
     },
     "xp": {
      "painting": 4
+    }
+   },
+   {
+    "id": "paint_teach",
+    "label": "Teach a drawing class",
+    "minutes": 180,
+    "requires": {
+     "skill": {
+      "painting": 5
+     }
+    },
+    "unlock": true,
+    "hint": "The students are bad and pay well.",
+    "earn": {
+     "base": 14,
+     "per_level": 1.5,
+     "skill": "painting"
+    },
+    "earn_label": "for the class",
+    "needs": {
+     "energy": -10,
+     "social": 10
+    },
+    "xp": {
+     "painting": 4,
+     "charm": 4
+    }
+   },
+   {
+    "id": "paint_master",
+    "label": "Paint the big picture you've been planning for years",
+    "minutes": 360,
+    "requires": {
+     "skill": {
+      "painting": 7
+     }
+    },
+    "unlock": true,
+    "hint": "A day's work that might be the one they remember.",
+    "needs": {
+     "energy": -25,
+     "inspiration": -20
+    },
+    "produce": {
+     "type": "painting",
+     "skill": "painting",
+     "base_value": 110
+    },
+    "xp": {
+     "painting": 20
     }
    }
   ]
@@ -283,6 +469,27 @@
     "xp": {
      "charm": 3
     }
+   },
+   {
+    "id": "charm_salon",
+    "label": "Talk your way into the best salon in town",
+    "minutes": 150,
+    "requires": {
+     "skill": {
+      "charm": 5
+     }
+    },
+    "unlock": true,
+    "hint": "Hostesses remember a good guest.",
+    "needs": {
+     "social": 25,
+     "inspiration": 8,
+     "energy": -6
+    },
+    "rep": 2,
+    "xp": {
+     "charm": 6
+    }
    }
   ]
  },
@@ -305,6 +512,55 @@
     "xp": {
      "painting": 5,
      "commerce": 2
+    }
+   },
+   {
+    "id": "com_broker",
+    "label": "Broker a sale between two friends",
+    "minutes": 150,
+    "requires": {
+     "skill": {
+      "commerce": 5
+     }
+    },
+    "unlock": true,
+    "hint": "A painter who needs money, a doctor who wants a picture, and you in between.",
+    "earn": {
+     "base": 12,
+     "per_level": 1.5,
+     "skill": "commerce"
+    },
+    "earn_label": "commission on the sale",
+    "needs": {
+     "social": 8
+    },
+    "rep": 1,
+    "xp": {
+     "commerce": 8
+    }
+   },
+   {
+    "id": "com_private",
+    "label": "Arrange a private sale for a collector",
+    "minutes": 180,
+    "requires": {
+     "skill": {
+      "commerce": 7
+     }
+    },
+    "unlock": true,
+    "hint": "Discreet, well paid, and nobody's business.",
+    "earn": {
+     "base": 25,
+     "per_level": 2.5,
+     "skill": "commerce"
+    },
+    "earn_label": "from the private sale",
+    "needs": {
+     "energy": -6
+    },
+    "xp": {
+     "commerce": 10
     }
    }
   ]
@@ -346,6 +602,55 @@
     "earn_label": "for proofreading",
     "xp": {
      "prose": 4
+    }
+   },
+   {
+    "id": "prose_column",
+    "label": "Write a column for a little paper",
+    "minutes": 120,
+    "requires": {
+     "skill": {
+      "prose": 3
+     }
+    },
+    "unlock": true,
+    "hint": "Six hundred words on anything, by Thursday.",
+    "earn": {
+     "base": 9,
+     "per_level": 1,
+     "skill": "prose"
+    },
+    "earn_label": "for the column",
+    "needs": {
+     "inspiration": -6
+    },
+    "xp": {
+     "prose": 8
+    }
+   },
+   {
+    "id": "prose_review",
+    "label": "Review a new book",
+    "minutes": 150,
+    "requires": {
+     "skill": {
+      "prose": 5
+     }
+    },
+    "unlock": true,
+    "hint": "Kind or cruel, they read you now.",
+    "earn": {
+     "base": 10,
+     "per_level": 1,
+     "skill": "prose"
+    },
+    "earn_label": "for the review",
+    "needs": {
+     "inspiration": -4
+    },
+    "rep": 2,
+    "xp": {
+     "prose": 8
     }
    }
   ]
@@ -397,6 +702,30 @@
     "xp": {
      "commerce": 5
     }
+   },
+   {
+    "id": "com_flea",
+    "label": "Buy cheap and sell dear at the flea market",
+    "minutes": 120,
+    "requires": {
+     "skill": {
+      "commerce": 3
+     }
+    },
+    "unlock": true,
+    "hint": "You know what things are worth now.",
+    "earn": {
+     "base": 6,
+     "per_level": 1,
+     "skill": "commerce"
+    },
+    "earn_label": "at the flea market",
+    "needs": {
+     "energy": -8
+    },
+    "xp": {
+     "commerce": 8
+    }
    }
   ]
  },
@@ -436,6 +765,52 @@
      "skill": "charm"
     },
     "earn_label": "for a night behind the bar"
+   },
+   {
+    "id": "poet_recite",
+    "label": "Recite to a full room",
+    "minutes": 90,
+    "requires": {
+     "skill": {
+      "poetry": 5
+     }
+    },
+    "unlock": true,
+    "hint": "They go quiet when you stand up now.",
+    "needs": {
+     "social": 15,
+     "inspiration": 6
+    },
+    "rep": 2,
+    "xp": {
+     "poetry": 6,
+     "charm": 3
+    }
+   },
+   {
+    "id": "music_accompany",
+    "label": "Accompany another singer",
+    "minutes": 150,
+    "requires": {
+     "skill": {
+      "music": 5
+     }
+    },
+    "unlock": true,
+    "hint": "Anyone can play; you make them sound better.",
+    "earn": {
+     "base": 12,
+     "per_level": 1.5,
+     "skill": "music"
+    },
+    "earn_label": "for the evening",
+    "needs": {
+     "energy": -10,
+     "social": 12
+    },
+    "xp": {
+     "music": 8
+    }
    }
   ]
  },
@@ -530,6 +905,58 @@
      "inspiration": 16,
      "energy": 4
     }
+   },
+   {
+    "id": "paint_street",
+    "label": "Draw portraits of passers-by for a few sous",
+    "minutes": 120,
+    "requires": {
+     "skill": {
+      "painting": 3
+     }
+    },
+    "unlock": true,
+    "hint": "Quick likenesses, paid on the spot.",
+    "earn": {
+     "base": 8,
+     "per_level": 1,
+     "skill": "painting"
+    },
+    "earn_label": "for portraits",
+    "needs": {
+     "energy": -8,
+     "social": 6
+    },
+    "xp": {
+     "painting": 8
+    },
+    "weather": "dry"
+   },
+   {
+    "id": "music_busk",
+    "label": "Busk on the quay",
+    "minutes": 90,
+    "requires": {
+     "skill": {
+      "music": 3
+     }
+    },
+    "unlock": true,
+    "hint": "An open case and a good spot by the bridge.",
+    "earn": {
+     "base": 4,
+     "per_level": 1,
+     "skill": "music"
+    },
+    "earn_label": "from passers-by",
+    "needs": {
+     "energy": -8,
+     "social": 8
+    },
+    "xp": {
+     "music": 6
+    },
+    "weather": "dry"
    }
   ],
   "outdoor": true
