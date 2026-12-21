@@ -47,6 +47,10 @@ static func run(char_id: String) -> Dictionary:
 				_force_all(step)   # move on, so the rest of the story is still tested
 				continue
 			for c in step.get("conditions", []):
+				# Day 184: stop when the step moves on mid-way, or the old step's story actions
+				# (no longer offered) look like dead ends.
+				if Plots.current_step(pid).get("id", "") != step.get("id", ""):
+					break
 				if not Plots._cond_ok(pid, c):
 					_try(c, report, key)
 		for pid in mine:
@@ -82,6 +86,8 @@ static func _try(c: Dictionary, report: Dictionary, where: String) -> void:
 					_work()
 			elif key.begins_with("submit:"):
 				_do_special("enter_exhibition", key.substr(7))
+			elif key == "chapter" and Game.chapters.size() >= 8:
+				_do_special("finish_novel", "")   # day 184: the draft is full; a player finishes it
 			elif SPECIALS.has(key):
 				_do_special(SPECIALS[key], "")
 			elif key.begins_with("talk:"):
@@ -128,8 +134,10 @@ static func _do_action_for(key: String) -> bool:
 	var want := key.substr(7) if key.begins_with("action:") else ""
 	for loc in Data.locations:
 		for a in Game.actions_at(loc):
+			# Day 184: "create:poem" wants a poem, not whatever is made first.
+			var kind := key.substr(7) if key.begins_with("create:") else ""
 			var hit: bool = (want != "" and a.get("id", "") == want) or a.get("counter", "") == key \
-				or (key.begins_with("create") and a.has("produce"))
+				or (key.begins_with("create") and a.has("produce") and (kind == "" or String(a["produce"].get("type", "")) == kind))
 			if hit:
 				_perform(a)
 				return true
