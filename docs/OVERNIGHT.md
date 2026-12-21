@@ -22,7 +22,7 @@ PC sync, CI green). Notify the owner's phone **only for problems**.
 
 - [x] Decisions in all eleven later chapters (days 197, 199)
 - [x] Day 200: checkpoint 50 (run 1)
-- [ ] Deepen stories: a second decision in the first stories that have only one, starting with
+- [x] Deepen stories: a second decision in the first stories that have only one, starting with
       the shortest; keep 2–4 steps plus 1–2 choices per chapter
       - [x] Verlaine (Rimbaud's lodging), Renoir (the Bal), Colette (Rozven), Kerlan (creative #1) — run 1
       - [x] Guest stories 1872, 1874, 1887: Jeanne's petition, Jules's master, Théo's strike (creative #2–4) — run 2
@@ -30,14 +30,14 @@ PC sync, CI green). Notify the owner's phone **only for problems**.
       - [ ] Morrison's second decision (deferred: his story has 6 steps and 1 decision, within the guideline)
 - [x] Kiki's later chapter (1947), creative decision #8 — run 3
 - [x] Dalí's later chapter (1971, the Meurice), creative decision #9 — run 4
-- [ ] More life places, tied to lives and events (each new place's look is an art decision)
+- [x] More life places, tied to lives and events (each new place's look is an art decision)
       - [x] Vallauris (Picasso 1947), Rozven (Colette 1925), Brest (Kerlan 1971, if she goes home); creative #11 — run 5
       - [x] Essoyes (Renoir 1887; creative #12); Pamplona and the Riviera opened to 1929 — run 6
       - Note (run 6): the bot's Dalí now takes ~35 days on the Goemans step: the exhibition jury
         rolls dice and meets every 14 days, so two refusals cost a month. Luck, not a game change
         (new actions shift the bot's random sequence). The bot now also only works where the life
         can get to (`test/bot-reachable`).
-- [ ] Day 203: progress report 199–203
-- [ ] Release notes for v3.4.0 (everything since v3.3.0), publish `release/v3.4.0`, check CI
-      builds and the GitHub release
+- [x] Day 203: progress report 199–203 — run 7
+- [x] Release notes for v3.4.0 (docs/release-notes-v3.4.0.md) — run 7
+- [ ] Publish `release/v3.4.0`, check CI builds and the GitHub release — run 8
 - [ ] Morning: summary in docs/STATUS.md (refreshed) and the questions ready
