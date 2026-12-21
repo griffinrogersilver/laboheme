@@ -3,6 +3,8 @@
 A pixel-art life sim of bohemian Paris across several eras, in Godot 4.8 (GDScript).
 Read **docs/ARCHITECTURE.md** before changing code: it's the component map and has the recipes.
 **docs/STATUS.md** is the current stopping point; **docs/PLAN.md** is the schedule.
+**docs/REBUILD_PROMPT.md** is the owner's resume-or-rebuild prompt: keep its sections C and F
+current when something big changes.
 
 ## How the owner wants work run
 - **Run on your own.** Make reasonable calls and record them under *Decisions* in the next

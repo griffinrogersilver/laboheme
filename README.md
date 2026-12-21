@@ -215,6 +215,10 @@ early-1920s Paris lives in "1925").
 
 ---
 
+## Resume or rebuild with an agent
+
+[docs/REBUILD_PROMPT.md](docs/REBUILD_PROMPT.md) is a prompt to paste into a new Claude Code session: it finds the newest copy of the project (GitHub, the PC, or a backup bundle) and carries on, or rebuilds the game from the written specification if every copy is lost.
+
 ## Recreate every 4-day checkpoint
 
 This script rebuilds the project exactly as it stood at the end of **every 4-day checkpoint: day 4, 8, 12, … 88** (and each later one automatically).
