@@ -137,6 +137,55 @@
    ]
   },
   {
+   "id": "petition",
+   "title": "The petition",
+   "intro": "A schoolteacher on the quai is collecting names for a petition: mercy for the deported Communards. Signing it can cost you work, or worse. Jeanne looks at you.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:after_the_fire:petition",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "sign",
+     "label": "Sign it with her",
+     "text": "Two names among four hundred. Nothing happens for eight years, and then it does. (Calls for an amnesty began at once; it came in 1880.)",
+     "rewards": {
+      "needs": {
+       "social": 10
+      },
+      "rep": 1
+     }
+    },
+    {
+     "id": "wait",
+     "label": "Tell her to wait until it's safer",
+     "text": "She nods, and doesn't sign, and doesn't forgive you either, quite.",
+     "rewards": {
+      "needs": {
+       "inspiration": 5
+      }
+     }
+    },
+    {
+     "id": "speak",
+     "label": "Speak for Gabriel to someone who matters",
+     "text": "You find words that make a deputy's secretary write Gabriel's name down. It doesn't free him, but his letters start to arrive.",
+     "rewards": {
+      "needs": {
+       "social": 15
+      }
+     },
+     "requires": {
+      "charm": 4
+     }
+    }
+   ]
+  },
+  {
    "id": "country",
    "title": "Out of the city",
    "intro": "\"I need to see a field,\" says Jeanne. \"Any field.\"",

@@ -72,6 +72,53 @@
    ]
   },
   {
+   "id": "strike",
+   "title": "The strike",
+   "intro": "The riveters stop work: the days are long, the wind is cold up on the second platform, and they want more pay for the height. Théo asks what you'd do.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:iron_tower:strike",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "join",
+     "label": "Tell him to strike with the others",
+     "text": "Monsieur Eiffel raises their pay, and gives a bonus to every man who stays until the end. (The tower's workers struck in 1888 and won a raise.)",
+     "rewards": {
+      "needs": {
+       "social": 15
+      }
+     }
+    },
+    {
+     "id": "work",
+     "label": "Tell him to keep working",
+     "text": "The foreman notices him. So do the other men.",
+     "rewards": {
+      "money": 10
+     }
+    },
+    {
+     "id": "talk",
+     "label": "Help the men put their case to the engineers",
+     "text": "You write it out plainly: the hours, the cold, the height. It's read, and answered.",
+     "rewards": {
+      "rep": 2,
+      "needs": {
+       "social": 10
+      }
+     },
+     "requires": {
+      "prose": 4
+     }
+    }
+   ]
+  },
+  {
    "id": "galette",
    "title": "Sunday",
    "intro": "On Sunday the site is silent. \"Take me somewhere they dance,\" says Théo.",
