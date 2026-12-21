@@ -664,3 +664,13 @@ group album, the *Album zutique*, survives.
 *This guide is kept up to date with the game: the tables in sections 2, 4 and 6 are generated
 from the game's data by `tools/fact_fiction.py`, and the tests fail if they fall behind. If you
 find a mistake, the sources are in [HISTORY.md](HISTORY.md).*
+
+## Lessons (day 191)
+
+Friends who teach will give you a lesson. Some of this is documented: Pissarro taught Cézanne
+(and later Gauguin) to paint out of doors; Cormon ran a teaching studio where Lautrec, Van Gogh
+and Bernard studied; Blanche Hoschedé-Monet was Monet's pupil; Stein read and corrected
+Hemingway's early work; Banville and Verlaine read young poets' work. Others (Zola, Salis,
+Durand-Ruel, Foujita, Man Ray, Éluard, Breton, Cocteau, Queneau, Camus) gave advice, held court
+or ran circles where people learned, and the game turns that into lessons. The lines they
+say are invented.
