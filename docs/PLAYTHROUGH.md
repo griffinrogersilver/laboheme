@@ -24,3 +24,15 @@ story that can't be finished fails the build. Each life's line is printed as `PL
 The bot is quick where a story is mostly talking and story actions, so very short counts
 (Lautrec, Stein, Fitzgerald, Satie) mean those stories need no grinding, not that they're short
 to play: a player walks between places and looks after needs.
+
+## Day 184: what the bot's numbers mean
+
+Since day 184 the bot plays like a determined player: it chases reputation with the actions that
+bring it, sells or works for money, trains a gated skill with the action that raises it most,
+makes the kind of work a goal asks for, finishes a full draft before writing more, and stops as
+soon as a step moves on. Every life now finishes with no slow steps and no dead ends.
+
+It also does many actions a day without minding the clock, so its "days" are not a measure of
+pacing: it proves every story can be finished. Pacing is the balance simulator's job
+(`python3 tools/balance_sim.py <era> 30 10`), and the skill gates were set against it: a level or
+two above where each life starts, where a focused player gains a level in roughly a week.

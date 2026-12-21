@@ -859,3 +859,13 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 - Day 180: checkpoint.
 
 **Verified:** 5644/5644 tests in the Godot editor on the target machine, including every life's playthrough; CI green; smoke shots of all seven new places checked by eye.
+
+## Checkpoint 46 — Day 184 (skill gates; a bot that plays like a player)
+
+**Built**
+- Day 181: life places 5: Arcueil (Satie), Saint-Bernard (Valadon), Malromé (Lautrec), Belley (Stein).
+- Day 182: skill gates, Sims-style: 55 story beats gated on skills, 20 skill-locked options, practice at home for every skill, the journal and stats hub show what the story needs.
+- Day 183: smoke shot of a locked option (and the story-choice shot repaired); progress report 179–183.
+- Day 184: the playthrough bot chases reputation and money, makes the right kind of work, finishes full drafts and stops when a step moves on: every life finishes with no slow steps and no dead ends. Checkpoint.
+
+**Verified:** 5821/5821 tests in the Godot editor on the target machine and in CI; smoke shots checked by eye.
