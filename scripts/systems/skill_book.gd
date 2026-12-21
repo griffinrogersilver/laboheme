@@ -17,7 +17,9 @@ static func text() -> String:
 		s += "Learning at the usual pace. Inspired, you'd learn a quarter faster.\n"
 	var story: Dictionary = SkillGates.story_needs()
 	var promo: Dictionary = _promotion_needs()
-	for k in Game.SKILL_KEYS:
+	var keys: Array = Game.SKILL_KEYS.duplicate()   # your strongest skills first
+	keys.sort_custom(func(a, b): return int(Game.skills_xp.get(a, 0)) > int(Game.skills_xp.get(b, 0)))
+	for k in keys:
 		var xp := int(Game.skills_xp.get(k, 0))
 		var lvl := Leveling.level_for_xp(xp)
 		s += "\n[b]%s[/b]  %s  level %d" % [SkillGates.skill_name(k), "■".repeat(lvl) + "□".repeat(10 - lvl), lvl]
