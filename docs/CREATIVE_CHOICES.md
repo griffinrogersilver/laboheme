@@ -111,6 +111,23 @@ Where: `data/plots/contact_sheets.json`, after the Latin Quarter.
 
 Swap for 5–7: replace the one decision step in each guest story.
 
+### 8. Kiki's later chapter (1947): story direction
+
+Where: `data/plots/kiki_1947.json` (new). History fixes the frame: after the war Kiki sang in
+Montparnasse cafés, Man Ray was in Hollywood (1940–51) and Foujita in Japan; she died in 1953.
+
+- **A. Queen without a court** *(built)*. Singing the old songs café to café; the 1947
+  guest-story photographer Odile photographs her; a decision whether to write to Man Ray
+  (friendship option: send him the photograph); painting again; an honest ending.
+- **B. Letters to Hollywood.** The whole chapter as a correspondence with Man Ray: each step
+  a letter and what it brings back (memories as playable flashback beats).
+- **C. Kiki the painter.** She aims for a second show of her paintings; the steps are making
+  the pictures, finding a gallery, and the opening.
+- **D. A cabaret of her own.** Kiki fronts a small Montparnasse cabaret: hiring, the opening
+  night, keeping it afloat. More invented, more management play.
+
+Swap: replace the steps in one JSON file (an hour or so, with tests).
+
 ## Settled
 
 (none yet)

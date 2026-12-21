@@ -514,6 +514,13 @@ café can play it.
 - The 343 and the insults, Charlie Hebdo cover of 12 April 1971; Beauvoir at 11 bis rue
   Schœlcher.
 
+## Day 201: Kiki in 1947
+
+- Kiki after the war, singing in Montparnasse cafés; Man Ray in Hollywood 1940–51; Foujita in
+  Japan until 1949; her death in 1953 and Foujita at the funeral (Billy Klüver and Julie
+  Martin, *Kiki's Paris*, 1989). Her 1927 exhibition of paintings at the galerie Au Sacre du
+  Printemps sold out.
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.
