@@ -33,6 +33,10 @@ PC sync, CI green). Notify the owner's phone **only for problems**.
 - [ ] More life places, tied to lives and events (each new place's look is an art decision)
       - [x] Vallauris (Picasso 1947), Rozven (Colette 1925), Brest (Kerlan 1971, if she goes home); creative #11 — run 5
       - [x] Essoyes (Renoir 1887; creative #12); Pamplona and the Riviera opened to 1929 — run 6
+      - Note (run 6): the bot's Dalí now takes ~35 days on the Goemans step: the exhibition jury
+        rolls dice and meets every 14 days, so two refusals cost a month. Luck, not a game change
+        (new actions shift the bot's random sequence). The bot now also only works where the life
+        can get to (`test/bot-reachable`).
 - [ ] Day 203: progress report 199–203
 - [ ] Release notes for v3.4.0 (everything since v3.3.0), publish `release/v3.4.0`, check CI
       builds and the GitHub release
