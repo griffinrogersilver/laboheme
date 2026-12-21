@@ -145,6 +145,22 @@ Swap: replace the steps in one JSON file (an hour or so, with tests).
 
 Swap: B, C or D replace `data/plots/dali_1971.json` (and B or C drop the Meurice place).
 
+### 10. The Meurice: how the new place looks (art)
+
+Where: `data/scenes/meurice.json`.
+
+- **A. Street and garden** *(built)*. The hotel's long façade along the top, the rue de Rivoli
+  with a white Cadillac at the kerb, and the Tuileries below as formal gravel walks between
+  rows of trees, with a basin and a Maillol bronze.
+- **B. Inside the suite.** An interior map like the backstage place: the gilded salon,
+  the bedroom, a canvas on an easel by the window, the corridor to the lift.
+- **C. The arcade.** Only the rue de Rivoli under its arcades: shops, the hotel's door,
+  traffic; the Tuileries as a strip of trees at the bottom edge.
+- **D. Tuileries only.** The garden alone, larger (the Grand Bassin, the terrace by the
+  Orangerie), with the hotel just an exit at the top.
+
+Swap: redraw one scene file; about half an hour with a screenshot check.
+
 ## Settled
 
 (none yet)
