@@ -81,6 +81,41 @@
    "outro": "In 1925 a small Paris press finally publishes the whole of “The Making of Americans”. Almost no one reads it all."
   },
   {
+   "id": "belley",
+   "title": "Belley",
+   "intro": "For the summer, you and Alice drive south to Belley, in the hills of the Bugey, and take rooms at the Hôtel Pernollet. Alice has discovered the kitchen.",
+   "objective": "Drive to Belley, write in a field in the hills, and dine at the Pernollet.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:belley",
+     "delta": 1,
+     "label": "Drive to Belley"
+    },
+    {
+     "type": "counter",
+     "key": "action:bl_hills",
+     "delta": 1,
+     "label": "Write in the hills"
+    },
+    {
+     "type": "counter",
+     "key": "action:bl_dinner",
+     "delta": 1,
+     "label": "Dine at the Pernollet"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "prose": 15
+    },
+    "needs": {
+     "inspiration": 12
+    }
+   },
+   "outro": "You will come back every summer, and in 1929 take a house nearby at Bilignin."
+  },
+  {
    "id": "composition",
    "title": "Composition as Explanation",
    "intro": "The undergraduates at Cambridge and Oxford want you to come and explain yourself. Nobody has ever asked you to before.",
