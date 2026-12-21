@@ -107,7 +107,28 @@
  ],
  "garlands": [],
  "exits": {},
- "residents": [],
+ "residents": [
+  {
+   "npc": "pillet",
+   "at": "auction_floor",
+   "eras": [
+    "1872",
+    "1874",
+    "1887"
+   ],
+   "home": "auction_floor"
+  },
+  {
+   "npc": "durand_ruel",
+   "at": "viewing_room",
+   "eras": [
+    "1872",
+    "1874",
+    "1887"
+   ],
+   "home": "viewing_room"
+  }
+ ],
  "reach": {
   "label": "Go to the Hôtel Drouot",
   "from": "gallery",

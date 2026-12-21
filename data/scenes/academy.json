@@ -122,7 +122,33 @@
  ],
  "garlands": [],
  "exits": {},
- "residents": [],
+ "residents": [
+  {
+   "npc": "cormon",
+   "at": "critique_room",
+   "eras": [
+    "1887"
+   ],
+   "home": "critique_room"
+  },
+  {
+   "npc": "bernard",
+   "at": "life_room",
+   "eras": [
+    "1887"
+   ],
+   "home": "life_room"
+  },
+  {
+   "npc": "bourdelle",
+   "at": "cast_room",
+   "eras": [
+    "1925",
+    "1929"
+   ],
+   "home": "cast_room"
+  }
+ ],
  "reach": {
   "label": "Walk round to the academy",
   "from": "studio",

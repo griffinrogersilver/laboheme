@@ -3037,3 +3037,17 @@ func test_life_places() -> void:
 	Game.new_game("monet", {})
 	Game.ui_lock = 0
 	check(ST.reachable("salesroom") and ST.reachable("academy"), "Monet can go to both: he sold at Drouot in 1875")
+	# day 177: the places have their people, by era
+	var World = load("res://scripts/world/world.gd")
+	var w = World.new()
+	add_child(w)
+	Game.era_id = "1874"
+	w.load_scene("salesroom")
+	var ids: Array = w.people_here().map(func(d): return d["id"])
+	check(ids.has("pillet") and ids.has("durand_ruel"), "the auctioneer and Durand-Ruel are at Drouot in 1874")
+	Game.era_id = "1947"
+	w.load_scene("seine")
+	w.load_scene("printworks")
+	ids = w.people_here().map(func(d): return d["id"])
+	check(ids.has("gallimard") and not ids.has("pillet"), "Gallimard at the printer's in 1947, and nobody from another era")
+	w.queue_free()
