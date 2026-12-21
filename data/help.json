@@ -36,6 +36,10 @@
   "text": "{settings} opens Settings: volumes, speed, large text, fullscreen, hints, weather effects, and Controls, where you can change keys and gamepad buttons. {save} saves and {load} loads."
  },
  {
+  "title": "The Gallery",
+  "text": "When a life's story ends, that artist's work opens in the Gallery on the title screen: a short game inside the work itself, from painting The Starry Night to rowing through Impression, Sunrise. You play the art, not the artist. {interact} begins, Esc leaves, and your best score is kept."
+ },
+ {
   "title": "Fact and fiction",
   "text": "The dates, addresses, works and big events in each life are real; the café clock, time travel, the card game, your own deeds and the invented characters (Ondine, Ruth, Odile, the waiters, porters and models) are not. Each era's famous places share one street by the Seine, and some lives gather a few neighbouring years into their era. When a choice lets you depart from history, the game tells you what really happened. The full guide, with a glossary, is docs/FACT_AND_FICTION.md in the game's folder."
  }
