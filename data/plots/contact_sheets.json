@@ -117,6 +117,53 @@
    ]
   },
   {
+   "id": "magazine",
+   "title": "The magazine",
+   "intro": "A picture magazine likes Odile's prints and wants a story on young Paris: but posed, with the faces they choose, in the places that look best.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:contact_sheets:magazine",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "honest",
+     "label": "Tell her to photograph only what she sees",
+     "text": "They take two pictures, not twelve, and pay for two. Odile doesn't mind.",
+     "rewards": {
+      "needs": {
+       "inspiration": 10
+      }
+     }
+    },
+    {
+     "id": "pose",
+     "label": "Tell her to give them what they want",
+     "text": "The pictures are lovely, and printed big, and none of them are quite true.",
+     "rewards": {
+      "money": 25
+     }
+    },
+    {
+     "id": "both",
+     "label": "Help her find real moments that look as good as staged ones",
+     "text": "You wait an hour at a café door for the right couple to walk out. They do. (Paris street photographers of the time often walked that line between posed and found.)",
+     "rewards": {
+      "rep": 2,
+      "needs": {
+       "inspiration": 15
+      }
+     },
+     "requires": {
+      "painting": 4
+     }
+    }
+   ]
+  },
+  {
    "id": "coupole",
    "title": "The old Montparnasse",
    "intro": "\"My mother danced at La Coupole before the war,\" says Odile. \"Is it still there?\"",

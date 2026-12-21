@@ -115,6 +115,56 @@
    ]
   },
   {
+   "id": "money",
+   "title": "Six months' money",
+   "intro": "Six months' money has lasted three. Ruth counts what's left on the bed: enough for a fortnight, if she skips lunch.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:lost_generation:money",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "cable",
+     "label": "Tell her to cable home",
+     "text": "Her father wires the money, and a ticket home for June. She puts the ticket in a drawer.",
+     "rewards": {
+      "needs": {
+       "social": 8
+      }
+     }
+    },
+    {
+     "id": "tribune",
+     "label": "Send her to the Paris Tribune for proofreading work",
+     "text": "Nights at the paper, correcting other people's sentences, with half the Americans in Paris. (The Paris edition of the Chicago Tribune employed many young writers this way.)",
+     "rewards": {
+      "money": 20,
+      "needs": {
+       "social": 10
+      }
+     }
+    },
+    {
+     "id": "sell",
+     "label": "Help her sell a sketch of Paris to the Tribune",
+     "text": "They print eight hundred words of hers with her name on them. She buys a second notebook and a decent lunch.",
+     "rewards": {
+      "money": 30,
+      "needs": {
+       "inspiration": 10
+      }
+     },
+     "requires": {
+      "prose": 4
+     }
+    }
+   ]
+  },
+  {
    "id": "bal",
    "title": "The bal musette",
    "intro": "Saturday night under no. 74 rue du Cardinal-Lemoine: an accordion, a zinc bar, sawdust on the floor.",
