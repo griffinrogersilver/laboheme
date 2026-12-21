@@ -1,8 +1,9 @@
 # Status — day 204, 21 December 2026 (morning, after the first overnight)
 
 **Stopping point:** `main` is green (6336/6336 tests in Godot on the target machine and in CI;
-smoke run clean). Nothing is half-done. v3.4.0 is ready (docs/release-notes-v3.4.0.md) and is
-published at the end of the overnight run, as the owner asked.
+smoke run clean). Nothing is half-done. **v3.4.0 is published** (https://github.com/griffinrogersilver/laboheme/releases/tag/v3.4.0,
+both Windows builds), as the owner asked; its notes are docs/release-notes-v3.4.0.md (the
+GitHub page shows only the changelog link: paste the notes in if wanted).
 
 | Item | State |
 |---|---|

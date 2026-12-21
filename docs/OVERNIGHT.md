@@ -39,5 +39,8 @@ PC sync, CI green). Notify the owner's phone **only for problems**.
         can get to (`test/bot-reachable`).
 - [x] Day 203: progress report 199–203 — run 7
 - [x] Release notes for v3.4.0 (docs/release-notes-v3.4.0.md) — run 7
-- [ ] Publish `release/v3.4.0`, check CI builds and the GitHub release — run 8
-- [ ] Morning: summary in docs/STATUS.md (refreshed) and the questions ready
+- [x] Published `release/v3.4.0` at main 068a02e — run 8. CI tests and export passed; the GitHub
+      release v3.4.0 is up with both Windows zips. Its description is GitHub's changelog link only
+      (this session may not edit releases; v3.3.0 was the same); CI now attaches the notes file
+      to future releases (`ci/release-notes`).
+- [x] Morning: docs/STATUS.md refreshed; the 12 questions in docs/CREATIVE_CHOICES.md, to ask first
