@@ -36,13 +36,19 @@
    "id": "aline",
    "title": "Aline",
    "intro": "Aline Charigot posed for the Boating Party and for the bathers. She is the blonde in the middle.",
-   "objective": "Talk to Aline.",
+   "objective": "Talk to Aline, and go with her to her village, Essoyes.",
    "conditions": [
     {
      "type": "counter",
      "key": "talk:aline",
      "delta": 1,
      "label": "Talk to Aline"
+    },
+    {
+     "type": "counter",
+     "key": "visit_scene:essoyes",
+     "delta": 1,
+     "label": "Go to Essoyes"
     }
    ],
    "rewards": {
@@ -50,7 +56,7 @@
      "social": 8
     }
    },
-   "outro": "You'll marry her in 1890. For now she keeps house, and keeps the baby away from the turpentine."
+   "outro": "Essoyes is quiet, green, and full of washerwomen and vines; you'll come back every summer for the rest of your life. You'll marry her in 1890. For now she keeps house, and keeps the baby away from the turpentine."
   },
   {
    "id": "bathers",

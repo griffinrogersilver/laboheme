@@ -137,7 +137,8 @@
   "return_at": "riviera_stop",
   "back_label": "Take the train back to Paris",
   "eras": [
-   "1925"
+   "1925",
+   "1929"
   ],
   "fare": 0,
   "minutes": 900,

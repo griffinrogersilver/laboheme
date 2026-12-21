@@ -156,6 +156,7 @@ func _ready() -> void:
 	test_kiki_1947()
 	test_dali_1971()
 	test_life_places_6()
+	test_life_places_7()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3373,3 +3374,20 @@ func test_life_places_6() -> void:
 	check(not ST.reachable("brest"), "Brest waits until Annie decides to go home")
 	Game.set_flag("kerlan:go")
 	check(ST.reachable("brest"), "and then she can take the train home")
+
+
+## Day 204: Essoyes for Renoir in 1887; Pamplona and the Riviera open in 1929 too.
+func test_life_places_7() -> void:
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	Game.new_game("renoir", {})
+	Game.ui_lock = 0
+	Game.era_id = "1887"
+	check(ST.reachable("essoyes"), "Renoir can go to Aline's village in 1887")
+	Game.new_game("hemingway", {})
+	Game.ui_lock = 0
+	Game.era_id = "1929"
+	check(ST.reachable("pamplona"), "Hemingway can go back to Pamplona in 1929")
+	Game.new_game("fitzgerald", {})
+	Game.ui_lock = 0
+	Game.era_id = "1929"
+	check(ST.reachable("riviera"), "and the Fitzgeralds to the Riviera")

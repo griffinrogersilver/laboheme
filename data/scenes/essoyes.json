@@ -1,0 +1,145 @@
+{
+ "id": "essoyes",
+ "name": "Essoyes",
+ "note": "Day 204, a life place: Essoyes, Aline Charigot's village on the Ource in Burgundy, where Renoir summered from 1888 (compressed into 1887) and is buried.",
+ "map": [
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggrrrrrrrrrrggggggggggggggggrrrrrrrrrrrrgggggg",
+  "ggggrrrrrrrrrrggggggggggggggggrrrrrrrrrrrrgggggg",
+  "gggg##########ggggtggggggggggg############gggggg",
+  "gggg##########gggggggggggggggg############gggggg",
+  "gggg##########ggggggggtggggggg############gggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggAgggggggggggggggggggggggggggggggggggggg",
+  "................................................",
+  "..Z.............................................",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggggggggggggggggggggggggggggggggggggggtggg",
+  "ggggtgggggggggggggggggggLggggggggggggggggggggggg",
+  "ggggggggggggggggggggqqqqqqqqgggggggggggggggggggg",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwqqqwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwqqqwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwqqqwwwwwwwwwwwwwww",
+  "ggggggggggggggggggggggggggggggggggggVggggggggggg",
+  "ggggggggggggggggggggggggggggggvvvvvvvvvvvvvvvvvg",
+  "ggggggggggggtgggggggggggggggggvvvvvvvvvvvvvvvvvg",
+  "ggggggggggggggggggggggggtgggggvvvvvvvvvvvvvvvvvg",
+  "ggggggggggggggggggggggggggggggvvvvvvvvvvvvvvvvvg",
+  "ggggggggggggggggggggggggggggggvvvvvvvvvvvvvvvvvg"
+ ],
+ "legend": {
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  ".": {
+   "tile": "path"
+  },
+  "w": {
+   "tile": "water",
+   "vary": "water3",
+   "solid": true
+  },
+  "q": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "t": {
+   "tile": "tree",
+   "solid": true
+  },
+  "v": {
+   "tile": "poppies"
+  }
+ },
+ "slots": {
+  "A": "charigot_house",
+  "L": "ource_washhouse",
+  "V": "essoyes_vines",
+  "Z": "essoyes_stop"
+ },
+ "slot_tiles": {
+  "A": {
+   "tile": "path"
+  },
+  "L": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "V": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  "Z": {
+   "tile": "path"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [
+  {
+   "x": 4,
+   "y": 2,
+   "w": 10,
+   "h": 5,
+   "style": "timber",
+   "shop": "",
+   "seed": 221,
+   "wall": "#e4d8bc"
+  },
+  {
+   "x": 30,
+   "y": 2,
+   "w": 12,
+   "h": 5,
+   "style": "timber",
+   "shop": "",
+   "seed": 222,
+   "wall": "#e0d2b4"
+  }
+ ],
+ "garlands": [],
+ "exits": {},
+ "props": [
+  {
+   "kind": "cart",
+   "x": 42,
+   "y": 9,
+   "solid": true,
+   "note": "A cart of barrels: Essoyes makes wine, and in September everyone picks."
+  }
+ ],
+ "residents": [
+  {
+   "npc": "aline",
+   "at": "charigot_house",
+   "eras": [
+    "1887"
+   ]
+  }
+ ],
+ "reach": {
+  "label": "Take the train to Essoyes",
+  "from": "station",
+  "return_at": "essoyes_stop",
+  "back_label": "Take the train back to Paris",
+  "eras": [
+   "1887"
+  ],
+  "fare": 0,
+  "minutes": 300,
+  "lives": [
+   "renoir"
+  ],
+  "hint": "Aline's village: the river, the washerwomen, the vines, and a quiet you can paint in."
+ }
+}
