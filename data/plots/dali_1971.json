@@ -1,0 +1,163 @@
+{
+ "id": "dali_1971",
+ "title": "The Divine",
+ "character": "dali",
+ "after": "dali",
+ "era": "1971",
+ "ending_title": "The Theatre-Museum",
+ "summary": "Later chapter, 1971: world-famous, Dalí holds court at the Hôtel Meurice each spring, walks an ocelot in the Tuileries, and plans a museum of his own in Figueres, while Gala lives apart at Púbol.",
+ "steps": [
+  {
+   "id": "arrive",
+   "title": "Years on",
+   "intro": "Forty years after the Lugubrious Game, you are the most famous painter alive and you say so. Each spring you move into the Meurice, and Paris comes to you.",
+   "objective": "Travel to 1971 through the clock at the Café des Heures Perdues.",
+   "conditions": [
+    {
+     "type": "total",
+     "key": "plot_done:dali",
+     "value": 1,
+     "label": "Finish your first story"
+    },
+    {
+     "type": "era",
+     "era": "1971",
+     "label": "Be in 1971"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "The moustache is waxed to two fine points. You have been on television in three countries this year."
+  },
+  {
+   "id": "court",
+   "title": "The suite",
+   "intro": "Journalists, models, collectors, students: they come up to the suite at the Meurice, and you perform.",
+   "objective": "Go to the Meurice, hold court, and walk Babou in the Tuileries.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:meurice",
+     "delta": 1,
+     "label": "Go to the Meurice"
+    },
+    {
+     "type": "counter",
+     "key": "action:dm_court",
+     "delta": 1,
+     "label": "Hold court"
+    },
+    {
+     "type": "counter",
+     "key": "action:dm_babou",
+     "delta": 1,
+     "label": "Walk the ocelot"
+    }
+   ],
+   "rewards": {
+    "rep": 2
+   },
+   "outro": "Babou snarls at a poodle. The photographers are delighted."
+  },
+  {
+   "id": "museum",
+   "title": "A museum in Ohio",
+   "intro": "In March an American couple, the Morses, open a museum of your pictures near Cleveland. You want something new to send them.",
+   "objective": "Paint two pictures. You'll need Painting 8.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "create:painting",
+     "delta": 2,
+     "label": "Paint"
+    },
+    {
+     "type": "skill",
+     "skill": "painting",
+     "level": 8,
+     "label": "Painting level 8"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 25
+    }
+   },
+   "outro": "There is a Dalí museum in America before there is one in Spain. You intend to fix that."
+  },
+  {
+   "id": "pubol",
+   "title": "Púbol",
+   "intro": "You gave Gala a castle at Púbol, in Catalonia. She lives there now, apart, and you may visit only if she invites you in writing.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:dali_1971:pubol",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "ask",
+     "label": "Write and ask for an invitation, as she demands",
+     "text": "She sends one, eventually, for a weekend. You go, and are good. (Dalí bought Gala the castle of Púbol in 1969 and could visit only by her written invitation.)",
+     "rewards": {
+      "needs": {
+       "social": 10
+      }
+     }
+    },
+    {
+     "id": "stay",
+     "label": "Stay in Paris and paint her from memory",
+     "text": "Gala as a figure in a landscape, seen from behind, as always.",
+     "rewards": {
+      "xp": {
+       "painting": 20
+      }
+     }
+    },
+    {
+     "id": "gift",
+     "label": "Send her a painting instead of a letter",
+     "text": "She hangs it in the castle, and the invitation comes by return of post.",
+     "requires": {
+      "rel:gala": 60
+     },
+     "rewards": {
+      "needs": {
+       "social": 15,
+       "inspiration": 10
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "figueres",
+   "title": "The Theatre-Museum",
+   "intro": "In Figueres, where you were born, the old theatre burned in the Civil War. You mean to make it a museum of yourself, with a geodesic dome on the stage.",
+   "objective": "Hold court twice more, to talk it up, and reach reputation 40.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "action:dm_court",
+     "delta": 2,
+     "label": "Hold court"
+    },
+    {
+     "type": "rep",
+     "value": 40
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "The Dalí Theatre-Museum opens in September 1974. Gala dies at Púbol in 1982; you move into the castle and stop painting. You die in 1989 in Figueres, and are buried under the dome of your own museum."
+  }
+ ]
+}

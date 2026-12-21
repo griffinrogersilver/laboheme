@@ -128,6 +128,23 @@ Montparnasse cafés, Man Ray was in Hollywood (1940–51) and Foujita in Japan; 
 
 Swap: replace the steps in one JSON file (an hour or so, with tests).
 
+### 9. Dalí's later chapter: era and direction (asked about by the owner at 04:00)
+
+- **A. 1971, the Meurice** *(built)*. Dalí holds court in his suite at the Hôtel Meurice,
+  walks his ocelot in the Tuileries, paints for the new Morse museum in Ohio (opened March
+  1971), decides how to approach Gala at Púbol (written invitation only; friendship option:
+  send a painting), and plans the Figueres Theatre-Museum (opened 1974). Adds a new life place,
+  the Meurice. All documented except the dialogue.
+- **B. 1925, a prequel.** Dalí's first visit to Paris (April 1926, compressed into 1925):
+  meeting Picasso ("I came to see you before the Louvre"), the Louvre, Miró. Short and
+  documented; plays before his 1929 story rather than after it.
+- **C. 1947, a visit from America.** He lived in the US 1940–48; a mostly invented trip to
+  postwar Paris to see what's left of the Surrealists, who had expelled him. Most invention.
+- **D. 1971, but about Gala.** The same year, centred on Púbol and the marriage rather than
+  fame: written invitations, the castle, his jealousy, her independence.
+
+Swap: B, C or D replace `data/plots/dali_1971.json` (and B or C drop the Meurice place).
+
 ## Settled
 
 (none yet)

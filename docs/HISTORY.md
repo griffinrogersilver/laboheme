@@ -521,6 +521,14 @@ café can play it.
   Martin, *Kiki's Paris*, 1989). Her 1927 exhibition of paintings at the galerie Au Sacre du
   Printemps sold out.
 
+## Day 202: Dalí in 1971
+
+- Dalí's annual stays at the Hôtel Meurice; his ocelot Babou (1960s–70s); the Morse
+  collection's museum at Beachwood, Ohio, opened 7 March 1971; Púbol bought for Gala in 1969
+  and visits by written invitation; the Teatre-Museu Dalí, Figueres, opened 28 September 1974;
+  Gala's death in 1982; Dalí's in 1989 and burial in the museum (Ian Gibson, *The Shameful
+  Life of Salvador Dalí*, 1997; Meryle Secrest, *Salvador Dalí*, 1986).
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.
