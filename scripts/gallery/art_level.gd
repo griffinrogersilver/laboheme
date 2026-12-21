@@ -112,13 +112,14 @@ func _advance() -> void:
 
 
 func _draw() -> void:
+	draw_rect(Rect2(0, 0, W, H), Color(0.05, 0.05, 0.07))   # nothing behind a level shows through
 	_draw_level()
 	var font := get_theme_default_font()
 	if state == "play":
 		draw_rect(Rect2(0, 0, W, 16), Color(0, 0, 0, 0.45))
 		draw_string(font, Vector2(6, 12), String(work.get("title", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PAPER)
 		var info := "%d%%   %d s   Esc ends" % [int(_progress() * 100.0), ceili(maxf(time_left, 0.0))]
-		draw_string(font, Vector2(W - 6, 12), info, HORIZONTAL_ALIGNMENT_RIGHT, -1, 9, GOLD)
+		draw_string(font, Vector2(6, 12), info, HORIZONTAL_ALIGNMENT_RIGHT, W - 12, 9, GOLD)
 	elif state == "intro":
 		_card(font, String(work.get("title", "")),
 			"%s · %s · %s" % [work.get("artist", ""), work.get("year", ""), work.get("kind", "")],
@@ -130,7 +131,7 @@ func _draw() -> void:
 
 
 func _card(font: Font, title: String, sub: String, text: String, foot: String) -> void:
-	var r := Rect2(70, 46, 500, 268)
+	var r := Rect2(70, 60, 500, 220)
 	draw_rect(r, Color(0.12, 0.09, 0.11, 0.94))
 	draw_rect(r, GOLD, false, 1.0)
 	draw_string(font, Vector2(r.position.x, r.position.y + 28), title, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 16, GOLD)
@@ -164,3 +165,8 @@ func _draw_level() -> void:
 
 func _on_pointer(_pos: Vector2, _down: bool) -> void:
 	pass
+
+
+## A simple player for tests and the smoke run: returns [dir, act] for the next tick.
+func autopilot() -> Array:
+	return [Vector2.ZERO, false]
