@@ -25,7 +25,7 @@ func _setup() -> void:
 		var cycle: Array = []
 		for i in n:
 			cycle.append((r * 2 + i) % MOTIFS)
-		rows.append({"cycle": cycle, "y": 120.0 + r * 70.0})
+		rows.append({"cycle": cycle, "y": 90.0 + r * 58.0})
 	_open_gap()
 
 
