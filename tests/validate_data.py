@@ -417,7 +417,7 @@ for _l in load("locations.json") or []:
                     errors.append(f"location {_l['id']} action {_a['id']}: bad unlock {_s} {_lv}")
 # Day 189: promotions can need skills; they must be real skills at levels 1-10.
 import glob as _glob
-for _cf in _glob.glob(os.path.join(DATA, "careers", "*.json")):
+for _cf in _glob.glob(os.path.join(ROOT, "careers", "*.json")):
     _car = json.load(open(_cf, encoding="utf-8"))
     for _n, _r in enumerate(_car.get("ranks", []), 1):
         for _sk, _lv in (_r.get("skills") or {}).items():
