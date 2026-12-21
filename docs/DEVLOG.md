@@ -911,3 +911,4 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 - Day 200: checkpoint.
 
 **Verified:** 6170/6170 tests in CI; every life and chapter played through by the bot.
+Checkpoint 51 (day 204–206): owner's creative choices built (After the Fire library, Rozven granite cottage), and the Gallery: nine post-game art levels opened by finishing each life. Tests 6396/6396 on the target machine; CI green.
