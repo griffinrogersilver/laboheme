@@ -54,6 +54,7 @@ data/*.json ──► Data (autoload) ──► systems (scripts/systems/*.gd, s
 | Real history | `systems/history.gd` | dated history cards from `data/history/` after plot steps, at story ends or on era days | plots |
 | Scenes and trains | `world/scene_map.gd` (a scene from data), `systems/scene_travel.gd` (trains: an action provider), `Game.scene_id` (saved) | the Seine, Argenteuil, Giverny; who lives where; getting there | world, main |
 | Café card game | `systems/card_game.gd` (rules, also an action provider and a journal section), `ui/card_table.gd` (the table), `ui/card_view.gd` (one drawn card) | Le Jeu des Bohèmes: deck, betting, bataille, the artists you've met | careers (for each card's lesson) |
+| Gallery (day 206) | `systems/gallery.gd` (works from `data/gallery.json`, unlocks when a life's story ends, best scores in `user://gallery.json`), `gallery/art_level.gd` (base: intro card, clock, end card, Esc), `gallery/<id>.gd` (one short game per work) | post-game art levels on the title screen | plots (unlock), save_load |
 | Saving | `systems/save_load.gd` | `FIELDS` (what is saved), three slots | Game |
 | World | `world/world.gd`, `scene_map.gd`, `daylight.gd`, `night_lights.gd`, `fairy_lights.gd`, `npc.gd`, `player.gd`, `weather_fx.gd`, `name_tag.gd`; art in `art/facades.gd`, `art/props.gd` | the scene from `data/scenes/`, light over the day, people walking home, weather effects, labels | systems (read only) |
 | Screens | `ui/*.gd` (`modal.gd` is the base for every overlay; `ui_kit.gd` the theme and widgets such as `scroll_text`) | HUD, menus, journal, cards, settings, title | systems (call) |
@@ -66,6 +67,13 @@ market), exhibition verdicts, commissions, apprentice, season review, collection
 random event. A new daily system is one line here.
 
 ## How do I…
+
+**…add a Gallery level?** Add an entry to `data/gallery.json` (`unlock_by` is the character
+whose finished story opens it; `public_domain` false means an original, history-based level
+that copies nothing from the work) and a script `scripts/gallery/<id>.gd` extending
+`art_level.gd`: override `_setup`, `_step(delta, dir, act)`, `_progress` (0..1, the score),
+`_done`, `_draw_level`, and `autopilot()` so the tests can play it. The test suite plays every
+level with its autopilot and standing still; the smoke run screenshots each at 30%.
 
 **…change a number** (prices, rent, XP, chances)? It's almost always in `data/` (careers, eras,
 exhibitions, commissions, apprentices, critics, weather). Check the effect with
