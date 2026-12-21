@@ -26,8 +26,9 @@ PC sync, CI green). Notify the owner's phone **only for problems**.
       the shortest; keep 2–4 steps plus 1–2 choices per chapter
       - [x] Verlaine (Rimbaud's lodging), Renoir (the Bal), Colette (Rozven), Kerlan (creative #1) — run 1
       - [x] Guest stories 1872, 1874, 1887: Jeanne's petition, Jules's master, Théo's strike (creative #2–4) — run 2
-      - [ ] Guest stories 1925, 1929, 1947 (Ruth, Léon, Odile); Morrison's second decision
-- [ ] Kiki's later chapter (1947), creative decision on direction
+      - [x] Guest stories 1925, 1929, 1947 (Ruth, Léon, Odile; creative #5–7) — run 3
+      - [ ] Morrison's second decision (deferred: his story has 6 steps and 1 decision, within the guideline)
+- [x] Kiki's later chapter (1947), creative decision #8 — run 3
 - [ ] Dalí's later chapter, creative decision on era and direction
 - [ ] More life places, tied to lives and events (each new place's look is an art decision)
 - [ ] Day 203: progress report 199–203
