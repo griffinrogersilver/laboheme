@@ -1,0 +1,152 @@
+{
+ "id": "belley",
+ "name": "Belley",
+ "note": "Day 181, a life place: Belley in the Bugey hills, where Stein and Toklas spent their summers at the Hôtel Pernollet from 1924.",
+ "map": [
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssrrrrrrrrrrrrrrrrssssssssrrrrrrrrrrrrrrssssss",
+  "ssssrrrrrrrrrrrrrrrrssssssssrrrrrrrrrrrrrrssssss",
+  "ssss################ssssssss##############ssssss",
+  "ssss################ssssssss##############ssssss",
+  "ssss################ssssssss##############ssssss",
+  "ssssssssssssHssssssssssssssssssssssMssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssZsssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggggggggggggggggggggggggKgggggggggggggtggg",
+  "ggggggtggggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggggggggggggggggggggtggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggggggggtggggggggggggggggggggggggggggggggg",
+  "ggggggggggggggggggggggggggggggggggggggtggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg"
+ ],
+ "legend": {
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  ".": {
+   "tile": "path"
+  },
+  "q": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "w": {
+   "tile": "water",
+   "vary": "water3",
+   "solid": true
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "s": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "t": {
+   "tile": "tree",
+   "solid": true
+  },
+  "v": {
+   "tile": "poppies"
+  }
+ },
+ "slots": {
+  "H": "hotel_pernollet",
+  "M": "belley_market",
+  "K": "bugey_hills",
+  "Z": "belley_stop"
+ },
+ "slot_tiles": {
+  "H": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "M": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "K": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  "Z": {
+   "tile": "street",
+   "vary": "street3"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [
+  {
+   "x": 4,
+   "y": 2,
+   "w": 16,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 161,
+   "wall": "#e4d8c0"
+  },
+  {
+   "x": 28,
+   "y": 2,
+   "w": 14,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 162,
+   "wall": "#dccca8"
+  }
+ ],
+ "garlands": [],
+ "exits": {},
+ "props": [
+  {
+   "kind": "motorcar",
+   "x": 22,
+   "y": 9,
+   "solid": true,
+   "note": "Your Ford, parked outside the hotel. Alice says you drive the way you write."
+  }
+ ],
+ "residents": [
+  {
+   "npc": "toklas",
+   "at": "hotel_pernollet",
+   "eras": [
+    "1925"
+   ],
+   "home": "hotel_pernollet"
+  }
+ ],
+ "reach": {
+  "label": "Drive south to Belley",
+  "from": "home",
+  "return_at": "belley_stop",
+  "back_label": "Drive back to Paris",
+  "eras": [
+   "1925"
+  ],
+  "fare": 0,
+  "minutes": 600,
+  "lives": [
+   "stein"
+  ],
+  "hint": "The Hôtel Pernollet, its kitchen, the market, and the hills where you write in the open air."
+ }
+}

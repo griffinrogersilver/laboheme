@@ -161,6 +161,35 @@
    "outro": "The money from Maurice's pictures pays for a château in the Ain, cars and dinners. It is gone as fast as it comes."
   },
   {
+   "id": "saint_bernard",
+   "title": "Saint-Bernard",
+   "intro": "André has bought a château at Saint-Bernard, on the Saône, with the money from Maurice's pictures. The summer is yours: a tower, a garden, a river.",
+   "objective": "Take the train to Saint-Bernard and paint the banks of the Saône.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:saint_bernard",
+     "delta": 1,
+     "label": "Go to Saint-Bernard"
+    },
+    {
+     "type": "counter",
+     "key": "action:sb_landscape",
+     "delta": 1,
+     "label": "Paint the Saône"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 15
+    },
+    "needs": {
+     "inspiration": 12
+    }
+   },
+   "outro": "Maurice paints the château and the village church; you paint the river, the trees and the people in the house."
+  },
+  {
    "id": "leaving",
    "title": "Leaving rue Cortot",
    "intro": "In 1926 the family moves to a house on avenue Junot.",

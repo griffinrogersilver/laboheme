@@ -1,0 +1,153 @@
+{
+ "id": "arcueil",
+ "name": "Arcueil",
+ "note": "Day 181, a life place: Arcueil-Cachan, the suburb south of Paris where Satie lived alone from 1898 to his death, and walked home to every night.",
+ "map": [
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "sssrrrrrrrrrrssssrrrrrrrrsssssssrrrrrrrrrrrrssss",
+  "sssrrrrrrrrrrssssrrrrrrrrsssssssrrrrrrrrrrrrssss",
+  "sss##########ssss########sssssss############ssss",
+  "sss##########ssss########sssssss############ssss",
+  "sss##########ssss########sssssss############ssss",
+  "sssssssRsssssssssssssCssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssZsssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssAsssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ggggggggggggggrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrg",
+  "gggggggggggggg#################################g",
+  "gggggggggggggg#################################g",
+  "ggggtggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggggggggggggggggggggggggtggggggggggggggggg",
+  "gggggggggtgggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg"
+ ],
+ "legend": {
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  ".": {
+   "tile": "path"
+  },
+  "q": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "w": {
+   "tile": "water",
+   "vary": "water3",
+   "solid": true
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "s": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "t": {
+   "tile": "tree",
+   "solid": true
+  },
+  "v": {
+   "tile": "poppies"
+  }
+ },
+ "slots": {
+  "R": "satie_room",
+  "C": "arcueil_cafe",
+  "A": "aqueduct",
+  "Z": "arcueil_stop"
+ },
+ "slot_tiles": {
+  "R": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "C": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "A": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "Z": {
+   "tile": "street",
+   "vary": "street3"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [
+  {
+   "x": 3,
+   "y": 2,
+   "w": 10,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 131,
+   "wall": "#cfc2a8"
+  },
+  {
+   "x": 17,
+   "y": 2,
+   "w": 8,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 132,
+   "wall": "#d8ccb2"
+  },
+  {
+   "x": 32,
+   "y": 2,
+   "w": 12,
+   "h": 5,
+   "style": "plaster",
+   "shop": "",
+   "seed": 133,
+   "wall": "#c8bca0"
+  }
+ ],
+ "garlands": [],
+ "exits": {},
+ "props": [
+  {
+   "kind": "wallace_fountain",
+   "x": 27,
+   "y": 9,
+   "solid": true,
+   "note": "A pump in the square. People in Arcueil know Monsieur Satie by his bowler, his umbrella and his punctuality."
+  }
+ ],
+ "residents": [],
+ "reach": {
+  "label": "Walk home to Arcueil",
+  "from": "home",
+  "return_at": "arcueil_stop",
+  "back_label": "Walk back into Paris",
+  "eras": [
+   "1925"
+  ],
+  "fare": 0,
+  "minutes": 120,
+  "lives": [
+   "satie"
+  ],
+  "hint": "Ten kilometres there and back, every day, under the aqueduct, with a notebook."
+ }
+}

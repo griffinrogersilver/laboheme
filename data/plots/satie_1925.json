@@ -72,6 +72,41 @@
    ]
   },
   {
+   "id": "arcueil",
+   "title": "Arcueil",
+   "intro": "Every night, however late the party, you walk the ten kilometres home to Arcueil, stopping under the streetlamps to write in your notebook.",
+   "objective": "Walk home to Arcueil, under the aqueduct, and compose in your room.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:arcueil",
+     "delta": 1,
+     "label": "Walk home to Arcueil"
+    },
+    {
+     "type": "counter",
+     "key": "action:ar_walk",
+     "delta": 1,
+     "label": "Walk under the aqueduct"
+    },
+    {
+     "type": "counter",
+     "key": "action:ar_compose",
+     "delta": 1,
+     "label": "Compose in your room"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "music": 15
+    },
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "The suburb knows you: the gentleman in the bowler hat who is never late, and is never visited."
+  },
+  {
    "id": "school",
    "title": "The École d'Arcueil",
    "intro": "A handful of young composers, Henri Sauguet and Roger Désormière among them, have named themselves after your suburb.",

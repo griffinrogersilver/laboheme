@@ -468,6 +468,17 @@ café can play it.
 - Beauvoir and Algren: Chicago, February and September 1947; Wabansia Avenue (Beauvoir,
   *Beloved Chicago Man*, letters, 1998).
 
+## Day 181: Arcueil, Saint-Bernard, Malromé, Belley
+
+- Satie at 22 rue Cauchy, Arcueil, 1898–1925 (Robert Orledge, *Satie the Composer*, 1990;
+  Ornella Volta, *Satie Seen Through His Letters*, 1989).
+- Saint-Bernard (Ain), bought by Utter in 1923 (Musée de Montmartre; June Rose, *Mistress of
+  Montmartre*, 1998).
+- Malromé, bought by Adèle de Toulouse-Lautrec in 1883; the salon portrait, 1886–87 (Musée
+  Toulouse-Lautrec, Albi; Julia Frey, *Toulouse-Lautrec: A Life*, 1994).
+- Stein and Toklas at the Hôtel Pernollet, Belley, from 1924; Bilignin from 1929 (Toklas,
+  *What Is Remembered*, 1963).
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.

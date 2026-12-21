@@ -1,0 +1,138 @@
+{
+ "id": "malrome",
+ "name": "Malromé",
+ "note": "Day 181, a life place: the château of Malromé in the Gironde vineyards, which Lautrec's mother bought in 1883 and where he spent his summers.",
+ "map": [
+  "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "vvvvvvvvvvvvvvrrrrrrrrrrrrrrrrrrvvvvvvvvvvvvvvvv",
+  "vvvvvvvvvvvvvvrrrrrrrrrrrrrrrrrrvvvvvvtvvvvvvvvv",
+  "vvvvtvvvvvvvvv##################vvvvvvvvvvvvvtvv",
+  "vvvvvvvvvvvvvv##################vvvvvvvvvvvvvvvv",
+  "vvvvvvvvvvvvvv##################vvvvvvvvvvvvvvvv",
+  "vvvvvvvvvvvvvv##################vvvvvvvvvvtvvvvv",
+  "vvvvvvvtvvvvvvvvvvvvvvMvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "........V...........................P...........",
+  "..Z.............................................",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggggggggggggggggggggggggggggggggggtggggggg",
+  "ggggggggggtggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggggggggggggggggggggggggtggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg"
+ ],
+ "legend": {
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  ".": {
+   "tile": "path"
+  },
+  "q": {
+   "tile": "quay",
+   "vary": "checker2"
+  },
+  "w": {
+   "tile": "water",
+   "vary": "water3",
+   "solid": true
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "s": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "t": {
+   "tile": "tree",
+   "solid": true
+  },
+  "v": {
+   "tile": "poppies"
+  }
+ },
+ "slots": {
+  "M": "malrome_salon",
+  "V": "malrome_vines",
+  "P": "malrome_park",
+  "Z": "malrome_stop"
+ },
+ "slot_tiles": {
+  "M": {
+   "tile": "path"
+  },
+  "V": {
+   "tile": "path"
+  },
+  "P": {
+   "tile": "path"
+  },
+  "Z": {
+   "tile": "path"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [
+  {
+   "x": 14,
+   "y": 2,
+   "w": 18,
+   "h": 6,
+   "style": "plaster",
+   "shop": "",
+   "seed": 151,
+   "wall": "#efe4cc"
+  }
+ ],
+ "garlands": [],
+ "exits": {},
+ "props": [
+  {
+   "kind": "cart",
+   "x": 44,
+   "y": 12,
+   "solid": true,
+   "note": "A cart of grapes for the press. The vintage is the Countess's pride."
+  }
+ ],
+ "residents": [
+  {
+   "npc": "adele",
+   "at": "malrome_salon",
+   "eras": [
+    "1887"
+   ],
+   "home": "malrome_salon"
+  }
+ ],
+ "reach": {
+  "label": "Take the train to Malromé",
+  "from": "station",
+  "return_at": "malrome_stop",
+  "back_label": "Take the train back to Paris",
+  "eras": [
+   "1887"
+  ],
+  "fare": 0,
+  "minutes": 600,
+  "lives": [
+   "lautrec"
+  ],
+  "hint": "Your mother's château among the vines near Langon: summer, rest, and no Bruant."
+ }
+}

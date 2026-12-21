@@ -144,6 +144,7 @@ func _ready() -> void:
 	test_life_places()
 	test_life_places_3()
 	test_life_places_4()
+	test_life_places_5()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3098,3 +3099,16 @@ func test_life_places_4() -> void:
 	Game.ui_lock = 0
 	Game.set_flag("beauvoir:stay")
 	check(not ST.reachable("chicago"), "if she stays in Paris, there is no Chicago")
+
+
+## Day 181: life places 5. Arcueil, Saint-Bernard, Malromé, Belley.
+func test_life_places_5() -> void:
+	var ST = load("res://scripts/systems/scene_travel.gd")
+	for pair in [["satie", "1925", "arcueil"], ["valadon", "1925", "saint_bernard"], ["lautrec", "1887", "malrome"], ["stein", "1925", "belley"]]:
+		Game.new_game(pair[0], {})
+		Game.ui_lock = 0
+		Game.era_id = pair[1]
+		check(ST.reachable(pair[2]), "%s can go to %s" % [pair[0], pair[2]])
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	check(not ST.reachable("malrome") and not ST.reachable("belley"), "and Monet can't")

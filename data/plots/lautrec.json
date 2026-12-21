@@ -200,6 +200,35 @@
    ]
   },
   {
+   "id": "malrome",
+   "title": "Malromé",
+   "intro": "In summer you go south to Malromé, your mother's château among the vineyards of the Gironde, to rest, eat properly and be fussed over.",
+   "objective": "Take the train to Malromé and paint your mother in her salon.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:malrome",
+     "delta": 1,
+     "label": "Go to Malromé"
+    },
+    {
+     "type": "counter",
+     "key": "action:ml_portrait",
+     "delta": 1,
+     "label": "Paint your mother"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "painting": 15
+    },
+    "needs": {
+     "energy": 20
+    }
+   },
+   "outro": "You paint her reading, still and patient, in the light from the tall windows. Then you go back to Montmartre."
+  },
+  {
    "id": "brussels",
    "title": "An invitation",
    "intro": "The critic Octave Maus invites you to show with Les XX in Brussels, the most adventurous exhibition in Europe.",
