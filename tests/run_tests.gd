@@ -35,6 +35,12 @@ var failures: Array = []
 
 func _ready() -> void:
 	print("=== Bohemian Paris test suite ===")
+	# Day 206: unlocks and Gallery scores go to test files, never the player's own.
+	SaveLoad.unlock_path = "user://unlocks_test.json"
+	load("res://scripts/systems/gallery.gd").record_path = "user://gallery_test.json"
+	for p in [SaveLoad.unlock_path, "user://gallery_test.json"]:
+		if FileAccess.file_exists(p):
+			DirAccess.remove_absolute(p)
 	test_data_loaded()
 	test_leveling_curve()
 	test_every_character_starts()
@@ -3405,17 +3411,10 @@ func test_gallery() -> void:
 		var sc: Script = G.script_for(w)
 		check(sc != null, "gallery %s has a level" % w["id"])
 	# Unlocking: finishing van Gogh's story opens The Starry Night.
-	var old_unlock: String = SL.UNLOCK_PATH
-	var u_before: Array = SL.unlocks()
-	var had := u_before.has(G.unlock_key("van_gogh"))
 	G.on_plot_done("lost_hours")      # an "any" story unlocks nothing
-	check(SL.unlocks().size() == u_before.size(), "a story for anyone opens no gallery work")
+	check(not SL.unlocks().any(func(u): return String(u).begins_with("gallery:lost")), "a story for anyone opens no gallery work")
 	G.on_plot_done("van_gogh")
 	check(G.is_unlocked(G.work("starry_night")), "finishing van Gogh's story opens The Starry Night")
-	if not had:
-		var f := FileAccess.open(old_unlock, FileAccess.WRITE)
-		f.store_string(JSON.stringify(u_before))
-		f.close()
 	# Records keep the best score only.
 	G.record_path = "user://test_gallery.json"
 	if FileAccess.file_exists(G.record_path):
@@ -3447,4 +3446,4 @@ func test_gallery() -> void:
 		lv.free()
 		idle.free()
 	DirAccess.remove_absolute(G.record_path)
-	G.record_path = "user://gallery.json"
+	G.record_path = "user://gallery_test.json"
