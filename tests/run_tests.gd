@@ -2412,7 +2412,10 @@ func test_iron_tower() -> void:
 			found = true
 			Game.do_action(a)
 	Game.ui_lock = 0
-	check(found and Plots.current_step("iron_tower").get("id", "") == "galette", "the protest, then Sunday at the Moulin de la Galette")
+	check(found and Plots.current_step("iron_tower").get("id", "") == "strike", "the protest, then the riveters' strike (day 201)")
+	Plots.choose("iron_tower", "strike", "join")
+	Game.ui_lock = 0
+	check(Plots.current_step("iron_tower").get("id", "") == "galette", "then Sunday at the Moulin de la Galette")
 
 
 ## Day 135: the 1872 guest story After the Fire.
