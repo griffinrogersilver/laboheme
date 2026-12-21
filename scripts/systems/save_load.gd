@@ -3,6 +3,7 @@ extends RefCounted
 
 const SAVE_PATH := "user://save.json"
 const UNLOCK_PATH := "user://unlocks.json"
+static var unlock_path := UNLOCK_PATH   # tests point this elsewhere (day 206)
 const FIELDS := [
 	"character_id", "display_name", "career_id", "era_id", "native_era", "look",
 	"day", "minute", "speed", "money", "needs", "skills_xp", "career_xp", "career_rank",
@@ -134,19 +135,19 @@ static func load_game(s: int = -1) -> bool:
 
 
 static func unlocks() -> Array:
-	if not FileAccess.file_exists(UNLOCK_PATH):
+	if not FileAccess.file_exists(unlock_path):
 		return []
-	var parsed = JSON.parse_string(FileAccess.get_file_as_string(UNLOCK_PATH))
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(unlock_path))
 	return parsed if parsed is Array else []
 
 
-static func add_unlock(id: String) -> void:
+static func add_unlock(id: String, shown: String = "") -> void:
 	var u := unlocks()
 	if u.has(id):
 		return
 	u.append(id)
-	var f := FileAccess.open(UNLOCK_PATH, FileAccess.WRITE)
+	var f := FileAccess.open(unlock_path, FileAccess.WRITE)
 	if f != null:
 		f.store_string(JSON.stringify(u))
 		f.close()
-	Events.toast.emit("Unlocked: %s" % id)
+	Events.toast.emit(shown if shown != "" else "Unlocked: %s" % id)

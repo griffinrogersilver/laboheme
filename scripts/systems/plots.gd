@@ -13,6 +13,7 @@ extends RefCounted
 const SkillGates = preload("res://scripts/systems/skill_gates.gd")
 
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
+const Gallery = preload("res://scripts/systems/gallery.gd")
 
 static var _checking := false
 
@@ -213,6 +214,7 @@ static func _complete_step(pid: String, step: Dictionary) -> void:
 	if int(st["step"]) >= steps.size():
 		st["done"] = true
 		Game.bump("plot_done:" + pid)
+		Gallery.on_plot_done(pid)   # day 206: a finished life opens its art
 		_announce_later_chapters(pid)
 		Events.story_card.emit(plot["title"] + " — " + step.get("title", ""), body + "\n\n— " + plot.get("ending_title", "The End") + " —")
 	else:

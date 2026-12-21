@@ -35,6 +35,12 @@ var failures: Array = []
 
 func _ready() -> void:
 	print("=== Bohemian Paris test suite ===")
+	# Day 206: unlocks and Gallery scores go to test files, never the player's own.
+	SaveLoad.unlock_path = "user://unlocks_test.json"
+	load("res://scripts/systems/gallery.gd").record_path = "user://gallery_test.json"
+	for p in [SaveLoad.unlock_path, "user://gallery_test.json"]:
+		if FileAccess.file_exists(p):
+			DirAccess.remove_absolute(p)
 	test_data_loaded()
 	test_leveling_curve()
 	test_every_character_starts()
@@ -157,6 +163,7 @@ func _ready() -> void:
 	test_dali_1971()
 	test_life_places_6()
 	test_life_places_7()
+	test_gallery()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3391,3 +3398,52 @@ func test_life_places_7() -> void:
 	Game.ui_lock = 0
 	Game.era_id = "1929"
 	check(ST.reachable("riviera"), "and the Fitzgeralds to the Riviera")
+
+
+## Day 206: the Gallery. Works load, each has a level that plays to the end headless, a
+## finished life unlocks its artist's works, and scores keep the best.
+func test_gallery() -> void:
+	var G = load("res://scripts/systems/gallery.gd")
+	var SL = load("res://scripts/systems/save_load.gd")
+	check(G.works().size() >= 1, "the Gallery has works")
+	for w in G.works():
+		check(Data.characters.has(w.get("unlock_by", "")), "gallery %s unlocks from a real life" % w["id"])
+		var sc: Script = G.script_for(w)
+		check(sc != null, "gallery %s has a level" % w["id"])
+	# Unlocking: finishing van Gogh's story opens The Starry Night.
+	G.on_plot_done("lost_hours")      # an "any" story unlocks nothing
+	check(not SL.unlocks().any(func(u): return String(u).begins_with("gallery:lost")), "a story for anyone opens no gallery work")
+	G.on_plot_done("van_gogh")
+	check(G.is_unlocked(G.work("starry_night")), "finishing van Gogh's story opens The Starry Night")
+	# Records keep the best score only.
+	G.record_path = "user://test_gallery.json"
+	if FileAccess.file_exists(G.record_path):
+		DirAccess.remove_absolute(G.record_path)
+	check(G.record("starry_night", 40) and G.best("starry_night") == 40, "a first score is kept")
+	check(not G.record("starry_night", 30) and G.best("starry_night") == 40, "a lower score doesn't replace the best")
+	# Every level plays to its end headless: its autopilot does well, standing still doesn't.
+	for w in G.works():
+		var lv = G.script_for(w).new()
+		lv.setup(w, 7)
+		check(lv.state == "intro" and lv._progress() == 0.0, "gallery %s starts on its intro card" % w["id"])
+		lv.begin()
+		var ticks := 0
+		while lv.state == "play" and ticks < 30 * 200:
+			var a: Array = lv.autopilot()
+			lv.step(1.0 / 30.0, a[0], a[1])
+			ticks += 1
+		check(lv.state == "end", "gallery %s ends" % w["id"])
+		check(lv.score >= 60, "gallery %s: a good player scores well (%d%% in %.0f s)" % [w["id"], lv.score, lv.t])
+		print("GALLERY %s score=%d time=%.1f" % [w["id"], lv.score, lv.t])
+		var idle = G.script_for(w).new()
+		idle.setup(w, 7)
+		idle.begin()
+		var n := 0
+		while idle.state == "play" and n < 30 * 200:
+			idle.step(1.0 / 30.0, Vector2.ZERO, false)
+			n += 1
+		check(idle.state == "end" and idle.score < 50, "gallery %s: standing still scores little (%d%%)" % [w["id"], idle.score])
+		lv.free()
+		idle.free()
+	DirAccess.remove_absolute(G.record_path)
+	G.record_path = "user://gallery_test.json"
