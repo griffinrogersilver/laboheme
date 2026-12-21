@@ -186,6 +186,53 @@
    ]
   },
   {
+   "id": "library",
+   "title": "A dead man's library",
+   "intro": "A widow on the rue Mouffetard wants to sell her husband's books, all of them, cheap. He was shot at the barricades in May. Jeanne turns the first volume over: his name on the flyleaf, and notes in the margins.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:after_the_fire:library",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "buy",
+     "label": "Tell her to buy them, and sell them on",
+     "text": "They sell in a month, to students and collectors. Jeanne keeps one, with the most notes in it.",
+     "rewards": {
+      "money": 15
+     }
+    },
+    {
+     "id": "refuse",
+     "label": "Tell her to leave them",
+     "text": "She leaves them. The widow sells to a dealer who pulps half of them.",
+     "rewards": {
+      "needs": {
+       "inspiration": 5
+      }
+     }
+    },
+    {
+     "id": "family",
+     "label": "Find the man's family first, and give them the notebooks",
+     "text": "His brother cries over the margins, and keeps them. Jeanne sells the rest, gently, and the widow eats that winter.",
+     "requires": {
+      "charm": 3
+     },
+     "rewards": {
+      "money": 8,
+      "needs": {
+       "social": 15
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "country",
    "title": "Out of the city",
    "intro": "\"I need to see a field,\" says Jeanne. \"Any field.\"",

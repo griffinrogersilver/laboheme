@@ -6,7 +6,23 @@ morning; the answer is then built and the entry moved to "Settled".
 
 ## Open
 
-### 1. Annie Kerlan: a second decision in her story (story direction; invented life)
+(none)
+
+## Settled
+
+Answered by the owner at 12:30 on 21 December 2026: the built version kept for **every** choice,
+with two additions:
+
+- **#2 After the Fire:** keep the petition (A) **and** add the dead man's library (D) as a second
+  decision (built, day 205: buy and sell them on, leave them, or (Charm 3) give the notebooks to
+  his family first).
+- **#11 Rozven:** keep the house above the beach, with a proper low granite-cottage front
+  (built, day 205: a new `cottage` façade, granite blocks and a slate roof).
+
+The full alternatives as they were offered:
+
+
+#### 1. Annie Kerlan: a second decision in her story (story direction; invented life)
 
 Where: `data/plots/kerlan.json`, a new step after the fest-noz. Kerlan's story had one decision
 (which record to make); the owner's guideline is 1–2 per chapter.
@@ -27,7 +43,7 @@ Where: `data/plots/kerlan.json`, a new step after the fest-noz. Kerlan's story h
 
 Swap: replace the `letter_home` step (one JSON object); about ten minutes, plus a test run.
 
-### 2. After the Fire (1872, Jeanne Fabre): a decision for the guest story
+#### 2. After the Fire (1872, Jeanne Fabre): a decision for the guest story
 
 Where: `data/plots/after_the_fire.json`, after the letter to her deported brother.
 
@@ -40,7 +56,7 @@ Where: `data/plots/after_the_fire.json`, after the letter to her deported brothe
 - **D. A dead man's library.** She's offered the books of a Communard shot in May. Buy them,
   refuse, or find his family first.
 
-### 3. The Hanging (1874, Jules the framer's apprentice)
+#### 3. The Hanging (1874, Jules the framer's apprentice)
 
 Where: `data/plots/the_hanging.json`, after Le Charivari's review.
 
@@ -53,7 +69,7 @@ Where: `data/plots/the_hanging.json`, after Le Charivari's review.
 - **D. The critic.** A critic mocks the pictures to the painters' faces at the show. Answer
   him, ignore him, or get him to look again.
 
-### 4. The Iron Tower (1887, Théo Barrault the riveter)
+#### 4. The Iron Tower (1887, Théo Barrault the riveter)
 
 Where: `data/plots/iron_tower.json`, after the artists' protest.
 
@@ -69,7 +85,7 @@ Where: `data/plots/iron_tower.json`, after the artists' protest.
 
 Swap for 2–4: replace the one decision step in each guest story (one JSON object each).
 
-### 5. Left Bank (1925, Ruth Ames): a decision for the guest story
+#### 5. Left Bank (1925, Ruth Ames): a decision for the guest story
 
 Where: `data/plots/lost_generation.json`, after she takes the room.
 
@@ -82,7 +98,7 @@ Where: `data/plots/lost_generation.json`, after she takes the room.
 - **D. French.** Ruth decides to write in French. Discourage her, encourage her, or find her
   a tutor at the Sorbonne.
 
-### 6. Biguine (1929, Léon Dorval)
+#### 6. Biguine (1929, Léon Dorval)
 
 Where: `data/plots/biguine.json`, after the Jockey.
 
@@ -95,7 +111,7 @@ Where: `data/plots/biguine.json`, after the Jockey.
 - **D. The record label.** A label wants to record him but rename the band something
   "exotic". Accept, refuse, or negotiate his own name on the label.
 
-### 7. Contact Sheets (1947, Odile Marchal)
+#### 7. Contact Sheets (1947, Odile Marchal)
 
 Where: `data/plots/contact_sheets.json`, after the Latin Quarter.
 
@@ -111,7 +127,7 @@ Where: `data/plots/contact_sheets.json`, after the Latin Quarter.
 
 Swap for 5–7: replace the one decision step in each guest story.
 
-### 8. Kiki's later chapter (1947): story direction
+#### 8. Kiki's later chapter (1947): story direction
 
 Where: `data/plots/kiki_1947.json` (new). History fixes the frame: after the war Kiki sang in
 Montparnasse cafés, Man Ray was in Hollywood (1940–51) and Foujita in Japan; she died in 1953.
@@ -128,7 +144,7 @@ Montparnasse cafés, Man Ray was in Hollywood (1940–51) and Foujita in Japan; 
 
 Swap: replace the steps in one JSON file (an hour or so, with tests).
 
-### 9. Dalí's later chapter: era and direction (asked about by the owner at 04:00)
+#### 9. Dalí's later chapter: era and direction (asked about by the owner at 04:00)
 
 - **A. 1971, the Meurice** *(built)*. Dalí holds court in his suite at the Hôtel Meurice,
   walks his ocelot in the Tuileries, paints for the new Morse museum in Ohio (opened March
@@ -145,7 +161,7 @@ Swap: replace the steps in one JSON file (an hour or so, with tests).
 
 Swap: B, C or D replace `data/plots/dali_1971.json` (and B or C drop the Meurice place).
 
-### 10. The Meurice: how the new place looks (art)
+#### 10. The Meurice: how the new place looks (art)
 
 Where: `data/scenes/meurice.json`.
 
@@ -161,7 +177,7 @@ Where: `data/scenes/meurice.json`.
 
 Swap: redraw one scene file; about half an hour with a screenshot check.
 
-### 11. Three new places' looks (art): Vallauris, Rozven, Brest
+#### 11. Three new places' looks (art): Vallauris, Rozven, Brest
 
 Where: `data/scenes/vallauris.json`, `rozven.json`, `brest.json`.
 
@@ -187,7 +203,7 @@ Where: `data/scenes/vallauris.json`, `rozven.json`, `brest.json`.
 
 Swap: redraw the scene file; half an hour each with a screenshot check.
 
-### 12. Essoyes: how the new place looks (art)
+#### 12. Essoyes: how the new place looks (art)
 
 Where: `data/scenes/essoyes.json` (Renoir, 1887).
 
@@ -198,6 +214,4 @@ Where: `data/scenes/essoyes.json` (Renoir, 1887).
 
 Swap: redraw the scene file; half an hour with a screenshot check.
 
-## Settled
 
-(none yet)
