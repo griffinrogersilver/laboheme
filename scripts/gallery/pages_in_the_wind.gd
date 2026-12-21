@@ -17,7 +17,7 @@ var _turn := 3.0
 func _setup() -> void:
 	pages.clear()
 	for i in PAGES:
-		pages.append({"pos": Vector2(rng.randf_range(60, 580), rng.randf_range(120, 320)), "done": false, "lost": false})
+		pages.append({"pos": Vector2(rng.randf_range(160, 480), rng.randf_range(120, 320)), "done": false, "lost": false})
 
 
 func _step(delta: float, dir: Vector2, _act: bool) -> void:
@@ -25,7 +25,7 @@ func _step(delta: float, dir: Vector2, _act: bool) -> void:
 	_turn -= delta
 	if _turn <= 0.0:
 		_turn = rng.randf_range(2.5, 4.0)
-		wind = Vector2.RIGHT.rotated(rng.randf() * TAU) * rng.randf_range(20, 45)
+		wind = Vector2.RIGHT.rotated(rng.randf() * TAU) * rng.randf_range(10, 24)
 	for p in pages:
 		if p["done"] or p["lost"]:
 			continue

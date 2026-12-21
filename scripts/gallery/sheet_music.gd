@@ -7,6 +7,7 @@ extends "res://scripts/gallery/art_level.gd"
 ## Marseille.
 
 const SPEED := 95.0
+const REACH := 125.0
 const ROUNDS := 3
 const START := Vector2(30, 240)
 const TRAIN := Rect2(600, 140, 30, 200)
@@ -26,14 +27,15 @@ func _station() -> void:
 	me = START
 	lamps.clear()
 	for i in 2 + round_no:
-		lamps.append({"pos": Vector2(150 + i * (400.0 / (2 + round_no)), 120 if i % 2 == 0 else 350),
-			"angle": rng.randf() * TAU, "speed": rng.randf_range(0.6, 1.0) * (1 if i % 2 == 0 else -1)})
+		lamps.append({"pos": Vector2(190 + i * (360.0 / (2 + round_no)), 124 if i % 2 == 0 else 346),
+			"angle": rng.randf() * TAU, "speed": rng.randf_range(0.45, 0.75) * (1 if i % 2 == 0 else -1)})
 
 
-func lit(p: Vector2) -> bool:
+func lit(p: Vector2, ahead: float = 0.0) -> bool:
 	for l in lamps:
 		var rel: Vector2 = p - (l["pos"] as Vector2)
-		if rel.length() < 150.0 and absf(wrapf(rel.angle() - float(l["angle"]), -PI, PI)) < 0.28:
+		var a := float(l["angle"]) + float(l["speed"]) * ahead
+		if rel.length() < REACH and absf(wrapf(rel.angle() - a, -PI, PI)) < 0.24:
 			return true
 	return false
 
@@ -65,8 +67,8 @@ func autopilot() -> Array:
 	for i in 9:
 		var d := Vector2.ZERO if i == 8 else Vector2.RIGHT.rotated(TAU * i / 8.0)
 		var safe := true
-		for k in range(1, 4):
-			if lit(me + d * SPEED * 0.12 * k):
+		for k in range(0, 6):
+			if lit(me + d * SPEED * 0.1 * k, 0.1 * k + 0.05):
 				safe = false
 		var score := -(me + d * 20.0).distance_to(goal) - (0.0 if safe else 10000.0)
 		if score > best_score:
@@ -99,8 +101,9 @@ func _draw_level() -> void:
 	for l in lamps:
 		var p: Vector2 = l["pos"]
 		var a := float(l["angle"])
-		draw_colored_polygon(PackedVector2Array([p, p + Vector2.RIGHT.rotated(a - 0.28) * 150.0, p + Vector2.RIGHT.rotated(a + 0.28) * 150.0]),
+		draw_colored_polygon(PackedVector2Array([p, p + Vector2.RIGHT.rotated(a - 0.24) * REACH, p + Vector2.RIGHT.rotated(a + 0.24) * REACH]),
 			Color(1.0, 0.95, 0.7, 0.28))
+		draw_arc(p, REACH, a - 0.24, a + 0.24, 8, Color(1.0, 0.95, 0.7, 0.4), 1.0)
 		draw_circle(p, 6, Color("#1a1a1a"))
 		draw_circle(p + Vector2(0, -10), 4, Color("#c8a888"))
 	draw_circle(me + Vector2(0, -10), 4, Color("#8a5a3a"))
