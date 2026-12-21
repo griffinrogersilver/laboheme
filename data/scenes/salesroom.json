@@ -30,12 +30,16 @@
  ],
  "legend": {
   "d": {
-   "tile": "floor"
+   "tile": "boards",
+   "vary": "street3"
   },
   "#": {
-   "tile": "wall",
-   "vary": "wall",
+   "tile": "inner_wall",
    "solid": true
+  },
+  "s": {
+   "tile": "stage",
+   "vary": "street3"
   }
  },
  "slots": {
@@ -46,16 +50,20 @@
  },
  "slot_tiles": {
   "F": {
-   "tile": "floor"
+   "tile": "boards",
+   "vary": "street3"
   },
   "V": {
-   "tile": "floor"
+   "tile": "boards",
+   "vary": "street3"
   },
   "U": {
-   "tile": "floor"
+   "tile": "boards",
+   "vary": "street3"
   },
   "Z": {
-   "tile": "floor"
+   "tile": "boards",
+   "vary": "street3"
   }
  },
  "solid_slots": [],
