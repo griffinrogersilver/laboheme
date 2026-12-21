@@ -1,0 +1,33 @@
+# Overnight plan: 21 December 2026, about 04:00–12:00 Pacific
+
+Set with the owner at 04:00 before they went to bed. Each overnight session reads this
+file first, does the next unchecked item, ticks it, and saves (branch → develop → main,
+PC sync, CI green). Notify the owner's phone **only for problems**.
+
+## Owner's answers (04:00)
+
+- Work, in this order: **deepen stories**, then **later chapters for Kiki and Dalí**, then
+  **more life places**.
+- **Creative decisions** in any of these kinds need **at least 3 alternatives** written up in
+  docs/CREATIVE_CHOICES.md, with my favourite **built and playable** as the placeholder, and
+  swappable: new invented characters; new game mechanics; story direction and endings; art and
+  look. Everything else: decide and record as usual.
+- **Dalí's later chapter era** is itself a creative decision (1971 at the Meurice, 1947, or other).
+- **Publish v3.4.0 at the end of the night**, with placeholders noted in the release notes.
+- PC on, Godot open: run tests and smoke screenshots there.
+- In the morning, when the owner returns: **ask the questions in docs/CREATIVE_CHOICES.md
+  first**, before anything else.
+
+## Queue
+
+- [x] Decisions in all eleven later chapters (days 197, 199)
+- [ ] Day 200: checkpoint 50
+- [ ] Deepen stories: a second decision in the first stories that have only one, starting with
+      the shortest; keep 2–4 steps plus 1–2 choices per chapter
+- [ ] Kiki's later chapter (1947), creative decision on direction
+- [ ] Dalí's later chapter, creative decision on era and direction
+- [ ] More life places, tied to lives and events (each new place's look is an art decision)
+- [ ] Day 203: progress report 199–203
+- [ ] Release notes for v3.4.0 (everything since v3.3.0), publish `release/v3.4.0`, check CI
+      builds and the GitHub release
+- [ ] Morning: summary in docs/STATUS.md (refreshed) and the questions ready
