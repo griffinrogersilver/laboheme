@@ -3984,5 +3984,90 @@
   "actions": [],
   "outdoor": true,
   "map_label": false
+ },
+ {
+  "id": "meurice_suite",
+  "name": "Your suite at the Meurice",
+  "description": "Gilt, mirrors, a view of the Tuileries, and a canvas propped against the Louis XV furniture.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "dm_paint",
+    "label": "Paint in the suite, by the window",
+    "minutes": 240,
+    "needs": {
+     "energy": -12,
+     "inspiration": -8
+    },
+    "produce": {
+     "type": "painting",
+     "skill": "painting",
+     "base_value": 120
+    },
+    "xp": {
+     "painting": 16
+    }
+   },
+   {
+    "id": "dm_court",
+    "label": "Hold court for journalists and admirers",
+    "minutes": 120,
+    "needs": {
+     "social": 25,
+     "inspiration": 10,
+     "energy": -6
+    },
+    "rep": 2,
+    "xp": {
+     "charm": 8
+    }
+   }
+  ]
+ },
+ {
+  "id": "meurice_bar",
+  "name": "The bar",
+  "description": "Velvet, waiters who have seen everything, and a table that is always yours.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "dm_bar",
+    "label": "Take tea in the bar and be looked at",
+    "minutes": 60,
+    "cost": 4,
+    "needs": {
+     "social": 12,
+     "hunger": 20
+    }
+   }
+  ]
+ },
+ {
+  "id": "tuileries",
+  "name": "The Tuileries",
+  "description": "Gravel walks, clipped chestnuts, statues and pigeons, straight across the rue de Rivoli.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "dm_babou",
+    "label": "Walk Babou the ocelot in the Tuileries",
+    "minutes": 60,
+    "needs": {
+     "inspiration": 14,
+     "social": 8
+    },
+    "rep": 1
+   }
+  ],
+  "outdoor": true
+ },
+ {
+  "id": "meurice_stop",
+  "name": "The rue de Rivoli",
+  "description": "The arcades, and the traffic of 1971.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
  }
 ]

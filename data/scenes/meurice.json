@@ -1,0 +1,134 @@
+{
+ "id": "meurice",
+ "name": "The Meurice",
+ "note": "Day 202, a life place: the Hôtel Meurice on the rue de Rivoli, where Dalí kept a suite for part of every year from the 1950s, with the Tuileries across the street.",
+ "map": [
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrgg",
+  "ggrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrgg",
+  "gg############################################gg",
+  "gg############################################gg",
+  "gg############################################gg",
+  "gg############################################gg",
+  "gg############################################gg",
+  "ssssssssssssssSsssssssssssssssssBsssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssssssssssssssssssssss",
+  "ssZsssssssssssssssssssssssssssssssssssssssssssss",
+  "................................................",
+  "................................................",
+  "........................T.......................",
+  "................................................",
+  "...t...t...t...t...t...t...t...t...t...t...t....",
+  "................................................",
+  "................................................",
+  "................................................",
+  "...t...t...t...t...t...t...t...t...t...t...t....",
+  "................................................",
+  "................................................",
+  "................................................"
+ ],
+ "legend": {
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  ".": {
+   "tile": "path"
+  },
+  "s": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "t": {
+   "tile": "tree",
+   "solid": true
+  }
+ },
+ "slots": {
+  "S": "meurice_suite",
+  "B": "meurice_bar",
+  "T": "tuileries",
+  "Z": "meurice_stop"
+ },
+ "slot_tiles": {
+  "S": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "B": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "T": {
+   "tile": "path"
+  },
+  "Z": {
+   "tile": "street",
+   "vary": "street3"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [
+  {
+   "x": 2,
+   "y": 1,
+   "w": 44,
+   "h": 7,
+   "style": "haussmann",
+   "shop": "",
+   "seed": 181,
+   "wall": "#e6dcc8"
+  }
+ ],
+ "garlands": [],
+ "exits": {},
+ "props": [
+  {
+   "kind": "motorcar",
+   "x": 40,
+   "y": 10,
+   "solid": true,
+   "note": "A long white Cadillac at the kerb, with Spanish plates."
+  },
+  {
+   "kind": "wallace_fountain",
+   "x": 12,
+   "y": 18,
+   "solid": true,
+   "note": "A stone basin in the Tuileries, where children sail boats on Sundays."
+  },
+  {
+   "kind": "statue",
+   "x": 36,
+   "y": 18,
+   "solid": true,
+   "note": "A bronze woman by Maillol, one of the figures set among the Tuileries walks in the 1960s."
+  }
+ ],
+ "residents": [],
+ "reach": {
+  "label": "Go to the Meurice",
+  "from": "home",
+  "return_at": "meurice_stop",
+  "back_label": "Go back into the city",
+  "eras": [
+   "1971"
+  ],
+  "fare": 0,
+  "minutes": 20,
+  "lives": [
+   "dali"
+  ],
+  "hint": "Your suite on the rue de Rivoli, the bar downstairs, and the Tuileries for walking an ocelot."
+ }
+}
