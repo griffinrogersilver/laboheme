@@ -3910,5 +3910,79 @@
   "actions": [],
   "outdoor": true,
   "map_label": false
+ },
+ {
+  "id": "milandes_chateau",
+  "name": "The château",
+  "description": "Towers, a great staircase, and rooms you mean to fill with children.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "mi_rest",
+    "label": "Rest at home, for once",
+    "minutes": 240,
+    "needs": {
+     "energy": 35,
+     "inspiration": 8
+    }
+   },
+   {
+    "id": "mi_rehearse",
+    "label": "Rehearse with Jo's orchestra in the great hall",
+    "minutes": 150,
+    "needs": {
+     "energy": -10,
+     "social": 12
+    },
+    "xp": {
+     "music": 14
+    }
+   }
+  ]
+ },
+ {
+  "id": "milandes_farm",
+  "name": "The farm",
+  "description": "Fields, a dairy, and plans for much more.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "mi_walk",
+    "label": "Walk the estate and plan what to build",
+    "minutes": 120,
+    "needs": {
+     "inspiration": 14,
+     "energy": -6
+    }
+   }
+  ],
+  "outdoor": true
+ },
+ {
+  "id": "milandes_village",
+  "name": "The village",
+  "description": "A few houses, a church and a café, and neighbours who call you Madame Joséphine.",
+  "buys": {},
+  "actions": [
+   {
+    "id": "mi_village",
+    "label": "Take coffee with the neighbours",
+    "minutes": 60,
+    "cost": 1,
+    "needs": {
+     "social": 14
+    }
+   }
+  ],
+  "outdoor": true
+ },
+ {
+  "id": "milandes_stop",
+  "name": "The road to the station",
+  "description": "The lane down to the river and the little station.",
+  "buys": {},
+  "actions": [],
+  "outdoor": true,
+  "map_label": false
  }
 ]

@@ -1,0 +1,121 @@
+{
+ "id": "milandes",
+ "name": "Les Milandes",
+ "note": "Day 194, a life place: the château of Les Milandes in the Dordogne, which Joséphine Baker rented from 1937 and bought in 1947.",
+ "map": [
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggggggrrrrrrrrrrrrrrrrrrrrrrrggggggggggggg",
+  "ggggggggggggrrrrrrrrrrrrrrrrrrrrrrrgggggtggggggg",
+  "ggggtggggggg#######################ggggggggggggg",
+  "gggggggggggg#######################ggggggggggggg",
+  "gggggggggggg#######################ggggggggggggg",
+  "gggggggggggg#######################ggggggggggggg",
+  "gggggggggggggggggggggggMggggggggggggggggggggtggg",
+  "ggggggtggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "................................................",
+  "..Z.....F.............................V.........",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggggggggggggggggggggggggggggggggggggtggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggtggggggggggggggggggggggggggggggggggggggg",
+  "ggggggggggggggggggggggggggggggggggggtggggggggggg",
+  "ggggggggggggggggggggtggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggggggggggggggggg"
+ ],
+ "legend": {
+  "g": {
+   "tile": "grass",
+   "vary": "checker2"
+  },
+  ".": {
+   "tile": "path"
+  },
+  "r": {
+   "tile": "roof",
+   "solid": true
+  },
+  "#": {
+   "tile": "wall",
+   "vary": "wall",
+   "solid": true
+  },
+  "t": {
+   "tile": "tree",
+   "solid": true
+  }
+ },
+ "slots": {
+  "M": "milandes_chateau",
+  "F": "milandes_farm",
+  "V": "milandes_village",
+  "Z": "milandes_stop"
+ },
+ "slot_tiles": {
+  "M": {
+   "tile": "path"
+  },
+  "F": {
+   "tile": "path"
+  },
+  "V": {
+   "tile": "path"
+  },
+  "Z": {
+   "tile": "path"
+  }
+ },
+ "solid_slots": [],
+ "buildings": [
+  {
+   "x": 12,
+   "y": 2,
+   "w": 23,
+   "h": 6,
+   "style": "plaster",
+   "shop": "",
+   "seed": 171,
+   "wall": "#e8dcc0"
+  }
+ ],
+ "garlands": [],
+ "exits": {},
+ "props": [
+  {
+   "kind": "cart",
+   "x": 30,
+   "y": 12,
+   "solid": true,
+   "note": "A farm cart, and the Dordogne valley below, gold in the evening."
+  }
+ ],
+ "residents": [
+  {
+   "npc": "bouillon",
+   "at": "milandes_chateau",
+   "eras": [
+    "1947"
+   ]
+  }
+ ],
+ "reach": {
+  "label": "Take the train to Les Milandes",
+  "from": "station",
+  "return_at": "milandes_stop",
+  "back_label": "Take the train back to Paris",
+  "eras": [
+   "1947"
+  ],
+  "fare": 0,
+  "minutes": 600,
+  "lives": [
+   "baker"
+  ],
+  "hint": "Your château in the Dordogne: towers, a farm, a village, and room for a family."
+ }
+}

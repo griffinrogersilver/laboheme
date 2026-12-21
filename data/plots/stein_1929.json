@@ -1,0 +1,147 @@
+{
+ "id": "stein_1929",
+ "title": "Bilignin",
+ "character": "stein",
+ "after": "stein",
+ "era": "1929",
+ "ending_title": "The Autobiography",
+ "summary": "Later chapter, 1929: Stein and Toklas take a summer house at Bilignin near Belley, and the salon at the rue de Fleurus takes up a new generation.",
+ "steps": [
+  {
+   "id": "arrive",
+   "title": "Years on",
+   "intro": "The Making of Americans came out four years ago: a thousand pages that almost nobody has read.",
+   "objective": "Travel to 1929 through the clock at the Café des Heures Perdues.",
+   "conditions": [
+    {
+     "type": "total",
+     "key": "plot_done:stein",
+     "value": 1,
+     "label": "Finish your first story"
+    },
+    {
+     "type": "era",
+     "era": "1929",
+     "label": "Be in 1929"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 10
+    }
+   },
+   "outro": "The young men who came to the rue de Fleurus in 1925 have quarrelled with you, nearly all of them. There are new young men."
+  },
+  {
+   "id": "house",
+   "title": "The house at Bilignin",
+   "intro": "You have been summering at the Hôtel Pernollet for years. Now there is a house for rent at Bilignin, just outside Belley, with a terrace over the valley.",
+   "objective": "Drive to Belley and write in the hills.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "visit_scene:belley",
+     "delta": 1,
+     "label": "Drive to Belley"
+    },
+    {
+     "type": "counter",
+     "key": "action:bl_hills",
+     "delta": 1,
+     "label": "Write in the hills"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "inspiration": 15
+    }
+   },
+   "outro": "You take it, and keep it for fourteen years. Alice plants a vegetable garden."
+  },
+  {
+   "id": "friends",
+   "title": "Old friends",
+   "intro": "Pablo still comes. So, now and then, does Ernest, though you are no longer sure why.",
+   "objective": "Talk to Picasso and to Alice.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "talk:picasso",
+     "delta": 1,
+     "label": "Talk to Picasso"
+    },
+    {
+     "type": "counter",
+     "key": "talk:toklas",
+     "delta": 2,
+     "label": "Talk to Alice"
+    }
+   ],
+   "rewards": {
+    "needs": {
+     "social": 15
+    }
+   },
+   "outro": "Pablo is the one who stays. It was always going to be Pablo."
+  },
+  {
+   "id": "lucy",
+   "title": "Lucy Church Amiably",
+   "intro": "A novel about Bilignin, the river and the church: a novel like a landscape, you call it.",
+   "objective": "Write three sessions at Bilignin. You'll need Prose 7.",
+   "conditions": [
+    {
+     "type": "counter",
+     "key": "gs_lucy",
+     "delta": 3,
+     "label": "Writing sessions"
+    },
+    {
+     "type": "skill",
+     "skill": "prose",
+     "level": 7,
+     "label": "Prose level 7"
+    }
+   ],
+   "rewards": {
+    "xp": {
+     "prose": 20
+    }
+   },
+   "outro": "It comes out in 1930, from the press you and Alice start yourselves, Plain Edition, because no publisher will have it.",
+   "actions": [
+    {
+     "id": "gs_lucy",
+     "label": "Write Lucy Church Amiably on the terrace",
+     "location": "home",
+     "minutes": 180,
+     "needs": {
+      "inspiration": -10,
+      "energy": -8
+     },
+     "xp": {
+      "prose": 20
+     },
+     "career_xp": 10,
+     "counter": "gs_lucy"
+    }
+   ]
+  },
+  {
+   "id": "after",
+   "title": "The Autobiography",
+   "intro": "Alice says you should write something people will actually read.",
+   "objective": "Reach reputation 65.",
+   "conditions": [
+    {
+     "type": "rep",
+     "value": 65
+    }
+   ],
+   "rewards": {
+    "rep": 3
+   },
+   "outro": "In 1932 you write The Autobiography of Alice B. Toklas in six weeks, in her voice, and it is a bestseller. You tour America in triumph, spend the war in the country with Alice, and die in 1946."
+  }
+ ]
+}

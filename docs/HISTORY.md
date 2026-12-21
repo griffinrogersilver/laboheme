@@ -479,6 +479,23 @@ café can play it.
 - Stein and Toklas at the Hôtel Pernollet, Belley, from 1924; Bilignin from 1929 (Toklas,
   *What Is Remembered*, 1963).
 
+## Day 194: later chapters (Rimbaud 1874, Hemingway 1929, Fitzgerald 1929, Stein 1929, Baker 1947)
+
+- Rimbaud and Germain Nouveau in London, 178 Stamford Street, 1874; two Illuminations in
+  Nouveau's hand; teaching in Reading; the manuscript to Verlaine in Stuttgart, 1875; La Vogue
+  edition 1886 (Graham Robb, *Rimbaud*, 2000).
+- Hemingway at 6 rue Férou with Pauline from 1927; *A Farewell to Arms*, Scribner's, September
+  1929; the Callaghan bout and Fitzgerald's long round, June 1929 (Morley Callaghan, *That Summer
+  in Paris*, 1963; Hemingway's claim of 39 rewrites, *Paris Review* interview, 1958).
+- Zelda with Egorova, 1927–30; breakdown April 1930; Post story fees (Matthew Bruccoli, *Some
+  Sort of Epic Grandeur*, 1981).
+- Stein and Toklas at Bilignin 1929–43; Plain Edition and *Lucy Church Amiably*, 1930; *The
+  Autobiography of Alice B. Toklas*, 1933 (Linda Wagner-Martin, *Favored Strangers*, 1995).
+- Baker's Resistance work and Resistance Medal 1946; Les Milandes leased 1937, bought 1947;
+  marriage to Jo Bouillon 3 June 1947; the Rainbow Tribe; March on Washington 1963; Bobino and
+  death, April 1975; Panthéon, 30 November 2021 (Jean-Claude Baker and Chris Chase,
+  *Josephine: The Hungry Heart*, 1993).
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.

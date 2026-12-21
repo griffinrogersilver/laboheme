@@ -429,6 +429,37 @@ for _nid, _n in npcs.items():
     if _t is not None:
         if _t.get("skill") not in _skill_ids or not (isinstance(_t.get("level"), int) and 2 <= _t["level"] <= 10) or not _t.get("how"):
             errors.append(f"npc {_nid}: bad teaches {_t}")
+# Day 194: every story goal carries the keys its type is read with (plots.gd cond_met), so a
+# goal can never fail at run time. A money goal with "value" instead of "amount" once hung CI.
+_COND_KEYS = {"counter": ["key"], "total": ["key", "value"], "skill": ["skill", "level"], "rank": ["rank"],
+    "money": ["amount"], "rep": ["value"], "rel": ["npc", "value"], "era": ["era"], "best": ["work", "min"],
+    "flag": ["flag"], "days": ["value"], "home": ["level"], "collection": ["count"], "need_below": ["need", "value"],
+    "any": ["of"], "all": ["of"]}
+def _check_cond(_pid, _sid, _c):
+    _t = _c.get("type", "")
+    if _t not in _COND_KEYS:
+        errors.append(f"plot {_pid} step {_sid}: unknown goal type {_t!r}")
+        return
+    for _k in _COND_KEYS[_t]:
+        if _k not in _c:
+            errors.append(f"plot {_pid} step {_sid}: {_t} goal needs {_k!r}")
+    for _sub in _c.get("of", []):
+        _check_cond(_pid, _sid, _sub)
+for _pid, _p in plots.items():
+    for _s in _p.get("steps", []):
+        for _c in _s.get("conditions", []):
+            _check_cond(_pid, _s["id"], _c)
+# Day 194: a GDScript file with two functions of the same name doesn't load, and Godot then
+# waits forever instead of failing; catch it here in a second.
+import glob as _g2
+for _gd in _g2.glob(os.path.join(ROOT, "..", "tests", "*.gd")) + _g2.glob(os.path.join(ROOT, "..", "scripts", "**", "*.gd"), recursive=True):
+    _seen = {}
+    for _ln, _line in enumerate(open(_gd, encoding="utf-8"), 1):
+        _m = re.match(r"^(?:static\s+)?func\s+(\w+)\s*\(", _line)
+        if _m:
+            if _m.group(1) in _seen:
+                errors.append(f"{os.path.relpath(_gd, os.path.join(ROOT, '..'))}:{_ln}: function {_m.group(1)} already declared at line {_seen[_m.group(1)]}")
+            _seen[_m.group(1)] = _ln
 _choice_flags = {f"{_pid}:{_c['id']}" for _pid, _p in plots.items() for _s in _p.get("steps", []) for _c in _s.get("choices", [])}
 # day 159: flags that story actions set count as choices too (e.g. Verlaine's evening at home)
 _choice_flags |= {_f for _p in plots.values() for _s in _p.get("steps", []) for _a in _s.get("actions", []) for _f in _a.get("set_flags", [])}
