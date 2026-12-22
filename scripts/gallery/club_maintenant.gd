@@ -75,6 +75,17 @@ func _draw_level() -> void:
 	draw_rect(Rect2(0, 16, W, 96), Color("#3a3a40"))
 	draw_string(get_theme_default_font(), Vector2(0, 70), "CLUB MAINTENANT · %s" % names[mini(round_no, ROUNDS - 1)], HORIZONTAL_ALIGNMENT_CENTER, W, 14, Color("#e8dcc0"))
 	draw_rect(Rect2(0, 112, W, H - 112), Color("#8a7a62"))
+	# Rows of chairs, some already broken in the crush; lamps along the wall.
+	for row in 4:
+		for x in range(110, 560, 34):
+			var y := 140 + row * 54
+			var broken := (x / 34 + row + round_no) % 7 == 0
+			draw_rect(Rect2(x, y, 14, 4), Color("#5a3a24"))
+			draw_line(Vector2(x + 1, y + 4), Vector2(x + 1 + (6 if broken else 0), y + 12), Color("#5a3a24"), 2.0)
+			draw_line(Vector2(x + 13, y + 4), Vector2(x + 13, y + 12), Color("#5a3a24"), 2.0)
+	for x in range(40, 640, 150):
+		draw_circle(Vector2(x, 118), 4, Color("#f2dc9a"))
+		draw_circle(Vector2(x, 118), 16, Color(1, 0.9, 0.6, 0.12))
 	draw_rect(Rect2(LECTERN.x - 10, LECTERN.y - 14, 20, 28), Color("#4a3624"))
 	for c in crowd:
 		var p: Vector2 = c
