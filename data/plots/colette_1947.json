@@ -74,6 +74,53 @@
    ]
   },
   {
+   "id": "raft",
+   "title": "The raft",
+   "intro": "Arthritis keeps you to the divan bed by the window; you call it your raft. Letters, visitors and paper all come to it. What will you do from there?",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:colette_1947:raft",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "memories",
+     "label": "Write down your memories, from the raft",
+     "text": "Short pieces about the past and the street below. (Colette wrote L'Étoile Vesper, 1946, and Le Fanal bleu, 1949, from her bed by the window.)",
+     "rewards": {
+      "rep": 2
+     }
+    },
+    {
+     "id": "gigi",
+     "label": "Let Gigi go to the cinema and the stage",
+     "text": "Money, and a whole new audience. (A French film of Gigi came out in 1949; for the Broadway play of 1951 Colette herself picked an unknown young actress, Audrey Hepburn, in Monte Carlo.)",
+     "rewards": {
+      "money": 60
+     },
+     "requires": {
+      "commerce": 4
+     }
+    },
+    {
+     "id": "letters",
+     "label": "Answer the strangers' letters yourself, every one",
+     "text": "It takes all morning. People keep the replies for the rest of their lives.",
+     "rewards": {
+      "needs": {
+       "inspiration": 10
+      }
+     },
+     "requires": {
+      "charm": 4
+     }
+    }
+   ]
+  },
+  {
    "id": "maurice",
    "title": "Maurice",
    "intro": "Maurice Goudeket sees to everything: the doctors, the publishers, your collected works.",

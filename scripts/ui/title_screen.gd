@@ -132,14 +132,15 @@ func show_gallery() -> void:
 	_focus_first.call_deferred()
 
 
-func open_level(id: String):
+func open_level(id: String, hard: int = 0):
 	var w := Gallery.work(id)
 	var sc := Gallery.script_for(w)
 	if sc == null:
 		return null
 	level = sc.new()
-	level.setup(w)
+	level.setup(w, 0, hard)
 	level.left.connect(_on_level_left)
+	level.encore_requested.connect(func(h: int): open_level(id, h))
 	get_parent().add_child(level)
 	return level
 
