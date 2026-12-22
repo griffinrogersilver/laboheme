@@ -410,6 +410,32 @@
     "1971"
    ],
    "note": "Posters for films and concerts, pasted over the old ones a dozen layers deep."
+  },
+  {
+   "kind": "memorial_plaque",
+   "x": 24,
+   "y": 4,
+   "eras": [
+    "1947",
+    "1971"
+   ],
+   "notes": {
+    "1947": "A small marble plaque by the door: here a young fighter of the Resistance fell in the liberation of Paris, August 1944. Someone has left fresh flowers.",
+    "1971": "The plaque from August 1944 is still here. Every 25 August someone ties a tricolour ribbon on the flowers."
+   }
+  },
+  {
+   "kind": "bullet_scars",
+   "x": 34,
+   "y": 16,
+   "eras": [
+    "1947",
+    "1971"
+   ],
+   "notes": {
+    "1947": "Bullet marks in the stone, from the street fighting of August 1944. Nobody has filled them in.",
+    "1971": "Old bullet marks in the stone, from August 1944. The children who play here don't know what they are."
+   }
   }
  ],
  "garlands": [

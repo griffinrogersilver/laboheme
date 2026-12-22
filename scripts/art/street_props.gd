@@ -25,6 +25,9 @@ const SIZES := {
 	"pantheon": Vector2i(6, 6),
 	"sacre_coeur": Vector2i(6, 6),
 	"house_number": Vector2i(1, 1),
+	"memorial_plaque": Vector2i(1, 1),   # day 210: the plaques of August 1944
+	"bullet_scars": Vector2i(2, 1),
+	"tuileries_ruin": Vector2i(5, 3),   # day 210: the palace burnt in May 1871, cleared in 1883
 }
 
 const GREEN := Color(0.16, 0.30, 0.22)
@@ -59,6 +62,9 @@ static func paint(kind: String, img: Image, rng: RandomNumberGenerator, variant:
 		"pantheon": _pantheon(img)
 		"sacre_coeur": _sacre_coeur(img)
 		"house_number": _house_number(img)
+		"memorial_plaque": _memorial_plaque(img)
+		"bullet_scars": _bullet_scars(img, rng)
+		"tuileries_ruin": _tuileries_ruin(img, rng)
 
 
 static func _rect(img: Image, x: int, y: int, w: int, h: int, c: Color) -> void:
@@ -478,3 +484,48 @@ static func _house_number(img: Image) -> void:
 	_rect(img, 4, 5, 8, 6, Color(0.95, 0.95, 0.95))
 	_rect(img, 5, 6, 6, 4, Color(0.15, 0.25, 0.55))
 	_rect(img, 7, 7, 2, 2, Color(0.95, 0.95, 0.95))
+
+
+## Day 210: a small marble plaque by a door, with a tricolour ribbon and a few flowers below.
+static func _memorial_plaque(img: Image) -> void:
+	_rect(img, 4, 2, 8, 6, Color(0.88, 0.86, 0.82))
+	_rect(img, 4, 2, 8, 1, Color(0.7, 0.68, 0.64))
+	for y in [4, 6]:
+		_rect(img, 5, y, 6, 1, Color(0.35, 0.33, 0.32))   # the lettering
+	_rect(img, 6, 9, 1, 3, Color(0.15, 0.3, 0.65))   # the ribbon
+	_rect(img, 7, 9, 1, 3, Color(0.95, 0.95, 0.95))
+	_rect(img, 8, 9, 1, 3, Color(0.8, 0.15, 0.15))
+	_px(img, 5, 12, Color(0.85, 0.2, 0.3))   # flowers
+	_px(img, 9, 12, Color(0.95, 0.85, 0.3))
+	_px(img, 10, 11, Color(0.85, 0.2, 0.3))
+
+
+## Day 210: pockmarks in the stone from the street fighting of August 1944.
+static func _bullet_scars(img: Image, rng: RandomNumberGenerator) -> void:
+	for i in 14:
+		var x := rng.randi_range(2, 29)
+		var y := rng.randi_range(1, 11)
+		_px(img, x, y, Color(0.25, 0.22, 0.2, 0.75))
+		_px(img, x + 1, y, Color(0.45, 0.42, 0.38, 0.55))
+		_px(img, x, y + 1, Color(0.9, 0.88, 0.82, 0.45))   # the chipped edge catches the light
+
+
+## Day 210: the burnt-out shell of the Tuileries Palace: blackened walls, empty windows, no roof.
+static func _tuileries_ruin(img: Image, rng: RandomNumberGenerator) -> void:
+	var stone := Color(0.62, 0.58, 0.52)
+	var soot := Color(0.22, 0.2, 0.19)
+	_rect(img, 2, 14, 76, 34, stone)
+	_rect(img, 30, 6, 20, 42, stone)   # the central pavilion
+	for x in range(5, 76, 7):
+		for y in [18, 30]:
+			_rect(img, x, y, 4, 7, soot)   # empty windows
+			_rect(img, x, y - 2, 4, 2, soot.lightened(0.15))   # scorch above
+	_rect(img, 37, 36, 6, 12, soot)   # the gaping door
+	for x in range(2, 78):   # broken top edge, no roof
+		var top := 14 if (x < 30 or x >= 50) else 6
+		for k in rng.randi_range(0, 4):
+			_px(img, x, top + k, Color(0, 0, 0, 0))
+		if rng.randf() < 0.4:
+			_px(img, x, top + 4, soot)
+	for i in 30:   # smoke stains
+		_px(img, rng.randi_range(2, 77), rng.randi_range(14, 46), soot.lightened(0.25))
