@@ -169,6 +169,7 @@ func _ready() -> void:
 	test_vignettes()
 	test_routines()
 	test_cafe_job()
+	test_close_lines()
 	test_demons()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
@@ -3573,6 +3574,26 @@ func test_street_life() -> void:
 	check(not lamps_here or not w4.street_life.lamplighter.is_empty(), "a lamplighter comes out at dusk in 1887")
 	Game.minute = 12 * 60
 	w4.queue_free()
+	# Day 210: umbrellas go up in the rain.
+	Game.new_game("custom", {"name": "Flâneur", "career": "poet", "era": "1925"})
+	Game.ui_lock = 0
+	var w5 = WorldScript.new()
+	add_child(w5)
+	Game.weather = "clear"
+	w5.street_life._check_umbrellas()
+	var shown := func() -> int:
+		var n := 0
+		for wk in w5.street_life.walkers:
+			var u = (wk["node"] as Node).get_node_or_null("umbrella")
+			if u != null and u.visible:
+				n += 1
+		return n
+	var dry: int = shown.call()
+	Game.weather = "rain"
+	w5.street_life._check_umbrellas()
+	check(dry == 0 and (shown.call() > 0 or w5.street_life.walkers.is_empty()), "umbrellas go up when it rains (%d)" % shown.call())
+	Game.weather = "clear"
+	w5.queue_free()
 	# Day 209: the season on the ground follows the calendar and the weather.
 	Game.new_game("custom", {"name": "Flâneur", "career": "poet", "era": "1887"})
 	Game.ui_lock = 0
@@ -3663,6 +3684,25 @@ func test_demons() -> void:
 	check(DM.key() == "monet_1925" and DM.mine().get("name", "") == "The Dimming", "in 1925 Monet's demon is the dimming of his eyes")
 	Game.bump("step_done:monet_1925:studio")
 	check(DM.check() and DM.is_near(), "it comes after the days in the big studio")
+	Game.ui_lock = 0
+
+
+func test_close_lines() -> void:
+	Game.new_game("custom", {"name": "Ami", "career": "painter", "era": "1887"})
+	Game.ui_lock = 0
+	Game.era_id = "1887"
+	var close: Array = Data.npcs["tanguy"]["lines_close"]
+	var heard_close := false
+	for i in 40:
+		Game.relationships["tanguy"] = 10
+		if close.has(Game.talk_to("tanguy")):
+			heard_close = true
+	check(not heard_close, "strangers don't confide")
+	for i in 40:
+		Game.relationships["tanguy"] = 80
+		if close.has(Game.talk_to("tanguy")):
+			heard_close = true
+	check(heard_close, "close friends tell you things they tell nobody")
 	Game.ui_lock = 0
 
 

@@ -319,6 +319,17 @@ func _ready() -> void:
 	main.player.position = Vector2(Vector2i(40, 6) * 16) + Vector2(8, 10)
 	main.player.camera.reset_smoothing()
 	await _shot("36f_seine_1872_tuileries")
+	Game.era_id = "1925"
+	Game.weather = "rain"
+	Game.minute = 15 * 60
+	main.world._on_era_changed("1925")
+	Events.time_changed.emit()
+	main.world.season_layer._refresh()
+	await _frames(20)
+	main.player.position = Vector2(Vector2i(14, 6) * 16) + Vector2(8, 10)
+	main.player.camera.reset_smoothing()
+	await _shot("36k_seine_1925_rain")
+	Game.weather = "clear"
 	Game.era_id = "1874"
 	Game.scene_id = "seine"
 	Events.scene_changed.emit("seine", "home")

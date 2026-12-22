@@ -985,6 +985,12 @@ for _cid in characters:
     if _cid != "custom" and _cid not in _dm.get("demons", {}):
         errors.append(f"demons: {_cid} has no inner demon")
 
+# Day 210: confidences are only for real or invented people the game already has, and are full lines.
+for _n in _npc_list:
+    for _l in _n.get("lines_close", []):
+        if not isinstance(_l, str) or len(_l) < 12:
+            errors.append(f"npc {_n['id']}: a close line is too short")
+
 # Day 210: daily habits name real lives, places and eras, with hours in 0-23 and every card written.
 _locs = {l["id"] for l in (load("locations.json") or [])}
 _hids = set()
