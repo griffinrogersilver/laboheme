@@ -933,6 +933,8 @@ for _who, _items in _vg.get("lives", {}).items():
         if _v["id"] in _vids:
             errors.append(f"vignettes: duplicate id {_v['id']}")
         _vids.add(_v["id"])
+        if "era" in _v and _v["era"] not in eras:
+            errors.append(f"vignette {_v['id']}: unknown era {_v['era']}")
         if _v.get("need") not in ("inspiration", "social", "energy", "hunger", "health"):
             errors.append(f"vignette {_v['id']}: unknown need {_v.get('need')}")
         for _k in ("location", "title", "text"):

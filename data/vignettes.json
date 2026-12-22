@@ -22,6 +22,22 @@
     "title": "The Luxembourg",
     "text": "You sit in the Luxembourg with a notebook and a borrowed pipe. A guard tells you to sit properly on the bench. You don't.",
     "need": "inspiration"
+   },
+   {
+    "id": "rimbaud_1874_quay",
+    "era": "1874",
+    "location": "quay",
+    "title": "The barges",
+    "text": "On the Quai du Louvre you watch the barges and think of the London docks. Paris feels small now.",
+    "need": "inspiration"
+   },
+   {
+    "id": "rimbaud_1874_cafe",
+    "era": "1874",
+    "location": "cafe",
+    "title": "Nobody remembers",
+    "text": "At the Guerbois nobody remembers the boy from Charleville. You prefer it that way.",
+    "need": "inspiration"
    }
   ],
   "verlaine": [
@@ -45,6 +61,22 @@
     "title": "Lemerre's",
     "text": "Lemerre published your first books. He asks, kindly, when the next one is coming.",
     "need": "inspiration"
+   },
+   {
+    "id": "verlaine_1887_bookshop",
+    "era": "1887",
+    "location": "bookshop",
+    "title": "Master",
+    "text": "Léon Vanier, your publisher now, pays you a little and prints you beautifully. In his shop the young Symbolists call you master.",
+    "need": "social"
+   },
+   {
+    "id": "verlaine_1887_cafe",
+    "era": "1887",
+    "location": "cafe",
+    "title": "The story",
+    "text": "A young poet buys you an absinthe and asks about Rimbaud. You tell him a different story from last time.",
+    "need": "social"
    }
   ],
   "cezanne": [
@@ -67,6 +99,22 @@
     "location": "cafe",
     "title": "Pissarro",
     "text": "Pissarro talks you into the open air: come to Pontoise, paint what's in front of you. You grumble, and pack your box. (Cézanne joined him at Pontoise in 1872.)",
+    "need": "social"
+   },
+   {
+    "id": "cezanne_1874_gallery",
+    "era": "1874",
+    "location": "gallery",
+    "title": "Laughter",
+    "text": "At Nadar's the crowd laughs loudest at your Modern Olympia.",
+    "need": "inspiration"
+   },
+   {
+    "id": "cezanne_1874_home",
+    "era": "1874",
+    "location": "home",
+    "title": "From Aix",
+    "text": "A letter from your father in Aix: the allowance, and questions about money you won't answer, and nothing about Hortense or the baby, because he doesn't know.",
     "need": "social"
    }
   ],
@@ -91,6 +139,22 @@
     "title": "The Quai du Louvre",
     "text": "You set up on the Quai du Louvre and paint the river, the traffic and the plane trees, as you did here in 1867.",
     "need": "inspiration"
+   },
+   {
+    "id": "monet_1925_lily_pond",
+    "era": "1925",
+    "location": "lily_pond",
+    "title": "Before dawn",
+    "text": "The gardener has been out on the pond in his boat since dawn, washing the leaves, so the water is clear for you.",
+    "need": "inspiration"
+   },
+   {
+    "id": "monet_1925_monet_atelier",
+    "era": "1925",
+    "location": "monet_atelier",
+    "title": "Not yet",
+    "text": "The great panels for the Orangerie stand round the studio walls. You still won't let them go.",
+    "need": "inspiration"
    }
   ],
   "renoir": [
@@ -114,6 +178,22 @@
     "title": "Parc Monceau",
     "text": "Nannies, children with hoops, sunlight through the chestnut leaves. You'd paint this all day if anyone would buy it.",
     "need": "inspiration"
+   },
+   {
+    "id": "renoir_1887_cafe",
+    "era": "1887",
+    "location": "cafe",
+    "title": "Finished",
+    "text": "At the Tambourin a young painter tells you Impressionism is finished. You agree, and order another.",
+    "need": "social"
+   },
+   {
+    "id": "renoir_1887_studio",
+    "era": "1887",
+    "location": "studio",
+    "title": "Pierre",
+    "text": "Aline brings Pierre to the studio. He is two, and wants the brushes.",
+    "need": "social"
    }
   ],
   "van_gogh": [
@@ -183,6 +263,22 @@
     "title": "The model",
     "text": "At the Chat Noir you're the model everyone knows and the painter nobody knows yet.",
     "need": "inspiration"
+   },
+   {
+    "id": "valadon_1925_gallery",
+    "era": "1925",
+    "location": "gallery",
+    "title": "By name",
+    "text": "Dealers who once wouldn't look at your work now ask for it by name, after Maurice's.",
+    "need": "inspiration"
+   },
+   {
+    "id": "valadon_1925_cafe",
+    "era": "1925",
+    "location": "cafe",
+    "title": "Self-taught",
+    "text": "At the Dôme young painters point you out to each other: Valadon, who taught herself.",
+    "need": "social"
    }
   ],
   "satie": [
@@ -205,6 +301,22 @@
     "location": "cafe",
     "title": "Gymnopédies",
     "text": "At the Tambourin you hum something slow and strange. A painter at the next table asks what it is. You say it isn't finished.",
+    "need": "inspiration"
+   },
+   {
+    "id": "satie_1925_cabaret",
+    "era": "1925",
+    "location": "cabaret",
+    "title": "Les Six",
+    "text": "At the Boeuf sur le Toit the young composers raise a glass to you. You raise your umbrella.",
+    "need": "social"
+   },
+   {
+    "id": "satie_1925_park",
+    "era": "1925",
+    "location": "park",
+    "title": "Arcueil",
+    "text": "You walk home to Arcueil tonight, as every night, ten kilometres in your bowler hat.",
     "need": "inspiration"
    }
   ],
@@ -229,6 +341,22 @@
     "title": "Names",
     "text": "At Rosenberg's you tell the dealer which young painters will matter. He writes the names down.",
     "need": "social"
+   },
+   {
+    "id": "stein_1929_park",
+    "era": "1929",
+    "location": "park",
+    "title": "Basket",
+    "text": "You walk Basket, the new white poodle, round the Luxembourg. He prefers pigeons to sentences.",
+    "need": "inspiration"
+   },
+   {
+    "id": "stein_1929_bookshop",
+    "era": "1929",
+    "location": "bookshop",
+    "title": "Sylvia",
+    "text": "You and Sylvia have more or less stopped speaking. You send Alice for the books.",
+    "need": "social"
    }
   ],
   "hemingway": [
@@ -252,6 +380,22 @@
     "title": "The Dôme",
     "text": "You keep away from the Dôme crowd and write at the Closerie, but today you stop for a coffee and leave before anyone can talk about writing.",
     "need": "social"
+   },
+   {
+    "id": "hemingway_1929_cafe",
+    "era": "1929",
+    "location": "cafe",
+    "title": "The match",
+    "text": "At La Coupole Morley Callaghan says he'll box you again. Scott says he'll keep time.",
+    "need": "social"
+   },
+   {
+    "id": "hemingway_1929_bookshop",
+    "era": "1929",
+    "location": "bookshop",
+    "title": "The window",
+    "text": "A Farewell to Arms is in Sylvia's window. You walk past twice to look.",
+    "need": "inspiration"
    }
   ],
   "fitzgerald": [
@@ -274,6 +418,22 @@
     "location": "cabaret",
     "title": "Another bottle",
     "text": "Le Boeuf sur le Toit: jazz, champagne, Cocteau at the bar. Zelda wants to dance; you want another bottle.",
+    "need": "social"
+   },
+   {
+    "id": "fitzgerald_1929_cafe",
+    "era": "1929",
+    "location": "cafe",
+    "title": "Keeping time",
+    "text": "You've promised to keep time for Ernest's boxing match. You won't be very good at it. (A round ran long, and Hemingway never forgot.)",
+    "need": "social"
+   },
+   {
+    "id": "fitzgerald_1929_home",
+    "era": "1929",
+    "location": "home",
+    "title": "Rosin",
+    "text": "Zelda practises ballet eight hours a day. The flat smells of rosin and the piano is never closed.",
     "need": "social"
    }
   ],
@@ -298,6 +458,22 @@
     "title": "A cat",
     "text": "In the Luxembourg you watch a cat stalk a pigeon, and take notes on both.",
     "need": "inspiration"
+   },
+   {
+    "id": "colette_1947_home",
+    "era": "1947",
+    "location": "home",
+    "title": "The window",
+    "text": "From your window above the Palais-Royal gardens you watch the children and the pigeons. Paris comes to your bed now.",
+    "need": "social"
+   },
+   {
+    "id": "colette_1947_salon",
+    "era": "1947",
+    "location": "salon",
+    "title": "A monument",
+    "text": "The young writers stand when you're helped in. You were outrageous once; now you're a monument, and it amuses you.",
+    "need": "social"
    }
   ],
   "baker": [
@@ -321,6 +497,22 @@
     "title": "A pear",
     "text": "At the market people stare, and smile. A woman gives you a pear for nothing.",
     "need": "inspiration"
+   },
+   {
+    "id": "baker_1947_milandes_chateau",
+    "era": "1947",
+    "location": "milandes_chateau",
+    "title": "Plans",
+    "text": "Les Milandes: the château needs roofs, the village needs work, and you have plans for both.",
+    "need": "inspiration"
+   },
+   {
+    "id": "baker_1947_cabaret",
+    "era": "1947",
+    "location": "cabaret",
+    "title": "Records",
+    "text": "In the cellar clubs of Saint-Germain a young Paris knows you only from records. Then you sing.",
+    "need": "social"
    }
   ],
   "picasso": [
@@ -343,6 +535,22 @@
     "location": "cafe",
     "title": "The young ones",
     "text": "At the Dôme the young surrealists want you to join them. You let them want.",
+    "need": "inspiration"
+   },
+   {
+    "id": "picasso_1947_studio",
+    "era": "1947",
+    "location": "studio",
+    "title": "Stones",
+    "text": "The studio on the rue des Grands-Augustins, where you painted Guernica ten years ago. Françoise sets out the lithograph stones.",
+    "need": "inspiration"
+   },
+   {
+    "id": "picasso_1947_cafe",
+    "era": "1947",
+    "location": "cafe",
+    "title": "Backs",
+    "text": "At the Flore people stop talking when you come in. You sit with your back to them.",
     "need": "inspiration"
    }
   ],
@@ -367,6 +575,22 @@
     "title": "Memoirs",
     "text": "Your memoirs come out this year. You read the proofs and laugh at your own life.",
     "need": "inspiration"
+   },
+   {
+    "id": "kiki_1947_cabaret",
+    "era": "1947",
+    "location": "cabaret",
+    "title": "Someone's father",
+    "text": "The young crowd in Saint-Germain has never heard of you. Then someone's father has.",
+    "need": "social"
+   },
+   {
+    "id": "kiki_1947_market",
+    "era": "1947",
+    "location": "market",
+    "title": "The good tomatoes",
+    "text": "At the Marché de Buci a stallholder remembers you from Montparnasse, and gives you the good tomatoes.",
+    "need": "social"
    }
   ],
   "dali": [
@@ -389,6 +613,22 @@
     "location": "park",
     "title": "Laughter",
     "text": "You walk in the Luxembourg and cannot stop laughing, and cannot say why.",
+    "need": "inspiration"
+   },
+   {
+    "id": "dali_1971_meurice_suite",
+    "era": "1971",
+    "location": "meurice_suite",
+    "title": "The suite",
+    "text": "At Le Meurice the staff know your suite, your hours, and your ocelot.",
+    "need": "inspiration"
+   },
+   {
+    "id": "dali_1971_gallery",
+    "era": "1971",
+    "location": "gallery",
+    "title": "A museum",
+    "text": "A gallery on the rue de Seine wants a show. You want a museum: your own, at Figueres.",
     "need": "inspiration"
    }
   ],
@@ -413,6 +653,22 @@
     "title": "Le Tabou",
     "text": "Le Tabou: a cellar full of young people in black who call themselves existentialists. They want to shake your hand.",
     "need": "social"
+   },
+   {
+    "id": "beauvoir_1971_cafe",
+    "era": "1971",
+    "location": "cafe",
+    "title": "Thank you",
+    "text": "You still write in the mornings. Now young women come to your table to thank you.",
+    "need": "social"
+   },
+   {
+    "id": "beauvoir_1971_bookshop",
+    "era": "1971",
+    "location": "bookshop",
+    "title": "The front table",
+    "text": "At Shakespeare and Company George Whitman has your books on the front table.",
+    "need": "inspiration"
    }
   ],
   "sartre": [
@@ -436,6 +692,22 @@
     "title": "Gallimard",
     "text": "Gallimard's office: a contract, an advance, a deadline you won't keep.",
     "need": "inspiration"
+   },
+   {
+    "id": "sartre_1971_cafe",
+    "era": "1971",
+    "location": "cafe",
+    "title": "The Flore",
+    "text": "Your eyes are getting worse; you dictate more now. The Flore is still the Flore.",
+    "need": "inspiration"
+   },
+   {
+    "id": "sartre_1971_salon",
+    "era": "1971",
+    "location": "salon",
+    "title": "Is it dead?",
+    "text": "At a salon on the Île Saint-Louis someone asks whether existentialism is dead. You ask whether they are.",
+    "need": "social"
    }
   ],
   "morrison": [
