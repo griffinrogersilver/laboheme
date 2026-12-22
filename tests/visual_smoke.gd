@@ -302,6 +302,23 @@ func _ready() -> void:
 	await _shot("36d_seine_winter_snow_1887")
 	Game.day = day_was
 	Game.weather = "clear"
+	# Day 210: 1947 at half past ten (windows going out, a plaque, riders); 1872 with the Tuileries ruin.
+	Game.era_id = "1947"
+	Game.minute = 22 * 60 + 30
+	Game.scene_id = "seine"
+	Events.scene_changed.emit("seine", "home")
+	main.world._on_era_changed("1947")
+	Events.time_changed.emit()
+	main.player.position = Vector2(Vector2i(22, 6) * 16) + Vector2(8, 10)
+	main.player.camera.reset_smoothing()
+	await _shot("36e_seine_1947_late")
+	Game.era_id = "1872"
+	Game.minute = 11 * 60
+	main.world._on_era_changed("1872")
+	Events.time_changed.emit()
+	main.player.position = Vector2(Vector2i(40, 6) * 16) + Vector2(8, 10)
+	main.player.camera.reset_smoothing()
+	await _shot("36f_seine_1872_tuileries")
 	Game.era_id = "1874"
 	Game.scene_id = "seine"
 	Events.scene_changed.emit("seine", "home")
