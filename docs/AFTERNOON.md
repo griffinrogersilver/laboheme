@@ -11,7 +11,7 @@ levels; creative decisions: build my favourite, keep 3+ alternatives in CREATIVE
 - [x] 2. Gallery: original levels for Morrison, Beauvoir, Sartre, Colette, Kiki, Baker, Kerlan.
 - [x] 3. Deepen the nine existing levels: a harder second round after a good score.
 - [x] 4. Deeper lives: one more decision in a first story that has the fewest.
-- [ ] 5. Progress report 204–208, checkpoint 52, release notes v3.5.0, STATUS.
+- [x] 5. Progress report 204–208, checkpoint 52, release notes v3.5.0, STATUS.
 - [ ] 6. Publish v3.5.0 (release/v3.5.0), check both Windows zips.
 
 ## Done so far
@@ -24,3 +24,5 @@ levels; creative decisions: build my favourite, keep 3+ alternatives in CREATIVE
 - Encores: 80% or better offers a replay with a quarter less time, up to twice (not for the
   rhythm and river levels, whose length is the piece).
 - Colette 1947: a new decision at "the raft" (memories, Gigi on stage and screen, the letters).
+- Morrison: a decision in spring 1971 (Spain and Morocco, Corsica, or the notebooks).
+- Report 204–208, creative choices #13–15, release notes v3.5.0, checkpoint 52 (`checkpoints/day-208`).
