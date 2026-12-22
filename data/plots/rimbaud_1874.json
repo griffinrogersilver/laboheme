@@ -140,6 +140,50 @@
    ]
   },
   {
+   "id": "family",
+   "title": "Visitors from Charleville",
+   "intro": "In July your mother and your sister Vitalie cross to London to see how you live. Your sister keeps a diary of everything.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:rimbaud_1874:family",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "show",
+     "label": "Show them London",
+     "text": "The British Museum, Westminster, the Crystal Palace, the docks. Vitalie writes it all down. (Rimbaud's mother and sister visited London in July 1874; Vitalie's diary survives.)",
+     "rewards": {
+      "needs": {
+       "social": 10
+      }
+     }
+    },
+    {
+     "id": "money",
+     "label": "Ask your mother for money",
+     "text": "She gives you a little, with a long lecture.",
+     "rewards": {
+      "money": 30
+     }
+    },
+    {
+     "id": "work",
+     "label": "Spend the days looking for work",
+     "text": "You answer advertisements while they see the sights alone.",
+     "rewards": {
+      "rep": 1
+     },
+     "requires": {
+      "charm": 3
+     }
+    }
+   ]
+  },
+  {
    "id": "work",
    "title": "Situations wanted",
    "intro": "You put advertisements in the London papers, offering lessons in French and conversation.",

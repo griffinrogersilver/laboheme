@@ -89,6 +89,52 @@
    "outro": "There is a Dalí museum in America before there is one in Spain. You intend to fix that."
   },
   {
+   "id": "ohio",
+   "title": "An American museum",
+   "intro": "The Morses have opened their museum of your pictures near Cleveland, in an office building. They'd like you to come.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:dali_1971:ohio",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "fly",
+     "label": "Fly to Ohio",
+     "text": "Cameras, a ribbon, a speech in four languages. (Reynolds and Eleanor Morse opened their Dalí museum in Beachwood, Ohio, in March 1971.)",
+     "rewards": {
+      "rep": 3
+     }
+    },
+    {
+     "id": "telegram",
+     "label": "Send a telegram instead",
+     "text": "Short, strange, and reprinted in the papers.",
+     "rewards": {
+      "needs": {
+       "inspiration": 6
+      }
+     },
+     "requires": {
+      "prose": 3
+     }
+    },
+    {
+     "id": "figueres",
+     "label": "Stay in Spain and work on Figueres",
+     "text": "America already has a museum. Spain needs one first.",
+     "rewards": {
+      "needs": {
+       "energy": 8
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "pubol",
    "title": "Púbol",
    "intro": "You gave Gala a castle at Púbol, in Catalonia. She lives there now, apart, and you may visit only if she invites you in writing.",

@@ -150,6 +150,53 @@
    ]
   },
   {
+   "id": "ward",
+   "title": "The ward",
+   "intro": "Broussais in winter: thirty beds, soup at eleven, the nurses fond of you. Your friend Cazals has come to draw you again.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:verlaine_1887:ward",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "write",
+     "label": "Write in the ward",
+     "text": "Poems for a new book, on hospital paper, between the doctors' rounds. (Verlaine wrote much of his late work in hospital; Amour came out in 1888.)",
+     "rewards": {
+      "xp": {
+       "poetry": 10
+      }
+     }
+    },
+    {
+     "id": "sit",
+     "label": "Sit for Cazals",
+     "text": "He draws you in your nightcap with your pipe, as he has a hundred times. (F.-A. Cazals drew Verlaine constantly from 1886.)",
+     "rewards": {
+      "needs": {
+       "social": 8
+      },
+      "rep": 1
+     }
+    },
+    {
+     "id": "leave",
+     "label": "Discharge yourself and go to the café",
+     "text": "The leg isn't healed. The café doesn't care.",
+     "rewards": {
+      "needs": {
+       "social": 12,
+       "health": -10
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "rimbaud",
    "title": "Illuminations",
    "intro": "Last year La Vogue published Rimbaud's prose poems, with you as their editor. You think he's dead.",

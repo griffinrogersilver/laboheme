@@ -756,3 +756,21 @@ the game's own calendar, not records of real weather. Paris lit its streets with
 1820s; the allumeurs went round at dusk with a long pole, and the last gas street lamps were
 switched off in the 1960s. The game shows the lamplighter through 1929 and leaves him out of 1947
 and 1971. Café terraces fill most in summer and empty in rain; the drinkers are invented.
+
+## New decisions in the later chapters (day 210)
+
+- **Monet 1925, New lenses:** the 1923 cataract operation and the tinted Zeiss lenses of 1924–25
+  are real, as is his reworking of the panels and his habit of destroying canvases. The choice is
+  the game's.
+- **Rimbaud 1874, Visitors from Charleville:** his mother and sister Vitalie did come to London
+  in July 1874, and Vitalie's diary survives. What he did with them is the game's.
+- **Verlaine 1887, The ward:** Broussais and the hospital winters are real; F.-A. Cazals drew him
+  constantly from 1886; *Amour* appeared in 1888.
+- **Satie 1925, The young composers:** Henri Sauguet and the École d'Arcueil are real, and Satie
+  did warn his followers against following him. The bedside conversation is invented.
+- **Stein 1929, The Saturdays:** the evenings at 27 rue de Fleurus went on into the 1930s; who was
+  let in is the game's choice.
+- **Kiki 1947, Across the river:** the Saint-Germain cellars of 1947 are real; Kiki singing in
+  them is invented.
+- **Dalí 1971, An American museum:** the Morses opened their Dalí museum in Beachwood, Ohio, in
+  March 1971. Whether he went, and the telegram, are the game's.
