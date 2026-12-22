@@ -134,3 +134,7 @@ func _draw_level() -> void:
 	for i in shown:
 		draw_string(font, Vector2(14, 300 + i * 14 - shown * 14 + 40), "%s   %s" % [LINES[i][0], LINES[i][1]], HORIZONTAL_ALIGNMENT_LEFT, W - 28, 7, Color(1, 0.95, 0.8, 0.9))
 	draw_string(font, Vector2(6, 28), "%d / %d words" % [gathered, WORDS], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, PAPER)
+
+
+func _has_encore() -> bool:
+	return false   # its length is the piece itself

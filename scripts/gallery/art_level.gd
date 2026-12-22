@@ -6,6 +6,7 @@ extends Control
 ## so tests can play a level headless without input or a window.
 
 signal left(score: int)
+signal encore_requested(hard: int)   # day 206: play again, harder, after a good score
 
 const Gallery = preload("res://scripts/systems/gallery.gd")
 const W := 640.0
@@ -20,19 +21,34 @@ var time_left := 90.0
 var t := 0.0                  # seconds of play
 var score := 0
 var new_best := false
+var hard := 0                 # encore rounds: each one gives a quarter less time
+const ENCORE_SCORE := 80
+const MAX_HARD := 2
 var rng := RandomNumberGenerator.new()
 var _pointer := Vector2(-1, -1)   # mouse position while dragging, or (-1,-1)
 var _pointer_down := false
 
 
-func setup(w: Dictionary, seed_value: int = 0) -> void:
+func setup(w: Dictionary, seed_value: int = 0, hard_level: int = 0) -> void:
 	work = w
+	hard = hard_level
 	time_left = float(w.get("seconds", 90))
 	if seed_value != 0:
 		rng.seed = seed_value
 	else:
 		rng.randomize()
 	_setup()
+	if _has_encore():
+		time_left *= pow(0.75, hard)
+
+
+func can_encore() -> bool:
+	return _has_encore() and state == "end" and score >= ENCORE_SCORE and hard < MAX_HARD
+
+
+## Levels whose length is the music or the river itself have no encore.
+func _has_encore() -> bool:
+	return true
 
 
 func _ready() -> void:
@@ -119,7 +135,11 @@ func _advance() -> void:
 	if state == "intro":
 		begin()
 	elif state == "end":
-		leave()
+		if can_encore():
+			encore_requested.emit(hard + 1)
+			queue_free()
+		else:
+			leave()
 
 
 func _draw() -> void:
@@ -128,7 +148,7 @@ func _draw() -> void:
 	var font := get_theme_default_font()
 	if state == "play":
 		draw_rect(Rect2(0, 0, W, 16), Color(0, 0, 0, 0.45))
-		draw_string(font, Vector2(6, 12), String(work.get("title", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PAPER)
+		draw_string(font, Vector2(6, 12), String(work.get("title", "")) + ("  · encore %d" % hard if hard > 0 else ""), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PAPER)
 		var info := "%d%%   %d s   Esc ends" % [int(_progress() * 100.0), ceili(maxf(time_left, 0.0))]
 		draw_string(font, Vector2(6, 12), info, HORIZONTAL_ALIGNMENT_RIGHT, W - 12, 9, GOLD)
 	elif state == "intro":
@@ -138,7 +158,9 @@ func _draw() -> void:
 	else:
 		var best := Gallery.best(String(work.get("id", "")))
 		var head := "%d%%%s" % [score, "  — a new best" if new_best else ("   (best %d%%)" % best if best >= 0 else "")]
-		_card(font, String(work.get("title", "")), head, String(work.get("about", "")), "E or click — back to the Gallery")
+		var foot := "E or click — encore, with less time    Esc — back to the Gallery" if can_encore() else "E or click — back to the Gallery"
+		var title := String(work.get("title", "")) + ("  · encore %d" % hard if hard > 0 else "")
+		_card(font, title, head, String(work.get("about", "")), foot)
 
 
 func _card(font: Font, title: String, sub: String, text: String, foot: String) -> void:

@@ -108,3 +108,7 @@ func _draw_level() -> void:
 		draw_circle(Vector2(x, y), 9, Color("#c0281e"))
 		draw_string(font, Vector2(x - 10, y + 5), arrows[n["lane"]], HORIZONTAL_ALIGNMENT_CENTER, 20, 12, Color("#fbf6ea"))
 	draw_string(font, Vector2(6, 28), "%d / %d steps" % [hits, NOTES], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("#1d1a18"))
+
+
+func _has_encore() -> bool:
+	return false   # its length is the piece itself
