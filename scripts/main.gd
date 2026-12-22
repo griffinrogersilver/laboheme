@@ -22,6 +22,9 @@ const WeatherFxScript = preload("res://scripts/world/weather_fx.gd")
 const SettingsScript = preload("res://scripts/ui/settings_menu.gd")
 const Vignettes = preload("res://scripts/systems/vignettes.gd")
 const Routines = preload("res://scripts/systems/routines.gd")
+const CafeJob = preload("res://scripts/systems/cafe_job.gd")
+
+const Demons = preload("res://scripts/systems/demons.gd")
 
 var world
 var player
@@ -77,6 +80,7 @@ func _ready() -> void:
 	Events.location_opened.connect(func(id): action_menu.open_location(id))
 	Events.location_opened.connect(func(id): Vignettes.on_location(id))   # day 209: scenes at the haunts
 	Events.location_opened.connect(func(id): Routines.on_location(id))   # day 210: each life's daily habit
+	Events.minigame_requested.connect(_open_minigame)   # day 210: the café shift
 	Events.dialogue_requested.connect(func(id): dialogue.talk(id))
 	action_menu.travel_requested.connect(func(): era_menu.open_menu())
 	Events.era_changed.connect(_on_era_changed)
@@ -84,6 +88,8 @@ func _ready() -> void:
 	# v3: real history arrives as plots advance and days pass.
 	Events.plot_advanced.connect(func(_p, _s): History.deliver())
 	Events.day_started.connect(func(_d): History.deliver())
+	Events.day_started.connect(func(_d): Demons.check())   # day 210: the inner demon comes
+	Events.minigame_requested.connect(_open_demon)
 
 
 func _on_game_started() -> void:
@@ -194,3 +200,39 @@ func _set_speed(s: int) -> void:
 
 func _on_large_text(on: bool) -> void:
 	ui_root.theme.default_font_size = 11 if on else 9
+
+
+## Day 210: a short game inside a life (the café shift). The world waits while it's open.
+var _minigame = null
+
+
+func _open_minigame(kind: String) -> void:
+	if _minigame != null or kind != "cafe_shift":
+		return
+	_minigame = CafeJob.make_shift()
+	Game.ui_lock += 1
+	_minigame.left.connect(func(_score: int) -> void:
+		Game.ui_lock = maxi(0, Game.ui_lock - 1)
+		var line: String = CafeJob.settle(_minigame)
+		if line != "":
+			Events.toast.emit(line)
+		_minigame = null
+		Audio.play_theme(Game.era_id))
+	ui_root.add_child(_minigame)
+
+
+## Day 210: the inner-demon fight, hosted like the café shift. The world waits while it's open.
+var _demon = null
+
+
+func _open_demon(kind: String) -> void:
+	if _demon != null or kind != "demon":
+		return
+	_demon = Demons.make_fight()
+	Game.ui_lock += 1
+	_demon.left.connect(func(_score: int) -> void:
+		Game.ui_lock = maxi(0, Game.ui_lock - 1)
+		Demons.settle(_demon)
+		_demon = null
+		Audio.play_theme(Game.era_id))
+	ui_root.add_child(_demon)

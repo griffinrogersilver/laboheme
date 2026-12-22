@@ -947,6 +947,44 @@ for _who, _items in _vg.get("lives", {}).items():
             if not _v.get(_k):
                 errors.append(f"vignette {_v['id']}: missing {_k}")
 
+# Day 210: the café job has every era, and every menu item is one the shift knows how to draw.
+_cj = load("cafe_job.json") or {}
+_cj_items = {"coffee", "creme", "chocolate", "wine", "absinthe", "beer", "cocktail", "bread", "croissant", "omelette"}
+for _e in eras:
+    _ce = _cj.get("eras", {}).get(_e)
+    if not _ce:
+        errors.append(f"cafe_job: no café job in {_e}")
+        continue
+    for _it in _ce.get("menu", []):
+        if _it not in _cj_items:
+            errors.append(f"cafe_job {_e}: unknown menu item {_it}")
+    if int(_e) >= 1925 and "absinthe" in _ce.get("menu", []):
+        errors.append(f"cafe_job {_e}: absinthe was banned in France in 1915")
+
+# Day 210: inner demons. Every life has one; it comes after a real story step; every card is
+# written; and no whisper names a way of harming yourself.
+_dm = load("demons.json") or {}
+if not _dm.get("help_line"):
+    errors.append("demons: the help line is missing")
+_banned = ("kill", "die", "suicide", "poison", "swallow", "drown", "jump", "gun", "rope", "pills", "paint")
+for _cid, _d in _dm.get("demons", {}).items():
+    if _cid not in characters:
+        errors.append(f"demons: unknown life {_cid}")
+    _a = _d.get("after", {})
+    if _a.get("plot") not in plots or _a.get("step") not in [s["id"] for s in plots[_a.get("plot")].get("steps", [])]:
+        errors.append(f"demons {_cid}: 'after' isn't a story step")
+    for _k in ("name", "intro", "weapon", "friend", "win", "lose"):
+        if not _d.get(_k):
+            errors.append(f"demons {_cid}: missing {_k}")
+    if len(_d.get("whispers", [])) < 3:
+        errors.append(f"demons {_cid}: needs at least three whispers")
+    for _w in _d.get("whispers", []):
+        if any(re.search(r"\b" + _b + r"\b", _w.lower()) for _b in _banned):
+            errors.append(f"demons {_cid}: whisper mentions harm: {_w}")
+for _cid in characters:
+    if _cid != "custom" and _cid not in _dm.get("demons", {}):
+        errors.append(f"demons: {_cid} has no inner demon")
+
 # Day 210: daily habits name real lives, places and eras, with hours in 0-23 and every card written.
 _locs = {l["id"] for l in (load("locations.json") or [])}
 _hids = set()

@@ -168,6 +168,8 @@ func _ready() -> void:
 	test_street_life()
 	test_vignettes()
 	test_routines()
+	test_cafe_job()
+	test_demons()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3615,6 +3617,83 @@ func test_street_life() -> void:
 
 ## Day 209: scenes at the haunts. Each life has some, each at a real place in its own era,
 ## each shown once, never in another era.
+func test_demons() -> void:
+	var DM = load("res://scripts/systems/demons.gd")
+	for id in Data.character_order:
+		if id != "custom":
+			check(DM.cfg().get("demons", {}).has(id), "%s has an inner demon to face" % id)
+	Game.new_game("van_gogh", {})
+	Game.ui_lock = 0
+	check(not DM.check() and DM.actions_at("home").is_empty(), "no demon on a good day")
+	Game.bump("step_done:van_gogh:theo_plea")
+	check(DM.check() and DM.is_near() and DM.actions_at("home").size() == 1, "after Theo's plea, Melancholy comes, and waits at home")
+	Game.ui_lock = 0
+	var lv = DM.make_fight(777)
+	lv.begin()
+	var guard := 0
+	while lv.state == "play" and guard < 4000:
+		var mv: Array = lv.autopilot()
+		lv.step(1.0 / 30.0, mv[0], mv[1])
+		guard += 1
+	check(lv.won(), "the demon can be beaten (%d%%, %d hearts left)" % [int(lv._progress() * 100.0), lv.hearts])
+	var insp := float(Game.needs["inspiration"])
+	DM.settle(lv)
+	check(not DM.is_near() and float(Game.needs["inspiration"]) > insp and Game.count("demons_faced") == 1, "beating it lifts you")
+	Game.ui_lock = 0
+	Game.set_flag("demon_near")
+	var idle = DM.make_fight(778)
+	idle.begin()
+	for i in 2400:
+		idle.step(1.0 / 30.0, Vector2.ZERO, false)
+	check(not idle.won() and idle.state == "end", "standing still, you lose the night")
+	var day_before := Game.day
+	var minute_before := Game.minute
+	DM.settle(idle)
+	check(Game.count("demons_hard_nights") == 1 and float(Game.needs["energy"]) <= 30.0 and (Game.day > day_before or Game.minute != minute_before), "a lost night costs energy and time, and nothing worse")
+	lv.free()
+	idle.free()
+	Game.ui_lock = 0
+
+
+func test_cafe_job() -> void:
+	var CJ = load("res://scripts/systems/cafe_job.gd")
+	for era in Data.eras:
+		Game.new_game("custom", {"name": "Garçon", "career": "poet", "era": era})
+		Game.ui_lock = 0
+		var ids: Array = CJ.actions_at("cafe").map(func(a): return a["id"])
+		check(ids.has("cafe_shift") and ids.has("cafe_write") and ids.has("cafe_talk"), "the café has work and a table to save at in %s" % era)
+	Game.new_game("custom", {"name": "Garçon", "career": "poet", "era": "1947"})
+	Game.ui_lock = 0
+	check(CJ.cafe_name() == "Café de Flore", "in 1947 the café is the Flore")
+	var lv = CJ.make_shift(4242)
+	lv.begin()
+	var guard := 0
+	while lv.state == "play" and guard < 20000:
+		var mv: Array = lv.autopilot()
+		lv.step(1.0 / 30.0, mv[0], mv[1])
+		guard += 1
+	check(lv.served >= 8, "a good waiter serves most of a shift (%d of %d)" % [lv.served, lv.target])
+	var idle = CJ.make_shift(4242)
+	idle.begin()
+	for i in 2700:
+		idle.step(1.0 / 30.0, Vector2.ZERO, false)
+	check(idle.served == 0 and idle.lost > 0, "nobody is served if you stand still, and customers walk out")
+	var money := Game.money
+	var hunger := float(Game.needs["hunger"])
+	Game.needs["hunger"] = 40.0
+	var line: String = CJ.settle(lv)
+	check(Game.money > money and float(Game.needs["hunger"]) > 40.0 and line.contains("₣"), "a shift pays wages and tips, and the staff meal fills you")
+	check(Game.count("cafe_shifts") == 1, "shifts are counted")
+	var real_prefix: String = SaveLoad.prefix
+	SaveLoad.prefix = "user://test_cafe_slot"
+	var msg: String = CJ.perform({"special": "cafe_write"})
+	check(msg.contains("Flore") and FileAccess.file_exists(SaveLoad.path(SaveLoad.slot)), "writing at your table saves the game")
+	SaveLoad.prefix = real_prefix
+	lv.free()
+	idle.free()
+	Game.ui_lock = 0
+
+
 func test_routines() -> void:
 	var R = load("res://scripts/systems/routines.gd")
 	var lives := {}

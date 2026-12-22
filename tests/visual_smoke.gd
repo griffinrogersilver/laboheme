@@ -302,12 +302,54 @@ func _ready() -> void:
 	await _shot("36d_seine_winter_snow_1887")
 	Game.day = day_was
 	Game.weather = "clear"
+	# Day 210: 1947 at half past ten (windows going out, a plaque, riders); 1872 with the Tuileries ruin.
+	Game.era_id = "1947"
+	Game.minute = 22 * 60 + 30
+	Game.scene_id = "seine"
+	Events.scene_changed.emit("seine", "home")
+	main.world._on_era_changed("1947")
+	Events.time_changed.emit()
+	main.player.position = Vector2(Vector2i(22, 6) * 16) + Vector2(8, 10)
+	main.player.camera.reset_smoothing()
+	await _shot("36e_seine_1947_late")
+	Game.era_id = "1872"
+	Game.minute = 11 * 60
+	main.world._on_era_changed("1872")
+	Events.time_changed.emit()
+	main.player.position = Vector2(Vector2i(40, 6) * 16) + Vector2(8, 10)
+	main.player.camera.reset_smoothing()
+	await _shot("36f_seine_1872_tuileries")
 	Game.era_id = "1874"
 	Game.scene_id = "seine"
 	Events.scene_changed.emit("seine", "home")
 	Game.minute = 11 * 60
 	Events.time_changed.emit()
 
+	# Day 210: a café shift and an inner-demon fight, part-way through.
+	var CJ = load("res://scripts/systems/cafe_job.gd")
+	Game.era_id = "1947"
+	var shift = CJ.make_shift(5)
+	main.ui_root.add_child(shift)
+	shift.begin()
+	for i in 900:
+		var mv: Array = shift.autopilot()
+		shift.step(1.0 / 30.0, mv[0], mv[1])
+	await _shot("36g_cafe_shift_flore")
+	shift.queue_free()
+	var DM = load("res://scripts/systems/demons.gd")
+	var char_was := Game.character_id
+	Game.character_id = "van_gogh"
+	Game.era_id = "1887"
+	var fight = DM.make_fight(6)
+	main.ui_root.add_child(fight)
+	fight.begin()
+	for i in 150:
+		var mv2: Array = fight.autopilot()
+		fight.step(1.0 / 30.0, mv2[0], mv2[1])
+	await _shot("36h_demon_van_gogh")
+	fight.queue_free()
+	Game.character_id = char_was
+	Game.era_id = "1874"
 	# Day 206: a Gallery level, its intro card and half-way through play.
 	var G = load("res://scripts/systems/gallery.gd")
 	G.record_path = "user://gallery_smoke.json"   # the smoke run never touches real scores

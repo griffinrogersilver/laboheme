@@ -1,0 +1,100 @@
+extends RefCounted
+## Day 210: each life's inner demon (data/demons.json): despair, doubt, the bottle, loneliness,
+## made into something you can fight (scripts/minigames/demon_fight.gd). It comes once at a
+## turning point of the story ("after": a plot step) and again on a bad night (mood under 30, at
+## most once every five days). When it comes, a card says so and "Face <name>" appears at home.
+## Winning lifts inspiration and energy; losing never kills: you collapse, someone comes, and
+## the night is lost. Methods of self-harm are never shown. Hooked in from main.gd (day_started
+## and the minigame host) and as an action provider; remove those lines and nothing else changes.
+
+const PATH := "res://data/demons.json"
+const HANDLES := ["face_demon"]
+const Fight = preload("res://scripts/minigames/demon_fight.gd")
+const BAD_MOOD := 30.0
+const COOLDOWN := 5
+
+static var _cfg: Dictionary = {}
+
+
+static func cfg() -> Dictionary:
+	if _cfg.is_empty() and FileAccess.file_exists(PATH):
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+		_cfg = parsed if parsed is Dictionary else {}
+	return _cfg
+
+
+static func mine() -> Dictionary:
+	return cfg().get("demons", {}).get(Game.character_id, {})
+
+
+static func is_near() -> bool:
+	return Game.has_flag("demon_near")
+
+
+## Called each morning: does the demon come tonight?
+static func check() -> bool:
+	var d := mine()
+	if d.is_empty() or is_near():
+		return false
+	var due := false
+	var a: Dictionary = d.get("after", {})
+	if not Game.has_flag("demon_story") and Game.count("step_done:%s:%s" % [a.get("plot", ""), a.get("step", "")]) > 0:
+		Game.set_flag("demon_story")
+		due = true
+	elif Game.mood() < BAD_MOOD and Game.day - Game.count("demon_last_day") >= COOLDOWN:
+		due = true
+	if not due:
+		return false
+	Game.set_flag("demon_near")
+	Game.bump("demon_last_day", Game.day - Game.count("demon_last_day"))
+	Events.story_card.emit(String(d.get("name", "")), "%s\n\nIt's waiting at home. Face it when you're ready." % d.get("intro", ""))
+	return true
+
+
+static func actions_at(loc_id: String) -> Array:
+	if loc_id != "home" or not is_near():
+		return []
+	return [{"id": "face_demon", "label": "Face %s" % mine().get("name", "it"), "special": "face_demon", "location": "home", "minutes": 0,
+		"hint": "Dodge what it says; hold E to answer with %s." % mine().get("weapon", "your work")}]
+
+
+static func blocker(_a: Dictionary) -> String:
+	return ""
+
+
+static func perform(_a: Dictionary) -> String:
+	Events.minigame_requested.emit("demon")
+	return ""
+
+
+static func make_fight(seed_value: int = 0):
+	var d := mine()
+	var lv = Fight.new()
+	lv.keep_record = false
+	lv.back_to = "your room"
+	lv.setup({"id": "demon_" + Game.character_id, "title": String(d.get("name", "")), "name": d.get("name", ""),
+		"artist": Data.characters.get(Game.character_id, {}).get("name", ""), "year": Data.era(Game.era_id).get("name", ""),
+		"kind": "a hard night", "seconds": 75, "whispers": d.get("whispers", []), "weapon": d.get("weapon", ""),
+		"friend": d.get("friend", ""), "look": Data.characters.get(Game.character_id, {}).get("look", {}),
+		"blurb": String(d.get("intro", "")),
+		"how": "Move to dodge what it whispers. Hold E to answer with %s. When %s appears as a light, go to it: it will shield you for a while." % [d.get("weapon", ""), d.get("friend", "a friend")],
+		"about": String(cfg().get("help_line", ""))}, seed_value)
+	return lv
+
+
+## After the fight: what it cost or gave, and the card that says so.
+static func settle(lv) -> void:
+	var d := mine()
+	Game.flags.erase("demon_near")
+	if lv.won():
+		Game.bump("demons_faced")
+		Game.change_need("inspiration", 15.0)
+		Game.change_need("energy", 10.0)
+		Events.story_card.emit(String(d.get("name", "")), String(d.get("win", "")))
+	else:
+		Game.bump("demons_hard_nights")
+		Game.advance_time(8 * 60)   # the night is lost...
+		Game.needs["energy"] = minf(float(Game.needs.get("energy", 0.0)), 30.0)   # ...and you wake worn out
+		Game.change_need("social", 10.0)   # but someone came
+		Events.story_card.emit(String(d.get("name", "")), "%s\n\n%s" % [d.get("lose", ""), cfg().get("help_line", "")])
+	Events.stats_changed.emit()

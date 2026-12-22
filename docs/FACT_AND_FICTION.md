@@ -791,6 +791,9 @@ and 1971. Café terraces fill most in summer and empty in rain; the drinkers are
   let in is the game's choice.
 - **Kiki 1947, Across the river:** the Saint-Germain cellars of 1947 are real; Kiki singing in
   them is invented.
+- **Colette 1947, The December vote:** Colette was elected to the Académie Goncourt in May 1945;
+  Jean-Louis Curtis won the 1947 prize with *Les Forêts de la nuit*. The unknown manuscript and her
+  letter are invented.
 - **Dalí 1971, An American museum:** the Morses opened their Dalí museum in Beachwood, Ohio, in
   March 1971. Whether he went, and the telegram, are the game's.
 
@@ -845,3 +848,24 @@ Morrison's notebook and Kerlan's folk club are the game's. Later chapters have t
 at the Ramiés' Madoura pottery in Vallauris (from 1947), Colette's "raft" and blue lamp at the
 Palais-Royal, Baker restoring Les Milandes (bought 1947), Sartre's daily Flaubert, Dalí's spring
 court at the Meurice with Babou the ocelot.
+
+## The café shift (day 210)
+
+In every era you can wait tables at that era's café for wages, tips and the staff meal, and save
+the game at a café table. The cafés are the game's choice for each era (the Rat Mort, the
+Guerbois, the Tambourin, the Dôme, La Coupole, and the Café de Flore in 1947 and 1971; the Flore
+opened in the 1880s but became the writers' café only in the 1930s and 40s). The menus follow
+the period: absinthe until it was banned in France in 1915, cocktails in the 1920s, the Flore's
+hot chocolate after the war. The customers, regulars and wages are invented.
+
+## Inner demons (day 210)
+
+Each life has an inner demon, fought as a symbolic battle: the despair, doubt, addiction or
+loneliness that person struggled with, and what helped them. The struggles are documented (Van
+Gogh's depression and, from 1888, his mental crises; Verlaine's and Lautrec's drinking;
+Cézanne's lifelong doubt; Fitzgerald's "Crack-Up"; Hemingway's depressions; Picasso's grief after
+Casagemas in 1901; Baker's experience of racism; Beauvoir's writing on mortality); the demons,
+their whispers and the fights are the game's. By design the game never shows a way of harming
+oneself, and losing a fight never ends a life. Van Gogh swallowed paint during attacks in 1889–90
+at Saint-Rémy, after the Paris years the game covers; whether he meant to harm himself is not
+known, and the game doesn't show it. Annie Kerlan's demon is invented, as she is.

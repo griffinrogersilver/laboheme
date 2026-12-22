@@ -45,7 +45,8 @@ Sent to the owner in full on 22 December 2026 (they asked to read the options fi
   stage together: dictate scenes from the raft; say no but let him draw her; or send him away with
   a story he can keep (Prose 3). They never wrote a play together: it would be labelled invented.
 - D: no decision; keep the chapter as it was.
-- My favourite: **A + B** as two decisions (as with After the Fire). Waiting on the owner.
+- **Settled 22 December 2026: A + B.** The raft decision stays, and the Goncourt vote is built as a
+  second decision after the Goncourt lunch (step `vote`).
 
 ## Settled
 
