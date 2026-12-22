@@ -165,6 +165,7 @@ func _ready() -> void:
 	test_life_places_7()
 	test_gallery()
 	test_street_life()
+	test_vignettes()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3530,3 +3531,26 @@ func test_street_life() -> void:
 		painter._show_activity(0.1)
 		check(painter._activity.visible, "and comes out when they stop")
 	w2.queue_free()
+
+
+## Day 209: scenes at the haunts. Each life has some, each at a real place in its own era,
+## each shown once, never in another era.
+func test_vignettes() -> void:
+	var V = load("res://scripts/systems/vignettes.gd")
+	for id in Data.character_order:
+		if id == "custom":
+			continue
+		check(V.for_life(id).size() >= 3, "%s has scenes at their haunts" % id)
+		for sc in V.for_life(id):
+			check(Data.locations.has(sc["location"]), "%s scene at a real place (%s)" % [id, sc["location"]])
+	Game.new_game("verlaine", {})
+	Game.ui_lock = 0
+	var v: Dictionary = V.pending("salon")
+	check(not v.is_empty(), "Verlaine has a scene at Nina de Villard's")
+	var before := float(Game.needs["inspiration"])
+	check(V.on_location("salon") and float(Game.needs["inspiration"]) >= before, "it plays and lifts the mood")
+	check(not V.on_location("salon"), "and only once")
+	Game.ui_lock = 0
+	Game.era_id = "1925"
+	check(V.pending("home").is_empty(), "no 1872 scenes in 1925")
+	Game.ui_lock = 0
