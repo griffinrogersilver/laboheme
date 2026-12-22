@@ -751,6 +751,11 @@ period: horse cabs and omnibuses to the 1880s, motor taxis from the 1920s, the C
 Avant (from 1934) in 1947 and the 2CV (from 1948) in 1971. What the named people carry (easels,
 sketchbooks, pipes) is the game's shorthand for their work and habits.
 
+**More street trades (day 210).** Knife grinders, glaziers with panes on their backs, coal men in
+autumn and winter and the marchandes des quatre-saisons were Paris street trades through most of
+these eras; the rag-pickers are shown until the 1880s (Poubelle's dustbins came in 1884), the
+water carriers in the 1870s, before most flats had a tap, and the portrait sketchers from the 1920s.
+
 **Seasons, terraces and the lamplighter (day 209).** Leaves, snow and blossom are decoration on
 the game's own calendar, not records of real weather. Paris lit its streets with gas from the
 1820s; the allumeurs went round at dusk with a long pole, and the last gas street lamps were
