@@ -16,7 +16,7 @@ const PATIENCE := {"order": 15.0, "food": 20.0, "eat": 5.0, "pay": 14.0}
 var me := Vector2(500, 200)
 var tables: Array = []      # one per TABLES entry: {state, patience, look, item}
 var kitchen: Array = []     # orders being made: {table, ready_in}
-var ready: Array = []       # orders waiting on the zinc (table indices)
+var on_zinc: Array = []       # orders waiting on the zinc (table indices)
 var tray: Array = []        # table indices whose orders you carry
 var served := 0
 var lost := 0
@@ -60,7 +60,7 @@ func _step(delta: float, dir: Vector2, _act: bool) -> void:
 	for k in kitchen:
 		k["ready_in"] = float(k["ready_in"]) - delta
 		if float(k["ready_in"]) <= 0.0:
-			ready.append(int(k["table"]))
+			on_zinc.append(int(k["table"]))
 	kitchen = kitchen.filter(func(k): return float(k["ready_in"]) > 0.0)
 	# tables lose patience
 	for i in tables.size():
@@ -76,8 +76,8 @@ func _step(delta: float, dir: Vector2, _act: bool) -> void:
 				_leave(i, false)
 	# walking up to things does them
 	if me.distance_to(ZINC) < REACH:
-		while not ready.is_empty() and tray.size() < TRAY:
-			tray.append(ready.pop_front())
+		while not on_zinc.is_empty() and tray.size() < TRAY:
+			tray.append(on_zinc.pop_front())
 	for i in tables.size():
 		if me.distance_to(TABLES[i]) >= REACH:
 			continue
@@ -102,7 +102,7 @@ func _leave(i: int, paid: bool) -> void:
 	if not paid:
 		lost += 1
 		tray.erase(i)
-		ready.erase(i)
+		on_zinc.erase(i)
 		kitchen = kitchen.filter(func(k): return int(k["table"]) != i)
 	tables[i] = {"state": "empty", "patience": 0.0, "look": {}, "item": ""}
 
@@ -134,8 +134,8 @@ func _draw_level() -> void:
 	draw_rect(Rect2(575, 70, 50, 270), Color(0.65, 0.66, 0.68))
 	draw_rect(Rect2(575, 70, 4, 270), Color(0.85, 0.86, 0.88))
 	draw_texture(Pixel.character_frames({"coat": "#f0f0f0", "hair": "#2a2a2a", "beard": true})[0], Vector2(596, 180))
-	for j in ready.size():
-		_draw_item(Vector2(585, 100 + j * 14), String(tables[int(ready[j])]["item"]))
+	for j in on_zinc.size():
+		_draw_item(Vector2(585, 100 + j * 14), String(tables[int(on_zinc[j])]["item"]))
 	# tables and customers
 	for i in TABLES.size():
 		var p: Vector2 = TABLES[i]
@@ -182,7 +182,7 @@ func autopilot() -> Array:
 	var goal := Vector2(-1, -1)
 	if not tray.is_empty():
 		goal = TABLES[int(tray[0])]
-	elif not ready.is_empty():
+	elif not on_zinc.is_empty():
 		goal = ZINC
 	else:
 		var best := 1e9
