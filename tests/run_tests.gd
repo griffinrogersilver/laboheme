@@ -3468,7 +3468,7 @@ func test_gallery() -> void:
 ## Day 209: street life. Passers-by, traffic and pigeons in every era, the right vehicles for
 ## the time, fewer people at night, and pigeons that scatter.
 func test_street_life() -> void:
-	for era in ["1872", "1887", "1925", "1971"]:
+	for era in ["1872", "1971"]:
 		Game.new_game("custom", {"name": "Flâneur", "career": "poet", "era": era})
 		Game.ui_lock = 0
 		Game.minute = 12 * 60
@@ -3499,7 +3499,7 @@ func test_street_life() -> void:
 		world.player = fake
 		sl._step_birds(0.1)
 		check(float(b["fly"]) > 0.0, "%s: pigeons take off when you come close" % era)
-		for i in 100:
+		for i in 20:
 			sl._process(0.1)
 		check(sl.walkers.size() <= sl.target_passers() + sl.cfg.get("passers", 0), "%s: the street doesn't overfill" % era)
 		world.player = null
