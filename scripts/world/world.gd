@@ -20,6 +20,8 @@ const Daylight := preload("res://scripts/world/daylight.gd")
 const NightLights := preload("res://scripts/world/night_lights.gd")
 const FairyLights := preload("res://scripts/world/fairy_lights.gd")
 const StreetLife := preload("res://scripts/world/street_life.gd")
+const SeasonLayer := preload("res://scripts/world/season_layer.gd")
+var season_layer: Node2D   # day 209: leaves, snow on the roofs, blossom
 var street_life: Node2D   # day 209: passers-by, traffic, pigeons
 var night_lights: NightLights
 var fairy_lights: FairyLights
@@ -41,6 +43,8 @@ func _ready() -> void:
 	add_child(night_lights)
 	fairy_lights = FairyLights.new()
 	add_child(fairy_lights)
+	season_layer = SeasonLayer.new()
+	add_child(season_layer)
 	street_life = StreetLife.new()
 	add_child(street_life)
 	_set_scene(Game.scene_id if Data.scenes.has(Game.scene_id) else DEFAULT_SCENE)
@@ -99,6 +103,7 @@ func rebuild() -> void:
 	_rebuild_labels()
 	_spawn_npcs()
 	street_life.setup(self)
+	season_layer.setup(self)
 	queue_redraw()
 	_update_light()
 
