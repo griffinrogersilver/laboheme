@@ -701,7 +701,11 @@
    "hair": "#1a1010",
    "coat": "#2a2a2a",
    "hat": "#1a1a1a",
-   "beard": true
+   "beard": true,
+   "marks": [
+    "glasses",
+    "cane"
+   ]
   },
   "lines": [
    "I paint the night. The day is overrated.",
@@ -903,7 +907,10 @@
    "skin": "#e0b090",
    "hair": "#1a1010",
    "coat": "#3a2a3a",
-   "dress": true
+   "dress": true,
+   "marks": [
+    "bob"
+   ]
   },
   "lines": [
    "I sit with the wives. Geniuses talk to Gertrude.",
@@ -1498,7 +1505,10 @@
   "look": {
    "skin": "#e8c8a8",
    "hair": "#5a4a3a",
-   "coat": "#3a3a40"
+   "coat": "#3a3a40",
+   "marks": [
+    "glasses"
+   ]
   },
   "lines": [
    "Upstairs at the Flore it's warm, and nobody bothers you until noon.",
@@ -1571,7 +1581,10 @@
    "skin": "#f0d0b8",
    "hair": "#3a2a20",
    "coat": "#4a3a5a",
-   "dress": true
+   "dress": true,
+   "marks": [
+    "turban"
+   ]
   },
   "lines": [
    "I work at the Flore in the morning and again after lunch. It's warmer than my hotel.",
@@ -1857,7 +1870,10 @@
    "skin": "#d8a878",
    "hair": "#1a1010",
    "coat": "#3a3050",
-   "shirt": "#f0e8d8"
+   "shirt": "#f0e8d8",
+   "marks": [
+    "moustache_up"
+   ]
   },
   "lines": [
    "I arrived in Paris and went straight to see Picasso. Then the Louvre. In that order.",
@@ -2067,7 +2083,10 @@
    "skin": "#f0d0c0",
    "hair": "#101010",
    "coat": "#8a2a3a",
-   "dress": true
+   "dress": true,
+   "marks": [
+    "bob"
+   ]
   },
   "lines": [
    "My memoirs are out — me, Kiki, an author! Foujita wrote the preface.",
@@ -3004,7 +3023,10 @@
   "look": {
    "skin": "#ecc8a8",
    "hair": "#6a3a20",
-   "coat": "#7a4a5a"
+   "coat": "#7a4a5a",
+   "marks": [
+    "bob"
+   ]
   },
   "lines": [
    "Write what you've seen, touched and smelled. Everything else is decoration.",

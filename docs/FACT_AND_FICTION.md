@@ -751,6 +751,10 @@ period: horse cabs and omnibuses to the 1880s, motor taxis from the 1920s, the C
 Avant (from 1934) in 1947 and the 2CV (from 1948) in 1971. What the named people carry (easels,
 sketchbooks, pipes) is the game's shorthand for their work and habits.
 
+**Faces (day 210).** A few famous people carry the detail they were known by: Sartre's round
+glasses, Satie's pince-nez and umbrella (he owned dozens), Lautrec's pince-nez and cane, Dalí's
+waxed moustache, Kiki's, Colette's and Toklas's fringes, Beauvoir's turban of the 1940s.
+
 **More street trades (day 210).** Knife grinders, glaziers with panes on their backs, coal men in
 autumn and winter and the marchandes des quatre-saisons were Paris street trades through most of
 these eras; the rag-pickers are shown until the 1880s (Poubelle's dustbins came in 1884), the
