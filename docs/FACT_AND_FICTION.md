@@ -821,3 +821,8 @@ the cold of 1947 for Beauvoir and Sartre. All are documented; the wording is the
 - **August 1944 (1947, 1971):** small plaques by doorways for the fighters who fell in the
   liberation of Paris, and bullet marks in the stone, were (and some still are) part of the city's
   streets. The game's plaques name no one; the places it puts them are its own.
+
+Morrison's notebook and Kerlan's folk club are the game's. Later chapters have their own: Picasso
+at the Ramiés' Madoura pottery in Vallauris (from 1947), Colette's "raft" and blue lamp at the
+Palais-Royal, Baker restoring Les Milandes (bought 1947), Sartre's daily Flaubert, Dalí's spring
+court at the Meurice with Babou the ocelot.
