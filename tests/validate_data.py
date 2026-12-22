@@ -952,6 +952,9 @@ for _era, _c in _sl.get("eras", {}).items():
         errors.append(f"street_life {_era}: motor cars before 1925")
     if int(_era) >= 1947 and ({"fiacre", "horse_omnibus"} & set(_kinds)):
         errors.append(f"street_life {_era}: horse cabs after the war")
+    for _t in _c.get("trades", []):
+        if _t not in _sl.get("trade_notes", {}):
+            errors.append(f"street_life {_era}: trade {_t} has no note")
     for _k in ("coats", "dresses", "skins"):
         for _hex in _c.get(_k, []):
             if not re.fullmatch(r"#[0-9a-fA-F]{6}", _hex):
