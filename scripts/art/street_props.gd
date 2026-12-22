@@ -745,7 +745,7 @@ static func _triporteur(img: Image, rng: RandomNumberGenerator) -> void:
 
 ## A scooter with its rider.
 static func _scooter(img: Image, rng: RandomNumberGenerator) -> void:
-	var body := [Color(0.55, 0.75, 0.8), Color(0.85, 0.8, 0.6), Color(0.7, 0.2, 0.2)][rng.randi() % 3]
+	var body: Color = [Color(0.55, 0.75, 0.8), Color(0.85, 0.8, 0.6), Color(0.7, 0.2, 0.2)][rng.randi() % 3]
 	_wheel(img, 3, 13, 2, IRON, Color(0.5, 0.5, 0.52))
 	_wheel(img, 12, 13, 2, IRON, Color(0.5, 0.5, 0.52))
 	_rect(img, 2, 8, 2, 4, body)   # the front shield
