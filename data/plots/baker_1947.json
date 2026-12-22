@@ -148,6 +148,52 @@
    "outro": "Paris still wants you. You sing at the Folies again, and send every franc to the Dordogne."
   },
   {
+   "id": "stage",
+   "title": "Which stage",
+   "intro": "The roofs at Les Milandes need money, and the offers are coming in from everywhere.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:baker_1947:stage",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "folies",
+     "label": "Back to the Folies-Bergère",
+     "text": "Paris has missed you, and says so every night. (Baker returned to the Folies-Bergère in 1949.)",
+     "rewards": {
+      "money": 60,
+      "rep": 2
+     }
+    },
+    {
+     "id": "america",
+     "label": "Tour America, and refuse to play to segregated houses",
+     "text": "Some theatres change their rules to get you; others close their doors. (On her 1951 American tour she insisted on integrated audiences.)",
+     "rewards": {
+      "rep": 4
+     },
+     "requires": {
+      "charm": 6
+     }
+    },
+    {
+     "id": "local",
+     "label": "Sing in the Dordogne and stay near home",
+     "text": "Village halls and harvest feasts. It pays for one roof, not all of them.",
+     "rewards": {
+      "needs": {
+       "social": 15
+      },
+      "money": 15
+     }
+    }
+   ]
+  },
+  {
    "id": "after",
    "title": "The Rainbow Tribe",
    "intro": "You want children, many, from everywhere, to show the world that people can live together.",
