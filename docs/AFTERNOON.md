@@ -11,7 +11,7 @@ levels; creative decisions: build my favourite, keep 3+ alternatives in CREATIVE
 - [x] 2. Gallery: original levels for Morrison, Beauvoir, Sartre, Colette, Kiki, Baker, Kerlan.
 - [x] 3. Deepen the nine existing levels: a harder second round after a good score.
 - [x] 4. Deeper lives: one more decision in a first story that has the fewest.
-- [ ] 5. Progress report 204–208, checkpoint 52, release notes v3.5.0, STATUS.
+- [x] 5. Progress report 204–208, checkpoint 52, release notes v3.5.0, STATUS.
 - [ ] 6. Publish v3.5.0 (release/v3.5.0), check both Windows zips.
 
 ## Done so far

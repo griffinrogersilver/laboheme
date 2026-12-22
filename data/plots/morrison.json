@@ -201,6 +201,55 @@
    ]
   },
   {
+   "id": "spring",
+   "title": "Spring on the road",
+   "intro": "Paris is grey and Pamela wants sun. You have money, a notebook and no band to answer to.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:morrison:spring",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "south",
+     "label": "Drive south through Spain and over to Morocco",
+     "text": "Madrid, Granada, then Tangier. (Morrison and Pamela Courson travelled through Spain and Morocco in the spring of 1971.)",
+     "rewards": {
+      "needs": {
+       "inspiration": 15
+      }
+     }
+    },
+    {
+     "id": "corsica",
+     "label": "Take the boat to Corsica",
+     "text": "Mountains, empty roads, the sea. (They did go to Corsica, in June 1971.)",
+     "rewards": {
+      "needs": {
+       "energy": 10,
+       "inspiration": 8
+      }
+     }
+    },
+    {
+     "id": "stay",
+     "label": "Stay in Paris and fill the notebooks",
+     "text": "The café on the corner learns your order. The poems pile up.",
+     "rewards": {
+      "xp": {
+       "poetry": 20
+      }
+     },
+     "requires": {
+      "poetry": 3
+     }
+    }
+   ]
+  },
+  {
    "id": "circus",
    "title": "One more set",
    "intro": "Musicians recognise you in the Left Bank clubs. Someone hands you a microphone.",
