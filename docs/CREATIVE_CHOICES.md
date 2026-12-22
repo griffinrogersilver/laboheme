@@ -6,7 +6,38 @@ morning; the answer is then built and the entry moved to "Settled".
 
 ## Open
 
-(none)
+Afternoon of 21 December 2026 (owner away 15:40–19:40). Each is built and playable; the owner
+picks later.
+
+### 13. Gallery encores (new mechanic)
+- **A (built): less time.** 80% or more offers an encore with a quarter less time, twice.
+- B: the same level faster (more steamers, quicker wind, more lamps), same time.
+- C: a remix: the same level in the next era's colours with new rules (e.g. the Starry Night at dawn).
+- D: no encores; a medal (bronze/silver/gold) on the Gallery list instead.
+Swap: one function per level (`_setup` reads `hard`); about an hour for all of them.
+
+### 14. The seven original Gallery levels (concepts)
+- **Morrison** — built: *Pages in the Wind* (chase blown pages in the Marais). Alt: the Père-Lachaise
+  walk at dawn (a quiet exploration); a rehearsal-room rhythm game with invented music; no level.
+- **Beauvoir** — built: *A Table at the Flore* (keep writing, fend off visitors). Alt: a typing game
+  with invented lines; a debate game (pick arguments); a cycling tour of 1940s France.
+- **Sartre** — built: *The Lecture* (crowd squeeze, Club Maintenant 1945). Alt: a café-table chess
+  game; a "nausea" perception puzzle (spot the odd object); a newspaper-selling run (Libération).
+- **Colette** — built: *Cats at Dusk* (gather the cats at Saint-Tropez). Alt: a music-hall mime act
+  (rhythm); a garden-tending game; a letter-sorting game at the Palais-Royal.
+- **Kiki** — built: *The Pose* (balance while painters sketch). Alt: singing at the Jockey (rhythm);
+  a darkroom game with Man Ray's methods (invented images); painting her own naive canvas.
+- **Baker** — built: *Sheet Music* (stealth past inspectors). Alt: a Revue nègre-era dance (invented
+  music); running Les Milandes (a small management game); flying (she was a pilot in the war).
+- **Kerlan** — built: *Kan ha diskan* (call-and-response memory). Alt: leading a fest-noz chain
+  dance; recording her album (mixing faders); a ferry crossing to the islands.
+Swap: each is one file in `scripts/gallery/`; a replacement is a morning's work.
+
+### 15. Colette 1947: the raft decision
+- **A (built):** memories / *Gigi* on stage and screen (Commerce 4) / answer the letters (Charm 4).
+- B: the Goncourt jury vote she must cast (an invented candidate vs. a real winner).
+- C: Cocteau asks her to write for the theatre with him.
+- D: no decision; keep the chapter as it was.
 
 ## Settled
 
