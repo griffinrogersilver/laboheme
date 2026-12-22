@@ -3553,4 +3553,6 @@ func test_vignettes() -> void:
 	Game.ui_lock = 0
 	Game.era_id = "1925"
 	check(V.pending("home").is_empty(), "no 1872 scenes in 1925")
+	Game.era_id = "1887"
+	check(not V.pending("bookshop").is_empty(), "Verlaine's 1887 chapter has its own scene at Vanier's")
 	Game.ui_lock = 0
