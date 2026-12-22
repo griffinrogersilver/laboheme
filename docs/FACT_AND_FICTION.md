@@ -734,3 +734,9 @@ The passers-by, dogs, cats and pigeons are anonymous and invented. The traffic f
 period: horse cabs and omnibuses to the 1880s, motor taxis from the 1920s, the Citroën Traction
 Avant (from 1934) in 1947 and the 2CV (from 1948) in 1971. What the named people carry (easels,
 sketchbooks, pipes) is the game's shorthand for their work and habits.
+
+**Seasons, terraces and the lamplighter (day 209).** Leaves, snow and blossom are decoration on
+the game's own calendar, not records of real weather. Paris lit its streets with gas from the
+1820s; the allumeurs went round at dusk with a long pole, and the last gas street lamps were
+switched off in the 1960s. The game shows the lamplighter through 1929 and leaves him out of 1947
+and 1971. Café terraces fill most in summer and empty in rain; the drinkers are invented.
