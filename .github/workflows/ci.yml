@@ -65,6 +65,8 @@ jobs:
           timeout 1200 ~/godot/godot --headless --path . res://tests/test_runner.tscn 2>&1 | tee test_output.txt
           tail -n 5 test_output.txt
           grep -q "passed, 0 failed" test_output.txt
+          # day 210: a script that fails to compile must fail the run, even if the checks still pass
+          if grep -q "SCRIPT ERROR" test_output.txt; then grep "SCRIPT ERROR" test_output.txt | head -20; exit 1; fi
 
       - name: Keep test log
         if: always()
