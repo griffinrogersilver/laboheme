@@ -9,6 +9,7 @@ const T := 16
 const StreetProps = preload("res://scripts/art/street_props.gd")
 const PATH := "res://data/street_life.json"
 const OPEN_TILES := ["street", "quay", "floor", "grass", "bench", "lamp"]
+const Weather = preload("res://scripts/systems/weather.gd")
 
 var world   # the World node (untyped: its methods resolve at runtime)
 var rng := RandomNumberGenerator.new()
@@ -19,7 +20,9 @@ var animals: Array = []     # {node, frames, target: Vector2, wait: float, kind}
 var cars: Array = []        # {node, speed: float, lane_y: float}
 var lanes: Array = []       # y of rows wide open enough for traffic
 var open_tiles: Array = []  # walkable street tiles
+var trades: Array = []      # {node, prop: Sprite2D, kind, anim} street traders and buskers (day 209)
 var _car_clock := 0.0
+var _noted: Dictionary = {}   # trades already announced in this scene
 var _static_cfg: Dictionary = {}
 
 
@@ -33,7 +36,8 @@ func _ready() -> void:
 ## Rebuilds everything for the current scene and era.
 func setup(w) -> void:
 	world = w
-	for list in [walkers, birds, animals, cars]:
+	_noted.clear()
+	for list in [walkers, birds, animals, cars, trades]:
 		for x in list:
 			x["node"].queue_free()
 		list.clear()
@@ -64,6 +68,14 @@ func setup(w) -> void:
 		_add_animal("dog")
 	for i in int(cfg.get("cats", 0)):
 		_add_animal("cat")
+	# Street trades and buskers, by era and season, at most two per scene, by day.
+	var hour := Game.minute / 60
+	if hour >= 7 and hour < 22:
+		var season := String(Weather.season()).to_lower()
+		var kinds: Array = (cfg.get("trades", []) as Array).filter(func(k): return (_static_cfg.get("seasonal", {}).get(k, [season]) as Array).has(season))
+		kinds.shuffle()
+		for k in kinds.slice(0, 2):
+			_add_trade(String(k))
 
 
 ## How many people are out now: all by day, fewer in the evening, a handful at night, and
@@ -174,9 +186,60 @@ func _add_car() -> void:
 	cars.append({"node": s, "speed": speed if right else -speed, "kind": kind})
 
 
+func _add_trade(kind: String) -> void:
+	# A trader keeps to the edge of the street, next to a wall: a tile with something solid above.
+	var spots: Array = open_tiles.filter(func(t): return world.scene.is_solid(t + Vector2i(0, -1)) and world.scene.tile_at(t.x, t.y)[0] == "street")
+	if spots.is_empty():
+		spots = open_tiles
+	var t: Vector2i = spots[rng.randi() % spots.size()]
+	var look := random_look()
+	if kind == "flowers":
+		look["dress"] = true
+		look["coat"] = _pick("dresses", "#5a3a3a")
+	var s := Sprite2D.new()
+	s.texture = Pixel.character_frames(look)[0]
+	s.offset = Vector2(0, -6)
+	s.position = _center(t)
+	add_child(s)
+	var p := Sprite2D.new()
+	p.texture = _trade_texture(kind)
+	p.position = Vector2(9, -2)
+	s.add_child(p)
+	trades.append({"node": s, "prop": p, "kind": kind, "anim": rng.randf() * 3.0, "tile": t})
+
+
+## A line in the corner the first time you pass a trader in this scene.
+func note_for(kind: String) -> String:
+	return String(_static_cfg.get("trade_notes", {}).get(kind, ""))
+
+
+func _step_trades(delta: float) -> void:
+	var player_pos: Vector2 = world.player.position if world.player != null else Vector2(-999, -999)
+	for tr in trades:
+		tr["anim"] = float(tr["anim"]) + delta
+		var p: Sprite2D = tr["prop"]
+		var a := float(tr["anim"])
+		match String(tr["kind"]):
+			"organ_grinder", "accordion":
+				p.scale.x = 1.0 + sin(a * 4.0) * 0.12   # the bellows, the crank
+			"guitarist":
+				p.rotation = sin(a * 5.0) * 0.08
+			"chestnuts":
+				p.modulate = Color(1, 0.9 + sin(a * 6.0) * 0.1, 0.85)
+			"newspapers":
+				(tr["node"] as Sprite2D).flip_h = int(a / 2.0) % 2 == 0   # turning to call out
+		var kind := String(tr["kind"])
+		if not _noted.has(kind) and (tr["node"] as Sprite2D).position.distance_to(player_pos) < 40.0:
+			_noted[kind] = true
+			var line := note_for(kind)
+			if line != "":
+				Events.toast.emit(line)
+
+
 func _process(delta: float) -> void:
 	if world == null or open_tiles.is_empty() or Game.ui_lock > 0:
 		return
+	_step_trades(delta)
 	_step_walkers(delta)
 	_step_birds(delta)
 	_step_animals(delta)
@@ -270,6 +333,49 @@ func _step_cars(delta: float) -> void:
 
 
 # --- little pictures -----------------------------------------------------------------
+
+func _trade_texture(kind: String) -> ImageTexture:
+	var img := Image.create(12, 12, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var put := func(x: int, y: int, w: int, h: int, c: Color) -> void:
+		for yy in range(y, y + h):
+			for xx in range(x, x + w):
+				if xx >= 0 and yy >= 0 and xx < 12 and yy < 12:
+					img.set_pixel(xx, yy, c)
+	match kind:
+		"organ_grinder":
+			put.call(1, 3, 9, 6, Color(0.45, 0.22, 0.12))
+			put.call(2, 4, 7, 2, Color(0.85, 0.7, 0.3))
+			put.call(2, 9, 1, 3, Color(0.3, 0.2, 0.1))
+			put.call(8, 9, 1, 3, Color(0.3, 0.2, 0.1))
+			put.call(10, 4, 2, 1, Color(0.2, 0.2, 0.2))
+		"accordion":
+			put.call(1, 4, 3, 5, Color(0.7, 0.15, 0.15))
+			for x in range(4, 9, 2):
+				put.call(x, 4, 1, 5, Color(0.9, 0.9, 0.85))
+				put.call(x + 1, 4, 1, 5, Color(0.2, 0.2, 0.2))
+			put.call(9, 4, 2, 5, Color(0.7, 0.15, 0.15))
+		"guitarist":
+			put.call(1, 6, 5, 4, Color(0.75, 0.5, 0.25))
+			put.call(5, 2, 1, 6, Color(0.3, 0.2, 0.1))
+			put.call(3, 7, 1, 1, Color(0.15, 0.1, 0.05))
+			put.call(0, 10, 6, 2, Color(0.4, 0.3, 0.2))   # the open case
+		"chestnuts":
+			put.call(2, 7, 8, 4, Color(0.25, 0.25, 0.28))
+			put.call(3, 6, 6, 1, Color(0.95, 0.45, 0.15))
+			for x in [3, 5, 7]:
+				put.call(x, 5, 2, 1, Color(0.45, 0.25, 0.12))
+			put.call(5, 1, 1, 3, Color(0.8, 0.8, 0.8, 0.6))   # smoke
+		"newspapers":
+			put.call(1, 3, 6, 8, Color(0.92, 0.9, 0.84))
+			for y in [4, 6, 8]:
+				put.call(2, y, 4, 1, Color(0.35, 0.35, 0.35))
+		"flowers":
+			put.call(2, 7, 8, 4, Color(0.6, 0.45, 0.25))
+			for i in 7:
+				img.set_pixel(2 + (i * 3) % 8, 4 + (i * 5) % 3, [Color(0.6, 0.35, 0.75), Color(0.9, 0.3, 0.35), Color(0.95, 0.9, 0.95)][i % 3])
+	return ImageTexture.create_from_image(img)
+
 
 func _bird_texture() -> ImageTexture:
 	var img := Image.create(7, 5, false, Image.FORMAT_RGBA8)

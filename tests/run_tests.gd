@@ -3505,6 +3505,11 @@ func test_street_life() -> void:
 		check(sl.walkers.size() <= sl.target_passers() + sl.cfg.get("passers", 0), "%s: the street doesn't overfill" % era)
 		world.player = null
 		fake.free()
+		# Street trades: the right ones for the era, by day.
+		var tk: Array = sl.trades.map(func(t): return t["kind"])
+		check(tk.size() <= 2, "%s: at most two traders in a street" % era)
+		if era == "1872":
+			check(not tk.has("guitarist") and not tk.has("accordion"), "1872 has barrel organs, not guitars")
 		world.queue_free()
 	Game.ui_lock = 0
 	# Day 209: people do things while they stand about, and put them away to walk.
