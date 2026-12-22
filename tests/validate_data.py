@@ -947,6 +947,20 @@ for _who, _items in _vg.get("lives", {}).items():
             if not _v.get(_k):
                 errors.append(f"vignette {_v['id']}: missing {_k}")
 
+# Day 210: the café job has every era, and every menu item is one the shift knows how to draw.
+_cj = load("cafe_job.json") or {}
+_cj_items = {"coffee", "creme", "chocolate", "wine", "absinthe", "beer", "cocktail", "bread", "croissant", "omelette"}
+for _e in eras:
+    _ce = _cj.get("eras", {}).get(_e)
+    if not _ce:
+        errors.append(f"cafe_job: no café job in {_e}")
+        continue
+    for _it in _ce.get("menu", []):
+        if _it not in _cj_items:
+            errors.append(f"cafe_job {_e}: unknown menu item {_it}")
+    if int(_e) >= 1925 and "absinthe" in _ce.get("menu", []):
+        errors.append(f"cafe_job {_e}: absinthe was banned in France in 1915")
+
 # Day 210: daily habits name real lives, places and eras, with hours in 0-23 and every card written.
 _locs = {l["id"] for l in (load("locations.json") or [])}
 _hids = set()

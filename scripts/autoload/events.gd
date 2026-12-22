@@ -12,6 +12,7 @@ signal story_card(title: String, body: String)
 signal story_choice(plot_id: String, step_id: String)
 signal history_card(card_id: String)
 signal scene_changed(scene_id: String, arrive_at: String)   # v3.2: you took the train, see SceneTravel
+signal minigame_requested(kind: String)   # day 210: a short game inside a life, e.g. the café shift
 signal card_table_requested           # v3.1: sit down to Le Jeu des Bohèmes, see CardGame   # v3: a dated real-history card, see History
 signal plot_advanced(plot_id: String, step_index: int)
 signal game_started
