@@ -169,6 +169,7 @@ func _ready() -> void:
 	test_vignettes()
 	test_routines()
 	test_cafe_job()
+	test_close_lines()
 	test_demons()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
@@ -3683,6 +3684,25 @@ func test_demons() -> void:
 	check(DM.key() == "monet_1925" and DM.mine().get("name", "") == "The Dimming", "in 1925 Monet's demon is the dimming of his eyes")
 	Game.bump("step_done:monet_1925:studio")
 	check(DM.check() and DM.is_near(), "it comes after the days in the big studio")
+	Game.ui_lock = 0
+
+
+func test_close_lines() -> void:
+	Game.new_game("custom", {"name": "Ami", "career": "painter", "era": "1887"})
+	Game.ui_lock = 0
+	Game.era_id = "1887"
+	var close: Array = Data.npcs["tanguy"]["lines_close"]
+	var heard_close := false
+	for i in 40:
+		Game.relationships["tanguy"] = 10
+		if close.has(Game.talk_to("tanguy")):
+			heard_close = true
+	check(not heard_close, "strangers don't confide")
+	for i in 40:
+		Game.relationships["tanguy"] = 80
+		if close.has(Game.talk_to("tanguy")):
+			heard_close = true
+	check(heard_close, "close friends tell you things they tell nobody")
 	Game.ui_lock = 0
 
 

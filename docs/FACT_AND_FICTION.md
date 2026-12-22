@@ -877,3 +877,12 @@ Age* (1970) and the insults after the 343, Sartre's failing eyes, Verlaine's abs
 silence after poetry, the mockery of Cézanne's *Modern Olympia* (1874), Renoir's "dry" period
 before *The Large Bathers* (1887), Valadon's fear for Utrillo, Stein's broken friendships, Baker's
 burden at Les Milandes (lost in 1969), and the mask of the late Dalí (the game's own reading).
+
+## Confidences (day 210)
+
+Forty-one historical people now say more once you're close friends: Rimbaud on his mother,
+Verlaine on the jars in his mother's cupboard, Van Gogh on his years as a preacher in the
+Borinage, Cézanne on the son he hid from his father, Pissarro on the canvases the Prussians
+used as duckboards, Tanguy on the Commune, Dalí on the brother he was named after, Man Ray on
+his real name, Kiki on her childhood in Burgundy, Hadley on the lost suitcase, Goudeket on his
+arrest in 1941, and more. The facts behind them are documented; the words are the game's.
