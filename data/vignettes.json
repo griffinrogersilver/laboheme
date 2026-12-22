@@ -38,6 +38,20 @@
     "title": "Nobody remembers",
     "text": "At the Guerbois nobody remembers the boy from Charleville. You prefer it that way.",
     "need": "inspiration"
+   },
+   {
+    "id": "rimbaud_home",
+    "location": "home",
+    "title": "Rue Monsieur-le-Prince",
+    "text": "An attic room over the garden of the lycée Saint-Louis. You work through the night and watch the dawn come up grey over the roofs.",
+    "need": "inspiration"
+   },
+   {
+    "id": "rimbaud_station",
+    "location": "station",
+    "title": "Leaving",
+    "text": "7 July 1872. Verlaine is out fetching a doctor for his wife when he meets you in the street. Neither of you goes home: you take the train north instead.",
+    "need": "social"
    }
   ],
   "verlaine": [
@@ -76,6 +90,20 @@
     "location": "cafe",
     "title": "The story",
     "text": "A young poet buys you an absinthe and asks about Rimbaud. You tell him a different story from last time.",
+    "need": "social"
+   },
+   {
+    "id": "verlaine_studio",
+    "location": "studio",
+    "title": "A corner of the table",
+    "text": "Fantin-Latour is painting the poets at the end of a dinner. You sit at the left edge of the canvas, beside Rimbaud, and try to look like a serious man.",
+    "need": "social"
+   },
+   {
+    "id": "verlaine_cabaret",
+    "location": "cabaret",
+    "title": "The Vilains Bonshommes",
+    "text": "At the poets' monthly dinner Rimbaud heckles a reading, word by word. He's thrown out, and you have to choose whose side you're on.",
     "need": "social"
    }
   ],
@@ -116,6 +144,20 @@
     "title": "From Aix",
     "text": "A letter from your father in Aix: the allowance, and questions about money you won't answer, and nothing about Hortense or the baby, because he doesn't know.",
     "need": "social"
+   },
+   {
+    "id": "cezanne_home",
+    "location": "home",
+    "title": "A son",
+    "text": "January 1872: Hortense gives birth to a boy, Paul. You write to Aix about everything except this. Your father mustn't know.",
+    "need": "social"
+   },
+   {
+    "id": "cezanne_station",
+    "location": "station",
+    "title": "To Pontoise",
+    "text": "You take the train out to Pontoise, where Pissarro paints in the open air. He tells you to use only the three primary colours, and to look.",
+    "need": "inspiration"
    }
   ],
   "monet": [
@@ -155,6 +197,20 @@
     "title": "Not yet",
     "text": "The great panels for the Orangerie stand round the studio walls. You still won't let them go.",
     "need": "inspiration"
+   },
+   {
+    "id": "monet_boat_studio",
+    "location": "boat_studio",
+    "title": "Painted at work",
+    "text": "Summer at Argenteuil. Manet comes down the river and paints you at work in your studio-boat, with Camille sitting in the shade of the cabin.",
+    "need": "inspiration"
+   },
+   {
+    "id": "monet_home",
+    "location": "home",
+    "title": "Another loan",
+    "text": "The rent at Argenteuil is due again. You write to Manet, then to Zola, a little more politely each time.",
+    "need": "energy"
    }
   ],
   "renoir": [
@@ -194,6 +250,20 @@
     "title": "Pierre",
     "text": "Aline brings Pierre to the studio. He is two, and wants the brushes.",
     "need": "social"
+   },
+   {
+    "id": "renoir_gallery",
+    "location": "gallery",
+    "title": "Your brother's catalogue",
+    "text": "Edmond, your brother, edits the catalogue of the show at Nadar's. He's tired of titles like 'View of' and 'Entrance to', and tells you so.",
+    "need": "social"
+   },
+   {
+    "id": "renoir_riverbank",
+    "location": "riverbank",
+    "title": "Side by side",
+    "text": "Argenteuil, summer. You and Monet put your easels side by side and paint the same sailboats, the same water, two different ways.",
+    "need": "inspiration"
    }
   ],
   "van_gogh": [
@@ -216,6 +286,27 @@
     "location": "park",
     "title": "The hill",
     "text": "Up the hill: the vegetable gardens, the windmills, the allotments. You paint them in the bright colours Paris has taught you.",
+    "need": "inspiration"
+   },
+   {
+    "id": "van_gogh_home",
+    "location": "home",
+    "title": "54 rue Lepic",
+    "text": "Theo's flat on the rue Lepic, with its view over all Paris. Theo writes to your sister that living with you is almost unbearable. Then he asks you to stay.",
+    "need": "social"
+   },
+   {
+    "id": "van_gogh_gallery",
+    "location": "gallery",
+    "title": "Bing's attic",
+    "text": "At Siegfried Bing's on the rue de Provence there's an attic stacked with Japanese prints, thousands of them, a few sous each. You come out with an armful.",
+    "need": "inspiration"
+   },
+   {
+    "id": "van_gogh_galette",
+    "location": "galette",
+    "title": "The mill on the Butte",
+    "text": "You paint the Moulin de la Galette from the allotments below, with a flag on top and the city behind. It's still grey; your Paris colours haven't come yet.",
     "need": "inspiration"
    }
   ],
@@ -240,6 +331,27 @@
     "title": "The steps",
     "text": "You climb the steps slowly with your cane, and stop halfway to sketch a washerwoman resting her basket.",
     "need": "inspiration"
+   },
+   {
+    "id": "lautrec_cafe",
+    "location": "cafe",
+    "title": "Vincent",
+    "text": "At a café table you draw the Dutchman in pastel: profile, red beard, a glass at his elbow. He's leaning forward as if he means to jump up and argue.",
+    "need": "social"
+   },
+   {
+    "id": "lautrec_bookshop",
+    "location": "bookshop",
+    "title": "Le Mirliton",
+    "text": "Bruant's little paper, Le Mirliton, prints your drawings of his songs' characters. For the first time, strangers own something of yours.",
+    "need": "inspiration"
+   },
+   {
+    "id": "lautrec_home",
+    "location": "home",
+    "title": "Rue Caulaincourt",
+    "text": "Your studio on the corner of rue Caulaincourt and rue Tourlaque: canvases face to the wall, a bar in the corner, friends who stay too late.",
+    "need": "energy"
    }
   ],
   "valadon": [
@@ -279,6 +391,20 @@
     "title": "Self-taught",
     "text": "At the Dôme young painters point you out to each other: Valadon, who taught herself.",
     "need": "social"
+   },
+   {
+    "id": "valadon_tourlaque",
+    "location": "tourlaque",
+    "title": "Gueule de bois",
+    "text": "Lautrec's studio is just round the corner. He paints you at a café table, chin on your hand, a bottle in front of you. He calls it 'Hangover'.",
+    "need": "social"
+   },
+   {
+    "id": "valadon_sacre_coeur",
+    "location": "sacre_coeur",
+    "title": "The building site",
+    "text": "At the top of the Butte the new basilica rises out of scaffolding. Your mother brings little Maurice up to watch the stonemasons.",
+    "need": "energy"
    }
   ],
   "satie": [
@@ -318,6 +444,20 @@
     "title": "Arcueil",
     "text": "You walk home to Arcueil tonight, as every night, ten kilometres in your bowler hat.",
     "need": "inspiration"
+   },
+   {
+    "id": "satie_home",
+    "location": "home",
+    "title": "Three Sarabandes",
+    "text": "Rue Condorcet, September. You write three sarabandes with chords nobody taught you, and leave them unresolved on purpose.",
+    "need": "inspiration"
+   },
+   {
+    "id": "satie_bookshop",
+    "location": "bookshop",
+    "title": "Your father's press",
+    "text": "Your father, Alfred, has gone into music publishing. He prints your songs and your piano pieces, and hardly any of them sell.",
+    "need": "social"
    }
   ],
   "stein": [
@@ -356,6 +496,20 @@
     "location": "bookshop",
     "title": "Sylvia",
     "text": "You and Sylvia have more or less stopped speaking. You send Alice for the books.",
+    "need": "social"
+   },
+   {
+    "id": "stein_bookshop",
+    "location": "bookshop",
+    "title": "Nine hundred pages",
+    "text": "Robert McAlmon's Contact Editions finally prints The Making of Americans: twenty years of work, nine hundred pages. Few will finish it. You know that.",
+    "need": "inspiration"
+   },
+   {
+    "id": "stein_home",
+    "location": "home",
+    "title": "The portrait",
+    "text": "27 rue de Fleurus. Picasso's portrait of you hangs on the studio wall. People said it didn't look like you. Now, you say, you look like it.",
     "need": "social"
    }
   ],
@@ -396,6 +550,20 @@
     "title": "The window",
     "text": "A Farewell to Arms is in Sylvia's window. You walk past twice to look.",
     "need": "inspiration"
+   },
+   {
+    "id": "hemingway_home",
+    "location": "home",
+    "title": "Above the sawmill",
+    "text": "113 rue Notre-Dame-des-Champs: the saw whines in the yard below, Bumby sleeps, and the cat, F. Puss, keeps watch over him.",
+    "need": "energy"
+   },
+   {
+    "id": "hemingway_station",
+    "location": "station",
+    "title": "To Pamplona",
+    "text": "July: the train south for the fiesta at Pamplona. Afterwards, on your birthday, in Valencia, you start a novel about it.",
+    "need": "inspiration"
    }
   ],
   "fitzgerald": [
@@ -434,6 +602,20 @@
     "location": "home",
     "title": "Rosin",
     "text": "Zelda practises ballet eight hours a day. The flat smells of rosin and the piano is never closed.",
+    "need": "social"
+   },
+   {
+    "id": "fitzgerald_home",
+    "location": "home",
+    "title": "Rue de Tilsitt",
+    "text": "14 rue de Tilsitt, near the Étoile. The reviews of Gatsby arrive by post. The critics like it. The sales don't follow.",
+    "need": "inspiration"
+   },
+   {
+    "id": "fitzgerald_station",
+    "location": "station",
+    "title": "To Lyon",
+    "text": "You and Hemingway take the train to Lyon to fetch your Renault, left there because its roof was damaged. You drive it back to Paris roofless, in the rain.",
     "need": "social"
    }
   ],
@@ -474,6 +656,20 @@
     "title": "A monument",
     "text": "The young writers stand when you're helped in. You were outrageous once; now you're a monument, and it amuses you.",
     "need": "social"
+   },
+   {
+    "id": "colette_salon",
+    "location": "salon",
+    "title": "A dinner in April",
+    "text": "At a friend's dinner you're seated beside a pearl dealer named Maurice Goudeket, sixteen years younger than you. He makes you laugh.",
+    "need": "social"
+   },
+   {
+    "id": "colette_bookshop",
+    "location": "bookshop",
+    "title": "Ravel at last",
+    "text": "Years after you sent him the libretto, Ravel has set it. L'Enfant et les sortilèges opens at Monte Carlo in March: a child, a teapot, a cup and a fire that talk back.",
+    "need": "inspiration"
    }
   ],
   "baker": [
@@ -513,6 +709,20 @@
     "title": "Records",
     "text": "In the cellar clubs of Saint-Germain a young Paris knows you only from records. Then you sing.",
     "need": "social"
+   },
+   {
+    "id": "baker_station",
+    "location": "station",
+    "title": "Cherbourg",
+    "text": "September. The Berengaria docks at Cherbourg and the boat train takes the whole revue to Paris. You've never been anywhere where nobody stares at you for your colour.",
+    "need": "social"
+   },
+   {
+    "id": "baker_studio",
+    "location": "studio",
+    "title": "The poster",
+    "text": "Paul Colin draws you for the poster of La Revue Nègre. His sketches are fast and funny, and you pull faces to make him draw faster.",
+    "need": "inspiration"
    }
   ],
   "picasso": [
@@ -551,6 +761,20 @@
     "location": "cafe",
     "title": "Backs",
     "text": "At the Flore people stop talking when you come in. You sit with your back to them.",
+    "need": "inspiration"
+   },
+   {
+    "id": "picasso_home",
+    "location": "home",
+    "title": "Two floors",
+    "text": "Rue La Boétie: Olga's elegant apartment downstairs, and upstairs your studio, where nobody is allowed to dust.",
+    "need": "energy"
+   },
+   {
+    "id": "picasso_bookshop",
+    "location": "bookshop",
+    "title": "The Demoiselles in print",
+    "text": "The surrealists' magazine reproduces Les Demoiselles d'Avignon, the picture you painted eighteen years ago and hardly anyone has seen.",
     "need": "inspiration"
    }
   ],
@@ -591,6 +815,20 @@
     "title": "The good tomatoes",
     "text": "At the Marché de Buci a stallholder remembers you from Montparnasse, and gives you the good tomatoes.",
     "need": "social"
+   },
+   {
+    "id": "kiki_jockey",
+    "location": "jockey",
+    "title": "At the Jockey",
+    "text": "You sing the old soldiers' songs at the Jockey, the bawdy ones, with a straight face. Then the hat goes round.",
+    "need": "social"
+   },
+   {
+    "id": "kiki_studio",
+    "location": "studio",
+    "title": "Rue Campagne-Première",
+    "text": "Man Ray's studio. There's a new assistant, an American called Lee Miller. You understand before he does.",
+    "need": "social"
    }
   ],
   "dali": [
@@ -629,6 +867,20 @@
     "location": "gallery",
     "title": "A museum",
     "text": "A gallery on the rue de Seine wants a show. You want a museum: your own, at Figueres.",
+    "need": "inspiration"
+   },
+   {
+    "id": "dali_cafe",
+    "location": "cafe",
+    "title": "Place Blanche",
+    "text": "At the Café Cyrano on place Blanche, Breton holds court among the surrealists. You listen, and wonder how long it will take them to notice you.",
+    "need": "social"
+   },
+   {
+    "id": "dali_station",
+    "location": "station",
+    "title": "Summer guests",
+    "text": "The train home to Cadaqués. This summer you've invited guests: Magritte, the dealer Goemans, and the poet Éluard with his wife, Gala.",
     "need": "inspiration"
    }
   ],
@@ -669,6 +921,20 @@
     "title": "The front table",
     "text": "At Shakespeare and Company George Whitman has your books on the front table.",
     "need": "inspiration"
+   },
+   {
+    "id": "beauvoir_home",
+    "location": "home",
+    "title": "Letters from Chicago",
+    "text": "Since your lecture tour, letters arrive from Chicago in a careless hand. Nelson Algren writes to you as if you were sitting in his kitchen.",
+    "need": "social"
+   },
+   {
+    "id": "beauvoir_salon",
+    "location": "salon",
+    "title": "Les Temps modernes",
+    "text": "The magazine's editorial meeting runs late, as usual. Afterwards you go home and write about women, which you'd thought would take a few pages.",
+    "need": "inspiration"
    }
   ],
   "sartre": [
@@ -708,6 +974,20 @@
     "title": "Is it dead?",
     "text": "At a salon on the Île Saint-Louis someone asks whether existentialism is dead. You ask whether they are.",
     "need": "social"
+   },
+   {
+    "id": "sartre_home",
+    "location": "home",
+    "title": "42 rue Bonaparte",
+    "text": "You live with your mother again, in a flat over the place Saint-Germain-des-Prés. You write at a desk in the window, above the crowds who've come to look at existentialists.",
+    "need": "energy"
+   },
+   {
+    "id": "sartre_cafe",
+    "location": "cafe",
+    "title": "Upstairs",
+    "text": "The tourists have found the Flore. You and Beauvoir work upstairs now, out of sight, while downstairs they ask the waiter which one is Sartre.",
+    "need": "social"
    }
   ],
   "morrison": [
@@ -731,6 +1011,27 @@
     "title": "Like everyone",
     "text": "At the Marché des Enfants Rouges you buy bread, cheese and wine like everyone else, and that's the point.",
     "need": "social"
+   },
+   {
+    "id": "morrison_home",
+    "location": "home",
+    "title": "Rue Beautreillis",
+    "text": "A borrowed flat in the Marais, with tall windows. You write at the table in the mornings, when the light is good and the street is quiet.",
+    "need": "inspiration"
+   },
+   {
+    "id": "morrison_quay",
+    "location": "quay",
+    "title": "The river",
+    "text": "You walk the quays from the Île Saint-Louis to the Louvre, past the fishermen, like any visitor with time on his hands.",
+    "need": "energy"
+   },
+   {
+    "id": "morrison_bookstalls",
+    "location": "bookstalls",
+    "title": "The green boxes",
+    "text": "At the bouquinistes' green boxes you hunt for old French poetry you can't quite read yet. The seller recommends Rimbaud. You already know.",
+    "need": "inspiration"
    }
   ],
   "kerlan": [
@@ -753,6 +1054,27 @@
     "location": "park",
     "title": "Your song",
     "text": "Students in the Place des Vosges are passing a guitar round. They know one of your songs, almost.",
+    "need": "inspiration"
+   },
+   {
+    "id": "kerlan_home",
+    "location": "home",
+    "title": "Off rue Mouffetard",
+    "text": "Your room: a mattress, the guitar case, a Breton flag over the damp patch. A letter from your mother asks when you're coming home to Brest.",
+    "need": "energy"
+   },
+   {
+    "id": "kerlan_quay",
+    "location": "quay",
+    "title": "Busking",
+    "text": "You busk on the quai Saint-Michel. Tourists want songs in English; an old man stops and hums along to the Breton one.",
+    "need": "social"
+   },
+   {
+    "id": "kerlan_cafe",
+    "location": "cafe",
+    "title": "In English?",
+    "text": "At the café a producer tells you again: sing in English and you'll sell records. You order another coffee and don't answer.",
     "need": "inspiration"
    }
   ]

@@ -721,12 +721,28 @@ Post-game art levels, opened when a life's story ends. They are games, not repro
 
 ## Scenes at the haunts (day 209)
 
-Each life has three short scenes at its usual places, and each later chapter two more (data/vignettes.json). The places,
+Each life has five to six short scenes in its own era and two more in each later chapter (data/vignettes.json; 143 in all). The places,
 people and circumstances are real (Van Gogh's Japanese prints at the Tambourin in 1887, Satie as
 the Chat Noir's second pianist, Picasso living beside his dealer on the rue La Boétie, Renoir
 bringing the Monets bread in 1869, Cézanne going to Pissarro at Pontoise in 1872, Monet's gardener washing the lily pads at dawn, Satie walking home to Arcueil every night, the 1929 Hemingway–Callaghan bout where Fitzgerald let a round run long); the moments
 themselves, the words and small gestures, are the game's invention. Annie Kerlan's are wholly
 invented, as she is.
+
+The day-209 additions rest on: Rimbaud's room on rue Monsieur-le-Prince and his departure with
+Verlaine on 7 July 1872; Fantin-Latour's *Un coin de table* (1872) and the Vilains Bonshommes
+dinner (March 1872); the birth of Paul Cézanne fils (January 1872), kept from Cézanne's father;
+Manet painting Monet in his studio-boat (1874); Edmond Renoir's catalogue for the 1874 show; Theo's
+letter to Wil about living with Vincent (1887) and Bing's stock of Japanese prints; Lautrec's pastel
+of Van Gogh (1887) and his drawings in Bruant's *Le Mirliton*; *Gueule de bois* (c. 1887–89) and
+the Sacré-Cœur building site; Satie's *Sarabandes* (1887) and his father's music publishing;
+*The Making of Americans* (Contact Editions, 1925); 113 rue Notre-Dame-des-Champs and Pamplona
+(July 1925); 14 rue de Tilsitt and the Lyon trip for the roofless Renault (1925); Colette meeting
+Goudeket and *L'Enfant et les sortilèges* (Monte Carlo, March 1925); Baker arriving on the
+*Berengaria* and Paul Colin's poster; rue La Boétie and *La Révolution surréaliste* printing *Les
+Demoiselles* (July 1925); Kiki singing at the Jockey and Lee Miller joining Man Ray (1929); the
+Café Cyrano and Dalí's Cadaqués guests (summer 1929); Algren's letters and *Les Temps modernes*
+(1947); 42 rue Bonaparte (from 1946); rue Beautreillis (1971). Which café table, which words and
+whose glance are invented.
 
 ## Street life (day 209)
 
