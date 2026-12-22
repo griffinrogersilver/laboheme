@@ -47,6 +47,7 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 189–193](days-189-193.md) | 189-193 | Promotions need skills; the Skill book; mentors | 5 |
 | [Days 194–198](days-194-198.md) | 194-198 | Later chapters and decisions; three backups; the rebuild prompt | 5 |
 | [Days 199–203](days-199-203.md) | 199-203 | First overnight: decisions everywhere, Kiki and Dalí later chapters, new places | 5 |
+| [Days 204–208](days-204-208.md) | 204-208 | The Gallery: every life's art as a game; a saved version; v3.5.0 | 5 |
 
 ## Long-lived branches
 
