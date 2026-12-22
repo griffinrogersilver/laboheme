@@ -912,3 +912,4 @@ Next: v3.1, the lives — Beauvoir, Sartre, Dalí, Picasso — and history insid
 
 **Verified:** 6170/6170 tests in CI; every life and chapter played through by the bot.
 Checkpoint 51 (day 204–206): owner's creative choices built (After the Fire library, Rozven granite cottage), and the Gallery: nine post-game art levels opened by finishing each life. Tests 6396/6396 on the target machine; CI green.
+Checkpoint 52 (days 205–208): the Gallery, 21 works with encores; the saved version snapshot/day-206-gallery; Colette 1947 decision. 6512/6512 tests; CI green.
