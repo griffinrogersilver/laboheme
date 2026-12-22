@@ -1,5 +1,5 @@
 extends RefCounted
-## Day 209: small scenes at each life's haunts (data/vignettes.json). The first time you open
+## Day 209: small scenes (later chapters too: an entry with "era" plays in that chapter) at each life's haunts (data/vignettes.json). The first time you open
 ## one of your places in your life's own era, a short scene plays: Verlaine promising Mathilde
 ## he'll come home, Van Gogh's Japanese prints on the Tambourin's walls, Beauvoir at the Flore
 ## at nine. Each shows once (flag "vignette:<id>") and lifts a need a little. Hooked in by one
@@ -25,9 +25,10 @@ static func for_life(character: String) -> Array:
 ## The scene waiting at this place for the current life, or {}.
 static func pending(loc_id: String) -> Dictionary:
 	var native := String(Data.characters.get(Game.character_id, {}).get("era", ""))
-	if native == "" or Game.era_id != native:
-		return {}
 	for v in for_life(Game.character_id):
+		# A scene belongs to the life's own era unless it names a later chapter's.
+		if String(v.get("era", native)) != Game.era_id:
+			continue
 		if v.get("location", "") == loc_id and not Game.has_flag("vignette:" + String(v["id"])):
 			return v
 	return {}

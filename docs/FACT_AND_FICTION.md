@@ -721,10 +721,10 @@ Post-game art levels, opened when a life's story ends. They are games, not repro
 
 ## Scenes at the haunts (day 209)
 
-Each life has three short scenes at its usual places (data/vignettes.json). The places,
+Each life has three short scenes at its usual places, and each later chapter two more (data/vignettes.json). The places,
 people and circumstances are real (Van Gogh's Japanese prints at the Tambourin in 1887, Satie as
 the Chat Noir's second pianist, Picasso living beside his dealer on the rue La Boétie, Renoir
-bringing the Monets bread in 1869, Cézanne going to Pissarro at Pontoise in 1872); the moments
+bringing the Monets bread in 1869, Cézanne going to Pissarro at Pontoise in 1872, Monet's gardener washing the lily pads at dawn, Satie walking home to Arcueil every night, the 1929 Hemingway–Callaghan bout where Fitzgerald let a round run long); the moments
 themselves, the words and small gestures, are the game's invention. Annie Kerlan's are wholly
 invented, as she is.
 
