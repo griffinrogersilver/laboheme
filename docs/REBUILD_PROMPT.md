@@ -94,7 +94,7 @@ recovery point objective of 4 days or less.
 - **Day 182:** Sims-style leveling: you continue a story only with enough levels in the right
   attribute (charm, writing, painting…).
 
-### C. What exists (day 206)
+### C. What exists (day 210)
 
 **Engine.** Godot 4.8, GDScript, Windows ARM64 target (portable editor `C:\Tools\godot\godot.exe`).
 Autoloads `Data`, `Game`, `Pixel`, `Events`. All art generated at runtime from palette
@@ -161,7 +161,26 @@ By the end of day 206 every life has one (22 works): also Renoir, Cézanne, Verl
 Valadon (public domain) and original levels for Morrison (two), Beauvoir, Sartre, Colette, Kiki,
 Baker and Kerlan. A score of 80% or more offers an encore with less time.
 
-**Tests and tools.** 6396 engine tests; a data validator (including goal-key and duplicate-
+**Day 209–210: the world and the lives.** Street life by era (walkers, traffic, bicycles and
+scooters from 1925, pigeons, dogs, cats, street trades and buskers), seasons on the ground,
+café terraces, the lamplighter, evening windows going out one by one, era landmarks (the burnt
+Tuileries in 1872–74, the plaques and bullet marks of August 1944), furniture in the walk-in
+interiors, famous faces (Sartre's glasses, Dalí's moustache, Lautrec's cane). For the lives:
+160 short scenes at their haunts (`data/vignettes.json`), a real daily habit for each
+(`data/routines.json`), friendships with moments and strains (`data/life_threads.json`),
+hard-times cards that cost something (`data/history/`), a decision in every later chapter.
+
+**The café shift and inner demons (day 210).** At every era's café (the Flore in 1947 and
+1971): a light diner-dash shift for wages, tips and the staff meal, and saving the game by
+writing at your table or talking with a regular (`systems/cafe_job.gd`,
+`minigames/cafe_shift.gd`). Every life has an inner demon (`data/demons.json`,
+`minigames/demon_fight.gd`): despair, doubt, drink or loneliness as a symbolic fight that comes
+at a turning point of the story and on bad nights. Losing costs the night, never a life; no
+method of self-harm is ever shown (the validator checks the whispers); the help page gives a
+real help line.
+
+**Tests and tools.** About 6870 engine tests (CI fails on any script error as well as on a
+failed check); a data validator (including goal-key and duplicate-
 function checks); a screenshot smoke run; a playthrough bot that plays every life and
 chapter on every push; a balance simulator (`tools/balance_sim.py`); CI on GitHub Actions.
 
@@ -185,10 +204,11 @@ Windows PC through a device bridge (`C:\dev\sync-from-bundle.sh` applies
 plugin (`tools/run_tests_background.sh tests|smoke`) and in CI. Any setup that can run Godot
 headless works as well: `godot --headless --path . res://tests/test_runner.tscn`.
 
-### F. Next work (as planned on day 206)
+### F. Next work (as planned on day 210)
 
-1. The owner playtests the Gallery; more works can follow the recipe in docs/ARCHITECTURE.md.
-2. Progress report 204–208 at day 208; checkpoint 52 at day 208.
+1. The owner playtests the café shift and the demons; the Gallery (minigames) is otherwise on
+   hold while the world and the lives get deeper (the owner's call, 22 December).
+2. Progress report 209–213; checkpoint 53 at day 212.
 3. Keep deepening lives rather than adding artists; keep places tied to each life's work.
 4. Works still under copyright never get copied: original, history-based levels only.
 5. Publishing a new release (after v3.4.0) is the owner's call.

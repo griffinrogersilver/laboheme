@@ -350,6 +350,42 @@ func _ready() -> void:
 	fight.queue_free()
 	Game.character_id = char_was
 	Game.era_id = "1874"
+	# Day 210: the same two games opened the way the player opens them (the café's action and
+	# the demon's "Face it" at home), through main.gd's host: the world waits, then pays out.
+	var AP = load("res://scripts/systems/action_providers.gd")
+	Game.era_id = "1947"
+	var money_was := Game.money
+	var shift_action: Dictionary = AP.actions_at("cafe").filter(func(a): return a["id"] == "cafe_shift")[0]
+	AP.perform(shift_action)
+	await _frames(3)
+	print("HOST cafe opened=%s ui_lock=%d" % [main._minigame != null, Game.ui_lock])
+	if main._minigame != null:
+		main._minigame.begin()
+		for i in 600:
+			var mv3: Array = main._minigame.autopilot()
+			main._minigame.step(1.0 / 30.0, mv3[0], mv3[1])
+		await _shot("36i_cafe_shift_hosted")
+		main._minigame.finish()
+		main._minigame.leave()
+		await _frames(3)
+	print("HOST cafe closed=%s ui_lock=%d paid=%.1f" % [main._minigame == null, Game.ui_lock, Game.money - money_was])
+	Game.character_id = "lautrec"
+	Game.era_id = "1887"
+	Game.set_flag("demon_near")
+	var face: Array = AP.actions_at("home").filter(func(a): return a["id"] == "face_demon")
+	if not face.is_empty():
+		AP.perform(face[0])
+		await _frames(3)
+		print("HOST demon opened=%s" % [main._demon != null])
+		if main._demon != null:
+			await _shot("36j_demon_intro_lautrec")
+			main._demon.leave()   # backing out at the intro leaves it waiting
+			await _frames(3)
+	print("HOST demon closed=%s ui_lock=%d still_near=%s" % [main._demon == null, Game.ui_lock, Game.has_flag("demon_near")])
+	Game.flags.erase("demon_near")
+	_close_cards()
+	Game.character_id = char_was
+	Game.era_id = "1874"
 	# Day 206: a Gallery level, its intro card and half-way through play.
 	var G = load("res://scripts/systems/gallery.gd")
 	G.record_path = "user://gallery_smoke.json"   # the smoke run never touches real scores

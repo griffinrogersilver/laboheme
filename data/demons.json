@@ -359,5 +359,279 @@
    "win": "You sing the old song from Brest unaccompanied, and you know why you came. (Annie Kerlan is invented.)",
    "lose": "You don't go to the club. Yann comes round with a bottle of cider and his guitar, and you sing in the kitchen."
   }
+ },
+ "chapters": {
+  "monet_1925": {
+   "name": "The Dimming",
+   "after": {
+    "plot": "monet_1925",
+    "step": "studio"
+   },
+   "intro": "The panels are promised to France, and your eyes are failing. The voice says you'll go blind before they're done, and that they're no good anyway.",
+   "whispers": [
+    "You can't see the colours any more.",
+    "Clemenceau is only being kind.",
+    "Destroy them. Start again. You won't finish."
+   ],
+   "weapon": "the colour you can still see",
+   "friend": "Blanche, and Clemenceau's letters",
+   "win": "You paint by memory and by the labels on the tubes, and it holds. (Monet feared blindness in his last years; he finished the panels after his 1923 operation.)",
+   "lose": "You don't go to the studio for days. Blanche reads you Clemenceau's latest letter, which is rude and loving, until you laugh."
+  },
+  "satie_1925": {
+   "name": "Illness",
+   "after": {
+    "plot": "satie_1925",
+    "step": "istria"
+   },
+   "intro": "You're ill, and the room at Arcueil is far away. The voice says you'll be forgotten the moment you're gone, a joke in a bowler hat.",
+   "whispers": [
+    "Nobody will play you after you're dead.",
+    "Your pupils will move on.",
+    "You never wrote the big work."
+   ],
+   "weapon": "a small, perfect piece",
+   "friend": "the Milhauds' daily visits",
+   "win": "You write a few bars on hotel paper, as precise as ever, and hand them to Milhaud. (Satie's friends nursed him through his last months in 1925.)",
+   "lose": "You stay in bed. Madeleine Milhaud brings you clean collars and doesn't ask how you are."
+  },
+  "fitzgerald_1929": {
+   "name": "Fear",
+   "after": {
+    "plot": "fitzgerald_1929",
+    "step": "egorova"
+   },
+   "intro": "Zelda dances until her feet bleed, and talks to you less every week. The voice says you're losing her, and that it's your fault.",
+   "whispers": [
+    "You used her life in your books.",
+    "She'll leave you.",
+    "You haven't finished a novel in four years."
+   ],
+   "weapon": "one honest page",
+   "friend": "Scottie",
+   "win": "You write one honest page about it, the kind you can't sell, and it's the best thing you've done all year. (Zelda broke down in April 1930; Fitzgerald put their story into Tender Is the Night.)",
+   "lose": "You walk all night. In the morning Scottie asks why you look so tired, and you take her for hot chocolate."
+  },
+  "colette_1947": {
+   "name": "Pain",
+   "after": {
+    "plot": "colette_1947",
+    "step": "raft"
+   },
+   "intro": "The arthritis keeps you on the raft and some days it won't let you hold a pen. The voice says you're finished, an old woman with cats.",
+   "whispers": [
+    "You can't even walk to the window.",
+    "Everything you write now is memory.",
+    "They visit you like a monument."
+   ],
+   "weapon": "a sentence about now, not then",
+   "friend": "Maurice, and the cats",
+   "win": "You write about the garden below as it is this morning, not as it was. (Colette wrote through great pain in her last years.)",
+   "lose": "You can't write today. Maurice reads you the letters from strangers, one after another."
+  },
+  "picasso_1947": {
+   "name": "Age",
+   "after": {
+    "plot": "picasso_1947",
+    "step": "francoise"
+   },
+   "intro": "You're sixty-six. Your friends from the Bateau-Lavoir are dying, and the voice says you'll die too, and soon, and that everything you love becomes a painting and then a stranger.",
+   "whispers": [
+    "You're an old man with a young woman.",
+    "Death is coming for you like the others.",
+    "You repeat yourself now."
+   ],
+   "weapon": "something you've never done before",
+   "friend": "Françoise and the children",
+   "win": "You go down to the pottery and make something you've never made, and you're twenty again for an afternoon. (Picasso hated talk of death and never stopped working.)",
+   "lose": "You lock yourself in the studio. Françoise sends Claude in to show you a drawing, and you come out."
+  },
+  "kiki_1947": {
+   "name": "The Bottle",
+   "after": {
+    "plot": "kiki_1947",
+    "step": "sing"
+   },
+   "intro": "The songs get harder to sing and easier to drink after. The voice in the glass says the party's over and has been for years.",
+   "whispers": [
+    "The Americans don't know who you are.",
+    "Have another. It's on the house.",
+    "You were only ever young."
+   ],
+   "weapon": "a song you mean",
+   "friend": "the old waiters, and your friends",
+   "win": "You sing one song sober, the one about the sailor, and the room goes quiet. (Kiki struggled with drink and drugs in her last years; she died in 1953.)",
+   "lose": "You sleep through the evening. A friend sits with you and tells you stories about the Jockey until you join in."
+  },
+  "beauvoir_1971": {
+   "name": "Old Age",
+   "after": {
+    "plot": "beauvoir_1971",
+    "step": "insults"
+   },
+   "intro": "Your book on old age came out last year and nobody wanted it. The insults about the manifesto arrive every morning. The voice says you're an old woman shouting.",
+   "whispers": [
+    "Nobody wants to read about getting old.",
+    "They call you worse than that now.",
+    "Sartre's going blind. Then what?"
+   ],
+   "weapon": "a clear, angry sentence",
+   "friend": "the young women from the movement",
+   "win": "You answer one letter, the worst one, with a clear, angry sentence, and feel better than you have all week. (Beauvoir's Old Age appeared in 1970.)",
+   "lose": "You can't work. The young women from Choisir come round with flowers and a list of things to do."
+  },
+  "sartre_1971": {
+   "name": "Time",
+   "after": {
+    "plot": "sartre_1971",
+    "step": "priority"
+   },
+   "intro": "There's not enough of it. Flaubert in the mornings, the militants in the afternoons, your eyes going. The voice says you'll leave everything half-finished.",
+   "whispers": [
+    "You'll never finish the Flaubert.",
+    "The militants are using your name.",
+    "You'll be blind in a year."
+   ],
+   "weapon": "the next page",
+   "friend": "the Beaver",
+   "win": "You write the next page, which is all anyone can do. (Sartre went almost blind in 1973; the fourth Flaubert volume was never finished.)",
+   "lose": "You sleep badly. The Beaver comes at six, as always, and asks what you're working on."
+  },
+  "verlaine_1887": {
+   "name": "Absinthe",
+   "after": {
+    "plot": "verlaine_1887",
+    "step": "advance"
+   },
+   "intro": "Vanier's advance is in your pocket and the café is on the corner. The fairy again, with the same promises.",
+   "whispers": [
+    "Just this once.",
+    "You're famous now. You can afford it.",
+    "The leg hurts less after three."
+   ],
+   "weapon": "a line for the new book",
+   "friend": "the young poets who come to the ward",
+   "win": "You give the advance to the hospital porter to keep, and write instead. It won't last. Tonight it does.",
+   "lose": "You wake in Broussais again. The young poets come at visiting hour and read you your own poems."
+  },
+  "rimbaud_1874": {
+   "name": "Silence",
+   "after": {
+    "plot": "rimbaud_1874",
+    "step": "nouveau_leaves"
+   },
+   "intro": "Nouveau has gone home. The poems are copied out. And the voice says there's nothing left to write, and that you've known it for a year.",
+   "whispers": [
+    "You've said everything.",
+    "Poetry was a childish thing.",
+    "Get a job. Go somewhere far away."
+   ],
+   "weapon": "the last of the prose poems",
+   "friend": "Germain Nouveau's cheerfulness",
+   "win": "You finish copying the last poem cleanly, and let it be the end on your own terms. (Rimbaud stopped writing at about twenty-one.)",
+   "lose": "You walk London all night. In the morning you answer an advertisement for a tutor, which is a kind of answer."
+  },
+  "cezanne_1874": {
+   "name": "Mockery",
+   "after": {
+    "plot": "cezanne_1874",
+    "step": "critics"
+   },
+   "intro": "At Nadar's they laughed out loud at your Modern Olympia. The critics call you mad. The voice agrees with them.",
+   "whispers": [
+    "They laughed at you in the street.",
+    "Even your friends are embarrassed.",
+    "Go back to Aix and be a banker."
+   ],
+   "weapon": "the next patient stroke",
+   "friend": "Pissarro",
+   "win": "You go back to Auvers and paint a house and a road as if nobody had laughed. (A Modern Olympia was mocked at the first Impressionist show in 1874.)",
+   "lose": "You hide in your room. Pissarro comes round and talks about the road at Auvers until you pick up the brush."
+  },
+  "renoir_1887": {
+   "name": "The Dryness",
+   "after": {
+    "plot": "renoir_1887",
+    "step": "bathers"
+   },
+   "intro": "You've reached the end of Impressionism, you feel, and don't know how to paint any more. Three years on the Bathers, and the voice says they're dry and dead.",
+   "whispers": [
+    "You can't draw.",
+    "Durand-Ruel hates the new work.",
+    "You were happier being pretty."
+   ],
+   "weapon": "a warm, simple study",
+   "friend": "Aline and little Pierre",
+   "win": "You paint Aline nursing Pierre, simply, warmly, and the dryness lets go. (Renoir's 'dry' period of the mid-1880s led to The Large Bathers, 1887.)",
+   "lose": "You can't work. Aline takes you to Essoyes, and the river does the rest."
+  },
+  "valadon_1925": {
+   "name": "Maurice's Thirst",
+   "after": {
+    "plot": "valadon_1925",
+    "step": "maurice"
+   },
+   "intro": "Maurice is famous now, and drinks as he always has, and the dealers want him sober only for the next canvas. The voice says you made him what he is.",
+   "whispers": [
+    "You couldn't save him.",
+    "They love his paintings, not him.",
+    "You're too old for André."
+   ],
+   "weapon": "your own strong colour",
+   "friend": "André, when he's kind",
+   "win": "You paint your own picture, in the strongest colours you have, and sign it with your own name. (Utrillo's alcoholism shaped his mother's life; Valadon kept painting.)",
+   "lose": "You don't sleep. André sits up with you, for once, and doesn't talk about money."
+  },
+  "stein_1929": {
+   "name": "The Quarrels",
+   "after": {
+    "plot": "stein_1929",
+    "step": "friends"
+   },
+   "intro": "One by one they've quarrelled with you: Hemingway, the young men. The voice says you drive everyone away.",
+   "whispers": [
+    "They only came for the pictures.",
+    "Hemingway is writing about you.",
+    "Alice is the only one left."
+   ],
+   "weapon": "a portrait in words",
+   "friend": "Pablo, who stays",
+   "win": "You write a new portrait, of someone who stayed. (Stein's friendships with the young writers broke, one after another, in the late 1920s.)",
+   "lose": "You don't write. Pablo comes on Saturday, argues for an hour, and stays to dinner."
+  },
+  "baker_1947": {
+   "name": "Too Much",
+   "after": {
+    "plot": "baker_1947",
+    "step": "milandes"
+   },
+   "intro": "The château, the farm, the plans, the shows to pay for it all. The voice says you've taken on more than anyone could carry.",
+   "whispers": [
+    "You'll lose it all.",
+    "You're getting old for the stage.",
+    "Nobody asked you to save the world."
+   ],
+   "weapon": "one plan, one day",
+   "friend": "Jo Bouillon and the village",
+   "win": "You finish one thing today, just one, and the rest can wait. (Baker poured her fortune into Les Milandes; it was lost in 1969.)",
+   "lose": "You sleep for a day. Jo runs the farm, badly, and makes you laugh about it."
+  },
+  "dali_1971": {
+   "name": "The Mask",
+   "after": {
+    "plot": "dali_1971",
+    "step": "court"
+   },
+   "intro": "The moustache, the ocelot, the television: the mask is so good now that some days you can't find the painter behind it.",
+   "whispers": [
+    "You're a clown on television.",
+    "You haven't painted anything true in years.",
+    "Gala doesn't want you at Púbol."
+   ],
+   "weapon": "a small, exact picture",
+   "friend": "Gala, by letter",
+   "win": "You lock the door of the suite and paint something small and exact for nobody. (This reading of the late Dalí is the game's.)",
+   "lose": "You cancel the journalists. Gala writes from Púbol: work."
+  }
  }
 }
