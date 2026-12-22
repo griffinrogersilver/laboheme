@@ -785,3 +785,14 @@ Bernard's father), Satie and Rodolphe Salis, Kiki and Foujita (the white nude of
 Buñuel (the *Un Chien Andalou* script written at Figueres in 1929; Buñuel's dislike of Gala),
 Sartre and Camus (allies in 1947, broken in 1952), Beauvoir and Giacometti (his studio on the rue
 Hippolyte-Maindron). The events are real; the words are the game's.
+
+## Daily habits (day 210)
+
+Each life has a real working habit (data/routines.json): Monet at the water at first light and,
+at Giverny, up at four; Renoir painting every day; Cézanne's slow mornings on the motif; Van
+Gogh out with the easel; Lautrec's nights at the cabarets; Satie at the cabaret piano and, in
+1925, his nightly walk home to Arcueil; Stein writing at night in schoolchildren's notebooks for
+Toklas to type; Hemingway stopping while it was going well, then the Cézannes at the Luxembourg;
+Colette's blue paper; Picasso painting at night; Dalí's smallest brushes; Beauvoir at the Flore
+from nine; Sartre's two shifts a day. Verlaine's "green hour" is the absinthe hour of the period.
+Morrison's notebook and Kerlan's folk club are the game's.

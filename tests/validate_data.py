@@ -941,6 +941,30 @@ for _who, _items in _vg.get("lives", {}).items():
             if not _v.get(_k):
                 errors.append(f"vignette {_v['id']}: missing {_k}")
 
+# Day 210: daily habits name real lives, places and eras, with hours in 0-23 and every card written.
+_locs = {l["id"] for l in (load("locations.json") or [])}
+_hids = set()
+for _h in (load("routines.json") or {}).get("habits", []):
+    _w = f"routine {_h.get('id')}"
+    if _h.get("id") in _hids:
+        errors.append(f"{_w}: duplicate id")
+    _hids.add(_h.get("id"))
+    if _h.get("life") not in characters:
+        errors.append(f"{_w}: unknown life {_h.get('life')}")
+    for _e in _h.get("eras", []):
+        if _e not in eras:
+            errors.append(f"{_w}: unknown era {_e}")
+    for _p in _h.get("places", []):
+        if _p not in _locs:
+            errors.append(f"{_w}: unknown place {_p}")
+    if not (0 <= int(_h.get("from", -1)) <= 23 and 0 <= int(_h.get("to", -1)) <= 23) or _h.get("from") == _h.get("to"):
+        errors.append(f"{_w}: bad hours")
+    if _h.get("need") not in ("inspiration", "social", "energy", "hunger", "health"):
+        errors.append(f"{_w}: unknown need {_h.get('need')}")
+    for _k in ("title", "text", "settled"):
+        if not _h.get(_k):
+            errors.append(f"{_w}: missing {_k}")
+
 # Day 209: street life by era. Horse cabs and omnibuses only before the 1930s, motor cars only
 # from 1925, and every look a real colour.
 _sl = load("street_life.json") or {}

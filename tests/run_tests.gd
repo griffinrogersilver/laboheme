@@ -166,6 +166,7 @@ func _ready() -> void:
 	test_gallery()
 	test_street_life()
 	test_vignettes()
+	test_routines()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3597,6 +3598,36 @@ func test_street_life() -> void:
 
 ## Day 209: scenes at the haunts. Each life has some, each at a real place in its own era,
 ## each shown once, never in another era.
+func test_routines() -> void:
+	var R = load("res://scripts/systems/routines.gd")
+	var lives := {}
+	for h in R.cfg().get("habits", []):
+		lives[h["life"]] = true
+	for id in Data.character_order:
+		if id != "custom":
+			check(lives.has(id), "%s has a daily habit" % id)
+	check(R.in_hours(23, 22, 3) and R.in_hours(1, 22, 3) and not R.in_hours(12, 22, 3), "habits wrap past midnight")
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	Game.minute = 6 * 60
+	check(not R.habit_here("easel").is_empty(), "Monet's first light, at the easel at six")
+	Game.minute = 15 * 60
+	check(R.habit_here("easel").is_empty(), "but not at three in the afternoon")
+	Game.minute = 6 * 60
+	var rep := Game.reputation
+	check(R.on_location("easel") and not R.on_location("easel"), "a habit counts once a day")
+	for i in 6:
+		Game.day += 1
+		Game.ui_lock = 0
+		R.on_location("easel")
+	check(Game.count("routine:monet_first_light") == 7 and Game.reputation > rep, "seven days and it's yours")
+	Game.ui_lock = 0
+	Game.era_id = "1925"
+	Game.minute = 5 * 60
+	check(R.habit_here("easel").is_empty() and not R.habit_here("lily_pond").is_empty(), "in 1925 the habit moves to the lily pond")
+	Game.ui_lock = 0
+
+
 func test_vignettes() -> void:
 	var V = load("res://scripts/systems/vignettes.gd")
 	for id in Data.character_order:
