@@ -30,6 +30,23 @@
    "after": {
     "plot_done": "renoir"
    }
+  },
+  {
+   "id": "ren_father",
+   "date": "December 1874",
+   "year": 1874,
+   "title": "Hard times: your father",
+   "text": "Your father, the tailor Léonard Renoir, dies at Louveciennes. He never quite understood the pictures, but he kept every one you gave him.",
+   "after": {
+    "plot": "renoir",
+    "step": "show"
+   },
+   "effects": {
+    "needs": {
+     "social": -10,
+     "inspiration": -5
+    }
+   }
   }
  ]
 }

@@ -126,6 +126,55 @@
    ]
   },
   {
+   "id": "cellars",
+   "title": "Across the river",
+   "intro": "Everyone young has gone to Saint-Germain, to cellars with jazz until dawn. A friend says you should go and sing there.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:kiki_1947:cellars",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "go",
+     "label": "Go and sing in the cellars",
+     "text": "They're surprised, then they cheer. Nobody down there remembers the Jockey, but they know a voice.",
+     "rewards": {
+      "needs": {
+       "social": 10
+      },
+      "money": 10
+     },
+     "requires": {
+      "music": 3
+     }
+    },
+    {
+     "id": "stay",
+     "label": "Stay at the Dôme",
+     "text": "Montparnasse is yours. Let the young have their cellars.",
+     "rewards": {
+      "needs": {
+       "energy": 8
+      }
+     }
+    },
+    {
+     "id": "both",
+     "label": "Sing there once, then come home",
+     "text": "One night is enough to know.",
+     "rewards": {
+      "needs": {
+       "inspiration": 8
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "paint",
    "title": "Painting again",
    "intro": "You painted once, and had a show, and sold every picture on the first day. Your hands still know how.",

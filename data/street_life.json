@@ -52,7 +52,13 @@
     "organ_grinder",
     "chestnuts",
     "newspapers",
-    "flowers"
+    "flowers",
+    "knife_grinder",
+    "glazier",
+    "rag_picker",
+    "water_carrier",
+    "coal_man",
+    "four_seasons"
    ]
   },
   "1874": {
@@ -98,7 +104,13 @@
    "trades": [
     "organ_grinder",
     "chestnuts",
-    "flowers"
+    "flowers",
+    "knife_grinder",
+    "glazier",
+    "rag_picker",
+    "water_carrier",
+    "coal_man",
+    "four_seasons"
    ]
   },
   "1887": {
@@ -148,7 +160,12 @@
     "organ_grinder",
     "chestnuts",
     "newspapers",
-    "flowers"
+    "flowers",
+    "knife_grinder",
+    "glazier",
+    "rag_picker",
+    "coal_man",
+    "four_seasons"
    ]
   },
   "1925": {
@@ -199,7 +216,12 @@
     "accordion",
     "chestnuts",
     "newspapers",
-    "flowers"
+    "flowers",
+    "knife_grinder",
+    "glazier",
+    "coal_man",
+    "four_seasons",
+    "sketch_artist"
    ]
   },
   "1929": {
@@ -242,7 +264,12 @@
    "trades": [
     "accordion",
     "newspapers",
-    "flowers"
+    "flowers",
+    "knife_grinder",
+    "glazier",
+    "coal_man",
+    "four_seasons",
+    "sketch_artist"
    ]
   },
   "1947": {
@@ -289,7 +316,11 @@
    "trades": [
     "accordion",
     "chestnuts",
-    "newspapers"
+    "newspapers",
+    "knife_grinder",
+    "coal_man",
+    "four_seasons",
+    "sketch_artist"
    ]
   },
   "1971": {
@@ -336,7 +367,9 @@
    "trades": [
     "guitarist",
     "newspapers",
-    "flowers"
+    "flowers",
+    "four_seasons",
+    "sketch_artist"
    ]
   }
  },
@@ -346,7 +379,14 @@
   "guitarist": "A young busker with a guitar sings for the people passing.",
   "chestnuts": "A chestnut seller roasts over a brazier; the smell fills the street.",
   "newspapers": "A newspaper seller calls out the evening headlines.",
-  "flowers": "A flower seller with a basket of violets and roses."
+  "flowers": "A flower seller with a basket of violets and roses.",
+  "knife_grinder": "A knife grinder works his treadle wheel; sparks fly off a kitchen knife.",
+  "glazier": "A glazier walks by with panes of glass on a frame on his back, calling 'Vitrier!'",
+  "rag_picker": "A rag-picker with a basket on her back and a hook sorts through what the street threw away.",
+  "water_carrier": "A water carrier sells buckets of water to the flats that have no tap yet.",
+  "coal_man": "A coal man, black to the eyebrows, carries a sack up to someone's stove.",
+  "four_seasons": "A marchande des quatre-saisons pushes her cart of fruit and vegetables, calling the prices.",
+  "sketch_artist": "A street artist offers to draw your portrait in five minutes, for a few francs."
  },
  "seasonal": {
   "chestnuts": [
@@ -356,6 +396,10 @@
   "flowers": [
    "spring",
    "summer"
+  ],
+  "coal_man": [
+   "autumn",
+   "winter"
   ]
  }
 }

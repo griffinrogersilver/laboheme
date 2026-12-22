@@ -424,6 +424,32 @@
     "1971"
    ],
    "note": "Leftover posters from May 1968. Since then rue des Écoles, rue Saint-Jacques and the boulevard Saint-Michel have been covered in asphalt."
+  },
+  {
+   "kind": "memorial_plaque",
+   "x": 30,
+   "y": 5,
+   "eras": [
+    "1947",
+    "1971"
+   ],
+   "notes": {
+    "1947": "A small marble plaque by the door: here a young fighter of the Resistance fell in the liberation of Paris, August 1944. Someone has left fresh flowers.",
+    "1971": "The plaque from August 1944 is still here. Every 25 August someone ties a tricolour ribbon on the flowers."
+   }
+  },
+  {
+   "kind": "bullet_scars",
+   "x": 19,
+   "y": 19,
+   "eras": [
+    "1947",
+    "1971"
+   ],
+   "notes": {
+    "1947": "Bullet marks in the stone, from the street fighting of August 1944. Nobody has filled them in.",
+    "1971": "Old bullet marks in the stone, from August 1944. The children who play here don't know what they are."
+   }
   }
  ],
  "garlands": [

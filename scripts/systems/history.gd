@@ -6,6 +6,8 @@ extends RefCounted
 ##   after: {"era": id, "day": n}           — on or after day n in that era (data/history/world.json)
 ## A card may offer choices [{id, label, outcome, rewards}]: the person's real choice is
 ## always among them, and outcome texts say what really happened.
+## Day 210: a card may carry "effects" (the same shape as plot rewards), applied when it's shown:
+## the hard times of a life (hunger, the slump, the colour bill, the cold) cost something.
 ## Each card is shown once per life (flag "history:<id>"); a choice sets "history:<id>:<choice>".
 ## A character's file is used only for that character; world.json is for everyone.
 
@@ -61,6 +63,8 @@ static func deliver() -> int:
 	var cards := due()
 	for c in cards:
 		Game.set_flag(seen_flag(c["id"]))
+		if c.has("effects"):
+			Plots.apply_rewards(c["effects"])
 		Game.log_event("%s: %s" % [c.get("date", ""), c.get("title", "")])
 		Events.history_card.emit(c["id"])
 	return cards.size()

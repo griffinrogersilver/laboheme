@@ -70,6 +70,22 @@
    "after": {
     "plot_done": "lautrec"
    }
+  },
+  {
+   "id": "lau_drink",
+   "date": "1887",
+   "year": 1887,
+   "title": "Hard times: one more glass",
+   "text": "Every night ends at a bar. You've started mixing your own cocktails for your friends, and drinking them all yourself. Your mother writes from the country and asks if you're eating.",
+   "after": {
+    "plot": "lautrec",
+    "step": "fernando"
+   },
+   "effects": {
+    "needs": {
+     "health": -10
+    }
+   }
   }
  ]
 }

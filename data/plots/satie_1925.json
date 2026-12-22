@@ -204,6 +204,52 @@
    ]
   },
   {
+   "id": "pupils",
+   "title": "The young composers",
+   "intro": "Henri Sauguet brings his new score to your hotel bed and asks what you think.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:satie_1925:pupils",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "bless",
+     "label": "Tell him it's good",
+     "text": "He goes away happy, and works harder for it.",
+     "rewards": {
+      "needs": {
+       "social": 8
+      }
+     }
+    },
+    {
+     "id": "warn",
+     "label": "Tell him to distrust it, and you",
+     "text": "As you always do. He writes it down. (Satie told the École d'Arcueil to beware of followers, him included.)",
+     "rewards": {
+      "rep": 2
+     }
+    },
+    {
+     "id": "joke",
+     "label": "Answer with a joke and a bow",
+     "text": "He laughs, and understands it later.",
+     "rewards": {
+      "needs": {
+       "inspiration": 8
+      }
+     },
+     "requires": {
+      "charm": 3
+     }
+    }
+   ]
+  },
+  {
    "id": "hospital",
    "title": "Saint-Joseph",
    "intro": "In February Count Étienne de Beaumont arranges a private room for you at the Hôpital Saint-Joseph. Years of drinking have ruined your liver.",

@@ -228,6 +228,52 @@
    ]
   },
   {
+   "id": "lenses",
+   "title": "New lenses",
+   "intro": "Since the operation on your right eye, the world has been too blue, then too yellow. Now a German firm has ground you tinted lenses, and the colours are coming back. You look at the canvases you painted half-blind: reds like a furnace.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:monet_1925:lenses",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "repaint",
+     "label": "Repaint what you painted half-blind",
+     "text": "You go back over the panels with the colours you can see again. (Monet had a cataract operation in 1923; with Zeiss lenses in 1924–25 he saw colour again and reworked the Water Lilies.)",
+     "rewards": {
+      "needs": {
+       "inspiration": 10
+      }
+     }
+    },
+    {
+     "id": "scrape",
+     "label": "Scrape down the ones you can't bear",
+     "text": "Knife, turpentine, and some days the bonfire. You've always destroyed what failed. (Monet destroyed many canvases over his life.)",
+     "rewards": {
+      "rep": 2
+     },
+     "requires": {
+      "painting": 6
+     }
+    },
+    {
+     "id": "keep",
+     "label": "Leave them as they are",
+     "text": "Let them stay: what an old man's eyes saw is also true. (Many late Giverny canvases, all reds and oranges, survive.)",
+     "rewards": {
+      "needs": {
+       "energy": 8
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "france",
    "title": "For France",
    "intro": "Blanche, your stepdaughter, keeps the house running and the visitors away.",

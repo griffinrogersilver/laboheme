@@ -101,6 +101,7 @@ func _ready() -> void:
 	test_dali()
 	test_card_game()
 	test_history_in_eras()
+	test_hard_times()
 	test_scene_travel()
 	test_giverny()
 	test_montmartre()
@@ -166,6 +167,7 @@ func _ready() -> void:
 	test_gallery()
 	test_street_life()
 	test_vignettes()
+	test_routines()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -1693,6 +1695,21 @@ func test_scene_data() -> void:
 			if day.get_pixel(x, y) != night.get_pixel(x, y):
 				diff += 1
 	check(diff > 0, "windows light up at night")
+	# day 210: windows go out one by one: every window lit late at night is lit in the evening too.
+	var evening: Image = F.building(sc.buildings[0], pal, F.window_share(20 * 60)).get_image()
+	var late: Image = F.building(sc.buildings[0], pal, F.window_share(3 * 60)).get_image()
+	var ev_lit := 0
+	var late_lit := 0
+	var stray := 0
+	for y in evening.get_height():
+		for x in evening.get_width():
+			var e := evening.get_pixel(x, y) != day.get_pixel(x, y)
+			var l := late.get_pixel(x, y) != day.get_pixel(x, y)
+			ev_lit += int(e)
+			late_lit += int(l)
+			stray += int(l and not e)
+	check(ev_lit > late_lit and stray == 0, "lights go out through the night, none come on (%d > %d, %d stray)" % [ev_lit, late_lit, stray])
+	check(F.window_share(12 * 60) == 0.0 and F.window_share(20 * 60) > F.window_share(23 * 60 + 30), "no lights at noon, fewer at midnight than at eight")
 	# day 91: the quay's props
 	var P = load("res://scripts/art/props.gd")
 	var kinds := {}
@@ -1962,6 +1979,22 @@ func test_card_game() -> void:
 
 
 ## v3.1: history arrives during a life too, not only after it.
+func test_hard_times() -> void:
+	var H = load("res://scripts/systems/history.gd")
+	Game.new_game("van_gogh", {})
+	Game.ui_lock = 0
+	var steps: Array = Data.plots["van_gogh"]["steps"]
+	var idx := 0
+	for i in steps.size():
+		if steps[i]["id"] == "tambourin":
+			idx = i
+	Game.plot_state["van_gogh"] = {"step": idx + 1, "done": false}
+	Game.needs["health"] = 80.0
+	H.deliver()
+	check(Game.has_flag("history:vg_teeth") and float(Game.needs["health"]) < 80.0, "hard times cost something: Vincent's teeth")
+	Game.ui_lock = 0
+
+
 func test_history_in_eras() -> void:
 	var H = load("res://scripts/systems/history.gd")
 	Game.new_game("van_gogh", {})
@@ -3582,6 +3615,36 @@ func test_street_life() -> void:
 
 ## Day 209: scenes at the haunts. Each life has some, each at a real place in its own era,
 ## each shown once, never in another era.
+func test_routines() -> void:
+	var R = load("res://scripts/systems/routines.gd")
+	var lives := {}
+	for h in R.cfg().get("habits", []):
+		lives[h["life"]] = true
+	for id in Data.character_order:
+		if id != "custom":
+			check(lives.has(id), "%s has a daily habit" % id)
+	check(R.in_hours(23, 22, 3) and R.in_hours(1, 22, 3) and not R.in_hours(12, 22, 3), "habits wrap past midnight")
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	Game.minute = 6 * 60
+	check(not R.habit_here("easel").is_empty(), "Monet's first light, at the easel at six")
+	Game.minute = 15 * 60
+	check(R.habit_here("easel").is_empty(), "but not at three in the afternoon")
+	Game.minute = 6 * 60
+	var rep := Game.reputation
+	check(R.on_location("easel") and not R.on_location("easel"), "a habit counts once a day")
+	for i in 6:
+		Game.day += 1
+		Game.ui_lock = 0
+		R.on_location("easel")
+	check(Game.count("routine:monet_first_light") == 7 and Game.reputation > rep, "seven days and it's yours")
+	Game.ui_lock = 0
+	Game.era_id = "1925"
+	Game.minute = 5 * 60
+	check(R.habit_here("easel").is_empty() and not R.habit_here("lily_pond").is_empty(), "in 1925 the habit moves to the lily pond")
+	Game.ui_lock = 0
+
+
 func test_vignettes() -> void:
 	var V = load("res://scripts/systems/vignettes.gd")
 	for id in Data.character_order:

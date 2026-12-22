@@ -60,6 +60,22 @@
    "after": {
     "plot_done": "valadon"
    }
+  },
+  {
+   "id": "val_fall",
+   "date": "1880",
+   "year": 1880,
+   "title": "Hard times: the fall",
+   "text": "You still think of the circus: at fifteen you fell from the trapeze and hurt your back, and that was the end of being an acrobat. Posing for painters was what was left.",
+   "after": {
+    "plot": "valadon",
+    "step": "lines"
+   },
+   "effects": {
+    "needs": {
+     "energy": -10
+    }
+   }
   }
  ]
 }

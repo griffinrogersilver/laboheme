@@ -751,8 +751,78 @@ period: horse cabs and omnibuses to the 1880s, motor taxis from the 1920s, the C
 Avant (from 1934) in 1947 and the 2CV (from 1948) in 1971. What the named people carry (easels,
 sketchbooks, pipes) is the game's shorthand for their work and habits.
 
+**More street trades (day 210).** Knife grinders, glaziers with panes on their backs, coal men in
+autumn and winter and the marchandes des quatre-saisons were Paris street trades through most of
+these eras; the rag-pickers are shown until the 1880s (Poubelle's dustbins came in 1884), the
+water carriers in the 1870s, before most flats had a tap, and the portrait sketchers from the 1920s.
+
 **Seasons, terraces and the lamplighter (day 209).** Leaves, snow and blossom are decoration on
 the game's own calendar, not records of real weather. Paris lit its streets with gas from the
 1820s; the allumeurs went round at dusk with a long pole, and the last gas street lamps were
 switched off in the 1960s. The game shows the lamplighter through 1929 and leaves him out of 1947
 and 1971. Café terraces fill most in summer and empty in rain; the drinkers are invented.
+
+## New decisions in the later chapters (day 210)
+
+- **Monet 1925, New lenses:** the 1923 cataract operation and the tinted Zeiss lenses of 1924–25
+  are real, as is his reworking of the panels and his habit of destroying canvases. The choice is
+  the game's.
+- **Rimbaud 1874, Visitors from Charleville:** his mother and sister Vitalie did come to London
+  in July 1874, and Vitalie's diary survives. What he did with them is the game's.
+- **Verlaine 1887, The ward:** Broussais and the hospital winters are real; F.-A. Cazals drew him
+  constantly from 1886; *Amour* appeared in 1888.
+- **Satie 1925, The young composers:** Henri Sauguet and the École d'Arcueil are real, and Satie
+  did warn his followers against following him. The bedside conversation is invented.
+- **Stein 1929, The Saturdays:** the evenings at 27 rue de Fleurus went on into the 1930s; who was
+  let in is the game's choice.
+- **Kiki 1947, Across the river:** the Saint-Germain cellars of 1947 are real; Kiki singing in
+  them is invented.
+- **Dalí 1971, An American museum:** the Morses opened their Dalí museum in Beachwood, Ohio, in
+  March 1971. Whether he went, and the telegram, are the game's.
+
+## Friendships (day 210)
+
+New friendships run alongside the lives, each with moments that come as the friendship grows and
+a strain if it's neglected: Stein and Picasso (the 1905–06 portrait sittings), Hemingway and
+Fitzgerald (the Dingo bar, 1925; Fitzgerald's advice to cut the opening of *The Sun Also Rises*
+came in June 1926), Van Gogh and Émile Bernard (Asnières and cloisonnism, 1887; the quarrel with
+Bernard's father), Satie and Rodolphe Salis, Kiki and Foujita (the white nude of 1922), Dalí and
+Buñuel (the *Un Chien Andalou* script written at Figueres in 1929; Buñuel's dislike of Gala),
+Sartre and Camus (allies in 1947, broken in 1952), Beauvoir and Giacometti (his studio on the rue
+Hippolyte-Maindron). The events are real; the words are the game's.
+
+## Daily habits (day 210)
+
+Each life has a real working habit (data/routines.json): Monet at the water at first light and,
+at Giverny, up at four; Renoir painting every day; Cézanne's slow mornings on the motif; Van
+Gogh out with the easel; Lautrec's nights at the cabarets; Satie at the cabaret piano and, in
+1925, his nightly walk home to Arcueil; Stein writing at night in schoolchildren's notebooks for
+Toklas to type; Hemingway stopping while it was going well, then the Cézannes at the Luxembourg;
+Colette's blue paper; Picasso painting at night; Dalí's smallest brushes; Beauvoir at the Flore
+from nine; Sartre's two shifts a day. Verlaine's "green hour" is the absinthe hour of the period.
+Morrison's notebook and Kerlan's folk club are the game's.
+
+## Hard times (day 210)
+
+Sixteen lives now have a hard-times card that costs something when it arrives (money, health,
+food, energy): Rimbaud hungry and lousy in 1872; Verlaine without his Hôtel de Ville post after
+the Commune; the slump after the crash of 1873, when Durand-Ruel stopped buying; the death of
+Renoir's father in December 1874; Cézanne's colour bill at Tanguy's, paid in canvases; Van Gogh's
+diet of bread, coffee and tobacco and his lost teeth; Lautrec's drinking; Valadon's fall from the
+trapeze at fifteen; Satie's poverty in Montmartre; the unsold *Making of Americans* and the quarrel
+with McAlmon; Hemingway's rejection slips; Fitzgerald living on Scribner's advances; Colette's
+lecture and theatre tours; Baker's memory of the East St. Louis riots of 1917; the rationing and
+the cold of 1947 for Beauvoir and Sartre. All are documented; the wording is the game's.
+
+## Era landmarks (day 210)
+
+- **The Tuileries in ruins (1872, 1874):** the palace was set on fire in the last days of the
+  Commune in May 1871, and its blackened shell stood until it was cleared in 1883.
+- **August 1944 (1947, 1971):** small plaques by doorways for the fighters who fell in the
+  liberation of Paris, and bullet marks in the stone, were (and some still are) part of the city's
+  streets. The game's plaques name no one; the places it puts them are its own.
+
+Morrison's notebook and Kerlan's folk club are the game's. Later chapters have their own: Picasso
+at the Ramiés' Madoura pottery in Vallauris (from 1947), Colette's "raft" and blue lamp at the
+Palais-Royal, Baker restoring Les Milandes (bought 1947), Sartre's daily Flaubert, Dalí's spring
+court at the Meurice with Babou the ocelot.

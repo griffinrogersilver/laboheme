@@ -60,6 +60,20 @@
    "after": {
     "plot_done": "satie"
    }
+  },
+  {
+   "id": "sat_poor",
+   "date": "1887",
+   "year": 1887,
+   "title": "Hard times: by the tenth",
+   "text": "You've left your father's house for Montmartre. Whatever money you have is gone by the tenth of the month, and the rest of the month is credit and cheap wine.",
+   "after": {
+    "plot": "satie",
+    "step": "costume"
+   },
+   "effects": {
+    "money": -15
+   }
   }
  ]
 }

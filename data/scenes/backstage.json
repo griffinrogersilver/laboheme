@@ -156,6 +156,36 @@
    ],
    "after_step": "kiki:jockey",
    "note": "Your name chalked on the Jockey's board, under the jazz band's and above the boxers'."
+  },
+  {
+   "kind": "dressing_table",
+   "x": 37,
+   "y": 1
+  },
+  {
+   "kind": "dressing_table",
+   "x": 42,
+   "y": 1
+  },
+  {
+   "kind": "costume_rack",
+   "x": 37,
+   "y": 9
+  },
+  {
+   "kind": "costume_rack",
+   "x": 24,
+   "y": 9
+  },
+  {
+   "kind": "piano",
+   "x": 38,
+   "y": 19
+  },
+  {
+   "kind": "stove",
+   "x": 45,
+   "y": 13
   }
  ],
  "garlands": [

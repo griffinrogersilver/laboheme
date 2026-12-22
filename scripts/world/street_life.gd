@@ -316,6 +316,10 @@ func _step_trades(delta: float) -> void:
 				p.rotation = sin(a * 5.0) * 0.08
 			"chestnuts":
 				p.modulate = Color(1, 0.9 + sin(a * 6.0) * 0.1, 0.85)
+			"knife_grinder":
+				p.modulate = Color(1, 1, 1) if int(a * 8.0) % 2 == 0 else Color(1, 0.92, 0.8)   # the wheel and the sparks
+			"four_seasons", "water_carrier":
+				p.position.y = -2 + (1 if int(a * 2.0) % 2 == 0 else 0)
 			"newspapers":
 				(tr["node"] as Sprite2D).flip_h = int(a / 2.0) % 2 == 0   # turning to call out
 		var kind := String(tr["kind"])
@@ -461,6 +465,45 @@ func _trade_texture(kind: String) -> ImageTexture:
 			put.call(1, 3, 6, 8, Color(0.92, 0.9, 0.84))
 			for y in [4, 6, 8]:
 				put.call(2, y, 4, 1, Color(0.35, 0.35, 0.35))
+		"knife_grinder":
+			put.call(1, 9, 9, 1, Color(0.35, 0.25, 0.15))   # the barrow
+			put.call(3, 4, 5, 5, Color(0.55, 0.55, 0.58))   # the wheel
+			put.call(4, 5, 3, 3, Color(0.4, 0.4, 0.43))
+			put.call(8, 3, 2, 1, Color(1.0, 0.85, 0.4))   # sparks
+			put.call(9, 2, 1, 1, Color(1.0, 0.7, 0.3))
+			put.call(2, 10, 2, 2, Color(0.25, 0.2, 0.12))
+		"glazier":
+			put.call(0, 0, 8, 10, Color(0.35, 0.25, 0.15))   # the frame
+			put.call(1, 1, 6, 8, Color(0.75, 0.88, 0.95, 0.8))   # the panes
+			put.call(1, 4, 6, 1, Color(0.6, 0.75, 0.85))
+		"rag_picker":
+			put.call(1, 2, 6, 8, Color(0.5, 0.4, 0.28))   # the basket
+			put.call(2, 3, 4, 1, Color(0.62, 0.5, 0.35))
+			put.call(2, 6, 4, 1, Color(0.62, 0.5, 0.35))
+			put.call(9, 3, 1, 8, Color(0.3, 0.22, 0.12))   # the hook
+			put.call(8, 3, 1, 1, Color(0.5, 0.5, 0.5))
+		"water_carrier":
+			put.call(0, 5, 4, 5, Color(0.45, 0.3, 0.15))   # two buckets on a yoke
+			put.call(8, 5, 4, 5, Color(0.45, 0.3, 0.15))
+			put.call(1, 5, 2, 1, Color(0.5, 0.65, 0.8))
+			put.call(9, 5, 2, 1, Color(0.5, 0.65, 0.8))
+			put.call(0, 3, 12, 1, Color(0.35, 0.25, 0.15))
+		"coal_man":
+			put.call(1, 2, 7, 8, Color(0.18, 0.17, 0.17))   # the sack
+			put.call(2, 1, 5, 2, Color(0.12, 0.12, 0.12))
+			put.call(3, 4, 1, 1, Color(0.35, 0.35, 0.35))
+		"four_seasons":
+			put.call(0, 6, 12, 3, Color(0.45, 0.32, 0.18))   # the cart
+			put.call(1, 4, 3, 2, Color(0.9, 0.5, 0.15))   # oranges, cabbages, cherries
+			put.call(4, 4, 3, 2, Color(0.35, 0.65, 0.3))
+			put.call(8, 4, 3, 2, Color(0.8, 0.15, 0.2))
+			put.call(1, 9, 2, 2, Color(0.25, 0.2, 0.12))
+			put.call(9, 9, 2, 2, Color(0.25, 0.2, 0.12))
+		"sketch_artist":
+			put.call(2, 1, 7, 6, Color(0.95, 0.93, 0.88))   # the board on its easel
+			put.call(4, 2, 3, 3, Color(0.4, 0.4, 0.4))
+			put.call(3, 7, 1, 5, Color(0.4, 0.28, 0.15))
+			put.call(7, 7, 1, 5, Color(0.4, 0.28, 0.15))
 		"flowers":
 			put.call(2, 7, 8, 4, Color(0.6, 0.45, 0.25))
 			for i in 7:

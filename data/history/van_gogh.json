@@ -52,6 +52,23 @@
    "after": {
     "plot_done": "van_gogh"
    }
+  },
+  {
+   "id": "vg_teeth",
+   "date": "Winter 1886–87",
+   "year": 1887,
+   "title": "Hard times: coffee and tobacco",
+   "text": "You live on bread, coffee and pipe tobacco, and spend Theo's money on paint. Your stomach is bad and you've lost about ten teeth. The dentist and the doctor both tell you to eat.",
+   "after": {
+    "plot": "van_gogh",
+    "step": "tambourin"
+   },
+   "effects": {
+    "needs": {
+     "health": -10,
+     "hunger": -10
+    }
+   }
   }
  ]
 }

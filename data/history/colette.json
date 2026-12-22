@@ -60,6 +60,22 @@
    "after": {
     "plot_done": "colette"
    }
+  },
+  {
+   "id": "col_tours",
+   "date": "1920s",
+   "year": 1925,
+   "title": "Hard times: on tour",
+   "text": "Books don't pay for everything. You go on tour, lecturing and acting your own heroines in provincial theatres, in trains and cold hotel rooms.",
+   "after": {
+    "plot": "colette",
+    "step": "music_hall"
+   },
+   "effects": {
+    "needs": {
+     "energy": -10
+    }
+   }
   }
  ]
 }

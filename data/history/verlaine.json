@@ -64,6 +64,20 @@
    "after": {
     "plot_done": "verlaine"
    }
+  },
+  {
+   "id": "ver_job",
+   "date": "1871–1872",
+   "year": 1872,
+   "title": "Hard times: no post",
+   "text": "You stayed at your desk at the Hôtel de Ville through the Commune, and after it you lost your post. You live on your mother's money and your wife's family's patience, and both are running out.",
+   "after": {
+    "plot": "verlaine",
+    "step": "letters"
+   },
+   "effects": {
+    "money": -20
+   }
   }
  ]
 }

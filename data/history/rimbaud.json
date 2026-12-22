@@ -97,6 +97,23 @@
    "after": {
     "plot_done": "rimbaud"
    }
+  },
+  {
+   "id": "rim_hunger",
+   "date": "Spring 1872",
+   "year": 1872,
+   "title": "Hard times: hungry",
+   "text": "Verlaine's friends have tired of putting you up. You sleep where you can, eat when someone pays, and the lice come with you. Some days the only food is what Verlaine brings.",
+   "after": {
+    "plot": "rimbaud",
+    "step": "campagne"
+   },
+   "effects": {
+    "needs": {
+     "hunger": -15,
+     "health": -5
+    }
+   }
   }
  ]
 }

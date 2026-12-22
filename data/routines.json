@@ -1,0 +1,437 @@
+{
+ "note": "Day 210: each life's real daily habit. Open one of the places during the hours and the habit counts for the day: a small lift to a need, a card the first time, and after seven days a second card when it has become yours. 'eras' limits a habit to those chapters (default: the life's own era). Hours wrap past midnight when 'from' is later than 'to'.",
+ "habits": [
+  {
+   "id": "rimbaud_night",
+   "life": "rimbaud",
+   "places": [
+    "home"
+   ],
+   "from": 23,
+   "to": 5,
+   "need": "inspiration",
+   "title": "Working through the night",
+   "text": "You write at night in your attic and stop when the sky goes grey over the roofs. Then you sleep till noon.",
+   "settled": "The night is your workroom now. The birds at dawn are your signal to stop."
+  },
+  {
+   "id": "verlaine_green_hour",
+   "life": "verlaine",
+   "places": [
+    "cafe",
+    "terrace"
+   ],
+   "from": 17,
+   "to": 19,
+   "need": "social",
+   "title": "The green hour",
+   "text": "Five o'clock: the hour of absinthe, when every café terrace in Paris clouds its glasses with water dripped over sugar.",
+   "settled": "The green hour has become two hours, then three. You notice it, and order another."
+  },
+  {
+   "id": "monet_first_light",
+   "life": "monet",
+   "places": [
+    "easel",
+    "riverbank",
+    "quay",
+    "boat_studio"
+   ],
+   "from": 5,
+   "to": 9,
+   "need": "inspiration",
+   "title": "First light",
+   "text": "You're at the water before the sun, to catch the mist before it burns off. Five minutes, and the light has changed.",
+   "settled": "You keep several canvases going and change them as the light changes. Your family knows not to talk to you before ten."
+  },
+  {
+   "id": "monet_giverny",
+   "life": "monet",
+   "eras": [
+    "1925"
+   ],
+   "places": [
+    "lily_pond",
+    "japanese_bridge",
+    "monet_atelier"
+   ],
+   "from": 4,
+   "to": 9,
+   "need": "inspiration",
+   "title": "Up at four",
+   "text": "You're up at four, as you've been all your life, to look at the sky before deciding whether to paint.",
+   "settled": "Up at four, in the garden by five. The gardeners set their own day by yours."
+  },
+  {
+   "id": "renoir_every_day",
+   "life": "renoir",
+   "places": [
+    "studio",
+    "riverbank",
+    "galette"
+   ],
+   "from": 9,
+   "to": 13,
+   "need": "inspiration",
+   "title": "Every day",
+   "text": "You paint every morning, rain or shine, the way a joiner goes to his bench. You say it's the only way.",
+   "settled": "A day without painting now feels like a day without eating."
+  },
+  {
+   "id": "cezanne_mornings",
+   "life": "cezanne",
+   "places": [
+    "studio",
+    "easel",
+    "quay"
+   ],
+   "from": 6,
+   "to": 11,
+   "need": "inspiration",
+   "title": "The motif",
+   "text": "You work in the mornings, slowly, a stroke and a long look, and stop when the light goes flat.",
+   "settled": "Each morning, the same motif. You're no longer in a hurry to finish anything."
+  },
+  {
+   "id": "van_gogh_outdoors",
+   "life": "van_gogh",
+   "places": [
+    "easel",
+    "galette",
+    "park",
+    "quay"
+   ],
+   "from": 8,
+   "to": 16,
+   "need": "inspiration",
+   "title": "Out with the easel",
+   "text": "You go out every day with the easel on your back, to the Butte, the river, the outskirts. A canvas a day, sometimes two.",
+   "settled": "Theo's flat is filling up with canvases you painted in the open, in brighter and brighter colours."
+  },
+  {
+   "id": "lautrec_nights",
+   "life": "lautrec",
+   "places": [
+    "cabaret"
+   ],
+   "from": 22,
+   "to": 3,
+   "need": "social",
+   "title": "The night shift",
+   "text": "Every night at the cabarets of Montmartre, a sketchbook on the table, a glass beside it. You draw until they close.",
+   "settled": "The doormen nod you in; the dancers ask to see what you drew of them last night."
+  },
+  {
+   "id": "valadon_mornings",
+   "life": "valadon",
+   "places": [
+    "studio",
+    "home",
+    "tourlaque"
+   ],
+   "from": 7,
+   "to": 12,
+   "need": "inspiration",
+   "title": "Drawing for yourself",
+   "text": "Mornings you draw for yourself: Maurice asleep, your mother at the stove, your own body in the mirror.",
+   "settled": "The model has become a draughtswoman. You don't show anyone yet."
+  },
+  {
+   "id": "satie_piano",
+   "life": "satie",
+   "places": [
+    "cabaret"
+   ],
+   "from": 21,
+   "to": 1,
+   "need": "social",
+   "title": "At the piano",
+   "text": "Evenings at the cabaret piano, between the songs and the shadow plays, in a frock coat too warm for the room.",
+   "settled": "The regulars know your little tunes now, and hum them."
+  },
+  {
+   "id": "satie_walk",
+   "life": "satie",
+   "eras": [
+    "1925"
+   ],
+   "places": [
+    "home"
+   ],
+   "from": 0,
+   "to": 4,
+   "need": "energy",
+   "title": "The walk home",
+   "text": "Every night, however late, you walk the ten kilometres home to Arcueil, under the lamps, stopping at the cafés on the way.",
+   "settled": "The walk is where the music comes. You stop under a street lamp to write it down."
+  },
+  {
+   "id": "stein_night",
+   "life": "stein",
+   "places": [
+    "home",
+    "salon"
+   ],
+   "from": 23,
+   "to": 4,
+   "need": "inspiration",
+   "title": "Writing at night",
+   "text": "When the guests have gone and Alice has gone to bed, you write, a few pages in a schoolchild's notebook. Alice types them in the morning.",
+   "settled": "Half an hour a night, you say, is enough, if you do it every night."
+  },
+  {
+   "id": "hemingway_mornings",
+   "life": "hemingway",
+   "places": [
+    "home",
+    "cafe",
+    "closerie"
+   ],
+   "from": 7,
+   "to": 12,
+   "need": "inspiration",
+   "title": "Stop while it's going well",
+   "text": "You write in the mornings and stop when you know what happens next, so that you can start again tomorrow.",
+   "settled": "Then the afternoon: the Luxembourg museum and its Cézannes, hungry, which you say makes you see them better."
+  },
+  {
+   "id": "fitzgerald_late",
+   "life": "fitzgerald",
+   "places": [
+    "cafe",
+    "cabaret"
+   ],
+   "from": 22,
+   "to": 3,
+   "need": "social",
+   "title": "Late",
+   "text": "The parties start late and end later. You promise yourself to write tomorrow morning.",
+   "settled": "Tomorrow morning keeps moving to the afternoon."
+  },
+  {
+   "id": "colette_blue_paper",
+   "life": "colette",
+   "places": [
+    "home"
+   ],
+   "from": 9,
+   "to": 12,
+   "need": "inspiration",
+   "title": "Blue paper",
+   "text": "Mornings at the table, on your blue writing paper, with a cat on the corner of the manuscript.",
+   "settled": "Nobody is let in before noon. The cats are the exception."
+  },
+  {
+   "id": "baker_shows",
+   "life": "baker",
+   "places": [
+    "cabaret"
+   ],
+   "from": 21,
+   "to": 1,
+   "need": "social",
+   "title": "Two shows a night",
+   "text": "Make-up at eight, two shows, then out dancing until dawn. You never seem to tire.",
+   "settled": "Paris can't keep up with you. You've stopped trying to slow down for Paris."
+  },
+  {
+   "id": "picasso_night",
+   "life": "picasso",
+   "places": [
+    "studio",
+    "home"
+   ],
+   "from": 22,
+   "to": 4,
+   "need": "inspiration",
+   "title": "Working at night",
+   "text": "You paint at night, under electric light, while the household sleeps, and get up at noon.",
+   "settled": "Olga hates the hours. You can't work any other way."
+  },
+  {
+   "id": "kiki_jockey",
+   "life": "kiki",
+   "places": [
+    "jockey",
+    "cabaret",
+    "cafe"
+   ],
+   "from": 22,
+   "to": 3,
+   "need": "social",
+   "title": "Last song",
+   "text": "Every night you sing somewhere in Montparnasse, and the hat goes round after the last song.",
+   "settled": "If you don't turn up, people ask where Kiki is."
+  },
+  {
+   "id": "dali_mornings",
+   "life": "dali",
+   "places": [
+    "studio",
+    "home"
+   ],
+   "from": 7,
+   "to": 12,
+   "need": "inspiration",
+   "title": "The small brushes",
+   "text": "You paint in the mornings with the smallest sable brushes, a magnifying glass, and total concentration.",
+   "settled": "A square centimetre at a time, the impossible pictures get done."
+  },
+  {
+   "id": "beauvoir_flore",
+   "life": "beauvoir",
+   "places": [
+    "cafe"
+   ],
+   "from": 9,
+   "to": 13,
+   "need": "inspiration",
+   "title": "At the Flore at nine",
+   "text": "Your table at the Flore, the stove going, a pot of tea and a pad: four hours of work before lunch.",
+   "settled": "The waiter puts your tea down without asking. The pages pile up."
+  },
+  {
+   "id": "sartre_two_shifts",
+   "life": "sartre",
+   "places": [
+    "cafe",
+    "home"
+   ],
+   "from": 17,
+   "to": 21,
+   "need": "inspiration",
+   "title": "The second shift",
+   "text": "Mornings and again in the evening: two shifts of writing a day, with lunch and an argument in between.",
+   "settled": "Six hours a day, every day. You don't know any other way to live."
+  },
+  {
+   "id": "morrison_notebook",
+   "life": "morrison",
+   "places": [
+    "cafe",
+    "quay",
+    "home"
+   ],
+   "from": 10,
+   "to": 14,
+   "need": "inspiration",
+   "title": "The notebook",
+   "text": "Late mornings with a notebook, wherever there's a table: a page, a coffee, the street going by.",
+   "settled": "The notebook is filling. Nobody in the café asks what you're writing."
+  },
+  {
+   "id": "kerlan_folk_club",
+   "life": "kerlan",
+   "places": [
+    "cabaret",
+    "cafe"
+   ],
+   "from": 21,
+   "to": 1,
+   "need": "social",
+   "title": "The folk club",
+   "text": "Evenings in the cellar clubs: your turn comes after the American with the banjo. Three songs, then the next singer.",
+   "settled": "They save you the slot before midnight now, when the room is fullest."
+  },
+  {
+   "id": "picasso_madoura",
+   "life": "picasso",
+   "eras": [
+    "1947"
+   ],
+   "places": [
+    "madoura"
+   ],
+   "from": 9,
+   "to": 13,
+   "need": "inspiration",
+   "title": "At the Madoura",
+   "text": "Mornings at the Ramiés' pottery in Vallauris: wet clay, the potters' wheel, plates and jugs that turn into owls and women and bulls.",
+   "settled": "The potters have stopped laughing at what you do to their pots. They wait to see what comes out of the kiln."
+  },
+  {
+   "id": "colette_raft",
+   "life": "colette",
+   "eras": [
+    "1947"
+   ],
+   "places": [
+    "home"
+   ],
+   "from": 8,
+   "to": 12,
+   "need": "inspiration",
+   "title": "The raft",
+   "text": "Mornings on the divan bed by the window over the Palais-Royal gardens, the writing board across your knees and the blue lamp beside you.",
+   "settled": "The raft is your desk, your study and your window on the world. The children in the gardens below wave up at you."
+  },
+  {
+   "id": "hemingway_1929_mornings",
+   "life": "hemingway",
+   "eras": [
+    "1929"
+   ],
+   "places": [
+    "home",
+    "cafe",
+    "closerie"
+   ],
+   "from": 7,
+   "to": 12,
+   "need": "inspiration",
+   "title": "Mornings, still",
+   "text": "Even now, with a novel coming out, you write in the mornings and stop while it's going well.",
+   "settled": "The rule still holds. It's the one thing that hasn't changed since the sawmill."
+  },
+  {
+   "id": "baker_milandes",
+   "life": "baker",
+   "eras": [
+    "1947"
+   ],
+   "places": [
+    "milandes_chateau",
+    "milandes_farm"
+   ],
+   "from": 7,
+   "to": 11,
+   "need": "energy",
+   "title": "Les Milandes",
+   "text": "Mornings at the château you're renovating in the Dordogne: builders, plans, the farm, and big dreams.",
+   "settled": "The village knows you now: the star in a headscarf, arguing with the plumber."
+  },
+  {
+   "id": "sartre_1971_mornings",
+   "life": "sartre",
+   "eras": [
+    "1971"
+   ],
+   "places": [
+    "home",
+    "cafe"
+   ],
+   "from": 9,
+   "to": 13,
+   "need": "inspiration",
+   "title": "Every morning, Flaubert",
+   "text": "Every morning, three hours on Flaubert, whatever happened the day before.",
+   "settled": "The pages pile up, slower now. You don't stop."
+  },
+  {
+   "id": "dali_1971_meurice",
+   "life": "dali",
+   "eras": [
+    "1971"
+   ],
+   "places": [
+    "meurice_suite"
+   ],
+   "from": 11,
+   "to": 15,
+   "need": "social",
+   "title": "Court at the Meurice",
+   "text": "Late mornings in the suite at the Meurice: visitors, journalists, a model or two, and Babou the ocelot on the carpet.",
+   "settled": "Each spring the Meurice keeps your suite. The staff know to hide the small dogs."
+  }
+ ]
+}

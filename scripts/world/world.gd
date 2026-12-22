@@ -13,7 +13,7 @@ const Schedules = preload("res://scripts/systems/schedules.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
 
 var palette: Dictionary = {}
-var _lit := false   # windows glow from dusk to dawn
+var _lit := 0.0   # day 210: the share of windows lit, from Facades.window_share()
 const Facades := preload("res://scripts/art/facades.gd")
 const Props := preload("res://scripts/art/props.gd")
 const Daylight := preload("res://scripts/world/daylight.gd")
@@ -68,7 +68,7 @@ func _set_scene(scene_id: String) -> void:
 	spots = scene.spots()
 	night_lights.setup(scene)
 	fairy_lights.setup(scene, global_position)
-	_lit = not _lit   # force the façades to repaint for the new scene
+	_lit = -1.0   # force the façades to repaint for the new scene
 	queue_redraw()
 
 
@@ -349,8 +349,8 @@ func _update_light() -> void:
 	var c := Daylight.sky(m)
 	night_lights.set_amount(Daylight.lamps(m))
 	fairy_lights.set_amount(Daylight.lamps(m))
-	var lit := m >= 19 * 60 or m < 6 * 60
-	if lit != _lit:
+	var lit := Facades.window_share(m)
+	if not is_equal_approx(lit, _lit):
 		_lit = lit
 		queue_redraw()
 	var tint := Color(palette.get("tint", "#ffffff"))
