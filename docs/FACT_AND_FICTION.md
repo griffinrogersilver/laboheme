@@ -804,7 +804,7 @@ Morrison's notebook and Kerlan's folk club are the game's.
 
 ## Hard times (day 210)
 
-Eighteen hard-times cards in seventeen lives that costs something when it arrives (money, health,
+Seventeen lives now have hard-times cards (eighteen in all), each costing something when it arrives (money, health,
 food, energy): Rimbaud hungry and lousy in 1872; Verlaine without his Hôtel de Ville post after
 the Commune; the slump after the crash of 1873, when Durand-Ruel stopped buying; the death of
 Renoir's father in December 1874; Cézanne's colour bill at Tanguy's, paid in canvases; Van Gogh's
