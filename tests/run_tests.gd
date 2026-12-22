@@ -164,6 +164,7 @@ func _ready() -> void:
 	test_life_places_6()
 	test_life_places_7()
 	test_gallery()
+	test_street_life()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
@@ -3462,3 +3463,46 @@ func test_gallery() -> void:
 		idle.free()
 	DirAccess.remove_absolute(G.record_path)
 	G.record_path = "user://gallery_test.json"
+
+
+## Day 209: street life. Passers-by, traffic and pigeons in every era, the right vehicles for
+## the time, fewer people at night, and pigeons that scatter.
+func test_street_life() -> void:
+	for era in ["1872", "1887", "1925", "1971"]:
+		Game.new_game("custom", {"name": "Flâneur", "career": "poet", "era": era})
+		Game.ui_lock = 0
+		Game.minute = 12 * 60
+		Game.weather = "clear"
+		var world = WorldScript.new()
+		add_child(world)
+		var sl = world.street_life
+		check(sl.walkers.size() > 0 and sl.birds.size() > 0, "%s: people and pigeons on the street at noon" % era)
+		for w in sl.walkers:
+			check(not world.is_solid_at(w["node"].position), "%s: a passer-by stands on open ground" % era)
+			break
+		var kinds: Array = sl.cfg.get("vehicles", []).map(func(v): return v[0])
+		if era == "1872":
+			check(not kinds.has("motorcar"), "no motor cars in 1872")
+		if era == "1971":
+			check(not kinds.has("fiacre") and not kinds.has("horse_omnibus"), "no horse cabs in 1971")
+		var day := sl.target_passers() as int
+		Game.minute = 2 * 60
+		check(sl.target_passers() < day, "%s: fewer people out at 2 a.m." % era)
+		Game.minute = 12 * 60
+		Game.weather = "rain"
+		check(sl.target_passers() < day, "%s: fewer people out in the rain" % era)
+		Game.weather = "clear"
+		# A pigeon scatters when you walk up to it.
+		var b: Dictionary = sl.birds[0]
+		var fake := Node2D.new()
+		fake.position = b["node"].position
+		world.player = fake
+		sl._step_birds(0.1)
+		check(float(b["fly"]) > 0.0, "%s: pigeons take off when you come close" % era)
+		for i in 100:
+			sl._process(0.1)
+		check(sl.walkers.size() <= sl.target_passers() + sl.cfg.get("passers", 0), "%s: the street doesn't overfill" % era)
+		world.player = null
+		fake.free()
+		world.queue_free()
+	Game.ui_lock = 0
