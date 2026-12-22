@@ -718,3 +718,19 @@ Post-game art levels, opened when a life's story ends. They are games, not repro
   Sainte-Victoire (the colour grid is the game's), Verlaine's Chanson d'automne (all three
   stanzas in his French), Stein's "Rose is a rose is a rose is a rose" (Sacred Emily, 1913), and
   Valadon's The Blue Room (the patterns are invented, not copied from the canvas).
+
+## Scenes at the haunts (day 209)
+
+Each life has three short scenes at its usual places (data/vignettes.json). The places,
+people and circumstances are real (Van Gogh's Japanese prints at the Tambourin in 1887, Satie as
+the Chat Noir's second pianist, Picasso living beside his dealer on the rue La Boétie, Renoir
+bringing the Monets bread in 1869, Cézanne going to Pissarro at Pontoise in 1872); the moments
+themselves, the words and small gestures, are the game's invention. Annie Kerlan's are wholly
+invented, as she is.
+
+## Street life (day 209)
+
+The passers-by, dogs, cats and pigeons are anonymous and invented. The traffic follows the
+period: horse cabs and omnibuses to the 1880s, motor taxis from the 1920s, the Citroën Traction
+Avant (from 1934) in 1947 and the 2CV (from 1948) in 1971. What the named people carry (easels,
+sketchbooks, pipes) is the game's shorthand for their work and habits.
