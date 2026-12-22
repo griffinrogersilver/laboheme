@@ -173,6 +173,66 @@
    ],
    "after_step": "hemingway:suitcase",
    "note": "A new ream of paper and a box of sharpened pencils. Everything starts again."
+  },
+  {
+   "kind": "press",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "kind": "press",
+   "x": 10,
+   "y": 14
+  },
+  {
+   "kind": "paper_stack",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "kind": "paper_stack",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "kind": "type_case",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "kind": "type_case",
+   "x": 27,
+   "y": 2
+  },
+  {
+   "kind": "type_case",
+   "x": 18,
+   "y": 9
+  },
+  {
+   "kind": "type_case",
+   "x": 27,
+   "y": 9
+  },
+  {
+   "kind": "desk",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "kind": "paper_stack",
+   "x": 28,
+   "y": 20
+  },
+  {
+   "kind": "desk",
+   "x": 35,
+   "y": 4
+  },
+  {
+   "kind": "paper_stack",
+   "x": 44,
+   "y": 4
   }
  ],
  "garlands": [],
