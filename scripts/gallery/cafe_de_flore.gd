@@ -67,6 +67,20 @@ func _draw_level() -> void:
 	draw_rect(Rect2(0, 108, W, H - 108), Color("#7a5c40"))
 	for x in range(0, 640, 32):
 		draw_line(Vector2(x, 108), Vector2(x, H), Color("#6c5038"), 1.0)
+	# Mirrors and moleskin banquettes along the back, round marble tables about the room.
+	for x in range(20, 620, 120):
+		draw_rect(Rect2(x, 112, 90, 26), Color("#b8c4c8"))
+		draw_rect(Rect2(x, 112, 90, 26), Color("#8a6a3a"), false, 2.0)
+	draw_rect(Rect2(0, 138, W, 10), Color("#7a2a2a"))
+	for tp in [Vector2(90, 190), Vector2(180, 300), Vector2(470, 300), Vector2(520, 220), Vector2(110, 320)]:
+		draw_circle(tp, 13, Color("#e2ddd2"))
+		draw_circle(tp + Vector2(-18, 4), 5, Color("#3a2a20"))
+		draw_circle(tp + Vector2(18, 4), 5, Color("#3a2a20"))
+		draw_rect(Rect2(tp.x - 2, tp.y - 10, 4, 6), Color("#f4f0e4"))   # a coffee cup
+	var waiter := Vector2(320 + sin(t * 0.5) * 220.0, 168)
+	draw_circle(waiter + Vector2(0, -10), 4, Color("#e2c4a4"))
+	draw_rect(Rect2(waiter.x - 5, waiter.y - 6, 10, 14), Color("#141414"))
+	draw_rect(Rect2(waiter.x - 5, waiter.y + 2, 10, 6), Color("#f4f0e4"))   # the long apron
 	draw_rect(Rect2(570, 140, 30, 50), Color("#2a2a2a"))   # the stove
 	draw_line(Vector2(585, 140), Vector2(585, 110), Color("#2a2a2a"), 4.0)
 	draw_circle(Vector2(585, 176), 6, Color("#e8762a"))
