@@ -721,7 +721,7 @@ Post-game art levels, opened when a life's story ends. They are games, not repro
 
 ## Scenes at the haunts (day 209)
 
-Each life has five to six short scenes in its own era and two more in each later chapter (data/vignettes.json; 143 in all). The places,
+Each life has five to six short scenes in its own era and three in each later chapter (data/vignettes.json; 160 in all). The places,
 people and circumstances are real (Van Gogh's Japanese prints at the Tambourin in 1887, Satie as
 the Chat Noir's second pianist, Picasso living beside his dealer on the rue La Boétie, Renoir
 bringing the Monets bread in 1869, Cézanne going to Pissarro at Pontoise in 1872, Monet's gardener washing the lily pads at dawn, Satie walking home to Arcueil every night, the 1929 Hemingway–Callaghan bout where Fitzgerald let a round run long); the moments
@@ -744,12 +744,26 @@ Café Cyrano and Dalí's Cadaqués guests (summer 1929); Algren's letters and *L
 (1947); 42 rue Bonaparte (from 1946); rue Beautreillis (1971). Which café table, which words and
 whose glance are invented.
 
+The later chapters each gained a third scene: Rimbaud's British Museum reader's ticket (1874), Verlaine's
+room under the Vincennes viaduct, Cézanne refusing Manet his unwashed hand, Monet's bridge green in 1899 and
+red in the cataract years, the washhouse at Essoyes, the "accursed trinity" at 12 rue Cortot, Satie under
+the Arcueil aqueduct, Stein's poodle Basket (1929), Hemingway's proofs at 6 rue Férou, Zelda at Egorova's,
+Colette over the Palais-Royal gardens, Baker's plans for Les Milandes, Picasso reviving the Vallauris
+potteries, Kiki's memoirs (the American edition seized in 1930), Dalí's ocelot in the Tuileries, Beauvoir
+over the Montparnasse cemetery, Sartre on the boulevard Raspail after the 1962 bomb.
+
 ## Street life (day 209)
 
 The passers-by, dogs, cats and pigeons are anonymous and invented. The traffic follows the
 period: horse cabs and omnibuses to the 1880s, motor taxis from the 1920s, the Citroën Traction
-Avant (from 1934) in 1947 and the 2CV (from 1948) in 1971. What the named people carry (easels,
+Avant (from 1934) in 1947 and the 2CV (from 1948) in 1971. From 1925 there are bicycles, some with a
+baguette in the basket, and shop delivery tricycles (triporteurs) until the late 1940s; scooters
+in 1971. What the named people carry (easels,
 sketchbooks, pipes) is the game's shorthand for their work and habits.
+
+**Faces (day 210).** A few famous people carry the detail they were known by: Sartre's round
+glasses, Satie's pince-nez and umbrella (he owned dozens), Lautrec's pince-nez and cane, Dalí's
+waxed moustache, Kiki's, Colette's and Toklas's fringes, Beauvoir's turban of the 1940s.
 
 **More street trades (day 210).** Knife grinders, glaziers with panes on their backs, coal men in
 autumn and winter and the marchandes des quatre-saisons were Paris street trades through most of
@@ -789,7 +803,11 @@ came in June 1926), Van Gogh and Émile Bernard (Asnières and cloisonnism, 1887
 Bernard's father), Satie and Rodolphe Salis, Kiki and Foujita (the white nude of 1922), Dalí and
 Buñuel (the *Un Chien Andalou* script written at Figueres in 1929; Buñuel's dislike of Gala),
 Sartre and Camus (allies in 1947, broken in 1952), Beauvoir and Giacometti (his studio on the rue
-Hippolyte-Maindron). The events are real; the words are the game's.
+Hippolyte-Maindron), Monet and Renoir (the bread of 1869 and La Grenouillère), Cézanne and Zola
+(schoolboys in Aix; the break of 1886 after *L'Œuvre*), Hemingway and Sylvia Beach (the lending
+library at Shakespeare and Company), Dalí and Miró (his guide to Paris in 1929), Lautrec and
+Valadon (neighbours on the rue Tourlaque; Lautrec urged her to show Degas). The events are real;
+the words are the game's.
 
 ## Daily habits (day 210)
 
@@ -804,7 +822,7 @@ Morrison's notebook and Kerlan's folk club are the game's.
 
 ## Hard times (day 210)
 
-Sixteen lives now have a hard-times card that costs something when it arrives (money, health,
+Seventeen lives now have hard-times cards (eighteen in all), each costing something when it arrives (money, health,
 food, energy): Rimbaud hungry and lousy in 1872; Verlaine without his Hôtel de Ville post after
 the Commune; the slump after the crash of 1873, when Durand-Ruel stopped buying; the death of
 Renoir's father in December 1874; Cézanne's colour bill at Tanguy's, paid in canvases; Van Gogh's
@@ -812,7 +830,8 @@ diet of bread, coffee and tobacco and his lost teeth; Lautrec's drinking; Valado
 trapeze at fifteen; Satie's poverty in Montmartre; the unsold *Making of Americans* and the quarrel
 with McAlmon; Hemingway's rejection slips; Fitzgerald living on Scribner's advances; Colette's
 lecture and theatre tours; Baker's memory of the East St. Louis riots of 1917; the rationing and
-the cold of 1947 for Beauvoir and Sartre. All are documented; the wording is the game's.
+the cold of 1947 for Beauvoir and Sartre; Kiki at work from the age of twelve; Baker's long illness
+in Casablanca in 1941–42, when she was reported dead. All are documented; the wording is the game's.
 
 ## Era landmarks (day 210)
 

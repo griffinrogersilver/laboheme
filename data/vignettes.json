@@ -52,6 +52,14 @@
     "title": "Leaving",
     "text": "7 July 1872. Verlaine is out fetching a doctor for his wife when he meets you in the street. Neither of you goes home: you take the train north instead.",
     "need": "social"
+   },
+   {
+    "id": "rimbaud_1874_museum",
+    "era": "1874",
+    "location": "british_museum",
+    "title": "The Reading Room",
+    "text": "Under the great dome of the British Museum you sign for a reader's ticket and read all day, for nothing, warm for once.",
+    "need": "inspiration"
    }
   ],
   "verlaine": [
@@ -105,6 +113,14 @@
     "title": "The Vilains Bonshommes",
     "text": "At the poets' monthly dinner Rimbaud heckles a reading, word by word. He's thrown out, and you have to choose whose side you're on.",
     "need": "social"
+   },
+   {
+    "id": "verlaine_1887_home",
+    "era": "1887",
+    "location": "home",
+    "title": "Cour Saint-François",
+    "text": "You remember last year's room in the cour Saint-François off the rue Moreau, under the railway viaduct, with the trains to Vincennes going over your head all night. The hospital is quieter.",
+    "need": "inspiration"
    }
   ],
   "cezanne": [
@@ -158,6 +174,14 @@
     "title": "To Pontoise",
     "text": "You take the train out to Pontoise, where Pissarro paints in the open air. He tells you to use only the three primary colours, and to look.",
     "need": "inspiration"
+   },
+   {
+    "id": "cezanne_1874_cafe",
+    "era": "1874",
+    "location": "cafe",
+    "title": "Eight days",
+    "text": "At the café Manet comes over, elegant as ever. You don't offer him your hand: you haven't washed for a week, you tell him. The table laughs. You meant it.",
+    "need": "social"
    }
   ],
   "monet": [
@@ -211,6 +235,14 @@
     "title": "Another loan",
     "text": "The rent at Argenteuil is due again. You write to Manet, then to Zola, a little more politely each time.",
     "need": "energy"
+   },
+   {
+    "id": "monet_1925_bridge",
+    "era": "1925",
+    "location": "japanese_bridge",
+    "title": "The bridge",
+    "text": "The wisteria has taken over the Japanese bridge. In 1899 you painted it green and cool; the ones you painted half-blind came out red and orange. Through the new lenses you can see the difference.",
+    "need": "inspiration"
    }
   ],
   "renoir": [
@@ -264,6 +296,14 @@
     "title": "Side by side",
     "text": "Argenteuil, summer. You and Monet put your easels side by side and paint the same sailboats, the same water, two different ways.",
     "need": "inspiration"
+   },
+   {
+    "id": "renoir_1887_washhouse",
+    "era": "1887",
+    "location": "ource_washhouse",
+    "title": "The washhouse",
+    "text": "At the washhouse on the Ource the women of Essoyes kneel and beat the linen. Aline knows them all. You sketch them while they tease her about her painter.",
+    "need": "social"
    }
   ],
   "van_gogh": [
@@ -405,6 +445,14 @@
     "title": "The building site",
     "text": "At the top of the Butte the new basilica rises out of scaffolding. Your mother brings little Maurice up to watch the stonemasons.",
     "need": "energy"
+   },
+   {
+    "id": "valadon_1925_home",
+    "era": "1925",
+    "location": "home",
+    "title": "12 rue Cortot",
+    "text": "Maurice paints in his room upstairs, André shouts at the dealers downstairs, and Montmartre calls the three of you the accursed trinity.",
+    "need": "social"
    }
   ],
   "satie": [
@@ -458,6 +506,14 @@
     "title": "Your father's press",
     "text": "Your father, Alfred, has gone into music publishing. He prints your songs and your piano pieces, and hardly any of them sell.",
     "need": "social"
+   },
+   {
+    "id": "satie_1925_aqueduct",
+    "era": "1925",
+    "location": "aqueduct",
+    "title": "Under the aqueduct",
+    "text": "Dawn on the last stretch home to Arcueil, under the arches of the aqueduct. Your umbrella is furled; you never open it, in case it gets wet.",
+    "need": "energy"
    }
   ],
   "stein": [
@@ -511,6 +567,14 @@
     "title": "The portrait",
     "text": "27 rue de Fleurus. Picasso's portrait of you hangs on the studio wall. People said it didn't look like you. Now, you say, you look like it.",
     "need": "social"
+   },
+   {
+    "id": "stein_1929_hills",
+    "era": "1929",
+    "location": "bugey_hills",
+    "title": "Basket",
+    "text": "Long walks in the hills above Belley with Alice and the new white poodle, Basket, who runs ahead and comes back to see if you're following.",
+    "need": "energy"
    }
   ],
   "hemingway": [
@@ -563,6 +627,14 @@
     "location": "station",
     "title": "To Pamplona",
     "text": "July: the train south for the fiesta at Pamplona. Afterwards, on your birthday, in Valencia, you start a novel about it.",
+    "need": "inspiration"
+   },
+   {
+    "id": "hemingway_1929_home",
+    "era": "1929",
+    "location": "home",
+    "title": "Rue Férou",
+    "text": "6 rue Férou, Pauline's uncle's flat, near Saint-Sulpice. The proofs of the war novel are on the table, and you're still changing the ending.",
     "need": "inspiration"
    }
   ],
@@ -617,6 +689,14 @@
     "title": "To Lyon",
     "text": "You and Hemingway take the train to Lyon to fetch your Renault, left there because its roof was damaged. You drive it back to Paris roofless, in the rain.",
     "need": "social"
+   },
+   {
+    "id": "fitzgerald_1929_park",
+    "era": "1929",
+    "location": "park",
+    "title": "Eight hours a day",
+    "text": "Zelda is at Madame Egorova's practising ballet eight hours a day. You walk in the Luxembourg alone and try to think about the novel.",
+    "need": "energy"
    }
   ],
   "colette": [
@@ -670,6 +750,14 @@
     "title": "Ravel at last",
     "text": "Years after you sent him the libretto, Ravel has set it. L'Enfant et les sortilèges opens at Monte Carlo in March: a child, a teapot, a cup and a fire that talk back.",
     "need": "inspiration"
+   },
+   {
+    "id": "colette_1947_park",
+    "era": "1947",
+    "location": "park",
+    "title": "Under the window",
+    "text": "Children play in the Palais-Royal gardens below your window. Their mothers point you out: the old lady at the window, who wrote Gigi.",
+    "need": "social"
    }
   ],
   "baker": [
@@ -722,6 +810,14 @@
     "location": "studio",
     "title": "The poster",
     "text": "Paul Colin draws you for the poster of La Revue Nègre. His sketches are fast and funny, and you pull faces to make him draw faster.",
+    "need": "inspiration"
+   },
+   {
+    "id": "baker_1947_farm",
+    "era": "1947",
+    "location": "milandes_farm",
+    "title": "The farm",
+    "text": "You want ducks, geese, a model farm, a hotel, a theatre: Les Milandes as a village where everyone is welcome. The builders shake their heads and start digging.",
     "need": "inspiration"
    }
   ],
@@ -776,6 +872,14 @@
     "title": "The Demoiselles in print",
     "text": "The surrealists' magazine reproduces Les Demoiselles d'Avignon, the picture you painted eighteen years ago and hardly anyone has seen.",
     "need": "inspiration"
+   },
+   {
+    "id": "picasso_1947_square",
+    "era": "1947",
+    "location": "vallauris_square",
+    "title": "The potters' town",
+    "text": "Vallauris has been making cooking pots since the Romans, and the trade is dying. When word gets round that you're working in clay there, the visitors start to come.",
+    "need": "social"
    }
   ],
   "kiki": [
@@ -829,6 +933,14 @@
     "title": "Rue Campagne-Première",
     "text": "Man Ray's studio. There's a new assistant, an American called Lee Miller. You understand before he does.",
     "need": "social"
+   },
+   {
+    "id": "kiki_1947_stalls",
+    "era": "1947",
+    "location": "bookstalls",
+    "title": "Your book",
+    "text": "At a bookstall on the quay: your memoirs, a little foxed. The American edition was seized by customs in 1930. The French one sells for a few francs.",
+    "need": "inspiration"
    }
   ],
   "dali": [
@@ -882,6 +994,14 @@
     "title": "Summer guests",
     "text": "The train home to Cadaqués. This summer you've invited guests: Magritte, the dealer Goemans, and the poet Éluard with his wife, Gala.",
     "need": "inspiration"
+   },
+   {
+    "id": "dali_1971_park",
+    "era": "1971",
+    "location": "park",
+    "title": "The ocelot",
+    "text": "You walk Babou the ocelot on a leash through the Tuileries. A woman asks if it's a cat. You tell her it's a cat you painted, in op-art.",
+    "need": "social"
    }
   ],
   "beauvoir": [
@@ -935,6 +1055,14 @@
     "title": "Les Temps modernes",
     "text": "The magazine's editorial meeting runs late, as usual. Afterwards you go home and write about women, which you'd thought would take a few pages.",
     "need": "inspiration"
+   },
+   {
+    "id": "beauvoir_1971_home",
+    "era": "1971",
+    "location": "home",
+    "title": "Rue Schœlcher",
+    "text": "Your studio flat looks over the Montparnasse cemetery. You say the view keeps you honest. The young women from the movement climb your stairs every week.",
+    "need": "social"
    }
   ],
   "sartre": [
@@ -988,6 +1116,14 @@
     "title": "Upstairs",
     "text": "The tourists have found the Flore. You and Beauvoir work upstairs now, out of sight, while downstairs they ask the waiter which one is Sartre.",
     "need": "social"
+   },
+   {
+    "id": "sartre_1971_home",
+    "era": "1971",
+    "location": "home",
+    "title": "Boulevard Raspail",
+    "text": "A bare little flat on the boulevard Raspail, since the bomb at the rue Bonaparte in 1962. Books on the floor, the Flaubert on the desk.",
+    "need": "energy"
    }
   ],
   "morrison": [

@@ -99,8 +99,49 @@ func _paint_body(template: Array, look: Dictionary) -> ImageTexture:
 				_:
 					continue
 			img.set_pixel(x, y, c)
+	_marks(img, look, skin, hair, coat)
 	_outline(img)
 	return ImageTexture.create_from_image(img)
+
+
+## Day 210: the details that make a famous face recognisable at sixteen pixels ("marks" in a look):
+## glasses (Sartre, Satie, Lautrec's pince-nez), Dalí's waxed moustache, a bobbed fringe (Kiki,
+## Colette), Beauvoir's turban, Lautrec's cane, Satie's umbrella.
+func _marks(img: Image, look: Dictionary, skin: Color, hair: Color, coat: Color) -> void:
+	var dark := Color(0.12, 0.1, 0.1)
+	for m in look.get("marks", []):
+		match String(m):
+			"glasses":
+				# round wire rims around each eye, the eyes still showing through
+				for p in [Vector2i(4, 4), Vector2i(6, 4), Vector2i(9, 4), Vector2i(11, 4), Vector2i(5, 3), Vector2i(10, 3), Vector2i(5, 5), Vector2i(10, 5)]:
+					img.set_pixelv(p, Color(0.43, 0.43, 0.47))
+			"moustache_up":
+				for x in range(6, 10):
+					img.set_pixel(x, 6, dark)
+				img.set_pixel(5, 5, dark)   # the waxed points, turned up
+				img.set_pixel(10, 5, dark)
+			"bob":
+				for x in range(5, 11):
+					img.set_pixel(x, 3, hair)   # a straight fringe
+				for y in range(2, 6):
+					img.set_pixel(3, y, hair)
+					img.set_pixel(12, y, hair)
+			"turban":
+				var t := Color(look.get("turban", "#8a3a4a"))
+				for y in range(0, 3):
+					for x in range(3, 13):
+						if img.get_pixel(x, y).a > 0.0 or (y >= 1 and x >= 4 and x <= 11):
+							img.set_pixel(x, y, t if (x + y) % 3 != 0 else t.lightened(0.2))
+			"cane":
+				for y in range(9, 16):
+					img.set_pixel(13, y, Color(0.35, 0.22, 0.12))
+				img.set_pixel(12, 9, Color(0.35, 0.22, 0.12))
+			"umbrella":
+				for y in range(7, 16):
+					img.set_pixel(2, y, dark)
+				img.set_pixel(1, 15, dark)   # the hook at the bottom, rolled tight
+				img.set_pixel(3, 8, dark)
+				img.set_pixel(3, 10, dark)
 
 
 func _outline(img: Image) -> void:

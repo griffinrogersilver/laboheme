@@ -30,6 +30,22 @@
    "after": {
     "plot_done": "kiki"
    }
+  },
+  {
+   "id": "kik_work",
+   "date": "1913–1917",
+   "year": 1915,
+   "title": "Hard times: twelve years old",
+   "text": "You came up from Burgundy at twelve to join your mother in Paris, and went straight to work: a bookbinder's, a factory, a baker's. You still can't walk past a bakery at dawn without remembering the heat.",
+   "after": {
+    "plot": "kiki",
+    "step": "studios"
+   },
+   "effects": {
+    "needs": {
+     "energy": -8
+    }
+   }
   }
  ]
 }
