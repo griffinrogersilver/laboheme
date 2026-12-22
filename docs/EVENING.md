@@ -8,7 +8,7 @@ saved version at the end (snapshot + return script); phone note for problems and
 - [x] 2. Deeper stories: second decisions in later chapters (Cézanne 1874, Hemingway 1929,
       Picasso 1947).
 - [x] 3. Gallery polish: art and sound passes on the plainest levels; mouse support where it fits.
-- [ ] 4. Saved version snapshot/day-209-evening with its return script; STATUS; phone note.
+- [x] 4. Saved version snapshot/day-209-evening with its return script; STATUS; phone note.
 
 ## Done
 - v3.5.0 published 18:2x PT: https://github.com/griffinrogersilver/laboheme/releases/tag/v3.5.0 (both Windows zips, notes from docs/release-notes-v3.5.0.md).
@@ -18,3 +18,4 @@ saved version at the end (snapshot + return script); phone note for problems and
 - Gallery art: the oak of Gernika and cattle pens in Market Day; rows of chairs (some broken) and wall lamps at the Club Maintenant; Pages in the Wind has 18 pages and a wind that rises through the night.
 - Valadon 1925: who keeps the money (let André handle it, as he historically did; keep the books yourself — Commerce 4; or set aside Maurice's share — Charm 4). Spanish Dispatch: the Telefónica drawn as Madrid's stepped 1929 tower.
 - Renoir 1887: who takes The Bathers (young Jacques-Émile Blanche, who bought it; keep it; or Durand-Ruel — Commerce 3).
+- Saved version `snapshot/day-209-evening` (GitHub branch, bundle in the backups folder, `C:\dev\return-to-day-209-evening.ps1`).
