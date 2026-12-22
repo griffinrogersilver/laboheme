@@ -82,10 +82,15 @@ func _draw_level() -> void:
 		draw_rect(Rect2(x, 310, 30, 8), Color("#a89a74"))   # sandbags
 	draw_rect(HOTEL, Color("#9a7a5a"))
 	draw_rect(TELEFONICA, Color("#c9c0aa"))
-	draw_rect(Rect2(TELEFONICA.position.x + 22, 80, 12, 40), Color("#c9c0aa"))
+	# The Telefónica, Madrid's first skyscraper (1929), stepped like a New York tower.
+	draw_rect(Rect2(TELEFONICA.position.x + 6, 70, 44, 50), Color("#c9c0aa"))
+	draw_rect(Rect2(TELEFONICA.position.x + 14, 40, 28, 30), Color("#d4cbb4"))
+	draw_rect(Rect2(TELEFONICA.position.x + 22, 22, 12, 18), Color("#ddd4be"))
+	for wy in range(76, 116, 8):
+		draw_line(Vector2(TELEFONICA.position.x + 10, wy), Vector2(TELEFONICA.position.x + 46, wy), Color("#a89f8a"), 1.0)
 	var font := get_theme_default_font()
 	draw_string(font, HOTEL.position + Vector2(0, -4), "Hotel Florida", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, PAPER)
-	draw_string(font, TELEFONICA.position + Vector2(-30, -42), "Telefónica", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, PAPER)
+	draw_string(font, TELEFONICA.position + Vector2(-60, 8), "Telefónica", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, PAPER)
 	for s in shells:
 		var p: Vector2 = s["pos"]
 		var c := float(s["clock"])
