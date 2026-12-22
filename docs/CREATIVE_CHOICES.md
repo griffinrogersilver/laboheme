@@ -17,8 +17,9 @@ picks later.
 Swap: one function per level (`_setup` reads `hard`); about an hour for all of them.
 
 ### 14. The seven original Gallery levels (concepts)
-- **Morrison** — built: *Pages in the Wind* (chase blown pages in the Marais). Alt: the Père-Lachaise
-  walk at dawn (a quiet exploration); a rehearsal-room rhythm game with invented music; no level.
+- **Morrison** — SETTLED (owner, 21:12): *The Rehearsal Room* (rhythm, invented music) **and** *Dawn at
+  Père-Lachaise* (exploration), both kept; *Pages in the Wind* dropped. The other six were played as
+  browser sketches (artifact "Bohemian Paris: the Gallery") and await picks.
 - **Beauvoir** — built: *A Table at the Flore* (keep writing, fend off visitors). Alt: a typing game
   with invented lines; a debate game (pick arguments); a cycling tour of 1940s France.
 - **Sartre** — built: *The Lecture* (crowd squeeze, Club Maintenant 1945). Alt: a café-table chess
