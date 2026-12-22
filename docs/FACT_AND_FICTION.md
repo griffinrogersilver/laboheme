@@ -708,7 +708,7 @@ Post-game art levels, opened when a life's story ends. They are games, not repro
   original levels built from history only: *A Spanish Dispatch* (Hemingway's Madrid of 1937:
   the Hotel Florida, the Telefónica, the shelled Gran Vía; the courier game is invented),
   *Market Day, 1937* (Gernika's market day; the rescue is invented and shows no planes and no
-  harm) and *A Dream at Portlligat* (an invented dream; none of Dalí's images). Later the same
+  harm; the oak of Gernika, the Basques' assembly tree, stands in the square, as it survived the day) and *A Dream at Portlligat* (an invented dream; none of Dalí's images). Later the same
   day: *Pages in the Wind* (Morrison; none of his words), *A Table at the Flore* (Beauvoir),
   *The Lecture* (Sartre's talk of 29 October 1945; the crowd game is invented), *Cats at Dusk*
   (Colette at Saint-Tropez), *The Pose* (Kiki), *Sheet Music* (Baker's Resistance work; the
