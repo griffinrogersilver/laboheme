@@ -307,7 +307,7 @@ func _ready() -> void:
 		l2.set_process(false)
 		l2.begin()
 		var target_t := float(w.get("seconds", 60)) * 0.3
-		while l2.state == "play" and l2.t < target_t:
+		while l2.state == "play" and l2.t < target_t and l2._progress() < 0.5:   # mid-play, not the end card
 			var a: Array = l2.autopilot()
 			l2.step(1.0 / 30.0, a[0], a[1])
 		if w["id"] == "gymnopedie":
