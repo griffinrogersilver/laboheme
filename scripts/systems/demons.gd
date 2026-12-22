@@ -93,8 +93,8 @@ static func settle(lv) -> void:
 		Events.story_card.emit(String(d.get("name", "")), String(d.get("win", "")))
 	else:
 		Game.bump("demons_hard_nights")
-		Game.needs["energy"] = minf(float(Game.needs.get("energy", 0.0)), 30.0)
-		Game.change_need("social", 10.0)
-		Game.advance_time(8 * 60)
+		Game.advance_time(8 * 60)   # the night is lost...
+		Game.needs["energy"] = minf(float(Game.needs.get("energy", 0.0)), 30.0)   # ...and you wake worn out
+		Game.change_need("social", 10.0)   # but someone came
 		Events.story_card.emit(String(d.get("name", "")), "%s\n\n%s" % [d.get("lose", ""), cfg().get("help_line", "")])
 	Events.stats_changed.emit()
