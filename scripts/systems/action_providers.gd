@@ -16,6 +16,7 @@ const PROVIDERS := [
 	preload("res://scripts/systems/cafe_job.gd"),   # day 210: the café shift, saving at a table
 	preload("res://scripts/systems/scene_travel.gd"),
 	preload("res://scripts/systems/life_threads.gd"),
+	preload("res://scripts/systems/demons.gd"),   # day 210: facing the inner demon at home
 ]
 
 

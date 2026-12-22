@@ -1,0 +1,363 @@
+{
+ "note": "Day 210: each life's inner demon, a symbolic fight. Methods of self-harm are never shown; losing never kills: you collapse and someone comes. Every 'after' is a story step; the demon can also come back on a bad night (low mood).",
+ "help_line": "If you're struggling yourself, talk to someone: in the US you can call or text 988; elsewhere, findahelpline.com lists free, confidential lines.",
+ "demons": {
+  "rimbaud": {
+   "name": "Ennui",
+   "after": {
+    "plot": "rimbaud",
+    "step": "charleville"
+   },
+   "intro": "After the café nights, Charleville: your mother's house, the rain, the same street. The boredom comes back like a fog with a voice.",
+   "whispers": [
+    "Nothing you write will change anything.",
+    "You'll end up a clerk like the rest.",
+    "Paris has forgotten you already."
+   ],
+   "weapon": "the next line of verse",
+   "friend": "Verlaine's letters",
+   "win": "You write all night, and by morning the fog has lifted. (Rimbaud wrote some of his best poems in the summers he was stuck in Charleville.)",
+   "lose": "You sleep through the day. Your sister Vitalie brings you soup and doesn't ask."
+  },
+  "verlaine": {
+   "name": "The Green Fairy",
+   "after": {
+    "plot": "verlaine",
+    "step": "ruin"
+   },
+   "intro": "The green hour has become all the hours. The bottle talks to you in a friendly voice, and it lies.",
+   "whispers": [
+    "One more glass, then you'll write.",
+    "Mathilde never understood you anyway.",
+    "You were a poet once."
+   ],
+   "weapon": "a clear page",
+   "friend": "your mother's visits",
+   "win": "You pour the last glass into the gutter and walk until the cafés close. It doesn't last; tonight, it holds. (Verlaine fought drink, and lost and won, all his life.)",
+   "lose": "You wake in a strange room. Your mother has found you, as she always does, and paid the bill."
+  },
+  "monet": {
+   "name": "Despair",
+   "after": {
+    "plot": "monet",
+    "step": "impressionists"
+   },
+   "intro": "Leroy's mockery is in every café. The debts mount, the pictures don't sell, and a voice says the whole thing was a mistake.",
+   "whispers": [
+    "They laughed at you in print.",
+    "You'll never pay what you owe.",
+    "Camille deserves better than this."
+   ],
+   "weapon": "the light on the water",
+   "friend": "Camille and little Jean",
+   "win": "You go down to the river at dawn and paint until the light changes. The voice can't follow you there. (Monet wrote letters of black despair in his poorest years, and kept painting.)",
+   "lose": "You don't get up. Camille sits with you and talks about the garden at Argenteuil until you do."
+  },
+  "renoir": {
+   "name": "Doubt",
+   "after": {
+    "plot": "renoir",
+    "step": "drouot"
+   },
+   "intro": "The auction at Drouot went for almost nothing, with jeers. For the first time you wonder whether you should go back to painting porcelain.",
+   "whispers": [
+    "They went for almost nothing.",
+    "Go back to the china factory.",
+    "Pretty pictures. Nothing more."
+   ],
+   "weapon": "a brush loaded with colour",
+   "friend": "Monet's stubbornness",
+   "win": "You paint the next picture as if the auction never happened. (After the 1875 Drouot sale Renoir kept painting what he loved: the Moulin de la Galette came the next year.)",
+   "lose": "You can't paint for days. Monet comes round, says nothing about the sale, and puts a brush in your hand."
+  },
+  "cezanne": {
+   "name": "Doubt",
+   "after": {
+    "plot": "cezanne",
+    "step": "hanged"
+   },
+   "intro": "You have done the same apple forty times and it still isn't right. The voice says it never will be.",
+   "whispers": [
+    "You'll never realise it.",
+    "Zola thinks you're a failure.",
+    "Your father was right about you."
+   ],
+   "weapon": "one more patient stroke",
+   "friend": "Pissarro's calm",
+   "win": "You put the brush down, look for an hour, and make one right stroke. That's enough for today. (Cézanne doubted all his life: 'Will I ever reach the goal I've sought so long?')",
+   "lose": "You tear up the canvas and walk for hours. Pissarro finds you at the edge of the fields and walks you home."
+  },
+  "van_gogh": {
+   "name": "Melancholy",
+   "after": {
+    "plot": "van_gogh",
+    "step": "theo_plea"
+   },
+   "intro": "The grey comes down over everything, the way it did in the Borinage. The paint stays in the tubes. The voice says you're a burden on Theo, and always will be.",
+   "whispers": [
+    "You're only a burden on Theo.",
+    "Nobody wants these pictures.",
+    "The sorrow will last for ever."
+   ],
+   "weapon": "colour, as loud as you can make it",
+   "friend": "Theo's letters",
+   "win": "You set up the easel and paint the brightest thing you can see: a jug of flowers, yellow on blue. The grey steps back. (Van Gogh suffered from depression and, from late 1888, from serious mental crises. He painted through much of it.)",
+   "lose": "You can't get up. Theo comes home early, sits on the end of the bed, and talks about the south, and the light down there."
+  },
+  "lautrec": {
+   "name": "The Bottle",
+   "after": {
+    "plot": "lautrec",
+    "step": "goupil"
+   },
+   "intro": "Every night ends at the bar, and lately the nights don't end. The voice in the glass says you're only a joke with a sketchbook.",
+   "whispers": [
+    "They laugh at your legs, not your drawings.",
+    "One more. You've earned it.",
+    "Your mother is ashamed of you."
+   ],
+   "weapon": "a fast, sure line",
+   "friend": "your mother's letters",
+   "win": "You go home sober and draw until dawn, and the drawing is the best you've done all month. (Lautrec's drinking ruined his health; he died at thirty-six.)",
+   "lose": "You wake on a banquette at dawn. A friend has covered you with his coat and left you a coffee."
+  },
+  "valadon": {
+   "name": "Worry",
+   "after": {
+    "plot": "valadon",
+    "step": "maurice"
+   },
+   "intro": "Maurice is sick again, and wild, and only a boy. The voice says it's your fault: the life you lead, the nights out, the father he never had.",
+   "whispers": [
+    "You were never a real mother.",
+    "He'll turn out like the worst of them.",
+    "Who are you to call yourself an artist?"
+   ],
+   "weapon": "your own hard, true line",
+   "friend": "your mother Madeleine",
+   "win": "You draw Maurice asleep, and the drawing is full of love. That's an answer too. (Valadon worried about her son all her life; Utrillo's drinking began in his teens.)",
+   "lose": "You don't sleep. Your mother takes Maurice for the day and tells you to rest."
+  },
+  "satie": {
+   "name": "Loneliness",
+   "after": {
+    "plot": "satie",
+    "step": "salis"
+   },
+   "intro": "The cabaret is full of people and you have nobody. The voice says you're a curiosity, a man in a costume.",
+   "whispers": [
+    "They laugh at you, not with you.",
+    "Nobody will ever play this music.",
+    "Go home. Nobody's waiting."
+   ],
+   "weapon": "a slow, strange chord",
+   "friend": "Contamine de Latour's friendship",
+   "win": "You play the three new pieces to an empty room, and they sound like yourself. (Satie lived alone almost all his life; the Gymnopédies of 1888 were barely noticed for twenty years.)",
+   "lose": "You walk all night and say nothing to anyone. In the morning Latour knocks and asks what you've written."
+  },
+  "stein": {
+   "name": "Silence",
+   "after": {
+    "plot": "stein",
+    "step": "lost"
+   },
+   "intro": "Twenty years of work, and nobody will print it. The voice says you're a rich woman who writes nonsense.",
+   "whispers": [
+    "Nobody reads you.",
+    "They come for the pictures, not for you.",
+    "Hemingway learned more from you than you'll ever get credit for."
+   ],
+   "weapon": "one more sentence, and another",
+   "friend": "Alice",
+   "win": "You write half an hour, as you do every night, and that's the answer. (Stein's major work waited decades for readers; the success came with the Autobiography in 1933.)",
+   "lose": "You don't write tonight. Alice makes you a cake and reads you what you wrote last year, and it's good."
+  },
+  "hemingway": {
+   "name": "The Dark",
+   "after": {
+    "plot": "hemingway",
+    "step": "suitcase"
+   },
+   "intro": "Every story you've written was in that suitcase. The dark comes in like weather, and the voice says you're finished before you've started.",
+   "whispers": [
+    "Three years' work, gone.",
+    "You'll never write that well again.",
+    "You're just a newspaperman."
+   ],
+   "weapon": "one true sentence",
+   "friend": "Hadley and Bumby",
+   "win": "You sit down and write one true sentence, the truest you know, and go on from there. (Hemingway's lost manuscripts, 1922; he called his depressions 'the black ass'.)",
+   "lose": "You can't write. Hadley takes you skiing, and in the snow it lifts a little."
+  },
+  "fitzgerald": {
+   "name": "The Crack-Up",
+   "after": {
+    "plot": "fitzgerald",
+    "step": "egorova"
+   },
+   "intro": "Zelda dances eight hours a day and doesn't talk to you. The money's gone, the novel's stuck, and the voice in the glass is very kind.",
+   "whispers": [
+    "You peaked with Gatsby.",
+    "Hemingway's the real writer.",
+    "Have another. It helps you think."
+   ],
+   "weapon": "a page of the novel, sober",
+   "friend": "your daughter Scottie",
+   "win": "You write a page, sober, and it's good. (Fitzgerald fought drink and depression for years; he wrote about it in 'The Crack-Up', 1936.)",
+   "lose": "You wake in the afternoon with a headache. Scottie has left a drawing on your pillow."
+  },
+  "colette": {
+   "name": "The Empty House",
+   "after": {
+    "plot": "colette",
+    "step": "alone"
+   },
+   "intro": "The house is empty: the husband gone, the stepson gone, the daughter at school. The voice says you're too old for the music hall and too vulgar for literature.",
+   "whispers": [
+    "They only read you for the scandal.",
+    "You'll end up alone with your cats.",
+    "Willy wrote your best books."
+   ],
+   "weapon": "a sharp, sensual page",
+   "friend": "your cats, and your mother's memory",
+   "win": "You write about your mother's garden at Saint-Sauveur and the empty house fills up with it. (Colette turned her losses into Sido and La Naissance du jour.)",
+   "lose": "You lie in the dark with the cat on your chest. A friend comes with flowers and gossip, and you laugh despite yourself."
+  },
+  "baker": {
+   "name": "The Old Hurt",
+   "after": {
+    "plot": "baker",
+    "step": "talk"
+   },
+   "intro": "Paris loves you. But a letter from home, a look from an American tourist, and it's St. Louis again, and you're eleven, and running.",
+   "whispers": [
+    "They'll always see your colour first.",
+    "You're a novelty. Novelties wear off.",
+    "You don't belong anywhere."
+   ],
+   "weapon": "the joy in your feet",
+   "friend": "the chorus girls of the revue",
+   "win": "You dance the next show as if it's your own country. (Baker fought racism all her life, later with the Resistance and the civil rights movement.)",
+   "lose": "You miss a show. The girls from the chorus come round with champagne and won't leave until you laugh."
+  },
+  "picasso": {
+   "name": "The Blue",
+   "after": {
+    "plot": "picasso",
+    "step": "olga"
+   },
+   "intro": "You still dream about Casagemas, your friend who died in 1901. Everything you paint for a while comes out blue. The voice says you're a thief who uses people up.",
+   "whispers": [
+    "You never mourned him properly.",
+    "Everyone you love becomes a painting.",
+    "Braque was the real inventor."
+   ],
+   "weapon": "a new way of seeing",
+   "friend": "Gertrude's Saturdays",
+   "win": "You paint all night, something you've never painted before, and the blue goes back where it belongs. (Picasso's Blue Period followed the death of Carles Casagemas in 1901.)",
+   "lose": "You don't paint for a week. Gertrude sends Alice round with a note: come and argue, it'll do you good."
+  },
+  "kiki": {
+   "name": "Forgetting",
+   "after": {
+    "plot": "kiki",
+    "step": "broca"
+   },
+   "intro": "Montparnasse is changing. The young girls are younger. The voice says you were only ever a face, and faces fade.",
+   "whispers": [
+    "Without Man Ray you're nobody.",
+    "They'll forget you in ten years.",
+    "You can't even spell."
+   ],
+   "weapon": "a song, loud and bawdy",
+   "friend": "the waiters at the Jockey",
+   "win": "You sing at the Jockey until the whole room sings with you. Nobody's forgotten anything. (Kiki wrote her memoirs at twenty-eight; Montparnasse never forgot her.)",
+   "lose": "You cry all afternoon. The old waiter from the Dôme brings you a plate of soup and doesn't charge."
+  },
+  "dali": {
+   "name": "Terror",
+   "after": {
+    "plot": "dali",
+    "step": "gala"
+   },
+   "intro": "The fear has been with you since you were a boy: of grasshoppers, of falling, of going mad. Tonight it fills the room.",
+   "whispers": [
+    "You'll lose your mind.",
+    "Gala will leave.",
+    "They think you're a clown."
+   ],
+   "weapon": "the precise, impossible image",
+   "friend": "Gala",
+   "win": "You paint the fear exactly, every hair of it, and it becomes yours. (Dalí made his phobias into pictures; he called it the paranoiac-critical method.)",
+   "lose": "You hide under the blankets until morning. Gala sits beside you and tells you, flatly, what to paint next."
+  },
+  "beauvoir": {
+   "name": "The Dread",
+   "after": {
+    "plot": "beauvoir",
+    "step": "review"
+   },
+   "intro": "Since the war you have thought about death more than you say: your own, and everyone's. The voice says your work is only Sartre's footnotes.",
+   "whispers": [
+    "You'll be remembered as his companion.",
+    "Death makes all of this pointless.",
+    "Women don't write philosophy."
+   ],
+   "weapon": "a clear argument",
+   "friend": "Sartre, and your friends",
+   "win": "You write it down, the dread itself, as clearly as you can, and it becomes a subject instead of a weight. (Beauvoir wrote about mortality all her life, from All Men Are Mortal to A Very Easy Death.)",
+   "lose": "You can't work. Sartre takes you to the cinema and doesn't talk about philosophy."
+  },
+  "sartre": {
+   "name": "Nausea",
+   "after": {
+    "plot": "sartre",
+    "step": "pope"
+   },
+   "intro": "Sometimes the world turns to paste: the tree root, the beer glass, the faces. The voice says nothing means anything, so why write?",
+   "whispers": [
+    "Nothing has any meaning.",
+    "You're a fraud with a famous name.",
+    "Your eyes are going. Then what?"
+   ],
+   "weapon": "a choice, made freely",
+   "friend": "the Beaver",
+   "win": "You choose: you sit down and write, which is the only answer you've ever believed. (Sartre's first novel, Nausea, 1938, began from this feeling.)",
+   "lose": "You lie in your room all day. The Beaver comes at six and says, as always: what are you working on?"
+  },
+  "morrison": {
+   "name": "The Hollow",
+   "after": {
+    "plot": "morrison",
+    "step": "reading"
+   },
+   "intro": "Paris was meant to be the cure: no band, no crowds, just poems. But the hollow came with you, and tonight it's loud.",
+   "whispers": [
+    "You're a singer, not a poet.",
+    "Nobody here knows your name, and they're right.",
+    "You've used everything up."
+   ],
+   "weapon": "a poem, read aloud to yourself",
+   "friend": "the quiet of the Marais",
+   "win": "You read your poems aloud in the empty flat, and for an hour you are the poet you came here to be. (Morrison came to Paris in 1971 to write; he died there that July.)",
+   "lose": "You lose a day. Pamela sits by the window and reads to you."
+  },
+  "kerlan": {
+   "name": "Self-doubt",
+   "after": {
+    "plot": "kerlan",
+    "step": "letter_home"
+   },
+   "intro": "Your mother's letter asks when you're coming home. The voice asks why you ever left.",
+   "whispers": [
+    "Sing in English or give up.",
+    "You're too Breton for Paris and too Parisian for Brest.",
+    "Everyone else is better than you."
+   ],
+   "weapon": "a song in your own language",
+   "friend": "Yann, and the songs from home",
+   "win": "You sing the old song from Brest unaccompanied, and you know why you came. (Annie Kerlan is invented.)",
+   "lose": "You don't go to the club. Yann comes round with a bottle of cider and his guitar, and you sing in the kitchen."
+  }
+ }
+}

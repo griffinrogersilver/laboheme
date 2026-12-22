@@ -857,3 +857,15 @@ Guerbois, the Tambourin, the Dôme, La Coupole, and the Café de Flore in 1947 a
 opened in the 1880s but became the writers' café only in the 1930s and 40s). The menus follow
 the period: absinthe until it was banned in France in 1915, cocktails in the 1920s, the Flore's
 hot chocolate after the war. The customers, regulars and wages are invented.
+
+## Inner demons (day 210)
+
+Each life has an inner demon, fought as a symbolic battle: the despair, doubt, addiction or
+loneliness that person struggled with, and what helped them. The struggles are documented (Van
+Gogh's depression and, from 1888, his mental crises; Verlaine's and Lautrec's drinking;
+Cézanne's lifelong doubt; Fitzgerald's "Crack-Up"; Hemingway's depressions; Picasso's grief after
+Casagemas in 1901; Baker's experience of racism; Beauvoir's writing on mortality); the demons,
+their whispers and the fights are the game's. By design the game never shows a way of harming
+oneself, and losing a fight never ends a life. Van Gogh swallowed paint during attacks in 1889–90
+at Saint-Rémy, after the Paris years the game covers; whether he meant to harm himself is not
+known, and the game doesn't show it. Annie Kerlan's demon is invented, as she is.
