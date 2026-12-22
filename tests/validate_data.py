@@ -917,6 +917,12 @@ for _w in _gallery.get("works", []):
     if not isinstance(_w.get("public_domain"), bool):
         errors.append(f"gallery {_gid}: public_domain must be true or false")
 
+# Day 209: what people do while they stand about (scripts/art/activity_props.gd KINDS).
+_ACTS = {"easel", "sketchbook", "notebook", "book", "newspaper", "letter", "glass", "pipe", "cigarette", "camera", "guitar", "trumpet"}
+for _n in (load("npcs.json") or []):
+    if "activity" in _n and _n["activity"] not in _ACTS:
+        errors.append(f"npc {_n['id']}: unknown activity {_n['activity']!r}")
+
 # Day 209: street life by era. Horse cabs and omnibuses only before the 1930s, motor cars only
 # from 1925, and every look a real colour.
 _sl = load("street_life.json") or {}

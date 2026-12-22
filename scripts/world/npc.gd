@@ -8,6 +8,7 @@ const WANDER_SPEED := 22.0
 const WALK_SPEED := 42.0
 
 const NameTag = preload("res://scripts/world/name_tag.gd")
+const ActivityProps = preload("res://scripts/art/activity_props.gd")
 var npc_id := ""
 var world  # the World node (untyped so its methods resolve at runtime)
 var home := Vector2i.ZERO      # tile the NPC idles around
@@ -21,6 +22,10 @@ var _wait := 0.0
 var _anim := 0.0
 var _name_label: Label
 var _talk_pause := 0.0
+var activity := ""             # day 209: what they're doing while they stand about
+var _activity: Sprite2D
+var _smoke: Sprite2D
+var _smoke_t := 0.0
 
 
 func _ready() -> void:
@@ -33,6 +38,19 @@ func _ready() -> void:
 	_name_label = NameTag.person(data.get("name", npc_id), data.get("historical", false))
 	add_child(_name_label)
 	z_index = 2
+	activity = String(data.get("activity", ""))
+	if ActivityProps.KINDS.has(activity):
+		_activity = Sprite2D.new()
+		_activity.texture = ActivityProps.texture(activity)
+		_activity.position = ActivityProps.offset(activity)
+		_activity.visible = false
+		add_child(_activity)
+		if ActivityProps.SMOKES.has(activity):
+			var puff := Image.create(3, 3, false, Image.FORMAT_RGBA8)
+			puff.fill(Color(0.85, 0.85, 0.85, 0.7))
+			_smoke = Sprite2D.new()
+			_smoke.texture = ImageTexture.create_from_image(puff)
+			add_child(_smoke)
 	_target = position
 	_wait = randf_range(0.5, 3.0)
 
@@ -69,6 +87,7 @@ func _process(delta: float) -> void:
 		_name_label.visible = world.player.position.distance_to(position) < 40.0
 	if Game.ui_lock > 0 or not Game.running or not visible:
 		return
+	_show_activity(delta)
 	if _talk_pause > 0.0:
 		_talk_pause -= delta
 		_sprite.texture = _frames[0]
@@ -92,6 +111,24 @@ func _process(delta: float) -> void:
 		_wait = randf_range(0.5, 2.0)
 		return
 	_step_to(next, step, delta)
+
+
+## Day 209: the easel, sketchbook, glass or pipe shows only while the person stands still.
+func is_idle() -> bool:
+	return path.is_empty() and (_wait > 0.0 or _talk_pause > 0.0)
+
+
+func _show_activity(delta: float) -> void:
+	if _activity == null:
+		return
+	var idle := is_idle()
+	_activity.visible = idle
+	_activity.position = ActivityProps.offset(activity) * Vector2(-1 if _sprite.flip_h else 1, 1)
+	if _smoke != null:
+		_smoke_t = fmod(_smoke_t + delta, 2.0)
+		_smoke.visible = idle
+		_smoke.position = _activity.position + Vector2(2, -4 - _smoke_t * 6.0)
+		_smoke.modulate.a = 1.0 - _smoke_t / 2.0
 
 
 func _follow_path(delta: float) -> void:

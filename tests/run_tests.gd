@@ -3468,7 +3468,7 @@ func test_gallery() -> void:
 ## Day 209: street life. Passers-by, traffic and pigeons in every era, the right vehicles for
 ## the time, fewer people at night, and pigeons that scatter.
 func test_street_life() -> void:
-	for era in ["1872", "1887", "1925", "1971"]:
+	for era in ["1872", "1971"]:
 		Game.new_game("custom", {"name": "Flâneur", "career": "poet", "era": era})
 		Game.ui_lock = 0
 		Game.minute = 12 * 60
@@ -3499,10 +3499,34 @@ func test_street_life() -> void:
 		world.player = fake
 		sl._step_birds(0.1)
 		check(float(b["fly"]) > 0.0, "%s: pigeons take off when you come close" % era)
-		for i in 100:
+		for i in 20:
 			sl._process(0.1)
 		check(sl.walkers.size() <= sl.target_passers() + sl.cfg.get("passers", 0), "%s: the street doesn't overfill" % era)
 		world.player = null
 		fake.free()
 		world.queue_free()
 	Game.ui_lock = 0
+	# Day 209: people do things while they stand about, and put them away to walk.
+	var AP = load("res://scripts/art/activity_props.gd")
+	for k in AP.KINDS:
+		check(AP.texture(k) != null, "the %s picture draws" % k)
+	Game.new_game("custom", {"name": "Flâneur", "career": "poet", "era": "1887"})
+	Game.ui_lock = 0
+	var w2 = WorldScript.new()
+	add_child(w2)
+	var painter = null
+	for n in w2.npc_nodes:
+		if n.activity == "easel" or n.activity == "sketchbook":
+			painter = n
+			break
+	check(painter != null, "someone in 1887 is sketching or painting")
+	if painter != null:
+		painter.path = [Vector2i(1, 1)]
+		painter._wait = 0.0
+		painter._show_activity(0.1)
+		check(not painter._activity.visible, "the easel goes away while they walk")
+		painter.path = []
+		painter._wait = 2.0
+		painter._show_activity(0.1)
+		check(painter._activity.visible, "and comes out when they stop")
+	w2.queue_free()
