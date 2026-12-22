@@ -83,6 +83,81 @@
    "x": 40,
    "y": 15,
    "note": "A small stone Virgin in the garden, with a jam jar of daisies at her feet."
+  },
+  {
+   "kind": "bed",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "kind": "bed",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "kind": "bed",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "kind": "bed",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "kind": "bed",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "kind": "bed",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "kind": "bed",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "kind": "bed",
+   "x": 14,
+   "y": 7
+  },
+  {
+   "kind": "bed",
+   "x": 14,
+   "y": 14
+  },
+  {
+   "kind": "bed",
+   "x": 14,
+   "y": 17
+  },
+  {
+   "kind": "pew",
+   "x": 24,
+   "y": 3
+  },
+  {
+   "kind": "pew",
+   "x": 35,
+   "y": 3
+  },
+  {
+   "kind": "pew",
+   "x": 24,
+   "y": 8
+  },
+  {
+   "kind": "pew",
+   "x": 35,
+   "y": 8
+  },
+  {
+   "kind": "stove",
+   "x": 9,
+   "y": 1
   }
  ],
  "residents": [],

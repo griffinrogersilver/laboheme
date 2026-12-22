@@ -103,6 +103,71 @@
    ],
    "after_step": "renoir:show",
    "note": "The catalogue for the sale of 24 March 1875: seventy-three pictures by Monet, Renoir, Sisley and Berthe Morisot."
+  },
+  {
+   "kind": "rostrum",
+   "x": 23,
+   "y": 2
+  },
+  {
+   "kind": "chair_row",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "kind": "chair_row",
+   "x": 26,
+   "y": 6
+  },
+  {
+   "kind": "chair_row",
+   "x": 18,
+   "y": 8
+  },
+  {
+   "kind": "chair_row",
+   "x": 26,
+   "y": 8
+  },
+  {
+   "kind": "chair_row",
+   "x": 18,
+   "y": 14
+  },
+  {
+   "kind": "chair_row",
+   "x": 26,
+   "y": 14
+  },
+  {
+   "kind": "picture_stack",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "kind": "picture_stack",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "kind": "picture_stack",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "kind": "picture_stack",
+   "x": 12,
+   "y": 15
+  },
+  {
+   "kind": "desk",
+   "x": 37,
+   "y": 3
+  },
+  {
+   "kind": "picture_stack",
+   "x": 42,
+   "y": 14
   }
  ],
  "garlands": [],

@@ -813,3 +813,11 @@ trapeze at fifteen; Satie's poverty in Montmartre; the unsold *Making of America
 with McAlmon; Hemingway's rejection slips; Fitzgerald living on Scribner's advances; Colette's
 lecture and theatre tours; Baker's memory of the East St. Louis riots of 1917; the rationing and
 the cold of 1947 for Beauvoir and Sartre. All are documented; the wording is the game's.
+
+## Era landmarks (day 210)
+
+- **The Tuileries in ruins (1872, 1874):** the palace was set on fire in the last days of the
+  Commune in May 1871, and its blackened shell stood until it was cleared in 1883.
+- **August 1944 (1947, 1971):** small plaques by doorways for the fighters who fell in the
+  liberation of Paris, and bullet marks in the stone, were (and some still are) part of the city's
+  streets. The game's plaques name no one; the places it puts them are its own.

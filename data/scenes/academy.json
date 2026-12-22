@@ -118,6 +118,61 @@
    ],
    "after_step": "valadon:lines",
    "note": "A few of your own drawings pinned up among the students'. Nobody asks whose they are; one of the masters stops in front of them for a long time."
+  },
+  {
+   "kind": "stove",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "kind": "model_stand",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "kind": "easel",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "kind": "easel",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "kind": "easel",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "kind": "easel",
+   "x": 18,
+   "y": 7
+  },
+  {
+   "kind": "easel",
+   "x": 6,
+   "y": 16
+  },
+  {
+   "kind": "easel",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "kind": "easel",
+   "x": 15,
+   "y": 17
+  },
+  {
+   "kind": "picture_stack",
+   "x": 42,
+   "y": 2
+  },
+  {
+   "kind": "paper_stack",
+   "x": 44,
+   "y": 19
   }
  ],
  "garlands": [],

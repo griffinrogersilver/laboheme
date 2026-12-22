@@ -563,6 +563,19 @@
     "1947"
    ],
    "note": "Torn posters from the Liberation, and a notice about ration tickets."
+  },
+  {
+   "kind": "memorial_plaque",
+   "x": 17,
+   "y": 5,
+   "eras": [
+    "1947",
+    "1971"
+   ],
+   "notes": {
+    "1947": "A small marble plaque by the door: here a young fighter of the Resistance fell in the liberation of Paris, August 1944. Someone has left fresh flowers.",
+    "1971": "The plaque from August 1944 is still here. Every 25 August someone ties a tricolour ribbon on the flowers."
+   }
   }
  ],
  "garlands": [],
