@@ -72,6 +72,20 @@
      }
     }
    ]
+  },
+  {
+   "id": "mon_slump",
+   "date": "1874",
+   "year": 1874,
+   "title": "Hard times: the slump",
+   "text": "The crash of 1873 has emptied the market. Durand-Ruel, who bought your pictures by the dozen, has stopped buying from any of you. He has his own debts.",
+   "after": {
+    "plot": "monet",
+    "step": "nadar"
+   },
+   "effects": {
+    "money": -25
+   }
   }
  ]
 }

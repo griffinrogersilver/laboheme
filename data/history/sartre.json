@@ -90,6 +90,22 @@
    "after": {
     "plot_done": "sartre"
    }
+  },
+  {
+   "id": "sar_ration",
+   "date": "1947",
+   "year": 1947,
+   "title": "Hard times: the cold",
+   "text": "Coal is short and bread is still rationed. Fame doesn't heat a flat. You and the Beaver write in the cafés, where at least the stove is lit.",
+   "after": {
+    "plot": "sartre",
+    "step": "castor"
+   },
+   "effects": {
+    "needs": {
+     "hunger": -10
+    }
+   }
   }
  ]
 }

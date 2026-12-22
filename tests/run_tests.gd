@@ -101,6 +101,7 @@ func _ready() -> void:
 	test_dali()
 	test_card_game()
 	test_history_in_eras()
+	test_hard_times()
 	test_scene_travel()
 	test_giverny()
 	test_montmartre()
@@ -1962,6 +1963,22 @@ func test_card_game() -> void:
 
 
 ## v3.1: history arrives during a life too, not only after it.
+func test_hard_times() -> void:
+	var H = load("res://scripts/systems/history.gd")
+	Game.new_game("van_gogh", {})
+	Game.ui_lock = 0
+	var steps: Array = Data.plots["van_gogh"]["steps"]
+	var idx := 0
+	for i in steps.size():
+		if steps[i]["id"] == "tambourin":
+			idx = i
+	Game.plot_state["van_gogh"] = {"step": idx + 1, "done": false}
+	Game.needs["health"] = 80.0
+	H.deliver()
+	check(Game.has_flag("history:vg_teeth") and float(Game.needs["health"]) < 80.0, "hard times cost something: Vincent's teeth")
+	Game.ui_lock = 0
+
+
 func test_history_in_eras() -> void:
 	var H = load("res://scripts/systems/history.gd")
 	Game.new_game("van_gogh", {})

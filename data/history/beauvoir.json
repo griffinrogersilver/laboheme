@@ -82,6 +82,22 @@
    "after": {
     "plot_done": "beauvoir"
    }
+  },
+  {
+   "id": "bea_ration",
+   "date": "1947",
+   "year": 1947,
+   "title": "Hard times: ration cards",
+   "text": "Two years after the Liberation, bread is still rationed, the winters are cold, and the hotel's heating barely works. You write in a coat at the café because the café is warm.",
+   "after": {
+    "plot": "beauvoir",
+    "step": "family"
+   },
+   "effects": {
+    "needs": {
+     "hunger": -10
+    }
+   }
   }
  ]
 }

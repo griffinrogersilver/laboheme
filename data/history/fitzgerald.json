@@ -64,6 +64,20 @@
    "after": {
     "plot_done": "fitzgerald"
    }
+  },
+  {
+   "id": "fit_advance",
+   "date": "1925",
+   "year": 1925,
+   "title": "Hard times: the advance",
+   "text": "You live well and spend more. Max Perkins sends money from Scribner's against books you haven't written yet, and you write magazine stories at top rates to pay the bills.",
+   "after": {
+    "plot": "fitzgerald",
+    "step": "perkins"
+   },
+   "effects": {
+    "money": -30
+   }
   }
  ]
 }

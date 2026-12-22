@@ -764,6 +764,12 @@ for hid in _manifest.get("history", []):
                 errors.append(f"{w}: unknown era {t['era']}")
         else:
             errors.append(f"{w}: no trigger")
+        for _ek in c.get("effects", {}):
+            if _ek not in ("money", "rep", "needs", "xp"):
+                errors.append(f"{w}: unknown effect {_ek}")
+        for _nk in c.get("effects", {}).get("needs", {}):
+            if _nk not in ("inspiration", "social", "energy", "hunger", "health"):
+                errors.append(f"{w}: unknown need {_nk}")
         for o in c.get("choices", []):
             if not (o.get("id") and o.get("label") and o.get("outcome")):
                 errors.append(f"{w}: a choice needs id, label and outcome")
