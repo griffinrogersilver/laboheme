@@ -172,6 +172,48 @@
    ]
   },
   {
+   "id": "doria",
+   "title": "The count's offer",
+   "intro": "The collector is Count Armand Doria. He stands a long time in front of the cottage in the lane, The Hanged Man's House, and asks what you want for it.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:cezanne_1874:doria",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "accept",
+     "label": "Take what he offers",
+     "text": "He pays without haggling. (Doria bought The House of the Hanged Man at the 1874 exhibition.)",
+     "rewards": {
+      "money": 10
+     }
+    },
+    {
+     "id": "more",
+     "label": "Ask for more: it's your best picture",
+     "text": "He laughs, and pays it.",
+     "rewards": {
+      "money": 25
+     },
+     "requires": {
+      "commerce": 3
+     }
+    },
+    {
+     "id": "seen",
+     "label": "Let him name the price, so long as it hangs where people see it",
+     "text": "He promises it will hang in his salon, among the Corots.",
+     "rewards": {
+      "rep": 2
+     }
+    }
+   ]
+  },
+  {
    "id": "sold",
    "title": "A buyer",
    "intro": "Not everyone laughs. A collector has been back three times to look at the cottage in the lane.",

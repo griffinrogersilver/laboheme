@@ -150,6 +150,52 @@
    ]
   },
   {
+   "id": "dashes",
+   "title": "The dashes",
+   "intro": "Scribner's Magazine is printing the novel as a serial, and the Boston police have banned the June issue. Max Perkins writes: some of the soldiers' words will have to go from the book.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:hemingway_1929:dashes",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "accept",
+     "label": "Let Max put dashes where the words were",
+     "text": "The book comes out with blanks in it, and everyone knows exactly what goes there. (It did.)",
+     "rewards": {
+      "rep": 1
+     }
+    },
+    {
+     "id": "fight",
+     "label": "Fight for every word",
+     "text": "You win a few back and lose the rest. Perkins sighs and keeps you.",
+     "rewards": {
+      "xp": {
+       "prose": 30
+      }
+     },
+     "requires": {
+      "prose": 6
+     }
+    },
+    {
+     "id": "spain",
+     "label": "Leave it to Max and go to Spain for the summer",
+     "text": "Pamplona again, and the bulls. The proofs follow you there.",
+     "rewards": {
+      "needs": {
+       "inspiration": 15
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "published",
    "title": "Published",
    "intro": "Scribner's will serialise the novel and bring it out in September.",
