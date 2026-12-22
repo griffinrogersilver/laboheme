@@ -26,6 +26,9 @@ const SIZES := {
 	"sacre_coeur": Vector2i(6, 6),
 	"house_number": Vector2i(1, 1),
 	"memorial_plaque": Vector2i(1, 1),   # day 210: the plaques of August 1944
+	"bicycle": Vector2i(1, 1),   # day 210: riders on the road (painted facing left, like the cars)
+	"triporteur": Vector2i(2, 1),
+	"scooter": Vector2i(1, 1),
 	# day 210: furniture for the walk-in interiors (academy, Drouot, printing works, backstage, hospital)
 	"bed": Vector2i(1, 2),
 	"chair_row": Vector2i(4, 1),
@@ -78,6 +81,9 @@ static func paint(kind: String, img: Image, rng: RandomNumberGenerator, variant:
 		"sacre_coeur": _sacre_coeur(img)
 		"house_number": _house_number(img)
 		"memorial_plaque": _memorial_plaque(img)
+		"bicycle": _bicycle(img, rng, variant)
+		"triporteur": _triporteur(img, rng)
+		"scooter": _scooter(img, rng)
 		"bed": _bed(img)
 		"chair_row": _chair_row(img)
 		"rostrum": _rostrum(img)
@@ -699,3 +705,51 @@ static func _pew(img: Image) -> void:
 	_rect(img, 1, 2, 46, 4, WOOD.darkened(0.2))
 	_rect(img, 1, 6, 46, 7, WOOD)
 	_rect(img, 1, 6, 46, 1, WOOD_HI)
+
+
+
+# --- Day 210: two and three wheels ---------------------------------------------------------------
+static func _rider(img: Image, rng: RandomNumberGenerator, x: int, y: int) -> void:
+	var coat := Color.from_hsv(rng.randf(), 0.35, rng.randf_range(0.25, 0.55))
+	_rect(img, x, y, 4, 5, coat)   # body, leaning forward
+	_rect(img, x - 1, y + 1, 2, 2, coat)   # arm to the bars
+	_rect(img, x + 1, y - 3, 3, 3, Color(0.9, 0.75, 0.6))   # head
+	if rng.randf() < 0.6:
+		_rect(img, x + 1, y - 4, 3, 1, Color(0.2, 0.18, 0.16))   # a cap or a beret
+	_rect(img, x + 1, y + 5, 2, 3, coat.darkened(0.3))   # leg to the pedal
+
+
+## A bicycle with its rider, facing left. Variant 1 has a basket and a baguette.
+static func _bicycle(img: Image, rng: RandomNumberGenerator, variant: int) -> void:
+	_wheel(img, 3, 12, 3, IRON, Color(0.5, 0.5, 0.52))
+	_wheel(img, 12, 12, 3, IRON, Color(0.5, 0.5, 0.52))
+	_rect(img, 4, 10, 8, 1, Color(0.15, 0.3, 0.5))   # the frame
+	_rect(img, 3, 8, 1, 4, IRON)   # fork and bars
+	_rect(img, 2, 7, 3, 1, IRON)
+	_rider(img, rng, 7, 4)
+	if variant == 1:
+		_rect(img, 0, 8, 3, 2, Color(0.6, 0.45, 0.25))   # basket
+		_rect(img, 0, 6, 1, 3, Color(0.85, 0.65, 0.35))   # the baguette
+
+
+## A delivery tricycle: a box on two front wheels, the rider behind.
+static func _triporteur(img: Image, rng: RandomNumberGenerator) -> void:
+	_rect(img, 1, 3, 13, 8, Color(0.75, 0.2, 0.15))   # the box, painted with the shop's colour
+	_rect(img, 2, 5, 11, 1, Color(0.95, 0.85, 0.5))
+	_wheel(img, 4, 12, 3, IRON, Color(0.5, 0.5, 0.52))
+	_wheel(img, 11, 12, 3, IRON, Color(0.5, 0.5, 0.52))
+	_wheel(img, 26, 12, 3, IRON, Color(0.5, 0.5, 0.52))
+	_rect(img, 14, 10, 12, 1, IRON)
+	_rider(img, rng, 20, 4)
+
+
+## A scooter with its rider.
+static func _scooter(img: Image, rng: RandomNumberGenerator) -> void:
+	var body := [Color(0.55, 0.75, 0.8), Color(0.85, 0.8, 0.6), Color(0.7, 0.2, 0.2)][rng.randi() % 3]
+	_wheel(img, 3, 13, 2, IRON, Color(0.5, 0.5, 0.52))
+	_wheel(img, 12, 13, 2, IRON, Color(0.5, 0.5, 0.52))
+	_rect(img, 2, 8, 2, 4, body)   # the front shield
+	_rect(img, 4, 11, 7, 2, body)
+	_rect(img, 9, 8, 5, 4, body)   # the rear cowl
+	_rect(img, 2, 6, 3, 1, IRON)
+	_rider(img, rng, 8, 3)

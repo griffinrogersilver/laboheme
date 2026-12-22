@@ -748,7 +748,9 @@ whose glance are invented.
 
 The passers-by, dogs, cats and pigeons are anonymous and invented. The traffic follows the
 period: horse cabs and omnibuses to the 1880s, motor taxis from the 1920s, the Citroën Traction
-Avant (from 1934) in 1947 and the 2CV (from 1948) in 1971. What the named people carry (easels,
+Avant (from 1934) in 1947 and the 2CV (from 1948) in 1971. From 1925 there are bicycles, some with a
+baguette in the basket, and shop delivery tricycles (triporteurs) until the late 1940s; scooters
+in 1971. What the named people carry (easels,
 sketchbooks, pipes) is the game's shorthand for their work and habits.
 
 **More street trades (day 210).** Knife grinders, glaziers with panes on their backs, coal men in

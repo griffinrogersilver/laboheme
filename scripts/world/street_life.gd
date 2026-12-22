@@ -191,6 +191,8 @@ func _add_car() -> void:
 	s.position = Vector2(-size.x * T if right else w_px + size.x * T, lane_y - size.y * T * 0.5 + 6)
 	add_child(s)
 	var speed := rng.randf_range(34.0, 48.0) if kind in ["fiacre", "horse_omnibus", "cart"] else rng.randf_range(60.0, 85.0)
+	if kind in ["bicycle", "triporteur"]:
+		speed = rng.randf_range(28.0, 40.0)   # day 210: riders, slower than the cars
 	cars.append({"node": s, "speed": speed if right else -speed, "kind": kind})
 
 
