@@ -923,6 +923,22 @@ for _n in (load("npcs.json") or []):
     if "activity" in _n and _n["activity"] not in _ACTS:
         errors.append(f"npc {_n['id']}: unknown activity {_n['activity']!r}")
 
+# Day 209: scenes at each life's haunts.
+_vg = load("vignettes.json") or {}
+_vids = set()
+for _who, _items in _vg.get("lives", {}).items():
+    if _who not in characters:
+        errors.append(f"vignettes: unknown life {_who}")
+    for _v in _items:
+        if _v["id"] in _vids:
+            errors.append(f"vignettes: duplicate id {_v['id']}")
+        _vids.add(_v["id"])
+        if _v.get("need") not in ("inspiration", "social", "energy", "hunger", "health"):
+            errors.append(f"vignette {_v['id']}: unknown need {_v.get('need')}")
+        for _k in ("location", "title", "text"):
+            if not _v.get(_k):
+                errors.append(f"vignette {_v['id']}: missing {_k}")
+
 # Day 209: street life by era. Horse cabs and omnibuses only before the 1930s, motor cars only
 # from 1925, and every look a real colour.
 _sl = load("street_life.json") or {}

@@ -1,0 +1,488 @@
+{
+ "note": "Day 209: small scenes at each life's haunts, shown once the first time you open that place in your life's own era (scripts/systems/vignettes.gd).",
+ "lives": {
+  "rimbaud": [
+   {
+    "id": "rimbaud_cafe",
+    "location": "cafe",
+    "title": "At the Café du Rat Mort",
+    "text": "You and Verlaine take the corner table at the Rat Mort on the place Pigalle. When the waiter asks you to keep your voices down, you answer him in verse.",
+    "need": "inspiration"
+   },
+   {
+    "id": "rimbaud_bookshop",
+    "location": "bookshop",
+    "title": "Lemerre's",
+    "text": "Lemerre publishes the Parnassians, the careful poets you came to Paris to overturn. You leaf through their volumes and put them back, one by one, a little out of order.",
+    "need": "inspiration"
+   },
+   {
+    "id": "rimbaud_park",
+    "location": "park",
+    "title": "The Luxembourg",
+    "text": "You sit in the Luxembourg with a notebook and a borrowed pipe. A guard tells you to sit properly on the bench. You don't.",
+    "need": "inspiration"
+   }
+  ],
+  "verlaine": [
+   {
+    "id": "verlaine_home",
+    "location": "home",
+    "title": "Rue Nicolet",
+    "text": "Georges is teething and Mathilde hasn't slept. You promise to come straight home tonight, and you mean it.",
+    "need": "social"
+   },
+   {
+    "id": "verlaine_salon",
+    "location": "salon",
+    "title": "Nina de Villard's",
+    "text": "At Nina de Villard's the piano never stops and nobody asks where you've been. Someone recites one of your Fêtes galantes back to you.",
+    "need": "inspiration"
+   },
+   {
+    "id": "verlaine_bookshop",
+    "location": "bookshop",
+    "title": "Lemerre's",
+    "text": "Lemerre published your first books. He asks, kindly, when the next one is coming.",
+    "need": "inspiration"
+   }
+  ],
+  "cezanne": [
+   {
+    "id": "cezanne_studio",
+    "location": "studio",
+    "title": "The third time",
+    "text": "You scrape the canvas down for the third time. The apple is still not right. The apple has started to wrinkle.",
+    "need": "inspiration"
+   },
+   {
+    "id": "cezanne_market",
+    "location": "market",
+    "title": "Apples",
+    "text": "At Les Halles you buy apples for the studio, not to eat. They'll sit on the table for weeks while you paint them.",
+    "need": "inspiration"
+   },
+   {
+    "id": "cezanne_cafe",
+    "location": "cafe",
+    "title": "Pissarro",
+    "text": "Pissarro talks you into the open air: come to Pontoise, paint what's in front of you. You grumble, and pack your box. (Cézanne joined him at Pontoise in 1872.)",
+    "need": "social"
+   }
+  ],
+  "monet": [
+   {
+    "id": "monet_cafe",
+    "location": "cafe",
+    "title": "The Guerbois",
+    "text": "At the Guerbois, Manet holds court and Degas argues with everyone. You and Renoir sit at the end of the table with one coffee between you.",
+    "need": "social"
+   },
+   {
+    "id": "monet_gallery",
+    "location": "gallery",
+    "title": "Upstairs at Nadar's",
+    "text": "Upstairs at Nadar's, visitors laugh in front of your harbour at sunrise. One woman stays longer than the rest, and doesn't laugh.",
+    "need": "inspiration"
+   },
+   {
+    "id": "monet_quay",
+    "location": "quay",
+    "title": "The Quai du Louvre",
+    "text": "You set up on the Quai du Louvre and paint the river, the traffic and the plane trees, as you did here in 1867.",
+    "need": "inspiration"
+   }
+  ],
+  "renoir": [
+   {
+    "id": "renoir_cafe",
+    "location": "cafe",
+    "title": "Bread",
+    "text": "Monet looks hungry again. You split your dinner with him, as you did in the hungry summer of 1869, when you brought the Monets bread.",
+    "need": "social"
+   },
+   {
+    "id": "renoir_cabaret",
+    "location": "cabaret",
+    "title": "The Folies Bergère",
+    "text": "The lights, the dresses, the faces: you sketch three of them on the back of the programme.",
+    "need": "inspiration"
+   },
+   {
+    "id": "renoir_park",
+    "location": "park",
+    "title": "Parc Monceau",
+    "text": "Nannies, children with hoops, sunlight through the chestnut leaves. You'd paint this all day if anyone would buy it.",
+    "need": "inspiration"
+   }
+  ],
+  "van_gogh": [
+   {
+    "id": "van_gogh_cafe",
+    "location": "cafe",
+    "title": "Japanese prints",
+    "text": "Agostina Segatori's Tambourin, with Japanese prints on the walls. You hung them there yourself. (Van Gogh showed his prints at the Tambourin in 1887.)",
+    "need": "inspiration"
+   },
+   {
+    "id": "van_gogh_market",
+    "location": "market",
+    "title": "On credit",
+    "text": "Père Tanguy lets you have colours on credit again. His wife is not pleased, and says so.",
+    "need": "social"
+   },
+   {
+    "id": "van_gogh_park",
+    "location": "park",
+    "title": "The hill",
+    "text": "Up the hill: the vegetable gardens, the windmills, the allotments. You paint them in the bright colours Paris has taught you.",
+    "need": "inspiration"
+   }
+  ],
+  "lautrec": [
+   {
+    "id": "lautrec_cabaret",
+    "location": "cabaret",
+    "title": "Monseigneur",
+    "text": "At the Chat Noir, Salis greets you with a bow and a mock-solemn title, as he greets everyone. You draw the room instead of listening.",
+    "need": "inspiration"
+   },
+   {
+    "id": "lautrec_studio",
+    "location": "studio",
+    "title": "At Cormon's",
+    "text": "At Cormon's the students compare their careful studies. Yours is the one where the model looks bored, and real.",
+    "need": "inspiration"
+   },
+   {
+    "id": "lautrec_park",
+    "location": "park",
+    "title": "The steps",
+    "text": "You climb the steps slowly with your cane, and stop halfway to sketch a washerwoman resting her basket.",
+    "need": "inspiration"
+   }
+  ],
+  "valadon": [
+   {
+    "id": "valadon_studio",
+    "location": "studio",
+    "title": "On the dais",
+    "text": "You pose for the class, and memorise how each of them gets the shoulder wrong.",
+    "need": "inspiration"
+   },
+   {
+    "id": "valadon_home",
+    "location": "home",
+    "title": "Maurice",
+    "text": "At home Maurice, not yet four, draws on everything. You don't stop him.",
+    "need": "social"
+   },
+   {
+    "id": "valadon_cabaret",
+    "location": "cabaret",
+    "title": "The model",
+    "text": "At the Chat Noir you're the model everyone knows and the painter nobody knows yet.",
+    "need": "inspiration"
+   }
+  ],
+  "satie": [
+   {
+    "id": "satie_cabaret",
+    "location": "cabaret",
+    "title": "Second piano",
+    "text": "You play the second piano at the Chat Noir. Nobody is listening, which suits you. (Satie was the Chat Noir's second pianist from 1887.)",
+    "need": "inspiration"
+   },
+   {
+    "id": "satie_park",
+    "location": "park",
+    "title": "The walk",
+    "text": "You walk everywhere, by the same way, stopping under the lamps to write in your notebook.",
+    "need": "inspiration"
+   },
+   {
+    "id": "satie_cafe",
+    "location": "cafe",
+    "title": "Gymnopédies",
+    "text": "At the Tambourin you hum something slow and strange. A painter at the next table asks what it is. You say it isn't finished.",
+    "need": "inspiration"
+   }
+  ],
+  "stein": [
+   {
+    "id": "stein_salon",
+    "location": "salon",
+    "title": "Saturday",
+    "text": "Saturday evening at the rue de Fleurus: pictures up to the ceiling, Picasso's portrait of you among them. Alice sees to the wives.",
+    "need": "social"
+   },
+   {
+    "id": "stein_park",
+    "location": "park",
+    "title": "Sentences",
+    "text": "You walk in the Luxembourg and talk, as always, about sentences: how they start, and how they refuse to end.",
+    "need": "inspiration"
+   },
+   {
+    "id": "stein_gallery",
+    "location": "gallery",
+    "title": "Names",
+    "text": "At Rosenberg's you tell the dealer which young painters will matter. He writes the names down.",
+    "need": "social"
+   }
+  ],
+  "hemingway": [
+   {
+    "id": "hemingway_bookshop",
+    "location": "bookshop",
+    "title": "Turgenev",
+    "text": "Sylvia Beach lends you the books you can't afford. You take Turgenev home again.",
+    "need": "inspiration"
+   },
+   {
+    "id": "hemingway_park",
+    "location": "park",
+    "title": "An empty stomach",
+    "text": "Hungry, you walk through the Luxembourg, where there's nothing to smell but chestnuts, and the Cézannes in the museum look better on an empty stomach.",
+    "need": "inspiration"
+   },
+   {
+    "id": "hemingway_cafe",
+    "location": "cafe",
+    "title": "The Dôme",
+    "text": "You keep away from the Dôme crowd and write at the Closerie, but today you stop for a coffee and leave before anyone can talk about writing.",
+    "need": "social"
+   }
+  ],
+  "fitzgerald": [
+   {
+    "id": "fitzgerald_cafe",
+    "location": "cafe",
+    "title": "Gatsby",
+    "text": "At the Dôme they know who wrote Gatsby. Not all of them have read it.",
+    "need": "social"
+   },
+   {
+    "id": "fitzgerald_bookshop",
+    "location": "bookshop",
+    "title": "Nearly finished",
+    "text": "Sylvia asks how the new novel is going. Nearly finished, you say.",
+    "need": "social"
+   },
+   {
+    "id": "fitzgerald_cabaret",
+    "location": "cabaret",
+    "title": "Another bottle",
+    "text": "Le Boeuf sur le Toit: jazz, champagne, Cocteau at the bar. Zelda wants to dance; you want another bottle.",
+    "need": "social"
+   }
+  ],
+  "colette": [
+   {
+    "id": "colette_market",
+    "location": "market",
+    "title": "Peaches",
+    "text": "At the Marché d'Aligre you buy peaches and argue about them with the seller, which is half the pleasure.",
+    "need": "inspiration"
+   },
+   {
+    "id": "colette_cabaret",
+    "location": "cabaret",
+    "title": "Chéri",
+    "text": "At the Boeuf sur le Toit, everyone knows the author of Chéri. Several men want to tell you about their mothers.",
+    "need": "social"
+   },
+   {
+    "id": "colette_park",
+    "location": "park",
+    "title": "A cat",
+    "text": "In the Luxembourg you watch a cat stalk a pigeon, and take notes on both.",
+    "need": "inspiration"
+   }
+  ],
+  "baker": [
+   {
+    "id": "baker_cabaret",
+    "location": "cabaret",
+    "title": "Until dawn",
+    "text": "After the show at the Champs-Élysées you come here to dance until dawn.",
+    "need": "social"
+   },
+   {
+    "id": "baker_cafe",
+    "location": "cafe",
+    "title": "Sit still",
+    "text": "At the Dôme the painters ask to draw you. You say yes to all of them, and don't sit still for any.",
+    "need": "social"
+   },
+   {
+    "id": "baker_market",
+    "location": "market",
+    "title": "A pear",
+    "text": "At the market people stare, and smile. A woman gives you a pear for nothing.",
+    "need": "inspiration"
+   }
+  ],
+  "picasso": [
+   {
+    "id": "picasso_gallery",
+    "location": "gallery",
+    "title": "Next door",
+    "text": "Paul Rosenberg's gallery on the rue La Boétie, and your flat next door. (Picasso lived beside his dealer from 1918.)",
+    "need": "social"
+   },
+   {
+    "id": "picasso_studio",
+    "location": "studio",
+    "title": "At night",
+    "text": "You paint at night, as always. Olga is asleep, and Paulo too.",
+    "need": "inspiration"
+   },
+   {
+    "id": "picasso_cafe",
+    "location": "cafe",
+    "title": "The young ones",
+    "text": "At the Dôme the young surrealists want you to join them. You let them want.",
+    "need": "inspiration"
+   }
+  ],
+  "kiki": [
+   {
+    "id": "kiki_cafe",
+    "location": "cafe",
+    "title": "La Coupole",
+    "text": "La Coupole has been open two years and is always packed. Everybody knows you; half of them owe you a drink.",
+    "need": "social"
+   },
+   {
+    "id": "kiki_cabaret",
+    "location": "cabaret",
+    "title": "The Bal Nègre",
+    "text": "At the Bal Nègre on the rue Blomet you dance the beguine until your shoes give out.",
+    "need": "social"
+   },
+   {
+    "id": "kiki_bookshop",
+    "location": "bookshop",
+    "title": "Memoirs",
+    "text": "Your memoirs come out this year. You read the proofs and laugh at your own life.",
+    "need": "inspiration"
+   }
+  ],
+  "dali": [
+   {
+    "id": "dali_salon",
+    "location": "salon",
+    "title": "Six o'clock",
+    "text": "At the Café Cyrano the surrealists meet at six. Breton looks at your pictures for a long time without speaking.",
+    "need": "social"
+   },
+   {
+    "id": "dali_gallery",
+    "location": "gallery",
+    "title": "Goemans",
+    "text": "Camille Goemans is hanging your first Paris show, for November.",
+    "need": "inspiration"
+   },
+   {
+    "id": "dali_park",
+    "location": "park",
+    "title": "Laughter",
+    "text": "You walk in the Luxembourg and cannot stop laughing, and cannot say why.",
+    "need": "inspiration"
+   }
+  ],
+  "beauvoir": [
+   {
+    "id": "beauvoir_cafe",
+    "location": "cafe",
+    "title": "Nine o'clock",
+    "text": "The Flore at nine: the stove, the same table, the same notebook.",
+    "need": "inspiration"
+   },
+   {
+    "id": "beauvoir_bookshop",
+    "location": "bookshop",
+    "title": "The book",
+    "text": "At Gallimard they ask about your next book. You've begun to think about women, and why nobody has written about them properly.",
+    "need": "inspiration"
+   },
+   {
+    "id": "beauvoir_cabaret",
+    "location": "cabaret",
+    "title": "Le Tabou",
+    "text": "Le Tabou: a cellar full of young people in black who call themselves existentialists. They want to shake your hand.",
+    "need": "social"
+   }
+  ],
+  "sartre": [
+   {
+    "id": "sartre_salon",
+    "location": "salon",
+    "title": "Quotable",
+    "text": "At the Deux Magots reporters wait for you to say something quotable. You do.",
+    "need": "social"
+   },
+   {
+    "id": "sartre_cabaret",
+    "location": "cabaret",
+    "title": "The trumpet",
+    "text": "Boris Vian plays the trumpet in the cellar of the Tabou. You stay for one drink and leave to write.",
+    "need": "inspiration"
+   },
+   {
+    "id": "sartre_bookshop",
+    "location": "bookshop",
+    "title": "Gallimard",
+    "text": "Gallimard's office: a contract, an advance, a deadline you won't keep.",
+    "need": "inspiration"
+   }
+  ],
+  "morrison": [
+   {
+    "id": "morrison_cafe",
+    "location": "cafe",
+    "title": "Nobody looks",
+    "text": "You sit at the Flore with a notebook and a grown-out beard, and nobody recognises you, or they're too polite to say.",
+    "need": "inspiration"
+   },
+   {
+    "id": "morrison_park",
+    "location": "park",
+    "title": "The arcades",
+    "text": "You read under the arcades of the Place des Vosges, where Victor Hugo lived.",
+    "need": "inspiration"
+   },
+   {
+    "id": "morrison_market",
+    "location": "market",
+    "title": "Like everyone",
+    "text": "At the Marché des Enfants Rouges you buy bread, cheese and wine like everyone else, and that's the point.",
+    "need": "social"
+   }
+  ],
+  "kerlan": [
+   {
+    "id": "kerlan_cabaret",
+    "location": "cabaret",
+    "title": "Unaccompanied",
+    "text": "The Circus is all amplifiers. You sing one Breton song unaccompanied, and the room goes quiet.",
+    "need": "inspiration"
+   },
+   {
+    "id": "kerlan_market",
+    "location": "market",
+    "title": "An accent",
+    "text": "A crêpe seller at the market hears your accent and asks which village. Then the price goes down.",
+    "need": "social"
+   },
+   {
+    "id": "kerlan_park",
+    "location": "park",
+    "title": "Your song",
+    "text": "Students in the Place des Vosges are passing a guitar round. They know one of your songs, almost.",
+    "need": "inspiration"
+   }
+  ]
+ }
+}
