@@ -69,6 +69,8 @@ func _process(delta: float) -> void:
 	if state == "play":
 		var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 		var act := Input.is_action_pressed("interact") or _pointer_down
+		if dir == Vector2.ZERO and _pointer_down:
+			dir = pointer_dir()
 		step(delta, dir, act)
 	queue_redraw()
 
@@ -154,7 +156,7 @@ func _draw() -> void:
 	elif state == "intro":
 		_card(font, String(work.get("title", "")),
 			"%s · %s · %s" % [work.get("artist", ""), work.get("year", ""), work.get("kind", "")],
-			"%s\n\n%s" % [work.get("blurb", ""), work.get("how", "")], "E or click — begin    Esc — back")
+			"%s\n\n%s" % [work.get("blurb", ""), work.get("how", "")], "E or click — begin    Esc — back    (A / B on a gamepad)")
 	else:
 		var best := Gallery.best(String(work.get("id", "")))
 		var head := "%d%%%s" % [score, "  — a new best" if new_best else ("   (best %d%%)" % best if best >= 0 else "")]
@@ -198,6 +200,22 @@ func _draw_level() -> void:
 
 func _on_pointer(_pos: Vector2, _down: bool) -> void:
 	pass
+
+
+## Day 209: hold the mouse button and the player walks toward the pointer, in every level
+## with a walking figure (`me`, `boat` or `me_x`). Levels that use the pointer themselves
+## (painting, placing) override _on_pointer instead.
+func pointer_dir() -> Vector2:
+	var at = null
+	for prop in ["me", "boat"]:
+		if get(prop) is Vector2:
+			at = get(prop)
+	if at == null and get("me_x") is float:
+		at = Vector2(float(get("me_x")), _pointer.y)
+	if at == null:
+		return Vector2.ZERO
+	var d: Vector2 = _pointer - (at as Vector2)
+	return Vector2.ZERO if d.length() < 4.0 else d.limit_length(24.0) / 24.0
 
 
 ## A simple player for tests and the smoke run: returns [dir, act] for the next tick.
