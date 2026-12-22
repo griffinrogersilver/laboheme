@@ -3628,6 +3628,10 @@ func test_demons() -> void:
 	Game.bump("step_done:van_gogh:theo_plea")
 	check(DM.check() and DM.is_near() and DM.actions_at("home").size() == 1, "after Theo's plea, Melancholy comes, and waits at home")
 	Game.ui_lock = 0
+	var backed = DM.make_fight(776)
+	DM.settle(backed)
+	check(DM.is_near(), "backing out before the fight begins leaves it waiting at home")
+	backed.free()
 	var lv = DM.make_fight(777)
 	lv.begin()
 	var guard := 0

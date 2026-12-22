@@ -77,7 +77,7 @@ static func make_fight(seed_value: int = 0):
 		"kind": "a hard night", "seconds": 75, "whispers": d.get("whispers", []), "weapon": d.get("weapon", ""),
 		"friend": d.get("friend", ""), "look": Data.characters.get(Game.character_id, {}).get("look", {}),
 		"blurb": String(d.get("intro", "")),
-		"how": "Move to dodge what it whispers. Hold E to answer with %s. When %s appears as a light, go to it: it will shield you for a while." % [d.get("weapon", ""), d.get("friend", "a friend")],
+		"how": "Move to dodge what it whispers. Hold E to answer with %s. When a blue light appears (%s), go to it: it will shield you for a while." % [d.get("weapon", ""), d.get("friend", "a friend")],
 		"about": String(cfg().get("help_line", ""))}, seed_value)
 	return lv
 
@@ -85,6 +85,8 @@ static func make_fight(seed_value: int = 0):
 ## After the fight: what it cost or gave, and the card that says so.
 static func settle(lv) -> void:
 	var d := mine()
+	if lv.state == "intro":
+		return   # backed out before it began: it's still waiting at home
 	Game.flags.erase("demon_near")
 	if lv.won():
 		Game.bump("demons_faced")

@@ -379,9 +379,10 @@ func _ready() -> void:
 		print("HOST demon opened=%s" % [main._demon != null])
 		if main._demon != null:
 			await _shot("36j_demon_intro_lautrec")
-			main._demon.leave()
+			main._demon.leave()   # backing out at the intro leaves it waiting
 			await _frames(3)
-	print("HOST demon closed=%s ui_lock=%d near=%s" % [main._demon == null, Game.ui_lock, Game.has_flag("demon_near")])
+	print("HOST demon closed=%s ui_lock=%d still_near=%s" % [main._demon == null, Game.ui_lock, Game.has_flag("demon_near")])
+	Game.flags.erase("demon_near")
 	_close_cards()
 	Game.character_id = char_was
 	Game.era_id = "1874"
