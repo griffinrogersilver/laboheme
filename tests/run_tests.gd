@@ -3684,6 +3684,7 @@ func test_cafe_job() -> void:
 		lv.step(1.0 / 30.0, mv[0], mv[1])
 		guard += 1
 	check(lv.served >= 8, "a good waiter serves most of a shift (%d of %d)" % [lv.served, lv.target])
+	check(not lv.can_encore(), "a shift offers no encore, so the end card always goes back to the café")
 	var idle = CJ.make_shift(4242)
 	idle.begin()
 	for i in 2700:
