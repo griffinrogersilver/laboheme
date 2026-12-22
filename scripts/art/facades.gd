@@ -45,9 +45,12 @@ const SHOPS := {
 static var _cache := {}
 
 
-## The painted building, cached. `lit` lights a share of the windows (evening and night).
-static func building(spec: Dictionary, pal: Dictionary, lit: bool) -> ImageTexture:
-	var key := "%s|%s|%s" % [JSON.stringify(spec), JSON.stringify(pal), lit]
+## The painted building, cached. `lit` is the share of windows lit (0 by day, about half in the
+## evening, a few late at night); `true` means the old evening half. Each window has its own fixed
+## draw, so as the share falls the same windows stay lit and the others go dark one by one.
+static func building(spec: Dictionary, pal: Dictionary, lit) -> ImageTexture:
+	var share: float = (0.45 if lit else 0.0) if lit is bool else float(lit)
+	var key := "%s|%s|%.2f" % [JSON.stringify(spec), JSON.stringify(pal), share]
 	if _cache.has(key):
 		return _cache[key]
 	var w := int(spec.get("w", 4)) * T
@@ -69,34 +72,34 @@ static func building(spec: Dictionary, pal: Dictionary, lit: bool) -> ImageTextu
 	match style:
 		"haussmann":
 			_mansard(img, w, roof_h, rng)
-			_floors(img, w, roof_h, h - shop_h, wall, rng, lit, 11, 7, 12, true, Color(), false)
+			_floors(img, w, roof_h, h - shop_h, wall, rng, share, 11, 7, 12, true, Color(), false)
 			_cornice(img, w, roof_h, wall)
 		"plaster":
 			_tile_roof(img, w, roof_h, rng)
-			_floors(img, w, roof_h, h - shop_h, wall, rng, lit, 9, 7, 13, false, shutter, true)
+			_floors(img, w, roof_h, h - shop_h, wall, rng, share, 9, 7, 13, false, shutter, true)
 		"timber":
 			_tile_roof(img, w, roof_h, rng)
 			_timbering(img, w, roof_h, h - shop_h, rng)
-			_floors(img, w, roof_h, h - shop_h, wall, rng, lit, 8, 6, 14, false, shutter, false)
+			_floors(img, w, roof_h, h - shop_h, wall, rng, share, 8, 6, 14, false, shutter, false)
 		"atelier":
 			_tile_roof(img, w, roof_h, rng)
 			_bricks(img, 0, roof_h, w, h - roof_h - shop_h, wall)
-			_studio_window(img, w, roof_h, lit, rng)
-			_floors(img, w, roof_h + 16, h - shop_h, wall, rng, lit, 10, 8, 13, false, Color(), false)
+			_studio_window(img, w, roof_h, share, rng)
+			_floors(img, w, roof_h + 16, h - shop_h, wall, rng, share, 10, 8, 13, false, Color(), false)
 		"deco":
 			_deco_top(img, w, roof_h, wall)
 			_fins(img, w, roof_h, h - shop_h, wall)
-			_floors(img, w, roof_h + 2, h - shop_h, wall, rng, lit, 12, 8, 12, false, Color(), false)
+			_floors(img, w, roof_h + 2, h - shop_h, wall, rng, share, 12, 8, 12, false, Color(), false)
 		"cottage":   # day 205 (owner's choice for Rozven): granite and slate
 			_slate_roof(img, w, roof_h, rng)
 			_granite(img, 0, roof_h, w, h - roof_h, wall, rng)
-			_floors(img, w, roof_h + 6, h - 4, wall, rng, lit, 26, 8, 18, false, shutter, false)   # one row of shuttered windows
+			_floors(img, w, roof_h + 6, h - 4, wall, rng, share, 26, 8, 18, false, shutter, false)   # one row of shuttered windows
 		"cafe":
 			_mansard(img, w, roof_h, rng)
-			_floors(img, w, roof_h, h - shop_h, wall, rng, lit, 11, 7, 12, true, Color(), false)
+			_floors(img, w, roof_h, h - shop_h, wall, rng, share, 11, 7, 12, true, Color(), false)
 			_cornice(img, w, roof_h, wall)
 	if style != "cottage":   # a cottage has no shop row
-		_shopfront(img, w, h, shop_h, spec, style, wall, rng, lit)
+		_shopfront(img, w, h, shop_h, spec, style, wall, rng, share)
 	if spec.has("door"):
 		_door(img, int(spec["door"]) * T, h, wall, rng)
 	var tex := ImageTexture.create_from_image(img)
@@ -160,14 +163,14 @@ static func _cornice(img: Image, w: int, y: int, wall: Color) -> void:
 
 
 ## Rows of windows between y0 and y1. Spacing and size vary by style.
-static func _floors(img: Image, w: int, y0: int, y1: int, wall: Color, rng: RandomNumberGenerator, lit: bool,
+static func _floors(img: Image, w: int, y0: int, y1: int, wall: Color, rng: RandomNumberGenerator, lit: float,
 		pitch: int, win_w: int, floor_h: int, balcony: bool, shutter: Color, crooked: bool) -> void:
 	var y := y0 + 3
 	while y + floor_h - 2 <= y1:
 		var x := (w % pitch) / 2 + (pitch - win_w) / 2
 		while x + win_w <= w - 1:
 			var jitter := (rng.randi() % 3 - 1) if crooked else 0
-			var glow := lit and rng.randf() < 0.45
+			var glow := rng.randf() < lit   # always drawn, so each window keeps its own place in the evening
 			var wy := y + jitter
 			var wh := floor_h - 5
 			_rect(img, x - 1, wy - 1, win_w + 2, wh + 2, wall.darkened(0.3))
@@ -237,11 +240,11 @@ static func _slate_roof(img: Image, w: int, roof_h: int, rng: RandomNumberGenera
 	_rect(img, 3, 0, 6, 2, Color(0.35, 0.34, 0.32))
 
 
-static func _studio_window(img: Image, w: int, y: int, lit: bool, rng: RandomNumberGenerator) -> void:
+static func _studio_window(img: Image, w: int, y: int, lit: float, rng: RandomNumberGenerator) -> void:
 	var x0 := 4
 	var ww := w - 8
 	_rect(img, x0 - 1, y + 1, ww + 2, 13, IRON)
-	var glow := lit and rng.randf() < 0.7
+	var glow := rng.randf() < minf(1.0, lit * 1.5)   # painters work late
 	for x in range(x0, x0 + ww):
 		for yy in range(y + 2, y + 13):
 			var bar := (x - x0) % 5 == 4 or (yy - y - 2) % 5 == 4
@@ -262,7 +265,7 @@ static func _fins(img: Image, w: int, y0: int, y1: int, wall: Color) -> void:
 		_rect(img, x, y0, 2, y1 - y0, wall.darkened(0.12))
 
 
-static func _shopfront(img: Image, w: int, h: int, shop_h: int, spec: Dictionary, style: String, wall: Color, rng: RandomNumberGenerator, lit: bool) -> void:
+static func _shopfront(img: Image, w: int, h: int, shop_h: int, spec: Dictionary, style: String, wall: Color, rng: RandomNumberGenerator, lit: float) -> void:
 	var shop: String = spec.get("shop", "")
 	var y := h - shop_h
 	var info: Array = SHOPS.get(shop, ["", ""])
@@ -278,7 +281,7 @@ static func _shopfront(img: Image, w: int, h: int, shop_h: int, spec: Dictionary
 		var tw := txt.length() * 4 - 1
 		_text(img, (w - tw) / 2, y + 1, txt, Color(0.95, 0.85, 0.5) if style != "deco" else Color(0.85, 0.72, 0.35))
 	# display windows
-	var glow := lit and String(info[0]) != ""
+	var glow := lit >= 0.3 and String(info[0]) != ""   # shops stay lit in the evening, dark late
 	var x := 3
 	while x + 10 <= w - 3:
 		_rect(img, x, y + 9, 10, shop_h - 11, GLASS_LIT.darkened(0.1) if glow else GLASS.lightened(0.05))
@@ -377,3 +380,24 @@ static func _text(img: Image, x0: int, y0: int, text: String, c: Color) -> void:
 				var py := y0 + p / 3
 				if px >= 0 and px < img.get_width() and py >= 0 and py < img.get_height():
 					img.set_pixel(px, py, c)
+
+
+## Day 210: the share of windows lit at a given minute. Lamps go on from six, most of the street
+## is lit after supper, then the windows go out one by one; a few early risers before dawn.
+static func window_share(minute: int) -> float:
+	var h := float(minute) / 60.0
+	if h < 1.0:
+		return 0.15
+	if h < 5.0:
+		return 0.05
+	if h < 6.5:
+		return 0.12
+	if h < 18.0:
+		return 0.0
+	if h < 19.0:
+		return 0.25
+	if h < 22.0:
+		return 0.5
+	if h < 23.0:
+		return 0.35
+	return 0.22

@@ -1693,6 +1693,21 @@ func test_scene_data() -> void:
 			if day.get_pixel(x, y) != night.get_pixel(x, y):
 				diff += 1
 	check(diff > 0, "windows light up at night")
+	# day 210: windows go out one by one: every window lit late at night is lit in the evening too.
+	var evening: Image = F.building(sc.buildings[0], pal, F.window_share(20 * 60)).get_image()
+	var late: Image = F.building(sc.buildings[0], pal, F.window_share(3 * 60)).get_image()
+	var ev_lit := 0
+	var late_lit := 0
+	var stray := 0
+	for y in evening.get_height():
+		for x in evening.get_width():
+			var e := evening.get_pixel(x, y) != day.get_pixel(x, y)
+			var l := late.get_pixel(x, y) != day.get_pixel(x, y)
+			ev_lit += int(e)
+			late_lit += int(l)
+			stray += int(l and not e)
+	check(ev_lit > late_lit and stray == 0, "lights go out through the night, none come on (%d > %d, %d stray)" % [ev_lit, late_lit, stray])
+	check(F.window_share(12 * 60) == 0.0 and F.window_share(20 * 60) > F.window_share(23 * 60 + 30), "no lights at noon, fewer at midnight than at eight")
 	# day 91: the quay's props
 	var P = load("res://scripts/art/props.gd")
 	var kinds := {}
