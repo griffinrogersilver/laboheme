@@ -1,0 +1,19 @@
+{
+ "note": "Day 209: passers-by, traffic and animals on the streets, era by era (scripts/world/street_life.gd). Looks are for anonymous Parisians; nobody here is a real person.",
+ "eras": {
+  "1872": {"passers": 9, "vehicles": [["fiacre", 0], ["fiacre", 1], ["horse_omnibus", 0], ["cart", 0]], "pigeons": 7, "dogs": 1, "cats": 1,
+   "coats": ["#2a2a30", "#3a3040", "#4a3a2a", "#2e3a2e", "#5a4a3a"], "hats": ["#1a1a20", "#2a2420", "#3a2a1a"], "dresses": ["#3a2a3a", "#2a3a4a", "#5a3a2a", "#4a4a3a"], "skins": ["#e8c4a4", "#d8a888", "#c89070", "#f0d0b0"]},
+  "1874": {"passers": 9, "vehicles": [["fiacre", 0], ["horse_omnibus", 1], ["cart", 0]], "pigeons": 7, "dogs": 1, "cats": 1,
+   "coats": ["#2a2a30", "#3a3a4a", "#4a3a2a", "#2e3a2e"], "hats": ["#1a1a20", "#2a2420"], "dresses": ["#3a4a6a", "#6a4a5a", "#4a5a3a", "#5a3a2a"], "skins": ["#e8c4a4", "#d8a888", "#f0d0b0"]},
+  "1887": {"passers": 11, "vehicles": [["fiacre", 1], ["horse_omnibus", 2], ["cart", 0]], "pigeons": 8, "dogs": 2, "cats": 1,
+   "coats": ["#2a2a30", "#4a2a2a", "#3a3a4a", "#5a4a2a", "#2a3a4a"], "hats": ["#1a1a20", "#3a2a1a", "#5a4a3a"], "dresses": ["#6a2a3a", "#2a4a5a", "#7a5a3a", "#3a3a5a"], "skins": ["#e8c4a4", "#d8a888", "#c89070", "#f0d0b0"]},
+  "1925": {"passers": 12, "vehicles": [["motorcar", 0], ["motorcar", 0], ["fiacre", 1]], "pigeons": 8, "dogs": 2, "cats": 1,
+   "coats": ["#3a3a40", "#5a4a3a", "#2a3a5a", "#6a5a4a", "#2a2a2a"], "hats": ["#2a2a2a", "#7a6a4a", "#4a3a2a"], "dresses": ["#c08a6a", "#6a8ab0", "#2a2a2a", "#b04a4a", "#e0c8a0"], "skins": ["#e8c4a4", "#d8a888", "#8a5a3a", "#f0d0b0"]},
+  "1929": {"passers": 12, "vehicles": [["motorcar", 0], ["motorcar", 1]], "pigeons": 8, "dogs": 2, "cats": 1,
+   "coats": ["#3a3a40", "#5a4a3a", "#2a3a5a", "#2a2a2a"], "hats": ["#2a2a2a", "#7a6a4a"], "dresses": ["#c08a6a", "#6a8ab0", "#2a2a2a", "#8a3a5a"], "skins": ["#e8c4a4", "#d8a888", "#8a5a3a", "#f0d0b0"]},
+  "1947": {"passers": 10, "vehicles": [["motorcar", 1], ["motorcar", 1], ["cart", 0]], "pigeons": 8, "dogs": 1, "cats": 2,
+   "coats": ["#4a4a40", "#3a3a3a", "#5a4a3a", "#2a3a4a"], "hats": ["#3a3a3a", "#5a4a3a"], "dresses": ["#7a3a3a", "#3a5a6a", "#5a5a3a", "#2a2a2a"], "skins": ["#e8c4a4", "#d8a888", "#8a5a3a", "#f0d0b0"]},
+  "1971": {"passers": 13, "vehicles": [["motorcar", 2], ["motorcar", 2], ["motorcar", 1]], "pigeons": 9, "dogs": 2, "cats": 1,
+   "coats": ["#7a5a3a", "#3a5a8a", "#8a3a3a", "#5a7a3a", "#2a2a3a", "#c0a060"], "hats": [], "dresses": ["#c05a3a", "#3a7a8a", "#e0b040", "#6a3a7a"], "skins": ["#e8c4a4", "#d8a888", "#8a5a3a", "#5a3a2a", "#f0d0b0"]}
+ }
+}

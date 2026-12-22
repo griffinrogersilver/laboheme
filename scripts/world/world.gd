@@ -19,6 +19,8 @@ const Props := preload("res://scripts/art/props.gd")
 const Daylight := preload("res://scripts/world/daylight.gd")
 const NightLights := preload("res://scripts/world/night_lights.gd")
 const FairyLights := preload("res://scripts/world/fairy_lights.gd")
+const StreetLife := preload("res://scripts/world/street_life.gd")
+var street_life: Node2D   # day 209: passers-by, traffic, pigeons
 var night_lights: NightLights
 var fairy_lights: FairyLights
 var scene: RefCounted          # SceneMap for the current scene
@@ -39,6 +41,8 @@ func _ready() -> void:
 	add_child(night_lights)
 	fairy_lights = FairyLights.new()
 	add_child(fairy_lights)
+	street_life = StreetLife.new()
+	add_child(street_life)
 	_set_scene(Game.scene_id if Data.scenes.has(Game.scene_id) else DEFAULT_SCENE)
 	Events.era_changed.connect(_on_era_changed)
 	Events.time_changed.connect(_update_light)
@@ -94,6 +98,7 @@ func rebuild() -> void:
 	palette = Weather.seasonal_palette(Data.era(Game.era_id).get("palette", {}))
 	_rebuild_labels()
 	_spawn_npcs()
+	street_life.setup(self)
 	queue_redraw()
 	_update_light()
 
