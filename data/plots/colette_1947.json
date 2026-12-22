@@ -203,6 +203,57 @@
    ]
   },
   {
+   "id": "vote",
+   "title": "The December vote",
+   "intro": "December, upstairs at Drouant: the Goncourt jury votes for the year's prize. The favourite is a young writer from the Pyrenees, Jean-Louis Curtis, with a novel of the Occupation, Les Forêts de la nuit. But a manuscript from an unknown has stayed with you all autumn.",
+   "objective": "Decide how to vote.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:colette_1947:vote",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "favourite",
+     "label": "Vote for Les Forêts de la nuit",
+     "text": "The jury agrees, and the prize goes to Curtis. (Jean-Louis Curtis won the 1947 Prix Goncourt for Les Forêts de la nuit.)",
+     "rewards": {
+      "rep": 2
+     }
+    },
+    {
+     "id": "unknown",
+     "label": "Vote for the unknown whose manuscript moved you",
+     "text": "You lose, as you knew you would. But you write the young author a letter, in your own hand, that they will keep all their life. (The unknown writer is invented.)",
+     "rewards": {
+      "needs": {
+       "inspiration": 10,
+       "social": 4
+      }
+     },
+     "requires": {
+      "charm": 3
+     }
+    },
+    {
+     "id": "abstain",
+     "label": "Abstain, and write a paragraph about prizes instead",
+     "text": "Short and sharp, and every paper in Paris reprints it. The jury forgives you by the cheese course.",
+     "rewards": {
+      "rep": 3,
+      "needs": {
+       "social": -6
+      }
+     },
+     "requires": {
+      "prose": 4
+     }
+    }
+   ]
+  },
+  {
    "id": "fame",
    "title": "The good lady of the Palais-Royal",
    "intro": "Strangers write to you from all over the world.",
