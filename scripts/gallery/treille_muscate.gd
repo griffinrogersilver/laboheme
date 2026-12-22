@@ -77,9 +77,18 @@ func _draw_level() -> void:
 	draw_rect(Rect2(0, 106, W, H - 106), Color("#b99a62").lerp(Color("#4a3e3a"), dusk))
 	draw_rect(Rect2(DOOR.x - 60, 80, 120, 40), Color("#eadcc0").lerp(Color("#6a6070"), dusk))
 	draw_rect(Rect2(DOOR.x - 10, 96, 20, 24), Color("#3a5a3a"))
+	# A sail on the bay, the vine rows on their stakes, a cypress by the house.
+	var sail := Vector2(fmod(80.0 + t * 6.0, W), 84)
+	draw_colored_polygon(PackedVector2Array([sail, sail + Vector2(0, -16), sail + Vector2(10, 0)]), Color("#f4ecdc").lerp(Color("#8a8090"), dusk))
+	draw_colored_polygon(PackedVector2Array([Vector2(DOOR.x + 70, 120), Vector2(DOOR.x + 76, 64), Vector2(DOOR.x + 82, 120)]), Color("#2a3a22"))
 	for row in 5:
+		var y := 180 + row * 34
+		draw_line(Vector2(24, y + 4), Vector2(616, y + 4), Color("#6a5a3a").lerp(Color("#2a2420"), dusk), 1.0)
 		for x in range(30, 620, 26):
-			draw_circle(Vector2(x, 180 + row * 34), 6, Color("#5f7f3a").lerp(Color("#2a3a2a"), dusk))
+			draw_line(Vector2(x, y + 6), Vector2(x, y - 4), Color("#5a4630"), 1.0)
+			draw_circle(Vector2(x, y), 6, Color("#5f7f3a").lerp(Color("#2a3a2a"), dusk))
+			if (x / 26 + row) % 4 == 0:
+				draw_circle(Vector2(x + 3, y + 3), 2, Color("#5a2a5a"))   # a bunch of muscat
 	for c in cats:
 		if c["state"] == "home":
 			continue
