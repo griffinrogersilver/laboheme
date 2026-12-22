@@ -146,3 +146,7 @@ func _draw_level() -> void:
 
 func _note_y(midi: int) -> float:
 	return 190.0 - (midi - 64) * 4.0
+
+
+func _has_encore() -> bool:
+	return false   # its length is the piece itself

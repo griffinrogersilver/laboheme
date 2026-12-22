@@ -49,6 +49,7 @@ func _draw_level() -> void:
 	draw_circle(c + Vector2(0, -28), 7, Color("#f2d8c0"))
 	draw_rect(Rect2(c.x - 9, c.y - 18, 18, 22), Color("#f2d8c0"))
 	draw_rect(Rect2(c.x - 9, c.y - 36, 18, 6), Color("#111111"))   # the black bob
+	draw_colored_polygon(PackedVector2Array([c + Vector2(-9, -16), c + Vector2(9, -16), c + Vector2(14, 8), c + Vector2(-14, 8)]), Color("#2a2a3a"))   # a dark slip
 	draw_line(c + Vector2(-9, -14), c + Vector2(-20, -30), Color("#f2d8c0"), 3.0)
 	draw_line(c + Vector2(9, -14), c + Vector2(20, -30), Color("#f2d8c0"), 3.0)
 	draw_line(Vector2(c.x - 5, c.y + 4), Vector2(316, 200), Color("#f2d8c0"), 3.0)
