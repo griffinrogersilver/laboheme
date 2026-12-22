@@ -800,4 +800,7 @@ Gogh out with the easel; Lautrec's nights at the cabarets; Satie at the cabaret 
 Toklas to type; Hemingway stopping while it was going well, then the Cézannes at the Luxembourg;
 Colette's blue paper; Picasso painting at night; Dalí's smallest brushes; Beauvoir at the Flore
 from nine; Sartre's two shifts a day. Verlaine's "green hour" is the absinthe hour of the period.
-Morrison's notebook and Kerlan's folk club are the game's.
+Morrison's notebook and Kerlan's folk club are the game's. Later chapters have their own: Picasso
+at the Ramiés' Madoura pottery in Vallauris (from 1947), Colette's "raft" and blue lamp at the
+Palais-Royal, Baker restoring Les Milandes (bought 1947), Sartre's daily Flaubert, Dalí's spring
+court at the Meurice with Babou the ocelot.
