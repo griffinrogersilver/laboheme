@@ -917,6 +917,22 @@ for _w in _gallery.get("works", []):
     if not isinstance(_w.get("public_domain"), bool):
         errors.append(f"gallery {_gid}: public_domain must be true or false")
 
+# Day 209: street life by era. Horse cabs and omnibuses only before the 1930s, motor cars only
+# from 1925, and every look a real colour.
+_sl = load("street_life.json") or {}
+for _era, _c in _sl.get("eras", {}).items():
+    if _era not in eras:
+        errors.append(f"street_life: unknown era {_era}")
+    _kinds = [v[0] for v in _c.get("vehicles", [])]
+    if int(_era) < 1925 and "motorcar" in _kinds:
+        errors.append(f"street_life {_era}: motor cars before 1925")
+    if int(_era) >= 1947 and ({"fiacre", "horse_omnibus"} & set(_kinds)):
+        errors.append(f"street_life {_era}: horse cabs after the war")
+    for _k in ("coats", "dresses", "skins"):
+        for _hex in _c.get(_k, []):
+            if not re.fullmatch(r"#[0-9a-fA-F]{6}", _hex):
+                errors.append(f"street_life {_era}: bad colour {_hex}")
+
 if errors:
     print("DATA ERRORS:")
     for e in errors:

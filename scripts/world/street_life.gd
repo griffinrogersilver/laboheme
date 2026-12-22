@@ -1,0 +1,313 @@
+extends Node2D
+## Day 209: street life. Anonymous passers-by walking errands across the quarter, traffic on
+## the open roads (fiacres and omnibuses, then taxis, then 2CVs), pigeons that scatter when you
+## come close, a stray dog or two, a cat. Purely for looks: nobody here can be talked to or
+## blocks the way. Counts, looks and traffic per era are data (data/street_life.json); fewer
+## people at night and in bad weather.
+
+const T := 16
+const StreetProps = preload("res://scripts/art/street_props.gd")
+const PATH := "res://data/street_life.json"
+const OPEN_TILES := ["street", "quay", "floor", "grass", "bench", "lamp"]
+
+var world   # the World node (untyped: its methods resolve at runtime)
+var rng := RandomNumberGenerator.new()
+var cfg: Dictionary = {}
+var walkers: Array = []     # {node: Sprite2D, frames: Array, path: Array, speed: float, anim: float}
+var birds: Array = []       # {node, home: Vector2, fly: float}
+var animals: Array = []     # {node, frames, target: Vector2, wait: float, kind}
+var cars: Array = []        # {node, speed: float, lane_y: float}
+var lanes: Array = []       # y of rows wide open enough for traffic
+var open_tiles: Array = []  # walkable street tiles
+var _car_clock := 0.0
+var _static_cfg: Dictionary = {}
+
+
+func _ready() -> void:
+	z_index = 1   # above the ground, below named people and the player
+	if FileAccess.file_exists(PATH):
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+		_static_cfg = parsed if parsed is Dictionary else {}
+
+
+## Rebuilds everything for the current scene and era.
+func setup(w) -> void:
+	world = w
+	for list in [walkers, birds, animals, cars]:
+		for x in list:
+			x["node"].queue_free()
+		list.clear()
+	cfg = _static_cfg.get("eras", {}).get(Game.era_id, {})
+	open_tiles.clear()
+	lanes.clear()
+	if world == null or world.scene == null or cfg.is_empty():
+		return
+	var sc = world.scene
+	for y in sc.height():
+		var open := 0
+		for x in sc.width():
+			var t := Vector2i(x, y)
+			var kind: String = sc.tile_at(x, y)[0]
+			if not sc.is_solid(t) and OPEN_TILES.has(kind):
+				open_tiles.append(t)
+				if kind == "street":
+					open += 1
+		if open >= int(sc.width() * 0.8):
+			lanes.append(y * T + T * 0.5)
+	if open_tiles.is_empty():
+		return
+	for i in target_passers():
+		_add_walker(true)
+	for i in int(cfg.get("pigeons", 0)):
+		_add_bird()
+	for i in int(cfg.get("dogs", 0)):
+		_add_animal("dog")
+	for i in int(cfg.get("cats", 0)):
+		_add_animal("cat")
+
+
+## How many people are out now: all by day, fewer in the evening, a handful at night, and
+## fewer again in rain, storm or snow.
+func target_passers() -> int:
+	var n := float(cfg.get("passers", 0))
+	var hour := Game.minute / 60
+	if hour >= 23 or hour < 6:
+		n *= 0.2
+	elif hour >= 20 or hour < 8:
+		n *= 0.6
+	if ["rain", "storm", "snow"].has(Game.weather):
+		n *= 0.5
+	return int(round(n))
+
+
+func _pick(key: String, fallback: String) -> String:
+	var arr: Array = cfg.get(key, [])
+	return String(arr[rng.randi() % arr.size()]) if not arr.is_empty() else fallback
+
+
+func random_look() -> Dictionary:
+	var look := {"skin": _pick("skins", "#e8c4a4"), "hair": ["#2a1a10", "#5a3a1a", "#8a6a3a", "#1a1010", "#b0a090"][rng.randi() % 5],
+		"coat": _pick("coats", "#3a3a4a")}
+	if rng.randf() < 0.45:
+		look["dress"] = true
+		look["coat"] = _pick("dresses", "#5a3a3a")
+	elif rng.randf() < 0.6 and not (cfg.get("hats", []) as Array).is_empty():
+		look["hat"] = _pick("hats", "#2a2a2a")
+	if not look.has("dress") and rng.randf() < 0.25:
+		look["beard"] = true
+	return look
+
+
+func _random_open() -> Vector2i:
+	return open_tiles[rng.randi() % open_tiles.size()]
+
+
+func _center(t: Vector2i) -> Vector2:
+	return Vector2(t.x * T + T * 0.5, t.y * T + T * 0.5)
+
+
+func _add_walker(anywhere: bool) -> void:
+	var frames := Pixel.character_frames(random_look())
+	var s := Sprite2D.new()
+	s.texture = frames[0]
+	s.offset = Vector2(0, -6)
+	s.modulate = Color(1, 1, 1, 0.95)
+	add_child(s)
+	var from := _random_open()
+	if not anywhere:
+		# Newcomers arrive from the edge of the map, as if from the next street.
+		var edge: Array = open_tiles.filter(func(t): return t.x == 0 or t.x == world.scene.width() - 1)
+		if not edge.is_empty():
+			from = edge[rng.randi() % edge.size()]
+	s.position = _center(from)
+	var w := {"node": s, "frames": frames, "path": [], "speed": rng.randf_range(26.0, 40.0), "anim": 0.0}
+	_new_errand(w, from)
+	walkers.append(w)
+
+
+func _new_errand(w: Dictionary, from: Vector2i) -> void:
+	var to := _random_open()
+	for tries in 6:
+		if (to - from).length() > 10:
+			break
+		to = _random_open()
+	w["path"] = world.find_path(from, to)
+
+
+func _add_bird() -> void:
+	var s := Sprite2D.new()
+	s.texture = _bird_texture()
+	var t := _random_open()
+	s.position = _center(t) + Vector2(rng.randf_range(-6, 6), rng.randf_range(-4, 4))
+	add_child(s)
+	birds.append({"node": s, "home": s.position, "fly": 0.0, "peck": rng.randf() * 3.0})
+
+
+func _add_animal(kind: String) -> void:
+	var s := Sprite2D.new()
+	s.texture = _animal_texture(kind, rng.randi() % 3)
+	s.offset = Vector2(0, -3)
+	s.position = _center(_random_open())
+	add_child(s)
+	animals.append({"node": s, "kind": kind, "target": s.position, "wait": rng.randf_range(0.5, 4.0)})
+
+
+func _add_car() -> void:
+	var vehicles: Array = cfg.get("vehicles", [])
+	if vehicles.is_empty() or lanes.is_empty():
+		return
+	var v: Array = vehicles[rng.randi() % vehicles.size()]
+	var kind := String(v[0])
+	var size: Vector2i = StreetProps.SIZES.get(kind, Vector2i(2, 1))
+	var img := Image.create(size.x * T, size.y * T, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	StreetProps.paint(kind, img, rng, int(v[1]))
+	var s := Sprite2D.new()
+	s.texture = ImageTexture.create_from_image(img)
+	var right := rng.randf() < 0.5
+	s.flip_h = right   # the painted pictures face left
+	var lane_y: float = lanes[rng.randi() % lanes.size()]
+	var w_px: float = world.scene.width() * T
+	s.position = Vector2(-size.x * T if right else w_px + size.x * T, lane_y - size.y * T * 0.5 + 6)
+	add_child(s)
+	var speed := rng.randf_range(34.0, 48.0) if kind in ["fiacre", "horse_omnibus", "cart"] else rng.randf_range(60.0, 85.0)
+	cars.append({"node": s, "speed": speed if right else -speed, "kind": kind})
+
+
+func _process(delta: float) -> void:
+	if world == null or open_tiles.is_empty() or Game.ui_lock > 0:
+		return
+	_step_walkers(delta)
+	_step_birds(delta)
+	_step_animals(delta)
+	_step_cars(delta)
+
+
+func _step_walkers(delta: float) -> void:
+	for w in walkers:
+		var s: Sprite2D = w["node"]
+		var path: Array = w["path"]
+		if path.is_empty():
+			w["done"] = true
+			continue
+		var goal := _center(path[0])
+		var to := goal - s.position
+		var step := float(w["speed"]) * delta
+		if to.length() <= step:
+			s.position = goal
+			path.pop_front()
+		else:
+			s.position += to.normalized() * step
+			s.flip_h = to.x < 0.0
+		w["anim"] = float(w["anim"]) + delta
+		s.texture = w["frames"][int(float(w["anim"]) * 5.0) % 2]
+	# Finished errands leave the street; new people arrive, as many as the hour allows.
+	var keep: Array = []
+	for w in walkers:
+		if w.get("done", false):
+			w["node"].queue_free()
+		else:
+			keep.append(w)
+	walkers = keep
+	if walkers.size() < target_passers() and rng.randf() < delta * 0.8:
+		_add_walker(false)
+
+
+func _step_birds(delta: float) -> void:
+	var player_pos: Vector2 = world.player.position if world.player != null else Vector2(-999, -999)
+	for b in birds:
+		var s: Sprite2D = b["node"]
+		if float(b["fly"]) > 0.0:
+			b["fly"] = float(b["fly"]) - delta
+			s.position += Vector2(30.0, -55.0) * delta
+			s.modulate.a = clampf(float(b["fly"]) / 1.5, 0.0, 1.0)
+			if float(b["fly"]) <= 0.0:
+				# Land somewhere else on the street, a little later.
+				b["home"] = _center(_random_open()) + Vector2(rng.randf_range(-6, 6), rng.randf_range(-4, 4))
+				s.position = b["home"]
+				s.modulate.a = 1.0
+			continue
+		if s.position.distance_to(player_pos) < 36.0:
+			b["fly"] = 2.5
+			continue
+		b["peck"] = float(b["peck"]) - delta
+		if float(b["peck"]) <= 0.0:
+			b["peck"] = rng.randf_range(0.8, 3.0)
+			s.position = (b["home"] as Vector2) + Vector2(rng.randf_range(-5, 5), rng.randf_range(-3, 3))
+			s.flip_h = rng.randf() < 0.5
+
+
+func _step_animals(delta: float) -> void:
+	for a in animals:
+		var s: Sprite2D = a["node"]
+		var to: Vector2 = (a["target"] as Vector2) - s.position
+		if to.length() > 2.0:
+			s.position += to.normalized() * (28.0 if a["kind"] == "dog" else 16.0) * delta
+			s.flip_h = to.x < 0.0
+			continue
+		a["wait"] = float(a["wait"]) - delta
+		if float(a["wait"]) <= 0.0:
+			a["wait"] = rng.randf_range(2.0, 7.0) if a["kind"] == "cat" else rng.randf_range(1.0, 3.0)
+			a["target"] = _center(_random_open())
+
+
+func _step_cars(delta: float) -> void:
+	_car_clock -= delta
+	if _car_clock <= 0.0:
+		_car_clock = rng.randf_range(4.0, 9.0)
+		if cars.size() < 3:
+			_add_car()
+	var w_px: float = world.scene.width() * T
+	var keep: Array = []
+	for c in cars:
+		var s: Sprite2D = c["node"]
+		s.position.x += float(c["speed"]) * delta
+		if s.position.x < -80.0 or s.position.x > w_px + 80.0:
+			s.queue_free()
+		else:
+			keep.append(c)
+	cars = keep
+
+
+# --- little pictures -----------------------------------------------------------------
+
+func _bird_texture() -> ImageTexture:
+	var img := Image.create(7, 5, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var grey := Color(0.55, 0.56, 0.6) if rng.randf() < 0.7 else Color(0.35, 0.35, 0.4)
+	for p in [Vector2i(1, 1), Vector2i(2, 1), Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2), Vector2i(4, 2), Vector2i(2, 3), Vector2i(3, 3), Vector2i(4, 3), Vector2i(5, 3)]:
+		img.set_pixelv(p, grey)
+	img.set_pixel(1, 1, grey.darkened(0.3))
+	img.set_pixel(0, 1, Color(0.8, 0.6, 0.3))   # the beak
+	img.set_pixel(2, 2, Color(0.4, 0.6, 0.5))   # a green sheen on the neck
+	img.set_pixel(3, 4, Color(0.8, 0.4, 0.4))
+	return ImageTexture.create_from_image(img)
+
+
+func _animal_texture(kind: String, variant: int) -> ImageTexture:
+	var img := Image.create(12, 8, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var coat: Color = [Color(0.55, 0.38, 0.22), Color(0.2, 0.18, 0.16), Color(0.8, 0.75, 0.65)][variant]
+	if kind == "dog":
+		for x in range(3, 10):
+			for y in range(3, 6):
+				img.set_pixel(x, y, coat)
+		for p in [Vector2i(1, 2), Vector2i(2, 2), Vector2i(1, 3), Vector2i(2, 3), Vector2i(0, 3), Vector2i(2, 1)]:
+			img.set_pixelv(p, coat)
+		for x in [3, 4, 8, 9]:
+			img.set_pixel(x, 6, coat.darkened(0.2))
+			img.set_pixel(x, 7, coat.darkened(0.2))
+		img.set_pixel(10, 2, coat)
+		img.set_pixel(11, 1, coat)
+	else:
+		for x in range(3, 9):
+			for y in range(4, 6):
+				img.set_pixel(x, y, coat)
+		for p in [Vector2i(1, 3), Vector2i(2, 3), Vector2i(1, 4), Vector2i(2, 4), Vector2i(1, 2), Vector2i(2, 2)]:
+			img.set_pixelv(p, coat)
+		img.set_pixel(3, 6, coat)
+		img.set_pixel(8, 6, coat)
+		img.set_pixel(9, 3, coat)
+		img.set_pixel(10, 2, coat)
+		img.set_pixel(1, 3, Color(0.6, 0.8, 0.3))   # an eye
+	return ImageTexture.create_from_image(img)
