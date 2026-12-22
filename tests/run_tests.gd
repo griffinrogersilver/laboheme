@@ -3656,6 +3656,13 @@ func test_demons() -> void:
 	check(Game.count("demons_hard_nights") == 1 and float(Game.needs["energy"]) <= 30.0 and (Game.day > day_before or Game.minute != minute_before), "a lost night costs energy and time, and nothing worse")
 	lv.free()
 	idle.free()
+	# later chapters have their own demon
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	Game.era_id = "1925"
+	check(DM.key() == "monet_1925" and DM.mine().get("name", "") == "The Dimming", "in 1925 Monet's demon is the dimming of his eyes")
+	Game.bump("step_done:monet_1925:studio")
+	check(DM.check() and DM.is_near(), "it comes after the days in the big studio")
 	Game.ui_lock = 0
 
 

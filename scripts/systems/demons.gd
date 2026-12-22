@@ -23,8 +23,22 @@ static func cfg() -> Dictionary:
 	return _cfg
 
 
+## The demon of the life being played: a later chapter's own ("chapters", by plot id) when you
+## are in one, otherwise the life's own.
+static func key() -> String:
+	var native := String(Data.characters.get(Game.character_id, {}).get("era", ""))
+	if Game.era_id != native:
+		var pid := "%s_%s" % [Game.character_id, Game.era_id]
+		if cfg().get("chapters", {}).has(pid):
+			return pid
+	return Game.character_id
+
+
 static func mine() -> Dictionary:
-	return cfg().get("demons", {}).get(Game.character_id, {})
+	var k := key()
+	if cfg().get("chapters", {}).has(k):
+		return cfg()["chapters"][k]
+	return cfg().get("demons", {}).get(k, {})
 
 
 static func is_near() -> bool:
@@ -38,8 +52,9 @@ static func check() -> bool:
 		return false
 	var due := false
 	var a: Dictionary = d.get("after", {})
-	if not Game.has_flag("demon_story") and Game.count("step_done:%s:%s" % [a.get("plot", ""), a.get("step", "")]) > 0:
-		Game.set_flag("demon_story")
+	var story_flag := "demon_story:" + key()
+	if not Game.has_flag(story_flag) and Game.count("step_done:%s:%s" % [a.get("plot", ""), a.get("step", "")]) > 0:
+		Game.set_flag(story_flag)
 		due = true
 	elif Game.mood() < BAD_MOOD and Game.day - Game.count("demon_last_day") >= COOLDOWN:
 		due = true

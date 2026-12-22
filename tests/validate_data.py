@@ -967,8 +967,8 @@ _dm = load("demons.json") or {}
 if not _dm.get("help_line"):
     errors.append("demons: the help line is missing")
 _banned = ("kill", "die", "suicide", "poison", "swallow", "drown", "jump", "gun", "rope", "pills", "paint")
-for _cid, _d in _dm.get("demons", {}).items():
-    if _cid not in characters:
+for _cid, _d in list(_dm.get("demons", {}).items()) + list(_dm.get("chapters", {}).items()):
+    if _cid not in characters and _cid not in plots:
         errors.append(f"demons: unknown life {_cid}")
     _a = _d.get("after", {})
     if _a.get("plot") not in plots or _a.get("step") not in [s["id"] for s in plots[_a.get("plot")].get("steps", [])]:
