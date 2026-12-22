@@ -23,6 +23,10 @@ var open_tiles: Array = []  # walkable street tiles
 var trades: Array = []      # {node, prop: Sprite2D, kind, anim} street traders and buskers (day 209)
 var _car_clock := 0.0
 var _noted: Dictionary = {}   # trades already announced in this scene
+var sitters: Array = []     # {node} people at the café terraces (day 209)
+var lamplighter: Dictionary = {}   # {node, frames, stops: Array, path: Array} at dusk, gas-lamp eras
+var _lit_day := -1   # the lamps are lit once an evening
+const GAS_ERAS := ["1872", "1874", "1887", "1925", "1929"]   # Paris's last gas street lamps went in the 1960s; the game shows the lighter until the 1930s
 var _static_cfg: Dictionary = {}
 
 
@@ -37,7 +41,10 @@ func _ready() -> void:
 func setup(w) -> void:
 	world = w
 	_noted.clear()
-	for list in [walkers, birds, animals, cars, trades]:
+	if not lamplighter.is_empty():
+		lamplighter["node"].queue_free()
+		lamplighter = {}
+	for list in [walkers, birds, animals, cars, trades, sitters]:
 		for x in list:
 			x["node"].queue_free()
 		list.clear()
@@ -68,6 +75,7 @@ func setup(w) -> void:
 		_add_animal("dog")
 	for i in int(cfg.get("cats", 0)):
 		_add_animal("cat")
+	_seat_terraces()
 	# Street trades and buskers, by era and season, at most two per scene, by day.
 	var hour := Game.minute / 60
 	if hour >= 7 and hour < 22:
@@ -186,6 +194,88 @@ func _add_car() -> void:
 	cars.append({"node": s, "speed": speed if right else -speed, "kind": kind})
 
 
+## Day 209: people at the café terraces by day: most in summer, few in winter or rain.
+func terrace_share() -> float:
+	var hour := Game.minute / 60
+	if hour < 8 or hour >= 24:
+		return 0.0
+	var share: float = {"spring": 0.5, "summer": 0.8, "autumn": 0.35, "winter": 0.1}.get(String(Weather.season()).to_lower(), 0.4)
+	if ["rain", "storm", "snow"].has(Game.weather):
+		share *= 0.2
+	return share
+
+
+func _seat_terraces() -> void:
+	for p in world.scene.props:
+		if p.get("kind", "") != "terrace" or not world.scene.prop_in_era(p, Game.era_id):
+			continue
+		for seat in 3:
+			if rng.randf() >= terrace_share():
+				continue
+			var s := Sprite2D.new()
+			s.texture = Pixel.character_frames(random_look())[0]
+			s.offset = Vector2(0, -6)
+			s.scale = Vector2(1, 0.88)   # seated, behind the little tables
+			s.position = Vector2(int(p["x"]) * T + 6 + seat * 14, int(p["y"]) * T + 10)
+			s.flip_h = seat % 2 == 1
+			add_child(s)
+			sitters.append({"node": s})
+
+
+## Day 209: at dusk in the gas-lamp eras, a lamplighter walks from lamp to lamp with his pole.
+func _maybe_lamplighter() -> void:
+	var hour := Game.minute / 60
+	if not lamplighter.is_empty() or _lit_day == Game.day or not GAS_ERAS.has(Game.era_id) or hour < 18 or hour >= 20:
+		return
+	_lit_day = Game.day
+	var stops: Array = []
+	for t in open_tiles:
+		if world.scene.tile_at(t.x, t.y + 1)[0] == "lamp" or world.scene.tile_at(t.x, t.y - 1)[0] == "lamp" or world.scene.tile_at(t.x + 1, t.y)[0] == "lamp":
+			stops.append(t)
+	if stops.is_empty():
+		return
+	stops.sort_custom(func(a, b): return a.x < b.x)
+	var frames := Pixel.character_frames({"skin": "#e0b894", "hair": "#3a2a1a", "coat": "#3a4a6a", "hat": "#2a2a3a"})
+	var s := Sprite2D.new()
+	s.texture = frames[0]
+	s.offset = Vector2(0, -6)
+	s.position = _center(stops[0])
+	var pole := Line2D.new()
+	pole.points = PackedVector2Array([Vector2(4, -2), Vector2(9, -18)])
+	pole.width = 1.0
+	pole.default_color = Color(0.35, 0.25, 0.15)
+	s.add_child(pole)
+	add_child(s)
+	lamplighter = {"node": s, "frames": frames, "stops": stops, "path": [], "anim": 0.0}
+
+
+func _step_lamplighter(delta: float) -> void:
+	_maybe_lamplighter()
+	if lamplighter.is_empty():
+		return
+	var s: Sprite2D = lamplighter["node"]
+	var path: Array = lamplighter["path"]
+	if path.is_empty():
+		var stops: Array = lamplighter["stops"]
+		if stops.is_empty():
+			s.queue_free()
+			lamplighter = {}
+			return
+		var here := Vector2i(int(s.position.x / T), int(s.position.y / T))
+		lamplighter["path"] = world.find_path(here, stops.pop_front())
+		return
+	var goal := _center(path[0])
+	var to := goal - s.position
+	if to.length() <= 30.0 * delta:
+		s.position = goal
+		path.pop_front()
+	else:
+		s.position += to.normalized() * 30.0 * delta
+		s.flip_h = to.x < 0.0
+		lamplighter["anim"] = float(lamplighter["anim"]) + delta
+		s.texture = lamplighter["frames"][int(float(lamplighter["anim"]) * 5.0) % 2]
+
+
 func _add_trade(kind: String) -> void:
 	# A trader keeps to the edge of the street, next to a wall: a tile with something solid above.
 	var spots: Array = open_tiles.filter(func(t): return world.scene.is_solid(t + Vector2i(0, -1)) and world.scene.tile_at(t.x, t.y)[0] == "street")
@@ -240,6 +330,7 @@ func _process(delta: float) -> void:
 	if world == null or open_tiles.is_empty() or Game.ui_lock > 0:
 		return
 	_step_trades(delta)
+	_step_lamplighter(delta)
 	_step_walkers(delta)
 	_step_birds(delta)
 	_step_animals(delta)

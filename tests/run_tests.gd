@@ -3512,6 +3512,32 @@ func test_street_life() -> void:
 			check(not tk.has("guitarist") and not tk.has("accordion"), "1872 has barrel organs, not guitars")
 		world.queue_free()
 	Game.ui_lock = 0
+	# Day 209: terraces fill in summer and empty in the rain; the lamplighter comes out at dusk.
+	Game.new_game("custom", {"name": "Flâneur", "career": "poet", "era": "1887"})
+	Game.ui_lock = 0
+	var w4 = WorldScript.new()
+	add_child(w4)
+	var per4 := int(Data.weather.get("days_per_season", 14))
+	Game.minute = 14 * 60
+	Game.day = per4 + 1
+	Game.weather = "clear"
+	var summer: float = w4.street_life.terrace_share()
+	Game.weather = "rain"
+	check(w4.street_life.terrace_share() < summer, "café terraces empty in the rain")
+	Game.weather = "clear"
+	Game.day = 3 * per4 + 1
+	check(w4.street_life.terrace_share() < summer, "and in winter")
+	Game.day = 1
+	Game.minute = 19 * 60
+	w4.street_life._step_lamplighter(0.1)
+	var lamps_here := false
+	for y in w4.scene.height():
+		for x in w4.scene.width():
+			if w4.scene.tile_at(x, y)[0] == "lamp":
+				lamps_here = true
+	check(not lamps_here or not w4.street_life.lamplighter.is_empty(), "a lamplighter comes out at dusk in 1887")
+	Game.minute = 12 * 60
+	w4.queue_free()
 	# Day 209: the season on the ground follows the calendar and the weather.
 	Game.new_game("custom", {"name": "Flâneur", "career": "poet", "era": "1887"})
 	Game.ui_lock = 0
