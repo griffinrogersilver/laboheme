@@ -128,6 +128,51 @@
    "outro": "You are so caught up that you let a round run four minutes, and Callaghan knocks Ernest down. He thinks you did it on purpose. The friendship never quite recovers."
   },
   {
+   "id": "novel_or_post",
+   "title": "The novel or the Post",
+   "intro": "The novel has been 'nearly finished' for four years. The Post wants another story by the first of the month, and the bills want it sooner.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:fitzgerald_1929:novel_or_post",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "story",
+     "label": "Write the Post story",
+     "text": "Four thousand dollars, and the novel waits another month. (It did, for years: Tender Is the Night came out in 1934.)",
+     "rewards": {
+      "money": 80
+     }
+    },
+    {
+     "id": "novel",
+     "label": "Shut the door and work on the novel",
+     "text": "Three good weeks. Then the bank writes.",
+     "rewards": {
+      "xp": {
+       "prose": 30
+      }
+     },
+     "requires": {
+      "prose": 6
+     }
+    },
+    {
+     "id": "ober",
+     "label": "Ask Harold Ober for another advance",
+     "text": "Your agent sends it, as he always does, and adds it to what you owe him. (Ober lent Fitzgerald money again and again.)",
+     "rewards": {
+      "money": 40,
+      "rep": -1
+     }
+    }
+   ]
+  },
+  {
    "id": "post",
    "title": "For the Post",
    "intro": "The stories pay for the flat, the governess, the lessons, the parties.",
