@@ -167,6 +167,53 @@
    "outro": "The money from Maurice's pictures pays for a château in the Ain, cars and dinners. It is gone as fast as it comes."
   },
   {
+   "id": "money",
+   "title": "Who keeps the money",
+   "intro": "Maurice's pictures sell faster than he can paint them, and the cheques arrive at rue Cortot addressed to all three of you. Somebody has to decide what happens to them.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:valadon_1925:money",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "andre",
+     "label": "Let André handle it, as he always has",
+     "text": "He buys a château, cars, a chauffeur. (André Utter managed the family's money in these years, lavishly.)",
+     "rewards": {
+      "rep": 1
+     }
+    },
+    {
+     "id": "books",
+     "label": "Keep the books yourself",
+     "text": "André sulks for a week. The bank manager starts calling you Madame.",
+     "rewards": {
+      "money": 50
+     },
+     "requires": {
+      "commerce": 4
+     }
+    },
+    {
+     "id": "maurice",
+     "label": "Put money aside for Maurice, where he can't drink it",
+     "text": "He finds out, and forgives you, eventually.",
+     "rewards": {
+      "needs": {
+       "inspiration": 10
+      }
+     },
+     "requires": {
+      "charm": 4
+     }
+    }
+   ]
+  },
+  {
    "id": "saint_bernard",
    "title": "Saint-Bernard",
    "intro": "André has bought a château at Saint-Bernard, on the Saône, with the money from Maurice's pictures. The summer is yours: a tower, a garden, a river.",
