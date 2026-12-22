@@ -197,18 +197,32 @@
    "about": "Valadon painted The Blue Room in 1923: a woman in a camisole and striped trousers lounging on a patterned blue bed with a cigarette and books, taking the old pose of the reclining nude and making it her own. Valadon had begun as a model for Renoir, Puvis de Chavannes and Lautrec before becoming a painter. The picture is in the Centre Pompidou in Paris."
   },
   {
-   "id": "pages_in_the_wind",
-   "title": "Pages in the Wind",
+   "id": "rehearsal_room",
+   "title": "The Rehearsal Room",
    "artist": "inspired by Jim Morrison",
    "year": "1971",
    "unlock_by": "morrison",
-   "kind": "Chasing game",
+   "kind": "Rhythm game",
    "public_domain": false,
-   "seconds": 80,
+   "seconds": 40,
    "music": "1971",
-   "how": "Walk with WASD or the stick. The wind turns every few seconds; gather the notebook's pages before they blow off the end of the street.",
-   "blurb": "A spring night in the Marais, and a notebook's pages loose on the wind.",
-   "about": "Morrison came to Paris in March 1971 with Pamela Courson and took a flat at 17 rue Beautreillis in the Marais, meaning to give up the stage and write. He died there on 3 July 1971, aged twenty-seven, and is buried in Père-Lachaise. His poems and songs are still under copyright; this level uses none of his words."
+   "how": "An invented blues shuffle. Press the matching direction (WASD, arrows or the stick) as each beat lands on the line, and the band plays it.",
+   "blurb": "A back room, a bare bulb, a slow blues shuffle: keep the band in time.",
+   "about": "Morrison came to Paris in March 1971 with Pamela Courson and took a flat at 17 rue Beautreillis in the Marais, meaning to give up the stage and write. One of the few times he sang there was an unplanned night at the Rock'n'Roll Circus club. He died in the flat on 3 July 1971, aged twenty-seven. His songs are still under copyright; the music here is the game's own."
+  },
+  {
+   "id": "pere_lachaise",
+   "title": "Dawn at Père-Lachaise",
+   "artist": "inspired by Jim Morrison",
+   "year": "1971",
+   "unlock_by": "morrison",
+   "kind": "Exploration",
+   "public_domain": false,
+   "seconds": 90,
+   "music": "1971",
+   "how": "Walk the paths with WASD, the stick or the mouse. Stand beside a headstone a moment to read it, and find all ten.",
+   "blurb": "First light in Paris's great cemetery, and the graves the city comes to visit.",
+   "about": "Père-Lachaise opened in 1804, and Paris filled it with its writers, painters and musicians: Molière and La Fontaine were moved there to make it fashionable, and Chopin, Balzac, Delacroix, Wilde, Apollinaire, Colette and Piaf followed. Morrison was buried there in July 1971, and his grave became one of the most visited in the cemetery. Every grave in this level was there in 1971."
   },
   {
    "id": "cafe_de_flore",

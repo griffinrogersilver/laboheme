@@ -164,7 +164,7 @@ Story steps add **story-only actions** to locations, script NPC dialogue, and en
 that follows the historical record. Sensitive events are stated plainly in epilogues and never staged.
 
 ### The Gallery (post-game)
-Finish a life and its art opens on the title screen as a short game: 21 works, one for every
+Finish a life and its art opens on the title screen as a short game: 22 works, one for every
 life. Public-domain works are played directly (paint The Starry Night, row through Impression,
 Sunrise, dance in Lautrec's Moulin Rouge poster, play Gymnopédie No. 1, drift as Le Bateau ivre,
 catch the lines of Chanson d'automne…); works still under copyright get original levels built

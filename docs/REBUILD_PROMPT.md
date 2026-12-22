@@ -157,8 +157,8 @@ rumours, reach the green light). Works still under copyright get original levels
 from history: A Spanish Dispatch (Hemingway's Madrid, 1937), Market Day, 1937 (Gernika, no
 harm shown), A Dream at Portlligat (Dalí's home; invented imagery). Data in
 `data/gallery.json`, levels in `scripts/gallery/`, each with an autopilot the tests use.
-By the end of day 206 every life has one (21 works): also Renoir, Cézanne, Verlaine, Stein,
-Valadon (public domain) and original levels for Morrison, Beauvoir, Sartre, Colette, Kiki,
+By the end of day 206 every life has one (22 works): also Renoir, Cézanne, Verlaine, Stein,
+Valadon (public domain) and original levels for Morrison (two), Beauvoir, Sartre, Colette, Kiki,
 Baker and Kerlan. A score of 80% or more offers an encore with less time.
 
 **Tests and tools.** 6396 engine tests; a data validator (including goal-key and duplicate-
