@@ -3512,6 +3512,22 @@ func test_street_life() -> void:
 			check(not tk.has("guitarist") and not tk.has("accordion"), "1872 has barrel organs, not guitars")
 		world.queue_free()
 	Game.ui_lock = 0
+	# Day 209: the season on the ground follows the calendar and the weather.
+	Game.new_game("custom", {"name": "Flâneur", "career": "poet", "era": "1887"})
+	Game.ui_lock = 0
+	var w3 = WorldScript.new()
+	add_child(w3)
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.day = 2 * per + 1
+	w3.season_layer._refresh()
+	check(w3.season_layer.season() == "autumn" and w3.season_layer._flying.size() > 0, "leaves blow along the street in autumn")
+	Game.day = 3 * per + 1
+	Game.weather = "snow"
+	w3.season_layer._refresh()
+	check(w3.season_layer.season() == "winter" and w3.season_layer._flying.is_empty(), "no leaves in the snow")
+	Game.day = 1
+	Game.weather = "clear"
+	w3.queue_free()
 	# Day 209: people do things while they stand about, and put them away to walk.
 	var AP = load("res://scripts/art/activity_props.gd")
 	for k in AP.KINDS:
