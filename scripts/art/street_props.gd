@@ -26,6 +26,21 @@ const SIZES := {
 	"sacre_coeur": Vector2i(6, 6),
 	"house_number": Vector2i(1, 1),
 	"memorial_plaque": Vector2i(1, 1),   # day 210: the plaques of August 1944
+	# day 210: furniture for the walk-in interiors (academy, Drouot, printing works, backstage, hospital)
+	"bed": Vector2i(1, 2),
+	"chair_row": Vector2i(4, 1),
+	"rostrum": Vector2i(2, 2),
+	"picture_stack": Vector2i(2, 2),
+	"press": Vector2i(3, 2),
+	"type_case": Vector2i(2, 2),
+	"paper_stack": Vector2i(1, 1),
+	"desk": Vector2i(2, 1),
+	"dressing_table": Vector2i(2, 2),
+	"costume_rack": Vector2i(3, 2),
+	"piano": Vector2i(2, 2),
+	"model_stand": Vector2i(2, 2),
+	"stove": Vector2i(1, 2),
+	"pew": Vector2i(3, 1),
 	"bullet_scars": Vector2i(2, 1),
 	"tuileries_ruin": Vector2i(5, 3),   # day 210: the palace burnt in May 1871, cleared in 1883
 }
@@ -63,6 +78,20 @@ static func paint(kind: String, img: Image, rng: RandomNumberGenerator, variant:
 		"sacre_coeur": _sacre_coeur(img)
 		"house_number": _house_number(img)
 		"memorial_plaque": _memorial_plaque(img)
+		"bed": _bed(img)
+		"chair_row": _chair_row(img)
+		"rostrum": _rostrum(img)
+		"picture_stack": _picture_stack(img, rng)
+		"press": _press(img)
+		"type_case": _type_case(img, rng)
+		"paper_stack": _paper_stack(img)
+		"desk": _desk(img, rng)
+		"dressing_table": _dressing_table(img)
+		"costume_rack": _costume_rack(img, rng)
+		"piano": _piano(img)
+		"model_stand": _model_stand(img)
+		"stove": _stove(img)
+		"pew": _pew(img)
 		"bullet_scars": _bullet_scars(img, rng)
 		"tuileries_ruin": _tuileries_ruin(img, rng)
 
@@ -529,3 +558,144 @@ static func _tuileries_ruin(img: Image, rng: RandomNumberGenerator) -> void:
 			_px(img, x, top + 4, soot)
 	for i in 30:   # smoke stains
 		_px(img, rng.randi_range(2, 77), rng.randi_range(14, 46), soot.lightened(0.25))
+
+
+# --- Day 210: interior furniture --------------------------------------------------------------
+const WOOD := Color(0.42, 0.28, 0.16)
+const WOOD_HI := Color(0.56, 0.4, 0.24)
+const LINEN := Color(0.93, 0.92, 0.88)
+
+
+## An iron hospital bed with white sheets, seen from above, head to the wall.
+static func _bed(img: Image) -> void:
+	_rect(img, 2, 1, 12, 30, IRON)
+	_rect(img, 3, 2, 10, 28, LINEN)
+	_rect(img, 4, 3, 8, 5, Color(1, 1, 1))   # pillow
+	_rect(img, 3, 12, 10, 18, Color(0.82, 0.84, 0.88))   # grey blanket
+	_rect(img, 3, 12, 10, 1, LINEN)
+
+
+## A row of bentwood chairs facing the rostrum.
+static func _chair_row(img: Image) -> void:
+	for i in 5:
+		var x := 2 + i * 12
+		_rect(img, x, 5, 9, 7, WOOD)
+		_rect(img, x + 1, 6, 7, 5, WOOD_HI)
+		_rect(img, x, 2, 9, 2, WOOD.darkened(0.2))   # the back rail
+
+
+## The auctioneer's rostrum: a raised desk with a gavel.
+static func _rostrum(img: Image) -> void:
+	_rect(img, 2, 8, 28, 22, WOOD)
+	_rect(img, 2, 8, 28, 3, WOOD_HI)
+	_rect(img, 6, 14, 20, 12, WOOD.darkened(0.15))
+	_rect(img, 20, 4, 6, 3, WOOD.darkened(0.3))   # gavel
+	_rect(img, 22, 7, 2, 2, WOOD.darkened(0.3))
+
+
+## Framed pictures leaning against the wall, waiting for the sale.
+static func _picture_stack(img: Image, rng: RandomNumberGenerator) -> void:
+	for i in 3:
+		var x := 2 + i * 9
+		var h := rng.randi_range(18, 26)
+		var y := 30 - h
+		_rect(img, x, y, 12, h, Color(0.7, 0.55, 0.2))   # gilt frame
+		var c := Color.from_hsv(rng.randf(), 0.35, 0.6)
+		_rect(img, x + 2, y + 2, 8, h - 4, c)
+		_rect(img, x + 2, y + h / 2, 8, 2, c.lightened(0.3))
+
+
+## An iron hand press with its platen and a sheet on the bed.
+static func _press(img: Image) -> void:
+	_rect(img, 4, 4, 40, 24, IRON)
+	_rect(img, 8, 8, 32, 16, Color(0.25, 0.25, 0.27))
+	_rect(img, 14, 10, 20, 12, LINEN)   # the sheet
+	_rect(img, 16, 12, 16, 1, Color(0.2, 0.2, 0.2))
+	_rect(img, 16, 15, 12, 1, Color(0.2, 0.2, 0.2))
+	_rect(img, 40, 0, 3, 14, IRON)   # the bar
+	_rect(img, 38, 0, 7, 2, Color(0.55, 0.55, 0.58))
+
+
+## Type cases: a cabinet of little compartments full of lead letters.
+static func _type_case(img: Image, rng: RandomNumberGenerator) -> void:
+	_rect(img, 1, 2, 30, 28, WOOD)
+	for y in range(4, 28, 4):
+		for x in range(3, 29, 4):
+			_rect(img, x, y, 3, 3, Color(0.45, 0.45, 0.5).lightened(rng.randf() * 0.2))
+
+
+static func _paper_stack(img: Image) -> void:
+	for i in 5:
+		_rect(img, 2 + (i % 2), 12 - i * 2, 12, 2, LINEN.darkened(i * 0.04))
+	_rect(img, 3, 3, 10, 1, Color(0.35, 0.35, 0.35))
+
+
+## A desk with a lamp, papers and an inkwell.
+static func _desk(img: Image, _rng: RandomNumberGenerator) -> void:
+	_rect(img, 1, 3, 30, 11, WOOD)
+	_rect(img, 1, 3, 30, 2, WOOD_HI)
+	_rect(img, 5, 6, 8, 5, LINEN)
+	_rect(img, 14, 7, 7, 4, LINEN.darkened(0.08))
+	_rect(img, 24, 4, 4, 4, Color(0.25, 0.45, 0.3))   # green lamp shade
+	_px(img, 26, 8, Color(1.0, 0.9, 0.5))
+	_rect(img, 21, 9, 2, 2, Color(0.1, 0.1, 0.15))   # inkwell
+
+
+## A dressing table with a mirror ringed in bulbs.
+static func _dressing_table(img: Image) -> void:
+	_rect(img, 3, 1, 26, 16, Color(0.85, 0.8, 0.6))
+	_rect(img, 6, 3, 20, 12, Color(0.7, 0.8, 0.88))   # the glass
+	_rect(img, 8, 5, 6, 2, Color(0.9, 0.95, 1.0))
+	for x in range(4, 29, 4):
+		_px(img, x, 1, Color(1, 0.95, 0.7))
+		_px(img, x, 16, Color(1, 0.95, 0.7))
+	_rect(img, 1, 18, 30, 10, WOOD)
+	_rect(img, 6, 20, 3, 3, Color(0.85, 0.3, 0.4))   # rouge, powder
+	_rect(img, 12, 20, 4, 3, Color(0.95, 0.9, 0.85))
+
+
+## A rail of costumes: spangles, feathers, a striped jacket.
+static func _costume_rack(img: Image, rng: RandomNumberGenerator) -> void:
+	_rect(img, 2, 3, 44, 2, IRON)
+	_rect(img, 2, 3, 2, 26, IRON)
+	_rect(img, 44, 3, 2, 26, IRON)
+	var cols := [Color(0.8, 0.15, 0.2), Color(0.95, 0.8, 0.3), Color(0.2, 0.3, 0.7), Color(0.1, 0.1, 0.1), Color(0.9, 0.9, 0.9), Color(0.5, 0.2, 0.6)]
+	for i in 6:
+		var x := 6 + i * 6
+		var c: Color = cols[i]
+		_rect(img, x, 5, 5, rng.randi_range(14, 20), c)
+		if rng.randf() < 0.5:
+			_px(img, x + 2, 8, Color(1, 1, 0.8))   # a spangle
+
+
+## An upright piano and its stool.
+static func _piano(img: Image) -> void:
+	_rect(img, 1, 2, 30, 20, Color(0.15, 0.1, 0.08))
+	_rect(img, 3, 4, 26, 4, Color(0.25, 0.18, 0.12))
+	_rect(img, 3, 14, 26, 5, Color(0.95, 0.93, 0.88))   # the keys
+	for x in range(4, 29, 3):
+		_rect(img, x, 14, 1, 3, Color(0.1, 0.1, 0.1))
+	_rect(img, 10, 24, 12, 6, WOOD)   # the stool
+
+
+## The model's stand: a low platform with a drape and a cushion.
+static func _model_stand(img: Image) -> void:
+	_rect(img, 1, 8, 30, 22, WOOD)
+	_rect(img, 1, 8, 30, 2, WOOD_HI)
+	_rect(img, 4, 11, 24, 15, Color(0.55, 0.15, 0.2))   # the drape
+	_rect(img, 18, 13, 8, 5, Color(0.8, 0.65, 0.3))   # cushion
+
+
+## A cast-iron stove with its pipe going up the wall.
+static func _stove(img: Image) -> void:
+	_rect(img, 6, 0, 3, 14, IRON)
+	_rect(img, 2, 14, 12, 16, IRON)
+	_rect(img, 4, 18, 8, 6, Color(0.85, 0.35, 0.1))   # the fire behind the mica
+	_rect(img, 5, 19, 6, 1, Color(1, 0.75, 0.3))
+
+
+## A chapel pew.
+static func _pew(img: Image) -> void:
+	_rect(img, 1, 2, 46, 4, WOOD.darkened(0.2))
+	_rect(img, 1, 6, 46, 7, WOOD)
+	_rect(img, 1, 6, 46, 1, WOOD_HI)
