@@ -26,6 +26,8 @@ const ENCORE_SCORE := 80
 const MAX_HARD := 2
 var rng := RandomNumberGenerator.new()
 var _pointer := Vector2(-1, -1)   # mouse position while dragging, or (-1,-1)
+var keep_record := true       # day 210: the café shift uses this frame too, without Gallery records
+var back_to := "the Gallery"  # what the end card says you go back to
 var _pointer_down := false
 
 
@@ -95,7 +97,8 @@ func finish() -> void:
 	state = "end"
 	score = clampi(int(round(_progress() * 100.0)), 0, 100)
 	_sfx("levelup" if score >= 60 else "page")
-	new_best = Gallery.record(String(work.get("id", "")), score)
+	if keep_record:
+		new_best = Gallery.record(String(work.get("id", "")), score)
 
 
 func _sfx(name: String) -> void:
@@ -158,9 +161,9 @@ func _draw() -> void:
 			"%s · %s · %s" % [work.get("artist", ""), work.get("year", ""), work.get("kind", "")],
 			"%s\n\n%s" % [work.get("blurb", ""), work.get("how", "")], "E or click — begin    Esc — back    (A / B on a gamepad)")
 	else:
-		var best := Gallery.best(String(work.get("id", "")))
+		var best := Gallery.best(String(work.get("id", ""))) if keep_record else -1
 		var head := "%d%%%s" % [score, "  — a new best" if new_best else ("   (best %d%%)" % best if best >= 0 else "")]
-		var foot := "E or click — encore, with less time    Esc — back to the Gallery" if can_encore() else "E or click — back to the Gallery"
+		var foot := ("E or click — encore, with less time    Esc — back to %s" % back_to) if can_encore() else ("E or click — back to %s" % back_to)
 		var title := String(work.get("title", "")) + ("  · encore %d" % hard if hard > 0 else "")
 		_card(font, title, head, String(work.get("about", "")), foot)
 

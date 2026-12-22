@@ -848,3 +848,12 @@ Morrison's notebook and Kerlan's folk club are the game's. Later chapters have t
 at the Ramiés' Madoura pottery in Vallauris (from 1947), Colette's "raft" and blue lamp at the
 Palais-Royal, Baker restoring Les Milandes (bought 1947), Sartre's daily Flaubert, Dalí's spring
 court at the Meurice with Babou the ocelot.
+
+## The café shift (day 210)
+
+In every era you can wait tables at that era's café for wages, tips and the staff meal, and save
+the game at a café table. The cafés are the game's choice for each era (the Rat Mort, the
+Guerbois, the Tambourin, the Dôme, La Coupole, and the Café de Flore in 1947 and 1971; the Flore
+opened in the 1880s but became the writers' café only in the 1930s and 40s). The menus follow
+the period: absinthe until it was banned in France in 1915, cocktails in the 1920s, the Flore's
+hot chocolate after the war. The customers, regulars and wages are invented.

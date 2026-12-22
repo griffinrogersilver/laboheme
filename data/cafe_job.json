@@ -1,0 +1,24 @@
+{
+ "note": "Day 210: waiting tables at each era's café, and saving the game at a café table. Menus follow the period: absinthe until the 1915 ban, cocktails in the 1920s, the Flore's hot chocolate after the war.",
+ "wage": 4.0,
+ "shift_minutes": 240,
+ "staff_meal": 30,
+ "tiredness": 22,
+ "eras": {
+  "1872": {"menu": ["coffee", "wine", "absinthe", "bread"], "regular": "an old Communard who has read everything"},
+  "1874": {"menu": ["coffee", "wine", "absinthe", "beer"], "regular": "a retired engraver who argues about Manet"},
+  "1887": {"menu": ["coffee", "wine", "absinthe", "beer"], "regular": "a model between sittings"},
+  "1925": {"menu": ["creme", "cocktail", "wine", "croissant"], "regular": "an American student with a notebook"},
+  "1929": {"menu": ["creme", "cocktail", "wine", "croissant"], "regular": "a Russian émigré who drives a taxi"},
+  "1947": {"menu": ["creme", "chocolate", "wine", "omelette"], "regular": "a young philosophy student in a black polo neck"},
+  "1971": {"menu": ["creme", "chocolate", "beer", "omelette"], "regular": "a student from the barricades of '68"}
+ },
+ "looks": [
+  {"coat": "#3a3a4a", "hat": "#1a1a1a", "beard": true},
+  {"coat": "#6a3a3a", "dress": true, "hair": "#3a2010"},
+  {"coat": "#2a4a3a", "hair": "#c8a060"},
+  {"coat": "#5a4a6a", "dress": true, "hair": "#101010"},
+  {"coat": "#4a4030", "hat": "#3a3020"},
+  {"coat": "#7a6a50", "hair": "#6a4a30", "beard": true}
+ ]
+}
