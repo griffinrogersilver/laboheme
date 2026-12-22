@@ -808,7 +808,7 @@ Morrison's notebook and Kerlan's folk club are the game's.
 
 ## Hard times (day 210)
 
-Sixteen lives now have a hard-times card that costs something when it arrives (money, health,
+Seventeen lives now have hard-times cards (eighteen in all), each costing something when it arrives (money, health,
 food, energy): Rimbaud hungry and lousy in 1872; Verlaine without his Hôtel de Ville post after
 the Commune; the slump after the crash of 1873, when Durand-Ruel stopped buying; the death of
 Renoir's father in December 1874; Cézanne's colour bill at Tanguy's, paid in canvases; Van Gogh's
@@ -816,7 +816,8 @@ diet of bread, coffee and tobacco and his lost teeth; Lautrec's drinking; Valado
 trapeze at fifteen; Satie's poverty in Montmartre; the unsold *Making of Americans* and the quarrel
 with McAlmon; Hemingway's rejection slips; Fitzgerald living on Scribner's advances; Colette's
 lecture and theatre tours; Baker's memory of the East St. Louis riots of 1917; the rationing and
-the cold of 1947 for Beauvoir and Sartre. All are documented; the wording is the game's.
+the cold of 1947 for Beauvoir and Sartre; Kiki at work from the age of twelve; Baker's long illness
+in Casablanca in 1941–42, when she was reported dead. All are documented; the wording is the game's.
 
 ## Era landmarks (day 210)
 

@@ -86,6 +86,22 @@
      "social": -5
     }
    }
+  },
+  {
+   "id": "bak_casablanca",
+   "date": "1941–1942",
+   "year": 1942,
+   "title": "Hard times: Casablanca",
+   "text": "You remember the clinic in Casablanca, months in bed with peritonitis, so ill the papers reported you dead, and passing the Resistance's messages from your bed all the same.",
+   "after": {
+    "plot": "baker_1947",
+    "step": "arrive"
+   },
+   "effects": {
+    "needs": {
+     "health": -5
+    }
+   }
   }
  ]
 }
