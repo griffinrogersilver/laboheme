@@ -756,3 +756,11 @@ the game's own calendar, not records of real weather. Paris lit its streets with
 1820s; the allumeurs went round at dusk with a long pole, and the last gas street lamps were
 switched off in the 1960s. The game shows the lamplighter through 1929 and leaves him out of 1947
 and 1971. Café terraces fill most in summer and empty in rain; the drinkers are invented.
+
+## Era landmarks (day 210)
+
+- **The Tuileries in ruins (1872, 1874):** the palace was set on fire in the last days of the
+  Commune in May 1871, and its blackened shell stood until it was cleared in 1883.
+- **August 1944 (1947, 1971):** small plaques by doorways for the fighters who fell in the
+  liberation of Paris, and bullet marks in the stone, were (and some still are) part of the city's
+  streets. The game's plaques name no one; the places it puts them are its own.
