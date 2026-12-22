@@ -97,9 +97,16 @@ func _draw() -> void:
 				draw_rect(Rect2(x0 + i, y0 + 3, 2, rng.randi_range(0, 2)), Color(0.96, 0.97, 1.0))
 		if Game.weather == "snow":
 			for t in _ground_tiles():
-				if rng.randf() < 0.45:
-					var p := Vector2(t * T) + Vector2(rng.randf_range(0, 10), rng.randf_range(0, 10))
-					draw_rect(Rect2(p, Vector2(rng.randf_range(4, 9), rng.randf_range(2, 5))), Color(0.95, 0.96, 1.0, 0.85))
+				# A dusting, not slabs: a few soft drifts and loose flecks between the cobbles.
+				var base := Vector2(t * T)
+				if rng.randf() < 0.35:
+					var c := base + Vector2(rng.randf_range(3, 13), rng.randf_range(4, 12))
+					var r := rng.randf_range(2.0, 3.5)
+					draw_circle(c, r + 1.0, Color(0.92, 0.94, 1.0, 0.35))
+					draw_circle(c + Vector2(r * 0.8, 0.5), r * 0.7, Color(0.96, 0.97, 1.0, 0.6))
+					draw_circle(c, r * 0.6, Color(0.98, 0.98, 1.0, 0.75))
+				for k in rng.randi_range(1, 4):
+					draw_rect(Rect2(base + Vector2(rng.randi_range(0, 15), rng.randi_range(0, 15)), Vector2(1, 1)), Color(0.96, 0.97, 1.0, 0.8))
 	elif s == "autumn":
 		for t in _ground_tiles():
 			if rng.randf() < 0.22:
