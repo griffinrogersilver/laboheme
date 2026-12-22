@@ -789,7 +789,11 @@ came in June 1926), Van Gogh and Émile Bernard (Asnières and cloisonnism, 1887
 Bernard's father), Satie and Rodolphe Salis, Kiki and Foujita (the white nude of 1922), Dalí and
 Buñuel (the *Un Chien Andalou* script written at Figueres in 1929; Buñuel's dislike of Gala),
 Sartre and Camus (allies in 1947, broken in 1952), Beauvoir and Giacometti (his studio on the rue
-Hippolyte-Maindron). The events are real; the words are the game's.
+Hippolyte-Maindron), Monet and Renoir (the bread of 1869 and La Grenouillère), Cézanne and Zola
+(schoolboys in Aix; the break of 1886 after *L'Œuvre*), Hemingway and Sylvia Beach (the lending
+library at Shakespeare and Company), Dalí and Miró (his guide to Paris in 1929), Lautrec and
+Valadon (neighbours on the rue Tourlaque; Lautrec urged her to show Degas). The events are real;
+the words are the game's.
 
 ## Daily habits (day 210)
 

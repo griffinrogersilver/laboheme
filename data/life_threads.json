@@ -148,6 +148,33 @@
      "text": "Blanche, Alice's daughter and your son Jean's widow, sets up her easel beside yours, as she did forty years ago."
     }
    ]
+  },
+  {
+   "kind": "bond",
+   "npc": "renoir",
+   "start": 50,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 60,
+     "title": "Bread",
+     "text": "You remember the summer of 1869 at Bougival, when Renoir brought bread from his parents' table so the Monets could eat, and you painted La Grenouillère side by side."
+    },
+    {
+     "at": 85,
+     "title": "Side by side",
+     "text": "Renoir comes to Argenteuil and you paint the same view again, easel to easel, like the old days."
+    }
+   ],
+   "strain": {
+    "below": 20,
+    "title": "Quiet",
+    "text": "You haven't seen Renoir in weeks. He's busy with portraits that pay. You can't blame him.",
+    "inspiration": 5
+   }
   }
  ],
  "renoir": [
@@ -236,6 +263,33 @@
     "1872",
     "1874"
    ]
+  },
+  {
+   "kind": "bond",
+   "npc": "zola",
+   "start": 55,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 60,
+     "title": "Aix",
+     "text": "You and Émile swam in the Arc as schoolboys and swore to conquer Paris, him with words, you with paint. He's keeping his half of the bargain."
+    },
+    {
+     "at": 85,
+     "title": "Money",
+     "text": "Émile lends you money again, without a word about when you'll pay it back."
+    }
+   ],
+   "strain": {
+    "below": 25,
+    "title": "The successful one",
+    "text": "Zola's novels sell. Yours is the life he describes as failure, and you can't help hearing it. (They broke in 1886, after his novel L'Œuvre.)",
+    "inspiration": 5
+   }
   }
  ],
  "van_gogh": [
@@ -340,6 +394,33 @@
      "text": "At Cormon's the Dutchman argues about colour with everyone. You draw him in pastel at a café table."
     }
    ]
+  },
+  {
+   "kind": "bond",
+   "npc": "valadon",
+   "start": 30,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 60,
+     "title": "Maria",
+     "text": "Your neighbour on the rue Tourlaque, the model the painters call Maria, draws like a master and shows almost nobody. You buy one of her drawings."
+    },
+    {
+     "at": 85,
+     "title": "To Degas",
+     "text": "You tell her to take her drawings to Degas. She's afraid he'll laugh. (She did, a few years later, and Degas bought her drawings.)"
+    }
+   ],
+   "strain": {
+    "below": 20,
+    "title": "A row",
+    "text": "You and Suzanne have had a row, as people do with Suzanne. It'll pass.",
+    "inspiration": 5
+   }
   }
  ],
  "valadon": [
@@ -550,6 +631,33 @@
     "text": "Scott turns up at two in the morning, drunk, and wants to talk about Zelda. You don't open the door.",
     "inspiration": 5
    }
+  },
+  {
+   "kind": "bond",
+   "npc": "sylvia",
+   "start": 50,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 60,
+     "title": "The lending library",
+     "text": "Sylvia lets you take books from Shakespeare and Company without paying the deposit. Turgenev, Tolstoy, Stendhal: you read your way through the shelves."
+    },
+    {
+     "at": 85,
+     "title": "Mail",
+     "text": "She keeps your post for you at the shop, and lends you money when the magazines don't pay."
+    }
+   ],
+   "strain": {
+    "below": 20,
+    "title": "Owed",
+    "text": "You owe Sylvia for three months of books. You go the long way round, past the rue de l'Odéon.",
+    "inspiration": 5
+   }
   }
  ],
  "fitzgerald": [
@@ -758,6 +866,33 @@
     "below": 25,
     "title": "Gala",
     "text": "Luis doesn't like Gala, and says so. You choose Gala.",
+    "inspiration": 5
+   }
+  },
+  {
+   "kind": "bond",
+   "npc": "miro",
+   "start": 45,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 60,
+     "title": "A guide",
+     "text": "Joan Miró, quiet and correct in his good suit, takes you round Paris and tells you how to behave: don't talk too much, he says. You ignore him."
+    },
+    {
+     "at": 80,
+     "title": "Introductions",
+     "text": "Through Miró you meet the dealers, the surrealists, and Goemans, who will give you your first Paris show."
+    }
+   ],
+   "strain": {
+    "below": 20,
+    "title": "Too loud",
+    "text": "Miró thinks you've become a clown. He says so, politely.",
     "inspiration": 5
    }
   }
