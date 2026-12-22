@@ -24,3 +24,5 @@ levels; creative decisions: build my favourite, keep 3+ alternatives in CREATIVE
 - Encores: 80% or better offers a replay with a quarter less time, up to twice (not for the
   rhythm and river levels, whose length is the piece).
 - Colette 1947: a new decision at "the raft" (memories, Gigi on stage and screen, the letters).
+- Morrison: a decision in spring 1971 (Spain and Morocco, Corsica, or the notebooks).
+- Report 204–208, creative choices #13–15, release notes v3.5.0, checkpoint 52 (`checkpoints/day-208`).

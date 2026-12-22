@@ -21,7 +21,7 @@ Each has its era's music, an intro card, a best score, and an end card with the 
 the work. Score 80% or better and you can play an **encore** with less time.
 
 **Also.** After the Fire gains the dead man's library; Colette's house at Rozven is a granite
-cottage; Colette's 1947 chapter gains a decision at her bed by the window. "How to play" has a
+cottage; Colette's 1947 chapter gains a decision at her bed by the window; Morrison's spring 1971 gains one too (Spain and Morocco, Corsica, or the notebooks). "How to play" has a
 Gallery page.
 
 **Placeholders.** The encore rule, the seven original levels' ideas and Colette's new decision
