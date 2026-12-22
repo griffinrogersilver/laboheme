@@ -133,7 +133,7 @@ func _draw_level() -> void:
 	# the zinc
 	draw_rect(Rect2(575, 70, 50, 270), Color(0.65, 0.66, 0.68))
 	draw_rect(Rect2(575, 70, 4, 270), Color(0.85, 0.86, 0.88))
-	draw_texture(Pixel.character_frames({"coat": "#f0f0f0", "hair": "#2a2a2a", "beard": true})[0], Vector2(596, 180))
+	draw_texture_rect(Pixel.character_frames({"coat": "#f0f0f0", "hair": "#2a2a2a", "beard": true})[0], Rect2(588, 170, 32, 32), false)
 	for j in on_zinc.size():
 		_draw_item(Vector2(585, 100 + j * 14), String(tables[int(on_zinc[j])]["item"]))
 	# tables and customers
@@ -144,12 +144,12 @@ func _draw_level() -> void:
 		var tb: Dictionary = tables[i]
 		if tb["state"] == "empty":
 			continue
-		draw_texture(Pixel.character_frames(tb["look"])[0], p + Vector2(-8, -34))
+		draw_texture_rect(Pixel.character_frames(tb["look"])[0], Rect2(p + Vector2(-16, -48), Vector2(32, 32)), false)
 		var frac := clampf(float(tb["patience"]) / float(PATIENCE.get(String(tb["state"]), 10.0)), 0.0, 1.0)
 		var bar := Color(0.35, 0.75, 0.35).lerp(Color(0.85, 0.25, 0.2), 1.0 - frac)
-		draw_rect(Rect2(p.x - 14, p.y - 42, 28, 3), Color(0, 0, 0, 0.5))
+		draw_rect(Rect2(p.x - 14, p.y - 54, 28, 3), Color(0, 0, 0, 0.5))
 		if tb["state"] != "eat":
-			draw_rect(Rect2(p.x - 14, p.y - 42, 28 * frac, 3), bar)
+			draw_rect(Rect2(p.x - 14, p.y - 54, 28 * frac, 3), bar)
 		match String(tb["state"]):
 			"order":
 				draw_string(font, p + Vector2(10, -24), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, GOLD)
@@ -160,9 +160,9 @@ func _draw_level() -> void:
 			"pay":
 				draw_string(font, p + Vector2(10, -24), "₣", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, GOLD)
 	# you, in the long white apron, with the tray
-	draw_texture(Pixel.character_frames({"coat": "#1a1a1a", "shirt": "#f4f4f4", "pants": "#f0f0f0"})[0], me + Vector2(-8, -12))
+	draw_texture_rect(Pixel.character_frames({"coat": "#1a1a1a", "shirt": "#f4f4f4", "pants": "#f0f0f0"})[0], Rect2(me + Vector2(-16, -24), Vector2(32, 32)), false)
 	for j in tray.size():
-		_draw_item(me + Vector2(-10 + j * 8, -20), String(tables[int(tray[j])]["item"]))
+		_draw_item(me + Vector2(-10 + j * 8, -32), String(tables[int(tray[j])]["item"]))
 	draw_string(font, Vector2(8, H - 8), "served %d / %d   tips %.1f ₣   walked out %d" % [served, target, tips, lost], HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PAPER)
 
 

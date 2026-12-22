@@ -109,7 +109,7 @@ func _draw_level() -> void:
 	if shield > 0.0:
 		draw_circle(me, 16, Color(0.6, 0.85, 1.0, 0.25))
 	if _hurt <= 0.0 or int(t * 12.0) % 2 == 0:
-		draw_texture(Pixel.character_frames(work.get("look", {}))[0], me + Vector2(-8, -12))
+		draw_texture_rect(Pixel.character_frames(work.get("look", {}))[0], Rect2(me + Vector2(-16, -24), Vector2(32, 32)), false)
 	for i in HEARTS:
 		draw_circle(Vector2(16 + i * 12, H - 12), 4, Color(0.85, 0.35, 0.35) if i < hearts else Color(0.25, 0.2, 0.22))
 	draw_string(font, Vector2(0, H - 8), "hold E: %s" % work.get("weapon", ""), HORIZONTAL_ALIGNMENT_RIGHT, W - 10, 8, GOLD)
