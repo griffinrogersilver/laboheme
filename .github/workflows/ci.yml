@@ -61,8 +61,10 @@ jobs:
       - name: Run engine tests
         run: |
           set -o pipefail
-          ~/godot/godot --headless --path . res://tests/test_runner.tscn 2>&1 | tee test_output.txt
+          # day 210: a script that fails to parse can leave Godot waiting forever; stop after 20 minutes
+          timeout 1200 ~/godot/godot --headless --path . res://tests/test_runner.tscn 2>&1 | tee test_output.txt
           tail -n 5 test_output.txt
+          grep -q "passed, 0 failed" test_output.txt
 
       - name: Keep test log
         if: always()

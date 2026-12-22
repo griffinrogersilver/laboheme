@@ -182,6 +182,14 @@
     [
      "fiacre",
      1
+    ],
+    [
+     "bicycle",
+     0
+    ],
+    [
+     "triporteur",
+     0
     ]
    ],
    "pigeons": 8,
@@ -234,6 +242,18 @@
     [
      "motorcar",
      1
+    ],
+    [
+     "bicycle",
+     0
+    ],
+    [
+     "bicycle",
+     1
+    ],
+    [
+     "triporteur",
+     0
     ]
    ],
    "pigeons": 8,
@@ -286,6 +306,22 @@
     [
      "cart",
      0
+    ],
+    [
+     "bicycle",
+     0
+    ],
+    [
+     "bicycle",
+     1
+    ],
+    [
+     "bicycle",
+     0
+    ],
+    [
+     "triporteur",
+     0
     ]
    ],
    "pigeons": 8,
@@ -337,6 +373,18 @@
     [
      "motorcar",
      1
+    ],
+    [
+     "bicycle",
+     1
+    ],
+    [
+     "scooter",
+     0
+    ],
+    [
+     "scooter",
+     0
     ]
    ],
    "pigeons": 9,

@@ -756,7 +756,9 @@ over the Montparnasse cemetery, Sartre on the boulevard Raspail after the 1962 b
 
 The passers-by, dogs, cats and pigeons are anonymous and invented. The traffic follows the
 period: horse cabs and omnibuses to the 1880s, motor taxis from the 1920s, the Citroën Traction
-Avant (from 1934) in 1947 and the 2CV (from 1948) in 1971. What the named people carry (easels,
+Avant (from 1934) in 1947 and the 2CV (from 1948) in 1971. From 1925 there are bicycles, some with a
+baguette in the basket, and shop delivery tricycles (triporteurs) until the late 1940s; scooters
+in 1971. What the named people carry (easels,
 sketchbooks, pipes) is the game's shorthand for their work and habits.
 
 **Faces (day 210).** A few famous people carry the detail they were known by: Sartre's round
