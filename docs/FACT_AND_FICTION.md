@@ -721,7 +721,7 @@ Post-game art levels, opened when a life's story ends. They are games, not repro
 
 ## Scenes at the haunts (day 209)
 
-Each life has five to six short scenes in its own era and two more in each later chapter (data/vignettes.json; 143 in all). The places,
+Each life has five to six short scenes in its own era and three in each later chapter (data/vignettes.json; 160 in all). The places,
 people and circumstances are real (Van Gogh's Japanese prints at the Tambourin in 1887, Satie as
 the Chat Noir's second pianist, Picasso living beside his dealer on the rue La Boétie, Renoir
 bringing the Monets bread in 1869, Cézanne going to Pissarro at Pontoise in 1872, Monet's gardener washing the lily pads at dawn, Satie walking home to Arcueil every night, the 1929 Hemingway–Callaghan bout where Fitzgerald let a round run long); the moments
@@ -743,6 +743,14 @@ Demoiselles* (July 1925); Kiki singing at the Jockey and Lee Miller joining Man 
 Café Cyrano and Dalí's Cadaqués guests (summer 1929); Algren's letters and *Les Temps modernes*
 (1947); 42 rue Bonaparte (from 1946); rue Beautreillis (1971). Which café table, which words and
 whose glance are invented.
+
+The later chapters each gained a third scene: Rimbaud's British Museum reader's ticket (1874), Verlaine's
+room under the Vincennes viaduct, Cézanne refusing Manet his unwashed hand, Monet's bridge green in 1899 and
+red in the cataract years, the washhouse at Essoyes, the "accursed trinity" at 12 rue Cortot, Satie under
+the Arcueil aqueduct, Stein's poodle Basket (1929), Hemingway's proofs at 6 rue Férou, Zelda at Egorova's,
+Colette over the Palais-Royal gardens, Baker's plans for Les Milandes, Picasso reviving the Vallauris
+potteries, Kiki's memoirs (the American edition seized in 1930), Dalí's ocelot in the Tuileries, Beauvoir
+over the Montparnasse cemetery, Sartre on the boulevard Raspail after the 1962 bomb.
 
 ## Street life (day 209)
 
