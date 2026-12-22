@@ -325,6 +325,31 @@ func _ready() -> void:
 	Game.minute = 11 * 60
 	Events.time_changed.emit()
 
+	# Day 210: a café shift and an inner-demon fight, part-way through.
+	var CJ = load("res://scripts/systems/cafe_job.gd")
+	Game.era_id = "1947"
+	var shift = CJ.make_shift(5)
+	main.ui_root.add_child(shift)
+	shift.begin()
+	for i in 900:
+		var mv: Array = shift.autopilot()
+		shift.step(1.0 / 30.0, mv[0], mv[1])
+	await _shot("36g_cafe_shift_flore")
+	shift.queue_free()
+	var DM = load("res://scripts/systems/demons.gd")
+	var char_was := Game.character_id
+	Game.character_id = "van_gogh"
+	Game.era_id = "1887"
+	var fight = DM.make_fight(6)
+	main.ui_root.add_child(fight)
+	fight.begin()
+	for i in 150:
+		var mv2: Array = fight.autopilot()
+		fight.step(1.0 / 30.0, mv2[0], mv2[1])
+	await _shot("36h_demon_van_gogh")
+	fight.queue_free()
+	Game.character_id = char_was
+	Game.era_id = "1874"
 	# Day 206: a Gallery level, its intro card and half-way through play.
 	var G = load("res://scripts/systems/gallery.gd")
 	G.record_path = "user://gallery_smoke.json"   # the smoke run never touches real scores
