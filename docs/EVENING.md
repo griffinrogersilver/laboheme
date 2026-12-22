@@ -1,0 +1,16 @@
+# Evening run, 21 Dec 2026 (18:05 – ~20:35 PT, owner away)
+
+Owner's answers (18:0x): publish v3.5.0 now; then deeper stories and Gallery polish; a named
+saved version at the end (snapshot + return script); phone note for problems and when done.
+
+## Queue
+- [x] 1. Publish v3.5.0 (release/v3.5.0 from main 62d442d).
+- [x] 2. Deeper stories: second decisions in later chapters (Cézanne 1874, Hemingway 1929,
+      Picasso 1947).
+- [x] 3. Gallery polish: art and sound passes on the plainest levels; mouse support where it fits.
+- [ ] 4. Saved version snapshot/day-209-evening with its return script; STATUS; phone note.
+
+## Done
+- v3.5.0 published 18:2x PT: https://github.com/griffinrogersilver/laboheme/releases/tag/v3.5.0 (both Windows zips, notes from docs/release-notes-v3.5.0.md).
+- Second decisions: Cézanne 1874 (Count Doria's offer for The House of the Hanged Man), Hemingway 1929 (the dashes after the Boston ban), Picasso 1947 (what to make of Madoura's clay).
+- Gallery: hold the mouse to walk toward the pointer in every level with a walker; gamepad hint on intro cards; the Flore gets mirrors, banquettes, tables and a waiter; La Treille Muscate gets a sail, a cypress, staked vines and muscat grapes.

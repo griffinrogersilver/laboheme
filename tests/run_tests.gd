@@ -3440,6 +3440,9 @@ func test_gallery() -> void:
 		check(lv.score >= 60, "gallery %s: a good player scores well (%d%% in %.0f s)" % [w["id"], lv.score, lv.t])
 		print("GALLERY %s score=%d time=%.1f" % [w["id"], lv.score, lv.t])
 		check(lv.can_encore() == (lv.score >= 80 and lv._has_encore()), "gallery %s: an encore is offered after a good score" % w["id"])
+		if lv.get("me") is Vector2:
+			lv._pointer = (lv.me as Vector2) + Vector2(100, 0)
+			check(lv.pointer_dir().x > 0.9, "gallery %s: the mouse leads the way" % w["id"])
 		var enc = G.script_for(w).new()
 		enc.setup(w, 7, 2)
 		var plain = G.script_for(w).new()
