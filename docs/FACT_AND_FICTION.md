@@ -869,3 +869,11 @@ their whispers and the fights are the game's. By design the game never shows a w
 oneself, and losing a fight never ends a life. Van Gogh swallowed paint during attacks in 1889–90
 at Saint-Rémy, after the Paris years the game covers; whether he meant to harm himself is not
 known, and the game doesn't show it. Annie Kerlan's demon is invented, as she is.
+
+Sixteen later chapters have a demon of their own, from that time of the life: Monet's fear of
+blindness (1925), Satie's last illness, Fitzgerald's fear for Zelda before her 1930 breakdown,
+Colette's arthritis, Picasso's dread of age, Kiki's drinking in her last years, Beauvoir's *Old
+Age* (1970) and the insults after the 343, Sartre's failing eyes, Verlaine's absinthe, Rimbaud's
+silence after poetry, the mockery of Cézanne's *Modern Olympia* (1874), Renoir's "dry" period
+before *The Large Bathers* (1887), Valadon's fear for Utrillo, Stein's broken friendships, Baker's
+burden at Les Milandes (lost in 1969), and the mask of the late Dalí (the game's own reading).

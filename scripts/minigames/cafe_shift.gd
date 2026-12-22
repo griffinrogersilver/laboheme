@@ -27,6 +27,11 @@ var _looks: Array = []
 var menu: Array = ["coffee"]
 
 
+## No encores: the shift's end card goes straight back to the café (the host listens for `left`).
+func _has_encore() -> bool:
+	return false
+
+
 func _setup() -> void:
 	target = 10 + hard * 2
 	menu = work.get("menu", ["coffee", "wine"])

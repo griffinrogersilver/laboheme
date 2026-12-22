@@ -23,8 +23,22 @@ static func cfg() -> Dictionary:
 	return _cfg
 
 
+## The demon of the life being played: a later chapter's own ("chapters", by plot id) when you
+## are in one, otherwise the life's own.
+static func key() -> String:
+	var native := String(Data.characters.get(Game.character_id, {}).get("era", ""))
+	if Game.era_id != native:
+		var pid := "%s_%s" % [Game.character_id, Game.era_id]
+		if cfg().get("chapters", {}).has(pid):
+			return pid
+	return Game.character_id
+
+
 static func mine() -> Dictionary:
-	return cfg().get("demons", {}).get(Game.character_id, {})
+	var k := key()
+	if cfg().get("chapters", {}).has(k):
+		return cfg()["chapters"][k]
+	return cfg().get("demons", {}).get(k, {})
 
 
 static func is_near() -> bool:
@@ -38,8 +52,9 @@ static func check() -> bool:
 		return false
 	var due := false
 	var a: Dictionary = d.get("after", {})
-	if not Game.has_flag("demon_story") and Game.count("step_done:%s:%s" % [a.get("plot", ""), a.get("step", "")]) > 0:
-		Game.set_flag("demon_story")
+	var story_flag := "demon_story:" + key()
+	if not Game.has_flag(story_flag) and Game.count("step_done:%s:%s" % [a.get("plot", ""), a.get("step", "")]) > 0:
+		Game.set_flag(story_flag)
 		due = true
 	elif Game.mood() < BAD_MOOD and Game.day - Game.count("demon_last_day") >= COOLDOWN:
 		due = true
@@ -77,7 +92,7 @@ static func make_fight(seed_value: int = 0):
 		"kind": "a hard night", "seconds": 75, "whispers": d.get("whispers", []), "weapon": d.get("weapon", ""),
 		"friend": d.get("friend", ""), "look": Data.characters.get(Game.character_id, {}).get("look", {}),
 		"blurb": String(d.get("intro", "")),
-		"how": "Move to dodge what it whispers. Hold E to answer with %s. When %s appears as a light, go to it: it will shield you for a while." % [d.get("weapon", ""), d.get("friend", "a friend")],
+		"how": "Move to dodge what it whispers. Hold E to answer with %s. When a blue light appears (%s), go to it: it will shield you for a while." % [d.get("weapon", ""), d.get("friend", "a friend")],
 		"about": String(cfg().get("help_line", ""))}, seed_value)
 	return lv
 
@@ -85,6 +100,8 @@ static func make_fight(seed_value: int = 0):
 ## After the fight: what it cost or gave, and the card that says so.
 static func settle(lv) -> void:
 	var d := mine()
+	if lv.state == "intro":
+		return   # backed out before it began: it's still waiting at home
 	Game.flags.erase("demon_near")
 	if lv.won():
 		Game.bump("demons_faced")

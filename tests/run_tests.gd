@@ -3628,6 +3628,10 @@ func test_demons() -> void:
 	Game.bump("step_done:van_gogh:theo_plea")
 	check(DM.check() and DM.is_near() and DM.actions_at("home").size() == 1, "after Theo's plea, Melancholy comes, and waits at home")
 	Game.ui_lock = 0
+	var backed = DM.make_fight(776)
+	DM.settle(backed)
+	check(DM.is_near(), "backing out before the fight begins leaves it waiting at home")
+	backed.free()
 	var lv = DM.make_fight(777)
 	lv.begin()
 	var guard := 0
@@ -3652,6 +3656,13 @@ func test_demons() -> void:
 	check(Game.count("demons_hard_nights") == 1 and float(Game.needs["energy"]) <= 30.0 and (Game.day > day_before or Game.minute != minute_before), "a lost night costs energy and time, and nothing worse")
 	lv.free()
 	idle.free()
+	# later chapters have their own demon
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	Game.era_id = "1925"
+	check(DM.key() == "monet_1925" and DM.mine().get("name", "") == "The Dimming", "in 1925 Monet's demon is the dimming of his eyes")
+	Game.bump("step_done:monet_1925:studio")
+	check(DM.check() and DM.is_near(), "it comes after the days in the big studio")
 	Game.ui_lock = 0
 
 
@@ -3673,6 +3684,7 @@ func test_cafe_job() -> void:
 		lv.step(1.0 / 30.0, mv[0], mv[1])
 		guard += 1
 	check(lv.served >= 8, "a good waiter serves most of a shift (%d of %d)" % [lv.served, lv.target])
+	check(not lv.can_encore(), "a shift offers no encore, so the end card always goes back to the café")
 	var idle = CJ.make_shift(4242)
 	idle.begin()
 	for i in 2700:
