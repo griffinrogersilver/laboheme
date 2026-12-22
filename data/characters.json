@@ -152,7 +152,11 @@
    "hair": "#1a1010",
    "coat": "#2a2a2a",
    "hat": "#1a1a1a",
-   "beard": true
+   "beard": true,
+   "marks": [
+    "glasses",
+    "cane"
+   ]
   },
   "blurb": "Twenty-two, a count's son from Albi with a studio on rue Caulaincourt. He trained at Cormon's alongside Vincent van Gogh, and draws the cabarets of Montmartre night after night.",
   "coda": "The real Toulouse-Lautrec made the posters that defined the Moulin Rouge, and died at thirty-six, in 1901.",
@@ -234,7 +238,11 @@
    "hair": "#3a3a3a",
    "coat": "#2a2a2a",
    "beard": true,
-   "hat": "#1a1a1a"
+   "hat": "#1a1a1a",
+   "marks": [
+    "glasses",
+    "umbrella"
+   ]
   },
   "blurb": "Twenty-one, out of the army and out of his father's house, with a few strange slow piano pieces and nowhere to play them. Montmartre's cabarets need pianists.",
   "coda": "The real Erik Satie wrote the Gymnopédies in 1888 and, thirty years later, the ballet Parade with Cocteau and Picasso.",
@@ -361,7 +369,10 @@
   "look": {
    "skin": "#ecc8a8",
    "hair": "#6a3a20",
-   "coat": "#7a4a5a"
+   "coat": "#7a4a5a",
+   "marks": [
+    "bob"
+   ]
   },
   "blurb": "Fifty-two, famous for Claudine and Chéri, once a music-hall mime, now a writer every Paris paper wants. Your second marriage is over, and your opera with Ravel is about to open in Monte Carlo.",
   "coda": "The real Colette wrote La Fin de Chéri, Sido and Gigi, presided over the Académie Goncourt, and in 1954 became the first woman given a state funeral in France.",
@@ -440,7 +451,10 @@
    "skin": "#f0d0c0",
    "hair": "#101010",
    "coat": "#8a2a3a",
-   "dress": true
+   "dress": true,
+   "marks": [
+    "bob"
+   ]
   },
   "blurb": "Alice Prin from Châtillon-sur-Seine, twenty-eight, the most famous face in Montparnasse: singer at the Jockey, model for half the painters on the boulevard, a painter yourself. Eight years with Man Ray are coming to an end.",
   "coda": "The real Kiki de Montparnasse sang, painted, acted and wrote, and her tomb calls her what Montparnasse did: Queen of Montparnasse.",
@@ -467,7 +481,10 @@
    "skin": "#d8a878",
    "hair": "#1a1010",
    "coat": "#3a3050",
-   "shirt": "#f0e8d8"
+   "shirt": "#f0e8d8",
+   "marks": [
+    "moustache_up"
+   ]
   },
   "blurb": "Twenty-five, shy and theatrical at once, living on his father's allowance. He has come from Catalonia to make a film with Luis Buñuel and to be noticed by the Surrealists.",
   "coda": "The real Dalí painted The Persistence of Memory in 1931 and spent the rest of his life with Gala.",
@@ -494,7 +511,10 @@
    "skin": "#f0d0b8",
    "hair": "#3a2a20",
    "coat": "#4a3a5a",
-   "dress": true
+   "dress": true,
+   "marks": [
+    "turban"
+   ]
   },
   "blurb": "Novelist and philosopher, co-founder of Les Temps modernes. She lives in a hotel room on rue de Seine and writes at the Café de Flore, where it's warm.",
   "coda": "The real Simone de Beauvoir published The Second Sex in 1949, one of the founding books of modern feminism.",
@@ -520,7 +540,10 @@
   "look": {
    "skin": "#e8c8a8",
    "hair": "#5a4a3a",
-   "coat": "#3a3a40"
+   "coat": "#3a3a40",
+   "marks": [
+    "glasses"
+   ]
   },
   "blurb": "The most talked-about philosopher in the world. Since the war, tourists come to the Flore to see the existentialist; he works upstairs and lives with his mother on rue Bonaparte.",
   "coda": "The real Sartre refused the Nobel Prize in 1964. When he died in 1980, about fifty thousand people followed his coffin through Paris.",
