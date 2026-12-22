@@ -136,6 +136,50 @@
    ]
   },
   {
+   "id": "saturdays",
+   "title": "The Saturdays",
+   "intro": "The young men of 1925 have quarrelled with you. New ones are knocking at 27 rue de Fleurus. Alice wants to know what to tell them.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:stein_1929:saturdays",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "open",
+     "label": "Open the door to them all",
+     "text": "Painters, poets, students: you sort them out yourself. (Stein's Saturday evenings at the rue de Fleurus went on into the 1930s.)",
+     "rewards": {
+      "needs": {
+       "social": 10
+      }
+     }
+    },
+    {
+     "id": "few",
+     "label": "See them one at a time",
+     "text": "Alice decides who gets in. Fewer, better.",
+     "rewards": {
+      "rep": 2
+     }
+    },
+    {
+     "id": "summer",
+     "label": "Close for the summer and go to Bilignin",
+     "text": "The garden, the hills, the long walks. You'll write.",
+     "rewards": {
+      "needs": {
+       "energy": 10,
+       "inspiration": 6
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "lucy",
    "title": "Lucy Church Amiably",
    "intro": "A novel about Bilignin, the river and the church: a novel like a landscape, you call it.",
