@@ -272,6 +272,36 @@ func _ready() -> void:
 	main.player.position = Vector2(Vector2i(15, 6) * 16) + Vector2(8, 10)
 	main.player.camera.reset_smoothing()
 	await _shot("36_latin_quarter_1925")
+	# Day 209: a summer afternoon on the Montparnasse terraces; an autumn dusk on the Seine in 1887.
+	var day_was: int = Game.day
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.day = per + 3
+	Game.weather = "clear"
+	Game.era_id = "1925"
+	Game.minute = 15 * 60
+	Game.scene_id = "montparnasse"
+	Events.scene_changed.emit("montparnasse", "vavin")
+	main.world._on_era_changed("1925")
+	Events.time_changed.emit()
+	main.player.position = Vector2(Vector2i(13, 7) * 16) + Vector2(8, 10)
+	main.player.camera.reset_smoothing()
+	await _shot("36b_montparnasse_summer_terraces")
+	Game.day = 2 * per + 3
+	Game.era_id = "1887"
+	Game.minute = 18 * 60 + 30
+	Game.scene_id = "seine"
+	Events.scene_changed.emit("seine", "home")
+	main.world._on_era_changed("1887")
+	Events.time_changed.emit()
+	await _shot("36c_seine_autumn_dusk_1887")
+	Game.day = 3 * per + 3
+	Game.weather = "snow"
+	Game.minute = 11 * 60
+	Events.time_changed.emit()
+	main.world.season_layer._refresh()
+	await _shot("36d_seine_winter_snow_1887")
+	Game.day = day_was
+	Game.weather = "clear"
 	Game.era_id = "1874"
 	Game.scene_id = "seine"
 	Events.scene_changed.emit("seine", "home")
