@@ -35,10 +35,17 @@ Swap: one function per level (`_setup` reads `hard`); about an hour for all of t
 Swap: each is one file in `scripts/gallery/`; a replacement is a morning's work.
 
 ### 15. Colette 1947: the raft decision
+Sent to the owner in full on 22 December 2026 (they asked to read the options first):
 - **A (built):** memories / *Gigi* on stage and screen (Commerce 4) / answer the letters (Charm 4).
-- B: the Goncourt jury vote she must cast (an invented candidate vs. a real winner).
-- C: Cocteau asks her to write for the theatre with him.
+- B: **The Goncourt vote.** On the jury since 1945, she sends her December vote from the raft by
+  Maurice: vote for the favourite, Jean-Louis Curtis's *Les Forêts de la nuit* (the real 1947
+  winner); vote for a young unknown whose manuscript moved her (invented, Charm 3); or abstain and
+  write a sharp paragraph about prizes (Prose 4).
+- C: **Cocteau next door.** Her Palais-Royal neighbour climbs the stairs to propose writing for the
+  stage together: dictate scenes from the raft; say no but let him draw her; or send him away with
+  a story he can keep (Prose 3). They never wrote a play together: it would be labelled invented.
 - D: no decision; keep the chapter as it was.
+- My favourite: **A + B** as two decisions (as with After the Fire). Waiting on the owner.
 
 ## Settled
 
