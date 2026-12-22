@@ -140,6 +140,14 @@ func _add_walker(anywhere: bool) -> void:
 		if not edge.is_empty():
 			from = edge[rng.randi() % edge.size()]
 	s.position = _center(from)
+	if rng.randf() < 0.7:
+		# Day 210: most people carry an umbrella, and open it when it rains.
+		var u := Sprite2D.new()
+		u.texture = _umbrella_texture(rng.randi() % 4)
+		u.position = Vector2(1, -17)
+		u.name = "umbrella"
+		u.visible = raining()
+		s.add_child(u)
 	var w := {"node": s, "frames": frames, "path": [], "speed": rng.randf_range(26.0, 40.0), "anim": 0.0}
 	_new_errand(w, from)
 	walkers.append(w)
@@ -332,9 +340,29 @@ func _step_trades(delta: float) -> void:
 				Events.toast.emit(line)
 
 
+func raining() -> bool:
+	return ["rain", "storm"].has(Game.weather)
+
+
+var _rain_was := false
+
+
+## Day 210: umbrellas go up when the rain starts and down when it stops.
+func _check_umbrellas() -> void:
+	var r := raining()
+	if r == _rain_was:
+		return
+	_rain_was = r
+	for w in walkers:
+		var u = (w["node"] as Node).get_node_or_null("umbrella")
+		if u != null:
+			u.visible = r
+
+
 func _process(delta: float) -> void:
 	if world == null or open_tiles.is_empty() or Game.ui_lock > 0:
 		return
+	_check_umbrellas()
 	_step_trades(delta)
 	_step_lamplighter(delta)
 	_step_walkers(delta)
@@ -510,6 +538,22 @@ func _trade_texture(kind: String) -> ImageTexture:
 			put.call(2, 7, 8, 4, Color(0.6, 0.45, 0.25))
 			for i in 7:
 				img.set_pixel(2 + (i * 3) % 8, 4 + (i * 5) % 3, [Color(0.6, 0.35, 0.75), Color(0.9, 0.3, 0.35), Color(0.95, 0.9, 0.95)][i % 3])
+	return ImageTexture.create_from_image(img)
+
+
+func _umbrella_texture(variant: int) -> ImageTexture:
+	var img := Image.create(16, 10, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var c: Color = [Color(0.1, 0.1, 0.12), Color(0.15, 0.2, 0.35), Color(0.45, 0.12, 0.15), Color(0.2, 0.3, 0.2)][variant]
+	for y in 4:   # a dome, wider at the bottom
+		for x in range(6 - y * 2, 10 + y * 2):
+			if x >= 0 and x < 16:
+				img.set_pixel(x, y + 1, c if (x + y) % 5 != 0 else c.lightened(0.15))
+	for x in range(0, 16, 3):
+		img.set_pixel(x, 5, c.darkened(0.3))   # the scalloped edge
+	for y in range(5, 10):
+		img.set_pixel(8, y, Color(0.3, 0.22, 0.12))   # the handle
+	img.set_pixel(8, 0, c)
 	return ImageTexture.create_from_image(img)
 
 
