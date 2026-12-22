@@ -163,6 +163,18 @@ Each era changes the palette, names, prices (×1 → ×6), inhabitants and event
 Story steps add **story-only actions** to locations, script NPC dialogue, and end with an epilogue
 that follows the historical record. Sensitive events are stated plainly in epilogues and never staged.
 
+### The Gallery (post-game)
+Finish a life and its art opens on the title screen as a short game: 21 works, one for every
+life. Public-domain works are played directly (paint The Starry Night, row through Impression,
+Sunrise, dance in Lautrec's Moulin Rouge poster, play Gymnopédie No. 1, drift as Le Bateau ivre,
+catch the lines of Chanson d'automne…); works still under copyright get original levels built
+from history only (Hemingway's Madrid, Gernika's market day, Dalí's Portlligat, Sartre's 1945
+lecture, Baker's Resistance journeys…). Each has its era's music, a best score and an encore.
+
+| ![The Gallery](docs/screenshots/39_gallery_menu.png) | ![Painting The Starry Night](docs/screenshots/41_gallery_starry_night.png) |
+|---|---|
+
+
 ---
 
 ## Project layout
