@@ -756,3 +756,14 @@ the game's own calendar, not records of real weather. Paris lit its streets with
 1820s; the allumeurs went round at dusk with a long pole, and the last gas street lamps were
 switched off in the 1960s. The game shows the lamplighter through 1929 and leaves him out of 1947
 and 1971. Café terraces fill most in summer and empty in rain; the drinkers are invented.
+
+## Daily habits (day 210)
+
+Each life has a real working habit (data/routines.json): Monet at the water at first light and,
+at Giverny, up at four; Renoir painting every day; Cézanne's slow mornings on the motif; Van
+Gogh out with the easel; Lautrec's nights at the cabarets; Satie at the cabaret piano and, in
+1925, his nightly walk home to Arcueil; Stein writing at night in schoolchildren's notebooks for
+Toklas to type; Hemingway stopping while it was going well, then the Cézannes at the Luxembourg;
+Colette's blue paper; Picasso painting at night; Dalí's smallest brushes; Beauvoir at the Flore
+from nine; Sartre's two shifts a day. Verlaine's "green hour" is the absinthe hour of the period.
+Morrison's notebook and Kerlan's folk club are the game's.

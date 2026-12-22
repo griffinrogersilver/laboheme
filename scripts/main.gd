@@ -21,6 +21,7 @@ const TitleScript = preload("res://scripts/ui/title_screen.gd")
 const WeatherFxScript = preload("res://scripts/world/weather_fx.gd")
 const SettingsScript = preload("res://scripts/ui/settings_menu.gd")
 const Vignettes = preload("res://scripts/systems/vignettes.gd")
+const Routines = preload("res://scripts/systems/routines.gd")
 
 var world
 var player
@@ -75,6 +76,7 @@ func _ready() -> void:
 	Events.game_over.connect(_on_game_over)
 	Events.location_opened.connect(func(id): action_menu.open_location(id))
 	Events.location_opened.connect(func(id): Vignettes.on_location(id))   # day 209: scenes at the haunts
+	Events.location_opened.connect(func(id): Routines.on_location(id))   # day 210: each life's daily habit
 	Events.dialogue_requested.connect(func(id): dialogue.talk(id))
 	action_menu.travel_requested.connect(func(): era_menu.open_menu())
 	Events.era_changed.connect(_on_era_changed)
