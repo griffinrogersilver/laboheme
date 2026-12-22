@@ -282,9 +282,69 @@ static func _shopfront(img: Image, w: int, h: int, shop_h: int, spec: Dictionary
 	var x := 3
 	while x + 10 <= w - 3:
 		_rect(img, x, y + 9, 10, shop_h - 11, GLASS_LIT.darkened(0.1) if glow else GLASS.lightened(0.05))
+		_display(img, x, y + 9, 10, shop_h - 11, shop, rng)
 		_rect(img, x + 4, y + 9, 1, shop_h - 11, paint.darkened(0.3))
 		x += 14
+	# Day 209: a striped awning over the food shops and cafés, and the tabac's red "carotte".
+	if ["boulangerie", "fleuriste", "cremerie", "boucherie", "vins", "bistro"].has(shop):
+		for ax in range(0, w):
+			_rect(img, ax, y + 7, 1, 2, paint.lightened(0.35) if (ax / 3) % 2 == 0 else Color(0.95, 0.92, 0.85))
+	if shop == "tabac":
+		var cx := w - 6
+		for i in 4:
+			_rect(img, cx - i, y - 8 + i, 1 + i * 2, 1, Color(0.8, 0.12, 0.1))
+			_rect(img, cx - i, y - 1 - i, 1 + i * 2, 1, Color(0.8, 0.12, 0.1))
 	_rect(img, 0, h - 1, w, 1, Color(0.15, 0.12, 0.1))
+
+
+## Day 209: what sits in a shop's window: loaves, book spines, flowers, cheeses, bottles,
+## a clock face, a framed picture. Drawn small, low in the glass, from the shop's kind.
+static func _display(img: Image, x: int, y: int, w: int, h: int, shop: String, rng: RandomNumberGenerator) -> void:
+	var base := y + h - 4
+	match shop:
+		"boulangerie":
+			for i in 2:
+				_rect(img, x + 1 + i * 5, base, 4, 2, Color(0.82, 0.6, 0.28))
+				_rect(img, x + 2 + i * 5, base - 1, 2, 1, Color(0.9, 0.72, 0.38))
+			_rect(img, x + 1, base + 2, 8, 1, Color(0.6, 0.45, 0.25))
+		"librairie":
+			for i in 8:
+				var c: Color = [Color(0.5, 0.15, 0.15), Color(0.2, 0.3, 0.5), Color(0.75, 0.65, 0.35), Color(0.2, 0.4, 0.25)][rng.randi() % 4]
+				_rect(img, x + 1 + i, base - rng.randi_range(0, 2), 1, 4, c)
+		"fleuriste":
+			for i in 6:
+				var c: Color = [Color(0.9, 0.3, 0.35), Color(0.95, 0.85, 0.3), Color(0.95, 0.95, 0.95), Color(0.6, 0.35, 0.75)][rng.randi() % 4]
+				img.set_pixel(x + 1 + rng.randi_range(0, 7), base - rng.randi_range(0, 2), c)
+			_rect(img, x + 1, base + 1, 8, 2, Color(0.3, 0.5, 0.25))
+		"cremerie":
+			for i in 2:
+				_rect(img, x + 1 + i * 5, base, 4, 3, Color(0.95, 0.85, 0.45))
+				img.set_pixel(x + 2 + i * 5, base + 1, Color(0.85, 0.7, 0.3))
+		"vins", "bistro":
+			for i in 4:
+				_rect(img, x + 1 + i * 2, base - 2, 1, 5, Color(0.25, 0.35, 0.2) if i % 2 == 0 else Color(0.4, 0.1, 0.15))
+				img.set_pixel(x + 1 + i * 2, base - 3, Color(0.3, 0.25, 0.2))
+		"boucherie":
+			_rect(img, x + 1, y + 2, 8, 1, Color(0.6, 0.6, 0.62))
+			for i in 3:
+				_rect(img, x + 2 + i * 3, y + 3, 2, 3, Color(0.75, 0.3, 0.3))
+		"horlogerie":
+			_rect(img, x + 3, base - 4, 5, 5, Color(0.95, 0.92, 0.82))
+			img.set_pixel(x + 5, base - 3, Color(0.1, 0.1, 0.1))
+			img.set_pixel(x + 5, base - 2, Color(0.1, 0.1, 0.1))
+			img.set_pixel(x + 6, base - 2, Color(0.1, 0.1, 0.1))
+		"galerie":
+			_rect(img, x + 2, base - 5, 6, 5, Color(0.75, 0.6, 0.3))
+			_rect(img, x + 3, base - 4, 4, 3, [Color(0.3, 0.45, 0.7), Color(0.75, 0.45, 0.3), Color(0.4, 0.6, 0.35)][rng.randi() % 3])
+		"tabac":
+			_rect(img, x + 1, base, 8, 2, Color(0.75, 0.6, 0.4))
+			for i in 3:
+				_rect(img, x + 2 + i * 2, base - 2, 1, 2, Color(0.9, 0.88, 0.82))
+		"cafe", "dome", "rotonde", "select", "coupole", "closerie", "soupe":
+			# Lace half-curtains on a brass rod.
+			_rect(img, x, y + h / 2, w, 1, Color(0.8, 0.65, 0.3))
+			for i in range(0, w, 2):
+				_rect(img, x + i, y + h / 2 + 1, 1, h / 2 - 1, Color(0.95, 0.93, 0.88, 0.85))
 
 
 static func _door(img: Image, x0: int, h: int, wall: Color, rng: RandomNumberGenerator) -> void:
