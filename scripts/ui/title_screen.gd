@@ -86,6 +86,10 @@ func show_main() -> void:
 		_content.add_child(_big_button("Past lives", show_past_lives))
 	if Gallery.any_unlocked():
 		_content.add_child(_big_button("Gallery", show_gallery))
+	elif not Gallery.works().is_empty():
+		var g := _big_button("Gallery · finish a life to open", func(): pass)
+		g.disabled = true   # day 206: shown so players know it's there
+		_content.add_child(g)
 	_content.add_child(_big_button("How to play", show_help))
 	_content.add_child(_big_button("Quit", func(): get_tree().quit()))
 	_focus_first.call_deferred()
@@ -112,7 +116,8 @@ var level = null   # the open Gallery level (an art_level.gd), or null
 
 func show_gallery() -> void:
 	UiKit.clear(_content)
-	_content.add_child(UiKit.label("The Gallery", 14, UiKit.GOLD))
+	var open_n := Gallery.works().filter(func(w): return Gallery.is_unlocked(w)).size()
+	_content.add_child(UiKit.label("The Gallery  ·  %d of %d open" % [open_n, Gallery.works().size()], 14, UiKit.GOLD))
 	_content.add_child(UiKit.wrap_label(String(Gallery.cfg().get("intro", "")), 7, 600))
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 3)
