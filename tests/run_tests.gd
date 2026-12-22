@@ -2708,7 +2708,11 @@ func test_later_chapters_2() -> void:
 				Game.do_action(a)
 				wrote += 1
 		Game.ui_lock = 0
-	check(wrote == 3 and Plots.current_step("colette_1947").get("id", "") == "maurice", "three days at the window, then Maurice")
+	check(wrote == 3 and Plots.current_step("colette_1947").get("id", "") == "raft", "three days at the window, then the raft (day 206)")
+	Plots.choose("colette_1947", "raft", "memories")
+	Plots.check()
+	Game.ui_lock = 0
+	check(Plots.current_step("colette_1947").get("id", "") == "maurice", "after the raft's decision, Maurice")
 	Game.new_game("picasso", {})
 	Game.ui_lock = 0
 	check(Game.plot_state.has("picasso_1947") and not Plots._shows_now("picasso_1947"), "Picasso's 1947 chapter waits for 1925")
