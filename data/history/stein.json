@@ -126,6 +126,20 @@
    "after": {
     "plot_done": "stein"
    }
+  },
+  {
+   "id": "ste_sales",
+   "date": "1925–1926",
+   "year": 1926,
+   "title": "Hard times: nine hundred pages",
+   "text": "The Making of Americans hardly sells. You and McAlmon quarrel over who should pay for the copies, and he ends up with most of the edition in a warehouse.",
+   "after": {
+    "plot": "stein",
+    "step": "making"
+   },
+   "effects": {
+    "money": -20
+   }
   }
  ]
 }

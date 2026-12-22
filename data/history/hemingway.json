@@ -105,6 +105,23 @@
    "after": {
     "plot_done": "hemingway"
    }
+  },
+  {
+   "id": "hem_slips",
+   "date": "1924–1925",
+   "year": 1925,
+   "title": "Hard times: rejection slips",
+   "text": "The stories come back from the American magazines with printed slips. You lay them out on the table and read them again, and they make you angry enough to write.",
+   "after": {
+    "plot": "hemingway",
+    "step": "pound"
+   },
+   "effects": {
+    "needs": {
+     "inspiration": -5,
+     "social": -5
+    }
+   }
   }
  ]
 }

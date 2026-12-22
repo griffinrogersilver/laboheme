@@ -70,6 +70,22 @@
    "after": {
     "plot_done": "baker"
    }
+  },
+  {
+   "id": "bak_stlouis",
+   "date": "1917",
+   "year": 1917,
+   "title": "Hard times: East St. Louis",
+   "text": "You were eleven when the white mobs burned East St. Louis, across the river from home. You remember the people running over the bridge. In Paris you think of it more often than you say.",
+   "after": {
+    "plot": "baker",
+    "step": "grand_duc"
+   },
+   "effects": {
+    "needs": {
+     "social": -5
+    }
+   }
   }
  ]
 }

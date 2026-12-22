@@ -50,6 +50,20 @@
    "after": {
     "plot_done": "cezanne"
    }
+  },
+  {
+   "id": "cez_tanguy",
+   "date": "1870s",
+   "year": 1874,
+   "title": "Hard times: the colour bill",
+   "text": "Your bill at Père Tanguy's runs into the thousands of francs. He takes canvases instead of money, and stacks them in his back room where nobody buys them.",
+   "after": {
+    "plot": "cezanne",
+    "step": "gachet"
+   },
+   "effects": {
+    "money": -15
+   }
   }
  ]
 }
