@@ -110,7 +110,8 @@
    "address": "A room on rue Monsieur-le-Prince",
    "area": "Latin Quarter",
    "exit": "south"
-  }
+  },
+  "activity": "notebook"
  },
  {
   "id": "verlaine",
@@ -176,7 +177,8 @@
    "skill": "poetry",
    "level": 7,
    "how": "He reads your poem aloud, crosses out half, and the rest sings."
-  }
+  },
+  "activity": "glass"
  },
  {
   "id": "mathilde",
@@ -260,7 +262,8 @@
    "skill": "poetry",
    "level": 8,
    "how": "He goes through your lines one syllable at a time, and is kinder than you deserve."
-  }
+  },
+  "activity": "book"
  },
  {
   "id": "carjat",
@@ -287,7 +290,8 @@
    "address": "His photography studio, 56 rue Laffitte",
    "area": "Ninth arrondissement",
    "exit": "north"
-  }
+  },
+  "activity": "camera"
  },
  {
   "id": "nina",
@@ -315,7 +319,8 @@
    "address": "Her house in the Batignolles",
    "area": "Batignolles",
    "exit": "west"
-  }
+  },
+  "activity": "glass"
  },
  {
   "id": "rose",
@@ -391,7 +396,8 @@
      "Someone will pay properly one day, Auguste."
     ]
    }
-  ]
+  ],
+  "activity": "easel"
  },
  {
   "id": "renoir",
@@ -421,7 +427,8 @@
    "area": "Ninth arrondissement",
    "exit": "north"
   },
-  "character": "renoir"
+  "character": "renoir",
+  "activity": "easel"
  },
  {
   "id": "morisot",
@@ -450,7 +457,8 @@
    "address": "16 rue Guichard, Passy",
    "area": "Passy",
    "exit": "west"
-  }
+  },
+  "activity": "easel"
  },
  {
   "id": "nadar",
@@ -477,7 +485,8 @@
    "address": "35 boulevard des Capucines, his old studio",
    "area": "Grands Boulevards",
    "exit": "north"
-  }
+  },
+  "activity": "camera"
  },
  {
   "id": "leroy",
@@ -504,7 +513,8 @@
    "address": "A flat near the Grands Boulevards",
    "area": "Grands Boulevards",
    "exit": "north"
-  }
+  },
+  "activity": "newspaper"
  },
  {
   "id": "camille",
@@ -614,7 +624,8 @@
      "1887"
     ]
    }
-  ]
+  ],
+  "activity": "easel"
  },
  {
   "id": "theo",
@@ -672,7 +683,8 @@
      "I'll send the money on the first, as always."
     ]
    }
-  ]
+  ],
+  "activity": "letter"
  },
  {
   "id": "lautrec",
@@ -731,7 +743,8 @@
      "You keep the boy's father to yourself. Wise woman."
     ]
    }
-  ]
+  ],
+  "activity": "sketchbook"
  },
  {
   "id": "tanguy",
@@ -759,7 +772,8 @@
    "address": "Behind his colour shop, 14 rue Clauzel",
    "area": "Montmartre",
    "exit": "north"
-  }
+  },
+  "activity": "pipe"
  },
  {
   "id": "agostina",
@@ -827,7 +841,8 @@
    "address": "His parents' house in Asnières",
    "area": "Asnières",
    "exit": "west"
-  }
+  },
+  "activity": "easel"
  },
  {
   "id": "stein",
@@ -870,7 +885,8 @@
     "The young men all quarrel with me. Then new young men come.",
     "Pablo still comes. Pablo is the one who stays."
    ]
-  }
+  },
+  "activity": "book"
  },
  {
   "id": "toklas",
@@ -905,7 +921,8 @@
     "The garden at Bilignin will give us beans by July.",
     "Gertrude is writing a novel like a landscape."
    ]
-  }
+  },
+  "activity": "cigarette"
  },
  {
   "id": "hemingway",
@@ -966,7 +983,8 @@
     "Callaghan boxes well. Better than I'd like.",
     "Paris was better when we were poor."
    ]
-  }
+  },
+  "activity": "notebook"
  },
  {
   "id": "fitzgerald",
@@ -1004,7 +1022,8 @@
     "Zelda dances all day. I don't know how to stop her.",
     "The novel is going badly. Don't ask."
    ]
-  }
+  },
+  "activity": "glass"
  },
  {
   "id": "zelda",
@@ -1097,7 +1116,8 @@
    "address": "Above Shakespeare and Company, 12 rue de l'Odéon",
    "area": "Odéon",
    "exit": "south"
-  }
+  },
+  "activity": "book"
  },
  {
   "id": "picasso",
@@ -1150,7 +1170,8 @@
     "The Surrealists want me. Everyone wants me.",
     "Gertrude and I are the only ones left from the old days."
    ]
-  }
+  },
+  "activity": "sketchbook"
  },
  {
   "id": "jacques",
@@ -1214,7 +1235,8 @@
    "address": "17–19 rue Beautreillis",
    "area": "Marais",
    "exit": "east"
-  }
+  },
+  "activity": "notebook"
  },
  {
   "id": "whitman",
@@ -1530,7 +1552,8 @@
    "skill": "prose",
    "level": 9,
    "how": "He talks at you through a cloud of smoke, about freedom and about your second paragraph."
-  }
+  },
+  "activity": "pipe"
  },
  {
   "id": "beauvoir",
@@ -1602,7 +1625,8 @@
    "skill": "prose",
    "level": 9,
    "how": "She reads your pages with a pen in hand, precise and unsparing."
-  }
+  },
+  "activity": "notebook"
  },
  {
   "id": "camus",
@@ -1635,7 +1659,8 @@
    "skill": "prose",
    "level": 7,
    "how": "Write simply, he says, and mean it."
-  }
+  },
+  "activity": "cigarette"
  },
  {
   "id": "greco",
@@ -1699,7 +1724,8 @@
      "Come back Saturday. I'll play something slower for the philosophers."
     ]
    }
-  ]
+  ],
+  "activity": "trumpet"
  },
  {
   "id": "giacometti",
@@ -1726,7 +1752,8 @@
    "address": "His studio, 46 rue Hippolyte-Maindron",
    "area": "Plaisance",
    "exit": "south"
-  }
+  },
+  "activity": "sketchbook"
  },
  {
   "id": "cocteau",
@@ -1758,7 +1785,8 @@
    "skill": "poetry",
    "level": 8,
    "how": "He talks for two hours and you remember all of it."
-  }
+  },
+  "activity": "sketchbook"
  },
  {
   "id": "gaston",
@@ -1900,7 +1928,8 @@
    "skill": "poetry",
    "level": 7,
    "how": "He lectures you on automatic writing, then makes you do it."
-  }
+  },
+  "activity": "book"
  },
  {
   "id": "gala",
@@ -1974,7 +2003,8 @@
    "skill": "poetry",
    "level": 7,
    "how": "He talks about images: two far-apart things set side by side."
-  }
+  },
+  "activity": "notebook"
  },
  {
   "id": "man_ray",
@@ -2021,7 +2051,8 @@
    "skill": "painting",
    "level": 6,
    "how": "He shows you how to see a picture before you make it."
-  }
+  },
+  "activity": "camera"
  },
  {
   "id": "kiki",
@@ -2075,7 +2106,8 @@
    "address": "22 rue Tourlaque, Montmartre",
    "area": "Montmartre",
    "exit": "north"
-  }
+  },
+  "activity": "sketchbook"
  },
  {
   "id": "goemans",
@@ -2188,7 +2220,8 @@
    "skill": "painting",
    "level": 9,
    "how": "He sits you in front of the pond and says nothing for an hour, then one sentence."
-  }
+  },
+  "activity": "easel"
  },
  {
   "id": "blanche",
@@ -2252,7 +2285,8 @@
   "home": {
    "address": "Rue Franklin, Paris",
    "exit": "west"
-  }
+  },
+  "activity": "newspaper"
  },
  {
   "id": "gaspard",
@@ -2308,7 +2342,8 @@
    "address": "7 rue Tourlaque, with her mother and her little boy",
    "door": "tourlaque"
   },
-  "character": "valadon"
+  "character": "valadon",
+  "activity": "easel"
  },
  {
   "id": "fernande",
@@ -2394,7 +2429,8 @@
    "address": "66 rue Rémy",
    "door": "cezanne_lodging"
   },
-  "character": "cezanne"
+  "character": "cezanne",
+  "activity": "easel"
  },
  {
   "id": "gachet",
@@ -2422,7 +2458,8 @@
   "home": {
    "address": "His house on the slope",
    "door": "gachet_house"
-  }
+  },
+  "activity": "book"
  },
  {
   "id": "daubigny",
@@ -2450,7 +2487,8 @@
   "home": {
    "address": "His house and studio in Auvers",
    "door": "daubigny_studio"
-  }
+  },
+  "activity": "easel"
  },
  {
   "id": "pissarro",
@@ -2493,7 +2531,8 @@
    "skill": "painting",
    "level": 8,
    "how": "He walks you out into the fields and makes you look at the colour of shadows."
-  }
+  },
+  "activity": "easel"
  },
  {
   "id": "foujita",
@@ -2526,7 +2565,8 @@
    "skill": "painting",
    "level": 7,
    "how": "He shows you his fine line and his white, and won't say how he makes it."
-  }
+  },
+  "activity": "sketchbook"
  },
  {
   "id": "calder",
@@ -2662,7 +2702,8 @@
    "skill": "prose",
    "level": 7,
    "how": "He shows you his notebooks: everything observed, nothing invented."
-  }
+  },
+  "activity": "notebook"
  },
  {
   "id": "bastien",
@@ -2976,7 +3017,8 @@
    "address": "A flat in Paris",
    "area": "Paris",
    "exit": "west"
-  }
+  },
+  "activity": "notebook"
  },
  {
   "id": "theo_barrault",
@@ -3271,7 +3313,8 @@
      "I'll paint today. Truly. Tomorrow at the latest."
     ]
    }
-  ]
+  ],
+  "activity": "easel"
  },
  {
   "id": "utter",
@@ -3461,7 +3504,8 @@
      "I'm writing a policeman. A big, slow, patient one."
     ]
    }
-  ]
+  ],
+  "activity": "pipe"
  },
  {
   "id": "yann",
@@ -3708,7 +3752,8 @@
    "skill": "prose",
    "level": 7,
    "how": "He shows you a hundred ways to tell the same story."
-  }
+  },
+  "activity": "notebook"
  },
  {
   "id": "cormon",
