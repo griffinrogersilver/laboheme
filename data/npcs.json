@@ -111,7 +111,12 @@
    "area": "Latin Quarter",
    "exit": "south"
   },
-  "activity": "notebook"
+  "activity": "notebook",
+  "lines_close": [
+   "I call my mother the 'mouth of shadows'. Not to her face.",
+   "Sometimes I think I'll stop writing altogether and go somewhere hot, and nobody will know where.",
+   "Verlaine cries when he's drunk. I despise it. I also wait for it."
+  ]
  },
  {
   "id": "verlaine",
@@ -178,7 +183,12 @@
    "level": 7,
    "how": "He reads your poem aloud, crosses out half, and the rest sings."
   },
-  "activity": "glass"
+  "activity": "glass",
+  "lines_close": [
+   "When I'm sober I love Mathilde. When I'm drunk I love Arthur. The trouble is the hours in between.",
+   "My mother kept my dead brothers and sisters in jars. I was the one who lived. You see why I drink.",
+   "Read me what you're writing. I'll tell you the truth, then lie about it in print."
+  ]
  },
  {
   "id": "mathilde",
@@ -397,7 +407,12 @@
     ]
    }
   ],
-  "activity": "easel"
+  "activity": "easel",
+  "lines_close": [
+   "Camille is ill more often than she admits. I paint her in the sun so I don't have to see it.",
+   "Some nights I think of throwing all of it in the river. Then the morning comes and the light is good.",
+   "Manet lends me money and never mentions it. That's the rarest kind of friend."
+  ]
  },
  {
   "id": "renoir",
@@ -458,7 +473,12 @@
    "area": "Passy",
    "exit": "west"
   },
-  "activity": "easel"
+  "activity": "easel",
+  "lines_close": [
+   "My mother wanted me to marry and stop painting. I did one and not the other.",
+   "Manet painted me many times. I'm marrying his brother. Draw your own conclusions.",
+   "They say women can't be painters. Then they hang my pictures next to theirs and can't tell."
+  ]
  },
  {
   "id": "nadar",
@@ -571,6 +591,11 @@
      "The baker asked again today, Claude."
     ]
    }
+  ],
+  "lines_close": [
+   "My family thinks I married beneath me. They don't come to see the baby.",
+   "Claude's family cut off his allowance when he married me. We manage.",
+   "When Claude paints me I feel like the most important person in the world, for an hour."
   ]
  },
  {
@@ -625,7 +650,12 @@
     ]
    }
   ],
-  "activity": "easel"
+  "activity": "easel",
+  "lines_close": [
+   "I was a preacher once, in the coal country. I gave away everything. They dismissed me for it.",
+   "Some weeks the colours go grey and I can't get up. Theo knows. Don't tell him I told you.",
+   "When I'm painting I'm not afraid. That's the whole secret."
+  ]
  },
  {
   "id": "theo",
@@ -777,7 +807,12 @@
    "area": "Montmartre",
    "exit": "north"
   },
-  "activity": "pipe"
+  "activity": "pipe",
+  "lines_close": [
+   "I was a Communard. They sent me to Brest in a prison hulk. Now I sell paint. It's the same fight.",
+   "My wife says I'll bankrupt us for painters. She's probably right.",
+   "When Vincent paints me, I sit very still. It's the least I can do."
+  ]
  },
  {
   "id": "agostina",
@@ -818,6 +853,11 @@
      "You left your pictures. You're a strange man, Vincent, and a kind one."
     ]
    }
+  ],
+  "lines_close": [
+   "Vincent and I were close, for a while. Now he wants his paintings back, and I've hidden them.",
+   "I'm Italian, from Ancona. I came to Paris to model and stayed to run a café. Nobody tells you how hard that is.",
+   "Some nights the men here frighten me. Not the painters. The other ones."
   ]
  },
  {
@@ -846,7 +886,12 @@
    "area": "Asnières",
    "exit": "west"
   },
-  "activity": "easel"
+  "activity": "easel",
+  "lines_close": [
+   "My father forbids me to paint. So I paint at night, in the summer house at Asnières.",
+   "Vincent writes to me like an older brother. He's twice my age and half as sure of himself.",
+   "One day people will say I invented this way of painting, and they'll be half right."
+  ]
  },
  {
   "id": "stein",
@@ -890,7 +935,12 @@
     "Pablo still comes. Pablo is the one who stays."
    ]
   },
-  "activity": "book"
+  "activity": "book",
+  "lines_close": [
+   "My brother Leo and I bought the pictures together. Now we've split them, and he's gone, and I miss arguing with him.",
+   "I tell everyone I'm a genius so that one day they'll believe it.",
+   "Alice is the only reader I trust. She types everything, and she knows when it's good."
+  ]
  },
  {
   "id": "toklas",
@@ -929,7 +979,12 @@
     "Gertrude is writing a novel like a landscape."
    ]
   },
-  "activity": "cigarette"
+  "activity": "cigarette",
+  "lines_close": [
+   "I came to Paris to see the city and met Gertrude the first day. I never went home.",
+   "Everyone thinks I'm the quiet one. I'm the one who decides who stays to dinner.",
+   "Gertrude can't boil an egg. That's why there's me."
+  ]
  },
  {
   "id": "hemingway",
@@ -991,7 +1046,12 @@
     "Paris was better when we were poor."
    ]
   },
-  "activity": "notebook"
+  "activity": "notebook",
+  "lines_close": [
+   "My father taught me to fish and hunt. He's not well, and my mother won't let anyone say so.",
+   "I was blown up in Italy at eighteen. I still can't sleep without a light on.",
+   "Hadley's the best thing that ever happened to me. I'm afraid I'll ruin it."
+  ]
  },
  {
   "id": "fitzgerald",
@@ -1030,7 +1090,12 @@
     "The novel is going badly. Don't ask."
    ]
   },
-  "activity": "glass"
+  "activity": "glass",
+  "lines_close": [
+   "I'm worth more drunk on paper than sober. That's what the magazines pay for.",
+   "Zelda's the most interesting person I know. Sometimes I'm afraid of her.",
+   "I wanted to be a great writer. Now I'd settle for finishing a book."
+  ]
  },
  {
   "id": "zelda",
@@ -1096,7 +1161,12 @@
     "I'm too old, they say. I'm twenty-eight.",
     "Scott writes. I dance. It's only fair."
    ]
-  }
+  },
+  "lines_close": [
+   "Scott takes my letters and diaries and puts them in his books. I'd like to write my own.",
+   "Everyone says I'm too old to start ballet. That's exactly why I'm doing it.",
+   "Sometimes the music in my head won't stop."
+  ]
  },
  {
   "id": "sylvia",
@@ -1243,7 +1313,12 @@
    "area": "Marais",
    "exit": "east"
   },
-  "activity": "notebook"
+  "activity": "notebook",
+  "lines_close": [
+   "Back home they think I'm hiding. I am hiding. That's what Paris is for.",
+   "I've written more poems this spring than in the last three years.",
+   "Some mornings I feel fine. Some mornings I don't. You can tell which by whether I'm at this table."
+  ]
  },
  {
   "id": "whitman",
@@ -1563,7 +1638,12 @@
    "level": 9,
    "how": "He talks at you through a cloud of smoke, about freedom and about your second paragraph."
   },
-  "activity": "pipe"
+  "activity": "pipe",
+  "lines_close": [
+   "I lost one eye's sight as a child. It's why I look at people so hard with the other.",
+   "I was a prisoner of war. I learned more about freedom in the camp than anywhere.",
+   "The Beaver is the only person I've never lied to. Well, almost."
+  ]
  },
  {
   "id": "beauvoir",
@@ -1639,7 +1719,12 @@
    "level": 9,
    "how": "She reads your pages with a pen in hand, precise and unsparing."
   },
-  "activity": "notebook"
+  "activity": "notebook",
+  "lines_close": [
+   "I'm writing a book about women. I thought it would be an essay. It's going to be huge.",
+   "Sartre and I made a pact: no lies, no marriage. It mostly works.",
+   "My mother still prays for my soul. I let her."
+  ]
  },
  {
   "id": "camus",
@@ -1673,7 +1758,12 @@
    "level": 7,
    "how": "Write simply, he says, and mean it."
   },
-  "activity": "cigarette"
+  "activity": "cigarette",
+  "lines_close": [
+   "I grew up in Algiers with a deaf mother and no books in the house. Every page I write is for her.",
+   "I have tuberculosis. It comes back. I swim and play football anyway.",
+   "Sartre and I argue about everything. We still drink at the same bar."
+  ]
  },
  {
   "id": "greco",
@@ -1766,7 +1856,12 @@
    "area": "Plaisance",
    "exit": "south"
   },
-  "activity": "sketchbook"
+  "activity": "sketchbook",
+  "lines_close": [
+   "I've been working on the same head for a year. Every evening I destroy it. Every morning I start again.",
+   "I'm never satisfied. That's not modesty, it's the job.",
+   "Annette puts up with the dust, the hours, everything. I don't deserve her."
+  ]
  },
  {
   "id": "cocteau",
@@ -1799,7 +1894,12 @@
    "level": 8,
    "how": "He talks for two hours and you remember all of it."
   },
-  "activity": "sketchbook"
+  "activity": "sketchbook",
+  "lines_close": [
+   "Raymond Radiguet died at twenty. I've never got over it. Opium helped for a while.",
+   "Everyone thinks I'm frivolous. Frivolity is very hard work.",
+   "Colette lives just across the gardens. We gossip like old women. It's the best part of my day."
+  ]
  },
  {
   "id": "gaston",
@@ -1886,7 +1986,12 @@
    "address": "A hotel room in Montparnasse",
    "area": "Montparnasse",
    "exit": "south"
-  }
+  },
+  "lines_close": [
+   "My parents named me after my dead brother. I spent my childhood proving I wasn't him.",
+   "I'm afraid of grasshoppers. Absolutely terrified. Don't laugh.",
+   "My father will disown me if I stay with Gala. I'll stay with Gala."
+  ]
  },
  {
   "id": "bunuel",
@@ -1945,7 +2050,12 @@
    "level": 7,
    "how": "He lectures you on automatic writing, then makes you do it."
   },
-  "activity": "book"
+  "activity": "book",
+  "lines_close": [
+   "I was a medical student in the war, in a psychiatric ward. That's where surrealism started, really.",
+   "Everyone I've thrown out of the group was a friend first.",
+   "Dalí frightens me a little. He believes it all."
+  ]
  },
  {
   "id": "gala",
@@ -1988,6 +2098,11 @@
      "Paint, then. I'll wait."
     ]
    }
+  ],
+  "lines_close": [
+   "Paul is a great poet and a hopeless husband. Salvador is a hopeless man and a great painter. I prefer the second.",
+   "Everyone thinks I'm cold. I'm practical. Somebody has to be.",
+   "I know exactly what Salvador is worth. More than they think."
   ]
  },
  {
@@ -2068,7 +2183,12 @@
    "level": 6,
    "how": "He shows you how to see a picture before you make it."
   },
-  "activity": "camera"
+  "activity": "camera",
+  "lines_close": [
+   "My name isn't Man Ray. My family were Russian Jews in Philadelphia. I chose this one.",
+   "Kiki and I fought like cats. I still miss her voice in the darkroom.",
+   "Lee Miller's taking over the studio. She's better than me at some of it."
+  ]
  },
  {
   "id": "kiki",
@@ -2099,7 +2219,12 @@
    "area": "Montparnasse",
    "exit": "south"
   },
-  "character": "kiki"
+  "character": "kiki",
+  "lines_close": [
+   "My grandmother raised me in Burgundy. My mother sent for me at twelve and put me to work.",
+   "Everyone thinks I'm always laughing. I am, mostly. Not always.",
+   "I've never learned to spell. I write my memoirs anyway."
+  ]
  },
  {
   "id": "miro",
@@ -2126,7 +2251,12 @@
    "area": "Montmartre",
    "exit": "north"
   },
-  "activity": "sketchbook"
+  "activity": "sketchbook",
+  "lines_close": [
+   "My father wanted me to be a clerk. I had a breakdown and they sent me to the farm to recover. That's where I learned to paint.",
+   "In Paris I'm silent. In Barcelona too. I talk in the paintings.",
+   "I box with Hemingway sometimes. He thinks I'm good. I'm not."
+  ]
  },
  {
   "id": "goemans",
@@ -2277,6 +2407,11 @@
      "You can't burn them all, Claude Monet."
     ]
    }
+  ],
+  "lines_close": [
+   "I was married to his son Jean. He died in 1914. I came back to look after Claude. Someone had to.",
+   "I gave up most of my own painting for the house. I still paint, when he's asleep.",
+   "He forgets I'm a painter too. I don't let him forget for long."
   ]
  },
  {
@@ -2305,7 +2440,12 @@
    "address": "Rue Franklin, Paris",
    "exit": "west"
   },
-  "activity": "newspaper"
+  "activity": "newspaper",
+  "lines_close": [
+   "Monet threatens to burn the panels once a week. I threaten to never speak to him again. It works for a few days.",
+   "I've lost power and most of my friends. Monet's garden is what I have left.",
+   "Don't tell him I said so, but he's the greatest man I've known."
+  ]
  },
  {
   "id": "gaspard",
@@ -2362,7 +2502,12 @@
    "door": "tourlaque"
   },
   "character": "valadon",
-  "activity": "easel"
+  "activity": "easel",
+  "lines_close": [
+   "My mother never told me who my father was. I never told Maurice who his was. We're even.",
+   "I fell from the trapeze at fifteen. That was the end of the circus and the start of everything else.",
+   "Degas looks at my drawings like nobody else does. I'm saving that for later."
+  ]
  },
  {
   "id": "fernande",
@@ -2449,7 +2594,12 @@
    "door": "cezanne_lodging"
   },
   "character": "cezanne",
-  "activity": "easel"
+  "activity": "easel",
+  "lines_close": [
+   "My father thinks I'm a failure. He still pays. That's worse than if he didn't.",
+   "I have a son, you know. Nobody in Aix knows. Hortense and the boy live in Paris on what I can hide.",
+   "Zola is writing a novel about a painter who fails. I'm afraid to read it."
+  ]
  },
  {
   "id": "gachet",
@@ -2551,7 +2701,12 @@
    "level": 8,
    "how": "He walks you out into the fields and makes you look at the colour of shadows."
   },
-  "activity": "easel"
+  "activity": "easel",
+  "lines_close": [
+   "A houseful of children and no money. I paint anyway. What else would I teach them?",
+   "Paul thinks he's a madman. He's the most serious painter I know.",
+   "The Prussians used my canvases as duckboards in the mud. Twenty years of work. I started again."
+  ]
  },
  {
   "id": "foujita",
@@ -2585,7 +2740,12 @@
    "level": 7,
    "how": "He shows you his fine line and his white, and won't say how he makes it."
   },
-  "activity": "sketchbook"
+  "activity": "sketchbook",
+  "lines_close": [
+   "I came to France in 1913 with almost nothing. The war came the next year, and I stayed.",
+   "My Japanese family thinks I've gone mad. My French friends think I've gone Japanese.",
+   "Kiki was my best model and my best friend. She'd tell you the opposite."
+  ]
  },
  {
   "id": "calder",
@@ -2722,7 +2882,12 @@
    "level": 7,
    "how": "He shows you his notebooks: everything observed, nothing invented."
   },
-  "activity": "notebook"
+  "activity": "notebook",
+  "lines_close": [
+   "Paul and I swam in the river at Aix and swore we'd conquer Paris. I'm doing my half. I worry about his.",
+   "I write a set number of lines every morning, rain or shine. No day without a line.",
+   "Everyone wants me to be kind about their pictures. I can only be truthful."
+  ]
  },
  {
   "id": "bastien",
@@ -3008,6 +3173,11 @@
      "1925"
     ]
    }
+  ],
+  "lines_close": [
+   "The Gestapo arrested me in 1941. Colette got me out. I don't know how, and she won't say.",
+   "I manage the doctors, the publishers, the visitors. She writes. That's the arrangement, and it's a good one.",
+   "When she can't sleep I read to her. She corrects my pronunciation."
   ]
  },
  {
@@ -3040,7 +3210,12 @@
    "area": "Paris",
    "exit": "west"
   },
-  "activity": "notebook"
+  "activity": "notebook",
+  "lines_close": [
+   "My first husband signed my books as his own. I learned everything from that, mostly what not to do.",
+   "My mother Sido could tell the weather from her garden. I've never met anyone wiser.",
+   "Maurice is sixteen years younger than me. Paris thinks it's scandalous. It's the calmest I've ever been."
+  ]
  },
  {
   "id": "theo_barrault",
@@ -3266,6 +3441,11 @@
      "Every time you look at the typewriter, I know what you're thinking."
     ]
    }
+  ],
+  "lines_close": [
+   "My mother died just before I met Ernest. My trust fund pays for all this, you know. He'd never say so.",
+   "I lost all his manuscripts at the Gare de Lyon. He's never quite forgiven me.",
+   "I play the piano when he's out. He doesn't know how good I am."
   ]
  },
  {
@@ -3293,7 +3473,12 @@
    "address": "23 rue La Boétie",
    "area": "Eighth arrondissement",
    "exit": "north"
-  }
+  },
+  "lines_close": [
+   "My family is still in Russia, or what's left of it. I don't hear from them.",
+   "Pablo painted me in classical dresses when we married. Now he paints women with three eyes.",
+   "I gave up the ballet for him. Some nights I still do the exercises."
+  ]
  },
  {
   "id": "utrillo",
@@ -3336,7 +3521,12 @@
     ]
    }
   ],
-  "activity": "easel"
+  "activity": "easel",
+  "lines_close": [
+   "Maman loves me. She also locks me in. Both are true.",
+   "I started drinking at thirteen. The doctors say I paint to stay sober. I don't know if it works.",
+   "When I paint the white walls of Montmartre I feel quiet."
+  ]
  },
  {
   "id": "utter",
@@ -3389,7 +3579,12 @@
    "address": "7 rue des Grands-Augustins",
    "area": "Sixth arrondissement",
    "exit": "north"
-  }
+  },
+  "lines_close": [
+   "I'm forty years younger than him. Everyone has an opinion about it. He doesn't care, and I'm learning not to.",
+   "My father wanted me to be a lawyer. I'm a painter. That's my answer to everything.",
+   "He says women are goddesses or doormats. I don't intend to be either."
+  ]
  },
  {
   "id": "aline",
@@ -3416,7 +3611,12 @@
    "address": "Montmartre",
    "area": "Montmartre",
    "exit": "north"
-  }
+  },
+  "lines_close": [
+   "I'm a dressmaker from Essoyes. Auguste paints me like a lady, and I let him.",
+   "We're not married yet. Pierre is two. Auguste's friends pretend not to notice.",
+   "He says his hands ache in the cold. I rub them for him."
+  ]
  },
  {
   "id": "vanier",
@@ -3606,7 +3806,12 @@
    "skill": "charm",
    "level": 7,
    "how": "He shows you how to hold a room: insult it, flatter it, never let it go."
-  }
+  },
+  "lines_close": [
+   "I was a failed painter. So I opened a cabaret for painters. Now they pay me.",
+   "Bruant used to sing here. Now he has his own place and insults the customers there instead.",
+   "Don't let the pianist hear me say it, but he's the strangest musician I've ever hired."
+  ]
  },
  {
   "id": "de_mare",
