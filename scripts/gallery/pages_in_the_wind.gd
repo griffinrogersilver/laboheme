@@ -5,7 +5,7 @@ extends "res://scripts/gallery/art_level.gd"
 ## they blow past the end of the street.
 
 const SPEED := 110.0
-const PAGES := 14
+const PAGES := 18
 
 var me := Vector2(320, 230)
 var pages: Array = []      # each: {pos: Vector2, done: bool, lost: bool}
@@ -25,7 +25,7 @@ func _step(delta: float, dir: Vector2, _act: bool) -> void:
 	_turn -= delta
 	if _turn <= 0.0:
 		_turn = rng.randf_range(2.5, 4.0)
-		wind = Vector2.RIGHT.rotated(rng.randf() * TAU) * rng.randf_range(10, 24)
+		wind = Vector2.RIGHT.rotated(rng.randf() * TAU) * rng.randf_range(10, 24 + t * 0.4)   # the wind rises as the night goes on
 	for p in pages:
 		if p["done"] or p["lost"]:
 			continue

@@ -84,7 +84,15 @@ func _draw_level() -> void:
 	draw_rect(Rect2(296, 4, 48, 88), Color("#d8d8d2"))
 	var swing := sin(_bell * 6.0) * 5.0
 	draw_circle(Vector2(320 + swing, 26), 7, Color("#2a2a28"))
-	# Market stalls.
+	# The oak of Gernika, where the Basque assemblies met for centuries; it came through the day.
+	draw_rect(Rect2(560, 196, 10, 40), Color("#3a3a38"))
+	draw_circle(Vector2(565, 186), 22, Color("#5a5a56"))
+	draw_circle(Vector2(552, 196), 14, Color("#6a6a66"))
+	draw_circle(Vector2(580, 194), 15, Color("#4e4e4a"))
+	# Market stalls, with cattle pens at the edge of the square.
+	for x in range(100, 260, 30):
+		draw_line(Vector2(x, 320), Vector2(x, 340), Color("#4a4a48"), 2.0)
+	draw_line(Vector2(100, 326), Vector2(250, 326), Color("#4a4a48"), 2.0)
 	for i in 6:
 		var x := 110 + i * 76
 		draw_rect(Rect2(x, 150 + (i % 2) * 70, 40, 16), Color("#bdbdb6"))
