@@ -17,3 +17,4 @@ saved version at the end (snapshot + return script); phone note for problems and
 - Second decisions: Fitzgerald 1929 (the Post story, the novel — Prose 6 — or another advance from Harold Ober), Baker 1947 (the Folies-Bergère, an American tour refusing segregated houses — Charm 6 — or the Dordogne). Every later chapter now has at least one decision, and eight have two.
 - Gallery art: the oak of Gernika and cattle pens in Market Day; rows of chairs (some broken) and wall lamps at the Club Maintenant; Pages in the Wind has 18 pages and a wind that rises through the night.
 - Valadon 1925: who keeps the money (let André handle it, as he historically did; keep the books yourself — Commerce 4; or set aside Maurice's share — Charm 4). Spanish Dispatch: the Telefónica drawn as Madrid's stepped 1929 tower.
+- Renoir 1887: who takes The Bathers (young Jacques-Émile Blanche, who bought it; keep it; or Durand-Ruel — Commerce 3).

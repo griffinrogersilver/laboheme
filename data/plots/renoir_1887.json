@@ -145,6 +145,51 @@
    ]
   },
   {
+   "id": "buyer",
+   "title": "Who takes The Bathers",
+   "intro": "Three years of work hang at Petit's. Pissarro finds it cold, the critics are puzzled, and the one who stands longest in front of it is a young painter, Jacques-Émile Blanche.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:renoir_1887:buyer",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "blanche",
+     "label": "Sell it to young Blanche, who loves it",
+     "text": "He pays what he can and hangs it where his friends will see it. (Jacques-Émile Blanche bought The Large Bathers.)",
+     "rewards": {
+      "money": 30,
+      "rep": 1
+     }
+    },
+    {
+     "id": "keep",
+     "label": "Keep it: nobody understands it yet",
+     "text": "It goes back to the studio, facing the wall for a while.",
+     "rewards": {
+      "needs": {
+       "inspiration": 10
+      }
+     }
+    },
+    {
+     "id": "durand",
+     "label": "Offer it to Durand-Ruel at a proper price",
+     "text": "He buys it to please you and tells you, kindly, he'll never sell it.",
+     "rewards": {
+      "money": 50
+     },
+     "requires": {
+      "commerce": 3
+     }
+    }
+   ]
+  },
+  {
    "id": "dealers",
    "title": "The old Renoir",
    "intro": "Durand-Ruel says, kindly, that the Americans want the pictures they know: sunlight, dancers, pretty girls.",
