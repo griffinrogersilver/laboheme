@@ -276,6 +276,33 @@
    "amount": 25,
    "every": 7,
    "needs_letter": false
+  },
+  {
+   "kind": "bond",
+   "npc": "bernard",
+   "start": 35,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 55,
+     "title": "Asnières",
+     "text": "You and young Bernard paint the bridges and the riverside restaurants at Asnières. He's nineteen and full of theories; you argue all the way back on the train."
+    },
+    {
+     "at": 80,
+     "title": "Cloisonnism",
+     "text": "Bernard shows you his new way: flat colour inside dark outlines, like stained glass. You take what you need."
+    }
+   ],
+   "strain": {
+    "below": 20,
+    "title": "A quarrel",
+    "text": "You quarrelled with Bernard's father, and Bernard has had to choose. He still writes, though.",
+    "inspiration": 5
+   }
   }
  ],
  "lautrec": [
@@ -383,6 +410,28 @@
    "pay_label": "Pay the landlord and the piano hire",
    "clear_title": "Paid up",
    "clear_text": "The piano is yours for another month. You celebrate with a very slow tune."
+  },
+  {
+   "kind": "bond",
+   "npc": "salis",
+   "start": 30,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 55,
+     "title": "Second pianist",
+     "text": "Salis lets you play the piano at the Chat Noir, between the shadow plays. He introduces you with a ridiculous title, as he does everyone."
+    }
+   ],
+   "strain": {
+    "below": 15,
+    "title": "The door",
+    "text": "You and Salis have fallen out, loudly. There are other cabarets in Montmartre.",
+    "inspiration": 5
+   }
   }
  ],
  "stein": [
@@ -393,7 +442,41 @@
    "drift_after": 3,
    "drift": 2,
    "muse_at": 70,
-   "muse": 4
+   "muse": 4,
+   "beats": [
+    {
+     "at": 80,
+     "title": "Alice",
+     "text": "Alice runs the house, types your manuscripts, cooks, and decides who stays to dinner. You couldn't write without her, and you both know it."
+    }
+   ]
+  },
+  {
+   "kind": "bond",
+   "npc": "picasso",
+   "start": 55,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 65,
+     "title": "Ninety sittings",
+     "text": "You remember the winter of 1906: ninety sittings, and then he painted out the face and finished it from memory. He still says it'll look like you one day."
+    },
+    {
+     "at": 85,
+     "title": "Pablo stays",
+     "text": "The young men come and go and quarrel with you. Pablo argues, sulks, and comes back. He always comes back."
+    }
+   ],
+   "strain": {
+    "below": 25,
+    "title": "A sulk",
+    "text": "Pablo hasn't been round for weeks. Alice says he's busy with Olga's friends. You know better: he's sulking, and so are you.",
+    "inspiration": 5
+   }
   }
  ],
  "hemingway": [
@@ -424,6 +507,13 @@
       "drift": 3
      }
     }
+   ],
+   "beats": [
+    {
+     "at": 85,
+     "title": "Bumby",
+     "text": "Hadley takes the baby to the Luxembourg in the afternoons while you write. In the evenings you read her what you've done, and she always likes it."
+    }
    ]
   },
   {
@@ -433,6 +523,33 @@
    "amount": 30,
    "every": 14,
    "needs_letter": false
+  },
+  {
+   "kind": "bond",
+   "npc": "fitzgerald",
+   "start": 35,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 55,
+     "title": "The Dingo",
+     "text": "At the Dingo bar Scott praises your stories so much you don't know where to look. Then he asks whether you slept with your wife before you married her."
+    },
+    {
+     "at": 80,
+     "title": "The manuscript",
+     "text": "Scott reads your novel in typescript and tells you to cut the first chapters. He's right, and you hate that he's right."
+    }
+   ],
+   "strain": {
+    "below": 20,
+    "title": "Scott drunk",
+    "text": "Scott turns up at two in the morning, drunk, and wants to talk about Zelda. You don't open the door.",
+    "inspiration": 5
+   }
   }
  ],
  "fitzgerald": [
@@ -463,6 +580,13 @@
       "drift": 3
      }
     }
+   ],
+   "beats": [
+    {
+     "at": 85,
+     "title": "The fountain",
+     "text": "Zelda dives into a fountain, dances on tables, and asks you why you write down everything she says. You don't have an answer."
+    }
    ]
   },
   {
@@ -475,6 +599,33 @@
    "pay_label": "Pay back your advances",
    "clear_title": "Out of debt",
    "clear_text": "For once you're not in debt to Scribner's. You celebrate, and you're in debt again by Friday."
+  },
+  {
+   "kind": "bond",
+   "npc": "hemingway",
+   "start": 40,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 55,
+     "title": "The real thing",
+     "text": "You read Hemingway's stories and know at once he's the real thing. You write to your editor about him that week."
+    },
+    {
+     "at": 80,
+     "title": "Advice",
+     "text": "You tell him to cut the start of his novel. He does. Then he tells everyone he'd decided to anyway."
+    }
+   ],
+   "strain": {
+    "below": 20,
+    "title": "Cold",
+    "text": "Ernest has started making jokes about you in front of other people. You laugh along, and drink.",
+    "inspiration": 5
+   }
   }
  ],
  "picasso": [
@@ -491,7 +642,14 @@
     "title": "Rue La Boétie",
     "text": "Olga wants dinners and society; you want the studio. The marriage is going cold.",
     "inspiration": 6
-   }
+   },
+   "beats": [
+    {
+     "at": 80,
+     "title": "The ballet",
+     "text": "Olga still dances in the drawing room for the guests. For a moment she's the ballerina you met in Rome."
+    }
+   ]
   },
   {
    "kind": "bond",
@@ -516,6 +674,33 @@
     "title": "Françoise",
     "text": "Françoise paints alone in the next room and says less and less. She's a painter too, and she's beginning to think she'd paint better without you.",
     "inspiration": 6
+   }
+  },
+  {
+   "kind": "bond",
+   "npc": "stein",
+   "start": 55,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 65,
+     "title": "Her chair",
+     "text": "At the rue de Fleurus she sits in the big armchair and listens to you the way nobody else does. She bought your pictures when nobody else would."
+    },
+    {
+     "at": 85,
+     "title": "Two of a kind",
+     "text": "She says, in front of everyone, that she is a genius and so are you. You let her say it."
+    }
+   ],
+   "strain": {
+    "below": 25,
+    "title": "Too many words",
+    "text": "Gertrude has written another portrait of you, in words, and you can't make head or tail of it. You stay away a while.",
+    "inspiration": 5
    }
   }
  ],
@@ -548,6 +733,33 @@
      }
     }
    ]
+  },
+  {
+   "kind": "bond",
+   "npc": "bunuel",
+   "start": 50,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 60,
+     "title": "The film",
+     "text": "You and Luis wrote a film in six days at Figueres, putting in every image that came to you both and throwing out anything that could be explained."
+    },
+    {
+     "at": 80,
+     "title": "Madrid",
+     "text": "You talk about the Residencia in Madrid, Lorca, the old jokes. Luis is the only one who knew you before Paris."
+    }
+   ],
+   "strain": {
+    "below": 25,
+    "title": "Gala",
+    "text": "Luis doesn't like Gala, and says so. You choose Gala.",
+    "inspiration": 5
+   }
   }
  ],
  "beauvoir": [
@@ -570,7 +782,41 @@
       "muse": 6
      }
     }
+   ],
+   "beats": [
+    {
+     "at": 85,
+     "title": "The pact",
+     "text": "Your pact still stands: essential love, and the freedom of contingent ones. You read each other's pages before anyone else."
+    }
    ]
+  },
+  {
+   "kind": "bond",
+   "npc": "giacometti",
+   "start": 40,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 60,
+     "title": "The studio",
+     "text": "Giacometti's studio in the rue Hippolyte-Maindron is all plaster dust and thin figures. He walks with you for hours at night and talks about failing."
+    },
+    {
+     "at": 80,
+     "title": "Failure",
+     "text": "He tells you he can never get a head right. He means it, and goes on trying every day."
+    }
+   ],
+   "strain": {
+    "below": 20,
+    "title": "Busy",
+    "text": "Alberto is working day and night and sees nobody. You don't take it personally.",
+    "inspiration": 5
+   }
   }
  ],
  "sartre": [
@@ -585,7 +831,41 @@
    "eras": [
     "1947",
     "1971"
+   ],
+   "beats": [
+    {
+     "at": 85,
+     "title": "The Beaver",
+     "text": "The Beaver reads every page you write before anyone. She is the only critic you fear."
+    }
    ]
+  },
+  {
+   "kind": "bond",
+   "npc": "camus",
+   "start": 45,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 60,
+     "title": "Nights out",
+     "text": "Camus dances, flirts, and drinks with you until dawn in the cellars. He's the only one who can make you laugh at yourself."
+    },
+    {
+     "at": 80,
+     "title": "Combat",
+     "text": "You've written for his paper, Combat, and the two of you are photographed together everywhere. Everyone calls you allies."
+    }
+   ],
+   "strain": {
+    "below": 25,
+    "title": "Politics",
+    "text": "You disagree about the Communists, and the arguments last longer each time. (They broke for good in 1952.)",
+    "inspiration": 5
+   }
   }
  ],
  "colette": [
@@ -645,6 +925,13 @@
       "drift": 4
      }
     }
+   ],
+   "beats": [
+    {
+     "at": 80,
+     "title": "The violin",
+     "text": "Man Ray paints two black f-holes on a photograph of your back. Everyone in Montparnasse knows whose back it is."
+    }
    ]
   },
   {
@@ -665,6 +952,28 @@
      }
     }
    ]
+  },
+  {
+   "kind": "bond",
+   "npc": "foujita",
+   "start": 50,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 65,
+     "title": "The white nude",
+     "text": "Foujita painted you lying on a white sheet, a skin like porcelain, and the picture was the sensation of the Salon. He still calls you his best model."
+    }
+   ],
+   "strain": {
+    "below": 25,
+    "title": "Busy",
+    "text": "Foujita is surrounded by admirers these days, in his round glasses and earrings. You see him across the room at the Dôme.",
+    "inspiration": 5
+   }
   }
  ],
  "kerlan": [

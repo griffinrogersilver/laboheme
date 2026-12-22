@@ -774,3 +774,14 @@ and 1971. Café terraces fill most in summer and empty in rain; the drinkers are
   them is invented.
 - **Dalí 1971, An American museum:** the Morses opened their Dalí museum in Beachwood, Ohio, in
   March 1971. Whether he went, and the telegram, are the game's.
+
+## Friendships (day 210)
+
+New friendships run alongside the lives, each with moments that come as the friendship grows and
+a strain if it's neglected: Stein and Picasso (the 1905–06 portrait sittings), Hemingway and
+Fitzgerald (the Dingo bar, 1925; Fitzgerald's advice to cut the opening of *The Sun Also Rises*
+came in June 1926), Van Gogh and Émile Bernard (Asnières and cloisonnism, 1887; the quarrel with
+Bernard's father), Satie and Rodolphe Salis, Kiki and Foujita (the white nude of 1922), Dalí and
+Buñuel (the *Un Chien Andalou* script written at Figueres in 1929; Buñuel's dislike of Gala),
+Sartre and Camus (allies in 1947, broken in 1952), Beauvoir and Giacometti (his studio on the rue
+Hippolyte-Maindron). The events are real; the words are the game's.
