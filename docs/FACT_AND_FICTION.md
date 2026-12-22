@@ -791,6 +791,9 @@ and 1971. Café terraces fill most in summer and empty in rain; the drinkers are
   let in is the game's choice.
 - **Kiki 1947, Across the river:** the Saint-Germain cellars of 1947 are real; Kiki singing in
   them is invented.
+- **Colette 1947, The December vote:** Colette was elected to the Académie Goncourt in May 1945;
+  Jean-Louis Curtis won the 1947 prize with *Les Forêts de la nuit*. The unknown manuscript and her
+  letter are invented.
 - **Dalí 1971, An American museum:** the Morses opened their Dalí museum in Beachwood, Ohio, in
   March 1971. Whether he went, and the telegram, are the game's.
 
