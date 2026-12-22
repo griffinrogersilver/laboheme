@@ -3573,6 +3573,26 @@ func test_street_life() -> void:
 	check(not lamps_here or not w4.street_life.lamplighter.is_empty(), "a lamplighter comes out at dusk in 1887")
 	Game.minute = 12 * 60
 	w4.queue_free()
+	# Day 210: umbrellas go up in the rain.
+	Game.new_game("custom", {"name": "Flâneur", "career": "poet", "era": "1925"})
+	Game.ui_lock = 0
+	var w5 = WorldScript.new()
+	add_child(w5)
+	Game.weather = "clear"
+	w5.street_life._check_umbrellas()
+	var shown := func() -> int:
+		var n := 0
+		for wk in w5.street_life.walkers:
+			var u = (wk["node"] as Node).get_node_or_null("umbrella")
+			if u != null and u.visible:
+				n += 1
+		return n
+	var dry: int = shown.call()
+	Game.weather = "rain"
+	w5.street_life._check_umbrellas()
+	check(dry == 0 and (shown.call() > 0 or w5.street_life.walkers.is_empty()), "umbrellas go up when it rains (%d)" % shown.call())
+	Game.weather = "clear"
+	w5.queue_free()
 	# Day 209: the season on the ground follows the calendar and the weather.
 	Game.new_game("custom", {"name": "Flâneur", "career": "poet", "era": "1887"})
 	Game.ui_lock = 0

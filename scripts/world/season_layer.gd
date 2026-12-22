@@ -108,7 +108,16 @@ func _draw() -> void:
 					draw_rect(Rect2(p + Vector2(1, 2), Vector2(w - 2, 1)), Color(0.78, 0.8, 0.88))
 				for k in rng.randi_range(1, 4):
 					draw_rect(Rect2(base + Vector2(rng.randi_range(0, 15), rng.randi_range(0, 15)), Vector2(1, 1)), Color(0.96, 0.97, 1.0, 0.8))
-	elif s == "autumn":
+	if ["rain", "storm"].has(Game.weather):
+		# Day 210: puddles in the gutters and on the quays, the sky caught in them.
+		for t in _ground_tiles():
+			if world.scene.tile_at(t.x, t.y)[0] != "grass" and rng.randf() < 0.07:
+				var p := (Vector2(t * T) + Vector2(rng.randi_range(1, 7), rng.randi_range(5, 12))).floor()
+				var w := rng.randi_range(6, 9)
+				draw_rect(Rect2(p + Vector2(1, 0), Vector2(w - 2, 1)), Color(0.28, 0.32, 0.4, 0.85))
+				draw_rect(Rect2(p + Vector2(0, 1), Vector2(w, 2)), Color(0.32, 0.37, 0.46, 0.85))
+				draw_rect(Rect2(p + Vector2(2, 1), Vector2(3, 1)), Color(0.6, 0.66, 0.75, 0.8))   # the sky in it
+	if s == "autumn":
 		for t in _ground_tiles():
 			if rng.randf() < 0.22:
 				for k in rng.randi_range(1, 3):
