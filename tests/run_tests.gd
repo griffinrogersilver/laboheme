@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_barrel_organ()
 	test_errands_on_hud()
 	test_gift_likes()
 	test_gifts()
@@ -4932,3 +4933,12 @@ func test_gift_likes() -> void:
 	for k in GF.LIKES:
 		for id in GF.LIKES[k]:
 			check(Data.npcs.has(id), "%s is someone in the game" % id)
+
+
+func test_barrel_organ() -> void:
+	var AU = load("res://scripts/autoload/audio.gd")
+	var buf: PackedFloat32Array = AU.make_sfx("barrel_organ")
+	var loud := 0.0
+	for i in range(0, buf.size(), 97):
+		loud = maxf(loud, absf(buf[i]))
+	check(buf.size() > 11025 * 5 and loud > 0.05, "the organ grinder's waltz plays")
