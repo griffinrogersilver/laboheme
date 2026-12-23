@@ -1198,3 +1198,15 @@ The Montmartre grape harvest (day 223): the little vineyard on rue des Saules wa
 The plat du jour (day 224): every dish chalked outside the cafés belongs to its period: pot-au-feu and blanquette in the 1870s, onion soup at Les Halles, choucroute in the 1920s brasseries, Jerusalem artichokes and ration tickets in 1947 (France kept rationing until 1949), and couscous and croque-monsieur in 1971.
 
 The postman (day 224): in the 19th and early 20th centuries Paris had several postal deliveries a day. Later there were fewer, and by the 1970s there was one morning round, which the game shows.
+
+## Now playing (day 225)
+
+The Morris columns and poster walls carry a real production that was on in each year:
+- Ruy Blas with Sarah Bernhardt at the Odéon (1872).
+- Around the World in Eighty Days at the Porte-Saint-Martin (from November 1874, with an
+  elephant).
+- Sardou's La Tosca with Bernhardt (November 1887).
+- The Revue Nègre (1925).
+- Pagnol's Topaze at the Variétés (from 1928).
+- Genet's The Maids at the Athénée (April 1947).
+- Ionesco at the Huchette (since 1957).

@@ -4149,6 +4149,7 @@ func test_posters() -> void:
 		titles.append(p["text"])
 	check(titles.has(spot["poster"]["text"]), "and they're bills of 1887")
 	check(not w.poster_layer.near(spot["pos"] + Vector2(4, 14)).is_empty(), "stand by one to read it")
+	check(w.poster_layer.columns.is_empty() or String(w.poster_layer.columns[0]["text"]).contains("Tosca"), "the Morris column has what's on in 1887")
 	check(w.poster_layer.slates.is_empty() or PL.cfg()["plats"][Game.era_id].has(w.poster_layer.slates[0]["text"]), "the plat du jour chalked outside the café")
 	check(not w.poster_layer.plaques.is_empty() and PL.cfg()["plaques"].get(Game.scene_id, []).has(w.poster_layer.plaques[0]["name"]), "blue plaques name the quarter's streets (%s)" % Game.scene_id)
 	var pl: Dictionary = w.poster_layer.plaques[0]
