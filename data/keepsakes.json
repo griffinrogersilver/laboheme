@@ -295,5 +295,143 @@
     "text": "A test pressing of your first record, with the label written in biro."
    }
   ]
+ },
+ "chapters": {
+  "cezanne_1874": [
+   {
+    "id": "cezanne_1874_keep",
+    "after": "hung",
+    "name": "A cutting from the papers",
+    "text": "The review that called your Modern Olympia the work of a madman. You keep it in your wallet."
+   }
+  ],
+  "monet_1925": [
+   {
+    "id": "monet_1925_keep",
+    "after": "lenses",
+    "name": "New spectacles",
+    "text": "The Zeiss lenses after the cataract operation. Blue comes back, a little."
+   }
+  ],
+  "valadon_1925": [
+   {
+    "id": "valadon_1925_keep",
+    "after": "cortot",
+    "name": "The key to rue Cortot",
+    "text": "The key to the studio on rue Cortot, heavy as a church key."
+   }
+  ],
+  "colette_1947": [
+   {
+    "id": "colette_1947_keep",
+    "after": "raft",
+    "name": "A paperweight",
+    "text": "A glass paperweight from your collection on the table by the window of your 'raft'."
+   }
+  ],
+  "picasso_1947": [
+   {
+    "id": "picasso_1947_keep",
+    "after": "clay",
+    "name": "A dove in clay",
+    "text": "A small dove you pressed out of Madoura clay, still a little crooked."
+   }
+  ],
+  "renoir_1887": [
+   {
+    "id": "renoir_1887_keep",
+    "after": "bathers",
+    "name": "A red chalk study",
+    "text": "A red chalk study for The Large Bathers, smudged by your thumb."
+   }
+  ],
+  "verlaine_1887": [
+   {
+    "id": "verlaine_1887_keep",
+    "after": "vanier",
+    "name": "A Vanier proof",
+    "text": "A proof sheet from Léon Vanier's shop, with your corrections in the margins."
+   }
+  ],
+  "beauvoir_1971": [
+   {
+    "id": "beauvoir_1971_keep",
+    "after": "manifesto",
+    "name": "A copy of the manifesto",
+    "text": "A copy of the Nouvel Observateur with the 343 names, yours among them."
+   }
+  ],
+  "sartre_1971": [
+   {
+    "id": "sartre_1971_keep",
+    "after": "street",
+    "name": "A bundle of papers",
+    "text": "A bundle of La Cause du peuple, the ones the police didn't take."
+   }
+  ],
+  "satie_1925": [
+   {
+    "id": "satie_1925_keep",
+    "after": "relache",
+    "name": "A Relâche programme",
+    "text": "The programme for Relâche, the ballet whose first night was cancelled."
+   }
+  ],
+  "rimbaud_1874": [
+   {
+    "id": "rimbaud_1874_keep",
+    "after": "copy",
+    "name": "Your copy-book",
+    "text": "The copy-book of the prose poems, half in your hand, half in Germain Nouveau's."
+   }
+  ],
+  "hemingway_1929": [
+   {
+    "id": "hemingway_1929_keep",
+    "after": "published",
+    "name": "A Farewell to Arms",
+    "text": "Your copy of A Farewell to Arms with the gaps where the publishers cut the words."
+   }
+  ],
+  "fitzgerald_1929": [
+   {
+    "id": "fitzgerald_1929_keep",
+    "after": "egorova",
+    "name": "A ballet slipper",
+    "text": "One of Zelda's worn-out practice slippers from Madame Egorova's studio."
+   }
+  ],
+  "stein_1929": [
+   {
+    "id": "stein_1929_keep",
+    "after": "house",
+    "name": "The key to Bilignin",
+    "text": "The key to the summer house at Bilignin, rented the same year as Basket."
+   }
+  ],
+  "baker_1947": [
+   {
+    "id": "baker_1947_keep",
+    "after": "milandes",
+    "name": "A key to Les Milandes",
+    "text": "An iron key to the château in the Dordogne, too big for any pocket."
+   }
+  ],
+  "kiki_1947": [
+   {
+    "id": "kiki_1947_keep",
+    "after": "sing",
+    "name": "An old song sheet",
+    "text": "A song sheet from the Jockey years, the edges soft as cloth."
+   }
+  ],
+  "dali_1971": [
+   {
+    "id": "dali_1971_keep",
+    "after": "pubol",
+    "name": "A key to Púbol",
+    "text": "The key to the castle you gave Gala, which you may only visit by her written invitation."
+   }
+  ]
  }
 }
