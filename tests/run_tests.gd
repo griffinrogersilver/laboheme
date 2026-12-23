@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_season_light()
 	test_friend_greetings()
 	test_footprints()
 	test_activity_anim()
@@ -4462,3 +4463,17 @@ func test_footprints() -> void:
 	check(FP.prints.size() <= 1, "and they fade")
 	Game.weather = "clear"
 	FP.queue_free()
+
+
+func test_season_light() -> void:
+	var DL = load("res://scripts/world/daylight.gd")
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.day = 1
+	var spring: float = DL.lamps(20 * 60 + 30)
+	Game.day = per + 1
+	check(DL.lamps(20 * 60 + 30) < spring, "summer evenings stay light longer")
+	check(DL.lamps(13 * 60) == 0.0 and DL.sky(12 * 60).r > 0.95, "noon is noon all year")
+	Game.day = 3 * per + 1
+	check(DL.lamps(18 * 60 + 15) > 0.5, "winter dark by a quarter past six")
+	check(DL.lamps(7 * 60) > 0.0, "and still dark-ish at seven in the morning")
+	Game.day = 1
