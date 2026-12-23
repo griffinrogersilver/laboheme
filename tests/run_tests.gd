@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_weather_talk()
 	test_parasols()
 	test_washing()
 	test_invitations()
@@ -4637,3 +4638,19 @@ func test_washing() -> void:
 	Game.minute = 12 * 60
 	Game.scene_id = "seine"
 	w.queue_free()
+
+
+func test_weather_talk() -> void:
+	var ST = load("res://scripts/systems/small_talk.gd")
+	Game.new_game("custom", {"name": "Bavard", "career": "poet", "era": "1925"})
+	Game.weather = "clear"
+	check(ST.remark("margot") == "", "nothing to say about a clear day")
+	Game.weather = "snow"
+	var any := false
+	for d in range(1, 5):
+		Game.day = d
+		var r: String = ST.remark("margot")
+		any = any or ST.REMARKS["snow"].has(r)
+	check(any, "snow gets talked about")
+	Game.weather = "clear"
+	Game.day = 1
