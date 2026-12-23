@@ -181,6 +181,7 @@ func _ready() -> void:
 	test_winter_scarves()
 	test_favours()
 	test_night_shutters()
+	test_sunday_closing()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -4231,3 +4232,19 @@ func test_night_shutters() -> void:
 	var cafe := spec.duplicate()
 	cafe["shop"] = "cafe"
 	check(FC.building(cafe, pal, 0.05).get_image().get_pixelv(p) != Color(0.42, 0.44, 0.46), "the café stays open")
+
+
+func test_sunday_closing() -> void:
+	var FC = load("res://scripts/art/facades.gd")
+	var spec := {"x": 0, "y": 0, "w": 4, "h": 5, "style": "haussmann", "shop": "librairie", "seed": 9}
+	var p := Vector2i(5, 5 * 16 - 6)
+	Game.era_id = "1925"
+	Game.day = 20
+	var sat: Image = FC.building(spec, {}, 0.0).get_image()
+	Game.day = 21
+	check(FC.sunday_rest(), "day 21 is a Sunday")
+	var sun: Image = FC.building(spec, {}, 0.0).get_image()
+	check(sat.get_pixelv(p) != sun.get_pixelv(p), "the bookshop is shut all Sunday in 1925")
+	Game.era_id = "1887"
+	check(not FC.sunday_rest(), "but open on Sundays before the 1906 law")
+	Game.day = 1

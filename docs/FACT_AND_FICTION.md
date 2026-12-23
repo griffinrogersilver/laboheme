@@ -1084,3 +1084,7 @@ Each one rests on a real link:
 Late at night the shops are shut: wooden panels over the windows before 1900, and rolled iron
 shutters after. Parisian shops did put up wooden shutters for the night in the 19th century, and
 rolling metal shutters spread in the early 20th. The exact cut-off year of 1900 is ours.
+
+Sundays: the law of 13 July 1906 gave workers a weekly day of rest, usually Sunday. From the 1925
+chapters on, bookshops, galleries and watchmakers are shut all Sunday. Bakers, florists, butchers
+and tabacs were allowed to open, and they stay open.
