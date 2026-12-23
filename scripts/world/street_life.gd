@@ -247,6 +247,12 @@ func _pick(key: String, fallback: String) -> String:
 	return String(arr[rng.randi() % arr.size()]) if not arr.is_empty() else fallback
 
 
+func boater_summer() -> bool:
+	var per := int(Data.weather.get("days_per_season", 14))
+	var summer := int((Game.day - 1) / per) % 4 == 1
+	return summer and int(Game.era_id) >= 1880 and int(Game.era_id) <= 1935
+
+
 func random_look() -> Dictionary:
 	var look := {"skin": _pick("skins", "#e8c4a4"), "hair": ["#2a1a10", "#5a3a1a", "#8a6a3a", "#1a1010", "#b0a090"][rng.randi() % 5],
 		"coat": _pick("coats", "#3a3a4a")}
@@ -255,6 +261,9 @@ func random_look() -> Dictionary:
 		look["coat"] = _pick("dresses", "#5a3a3a")
 	elif rng.randf() < 0.6 and not (cfg.get("hats", []) as Array).is_empty():
 		look["hat"] = _pick("hats", "#2a2a2a")
+		# Day 218: in summer, from the 1880s to the 1930s, half the men wear a straw boater.
+		if boater_summer() and rng.randf() < 0.5:
+			look["hat"] = "#d8c078"
 	if not look.has("dress") and rng.randf() < 0.25:
 		look["beard"] = true
 	return look
