@@ -36,6 +36,37 @@ const LEGS_STEP := [
 var _cache := {}
 
 
+## Day 211: a soft oval shadow under people and animals, so they stand on the street rather
+## than float over it.
+var _shadow: ImageTexture = null
+
+
+func shadow() -> ImageTexture:
+	if _shadow != null:
+		return _shadow
+	var img := Image.create(12, 4, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	for y in 4:
+		for x in 12:
+			var dx := (x - 5.5) / 6.0
+			var dy := (y - 1.5) / 2.0
+			var d := dx * dx + dy * dy
+			if d < 1.0:
+				img.set_pixel(x, y, Color(0.05, 0.04, 0.08, 0.28 * (1.0 - d * 0.6)))
+	_shadow = ImageTexture.create_from_image(img)
+	return _shadow
+
+
+## A shadow node to put under a sprite whose feet are at `y`.
+func shadow_node(y: float = 1.0) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = shadow()
+	s.position = Vector2(0, y)
+	s.show_behind_parent = true
+	s.name = "shadow"
+	return s
+
+
 func character_frames(look_in: Dictionary) -> Array:
 	# Day 211: a look can change with the era ("by_era": {"1947": {...}}): Picasso bald and in a
 	# Breton shirt at Vallauris, Monet's beard gone white at Giverny.

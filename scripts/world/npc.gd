@@ -34,6 +34,7 @@ func _ready() -> void:
 	_sprite = Sprite2D.new()
 	_sprite.texture = _frames[0]
 	_sprite.offset = Vector2(0, -6)
+	add_child(Pixel.shadow_node())   # day 211
 	add_child(_sprite)
 	_name_label = NameTag.person(data.get("name", npc_id), data.get("historical", false))
 	add_child(_name_label)
