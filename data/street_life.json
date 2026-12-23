@@ -59,7 +59,11 @@
     "water_carrier",
     "coal_man",
     "four_seasons",
-    "newsboy"
+    "newsboy",
+    "chimney_sweep",
+    "coco_seller",
+    "goatherd",
+    "bread_woman"
    ]
   },
   "1874": {
@@ -112,7 +116,11 @@
     "water_carrier",
     "coal_man",
     "four_seasons",
-    "newsboy"
+    "newsboy",
+    "chimney_sweep",
+    "coco_seller",
+    "goatherd",
+    "bread_woman"
    ]
   },
   "1887": {
@@ -168,7 +176,11 @@
     "rag_picker",
     "coal_man",
     "four_seasons",
-    "newsboy"
+    "newsboy",
+    "chimney_sweep",
+    "coco_seller",
+    "goatherd",
+    "bread_woman"
    ]
   },
   "1925": {
@@ -233,7 +245,10 @@
     "coal_man",
     "four_seasons",
     "sketch_artist",
-    "newsboy"
+    "newsboy",
+    "goatherd",
+    "photographer",
+    "bread_woman"
    ]
   },
   "1929": {
@@ -294,7 +309,9 @@
     "coal_man",
     "four_seasons",
     "sketch_artist",
-    "newsboy"
+    "newsboy",
+    "photographer",
+    "bread_woman"
    ]
   },
   "1947": {
@@ -362,7 +379,9 @@
     "coal_man",
     "four_seasons",
     "sketch_artist",
-    "newsboy"
+    "newsboy",
+    "photographer",
+    "bread_woman"
    ]
   },
   "1971": {
@@ -424,7 +443,8 @@
     "flowers",
     "four_seasons",
     "sketch_artist",
-    "newsboy"
+    "newsboy",
+    "photographer"
    ]
   }
  },
@@ -442,7 +462,12 @@
   "coal_man": "A coal man, black to the eyebrows, carries a sack up to someone's stove.",
   "four_seasons": "A marchande des quatre-saisons pushes her cart of fruit and vegetables, calling the prices.",
   "sketch_artist": "A street artist offers to draw your portrait in five minutes, for a few francs.",
-  "newsboy": "A newsboy runs past with the papers, shouting the headlines."
+  "newsboy": "A newsboy runs past with the papers, shouting the headlines.",
+  "chimney_sweep": "A chimney sweep, a boy from Savoy black with soot, calls up at the windows with his brush.",
+  "coco_seller": "The coco seller rings his bell: a cup of liquorice water from the brass fountain on his back, for a sou.",
+  "goatherd": "A goatherd walks his goats up the street and milks one on the spot for anyone with a cup.",
+  "photographer": "A street photographer with a big camera offers to take your picture against the river.",
+  "bread_woman": "A porteuse de pain passes with a basket of long loaves, delivering to the flats before breakfast."
  },
  "seasonal": {
   "chestnuts": [
@@ -454,6 +479,10 @@
    "summer"
   ],
   "coal_man": [
+   "autumn",
+   "winter"
+  ],
+  "chimney_sweep": [
    "autumn",
    "winter"
   ]

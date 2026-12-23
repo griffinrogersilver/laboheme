@@ -339,6 +339,8 @@ func _step_trades(delta: float) -> void:
 				p.modulate = Color(1, 1, 1) if int(a * 8.0) % 2 == 0 else Color(1, 0.92, 0.8)   # the wheel and the sparks
 			"newsboy":
 				p.position.y = -2 + (1 if int(a * 4.0) % 2 == 0 else 0)   # he can't keep still
+			"goatherd":
+				p.position.x = 9 + sin(a * 1.5) * 2.0   # the goat won't stand still either
 			"four_seasons", "water_carrier":
 				p.position.y = -2 + (1 if int(a * 2.0) % 2 == 0 else 0)
 			"newspapers":
@@ -552,6 +554,31 @@ func _trade_texture(kind: String) -> ImageTexture:
 			put.call(1, 3, 6, 8, Color(0.92, 0.9, 0.84))
 			for y in [4, 6, 8]:
 				put.call(2, y, 4, 1, Color(0.35, 0.35, 0.35))
+		"chimney_sweep":
+			put.call(2, 0, 1, 11, Color(0.15, 0.12, 0.1))   # the brush on its pole
+			put.call(0, 0, 5, 2, Color(0.1, 0.1, 0.1))
+			put.call(5, 6, 4, 4, Color(0.2, 0.18, 0.16))   # the soot bag
+		"coco_seller":
+			put.call(1, 2, 6, 9, Color(0.75, 0.6, 0.2))   # the brass fountain on his back
+			put.call(2, 1, 4, 1, Color(0.9, 0.8, 0.4))
+			put.call(7, 6, 3, 1, Color(0.8, 0.7, 0.3))   # the tap
+			put.call(9, 7, 2, 2, Color(0.85, 0.85, 0.9))   # a cup
+		"goatherd":
+			put.call(0, 5, 8, 4, Color(0.92, 0.9, 0.85))   # a white goat
+			put.call(7, 3, 3, 3, Color(0.92, 0.9, 0.85))
+			put.call(8, 2, 1, 1, Color(0.4, 0.35, 0.3))   # horn
+			put.call(1, 9, 1, 2, Color(0.4, 0.35, 0.3))
+			put.call(6, 9, 1, 2, Color(0.4, 0.35, 0.3))
+		"photographer":
+			put.call(2, 1, 7, 5, Color(0.2, 0.15, 0.12))   # the box camera
+			put.call(4, 2, 3, 3, Color(0.5, 0.55, 0.6))   # the lens
+			put.call(3, 6, 1, 6, Color(0.4, 0.3, 0.2))   # the tripod
+			put.call(7, 6, 1, 6, Color(0.4, 0.3, 0.2))
+			put.call(5, 6, 1, 6, Color(0.4, 0.3, 0.2))
+		"bread_woman":
+			put.call(0, 4, 11, 3, Color(0.5, 0.38, 0.22))   # the basket
+			for x in [1, 4, 7]:
+				put.call(x, 1, 2, 6, Color(0.85, 0.62, 0.3))   # long loaves standing up
 		"newsboy":
 			put.call(1, 3, 8, 7, Color(0.9, 0.88, 0.8))   # a bundle of papers under his arm
 			for y in [4, 6, 8]:
