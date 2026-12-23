@@ -1044,11 +1044,13 @@ for _p in (load("overheard.json") or {}).get("pairs", []):
 
 # Day 211: keepsakes come after a real step of that life's story.
 _ks_ids = set()
-for _cid, _ks in (load("keepsakes.json") or {}).get("lives", {}).items():
-    if _cid not in characters:
+for _cid, _ks in list((load("keepsakes.json") or {}).get("lives", {}).items()) + list((load("keepsakes.json") or {}).get("chapters", {}).items()):
+    if _cid not in characters and _cid not in plots:
         errors.append(f"keepsakes: unknown life {_cid}")
         continue
     _steps = {st.get("id") for st in plots.get(_cid, {}).get("steps", [])} if isinstance(plots.get(_cid), dict) else set()
+    if _cid in plots and not _steps:
+        errors.append(f"keepsakes: {_cid} has no steps")
     for _k in _ks:
         if _k.get("id") in _ks_ids:
             errors.append(f"keepsakes: duplicate id {_k.get('id')}")

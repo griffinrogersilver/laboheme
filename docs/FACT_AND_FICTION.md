@@ -1002,6 +1002,21 @@ Invention:
 - Morrison's notebook and his copy of Rimbaud.
 - Everything of Kerlan's (she is invented).
 
+Later chapters (day 212), one keepsake each:
+- Fact:
+  - Critics called Cézanne mad in 1874.
+  - Monet got Zeiss lenses after his 1923 cataract operation.
+  - Valadon had a studio on rue Cortot, and Colette kept her paperweights by her "raft".
+  - Renoir made red chalk studies for The Large Bathers, and Vanier published Verlaine.
+  - The 343 manifesto appeared in the Nouvel Observateur in 1971, and La Cause du peuple was
+    seized.
+  - Relâche's first night was cancelled in 1924.
+  - Germain Nouveau copied some of the Illuminations.
+  - A Farewell to Arms had words cut and replaced with dashes.
+  - Stein rented Bilignin in 1929, and Baker bought Les Milandes in 1947.
+  - Gala received Dalí at Púbol only by written invitation.
+- Invention: Picasso's clay dove, and Kiki's song sheet.
+
 ## Bills on the walls (day 211)
 
 `data/posters.json`: these businesses, venues and papers existed in the era they are pasted in:

@@ -4064,6 +4064,11 @@ func test_keepsakes() -> void:
 	check(JN.letters_text().contains(String(k["name"])), "the journal keeps it")
 	Game.new_game("custom", {})
 	check(KS.mine().is_empty() and not JN.letters_text().contains("Keepsakes"), "a life of your own has none to show")
+	Game.new_game("monet", {})
+	Game.era_id = "1925"
+	check(KS.plot_id() == "monet_1925" and KS.mine().size() == 1, "Monet at Giverny has a keepsake of his own")
+	Game.bump("step_done:monet_1925:lenses")
+	check(KS.check() == 1 and String(KS.kept()[0]["name"]) == "New spectacles", "the spectacles after the operation")
 
 
 func test_activity_anim() -> void:
