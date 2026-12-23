@@ -1,0 +1,145 @@
+{
+ "note": "Day 212: real birthdays (Kerlan's is invented). The game's calendar maps a real date onto its seasons (see birthdays.gd); the age is worked out from the era's year. Morrison has none: he died in July 1971, before his December birthday.",
+ "lives": {
+  "rimbaud": {
+   "born": "1854-10-20",
+   "from": [
+    "Verlaine"
+   ],
+   "line": "Seventeen or eighteen, and already the oldest poet in Paris, he says."
+  },
+  "verlaine": {
+   "born": "1844-03-30",
+   "from": [
+    "Mathilde"
+   ],
+   "line": "Mathilde has baked something. You mean to be home for it."
+  },
+  "monet": {
+   "born": "1840-11-14",
+   "from": [
+    "Camille"
+   ],
+   "line": "Camille has found a bottle from somewhere. You'll pay the grocer later."
+  },
+  "renoir": {
+   "born": "1841-02-25",
+   "from": [
+    "Monet"
+   ],
+   "line": "Monet says thirty-odd is no age at all for a painter."
+  },
+  "cezanne": {
+   "born": "1839-01-19",
+   "from": [
+    "Zola"
+   ],
+   "line": "A letter from Aix with your mother's handwriting on it."
+  },
+  "van_gogh": {
+   "born": "1853-03-30",
+   "from": [
+    "Theo"
+   ],
+   "line": "Theo stands you a dinner and won't hear a word about money."
+  },
+  "lautrec": {
+   "born": "1864-11-24",
+   "from": [
+    "his mother"
+   ],
+   "line": "A hamper from Malromé, with a note from your mother about your health."
+  },
+  "valadon": {
+   "born": "1865-09-23",
+   "from": [
+    "Maurice"
+   ],
+   "line": "Nobody remembers but your mother, who remembers the wrong day."
+  },
+  "satie": {
+   "born": "1866-05-17",
+   "from": [
+    "Debussy"
+   ],
+   "line": "You buy yourself a very good umbrella, because nobody else will."
+  },
+  "stein": {
+   "born": "1874-02-03",
+   "from": [
+    "Alice"
+   ],
+   "line": "Alice bakes a cake and the Saturday guests sing."
+  },
+  "hemingway": {
+   "born": "1899-07-21",
+   "from": [
+    "Hadley"
+   ],
+   "line": "Hadley gives you a good pencil and a new notebook."
+  },
+  "fitzgerald": {
+   "born": "1896-09-24",
+   "from": [
+    "Zelda"
+   ],
+   "line": "Zelda throws a party that nobody will forget, including the police."
+  },
+  "colette": {
+   "born": "1873-01-28",
+   "from": [
+    "Sido"
+   ],
+   "line": "Your mother would have sent a plant. You buy one for yourself."
+  },
+  "baker": {
+   "born": "1906-06-03",
+   "from": [
+    "the company"
+   ],
+   "line": "The whole company sings to you backstage between shows."
+  },
+  "picasso": {
+   "born": "1881-10-25",
+   "from": [
+    "Olga"
+   ],
+   "line": "Friends come by the studio with bottles and stay till dawn."
+  },
+  "kiki": {
+   "born": "1901-10-02",
+   "from": [
+    "the Jockey"
+   ],
+   "line": "The whole of the Jockey drinks to you, and you sing for them."
+  },
+  "dali": {
+   "born": "1904-05-11",
+   "from": [
+    "Gala"
+   ],
+   "line": "You declare a public holiday. Nobody else observes it."
+  },
+  "beauvoir": {
+   "born": "1908-01-09",
+   "from": [
+    "Sartre"
+   ],
+   "line": "Sartre takes you to dinner at La Coupole, as he does every year."
+  },
+  "sartre": {
+   "born": "1905-06-21",
+   "from": [
+    "Castor"
+   ],
+   "line": "The Castor gives you a book you've already read and you pretend you haven't."
+  },
+  "kerlan": {
+   "born": "1944-04-12",
+   "from": [
+    "Yann"
+   ],
+   "line": "A parcel from Brest: a cake from your mother, crushed, still good."
+  }
+ }
+}

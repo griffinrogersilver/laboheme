@@ -1021,6 +1021,15 @@ for _e, _ps in (load("posters.json") or {}).get("eras", {}).items():
 for _sid, _ns in (load("posters.json") or {}).get("plaques", {}).items():
     if _sid not in (load("posters.json") or {}).get("paris_scenes", []) or len(_ns) < 3:
         errors.append(f"plaques: {_sid} is not a Paris scene or has too few streets")
+# Day 212: birthdays are real dates, before the era they're kept in.
+import datetime as _dt
+for _cid, _b in (load("birthdays.json") or {}).get("lives", {}).items():
+    try:
+        _d = _dt.date.fromisoformat(_b.get("born", ""))
+    except ValueError:
+        errors.append(f"birthday {_cid}: bad date"); continue
+    if _cid not in characters or _d.year >= int(characters[_cid].get("era", "0")) or not _b.get("line"):
+        errors.append(f"birthday {_cid}: unknown life, born after its era, or no line")
 
 # Day 211: keepsakes come after a real step of that life's story.
 _ks_ids = set()

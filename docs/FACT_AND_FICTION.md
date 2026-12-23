@@ -1016,3 +1016,14 @@ Invention:
 The wording on every bill is ours, and where each one hangs is invented.
 
 Bills are only pasted up in Paris. Paris street plaques have been blue enamel with white letters since 1844; every street named on a plaque is a real street of that quarter, which existed under that name in every era it appears in. Which wall carries which plaque is invented.
+
+## Birthdays (day 212)
+
+`data/birthdays.json`:
+- Every date of birth is real, except Kerlan's, which is invented.
+- Ages are worked out from the era's year: Rimbaud turns 18 in 1872, Beauvoir 39 in 1947.
+- Morrison has no birthday card, because he died in July 1971, before his December birthday.
+- Real dates are mapped onto the game's 14-day seasons (Spring is March to May). The festivals use
+  the same mapping.
+- The line on each card is invented, though it leans on real people (Sartre and Beauvoir did dine
+  at La Coupole).
