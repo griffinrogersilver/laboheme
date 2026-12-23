@@ -991,6 +991,16 @@ for _n in _npc_list:
         if not isinstance(_l, str) or len(_l) < 12:
             errors.append(f"npc {_n['id']}: a close line is too short")
 
+# Day 211: festivals sit on real seasons and days, in real eras; the 14th of July only from 1880.
+for _f in (load("festivals.json") or {}).get("festivals", []):
+    if _f.get("season") not in ("Spring", "Summer", "Autumn", "Winter") or not (0 <= int(_f.get("day", -1)) < 14):
+        errors.append(f"festival {_f.get('id')}: bad season or day")
+    for _e in _f.get("eras", {}):
+        if _e not in eras:
+            errors.append(f"festival {_f.get('id')}: unknown era {_e}")
+    if _f.get("id") == "bastille" and any(int(_e) < 1880 for _e in _f.get("eras", {})):
+        errors.append("festival bastille: the Fourteenth of July became the national holiday in 1880")
+
 # Day 211: the morning papers have news in every era.
 for _e in eras:
     if len((load("headlines.json") or {}).get("eras", {}).get(_e, [])) < 6:

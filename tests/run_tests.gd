@@ -171,6 +171,7 @@ func _ready() -> void:
 	test_cafe_job()
 	test_close_lines()
 	test_press()
+	test_festivals()
 	test_demons()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
@@ -3702,6 +3703,34 @@ func test_demons() -> void:
 	check(DM.key() == "monet_1925" and DM.mine().get("name", "") == "The Dimming", "in 1925 Monet's demon is the dimming of his eyes")
 	Game.bump("step_done:monet_1925:studio")
 	check(DM.check() and DM.is_near(), "it comes after the days in the big studio")
+	Game.ui_lock = 0
+
+
+func test_festivals() -> void:
+	var FE = load("res://scripts/systems/festivals.gd")
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.new_game("custom", {"name": "Fêtard", "career": "poet", "era": "1887"})
+	Game.ui_lock = 0
+	Game.day = per + 6 + 1   # summer, day 6
+	check(FE.today().get("id", "") == "bastille" and FE.decor() == "bunting", "the Fourteenth of July in 1887")
+	check(FE.morning(), "and a card in the morning")
+	Game.era_id = "1874"
+	check(FE.today().is_empty(), "not a national holiday until 1880")
+	Game.era_id = "1947"
+	Game.day = 3 * per + 3 + 1
+	check(FE.today().get("id", "") == "christmas", "Christmas in winter")
+	Game.day = 2
+	check(FE.today().is_empty(), "an ordinary spring day")
+	var w7 = WorldScript.new()
+	add_child(w7)
+	Game.day = per + 6 + 1
+	Game.minute = 22 * 60 + 30
+	for i in 120:
+		w7.festival_layer._process(0.05)
+	check(w7.festival_layer.fireworks_on() and not w7.festival_layer._rockets.is_empty(), "fireworks after dark on the Fourteenth")
+	w7.queue_free()
+	Game.day = 1
+	Game.minute = 12 * 60
 	Game.ui_lock = 0
 
 

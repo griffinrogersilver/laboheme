@@ -916,3 +916,13 @@ All are real; the wording is the game's, and the order they come in is not the c
 night two policemen walk their round. Paris's sergents de ville were renamed gardiens de la paix
 in 1870 (the game's name for them in 1872–1887); later the game calls them agents, in the caped
 pèlerine. The people are invented.
+
+## Festivals (day 211)
+
+The year's festivals come round on the game's calendar, each only in the eras that kept it
+(data/festivals.json): the Fourteenth of July (the national holiday from 1880: flags, the review
+at Longchamp, dancing at the crossroads, fireworks; the firemen's balls from 1937), Christmas and
+the réveillon, New Year's Day and its étrennes, the First of May with lily of the valley (the
+custom grew in the early 1900s), and Mi-Carême with the washhouse queens (1925 and 1929). The
+street is dressed for them: tricolour bunting and fireworks, confetti, sprigs of muguet, candles
+in the windows. The dates on the game's calendar are approximate.
