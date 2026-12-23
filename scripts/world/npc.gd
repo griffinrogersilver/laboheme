@@ -153,7 +153,7 @@ func _animate_activity(delta: float, idle: bool) -> void:
 			if _note == null:
 				_note = Label.new()
 				_note.text = "♪"
-				_note.add_theme_font_size_override("font_size", 8)
+				_note.add_theme_font_size_override("font_size", 6)
 				_note.add_theme_color_override("font_color", Color(1.0, 0.9, 0.6))
 				add_child(_note)
 			var k := fmod(_act_t, 1.6) / 1.6
