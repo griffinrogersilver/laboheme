@@ -179,6 +179,52 @@
    ]
   },
   {
+   "id": "seized",
+   "title": "The paper is seized",
+   "intro": "The police have seized La Cause du peuple again and are arresting its sellers. The young editors look at you.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:sartre_1971:seized",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "sell",
+     "label": "Sell it in the street yourself",
+     "text": "You stand on the boulevard with an armful of papers and dare them to arrest the most famous writer in France. They don't. (Sartre did this in June 1970, with Beauvoir.)",
+     "rewards": {
+      "rep": 3
+     }
+    },
+    {
+     "id": "sign",
+     "label": "Sign as editor, and let them sell it",
+     "text": "Your name on the masthead is protection enough, you hope.",
+     "rewards": {
+      "needs": {
+       "social": 4
+      }
+     }
+    },
+    {
+     "id": "write",
+     "label": "Write about the seizure instead",
+     "text": "An article in a paper the police don't seize.",
+     "rewards": {
+      "needs": {
+       "inspiration": 6
+      }
+     },
+     "requires": {
+      "prose": 3
+     }
+    }
+   ]
+  },
+  {
    "id": "castor",
    "title": "The Beaver",
    "intro": "Beauvoir has written an appeal that half France will call obscene.",

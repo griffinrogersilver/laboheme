@@ -184,6 +184,58 @@
    "outro": "In October the American papers bring news of the crash on Wall Street. By spring half the Americans on the terraces have sailed home. The band plays on."
   },
   {
+   "id": "session",
+   "title": "The recording",
+   "intro": "Léon has a studio booked for one afternoon. He needs words for the song, a drawing for the record sleeve, or money for the session.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:biguine:session",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "words",
+     "label": "Write him the words",
+     "text": "A verse in French and one in Creole, which he corrects, laughing.",
+     "rewards": {
+      "needs": {
+       "inspiration": 8
+      }
+     },
+     "requires": {
+      "poetry": 2
+     }
+    },
+    {
+     "id": "sleeve",
+     "label": "Draw the sleeve",
+     "text": "A trumpet, palm leaves and the Coupole's pillars.",
+     "rewards": {
+      "needs": {
+       "inspiration": 6
+      }
+     },
+     "requires": {
+      "painting": 2
+     }
+    },
+    {
+     "id": "pay",
+     "label": "Pay for the session",
+     "text": "It costs you most of a month's money. He'll pay you back, he says, when it sells.",
+     "rewards": {
+      "money": -25,
+      "needs": {
+       "social": 10
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "record",
    "title": "A tune of your own",
    "intro": "Léon wants to record a biguine of his own, and he wants something of yours to go with it.",
