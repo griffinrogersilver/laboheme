@@ -263,6 +263,227 @@
      "Morrison: Paris is good for that. Nobody knows who I am."
     ]
    ]
+  },
+  {
+   "a": "rose",
+   "b": "verlaine",
+   "era": "1872",
+   "talk": [
+    [
+     "Madame Rose: Your slate's as long as my arm, Monsieur Verlaine.",
+     "Verlaine: Then I'll write you a poem as long as your arm."
+    ]
+   ]
+  },
+  {
+   "a": "rose",
+   "b": "leroy",
+   "era": "1874",
+   "talk": [
+    [
+     "Madame Rose: You laughed at those painters in the paper.",
+     "Leroy: Somebody has to. They'll thank me in fifty years."
+    ]
+   ]
+  },
+  {
+   "a": "lucien",
+   "b": "lautrec",
+   "era": "1887",
+   "talk": [
+    [
+     "Lucien: Will you draw me, Monsieur Henri?",
+     "Lautrec: Sing something sad and I'll think about it."
+    ]
+   ]
+  },
+  {
+   "a": "jacques",
+   "b": "fitzgerald",
+   "era": "1925",
+   "talk": [
+    [
+     "Jacques: Another number, Mister Fitzgerald?",
+     "Fitzgerald: Play it slower. I want to remember tonight."
+    ]
+   ]
+  },
+  {
+   "a": "jacques",
+   "b": "zelda",
+   "era": "1925",
+   "talk": [
+    [
+     "Zelda: Can you play a Charleston?",
+     "Jacques: Madame, I can play nothing else."
+    ]
+   ]
+  },
+  {
+   "a": "jacques",
+   "b": "colette",
+   "era": "1925",
+   "talk": [
+    [
+     "Colette: You drum like a cat on a tin roof.",
+     "Jacques: Is that good?",
+     "Colette: From me, it's very good."
+    ]
+   ]
+  },
+  {
+   "a": "ruth",
+   "b": "sylvia",
+   "era": "1925",
+   "talk": [
+    [
+     "Ruth: Is it true you published Ulysses yourself?",
+     "Sylvia: Somebody had to, and nobody else would."
+    ]
+   ]
+  },
+  {
+   "a": "margot",
+   "b": "hadley",
+   "era": "1925",
+   "talk": [
+    [
+     "Margot: May I take your picture with the baby?",
+     "Hadley: Only if you send one to his father. He's always at the café."
+    ]
+   ]
+  },
+  {
+   "a": "marcel",
+   "b": "hemingway",
+   "era": "1929",
+   "talk": [
+    [
+     "Marcel: The usual corner, Monsieur?",
+     "Hemingway: The corner where nobody talks to me."
+    ]
+   ]
+  },
+  {
+   "a": "marcel",
+   "b": "callaghan",
+   "era": "1929",
+   "talk": [
+    [
+     "Marcel: You've a bruise, Monsieur Callaghan.",
+     "Callaghan: You should see the other fellow. He's writing a story about it."
+    ]
+   ]
+  },
+  {
+   "a": "leon_dorval",
+   "b": "kiki",
+   "era": "1929",
+   "talk": [
+    [
+     "Kiki: Play the biguine, Léon, and I'll sing.",
+     "Léon: You'll sing anyway, so I'll play."
+    ]
+   ]
+  },
+  {
+   "a": "leon_dorval",
+   "b": "bunuel",
+   "era": "1929",
+   "talk": [
+    [
+     "Buñuel: Can a trumpet sound like a razor?",
+     "Léon: Only when the rent is due."
+    ]
+   ]
+  },
+  {
+   "a": "gaston",
+   "b": "sartre",
+   "era": "1947",
+   "talk": [
+    [
+     "Gaston: Your usual table's free, Monsieur Sartre. The journalists have found it.",
+     "Sartre: Then put me upstairs."
+    ]
+   ]
+  },
+  {
+   "a": "gaston",
+   "b": "beauvoir",
+   "era": "1947",
+   "talk": [
+    [
+     "Gaston: A coffee and the stove, Madame?",
+     "Beauvoir: The stove first. I've a chapter to finish."
+    ]
+   ]
+  },
+  {
+   "a": "odile",
+   "b": "gaston",
+   "era": "1947",
+   "talk": [
+    [
+     "Odile: Can I photograph the room?",
+     "Gaston: Photograph the coffee. The writers want to be left alone."
+    ]
+   ]
+  },
+  {
+   "a": "lili",
+   "b": "greco",
+   "era": "1947",
+   "talk": [
+    [
+     "Lili: They queue down rue Dauphine for you.",
+     "Gréco: They queue for the cellar. I'm just in it."
+    ]
+   ]
+  },
+  {
+   "a": "lili",
+   "b": "vian",
+   "era": "1947",
+   "talk": [
+    [
+     "Lili: Write me a song, Boris.",
+     "Vian: I'll write you three. You'll hate two of them."
+    ]
+   ]
+  },
+  {
+   "a": "yann",
+   "b": "pamela",
+   "era": "1971",
+   "talk": [
+    [
+     "Yann: Is your man the singer?",
+     "Pamela: He's a poet now. Don't call him a singer."
+    ]
+   ]
+  },
+  {
+   "a": "madame_bonnet",
+   "b": "pierre_archi",
+   "era": "1971",
+   "talk": [
+    [
+     "Madame Bonnet: You're tearing down my mansion?",
+     "Pierre: Restoring it, madame. Malraux's law. It'll look as it did in 1650."
+    ]
+   ]
+  },
+  {
+   "a": "yann",
+   "b": "morrison",
+   "era": "1971",
+   "talk": [
+    [
+     "Yann: You play anything?",
+     "Morrison: I used to. Now I just listen."
+    ]
+   ]
   }
  ]
 }
