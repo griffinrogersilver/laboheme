@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_papers_about_you()
 	test_dreams()
 	test_season_light()
 	test_friend_greetings()
@@ -4500,3 +4501,18 @@ func test_season_light() -> void:
 	check(DL.lamps(18 * 60 + 15) > 0.5, "winter dark by a quarter past six")
 	check(DL.lamps(7 * 60) > 0.0, "and still dark-ish at seven in the morning")
 	Game.day = 1
+
+
+func test_papers_about_you() -> void:
+	var PR = load("res://scripts/systems/press.gd")
+	Game.new_game("custom", {"name": "Lucienne Vauclair", "career": "painter", "era": "1947"})
+	Game.reputation = 10
+	check(PR.about_you() == "", "nobody writes about you yet")
+	Game.reputation = 45
+	var a: String = PR.about_you()
+	check(a.contains("Lucienne Vauclair") and PR.morning().contains("Combat"), "then the papers notice you, Combat in 1947")
+	Game.reputation = 65
+	check(PR.about_you() == "", "a column needs a work to write about")
+	Game.works.append({"type": "painting", "title": "Cellar Light", "quality": 60, "value": 30, "era": "1947", "day": 1})
+	check(PR.about_you().contains("Cellar Light"), "a whole column on your picture")
+	check(PR.about_you() == "", "each only once")

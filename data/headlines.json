@@ -71,5 +71,32 @@
    "President Nixon ends the dollar's link to gold.",
    "President Pompidou wants a great modern arts centre on the Plateau Beaubourg."
   ]
- }
+ },
+ "papers": {
+  "1872": "Le Figaro",
+  "1874": "Le Charivari",
+  "1887": "Gil Blas",
+  "1925": "Paris-Midi",
+  "1929": "Paris-Soir",
+  "1947": "Combat",
+  "1971": "Le Monde"
+ },
+ "about_you": [
+  [
+   20,
+   "A new name in the cafés: {name}."
+  ],
+  [
+   40,
+   "{paper}: {name} is the talk of the quarter."
+  ],
+  [
+   60,
+   "{paper} gives a whole column to {name}'s “{title}”."
+  ],
+  [
+   80,
+   "{paper} asks: is {name} the voice of a generation?"
+  ]
+ ]
 }

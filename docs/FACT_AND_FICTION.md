@@ -1159,3 +1159,10 @@ taken from any work.
 Real Paris sunsets run from about 16:55 in December to about 21:58 in June. In the game, summer
 dawns come an hour earlier and summer dusks an hour and a half later; winter dawns come an hour
 and a half later and winter dusks two hours earlier. The spring and autumn light is unchanged.
+
+## The papers about you (day 217)
+
+When your reputation passes 20, 40, 60 and 80, the morning paper writes about you. The papers
+are real papers of each era: Le Figaro, Le Charivari, Gil Blas, Paris-Midi (from 1911),
+Paris-Soir (from 1923), Combat (from the Resistance, daily from 1944) and Le Monde. What they
+say about you is invented.
