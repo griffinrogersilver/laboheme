@@ -4388,6 +4388,9 @@ func test_children() -> void:
 			kid = true
 			break
 	check(kid, "a child bowls a hoop down the street")
+	Game.weather = "snow"
+	check(sl.children_out() and sl._snowball_texture() != null, "and in the snow, snowballs")
+	Game.weather = "clear"
 	Game.era_id = "1925"
 	check(not sl.children_out(), "in 1925 they're at school on a Monday morning")
 	Game.day = 4
