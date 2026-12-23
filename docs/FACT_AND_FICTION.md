@@ -763,7 +763,9 @@ sketchbooks, pipes) is the game's shorthand for their work and habits.
 
 **Faces (day 210).** A few famous people carry the detail they were known by: Sartre's round
 glasses, Satie's pince-nez and umbrella (he owned dozens), Lautrec's pince-nez and cane, Dalí's
-waxed moustache, Kiki's, Colette's and Toklas's fringes, Beauvoir's turban of the 1940s.
+waxed moustache, Kiki's, Colette's and Toklas's fringes, Beauvoir's turban of the 1940s. Some looks change with the chapter: Picasso bald and in a Breton
+shirt at Vallauris (1947), Monet's beard white and his clothes pale at Giverny (1925), Stein's
+hair cropped short (she had it cut in 1926), Verlaine bald in 1887, Colette and Sartre grey.
 
 **More street trades (day 210).** Knife grinders, glaziers with panes on their backs, coal men in
 autumn and winter and the marchandes des quatre-saisons were Paris street trades through most of

@@ -44,7 +44,15 @@
    "hair": "#3a2418",
    "coat": "#1e1e26",
    "hat": "#141418",
-   "beard": true
+   "beard": true,
+   "by_era": {
+    "1887": {
+     "hair": "#5a4a3a",
+     "marks": [
+      "bald"
+     ]
+    }
+   }
   },
   "blurb": "A gentle, gifted poet of 27 who lost his clerk's post after the Commune. Married, a new father, and about to meet the boy who will upend his life.",
   "coda": "The real Verlaine was hailed late in life as the 'Prince of Poets' by a younger generation of writers.",
@@ -72,7 +80,14 @@
    "hair": "#2a1a12",
    "coat": "#6a4a30",
    "hat": "#3a2a1a",
-   "beard": true
+   "beard": true,
+   "by_era": {
+    "1925": {
+     "hair": "#e8e8e0",
+     "coat": "#c8c0b0",
+     "hat": "#d8d0b8"
+    }
+   }
   },
   "blurb": "Thirty-three, broke, stubborn, chasing light on water. The Salon keeps rejecting him, so he and his friends will hold their own exhibition.",
   "coda": "The real Monet spent his last decades at Giverny, painting the water lilies of his own garden.",
@@ -98,7 +113,12 @@
    "skin": "#e8b896",
    "hair": "#6a4a30",
    "coat": "#4a4a6a",
-   "beard": true
+   "beard": true,
+   "by_era": {
+    "1887": {
+     "beard": true
+    }
+   }
   },
   "blurb": "Thirty-three, a tailor's son who started out painting flowers on porcelain. You paint pretty women, dancing and sunlight, and the Salon still turns you down.",
   "coda": "The real Pierre-Auguste Renoir showed La Loge at the first Impressionist exhibition in 1874 and painted the Bal du moulin de la Galette two years later.",
@@ -271,7 +291,13 @@
    "skin": "#e8c0a0",
    "hair": "#3a2a20",
    "coat": "#6a4a30",
-   "dress": true
+   "dress": true,
+   "by_era": {
+    "1929": {
+     "hair": "#8a8078",
+     "coat": "#7a5a3a"
+    }
+   }
   },
   "collection": [
    {
@@ -317,7 +343,12 @@
    "skin": "#e0b090",
    "hair": "#2a1a12",
    "coat": "#6a5a40",
-   "beard": true
+   "beard": true,
+   "by_era": {
+    "1929": {
+     "coat": "#4a3a2a"
+    }
+   }
   },
   "blurb": "A young newspaper correspondent from Illinois, poor and happy in a cold flat above a sawmill, learning to write one true sentence.",
   "coda": "The real Hemingway turned his Paris years into A Moveable Feast, published after his death.",
@@ -372,7 +403,12 @@
    "coat": "#7a4a5a",
    "marks": [
     "bob"
-   ]
+   ],
+   "by_era": {
+    "1947": {
+     "hair": "#a09488"
+    }
+   }
   },
   "blurb": "Fifty-two, famous for Claudine and Chéri, once a music-hall mime, now a writer every Paris paper wants. Your second marriage is over, and your opera with Ravel is about to open in Monte Carlo.",
   "coda": "The real Colette wrote La Fin de Chéri, Sido and Gigi, presided over the Académie Goncourt, and in 1954 became the first woman given a state funeral in France.",
@@ -425,7 +461,18 @@
    "skin": "#d8a070",
    "hair": "#1a1010",
    "coat": "#2a2a3a",
-   "shirt": "#e0e0f0"
+   "shirt": "#e0e0f0",
+   "by_era": {
+    "1947": {
+     "hair": "#c8c8c4",
+     "shirt": "#f0f0f0",
+     "coat": "#1e2a50",
+     "marks": [
+      "stripes",
+      "bald"
+     ]
+    }
+   }
   },
   "blurb": "The most famous painter in Paris, forty-three, married to the dancer Olga Khokhlova, father of little Paulo. A grand flat on rue La Boétie downstairs, his studio chaos upstairs.",
   "coda": "The real Picasso painted Guernica in Paris in 1937 and lived and worked through the Occupation in his studio on rue des Grands-Augustins.",
@@ -454,7 +501,13 @@
    "dress": true,
    "marks": [
     "bob"
-   ]
+   ],
+   "by_era": {
+    "1947": {
+     "hair": "#2a2020",
+     "coat": "#4a2a3a"
+    }
+   }
   },
   "blurb": "Alice Prin from Châtillon-sur-Seine, twenty-eight, the most famous face in Montparnasse: singer at the Jockey, model for half the painters on the boulevard, a painter yourself. Eight years with Man Ray are coming to an end.",
   "coda": "The real Kiki de Montparnasse sang, painted, acted and wrote, and her tomb calls her what Montparnasse did: Queen of Montparnasse.",
@@ -484,7 +537,13 @@
    "shirt": "#f0e8d8",
    "marks": [
     "moustache_up"
-   ]
+   ],
+   "by_era": {
+    "1971": {
+     "hair": "#4a4040",
+     "coat": "#5a3070"
+    }
+   }
   },
   "blurb": "Twenty-five, shy and theatrical at once, living on his father's allowance. He has come from Catalonia to make a film with Luis Buñuel and to be noticed by the Surrealists.",
   "coda": "The real Dalí painted The Persistence of Memory in 1931 and spent the rest of his life with Gala.",
@@ -514,7 +573,15 @@
    "dress": true,
    "marks": [
     "turban"
-   ]
+   ],
+   "by_era": {
+    "1971": {
+     "turban": "#5a3a6a",
+     "marks": [
+      "turban"
+     ]
+    }
+   }
   },
   "blurb": "Novelist and philosopher, co-founder of Les Temps modernes. She lives in a hotel room on rue de Seine and writes at the Café de Flore, where it's warm.",
   "coda": "The real Simone de Beauvoir published The Second Sex in 1949, one of the founding books of modern feminism.",
@@ -543,7 +610,12 @@
    "coat": "#3a3a40",
    "marks": [
     "glasses"
-   ]
+   ],
+   "by_era": {
+    "1971": {
+     "hair": "#a8a49c"
+    }
+   }
   },
   "blurb": "The most talked-about philosopher in the world. Since the war, tourists come to the Flore to see the existentialist; he works upstairs and lives with his mother on rue Bonaparte.",
   "coda": "The real Sartre refused the Nobel Prize in 1964. When he died in 1980, about fifty thousand people followed his coffin through Paris.",
