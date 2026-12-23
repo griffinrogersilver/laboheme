@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_gifts()
 	test_places_known()
 	test_postman()
 	test_diary_by_day()
@@ -4887,3 +4888,18 @@ func test_places_known() -> void:
 	Game.bump("visit:market", 2)
 	var t: String = JN.places_text()
 	check(t.contains("5 visits") and t.find("5 visits") < t.find("2 visits"), "your places, most visited first")
+
+
+func test_gifts() -> void:
+	var GF = load("res://scripts/systems/gifts.gd")
+	Game.new_game("custom", {"name": "Donateur", "career": "poet", "era": "1925"})
+	Game.money = 10
+	var a: Array = GF.actions_at("flowers")
+	check(a.size() == 1 and String(a[0]["label"]).contains("violets"), "violets to give at the flower cart")
+	GF.perform(a[0])
+	check(GF.carrying() == "a bunch of violets" and Game.money < 10, "you carry them")
+	check(GF.actions_at("bookstalls").is_empty(), "one gift at a time")
+	var rel := Game.relationship("margot")
+	check(GF.on_talk("margot") and Game.relationship("margot") > rel and GF.carrying() == "", "Margot is touched")
+	Game.money = 0
+	check(GF.blocker(GF.actions_at("market")[0]) != "", "no money, no oranges")

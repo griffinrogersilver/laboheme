@@ -32,6 +32,7 @@ const Birthdays = preload("res://scripts/systems/birthdays.gd")
 const Favours = preload("res://scripts/systems/favours.gd")
 const Invitations = preload("res://scripts/systems/invitations.gd")
 const Regulars = preload("res://scripts/systems/regulars.gd")
+const Gifts = preload("res://scripts/systems/gifts.gd")
 const Festivals = preload("res://scripts/systems/festivals.gd")
 
 var world
@@ -104,6 +105,7 @@ func _ready() -> void:
 	Events.day_started.connect(func(_d): Birthdays.morning())   # day 212: your birthday
 	Events.day_started.connect(func(_d): Birthdays.friends_morning())   # and your friends'
 	Events.dialogue_requested.connect(func(id): Birthdays.on_talk(id))
+	Events.dialogue_requested.connect(func(id): Gifts.on_talk(id))   # day 226
 	Events.day_started.connect(func(_d): Favours.morning())   # day 212: favours
 	Events.day_started.connect(func(_d): Invitations.morning())   # day 219: suppers
 	Events.day_started.connect(func(_d): Festivals.morning())   # day 211: the year's festivals
