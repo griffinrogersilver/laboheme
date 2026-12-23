@@ -114,7 +114,73 @@ func target_passers() -> int:
 		n *= 0.6
 	if ["rain", "storm", "snow"].has(Game.weather):
 		n *= 0.5
+	if halles_rush():
+		n = maxf(n, float(cfg.get("passers", 0))) * 1.6   # day 213: the market's night and dawn
 	return int(round(n))
+
+
+## Day 213: Les Halles works by night: from three till nine the porters carry the crates in and
+## the buyers crowd the pavilions (until the market left for Rungis in 1969). In 1971 the
+## pavilions come down, and workmen in helmets cross the site by day.
+func halles_rush() -> bool:
+	var h := Game.minute / 60
+	return Game.scene_id == "les_halles" and int(Game.era_id) < 1969 and h >= 3 and h < 9
+
+
+func halles_works() -> bool:
+	var h := Game.minute / 60
+	return Game.scene_id == "les_halles" and int(Game.era_id) >= 1971 and h >= 7 and h < 17
+
+
+func _step_halles(delta: float) -> void:
+	var kind := "porter" if halles_rush() else ("workman" if halles_works() else "")
+	if kind == "":
+		return
+	var n := walkers.filter(func(w): return w.get("kind", "") == kind).size()
+	if n < 4 and rng.randf() < delta * 0.5:
+		var look := {"coat": "#3a4a6a", "shirt": "#d8d0c0", "hat": "#2a2420", "skin": skins_pick(), "hair": "#3a2a1a"}
+		if kind == "workman":
+			look = {"coat": "#3a4a5a", "shirt": "#c8c0b0", "hat": "#e0b020", "skin": skins_pick(), "hair": "#3a2a1a"}
+		var w := _add_walker(false, look, kind)
+		var u = (w["node"] as Node).get_node_or_null("umbrella")
+		if u != null:
+			u.queue_free()
+		if kind == "porter":
+			var crate := Sprite2D.new()
+			crate.texture = _crate_texture()
+			crate.position = Vector2(0, -16)
+			crate.name = "crate"
+			(w["node"] as Node).add_child(crate)
+			w["speed"] = 24.0
+			_note_once("halles_porters", "The forts des Halles go by under their crates, broad hats on, at a trot.")
+		else:
+			_note_once("halles_works", "Workmen in helmets cross the site. The pavilions are coming down.")
+
+
+func skins_pick() -> String:
+	var sk: Array = cfg.get("skins", ["#e8c4a4"])
+	return String(sk[rng.randi() % sk.size()])
+
+
+var _crate: ImageTexture = null
+
+
+func _crate_texture() -> ImageTexture:
+	if _crate != null:
+		return _crate
+	var img := Image.create(10, 6, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.62, 0.45, 0.25))
+	for x in 10:
+		img.set_pixel(x, 0, Color(0.45, 0.3, 0.15))
+		img.set_pixel(x, 5, Color(0.45, 0.3, 0.15))
+	for y in 6:
+		img.set_pixel(0, y, Color(0.45, 0.3, 0.15))
+		img.set_pixel(9, y, Color(0.45, 0.3, 0.15))
+	for x in [3, 6]:   # cabbages peeping over the slats
+		img.set_pixel(x, 1, Color(0.4, 0.65, 0.3))
+		img.set_pixel(x + 1, 1, Color(0.5, 0.75, 0.35))
+	_crate = ImageTexture.create_from_image(img)
+	return _crate
 
 
 func _pick(key: String, fallback: String) -> String:
@@ -448,6 +514,7 @@ func _process(delta: float) -> void:
 	_step_trades(delta)
 	_step_lamplighter(delta)
 	_step_night(delta)
+	_step_halles(delta)   # day 213
 	_step_boats(delta)
 	_clear_rats()
 	_step_walkers(delta)
