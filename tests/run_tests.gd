@@ -172,6 +172,7 @@ func _ready() -> void:
 	test_cafe_job()
 	test_close_lines()
 	test_press()
+	test_seasonal_market()
 	test_letters()
 	test_era_looks()
 
@@ -3821,6 +3822,22 @@ func test_festivals() -> void:
 	w7.queue_free()
 	Game.day = 1
 	Game.minute = 12 * 60
+	Game.ui_lock = 0
+
+
+func test_seasonal_market() -> void:
+	var SM = load("res://scripts/systems/seasonal_market.gd")
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.new_game("custom", {"name": "Gourmand", "career": "poet", "era": "1887"})
+	Game.ui_lock = 0
+	Game.day = 3 * per + 2
+	var a: Array = SM.actions_at("market")
+	check(a.size() == 1 and String(a[0]["label"]).begins_with("Oysters"), "oysters at the market in winter")
+	Game.money = 10.0
+	Game.needs["hunger"] = 30.0
+	check(SM.perform(a[0]).contains("oysters") and float(Game.needs["hunger"]) > 30.0 and Game.money < 10.0, "and they feed you")
+	Game.day = 1
+	check(String(SM.actions_at("market")[0]["label"]).begins_with("Asparagus"), "asparagus in spring")
 	Game.ui_lock = 0
 
 
