@@ -1009,6 +1009,15 @@ for _cid in characters:
     if _cid != "custom" and len((load("letters.json") or {}).get("lives", {}).get(_cid, [])) < 2:
         errors.append(f"letters: {_cid} gets fewer than two letters")
 
+# Day 211: bills on the walls: every era has some, each with a title, a line and two colours.
+import re as _re
+for _e, _ps in (load("posters.json") or {}).get("eras", {}).items():
+    if len(_ps) < 4:
+        errors.append(f"posters: fewer than four in {_e}")
+    for _p in _ps:
+        if not (_p.get("text") and _p.get("sub")) or not all(_re.fullmatch(r"#[0-9a-fA-F]{6}", _p.get(c, "")) for c in ("bg", "fg")):
+            errors.append(f"poster {_p.get('text')} in {_e}: missing text or bad colour")
+
 # Day 211: keepsakes come after a real step of that life's story.
 _ks_ids = set()
 for _cid, _ks in (load("keepsakes.json") or {}).get("lives", {}).items():

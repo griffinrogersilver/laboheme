@@ -175,6 +175,7 @@ func _ready() -> void:
 	test_lines_by_era()
 	test_shadows()
 	test_keepsakes()
+	test_posters()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -4083,3 +4084,20 @@ func test_activity_anim() -> void:
 	npc._animate_activity(0.06, true)
 	check(prop.modulate.r > 1.0, "a camera flashes now and then")
 	npc.free()
+
+
+func test_posters() -> void:
+	var PL = load("res://scripts/world/poster_layer.gd")
+	for e in Data.eras:
+		check(PL.for_era(String(e)).size() >= 4, "bills on the walls in %s" % e)
+	Game.new_game("lautrec", {})
+	var w = WorldScript.new()
+	add_child(w)
+	check(not w.poster_layer.spots.is_empty(), "Montmartre's walls have bills")
+	var spot: Dictionary = w.poster_layer.spots[0]
+	var titles := []
+	for p in PL.for_era("1887"):
+		titles.append(p["text"])
+	check(titles.has(spot["poster"]["text"]), "and they're bills of 1887")
+	check(not w.poster_layer.near(spot["pos"] + Vector2(4, 14)).is_empty(), "stand by one to read it")
+	w.queue_free()
