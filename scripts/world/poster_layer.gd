@@ -1,7 +1,7 @@
 extends Node2D
 ## Day 211: bills pasted on the ground floor of the façades (data/posters.json): Chocolat Menier,
 ## Le Chat Noir, the Revue Nègre, Le Tabou. Which bill goes where is fixed by the scene and era.
-## Stand by one to read it. Drawn above the façades, like the season layer.
+## Stand by one to read it. Paris only; the blue enamel street plaques name real streets of the quarter. Drawn above the façades, like the season layer.
 
 const T := 16
 const PATH := "res://data/posters.json"
@@ -12,6 +12,7 @@ static var _cfg: Dictionary = {}
 
 var world: Node = null
 var spots: Array = []   # {pos: Vector2 (top-left), poster: Dictionary}
+var plaques: Array = []  # {pos: Vector2, name: String}
 var _key := ""
 var _label: Label = null
 var _check := 0.0
@@ -41,7 +42,19 @@ func _place() -> void:
 		return
 	_key = k
 	spots.clear()
+	plaques.clear()
 	var bills := for_era(Game.era_id)
+	if not cfg().get("paris_scenes", []).has(Game.scene_id):
+		bills = []
+	var names: Array = cfg().get("plaques", {}).get(Game.scene_id, [])
+	var pi := 0
+	for b in world.scene.buildings:
+		if names.is_empty() or int(b["w"]) < 3 or pi >= names.size():
+			continue
+		# a plaque at the corner of each wide building, at first-floor height
+		if int(b.get("h", 1)) >= 2:
+			plaques.append({"pos": Vector2(int(b["x"]) * T + 2, (int(b["y"]) + int(b.get("h", 1)) - 2) * T + 4), "name": names[pi]})
+			pi += 1
 	if bills.is_empty():
 		queue_redraw()
 		return
@@ -63,6 +76,9 @@ func near(p: Vector2) -> Dictionary:
 	for s in spots:
 		if (s["pos"] as Vector2 + Vector2(W / 2.0, H)).distance_to(p) < 18.0:
 			return s["poster"]
+	for s in plaques:
+		if (s["pos"] as Vector2 + Vector2(6, 20)).distance_to(p) < 20.0:
+			return {"text": s["name"], "sub": "the street plaque"}
 	return {}
 
 
@@ -92,6 +108,11 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
+	for s in plaques:
+		var q: Vector2 = s["pos"]
+		draw_rect(Rect2(q - Vector2(1, 1), Vector2(14, 7)), Color(0.15, 0.25, 0.2))   # green frame
+		draw_rect(Rect2(q, Vector2(12, 5)), Color(0.12, 0.22, 0.55))                  # blue enamel
+		draw_rect(Rect2(q + Vector2(2, 2), Vector2(8, 1)), Color(0.92, 0.92, 0.9))    # white letters
 	for s in spots:
 		var pos: Vector2 = s["pos"]
 		var p: Dictionary = s["poster"]
