@@ -1001,3 +1001,16 @@ Invention:
 - Zelda's claim to the eyes on the Gatsby jacket.
 - Morrison's notebook and his copy of Rimbaud.
 - Everything of Kerlan's (she is invented).
+
+## Bills on the walls (day 211)
+
+`data/posters.json`: these businesses, venues and papers existed in the era they are pasted in:
+- Menier chocolate, Bon Marché, Printemps and the Folies-Bergère.
+- Bal Bullier and Bal Mabille (closed 1875), and the Cirque d'Hiver (named so from 1873).
+- Le Chat Noir (from 1881), Le Mirliton (from 1885) and the Élysée-Montmartre.
+- The 1925 Exhibition of Decorative Arts and the Revue Nègre (Champs-Élysées, 1925).
+- The Citroën sign on the Eiffel Tower (from 1925) and Le Bœuf sur le Toit (from 1922).
+- La Coupole (1927), the Citroën C6 (1928), Le Tabou (1947) and the Renault 4CV (on sale 1947).
+- Le Monde (1944), the Nouvel Observateur (1964) and Rohmer's Le Genou de Claire (1970).
+
+The wording on every bill is ours, and where each one hangs is invented.
