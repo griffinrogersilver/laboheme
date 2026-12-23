@@ -1,0 +1,268 @@
+{
+ "note": "Day 212: snatches of talk between two people at the same haunt, heard as you pass. Every line is invented, though each rests on a real link (see FACT_AND_FICTION).",
+ "pairs": [
+  {
+   "a": "rimbaud",
+   "b": "verlaine",
+   "era": "1872",
+   "talk": [
+    [
+     "Verlaine: Another absinthe, and then I'll go home to Mathilde.",
+     "Rimbaud: You said that three absinthes ago."
+    ],
+    [
+     "Rimbaud: The Parnassians write like tailors.",
+     "Verlaine: Lower your voice. Some of the tailors are at the next table."
+    ]
+   ]
+  },
+  {
+   "a": "verlaine",
+   "b": "lemerre",
+   "era": "1872",
+   "talk": [
+    [
+     "Lemerre: When do I see the new poems?",
+     "Verlaine: When I've finished living them."
+    ]
+   ]
+  },
+  {
+   "a": "banville",
+   "b": "nina",
+   "era": "1872",
+   "talk": [
+    [
+     "Banville: That young man from Charleville has broken half my china.",
+     "Nina: Then bring him on Wednesday. My china is very dull."
+    ]
+   ]
+  },
+  {
+   "a": "leroy",
+   "b": "nouveau",
+   "era": "1874",
+   "talk": [
+    [
+     "Leroy: I called them Impressionists to mock them, and they've taken the name.",
+     "Nouveau: That's how names work in Paris."
+    ]
+   ]
+  },
+  {
+   "a": "salis",
+   "b": "cormon",
+   "era": "1887",
+   "talk": [
+    [
+     "Salis: Your students drink here every night, Cormon.",
+     "Cormon: Then at least they're learning something."
+    ]
+   ]
+  },
+  {
+   "a": "agostina",
+   "b": "durand_ruel",
+   "era": "1887",
+   "talk": [
+    [
+     "Agostina: Vincent pays for his dinners in paintings.",
+     "Durand-Ruel: Keep them. I've learned to keep them."
+    ]
+   ]
+  },
+  {
+   "a": "stein",
+   "b": "toklas",
+   "era": "1925",
+   "talk": [
+    [
+     "Stein: Who's coming on Saturday?",
+     "Toklas: Everyone. I'll put the wives in the other room."
+    ],
+    [
+     "Toklas: The young man from Chicago brought his manuscript again.",
+     "Stein: Tell him remarks are not literature."
+    ]
+   ]
+  },
+  {
+   "a": "stein",
+   "b": "toklas",
+   "era": "1929",
+   "talk": [
+    [
+     "Toklas: Basket needs a walk.",
+     "Stein: Basket needs a poem. Then a walk."
+    ],
+    [
+     "Stein: Hemingway hasn't been to see us.",
+     "Toklas: Good."
+    ]
+   ]
+  },
+  {
+   "a": "fitzgerald",
+   "b": "zelda",
+   "era": "1925",
+   "talk": [
+    [
+     "Zelda: Let's go to Montmartre, Scott.",
+     "Fitzgerald: It's four in the morning.",
+     "Zelda: Exactly."
+    ],
+    [
+     "Fitzgerald: The reviews of Gatsby are kind and nobody's buying it.",
+     "Zelda: Buy me a drink and we'll both feel rich."
+    ]
+   ]
+  },
+  {
+   "a": "fitzgerald",
+   "b": "zelda",
+   "era": "1929",
+   "talk": [
+    [
+     "Zelda: Madame Egorova says I can still dance.",
+     "Fitzgerald: You dance eight hours a day. When do you sleep?"
+    ]
+   ]
+  },
+  {
+   "a": "hemingway",
+   "b": "bird",
+   "era": "1925",
+   "talk": [
+    [
+     "Bird: The little book sold out, for a little book.",
+     "Hemingway: Next time I'll give you a big one."
+    ]
+   ]
+  },
+  {
+   "a": "de_mare",
+   "b": "colin",
+   "era": "1925",
+   "talk": [
+    [
+     "De Maré: The poster has to sell out the Champs-Élysées.",
+     "Colin: Then I'll draw her as if she's already famous."
+    ]
+   ]
+  },
+  {
+   "a": "utrillo",
+   "b": "utter",
+   "era": "1925",
+   "talk": [
+    [
+     "Utter: Your mother wants you home before dark.",
+     "Utrillo: My mother wants a great many things."
+    ]
+   ]
+  },
+  {
+   "a": "breton",
+   "b": "eluard",
+   "era": "1929",
+   "talk": [
+    [
+     "Breton: We'll need a vote on who stays in the group.",
+     "Éluard: We always need a vote."
+    ]
+   ]
+  },
+  {
+   "a": "gala",
+   "b": "eluard",
+   "era": "1929",
+   "talk": [
+    [
+     "Éluard: The Catalan painter has invited us to Cadaqués.",
+     "Gala: Then we'll go to Cadaqués."
+    ]
+   ]
+  },
+  {
+   "a": "dali",
+   "b": "miro",
+   "era": "1929",
+   "talk": [
+    [
+     "Miró: Paris is a good wall to throw yourself against.",
+     "Dalí: I prefer to make the wall throw itself at me."
+    ]
+   ]
+  },
+  {
+   "a": "hemingway",
+   "b": "callaghan",
+   "era": "1929",
+   "talk": [
+    [
+     "Callaghan: Same time Tuesday at the American Club?",
+     "Hemingway: Bring your gloves, and Scott can keep time."
+    ]
+   ]
+  },
+  {
+   "a": "sartre",
+   "b": "beauvoir",
+   "era": "1947",
+   "talk": [
+    [
+     "Beauvoir: You'll come to the Deux Magots after?",
+     "Sartre: After the Flore, and after the play, and after the article."
+    ],
+    [
+     "Sartre: The radio people want me again.",
+     "Beauvoir: The radio people are afraid of you."
+    ]
+   ]
+  },
+  {
+   "a": "gallimard",
+   "b": "queneau",
+   "era": "1947",
+   "talk": [
+    [
+     "Gallimard: The committee meets on Tuesday.",
+     "Queneau: The committee meets every Tuesday. It's the only fixed point in literature."
+    ]
+   ]
+  },
+  {
+   "a": "greco",
+   "b": "vian",
+   "era": "1947",
+   "talk": [
+    [
+     "Vian: The trumpet's too loud for the cellar.",
+     "Gréco: Then the cellar's too small for the trumpet."
+    ]
+   ]
+  },
+  {
+   "a": "sartre",
+   "b": "beauvoir",
+   "era": "1971",
+   "talk": [
+    [
+     "Beauvoir: Another paper they want you to sell in the street.",
+     "Sartre: Then I'll sell it in the street."
+    ]
+   ]
+  },
+  {
+   "a": "morrison",
+   "b": "pamela",
+   "era": "1971",
+   "talk": [
+    [
+     "Pamela: You've been writing since breakfast.",
+     "Morrison: Paris is good for that. Nobody knows who I am."
+    ]
+   ]
+  }
+ ]
+}

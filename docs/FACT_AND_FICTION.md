@@ -1027,3 +1027,20 @@ Bills are only pasted up in Paris. Paris street plaques have been blue enamel wi
   the same mapping.
 - The line on each card is invented, though it leans on real people (Sartre and Beauvoir did dine
   at La Coupole).
+
+## Overheard (day 212)
+
+`data/overheard.json`: short exchanges between two people at the same haunt.
+- Every line is invented, except Stein's "remarks are not literature", which she did say to
+  Hemingway.
+- Each line rests on a real link:
+  - Lemerre published Verlaine, and Rimbaud lodged with Banville in 1871.
+  - Leroy's review named the Impressionists in 1874.
+  - Toklas kept the wives company at the rue de Fleurus, and the poodle Basket came in 1929.
+  - Gatsby had good reviews and slow sales, and Zelda trained with Egorova.
+  - Bird printed Hemingway at Three Mountains Press, and de Maré and Colin made the Revue Nègre.
+  - Utter was Valadon's husband and Utrillo's friend.
+  - The surrealists voted members in and out, and Dalí invited the Éluards to Cadaqués in 1929.
+  - Callaghan boxed Hemingway in 1929, with Fitzgerald keeping time.
+  - Queneau sat on Gallimard's reading committee, and Vian played trumpet at Le Tabou.
+  - Sartre sold banned papers in the street in 1970–71.
