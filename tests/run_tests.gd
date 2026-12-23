@@ -4209,8 +4209,10 @@ func test_favours() -> void:
 	check(JN.letters_text().contains("(done)"), "the journal remembers")
 	Game.day = 9
 	check(not FV.morning(), "the next one waits a few days")
+	Game.era_id = "1929"
+	check(FV.mine().is_empty(), "none where Monet has no chapter")
 	Game.era_id = "1925"
-	check(FV.mine().is_empty(), "favours only in the life's own era")
+	check(FV.mine().size() == 1 and String(FV.mine()[0]["from"]) == "Blanche", "at Giverny Blanche asks one")
 	Game.day = 1
 
 

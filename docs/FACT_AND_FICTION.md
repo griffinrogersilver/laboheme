@@ -1079,6 +1079,17 @@ Each one rests on a real link:
 - George Whitman's shop took the name Shakespeare and Company in 1964.
 - Kerlan's friends are invented.
 
+Later chapters, one favour each:
+- Gachet etched with Cézanne and Pissarro at Auvers.
+- Blanche kept house for Monet at Giverny.
+- Colette was barely able to walk by 1947.
+- Picasso made owls at Madoura with Suzanne Ramié, and Renoir's son Pierre was born in 1885.
+- Sartre was finishing his Flaubert in 1971.
+- Satie looked after the children of Arcueil.
+- Rimbaud and Nouveau read at the British Museum in 1874.
+- Stein shopped at Belley market, and Baker married Jo Bouillon in 1947.
+- Dalí's museum at Figueres was being built in 1970–74, with its dome and eggs.
+
 ## Shops shut at night (day 212)
 
 Late at night the shops are shut: wooden panels over the windows before 1900, and rolled iron

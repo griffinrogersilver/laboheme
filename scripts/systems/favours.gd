@@ -2,7 +2,7 @@ extends RefCounted
 ## Day 212: favours (data/favours.json). Every few days a friend from your life asks something
 ## small: Verlaine wants a Baudelaire from the quays, Camille needs the grocer paid, Zelda wants
 ## you at the cabaret with money. Do it at that place for a little reward and a closer friend.
-## In the life's own era. Hooked into main.gd on day_started and as an action provider.
+## In the life's own era, and one in each later chapter. Hooked into main.gd on day_started and as an action provider.
 
 const PATH := "res://data/favours.json"
 const HANDLES := ["do_favour"]
@@ -23,7 +23,7 @@ static func cfg() -> Dictionary:
 static func mine() -> Array:
 	var native := String(Data.characters.get(Game.character_id, {}).get("era", ""))
 	if Game.era_id != native:
-		return []
+		return cfg().get("chapters", {}).get("%s_%s" % [Game.character_id, Game.era_id], [])   # later chapters
 	return cfg().get("lives", {}).get(Game.character_id, [])
 
 
