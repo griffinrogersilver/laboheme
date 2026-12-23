@@ -421,6 +421,35 @@ func _ready() -> void:
 	main.world._place_pet()
 	await _frames(30)
 	await _shot("36s_basket")
+	# Day 223: winter chimney smoke at breakfast, the bus in 1929, mercury lamps in 1971, anglers.
+	var per4 := int(Data.weather.get("days_per_season", 14))
+	var day_was4: int = Game.day
+	Game.day = 3 * per4 + 2
+	Game.minute = 7 * 60 + 30
+	Game.weather = "clear"
+	Events.time_changed.emit()
+	for i in 80:
+		main.world.chimney_smoke.step(0.1)
+	main.player.position = Vector2(main.player.position.x, 120)
+	main.player.camera.reset_smoothing()
+	await _frames(20)
+	await _shot("36t_chimney_smoke_1929")
+	Game.era_id = "1971"
+	Events.era_changed.emit("1971")
+	Game.day = per4 + 2
+	Game.minute = 22 * 60 + 30
+	Events.time_changed.emit()
+	await _frames(30)
+	await _shot("36u_mercury_lamps_1971")
+	Game.minute = 20 * 60
+	Events.time_changed.emit()
+	for i in 600:
+		main.world.street_life._step_couples(0.1)
+	await _frames(20)
+	await _shot("36v_couples_1971")
+	Game.day = day_was4
+	Game.minute = 12 * 60
+	Events.time_changed.emit()
 	Game.character_id = who_was3
 	Game.era_id = era_was3
 	Events.era_changed.emit(era_was3)
