@@ -1042,6 +1042,8 @@ Bills are only pasted up in Paris. Paris street plaques have been blue enamel wi
   the same mapping.
 - The line on each card is invented, though it leans on real people (Sartre and Beauvoir did dine
   at La Coupole).
+- Friends' birthdays (44 people) are their real dates of birth. Gala's is given in the new style
+  (7 September 1894). A friend's birthday only comes up in an era when they were alive and in Paris.
 
 ## Overheard (day 212)
 
@@ -1063,3 +1065,41 @@ Bills are only pasted up in Paris. Paris street plaques have been blue enamel wi
     Ulysses in 1922; Hadley's son was born in 1923; the biguine played at the Bal Nègre; the
     Malraux law of 1962 saved the Marais mansions; and Sartre moved upstairs at the Flore to
     escape visitors.
+
+## Favours (day 212)
+
+`data/favours.json`: two favours a friend asks in each life. The favours themselves are invented.
+Each one rests on a real link:
+- Verlaine loved Baudelaire, and Rimbaud lodged with Banville.
+- Monet borrowed from friends and Renoir lent, and Camille and Jean were short of food.
+- Pissarro taught Cézanne patience, and Zola gathered notes on the painters.
+- Tanguy was a Communard and let Vincent pay in pictures.
+- Lautrec painted for Bruant's Mirliton, and Satie set Contamine de Latour's poems.
+- Sylvia Beach lent Hemingway Turgenev, and Colette told Simenon to cut "the literature".
+- Colin painted the Revue Nègre poster, Man Ray photographed Kiki, and Broca showed her pictures.
+- Algren had not yet seen Paris in 1947.
+- George Whitman's shop took the name Shakespeare and Company in 1964.
+- Kerlan's friends are invented.
+
+Later chapters, one favour each:
+- Gachet etched with Cézanne and Pissarro at Auvers.
+- Blanche kept house for Monet at Giverny.
+- Colette was barely able to walk by 1947.
+- Picasso made owls at Madoura with Suzanne Ramié, and Renoir's son Pierre was born in 1885.
+- Sartre was finishing his Flaubert in 1971.
+- Satie looked after the children of Arcueil.
+- Rimbaud and Nouveau read at the British Museum in 1874.
+- Stein shopped at Belley market, and Baker married Jo Bouillon in 1947.
+- Dalí's museum at Figueres was being built in 1970–74, with its dome and eggs.
+
+A life of your own gets two favours in every era, from the quarter's regulars, who are invented. The details around them are real: the Eiffel Tower was begun in January 1887, and screen-printed posters were still pasted up in 1971.
+
+## Shops shut at night (day 212)
+
+Late at night the shops are shut: wooden panels over the windows before 1900, and rolled iron
+shutters after. Parisian shops did put up wooden shutters for the night in the 19th century, and
+rolling metal shutters spread in the early 20th. The exact cut-off year of 1900 is ours.
+
+Sundays: the law of 13 July 1906 gave workers a weekly day of rest, usually Sunday. From the 1925
+chapters on, bookshops, galleries and watchmakers are shut all Sunday. Bakers, florists, butchers
+and tabacs were allowed to open, and they stay open.

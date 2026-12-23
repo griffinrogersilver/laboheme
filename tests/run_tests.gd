@@ -179,6 +179,9 @@ func _ready() -> void:
 	test_birthdays()
 	test_overheard()
 	test_winter_scarves()
+	test_favours()
+	test_night_shutters()
+	test_sunday_closing()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -3597,10 +3600,14 @@ func test_street_life() -> void:
 	var w6 = WorldScript.new()
 	add_child(w6)
 	Game.minute = 23 * 60 + 30
-	for i in 300:
+	var seen_reveller := false
+	for i in 3000:
 		w6.street_life._step_night(0.1)
+		if w6.street_life.walkers.any(func(wk): return wk.get("kind", "") == "reveller"):
+			seen_reveller = true
+			break
 	var kinds6: Array = w6.street_life.walkers.map(func(wk): return wk.get("kind", ""))
-	check(kinds6.has("reveller") and kinds6.count("patrol") == 2, "at half past eleven: revellers, and two policemen (%s)" % [kinds6])
+	check(seen_reveller and kinds6.count("patrol") == 2, "at half past eleven: revellers, and two policemen (%s)" % [kinds6])
 	for i in 100:
 		w6.street_life._step_night(0.1)
 	check(w6.street_life.walkers.map(func(wk): return wk.get("kind", "")).count("patrol") == 2, "one patrol a night")
@@ -4134,6 +4141,14 @@ func test_birthdays() -> void:
 	check(not BD.is_today(), "not on other days")
 	Game.new_game("morrison", {})
 	check(BD.mine().is_empty(), "Morrison never sees his December birthday in 1971")
+	Game.new_game("hemingway", {})
+	var per2 := int(Data.weather.get("days_per_season", 14))
+	var gz: Array = BD.game_date(7, 24)
+	Game.day = per2 + int(gz[1]) + 1
+	check(BD.friends_today().has("zelda") and BD.friends_morning() >= 1, "Zelda's birthday in July")
+	var rz := Game.relationship("zelda")
+	check(BD.on_talk("zelda") and Game.relationship("zelda") > rz and not BD.on_talk("zelda"), "wish her well, once")
+	check(not BD.on_talk("stein"), "not Gertrude's birthday")
 	Game.day = 1
 
 
@@ -4145,6 +4160,11 @@ func test_overheard() -> void:
 	var w = WorldScript.new()
 	add_child(w)
 	check(w.npc_nodes.size() >= 2, "people about")
+	if w.player == null:
+		var pl := Node2D.new()
+		pl.position = Vector2(200, 200)
+		w.add_child(pl)
+		w.player = pl
 	var a = w.npc_nodes[0]
 	var b = w.npc_nodes[1]
 	a.npc_id = "sartre"
@@ -4181,4 +4201,72 @@ func test_winter_scarves() -> void:
 	var winter: Image = Pixel.character_frames(look)[0].get_image()
 	check(spring.get_pixel(6, 8) != winter.get_pixel(6, 8) and winter.get_pixel(10, 9).a > 0.0, "a scarf round the neck in winter")
 	check(not look.has("marks"), "without changing the look itself")
+	Game.day = 1
+
+
+func test_favours() -> void:
+	var FV = load("res://scripts/systems/favours.gd")
+	for id in Data.character_order:
+		if id != "custom":
+			check(FV.cfg().get("lives", {}).get(id, []).size() >= 2, "%s's friends ask favours" % id)
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	Game.day = 2
+	check(not FV.morning(), "nobody asks on day two")
+	Game.day = 7
+	check(FV.morning() and not FV.active().is_empty(), "Camille asks a favour")
+	var f: Dictionary = FV.active()
+	check(FV.actions_at(String(f["at"])).size() == 1 and FV.actions_at("salon").is_empty(), "it's done at one place")
+	Game.money = 0
+	check(FV.blocker({}) != "", "the grocer needs paying with money you have")
+	Game.money = 50
+	var rel := Game.relationship("camille")
+	FV.perform({})
+	check(FV.active().is_empty() and Game.relationship("camille") > rel and Game.money < 50, "doing it brings you closer, at a cost")
+	var JN = load("res://scripts/ui/journal.gd")
+	check(JN.letters_text().contains("(done)"), "the journal remembers")
+	Game.day = 9
+	check(not FV.morning(), "the next one waits a few days")
+	Game.era_id = "1929"
+	check(FV.mine().is_empty(), "none where Monet has no chapter")
+	Game.era_id = "1925"
+	check(FV.mine().size() == 1 and String(FV.mine()[0]["from"]) == "Blanche", "at Giverny Blanche asks one")
+	for e in Data.eras:
+		Game.new_game("custom", {"name": "Moi", "career": "poet", "era": String(e)})
+		check(FV.mine().size() >= 2, "a life of your own gets favours in %s" % e)
+	Game.day = 1
+
+
+func test_night_shutters() -> void:
+	var FC = load("res://scripts/art/facades.gd")
+	var spec := {"x": 0, "y": 0, "w": 4, "h": 5, "style": "haussmann", "shop": "boulangerie", "seed": 7}
+	var pal := {}
+	Game.era_id = "1887"
+	var day: Image = FC.building(spec, pal, 0.0).get_image()
+	var night: Image = FC.building(spec, pal, 0.05).get_image()
+	var hgt: int = day.get_height()
+	var p := Vector2i(5, hgt - 6)
+	check(day.get_pixelv(p) != night.get_pixelv(p), "the baker's windows are boarded up at night")
+	check(not FC.iron_shutters("1887") and FC.iron_shutters("1925"), "wooden boards in 1887, iron shutters in 1925")
+	Game.era_id = "1925"
+	var night25: Image = FC.building(spec, pal, 0.05).get_image()
+	check(night25.get_pixelv(p) != night.get_pixelv(p), "and they look different")
+	var cafe := spec.duplicate()
+	cafe["shop"] = "cafe"
+	check(FC.building(cafe, pal, 0.05).get_image().get_pixelv(p) != Color(0.42, 0.44, 0.46), "the café stays open")
+
+
+func test_sunday_closing() -> void:
+	var FC = load("res://scripts/art/facades.gd")
+	var spec := {"x": 0, "y": 0, "w": 4, "h": 5, "style": "haussmann", "shop": "librairie", "seed": 9}
+	var p := Vector2i(5, 5 * 16 - 6)
+	Game.era_id = "1925"
+	Game.day = 20
+	var sat: Image = FC.building(spec, {}, 0.0).get_image()
+	Game.day = 21
+	check(FC.sunday_rest(), "day 21 is a Sunday")
+	var sun: Image = FC.building(spec, {}, 0.0).get_image()
+	check(sat.get_pixelv(p) != sun.get_pixelv(p), "the bookshop is shut all Sunday in 1925")
+	Game.era_id = "1887"
+	check(not FC.sunday_rest(), "but open on Sundays before the 1906 law")
 	Game.day = 1

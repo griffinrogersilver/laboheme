@@ -1030,6 +1030,12 @@ for _cid, _b in (load("birthdays.json") or {}).get("lives", {}).items():
         errors.append(f"birthday {_cid}: bad date"); continue
     if _cid not in characters or _d.year >= int(characters[_cid].get("era", "0")) or not _b.get("line"):
         errors.append(f"birthday {_cid}: unknown life, born after its era, or no line")
+for _nid, _bd in (load("birthdays.json") or {}).get("friends", {}).items():
+    try:
+        _dt.date.fromisoformat(_bd)
+    except ValueError:
+        errors.append(f"friend's birthday {_nid}: bad date")
+
 
 # Day 212: overheard talk is between two real people of that era, and each line names its speaker.
 _npc_by = {n["id"]: n for n in (load("npcs.json") or [])} if isinstance(load("npcs.json"), list) else {n["id"]: n for n in (load("npcs.json") or {}).get("npcs", [])}
@@ -1041,6 +1047,25 @@ for _p in (load("overheard.json") or {}).get("pairs", []):
         for _l in _t:
             if ":" not in _l:
                 errors.append(f"overheard {_p.get('a')}/{_p.get('b')}: a line without a speaker")
+
+# Day 212: favours are done at a place in the quarter, with known kinds of reward.
+_seine_slots = set((load("scenes/seine.json") or {}).get("slots", {}).values())
+import glob as _glob, os as _os
+_all_places = set(_seine_slots) | {l.get("id") for l in (load("locations.json") or [])}
+for _sf in _glob.glob(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "data", "scenes", "*.json")):
+    _all_places |= set((json.load(open(_sf, encoding="utf-8")).get("slots", {}) or {}).values())
+for _cid, _fs in list((load("favours.json") or {}).get("lives", {}).items()) + list((load("favours.json") or {}).get("chapters", {}).items()):
+    if _cid not in characters and _cid not in plots:
+        errors.append(f"favours: unknown life {_cid}")
+    for _f in _fs:
+        if _f.get("at") not in _all_places:
+            errors.append(f"favour {_f.get('id')}: no place {_f.get('at')}")
+        for _ek in _f.get("effects", {}):
+            if _ek not in ("money", "rep", "needs", "xp"):
+                errors.append(f"favour {_f.get('id')}: unknown effect {_ek}")
+        for _sk in _f.get("effects", {}).get("xp", {}):
+            if _sk not in ("painting", "poetry", "music", "prose", "commerce", "charm"):
+                errors.append(f"favour {_f.get('id')}: unknown skill {_sk}")
 
 # Day 211: keepsakes come after a real step of that life's story.
 _ks_ids = set()
