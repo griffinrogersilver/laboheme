@@ -13,6 +13,7 @@ static var _cfg: Dictionary = {}
 var world: Node = null
 var spots: Array = []   # {pos: Vector2 (top-left), poster: Dictionary}
 var plaques: Array = []  # {pos: Vector2, name: String}
+var columns: Array = []  # day 225: Morris columns and poster walls, with what's playing {pos, text}
 var slates: Array = []   # day 224: the plat du jour chalked outside the cafés {pos, text}
 var washing: Array = []  # day 219: {pos, w, colours} lines of washing from the windows
 var _key := ""
@@ -47,6 +48,12 @@ func _place() -> void:
 	spots.clear()
 	plaques.clear()
 	slates.clear()
+	columns.clear()
+	var plays: Array = cfg().get("theatre", {}).get(Game.era_id, [])
+	if not plays.is_empty():
+		for p in world.scene.props:
+			if ["morris_column", "poster_wall"].has(String(p.get("kind", ""))) and world.scene.prop_in_era(p, Game.era_id):
+				columns.append({"pos": Vector2(int(p["x"]) * T + 8, (int(p["y"]) + 2) * T), "text": String(plays[0])})
 	var plats: Array = cfg().get("plats", {}).get(Game.era_id, [])
 	if not plats.is_empty():
 		for b in world.scene.buildings:
@@ -98,6 +105,9 @@ func near(p: Vector2) -> Dictionary:
 	for s in spots:
 		if (s["pos"] as Vector2 + Vector2(W / 2.0, H)).distance_to(p) < 18.0:
 			return s["poster"]
+	for s in columns:
+		if (s["pos"] as Vector2).distance_to(p) < 18.0:
+			return {"text": "Now playing", "sub": s["text"]}
 	for s in slates:
 		if (s["pos"] as Vector2 + Vector2(4, 8)).distance_to(p) < 16.0:
 			return {"text": "Plat du jour", "sub": s["text"]}
