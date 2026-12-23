@@ -36,7 +36,16 @@ const LEGS_STEP := [
 var _cache := {}
 
 
-func character_frames(look: Dictionary) -> Array:
+func character_frames(look_in: Dictionary) -> Array:
+	# Day 211: a look can change with the era ("by_era": {"1947": {...}}): Picasso bald and in a
+	# Breton shirt at Vallauris, Monet's beard gone white at Giverny.
+	var look := look_in
+	if look_in.has("by_era"):
+		look = look_in.duplicate()
+		look.erase("by_era")
+		var over: Dictionary = look_in["by_era"].get(Game.era_id, {})
+		for k in over:
+			look[k] = over[k]
 	var key := "char:" + JSON.stringify(look)
 	if _cache.has(key):
 		return _cache[key]
@@ -132,6 +141,18 @@ func _marks(img: Image, look: Dictionary, skin: Color, hair: Color, coat: Color)
 					for x in range(3, 13):
 						if img.get_pixel(x, y).a > 0.0 or (y >= 1 and x >= 4 and x <= 11):
 							img.set_pixel(x, y, t if (x + y) % 3 != 0 else t.lightened(0.2))
+			"stripes":
+				for y in [10, 12]:   # the marinière: white bands across the shirt and coat
+					for x in range(3, 13):
+						if img.get_pixel(x, y).a > 0.0 and img.get_pixel(x, y) != skin:
+							img.set_pixel(x, y, Color(0.95, 0.95, 0.95))
+			"bald":
+				for y in range(0, 2):   # hair only at the sides now
+					for x in range(4, 12):
+						if img.get_pixel(x, y).a > 0.0:
+							img.set_pixel(x, y, skin)
+				for x in range(5, 11):
+					img.set_pixel(x, 2, skin)
 			"cane":
 				for y in range(9, 16):
 					img.set_pixel(13, y, Color(0.35, 0.22, 0.12))
