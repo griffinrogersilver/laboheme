@@ -83,7 +83,7 @@ func _draw() -> void:
 			for n in 260:
 				var p := Vector2(r2.randf() * world.scene.width() * T, r2.randf() * world.scene.height() * T)
 				var t := Vector2i(int(p.x / T), int(p.y / T))
-				if not world.scene.is_solid(t.x, t.y):
+				if not world.scene.is_solid(t):
 					draw_rect(Rect2(p.floor(), Vector2(1, 1)), Color.from_hsv(r2.randf(), 0.7, 1.0))
 		"muguet":
 			for b in world.scene.buildings:
