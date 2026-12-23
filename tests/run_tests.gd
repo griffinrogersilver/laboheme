@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_evening_couples()
 	test_autobus()
 	test_weather_talk()
 	test_morning_sweepers()
@@ -4687,3 +4688,28 @@ func test_autobus() -> void:
 	for v in SLd["eras"]["1887"]["vehicles"]:
 		kinds.append(v[0])
 	check(not kinds.has("autobus"), "no motor buses in 1887")
+
+
+func test_evening_couples() -> void:
+	Game.new_game("custom", {"name": "Amoureux", "career": "poet", "era": "1925"})
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.day = per + 2
+	Game.weather = "clear"
+	Game.minute = 20 * 60
+	check(sl.strolling_hour(), "a fine summer evening")
+	var pair := false
+	for i in 2000:
+		sl._step_couples(0.1)
+		if sl.walkers.filter(func(wk): return wk.get("kind", "") == "couple").size() >= 2:
+			pair = true
+			break
+	check(pair, "a couple strolls by")
+	Game.weather = "rain"
+	check(not sl.strolling_hour(), "not in the rain")
+	Game.weather = "clear"
+	Game.day = 1
+	Game.minute = 12 * 60
+	w.queue_free()
