@@ -803,6 +803,8 @@ func _step_trades(delta: float) -> void:
 			var line := note_for(kind)
 			if line != "":
 				Events.toast.emit(line)
+			if kind == "organ_grinder" and get_node_or_null("/root/Audio") != null:
+				get_node("/root/Audio").play_sfx("barrel_organ")   # day 228: he turns the handle as you pass
 
 
 func raining() -> bool:
