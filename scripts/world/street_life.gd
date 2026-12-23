@@ -126,8 +126,8 @@ func _center(t: Vector2i) -> Vector2:
 	return Vector2(t.x * T + T * 0.5, t.y * T + T * 0.5)
 
 
-func _add_walker(anywhere: bool) -> void:
-	var frames := Pixel.character_frames(random_look())
+func _add_walker(anywhere: bool, look: Dictionary = {}, kind: String = "") -> Dictionary:
+	var frames := Pixel.character_frames(look if not look.is_empty() else random_look())
 	var s := Sprite2D.new()
 	s.texture = frames[0]
 	s.offset = Vector2(0, -6)
@@ -148,9 +148,14 @@ func _add_walker(anywhere: bool) -> void:
 		u.name = "umbrella"
 		u.visible = raining()
 		s.add_child(u)
-	var w := {"node": s, "frames": frames, "path": [], "speed": rng.randf_range(26.0, 40.0), "anim": 0.0}
+	var w := {"node": s, "frames": frames, "path": [], "speed": rng.randf_range(26.0, 40.0), "anim": 0.0, "kind": kind}
+	if kind == "reveller":
+		w["speed"] = rng.randf_range(16.0, 24.0)
+	elif kind == "patrol":
+		w["speed"] = 22.0
 	_new_errand(w, from)
 	walkers.append(w)
+	return w
 
 
 func _new_errand(w: Dictionary, from: Vector2i) -> void:
@@ -371,10 +376,53 @@ func _process(delta: float) -> void:
 	_check_umbrellas()
 	_step_trades(delta)
 	_step_lamplighter(delta)
+	_step_night(delta)
 	_step_walkers(delta)
 	_step_birds(delta)
 	_step_animals(delta)
 	_step_cars(delta)
+
+
+## Day 211: the night streets. After eleven, revellers weave home from the cabarets; from nine,
+## once a night in each scene, two policemen walk their round (gardiens de la paix,
+## the name since 1870, in the early eras; agents later).
+const POLICE := {"1872": "#1e2438", "1874": "#1e2438", "1887": "#1e2438", "1925": "#232b40", "1929": "#232b40", "1947": "#232b40", "1971": "#2a3550"}
+var _patrol_night := -1
+
+
+func night_hour() -> bool:
+	var h := Game.minute / 60
+	return h >= 23 or h < 4
+
+
+func police_word() -> String:
+	return "gardiens de la paix" if int(Game.era_id) < 1900 else "agents"
+
+
+func _step_night(delta: float) -> void:
+	if open_tiles.is_empty():
+		return
+	var h := Game.minute / 60
+	if night_hour():
+		var n := walkers.filter(func(w): return w.get("kind", "") == "reveller").size()
+		if n < 2 and rng.randf() < delta * 0.2:
+			_add_walker(false, {}, "reveller")
+			_note_once("revellers", "Revellers weave home from the cabarets, singing something nobody can follow.")
+	if (h >= 21 or h < 3) and _patrol_night != Game.day:
+		_patrol_night = Game.day
+		var look := {"coat": String(POLICE.get(Game.era_id, "#232b40")), "hat": "#15151e", "skin": "#e0bc9c", "hair": "#3a2a1a", "beard": int(Game.era_id) < 1900}
+		var a := _add_walker(false, look, "patrol")
+		var b := _add_walker(false, look, "patrol")
+		(b["node"] as Sprite2D).position = (a["node"] as Sprite2D).position + Vector2(10, 2)
+		b["path"] = (a["path"] as Array).duplicate()
+		_note_once("patrol", ("Two %s walk their round in step, swords at their sides." if int(Game.era_id) < 1900 else "Two %s walk their round in step, capes buttoned.") % police_word())
+
+
+func _note_once(key: String, line: String) -> void:
+	if _noted.has("night:" + key):
+		return
+	_noted["night:" + key] = true
+	Events.toast.emit(line)
 
 
 func _step_walkers(delta: float) -> void:
@@ -395,6 +443,9 @@ func _step_walkers(delta: float) -> void:
 			s.flip_h = to.x < 0.0
 		w["anim"] = float(w["anim"]) + delta
 		s.texture = w["frames"][int(float(w["anim"]) * 5.0) % 2]
+		if w.get("kind", "") == "reveller":
+			s.offset.x = sin(float(w["anim"]) * 3.0) * 2.5   # day 211: weaving home
+			s.rotation = sin(float(w["anim"]) * 1.7) * 0.12
 	# Finished errands leave the street; new people arrive, as many as the hour allows.
 	var keep: Array = []
 	for w in walkers:
