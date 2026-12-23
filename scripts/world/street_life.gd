@@ -253,12 +253,32 @@ func boater_summer() -> bool:
 	return summer and int(Game.era_id) >= 1880 and int(Game.era_id) <= 1935
 
 
+## Day 219: the shape of a dress by era: bustles to the 1880s, cloche hats in the 1920s, Dior's
+## New Look in 1947, the mini in 1971.
+func era_fashion() -> String:
+	var y := int(Game.era_id)
+	if y <= 1889:
+		return "bustle"
+	if y >= 1922 and y <= 1932:
+		return "cloche"
+	if y >= 1947 and y <= 1955:
+		return "newlook"
+	if y >= 1966:
+		return "mini"
+	return ""
+
+
 func random_look() -> Dictionary:
 	var look := {"skin": _pick("skins", "#e8c4a4"), "hair": ["#2a1a10", "#5a3a1a", "#8a6a3a", "#1a1010", "#b0a090"][rng.randi() % 5],
 		"coat": _pick("coats", "#3a3a4a")}
 	if rng.randf() < 0.45:
 		look["dress"] = true
 		look["coat"] = _pick("dresses", "#5a3a3a")
+		var f := era_fashion()   # day 219
+		if f != "":
+			look["marks"] = [f]
+			if f == "cloche":
+				look["hat"] = ["#5a3a4a", "#2a2a3a", "#7a5a3a", "#3a4a5a"][rng.randi() % 4]
 	elif rng.randf() < 0.6 and not (cfg.get("hats", []) as Array).is_empty():
 		look["hat"] = _pick("hats", "#2a2a2a")
 		# Day 218: in summer, from the 1880s to the 1930s, half the men wear a straw boater.
