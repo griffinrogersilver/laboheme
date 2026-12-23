@@ -162,7 +162,24 @@ func _stories() -> String:
 		elif st.get("done", false):
 			s += "  [color=#9c9]Story complete.[/color]\n"
 		s += "\n"
-	return s + Timelines.text()   # day 213: the real life, year by year
+	return s + Timelines.text() + "\n" + places_text()   # day 213: the real life; day 225: your places
+
+
+## Day 225: the places you know best, by how often you've been.
+static func places_text() -> String:
+	var counts := []
+	for k in Game.counters:
+		var key := String(k)
+		if key.begins_with("visit:") and Data.locations.has(key.substr(6)):
+			counts.append([key.substr(6), Game.count(key)])
+	if counts.is_empty():
+		return ""
+	counts.sort_custom(func(a, b): return int(a[1]) > int(b[1]))
+	var s := "[b][color=#dcae5c]Your places[/color][/b]\n"
+	for c in counts.slice(0, 8):
+		var reg := " · a regular" if Game.has_flag("regular:%s:%s" % [Game.era_id, c[0]]) else ""
+		s += "  %s — %d visit%s%s\n" % [Data.location_name(String(c[0]), Game.era_id), int(c[1]), "" if int(c[1]) == 1 else "s", reg]
+	return s
 
 
 func _works() -> String:

@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_places_known()
 	test_postman()
 	test_diary_by_day()
 	test_lamp_moths()
@@ -4876,3 +4877,13 @@ func test_diary_by_day() -> void:
 	var t: String = JN.diary_text()
 	check(t.find("Day 3 · Wednesday") < t.find("Day 2 · Tuesday") and t.find("Wrote a poem") < t.find("Bought bread"), "the diary shows the newest day first, under its heading")
 	Game.day = 1
+
+
+func test_places_known() -> void:
+	Game.new_game("custom", {"name": "Habitant", "career": "poet", "era": "1887"})
+	var JN = load("res://scripts/ui/journal.gd")
+	check(JN.places_text() == "", "nowhere yet")
+	Game.bump("visit:cafe", 5)
+	Game.bump("visit:market", 2)
+	var t: String = JN.places_text()
+	check(t.contains("5 visits") and t.find("5 visits") < t.find("2 visits"), "your places, most visited first")
