@@ -4214,6 +4214,7 @@ func test_overheard() -> void:
 		w.overheard_layer.listen()
 	w.overheard_layer._lines = []
 	check(not w.overheard_layer.listen(), "each exchange is heard once a day")
+	check(load("res://scripts/ui/journal.gd").letters_text().contains("Overheard"), "the journal notes who you overheard")
 	b.position = w.player.position + Vector2(-200, 0)
 	Game.day += 1
 	check(not w.overheard_layer.listen(), "not when they're apart")

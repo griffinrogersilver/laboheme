@@ -15,6 +15,7 @@ const Letters = preload("res://scripts/systems/letters.gd")
 const Keepsakes = preload("res://scripts/systems/keepsakes.gd")
 const Favours = preload("res://scripts/systems/favours.gd")
 const Timelines = preload("res://scripts/systems/timelines.gd")
+const Overheard = preload("res://scripts/systems/overheard.gd")
 const Routines = preload("res://scripts/systems/routines.gd")
 const Demons = preload("res://scripts/systems/demons.gd")
 
@@ -252,6 +253,9 @@ static func letters_text() -> String:
 	var fav: Array = Favours.journal_lines()
 	if not fav.is_empty():
 		s += "[b]Favours[/b]\n" + "\n".join(fav) + "\n\n"
+	var heard: Array = Overheard.heard()
+	if not heard.is_empty():
+		s += "[b]Overheard[/b]\n" + ", ".join(heard) + ".\n\n"
 	var keeps := Keepsakes.kept()
 	if not Keepsakes.mine().is_empty():
 		s += "[b]Keepsakes[/b]\n"
