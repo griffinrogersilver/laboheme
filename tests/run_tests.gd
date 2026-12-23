@@ -3768,6 +3768,8 @@ func test_letters() -> void:
 	var first: String = LE.waiting()["id"]
 	LE.perform({})
 	check(LE.waiting().is_empty() and Game.has_flag("letter_read:" + first), "reading it clears it")
+	var JN = load("res://scripts/ui/journal.gd")
+	check(JN.letters_text().contains(String(LE.cfg()["lives"]["cezanne"][0]["text"]).substr(0, 20)), "and it's kept in the journal's Letters page")
 	Game.day = 6
 	check(not LE.morning(), "the next one waits a few days")
 	Game.day = 9
