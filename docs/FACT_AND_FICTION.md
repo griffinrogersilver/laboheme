@@ -914,7 +914,9 @@ used as duckboards, Tanguy on the Commune, Dalí on the brother he was named aft
 his real name, Kiki on her childhood in Burgundy, Hadley on the lost suitcase, Goudeket on his
 arrest in 1941, and more; fourteen more in the later eras (Nadar's balloon crash of 1863, Dr Gachet's thesis
 on melancholy, Durand-Ruel's London exile of 1870, Juliette Gréco's arrest in 1943, Vian's heart, Queneau at
-Gallimard). The facts behind them are documented; the words are the game's.
+Gallimard). Twenty-eight more on day 211 (Banville's lodger, Carjat and the sword-stick, Theo's
+health, Lautrec's legs, Picasso's vow at thirteen, Éluard and Gala at the sanatorium, Monet at
+Camille's deathbed, Daubigny resigning from the Salon jury over Monet, Gallimard turning down Proust). The facts behind them are documented; the words are the game's.
 
 ## The morning papers (day 211)
 
