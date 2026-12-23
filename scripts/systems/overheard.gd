@@ -35,3 +35,33 @@ static func next_talk(a: String, b: String) -> Array:
 	var t: Array = talks[Game.count(key)]
 	Game.bump(key)
 	return t
+
+
+
+## Day 213: once you have a name (reputation 20+) and a good work in this era (quality 50+), two
+## strangers standing together talk about it, once a day.
+const NAME_AT := 20.0
+const GOOD := 50
+
+
+static func best_work() -> Dictionary:
+	var best := {}
+	for w in Game.works:
+		if String(w.get("era", "")) == Game.era_id and int(w.get("quality", 0)) >= GOOD and int(w.get("quality", 0)) > int(best.get("quality", 0)):
+			best = w
+	return best
+
+
+static func gossip() -> Array:
+	if Game.reputation < NAME_AT or Game.has_flag("gossip_day:%d" % Game.day):
+		return []
+	var w := best_work()
+	var lines: Array = cfg().get("about_you", [])
+	if w.is_empty() or lines.is_empty():
+		return []
+	Game.set_flag("gossip_day:%d" % Game.day)
+	Game.bump("gossip_heard")
+	var out := []
+	for l in lines[Game.day % lines.size()]:
+		out.append(String(l).replace("{title}", String(w.get("title", ""))).replace("{name}", Game.display_name))
+	return out
