@@ -18,6 +18,9 @@ var walkers: Array = []     # {node: Sprite2D, frames: Array, path: Array, speed
 var birds: Array = []       # {node, home: Vector2, fly: float}
 var animals: Array = []     # {node, frames, target: Vector2, wait: float, kind}
 var water_tiles: Array = []   # day 211: ducks on the river and the ponds
+var river_lanes: Array = []   # day 211: y of rows that are mostly river, for passing boats
+var boats: Array = []         # {node, vel}
+var _boat_clock := 6.0
 var cars: Array = []        # {node, speed: float, lane_y: float}
 var lanes: Array = []       # y of rows wide open enough for traffic
 var open_tiles: Array = []  # walkable street tiles
@@ -45,7 +48,7 @@ func setup(w) -> void:
 	if not lamplighter.is_empty():
 		lamplighter["node"].queue_free()
 		lamplighter = {}
-	for list in [walkers, birds, animals, cars, trades, sitters]:
+	for list in [walkers, birds, animals, cars, trades, sitters, boats]:
 		for x in list:
 			x["node"].queue_free()
 		list.clear()
@@ -56,7 +59,14 @@ func setup(w) -> void:
 		return
 	var sc = world.scene
 	water_tiles.clear()
+	river_lanes.clear()
 	for y in sc.height():
+		var wet := 0
+		for x in sc.width():
+			if sc.tile_at(x, y)[0] == "water":
+				wet += 1
+		if wet >= int(sc.width() * 0.6):
+			river_lanes.append(y * T + T * 0.5)
 		var open := 0
 		for x in sc.width():
 			var t := Vector2i(x, y)
@@ -398,6 +408,7 @@ func _process(delta: float) -> void:
 	_step_trades(delta)
 	_step_lamplighter(delta)
 	_step_night(delta)
+	_step_boats(delta)
 	_clear_rats()
 	_step_walkers(delta)
 	_step_birds(delta)
@@ -440,6 +451,85 @@ func _step_night(delta: float) -> void:
 		(b["node"] as Sprite2D).position = (a["node"] as Sprite2D).position + Vector2(10, 2)
 		b["path"] = (a["path"] as Array).duplicate()
 		_note_once("patrol", ("Two %s walk their round in step, kepis straight." if int(Game.era_id) < 1900 else "Two %s walk their round in step, capes buttoned.") % police_word())
+
+
+## Day 211: boats on the river: the steam bateaux-omnibus until the 1920s, working barges
+## from the 1920s, the glass-roofed bateaux-mouches for the tourists in 1971.
+func boat_kind() -> String:
+	var y := int(Game.era_id)
+	if y >= 1971:
+		return ["bateau_mouche", "peniche"][rng.randi() % 2]
+	if y >= 1925:
+		return ["omnibus", "peniche", "peniche"][rng.randi() % 3] if y < 1930 else "peniche"
+	return "omnibus"
+
+
+func _step_boats(delta: float) -> void:
+	if river_lanes.is_empty():
+		return
+	_boat_clock -= delta
+	if _boat_clock <= 0.0 and boats.size() < 2:
+		_boat_clock = rng.randf_range(18.0, 40.0)
+		var kind := boat_kind()
+		var s := Sprite2D.new()
+		s.texture = _boat_texture(kind)
+		var left := rng.randf() < 0.5
+		var w_px: float = world.scene.width() * T
+		s.position = Vector2(-50.0 if left else w_px + 50.0, float(river_lanes[rng.randi() % river_lanes.size()]))
+		s.flip_h = left
+		add_child(s)
+		var speed := 22.0 if kind == "peniche" else 34.0
+		boats.append({"node": s, "vel": Vector2(speed if left else -speed, 0), "kind": kind, "puff": 0.0})
+		if kind == "omnibus":
+			_note_once("omnibus", "A steam bateau-omnibus chugs past, crowded to the rails, for a few sous a stop.")
+		elif kind == "bateau_mouche":
+			_note_once("mouche", "A bateau-mouche slides by, its glass roof full of tourists and cameras.")
+	var keep: Array = []
+	for b in boats:
+		var s: Sprite2D = b["node"]
+		s.position += (b["vel"] as Vector2) * delta
+		s.position.y += sin(float(b["puff"]) * 2.0) * 0.05
+		b["puff"] = float(b["puff"]) + delta
+		if s.position.x < -80.0 or s.position.x > world.scene.width() * T + 80.0:
+			s.queue_free()
+		else:
+			keep.append(b)
+	boats = keep
+
+
+func _boat_texture(kind: String) -> ImageTexture:
+	var img := Image.create(64, 20, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var put := func(x: int, y: int, w: int, h: int, c: Color) -> void:
+		img.fill_rect(Rect2i(x, y, w, h), c)
+	match kind:
+		"omnibus":
+			put.call(2, 12, 60, 5, Color(0.95, 0.95, 0.92))   # white hull
+			put.call(4, 17, 56, 1, Color(0.2, 0.2, 0.22))
+			put.call(10, 7, 40, 5, Color(0.55, 0.4, 0.25))   # the deck awning
+			put.call(10, 6, 40, 1, Color(0.8, 0.2, 0.2))
+			for x in range(12, 48, 4):
+				put.call(x, 9, 2, 3, Color.from_hsv(float(x % 7) / 7.0, 0.4, 0.5))   # passengers
+			put.call(30, 0, 4, 7, Color(0.12, 0.12, 0.12))   # the funnel
+			put.call(29, 0, 6, 1, Color(0.8, 0.6, 0.2))
+		"peniche":
+			put.call(2, 10, 60, 7, Color(0.2, 0.2, 0.24))   # long black hull
+			put.call(2, 10, 60, 1, Color(0.75, 0.62, 0.3))
+			put.call(6, 11, 36, 4, Color(0.45, 0.35, 0.25))   # cargo under tarpaulin
+			put.call(46, 4, 12, 6, Color(0.85, 0.82, 0.74))   # the wheelhouse
+			put.call(48, 6, 3, 2, Color(0.25, 0.32, 0.45))
+			put.call(53, 6, 3, 2, Color(0.25, 0.32, 0.45))
+			put.call(8, 5, 1, 5, Color(0.3, 0.3, 0.3))   # washing line
+			put.call(10, 6, 3, 3, Color(0.9, 0.85, 0.6))
+			put.call(15, 6, 3, 3, Color(0.6, 0.75, 0.9))
+		"bateau_mouche":
+			put.call(1, 12, 62, 5, Color(0.9, 0.9, 0.95))
+			put.call(3, 17, 58, 1, Color(0.3, 0.3, 0.35))
+			put.call(6, 6, 52, 6, Color(0.55, 0.7, 0.8, 0.85))   # the glass roof
+			for x in range(8, 56, 5):
+				put.call(x, 8, 2, 3, Color.from_hsv(float(x % 9) / 9.0, 0.5, 0.7))   # tourists
+			put.call(56, 9, 6, 3, Color(0.85, 0.2, 0.2))
+	return ImageTexture.create_from_image(img)
 
 
 func _clear_rats() -> void:
