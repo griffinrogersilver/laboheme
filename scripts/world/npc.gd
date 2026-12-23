@@ -124,11 +124,50 @@ func _show_activity(delta: float) -> void:
 	var idle := is_idle()
 	_activity.visible = idle
 	_activity.position = ActivityProps.offset(activity) * Vector2(-1 if _sprite.flip_h else 1, 1)
+	_animate_activity(delta, idle)
 	if _smoke != null:
 		_smoke_t = fmod(_smoke_t + delta, 2.0)
 		_smoke.visible = idle
 		_smoke.position = _activity.position + Vector2(2, -4 - _smoke_t * 6.0)
 		_smoke.modulate.a = 1.0 - _smoke_t / 2.0
+
+
+## Day 211: small movements while people do their thing: musicians tap a foot and notes rise,
+## readers turn the page, drinkers lift the glass, photographers' flashes go off.
+var _act_t := 0.0
+var _note: Label = null
+
+
+func _animate_activity(delta: float, idle: bool) -> void:
+	_act_t += delta
+	_sprite.position.y = 0.0
+	_activity.modulate = Color(1, 1, 1)
+	if not idle:
+		if _note != null:
+			_note.visible = false
+		return
+	match activity:
+		"guitar", "trumpet":
+			_sprite.position.y = -1.0 if fmod(_act_t, 0.5) < 0.25 else 0.0
+			if _note == null:
+				_note = Label.new()
+				_note.text = "♪"
+				_note.add_theme_font_size_override("font_size", 8)
+				_note.add_theme_color_override("font_color", Color(1.0, 0.9, 0.6))
+				add_child(_note)
+			var k := fmod(_act_t, 1.6) / 1.6
+			_note.visible = true
+			_note.position = _activity.position + Vector2(4.0 + sin(_act_t * 3.0) * 2.0, -10.0 - k * 10.0)
+			_note.modulate.a = 1.0 - k
+		"newspaper", "book", "letter", "notebook", "sketchbook":
+			_activity.position.y += -1.0 if fmod(_act_t, 7.0) < 0.3 else 0.0   # turning the page
+		"glass":
+			_activity.position.y += -3.0 if fmod(_act_t, 6.0) < 0.6 else 0.0   # a sip
+		"camera":
+			if fmod(_act_t, 9.0) < 0.12:
+				_activity.modulate = Color(2.0, 2.0, 1.8)   # the flash
+		"easel":
+			_sprite.position.y = -0.5 if fmod(_act_t, 2.2) < 0.2 else 0.0   # stepping back to look
 
 
 func _follow_path(delta: float) -> void:
