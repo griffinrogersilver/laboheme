@@ -906,3 +906,8 @@ Decorative Arts exhibition and Citroën's name on the Eiffel Tower (1925), Foch'
 Zeppelin and the Wall Street crash (1929), the 200-gram bread ration, the Marshall Plan and Dior's
 New Look (1947), Chanel's death, the manifesto of the 343 and the demolition of Les Halles (1971).
 All are real; the wording is the game's, and the order they come in is not the calendar's.
+
+**The night streets (day 211).** After eleven, revellers weave home from the cabarets; once a
+night two policemen walk their round. Paris's sergents de ville were renamed gardiens de la paix
+in 1870 (the game's name for them in 1872–1887); later the game calls them agents, in the caped
+pèlerine. The people are invented.

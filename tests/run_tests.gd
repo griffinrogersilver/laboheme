@@ -3576,6 +3576,22 @@ func test_street_life() -> void:
 	check(not lamps_here or not w4.street_life.lamplighter.is_empty(), "a lamplighter comes out at dusk in 1887")
 	Game.minute = 12 * 60
 	w4.queue_free()
+	# Day 211: the night streets.
+	Game.new_game("custom", {"name": "Noctambule", "career": "poet", "era": "1887"})
+	Game.ui_lock = 0
+	var w6 = WorldScript.new()
+	add_child(w6)
+	Game.minute = 23 * 60 + 30
+	for i in 300:
+		w6.street_life._step_night(0.1)
+	var kinds6: Array = w6.street_life.walkers.map(func(wk): return wk.get("kind", ""))
+	check(kinds6.has("reveller") and kinds6.count("patrol") == 2, "at half past eleven: revellers, and two policemen (%s)" % [kinds6])
+	for i in 100:
+		w6.street_life._step_night(0.1)
+	check(w6.street_life.walkers.map(func(wk): return wk.get("kind", "")).count("patrol") == 2, "one patrol a night")
+	check(w6.street_life.police_word() == "gardiens de la paix", "in 1887 they're gardiens de la paix")
+	Game.minute = 12 * 60
+	w6.queue_free()
 	# Day 210: umbrellas go up in the rain.
 	Game.new_game("custom", {"name": "Flâneur", "career": "poet", "era": "1925"})
 	Game.ui_lock = 0
