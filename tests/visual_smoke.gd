@@ -39,6 +39,13 @@ func _ready() -> void:
 	await _shot("08b_journal_skills")
 	main.journal._switch("stories")
 	await _shot("09_journal_stories")
+	# Day 211: the Letters page, with a letter read.
+	var LE = load("res://scripts/systems/letters.gd")
+	var first_letters: Array = LE.mine()
+	if not first_letters.is_empty():
+		Game.set_flag("letter_read:" + String(first_letters[0]["id"]))
+	main.journal._switch("letters")
+	await _shot("09b_journal_letters")
 	main.journal.close_modal()
 
 	for e in ["1874", "1887", "1925", "1971"]:
@@ -340,6 +347,16 @@ func _ready() -> void:
 	Events.time_changed.emit()
 	await _frames(90)
 	await _shot("36l_bastille_night_1887")
+	# Day 211: a bateau-omnibus on the Seine at midday, 1887.
+	Game.minute = 12 * 60
+	Events.time_changed.emit()
+	main.world.street_life._boat_clock = 0.0
+	await _frames(240)
+	if not main.world.street_life.boats.is_empty():
+		var bt: Sprite2D = main.world.street_life.boats[0]["node"]
+		main.player.position = Vector2(clampf(bt.position.x, 200, 560), bt.position.y - 40)
+		main.player.camera.reset_smoothing()
+	await _shot("36m_seine_boat_1887")
 	Game.day = day_was2
 	Game.minute = 12 * 60
 	Game.era_id = "1874"
