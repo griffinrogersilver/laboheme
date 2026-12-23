@@ -99,6 +99,8 @@ func _ready() -> void:
 	Events.day_started.connect(func(_d): Press.morning())   # day 211: the morning papers
 	Events.day_started.connect(func(_d): Letters.morning())   # day 211: the post
 	Events.day_started.connect(func(_d): Birthdays.morning())   # day 212: your birthday
+	Events.day_started.connect(func(_d): Birthdays.friends_morning())   # and your friends'
+	Events.dialogue_requested.connect(func(id): Birthdays.on_talk(id))
 	Events.day_started.connect(func(_d): Favours.morning())   # day 212: favours
 	Events.day_started.connect(func(_d): Festivals.morning())   # day 211: the year's festivals
 	Events.minigame_requested.connect(_open_demon)

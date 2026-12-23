@@ -61,3 +61,44 @@ static func morning() -> bool:
 	Game.bump("birthdays")
 	Events.story_card.emit("Your birthday", "You are %d today. %s" % [age(), b["line"]])
 	return true
+
+
+## Day 212: friends' birthdays ("friends" in birthdays.json, real dates). In the morning a line
+## says whose it is; talk to them that day to wish them well, for a closer friendship.
+const WISH := 8
+
+
+static func is_on(born: String) -> bool:
+	var parts := born.split("-")
+	var gd := game_date(int(parts[1]), int(parts[2]))
+	return gd[0] == Weather.season() and int(gd[1]) == Festivals.day_in_season()
+
+
+## People of this era (not you) whose birthday it is today.
+static func friends_today() -> Array:
+	var out := []
+	var fr: Dictionary = cfg().get("friends", {})
+	for id in fr:
+		if id == Game.character_id or not is_on(String(fr[id])):
+			continue
+		var eras: Array = Data.npcs.get(id, {}).get("eras", [])
+		if eras.has(Game.era_id) and int(String(fr[id]).substr(0, 4)) < int(Game.era_id):
+			out.append(id)
+	return out
+
+
+static func friends_morning() -> int:
+	var ids := friends_today()
+	for id in ids:
+		Events.toast.emit("It's %s's birthday today." % Data.npcs[id]["name"])
+	return ids.size()
+
+
+static func on_talk(npc_id: String) -> bool:
+	var key := "wished:%s:%s:%d" % [npc_id, Game.era_id, Game.day]
+	if not friends_today().has(npc_id) or Game.has_flag(key):
+		return false
+	Game.set_flag(key)
+	Game.relationships[npc_id] = clampi(Game.relationship(npc_id) + WISH, -100, 100)
+	Events.toast.emit("You wish %s a happy birthday." % Data.npcs[npc_id]["name"])
+	return true
