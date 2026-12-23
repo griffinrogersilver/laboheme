@@ -927,7 +927,8 @@ All are real; the wording is the game's, and the order they come in is not the c
 **The night streets (day 211).** After eleven, revellers weave home from the cabarets; once a
 night two policemen walk their round. Paris's sergents de ville were renamed gardiens de la paix
 in 1870 (the game's name for them in 1872–1887); later the game calls them agents, in the caped
-pèlerine. The people are invented.
+pèlerine. The people are invented. Rats come out along the walls after dark (until 1971, when the game's
+streets are cleaner), and ducks paddle on the river and the ponds by day.
 
 ## Letters (day 211)
 
