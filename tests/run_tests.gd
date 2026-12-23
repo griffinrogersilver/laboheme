@@ -184,6 +184,7 @@ func _ready() -> void:
 	test_sunday_closing()
 	test_rain_hurry()
 	test_halles_dawn()
+	test_gossip_about_you()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -4320,3 +4321,17 @@ func test_halles_dawn() -> void:
 	Game.minute = 12 * 60
 	Game.scene_id = "seine"
 	w.queue_free()
+func test_gossip_about_you() -> void:
+	var OH = load("res://scripts/systems/overheard.gd")
+	Game.new_game("custom", {"name": "Lucienne", "career": "painter", "era": "1925"})
+	Game.reputation = 5
+	Game.works.append({"type": "painting", "title": "Rain on the Rue Vavin", "quality": 72, "value": 40, "era": "1925", "day": 1})
+	check(OH.gossip().is_empty(), "nobody talks about an unknown")
+	Game.reputation = 30
+	var g: Array = OH.gossip()
+	check(g.size() == 2 and (String(g[0]) + String(g[1])).contains("Rain on the Rue Vavin"), "with a name, strangers talk about your best picture")
+	check(OH.gossip().is_empty(), "once a day")
+	Game.era_id = "1929"
+	Game.day += 1
+	check(OH.gossip().is_empty(), "and only about work done in this era")
+	Game.day = 1

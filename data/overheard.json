@@ -1,5 +1,5 @@
 {
- "note": "Day 212: snatches of talk between two people at the same haunt, heard as you pass. Every line is invented, though each rests on a real link (see FACT_AND_FICTION).",
+ "note": "Day 212: snatches of talk between two people at the same haunt, heard as you pass. Every line is invented, though each rests on a real link (see FACT_AND_FICTION). \"about_you\": once you've a name, strangers talk about your best work in this era.",
  "pairs": [
   {
    "a": "rimbaud",
@@ -745,5 +745,27 @@
     ]
    ]
   }
+ ],
+ "about_you": [
+  [
+   "A: Have you seen “{title}”?",
+   "B: {name}'s? Everyone's talking about it."
+  ],
+  [
+   "A: They say {name} is the one to watch.",
+   "B: I saw “{title}”. They're right."
+  ],
+  [
+   "A: “{title}” — have you seen it?",
+   "B: Twice. I'd go a third time."
+  ],
+  [
+   "A: Who's {name}?",
+   "B: You haven't seen “{title}”? Where have you been?"
+  ],
+  [
+   "A: My cousin wants to buy something by {name}.",
+   "B: Tell her to hurry. After “{title}” the prices will go up."
+  ]
  ]
 }

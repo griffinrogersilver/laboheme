@@ -46,11 +46,28 @@ func listen() -> bool:
 				_t = 0.0
 				_show()
 				return true
+	# Day 213: no friends here, but perhaps two strangers talking about you.
+	for i in near.size():
+		for j in range(i + 1, near.size()):
+			if near[i].position.distance_to(near[j].position) > CLOSE:
+				continue
+			if Data.npcs.get(near[i].npc_id, {}).get("historical", false) or Data.npcs.get(near[j].npc_id, {}).get("historical", false):
+				continue
+			var g: Array = Overheard.gossip()
+			if not g.is_empty():
+				_lines = g.duplicate()
+				_speakers = [near[i], near[j]]
+				_t = 0.0
+				_show()
+				return true
+			return false
 	return false
 
 
 func _speaker_for(line: String) -> Node:
 	var who := line.get_slice(":", 0).strip_edges()
+	if who == "A" or who == "B":
+		return _speakers[0 if who == "A" else 1] if _speakers.size() == 2 else null
 	for s in _speakers:
 		if is_instance_valid(s) and String(Data.npcs.get(s.npc_id, {}).get("name", "")).to_lower().contains(who.to_lower()):
 			return s
