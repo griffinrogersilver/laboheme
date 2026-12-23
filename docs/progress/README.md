@@ -50,6 +50,7 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 204–208](days-204-208.md) | 204-208 | The Gallery: every life's art as a game; a saved version; v3.5.0 | 5 |
 | [Days 209–213](days-209-213.md) | 209-213 | The world and the lives in depth; the café shift; inner demons; letters, keepsakes, favours, birthdays, overheard talk | 3 |
 | [Days 214–218](days-214-218.md) | 214-218 | More of the street and the lives: rain, Les Halles at night, children, café tables, pets, real timelines, greetings, dreams, seasonal light, the papers about you, bells | 3 |
+| [Days 219–223](days-219-223.md) | 219-223 | Dresses by era, suppers with friends, parasols, washing (219 so far) | 3 |
 
 ## Long-lived branches
 
