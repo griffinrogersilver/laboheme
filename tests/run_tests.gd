@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_chimney_smoke()
 	test_first_met()
 	test_anglers()
 	test_lamp_colours()
@@ -4751,5 +4752,26 @@ func test_anglers() -> void:
 	sl._place_anglers()
 	check(sl.anglers.is_empty(), "gone home in the rain")
 	Game.weather = "clear"
+	Game.minute = 12 * 60
+	w.queue_free()
+
+
+func test_chimney_smoke() -> void:
+	Game.new_game("custom", {"name": "Fumee", "career": "poet", "era": "1887"})
+	var w = WorldScript.new()
+	add_child(w)
+	var cs = w.chimney_smoke
+	var per := int(Data.weather.get("days_per_season", 14))
+	check(not cs.stacks.is_empty(), "chimneys on the roofs")
+	Game.day = 2
+	Game.minute = 12 * 60
+	check(cs.intensity() == 0.0, "no fires lit on a spring day")
+	Game.day = 3 * per + 2
+	Game.minute = 7 * 60
+	check(cs.intensity() == 1.0, "every stove going on a winter morning")
+	for i in 60:
+		cs.step(0.1)
+	check(not cs.puffs.is_empty(), "smoke rises")
+	Game.day = 1
 	Game.minute = 12 * 60
 	w.queue_free()
