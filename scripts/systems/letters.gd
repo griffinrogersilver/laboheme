@@ -7,6 +7,7 @@ extends RefCounted
 const PATH := "res://data/letters.json"
 const HANDLES := ["read_letter"]
 const EVERY := 4   # days between letters
+const Plots = preload("res://scripts/systems/plots.gd")
 
 static var _cfg: Dictionary = {}
 
