@@ -1,0 +1,647 @@
+{
+ "note": "Day 211: letters from the people in each life, real correspondents, in the game's words. One comes every few days; read it at home.",
+ "lives": {
+  "rimbaud": [
+   {
+    "id": "rim_izambard",
+    "from": "Georges Izambard",
+    "text": "Your old teacher writes from Douai: he still has the poems you sent him, and he asks, kindly, whether you're eating. He doesn't approve of the life. He can't stop reading the verse.",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   },
+   {
+    "id": "rim_mother",
+    "from": "Your mother",
+    "text": "Madame Rimbaud writes from Charleville in three lines: come home, find work, stop disgracing the family. She encloses nothing.",
+    "effects": {
+     "needs": {
+      "inspiration": 4,
+      "social": -3
+     }
+    }
+   },
+   {
+    "id": "rim_verlaine",
+    "from": "Verlaine",
+    "text": "A note from Verlaine, written in a café and smelling of it: he's thinking of leaving everything, Mathilde, Paris, all of it, and he wants to know if you'd come.",
+    "effects": {
+     "needs": {
+      "social": 8
+     }
+    }
+   }
+  ],
+  "verlaine": [
+   {
+    "id": "ver_rimbaud",
+    "from": "Rimbaud",
+    "text": "Rimbaud writes from Charleville, bored to death, insulting everyone, and asking you to send money and books. You read it three times.",
+    "effects": {
+     "needs": {
+      "inspiration": 6
+     }
+    }
+   },
+   {
+    "id": "ver_mathilde",
+    "from": "Mathilde",
+    "text": "Mathilde's father writes on her behalf: she wants a separation, and the lawyers will be in touch.",
+    "effects": {
+     "needs": {
+      "social": -6
+     }
+    }
+   },
+   {
+    "id": "ver_mother",
+    "from": "Your mother",
+    "text": "Your mother writes that she'll always take you in, whatever you've done, and encloses fifty francs.",
+    "effects": {
+     "money": 50
+    }
+   }
+  ],
+  "monet": [
+   {
+    "id": "mon_manet",
+    "from": "Édouard Manet",
+    "text": "Manet sends a note with a loan, and asks only that you paint something he can envy.",
+    "effects": {
+     "money": 40
+    }
+   },
+   {
+    "id": "mon_boudin",
+    "from": "Eugène Boudin",
+    "text": "Boudin writes from Honfleur: the skies have been magnificent all week, and he still thinks you were right to leave the caricatures and paint outdoors.",
+    "effects": {
+     "needs": {
+      "inspiration": 8
+     }
+    }
+   },
+   {
+    "id": "mon_durand",
+    "from": "Paul Durand-Ruel",
+    "text": "Durand-Ruel writes from the rue Laffitte: he can't buy this month, the market's dead, but he believes in you all. Hold on.",
+    "effects": {
+     "needs": {
+      "inspiration": 4
+     }
+    }
+   }
+  ],
+  "renoir": [
+   {
+    "id": "ren_monet",
+    "from": "Claude Monet",
+    "text": "Monet writes from Argenteuil: come down, the light's extraordinary, and bring paint, because he has none left.",
+    "effects": {
+     "needs": {
+      "social": 6,
+      "inspiration": 4
+     }
+    }
+   },
+   {
+    "id": "ren_caillebotte",
+    "from": "Gustave Caillebotte",
+    "text": "Caillebotte, the rich young painter who's been coming to your studio, writes that one day he'd like to buy your pictures, at a proper price, and he won't take no.",
+    "effects": {
+     "needs": {
+      "inspiration": 6
+     }
+    }
+   },
+   {
+    "id": "ren_durand",
+    "from": "Paul Durand-Ruel",
+    "text": "Durand-Ruel asks for more pictures of pretty Parisians. He says they sell. He's right, and you're tired of hearing it.",
+    "effects": {
+     "money": 20
+    }
+   }
+  ],
+  "cezanne": [
+   {
+    "id": "cez_zola",
+    "from": "Émile Zola",
+    "text": "Zola writes from Paris about his new novel and asks if you're working. He signs it as he did when you were boys in Aix.",
+    "effects": {
+     "needs": {
+      "social": 8
+     }
+    }
+   },
+   {
+    "id": "cez_father",
+    "from": "Your father",
+    "text": "Your father writes from Aix with your allowance, and questions you'd rather not answer.",
+    "effects": {
+     "money": 100
+    }
+   },
+   {
+    "id": "cez_pissarro",
+    "from": "Camille Pissarro",
+    "text": "Pissarro writes from Pontoise: there's a room free near his, and the orchards are in blossom. Come and work.",
+    "effects": {
+     "needs": {
+      "inspiration": 8
+     }
+    }
+   }
+  ],
+  "van_gogh": [
+   {
+    "id": "vg_mother",
+    "from": "Your mother",
+    "text": "Your mother writes from Breda: she prays for you and Theo, and asks if you have warm clothes.",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   },
+   {
+    "id": "vg_wil",
+    "from": "Wil",
+    "text": "Your youngest sister Wil writes from the Netherlands. She wants to be a writer. You write back four pages of advice and a sketch.",
+    "effects": {
+     "needs": {
+      "inspiration": 6,
+      "social": 4
+     }
+    }
+   },
+   {
+    "id": "vg_tersteeg",
+    "from": "H. G. Tersteeg",
+    "text": "A cold note from Tersteeg, your old employer at Goupil: he sees no prospect for your work. You put it in the stove.",
+    "effects": {
+     "needs": {
+      "inspiration": -4
+     }
+    }
+   }
+  ],
+  "lautrec": [
+   {
+    "id": "lau_mother",
+    "from": "Your mother",
+    "text": "The Comtesse writes from Malromé: the harvest is good, the cousins are well, and she asks you, gently, whether you're drinking.",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   },
+   {
+    "id": "lau_bruant",
+    "from": "Aristide Bruant",
+    "text": "Bruant sends a scrawl: he wants another drawing for the paper, and he wants it yesterday.",
+    "effects": {
+     "money": 20
+    }
+   },
+   {
+    "id": "lau_princeteau",
+    "from": "René Princeteau",
+    "text": "Princeteau, your first teacher, deaf and kind, writes that he's seen your drawings in Le Mirliton and he's proud of you.",
+    "effects": {
+     "needs": {
+      "inspiration": 8
+     }
+    }
+   }
+  ],
+  "valadon": [
+   {
+    "id": "val_renoir",
+    "from": "Auguste Renoir",
+    "text": "A note from Renoir asking you to sit again: three mornings, the usual rate, and he'll send a cab.",
+    "effects": {
+     "money": 15
+    }
+   },
+   {
+    "id": "val_lautrec",
+    "from": "Henri de Toulouse-Lautrec",
+    "text": "Lautrec scribbles a note to say he's showing your drawings to a friend who matters. He won't say who.",
+    "effects": {
+     "needs": {
+      "inspiration": 8
+     }
+    }
+   }
+  ],
+  "satie": [
+   {
+    "id": "sat_father",
+    "from": "Your father",
+    "text": "Your father writes that his music shop isn't doing well, and asks if you've finished anything he could print.",
+    "effects": {
+     "needs": {
+      "inspiration": 4
+     }
+    }
+   },
+   {
+    "id": "sat_latour",
+    "from": "Contamine de Latour",
+    "text": "Latour, your poet friend, sends a new poem and asks you to set it to music, as you did the last ones.",
+    "effects": {
+     "needs": {
+      "inspiration": 8
+     }
+    }
+   },
+   {
+    "id": "sat_conrad",
+    "from": "Conrad",
+    "text": "Your brother Conrad writes to ask how you are. You answer at length about becoming a famous composer by the age of thirty.",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   }
+  ],
+  "stein": [
+   {
+    "id": "ste_anderson",
+    "from": "Sherwood Anderson",
+    "text": "Sherwood Anderson writes from America: he still tells everyone your writing changed his, and asks after the young man he sent you in 1921, Hemingway.",
+    "effects": {
+     "needs": {
+      "inspiration": 6
+     }
+    }
+   },
+   {
+    "id": "ste_leo",
+    "from": "Leo",
+    "text": "Your brother Leo writes from Italy. It's polite, and it's about the weather. You don't answer for a month.",
+    "effects": {
+     "needs": {
+      "social": -3
+     }
+    }
+   },
+   {
+    "id": "ste_hemingway",
+    "from": "Ernest Hemingway",
+    "text": "Hemingway writes from the mountains with a story he wants your opinion on. You give it, honestly.",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   }
+  ],
+  "hemingway": [
+   {
+    "id": "hem_pound",
+    "from": "Ezra Pound",
+    "text": "Pound writes in capitals and bad spelling: he's found a little press that'll print your stories, and you're to send them at once.",
+    "effects": {
+     "needs": {
+      "inspiration": 8
+     }
+    }
+   },
+   {
+    "id": "hem_mother",
+    "from": "Your mother",
+    "text": "Your mother writes from Oak Park that she can't understand why you'd write such things. She hopes you're going to church.",
+    "effects": {
+     "needs": {
+      "social": -4
+     }
+    }
+   },
+   {
+    "id": "hem_perkins",
+    "from": "Max Perkins",
+    "text": "A letter from Max Perkins at Scribner's: Scott has told him about you, and he'd like to see whatever you're writing next.",
+    "effects": {
+     "needs": {
+      "inspiration": 10
+     }
+    }
+   }
+  ],
+  "fitzgerald": [
+   {
+    "id": "fit_perkins",
+    "from": "Max Perkins",
+    "text": "Perkins writes about Gatsby's sales, patiently, as if they were weather. He encloses an advance against the next one.",
+    "effects": {
+     "money": 80
+    }
+   },
+   {
+    "id": "fit_wilson",
+    "from": "Edmund Wilson",
+    "text": "Bunny Wilson writes from New York with a long, clever letter about your book, half praise and half lecture. You read it twice.",
+    "effects": {
+     "needs": {
+      "inspiration": 6
+     }
+    }
+   },
+   {
+    "id": "fit_scottie",
+    "from": "Scottie's nurse",
+    "text": "Scottie's nanny writes that the child is well and wants to know when Daddy is coming home from the parties.",
+    "effects": {
+     "needs": {
+      "social": 4
+     }
+    }
+   }
+  ],
+  "colette": [
+   {
+    "id": "col_bel",
+    "from": "Bel-Gazou",
+    "text": "Your daughter writes from school: she's well, she needs money, and she'd like a cat.",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   },
+   {
+    "id": "col_moreno",
+    "from": "Marguerite Moreno",
+    "text": "Marguerite Moreno, the actress, your oldest friend, writes from the provinces full of gossip about the company.",
+    "effects": {
+     "needs": {
+      "social": 8
+     }
+    }
+   },
+   {
+    "id": "col_ravel",
+    "from": "Maurice Ravel",
+    "text": "Ravel writes, at last, about the opera: he has an idea for a foxtrot for the teapot and the cup. You laugh out loud.",
+    "effects": {
+     "needs": {
+      "inspiration": 8
+     }
+    }
+   }
+  ],
+  "baker": [
+   {
+    "id": "bak_carrie",
+    "from": "Your mother",
+    "text": "Your mother writes from St. Louis. She's heard you dance with nothing on. She hopes you're saving your money.",
+    "effects": {
+     "needs": {
+      "social": 4
+     }
+    }
+   },
+   {
+    "id": "bak_colin",
+    "from": "Paul Colin",
+    "text": "Paul Colin sends a sketch of you mid-kick, with a note: the poster's at the printer.",
+    "effects": {
+     "needs": {
+      "inspiration": 6
+     }
+    }
+   },
+   {
+    "id": "bak_simenon",
+    "from": "Georges Simenon",
+    "text": "Simenon offers to answer your fan letters for you. There are a great many.",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   }
+  ],
+  "picasso": [
+   {
+    "id": "pic_stein",
+    "from": "Gertrude Stein",
+    "text": "Gertrude writes a note in her style, which takes you three readings, inviting you on Saturday.",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   },
+   {
+    "id": "pic_cocteau",
+    "from": "Jean Cocteau",
+    "text": "Cocteau writes from the Riviera with three new ideas for ballets and a drawing of you as a faun.",
+    "effects": {
+     "needs": {
+      "inspiration": 4
+     }
+    }
+   },
+   {
+    "id": "pic_mother",
+    "from": "Your mother",
+    "text": "Your mother writes from Barcelona, as she always has, that she knew you'd be famous. She asks if Olga is eating enough.",
+    "effects": {
+     "needs": {
+      "social": 8
+     }
+    }
+   }
+  ],
+  "kiki": [
+   {
+    "id": "kik_titus",
+    "from": "Edward Titus",
+    "text": "Edward Titus, the publisher, writes that he'll print your memoirs in English, with an introduction by Hemingway.",
+    "effects": {
+     "needs": {
+      "inspiration": 10
+     }
+    }
+   },
+   {
+    "id": "kik_foujita",
+    "from": "Foujita",
+    "text": "Foujita writes from his travels with a drawing of a cat and the words 'come back to Paris'. You're already here.",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   },
+   {
+    "id": "kik_mother",
+    "from": "Châtillon",
+    "text": "A letter from Châtillon-sur-Seine, where you grew up: someone there has seen your face in a magazine and wants to know if it's really you.",
+    "effects": {
+     "needs": {
+      "social": 4
+     }
+    }
+   }
+  ],
+  "dali": [
+   {
+    "id": "dal_lorca",
+    "from": "Federico García Lorca",
+    "text": "Lorca writes from New York, where he's gone to escape everything, with a poem and a drawing and an accusation: you've forgotten him for Paris.",
+    "effects": {
+     "needs": {
+      "inspiration": 6
+     }
+    }
+   },
+   {
+    "id": "dal_bunuel",
+    "from": "Luis Buñuel",
+    "text": "Buñuel writes about the next film: more scandal, he says, and no compromises.",
+    "effects": {
+     "needs": {
+      "inspiration": 6
+     }
+    }
+   },
+   {
+    "id": "dal_father",
+    "from": "Your father",
+    "text": "Your father writes from Figueres that he's heard about the Frenchwoman. You're to come home and explain yourself.",
+    "effects": {
+     "needs": {
+      "social": -6
+     }
+    }
+   }
+  ],
+  "beauvoir": [
+   {
+    "id": "bea_algren",
+    "from": "Nelson Algren",
+    "text": "A letter from Chicago: Algren writes like he talks, about the bars and the poker and how the city misses you.",
+    "effects": {
+     "needs": {
+      "social": 10
+     }
+    }
+   },
+   {
+    "id": "bea_helene",
+    "from": "Hélène",
+    "text": "Your sister Hélène writes: she's painting, she's well, and she asks for books.",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   },
+   {
+    "id": "bea_sartre",
+    "from": "Sartre",
+    "text": "Sartre writes from a lecture tour: he's tired of being asked about existentialism by people who haven't read him.",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   }
+  ],
+  "sartre": [
+   {
+    "id": "sar_beauvoir",
+    "from": "Simone de Beauvoir",
+    "text": "The Beaver writes from America about New York, Chicago and the jazz, and somebody called Algren.",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   },
+   {
+    "id": "sar_camus",
+    "from": "Albert Camus",
+    "text": "Camus writes, briefly and warmly, about his mother and about The Plague, which is selling far better than he expected.",
+    "effects": {
+     "needs": {
+      "inspiration": 6
+     }
+    }
+   },
+   {
+    "id": "sar_genet",
+    "from": "Jean Genet",
+    "text": "A letter from Genet, in his perfect handwriting, asking for help, money and a preface. You'll give all three.",
+    "effects": {
+     "money": -20,
+     "needs": {
+      "inspiration": 8
+     }
+    }
+   }
+  ],
+  "morrison": [
+   {
+    "id": "mor_mcclure",
+    "from": "Michael McClure",
+    "text": "Michael McClure writes from San Francisco: send the poems, he says, and don't come back until you're ready.",
+    "effects": {
+     "needs": {
+      "inspiration": 8
+     }
+    }
+   },
+   {
+    "id": "mor_student",
+    "from": "A student in Lyon",
+    "text": "A letter in careful English from a student in Lyon who has translated one of your poems into French. It's good.",
+    "effects": {
+     "needs": {
+      "inspiration": 6
+     }
+    }
+   }
+  ],
+  "kerlan": [
+   {
+    "id": "ker_mother",
+    "from": "Your mother",
+    "text": "Your mother writes from Brest: your father won't say so, but he played your record on the wireless twice.",
+    "effects": {
+     "needs": {
+      "social": 8
+     }
+    }
+   },
+   {
+    "id": "ker_label",
+    "from": "A record company",
+    "text": "A record company writes, very politely: they'd sign you, if you'd sing in English.",
+    "effects": {
+     "needs": {
+      "inspiration": -3
+     }
+    }
+   },
+   {
+    "id": "ker_yann",
+    "from": "Yann",
+    "text": "Yann writes from Quimper: the fest-noz is next month, and they want you to sing.",
+    "effects": {
+     "needs": {
+      "inspiration": 8
+     }
+    }
+   }
+  ]
+ }
+}

@@ -906,3 +906,14 @@ Decorative Arts exhibition and Citroën's name on the Eiffel Tower (1925), Foch'
 Zeppelin and the Wall Street crash (1929), the 200-gram bread ration, the Marshall Plan and Dior's
 New Look (1947), Chanel's death, the manifesto of the 343 and the demolition of Les Halles (1971).
 All are real; the wording is the game's, and the order they come in is not the calendar's.
+
+## Letters (day 211)
+
+Every few days a letter comes for the life you're playing (data/letters.json), from someone who
+really wrote to them: Izambard and Verlaine to Rimbaud; Manet, Boudin and Durand-Ruel to Monet;
+Zola, Pissarro and his father to Cézanne; Van Gogh's mother in Breda and his sister Wil; Pound and
+Max Perkins to Hemingway; Perkins and Edmund Wilson to Fitzgerald; Ravel and Marguerite Moreno to
+Colette; Edward Titus (who published Kiki's memoirs in English, 1930) to Kiki; Lorca (in New York,
+1929) and Dalí's father; Algren to Beauvoir; Camus and Genet to Sartre; Michael McClure to
+Morrison. The correspondences are real; the letters' words are the game's, and a few writers
+(Kiki's correspondent in Châtillon, the student in Lyon, Scottie's nanny) are invented.
