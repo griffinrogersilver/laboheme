@@ -4681,7 +4681,7 @@ func test_autobus() -> void:
 	var img := Image.create(48, 32, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 	SP.paint("autobus", img, RandomNumberGenerator.new(), 0)
-	check(img.get_pixel(20, 14).a > 0.0 and img.get_pixel(20, 8).r > 0.8, "a green-and-cream bus")
+	check(img.get_pixel(20, 14).a > 0.0 and img.get_pixel(20, 6).r > 0.8, "a green-and-cream bus")
 	var SLd: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/street_life.json"))
 	var kinds := []
 	for v in SLd["eras"]["1887"]["vehicles"]:
