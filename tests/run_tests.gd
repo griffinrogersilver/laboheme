@@ -179,6 +179,7 @@ func _ready() -> void:
 	test_birthdays()
 	test_overheard()
 	test_winter_scarves()
+	test_favours()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -4181,4 +4182,32 @@ func test_winter_scarves() -> void:
 	var winter: Image = Pixel.character_frames(look)[0].get_image()
 	check(spring.get_pixel(6, 8) != winter.get_pixel(6, 8) and winter.get_pixel(10, 9).a > 0.0, "a scarf round the neck in winter")
 	check(not look.has("marks"), "without changing the look itself")
+	Game.day = 1
+
+
+func test_favours() -> void:
+	var FV = load("res://scripts/systems/favours.gd")
+	for id in Data.character_order:
+		if id != "custom":
+			check(FV.cfg().get("lives", {}).get(id, []).size() >= 2, "%s's friends ask favours" % id)
+	Game.new_game("monet", {})
+	Game.ui_lock = 0
+	Game.day = 2
+	check(not FV.morning(), "nobody asks on day two")
+	Game.day = 7
+	check(FV.morning() and not FV.active().is_empty(), "Camille asks a favour")
+	var f: Dictionary = FV.active()
+	check(FV.actions_at(String(f["at"])).size() == 1 and FV.actions_at("salon").is_empty(), "it's done at one place")
+	Game.money = 0
+	check(FV.blocker({}) != "", "the grocer needs paying with money you have")
+	Game.money = 50
+	var rel := Game.relationship("camille")
+	FV.perform({})
+	check(FV.active().is_empty() and Game.relationship("camille") > rel and Game.money < 50, "doing it brings you closer, at a cost")
+	var JN = load("res://scripts/ui/journal.gd")
+	check(JN.letters_text().contains("(done)"), "the journal remembers")
+	Game.day = 9
+	check(not FV.morning(), "the next one waits a few days")
+	Game.era_id = "1925"
+	check(FV.mine().is_empty(), "favours only in the life's own era")
 	Game.day = 1

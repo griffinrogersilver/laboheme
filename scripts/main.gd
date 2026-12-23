@@ -29,6 +29,7 @@ const Press = preload("res://scripts/systems/press.gd")
 const Letters = preload("res://scripts/systems/letters.gd")
 const Keepsakes = preload("res://scripts/systems/keepsakes.gd")
 const Birthdays = preload("res://scripts/systems/birthdays.gd")
+const Favours = preload("res://scripts/systems/favours.gd")
 const Festivals = preload("res://scripts/systems/festivals.gd")
 
 var world
@@ -98,6 +99,7 @@ func _ready() -> void:
 	Events.day_started.connect(func(_d): Press.morning())   # day 211: the morning papers
 	Events.day_started.connect(func(_d): Letters.morning())   # day 211: the post
 	Events.day_started.connect(func(_d): Birthdays.morning())   # day 212: your birthday
+	Events.day_started.connect(func(_d): Favours.morning())   # day 212: favours
 	Events.day_started.connect(func(_d): Festivals.morning())   # day 211: the year's festivals
 	Events.minigame_requested.connect(_open_demon)
 
