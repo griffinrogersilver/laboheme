@@ -893,4 +893,6 @@ Verlaine on the jars in his mother's cupboard, Van Gogh on his years as a preach
 Borinage, Cézanne on the son he hid from his father, Pissarro on the canvases the Prussians
 used as duckboards, Tanguy on the Commune, Dalí on the brother he was named after, Man Ray on
 his real name, Kiki on her childhood in Burgundy, Hadley on the lost suitcase, Goudeket on his
-arrest in 1941, and more. The facts behind them are documented; the words are the game's.
+arrest in 1941, and more; fourteen more in the later eras (Nadar's balloon crash of 1863, Dr Gachet's thesis
+on melancholy, Durand-Ruel's London exile of 1870, Juliette Gréco's arrest in 1943, Vian's heart, Queneau at
+Gallimard). The facts behind them are documented; the words are the game's.

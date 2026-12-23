@@ -506,7 +506,12 @@
    "area": "Grands Boulevards",
    "exit": "north"
   },
-  "activity": "camera"
+  "activity": "camera",
+  "lines_close": [
+   "I've gone up in a balloon, down into the catacombs, and photographed everybody in Paris. Nothing frightens me except dull pictures.",
+   "The Géant crashed in Hanover with my wife inside. We both survived. I still go up.",
+   "Lend my studio to these painters? They're the only interesting people left."
+  ]
  },
  {
   "id": "leroy",
@@ -1194,7 +1199,12 @@
    "area": "Odéon",
    "exit": "south"
   },
-  "activity": "book"
+  "activity": "book",
+  "lines_close": [
+   "My father's a Presbyterian minister in Princeton. He thinks I sell Bibles.",
+   "Adrienne runs the French bookshop across the street. We share everything, including the bills.",
+   "Publishing Ulysses nearly ruined me. I'd do it again tomorrow."
+  ]
  },
  {
   "id": "picasso",
@@ -1350,7 +1360,12 @@
    "skill": "prose",
    "level": 6,
    "how": "He gives you a bed among the books, and tells you to read one a day."
-  }
+  },
+  "lines_close": [
+   "I walked across America and half the world before I opened this place. It's what I learned on the road.",
+   "The books upstairs are for anyone who needs to sleep. Some of them were written by people who slept here.",
+   "My shop used to be called Le Mistral. Sylvia Beach let me take her old name. It's the best gift I've had."
+  ]
  },
  {
   "id": "agnes_s",
@@ -1791,7 +1806,12 @@
    "address": "A hotel room in Saint-Germain",
    "area": "Saint-Germain",
    "exit": "south"
-  }
+  },
+  "lines_close": [
+   "The Gestapo arrested me in 1943, with my mother and my sister. I was sixteen. They let me go. Not them.",
+   "My mother came back from Ravensbrück. We don't talk about it.",
+   "Sartre says he'll write me a song one day. I don't know if I'll dare sing it."
+  ]
  },
  {
   "id": "vian",
@@ -1828,7 +1848,12 @@
     ]
    }
   ],
-  "activity": "trumpet"
+  "activity": "trumpet",
+  "lines_close": [
+   "I had rheumatic fever as a boy. My heart is supposed to be careful. I play trumpet instead.",
+   "I wrote a crime novel under an American name and it sold better than all my own books. Life is absurd.",
+   "The cellars are full of philosophers who can't dance. I can't philosophise, so we're even."
+  ]
  },
  {
   "id": "giacometti",
@@ -2628,7 +2653,12 @@
    "address": "His house on the slope",
    "door": "gachet_house"
   },
-  "activity": "book"
+  "activity": "book",
+  "lines_close": [
+   "I wrote my thesis on melancholy. I see a lot of it in painters.",
+   "I prescribe walks, etching and good bread. Mostly the patients prefer absinthe.",
+   "I've seen how hard Paul works. Nobody works like that unless something hurts."
+  ]
  },
  {
   "id": "daubigny",
@@ -3642,7 +3672,12 @@
    "address": "19 quai Saint-Michel",
    "area": "Latin Quarter",
    "exit": "north"
-  }
+  },
+  "lines_close": [
+   "Everyone calls me a miser. I publish poets. Do you know what poetry sells for?",
+   "Verlaine's the best poet in France and the worst businessman. Between us we make one sensible man.",
+   "I keep his manuscripts in the back of the shop. One day they'll be worth more than the shop."
+  ]
  },
  {
   "id": "broca",
@@ -3727,7 +3762,12 @@
     ]
    }
   ],
-  "activity": "pipe"
+  "activity": "pipe",
+  "lines_close": [
+   "I'm her secretary, officially. Unofficially I'm in over my head.",
+   "I write a novel in eleven days. Then I can't bear to look at it.",
+   "I tried being a pastry cook's apprentice once. Writing is easier."
+  ]
  },
  {
   "id": "yann",
@@ -3980,7 +4020,12 @@
    "level": 7,
    "how": "He shows you a hundred ways to tell the same story."
   },
-  "activity": "notebook"
+  "activity": "notebook",
+  "lines_close": [
+   "I work at Gallimard by day reading other people's books. Mine get written at night.",
+   "I tell the same tiny story ninety-nine ways because I couldn't decide which was right.",
+   "Learn a little mathematics. It's the best cure for pretension."
+  ]
  },
  {
   "id": "cormon",
@@ -4103,7 +4148,12 @@
    "skill": "commerce",
    "level": 8,
    "how": "He explains how to make a market for pictures nobody wants yet."
-  }
+  },
+  "lines_close": [
+   "In 1870 I fled to London and met Monet and Pissarro there, two Frenchmen as broke as I was.",
+   "The banks call me mad. My children call me Papa. Both are right.",
+   "One day America will buy these pictures. Mark my words."
+  ]
  },
  {
   "id": "adele",
@@ -4159,7 +4209,12 @@
    "area": "London",
    "exit": "north"
   },
-  "scene_only": true
+  "scene_only": true,
+  "lines_close": [
+   "I pray every morning. Arthur laughs at me. I pray for him too.",
+   "Sometimes I think I'll give it all away one day and walk the roads like a pilgrim.",
+   "Don't tell Arthur, but I'm keeping a copy of everything he writes."
+  ]
  },
  {
   "id": "callaghan",
@@ -4185,7 +4240,12 @@
    "address": "A hotel on the rue Notre-Dame-des-Champs",
    "area": "Montparnasse",
    "exit": "south"
-  }
+  },
+  "lines_close": [
+   "I met Ernest at the Toronto Star. He told me to stop writing like a newspaperman. He still does.",
+   "Scott let the round run four minutes. He was so ashamed afterwards. Ernest was worse.",
+   "My wife and I are going home in the autumn. Paris is a place to visit, not to stay."
+  ]
  },
  {
   "id": "bouillon",
@@ -4212,7 +4272,12 @@
    "area": "Dordogne",
    "exit": "south"
   },
-  "scene_only": true
+  "scene_only": true,
+  "lines_close": [
+   "I've led bands since I was a boy. I've never led one through a woman's plans before.",
+   "Joséphine wants twelve children from twelve countries. I want to see the accounts first.",
+   "She sings to the ducks on the farm. They seem to like it."
+  ]
  },
  {
   "id": "pauline",
@@ -4293,6 +4358,11 @@
    "address": "Atelier Madoura, Vallauris",
    "area": "Vallauris",
    "exit": "south"
-  }
+  },
+  "lines_close": [
+   "Georges and I took on this pottery in 1938, when Vallauris was dying. Now look.",
+   "He came to the potters' fair last summer and asked if he could play. Play! We gave him clay.",
+   "My potters were afraid of him at first. Now they argue with him. That's progress."
+  ]
  }
 ]
