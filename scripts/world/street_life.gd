@@ -17,6 +17,7 @@ var cfg: Dictionary = {}
 var walkers: Array = []     # {node: Sprite2D, frames: Array, path: Array, speed: float, anim: float}
 var birds: Array = []       # {node, home: Vector2, fly: float}
 var animals: Array = []     # {node, frames, target: Vector2, wait: float, kind}
+var water_tiles: Array = []   # day 211: ducks on the river and the ponds
 var cars: Array = []        # {node, speed: float, lane_y: float}
 var lanes: Array = []       # y of rows wide open enough for traffic
 var open_tiles: Array = []  # walkable street tiles
@@ -54,11 +55,14 @@ func setup(w) -> void:
 	if world == null or world.scene == null or cfg.is_empty():
 		return
 	var sc = world.scene
+	water_tiles.clear()
 	for y in sc.height():
 		var open := 0
 		for x in sc.width():
 			var t := Vector2i(x, y)
 			var kind: String = sc.tile_at(x, y)[0]
+			if kind == "water":
+				water_tiles.append(t)
 			if not sc.is_solid(t) and OPEN_TILES.has(kind):
 				open_tiles.append(t)
 				if kind == "street":
@@ -75,6 +79,9 @@ func setup(w) -> void:
 		_add_animal("dog")
 	for i in int(cfg.get("cats", 0)):
 		_add_animal("cat")
+	if not water_tiles.is_empty():
+		for i in rng.randi_range(2, 4):
+			_add_animal("duck")
 	_seat_terraces()
 	# Street trades and buskers, by era and season, at most two per scene, by day.
 	var hour := Game.minute / 60
@@ -180,9 +187,21 @@ func _add_animal(kind: String) -> void:
 	var s := Sprite2D.new()
 	s.texture = _animal_texture(kind, rng.randi() % 3)
 	s.offset = Vector2(0, -3)
-	s.position = _center(_random_open())
+	s.position = _center(_animal_spot(kind))
 	add_child(s)
 	animals.append({"node": s, "kind": kind, "target": s.position, "wait": rng.randf_range(0.5, 4.0)})
+
+
+## Where an animal of this kind goes next: ducks stay on the water, rats keep to the walls.
+func _animal_spot(kind: String) -> Vector2i:
+	if kind == "duck" and not water_tiles.is_empty():
+		return water_tiles[rng.randi() % water_tiles.size()]
+	if kind == "rat":
+		for tries in 8:
+			var t := _random_open()
+			if world.scene.is_solid(t + Vector2i(0, -1)):
+				return t
+	return _random_open()
 
 
 func _add_car() -> void:
@@ -377,6 +396,7 @@ func _process(delta: float) -> void:
 	_step_trades(delta)
 	_step_lamplighter(delta)
 	_step_night(delta)
+	_clear_rats()
 	_step_walkers(delta)
 	_step_birds(delta)
 	_step_animals(delta)
@@ -407,6 +427,8 @@ func _step_night(delta: float) -> void:
 		var n := walkers.filter(func(w): return w.get("kind", "") == "reveller").size()
 		if n < 2 and rng.randf() < delta * 0.2:
 			_add_walker(false, {}, "reveller")
+		if int(Game.era_id) < 1971 and animals.filter(func(a): return a["kind"] == "rat").size() < 2 and rng.randf() < delta * 0.1:
+			_add_animal("rat")   # day 211: the rats come out after dark
 			_note_once("revellers", "Revellers weave home from the cabarets, singing something nobody can follow.")
 	if (h >= 21 or h < 3) and _patrol_night != Game.day:
 		_patrol_night = Game.day
@@ -416,6 +438,18 @@ func _step_night(delta: float) -> void:
 		(b["node"] as Sprite2D).position = (a["node"] as Sprite2D).position + Vector2(10, 2)
 		b["path"] = (a["path"] as Array).duplicate()
 		_note_once("patrol", ("Two %s walk their round in step, kepis straight." if int(Game.era_id) < 1900 else "Two %s walk their round in step, capes buttoned.") % police_word())
+
+
+func _clear_rats() -> void:
+	if night_hour():
+		return
+	var keep: Array = []
+	for a in animals:
+		if a["kind"] == "rat":
+			(a["node"] as Node).queue_free()
+		else:
+			keep.append(a)
+	animals = keep
 
 
 func _note_once(key: String, line: String) -> void:
@@ -487,13 +521,14 @@ func _step_animals(delta: float) -> void:
 		var s: Sprite2D = a["node"]
 		var to: Vector2 = (a["target"] as Vector2) - s.position
 		if to.length() > 2.0:
-			s.position += to.normalized() * (28.0 if a["kind"] == "dog" else 16.0) * delta
+			var spd: float = {"dog": 28.0, "rat": 55.0, "duck": 8.0}.get(a["kind"], 16.0)
+			s.position += to.normalized() * spd * delta
 			s.flip_h = to.x < 0.0
 			continue
 		a["wait"] = float(a["wait"]) - delta
 		if float(a["wait"]) <= 0.0:
 			a["wait"] = rng.randf_range(2.0, 7.0) if a["kind"] == "cat" else rng.randf_range(1.0, 3.0)
-			a["target"] = _center(_random_open())
+			a["target"] = _center(_animal_spot(String(a["kind"])))
 
 
 func _step_cars(delta: float) -> void:
@@ -636,6 +671,27 @@ func _animal_texture(kind: String, variant: int) -> ImageTexture:
 	var img := Image.create(12, 8, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 	var coat: Color = [Color(0.55, 0.38, 0.22), Color(0.2, 0.18, 0.16), Color(0.8, 0.75, 0.65)][variant]
+	if kind == "duck":
+		var body := Color(0.55, 0.42, 0.3) if variant != 0 else Color(0.6, 0.58, 0.55)
+		for x in range(3, 10):
+			for y in range(4, 7):
+				img.set_pixel(x, y, body)
+		img.set_pixel(9, 3, body)
+		for p in [Vector2i(1, 2), Vector2i(2, 2), Vector2i(1, 3), Vector2i(2, 3)]:
+			img.set_pixelv(p, Color(0.15, 0.45, 0.25) if variant == 0 else body.darkened(0.1))   # the drake's green head
+		img.set_pixel(0, 3, Color(0.9, 0.7, 0.2))   # beak
+		for x in range(2, 11):
+			img.set_pixel(x, 7, Color(0.75, 0.82, 0.9, 0.6))   # a ripple
+		return ImageTexture.create_from_image(img)
+	if kind == "rat":
+		for x in range(3, 8):
+			img.set_pixel(x, 5, Color(0.35, 0.33, 0.32))
+			img.set_pixel(x, 6, Color(0.35, 0.33, 0.32))
+		img.set_pixel(2, 5, Color(0.4, 0.38, 0.37))
+		img.set_pixel(1, 6, Color(0.5, 0.4, 0.4))   # nose
+		for x in range(8, 12):
+			img.set_pixel(x, 6, Color(0.55, 0.45, 0.45))   # the tail
+		return ImageTexture.create_from_image(img)
 	if kind == "dog":
 		for x in range(3, 10):
 			for y in range(3, 6):
