@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_lamp_moths()
 	test_vendanges()
 	test_regulars()
 	test_chimney_smoke()
@@ -4818,3 +4819,23 @@ func test_vendanges() -> void:
 	Game.era_id = "1929"
 	check(FE.today().is_empty(), "no harvest before the vineyard was planted in 1933")
 	Game.day = 1
+
+
+func test_lamp_moths() -> void:
+	Game.new_game("custom", {"name": "Papillon", "career": "poet", "era": "1887"})
+	var w = WorldScript.new()
+	add_child(w)
+	var lm = w.lamp_moths
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.weather = "clear"
+	Game.day = per + 2
+	Game.minute = 23 * 60
+	check(lm.lamps.is_empty() or (lm.active() and lm.moth_positions().size() == lm.lamps.size() * 3), "moths round every lamp on a summer night")
+	Game.minute = 12 * 60
+	check(not lm.active(), "none by day")
+	Game.day = 3 * per + 2
+	Game.minute = 23 * 60
+	check(not lm.active(), "none in winter")
+	Game.day = 1
+	Game.minute = 12 * 60
+	w.queue_free()
