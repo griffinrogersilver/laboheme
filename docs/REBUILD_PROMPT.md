@@ -94,7 +94,7 @@ recovery point objective of 4 days or less.
 - **Day 182:** Sims-style leveling: you continue a story only with enough levels in the right
   attribute (charm, writing, painting…).
 
-### C. What exists (day 210)
+### C. What exists (day 216)
 
 **Engine.** Godot 4.8, GDScript, Windows ARM64 target (portable editor `C:\Tools\godot\godot.exe`).
 Autoloads `Data`, `Game`, `Pixel`, `Events`. All art generated at runtime from palette
@@ -179,7 +179,36 @@ at a turning point of the story and on bad nights. Losing costs the night, never
 method of self-harm is ever shown (the validator checks the whispers); the help page gives a
 real help line.
 
-**Tests and tools.** About 6870 engine tests (CI fails on any script error as well as on a
+**Daily life, days 211–216.** Small systems, each in its own script and data file, hooked in by
+one line (main.gd on `day_started` or `plot_advanced`, or `action_providers.gd`, or a layer
+added in `world/world.gd`):
+- letters from real correspondents (`letters`);
+- keepsakes, two real objects per life and one per later chapter (`keepsakes`);
+- favours friends ask, for lives, later chapters and a life of your own (`favours`);
+- birthdays, your own and 44 friends' (`birthdays`);
+- the morning papers' real headlines (`press`);
+- festivals (14 July, Christmas, New Year, 1 May, Mi-Carême) (`festivals`);
+- in-season food (`seasonal_market`);
+- dreams one night in three (`dreams`);
+- the real life year by year in the journal (`timelines`);
+- 66 overheard exchanges between people who knew each other, and strangers talking about your
+  best work (`overheard`, `world/overheard_layer.gd`);
+- friends greeting you by name (`world/greet_layer.gd`);
+- pets (F. Puss, Basket, Babou, La Chatte: `world/pet.gd`, `data/pets.json`).
+
+The street:
+- night streets with revellers, police patrols and rats; boats on the Seine;
+- bills and blue street plaques (`world/poster_layer.gd`);
+- shops boarded or shuttered at night and shut on Sundays after the 1906 law
+  (`art/facades.gd`);
+- winter scarves, shadows, people moving at what they do;
+- rain sends people without umbrellas hurrying under newspapers;
+- Les Halles' porters before dawn, and the demolition in 1971;
+- children with hoops by the school calendar, drinks on café tables by era and hour;
+- footprints in snow and rain (`world/footprints.gd`);
+- daylight that follows the seasons (`world/daylight.gd`).
+
+**Tests and tools.** About 7150 engine tests (CI fails on any script error as well as on a
 failed check); a data validator (including goal-key and duplicate-
 function checks); a screenshot smoke run; a playthrough bot that plays every life and
 chapter on every push; a balance simulator (`tools/balance_sim.py`); CI on GitHub Actions.
@@ -204,11 +233,11 @@ Windows PC through a device bridge (`C:\dev\sync-from-bundle.sh` applies
 plugin (`tools/run_tests_background.sh tests|smoke`) and in CI. Any setup that can run Godot
 headless works as well: `godot --headless --path . res://tests/test_runner.tscn`.
 
-### F. Next work (as planned on day 210)
+### F. Next work (as planned on day 216)
 
 1. The owner playtests the café shift and the demons; the Gallery (minigames) is otherwise on
    hold while the world and the lives get deeper (the owner's call, 22 December).
-2. Progress report 209–213; checkpoint 53 at day 212.
+2. Progress report 214–218 at day 218; checkpoint 55 at day 219.
 3. Keep deepening lives rather than adding artists; keep places tied to each life's work.
 4. Works still under copyright never get copied: original, history-based levels only.
 5. Publishing a new release (after v3.4.0) is the owner's call.
