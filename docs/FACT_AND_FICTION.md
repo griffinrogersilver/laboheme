@@ -1065,6 +1065,15 @@ Bills are only pasted up in Paris. Paris street plaques have been blue enamel wi
     Ulysses in 1922; Hadley's son was born in 1923; the biguine played at the Bal Nègre; the
     Malraux law of 1962 saved the Marais mansions; and Sartre moved upstairs at the Flore to
     escape visitors.
+  - Day 214's exchanges are also invented around real facts:
+    - Durand-Ruel kept buying the Impressionists when the sales at Drouot went badly.
+    - Zola researched Le Ventre de Paris (1873) at Les Halles.
+    - The 1874 show hung in Nadar's old studio.
+    - Tanguy gave painters credit.
+    - Valadon's son Maurice was born in 1883.
+    - Blanche kept the garden at Giverny after Monet died in 1926.
+    - Breton despised salons.
+    - Giacometti's thin figures date from 1947.
 
 ## Favours (day 212)
 
