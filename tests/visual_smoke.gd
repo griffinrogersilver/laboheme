@@ -357,6 +357,27 @@ func _ready() -> void:
 		main.player.position = Vector2(clampf(bt.position.x, 200, 560), bt.position.y - 40)
 		main.player.camera.reset_smoothing()
 	await _shot("36m_seine_boat_1887")
+	# Day 212: a bill and a street plaque on the Seine's walls, and two friends talking.
+	if not main.world.poster_layer.spots.is_empty():
+		main.player.position = main.world.poster_layer.spots[0]["pos"] + Vector2(4, 16)
+		main.player.camera.reset_smoothing()
+	await _frames(30)
+	await _shot("36n_poster_1887")
+	if main.world.npc_nodes.size() >= 2:
+		var na = main.world.npc_nodes[0]
+		var nb = main.world.npc_nodes[1]
+		na.npc_id = "van_gogh"
+		nb.npc_id = "theo"
+		var OHd = load("res://scripts/systems/overheard.gd").cfg()
+		OHd["pairs"].append({"a": "van_gogh", "b": "theo", "era": Game.era_id, "talk": [["Theo: (smoke test line)", "Van Gogh: (smoke test reply)"]]})
+		na.visible = true
+		nb.visible = true
+		na.position = main.player.position + Vector2(24, 0)
+		nb.position = main.player.position + Vector2(44, 0)
+		main.world.overheard_layer.listen()
+		await _frames(20)
+		OHd["pairs"].pop_back()
+	await _shot("36o_overheard")
 	Game.day = day_was2
 	Game.minute = 12 * 60
 	Game.era_id = "1874"
