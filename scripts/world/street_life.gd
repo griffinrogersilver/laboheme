@@ -198,12 +198,30 @@ func _step_children(delta: float) -> void:
 		if pp != null:
 			pp.queue_free()
 		var toy := Sprite2D.new()
-		toy.texture = _toy_texture(int(Game.era_id) <= 1929)
+		toy.texture = _snowball_texture() if Game.weather == "snow" else _toy_texture(int(Game.era_id) <= 1929)
 		toy.position = Vector2(7, -2)
 		toy.name = "toy"
 		s.add_child(toy)
 		w["speed"] = rng.randf_range(34.0, 50.0)
-		_note_once("children", "Children run past, bowling a hoop with a stick." if int(Game.era_id) <= 1929 else "Children run past, kicking a ball between them.")
+		if Game.weather == "snow":
+			_note_once("snowballs", "Children pelt each other with snowballs, and miss, and hit a gentleman's hat.")
+		else:
+			_note_once("children", "Children run past, bowling a hoop with a stick." if int(Game.era_id) <= 1929 else "Children run past, kicking a ball between them.")
+
+
+var _snowball: ImageTexture = null
+
+
+func _snowball_texture() -> ImageTexture:
+	if _snowball != null:
+		return _snowball
+	var img := Image.create(4, 4, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	for q in [Vector2i(1, 0), Vector2i(2, 0), Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1), Vector2i(0, 2), Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2), Vector2i(1, 3), Vector2i(2, 3)]:
+		img.set_pixelv(q, Color(0.97, 0.98, 1.0))
+	img.set_pixel(2, 2, Color(0.8, 0.84, 0.92))
+	_snowball = ImageTexture.create_from_image(img)
+	return _snowball
 
 
 var _toys := {}
