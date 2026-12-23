@@ -185,6 +185,7 @@ func _ready() -> void:
 	test_rain_hurry()
 	test_halles_dawn()
 	test_gossip_about_you()
+	test_timelines()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -4335,3 +4336,15 @@ func test_gossip_about_you() -> void:
 	Game.day += 1
 	check(OH.gossip().is_empty(), "and only about work done in this era")
 	Game.day = 1
+
+
+func test_timelines() -> void:
+	var TL = load("res://scripts/systems/timelines.gd")
+	for id in Data.character_order:
+		if id != "custom":
+			check(TL.cfg().get("lives", {}).get(id, []).size() >= 4, "%s has a real timeline" % id)
+	Game.new_game("van_gogh", {})
+	var t: String = TL.text()
+	check(t.contains("1887 — you are here") and t.find("1886") < t.find("you are here") and t.find("1888") > t.find("you are here"), "Vincent's Paris years, with Arles still ahead")
+	Game.new_game("custom", {"name": "X", "career": "poet", "era": "1887"})
+	check(TL.text() == "", "a life of your own makes its own timeline")

@@ -1120,3 +1120,10 @@ and tabacs were allowed to open, and they stay open.
 - The wholesale market moved to Rungis in 1969.
 - The pavilions were taken down from August 1971.
 - The hours shown (3 to 9 in the morning) and the cabbages in the crates are simplified.
+
+## The real life, year by year (day 213)
+
+`data/timelines.json` lists four to nine real dates for each life, shown at the end of the
+journal's Stories page. Each date has been checked against the standard biographies. Two notes:
+- Colette was the second woman in the Académie Goncourt, after Judith Gautier.
+- Kerlan's timeline is invented.

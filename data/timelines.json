@@ -1,0 +1,635 @@
+{
+ "note": "Day 213: the real life, year by year, shown in the journal's Stories page. Kerlan's is invented.",
+ "lives": {
+  "rimbaud": [
+   {
+    "year": 1854,
+    "text": "Born in Charleville, 20 October."
+   },
+   {
+    "year": 1870,
+    "text": "Runs away to Paris for the first time; ends up in Mazas prison."
+   },
+   {
+    "year": 1871,
+    "text": "Sends Verlaine his poems; comes to Paris in September with 'Le Bateau ivre'."
+   },
+   {
+    "year": 1873,
+    "text": "Verlaine shoots him in the wrist in Brussels. Une saison en enfer printed."
+   },
+   {
+    "year": 1874,
+    "text": "In London with Germain Nouveau, copying out the Illuminations."
+   },
+   {
+    "year": 1875,
+    "text": "Gives up poetry. Travels: Java, Cyprus, then Aden and Harar as a trader."
+   },
+   {
+    "year": 1891,
+    "text": "Dies in Marseille, 10 November, aged 37."
+   }
+  ],
+  "verlaine": [
+   {
+    "year": 1844,
+    "text": "Born in Metz, 30 March."
+   },
+   {
+    "year": 1866,
+    "text": "Poèmes saturniens, published by Lemerre."
+   },
+   {
+    "year": 1870,
+    "text": "Marries Mathilde Mauté."
+   },
+   {
+    "year": 1872,
+    "text": "Leaves for Belgium and London with Rimbaud."
+   },
+   {
+    "year": 1873,
+    "text": "Shoots Rimbaud in Brussels; two years in prison at Mons."
+   },
+   {
+    "year": 1874,
+    "text": "Romances sans paroles printed while he is in prison."
+   },
+   {
+    "year": 1884,
+    "text": "Les Poètes maudits makes Rimbaud's name."
+   },
+   {
+    "year": 1894,
+    "text": "Elected 'Prince of Poets'."
+   },
+   {
+    "year": 1896,
+    "text": "Dies in Paris, 8 January."
+   }
+  ],
+  "monet": [
+   {
+    "year": 1840,
+    "text": "Born in Paris, 14 November; grows up at Le Havre."
+   },
+   {
+    "year": 1867,
+    "text": "His son Jean is born; he and Camille are desperately poor."
+   },
+   {
+    "year": 1872,
+    "text": "Paints Impression, Sunrise at Le Havre."
+   },
+   {
+    "year": 1874,
+    "text": "The first Impressionist exhibition, at Nadar's old studio."
+   },
+   {
+    "year": 1879,
+    "text": "Camille dies at Vétheuil."
+   },
+   {
+    "year": 1883,
+    "text": "Moves to Giverny."
+   },
+   {
+    "year": 1899,
+    "text": "Begins the water-lily series."
+   },
+   {
+    "year": 1926,
+    "text": "Dies at Giverny, 5 December."
+   }
+  ],
+  "renoir": [
+   {
+    "year": 1841,
+    "text": "Born in Limoges, 25 February; paints porcelain as a boy in Paris."
+   },
+   {
+    "year": 1874,
+    "text": "Shows La Loge at the first Impressionist exhibition."
+   },
+   {
+    "year": 1876,
+    "text": "Bal du moulin de la Galette."
+   },
+   {
+    "year": 1881,
+    "text": "Le Déjeuner des canotiers."
+   },
+   {
+    "year": 1885,
+    "text": "His son Pierre is born to Aline Charigot."
+   },
+   {
+    "year": 1890,
+    "text": "Marries Aline."
+   },
+   {
+    "year": 1907,
+    "text": "Settles at Les Collettes in Cagnes."
+   },
+   {
+    "year": 1919,
+    "text": "Dies at Cagnes, 3 December."
+   }
+  ],
+  "cezanne": [
+   {
+    "year": 1839,
+    "text": "Born in Aix-en-Provence, 19 January."
+   },
+   {
+    "year": 1861,
+    "text": "First stay in Paris, urged on by Zola."
+   },
+   {
+    "year": 1872,
+    "text": "Paints with Pissarro at Pontoise and Auvers; his son Paul is born."
+   },
+   {
+    "year": 1874,
+    "text": "Shows The House of the Hanged Man at the first Impressionist exhibition."
+   },
+   {
+    "year": 1886,
+    "text": "Zola's L'Œuvre ends their friendship. Marries Hortense; his father dies."
+   },
+   {
+    "year": 1895,
+    "text": "Vollard gives him his first one-man show."
+   },
+   {
+    "year": 1906,
+    "text": "Dies in Aix, 22 October, after painting in a storm."
+   }
+  ],
+  "van_gogh": [
+   {
+    "year": 1853,
+    "text": "Born in Zundert, 30 March."
+   },
+   {
+    "year": 1880,
+    "text": "Decides to become an artist."
+   },
+   {
+    "year": 1885,
+    "text": "The Potato Eaters, at Nuenen."
+   },
+   {
+    "year": 1886,
+    "text": "Arrives in Paris to live with Theo; studies at Cormon's."
+   },
+   {
+    "year": 1888,
+    "text": "Leaves for Arles in February. Gauguin comes; the ear, in December."
+   },
+   {
+    "year": 1889,
+    "text": "Saint-Rémy asylum: The Starry Night."
+   },
+   {
+    "year": 1890,
+    "text": "Dies at Auvers-sur-Oise, 29 July."
+   }
+  ],
+  "lautrec": [
+   {
+    "year": 1864,
+    "text": "Born in Albi, 24 November."
+   },
+   {
+    "year": 1878,
+    "text": "Breaks his left thigh; the right the next year. His legs stop growing."
+   },
+   {
+    "year": 1882,
+    "text": "Studies with Bonnat, then Cormon."
+   },
+   {
+    "year": 1884,
+    "text": "Settles in Montmartre."
+   },
+   {
+    "year": 1891,
+    "text": "The Moulin Rouge poster makes him famous."
+   },
+   {
+    "year": 1899,
+    "text": "Confined to a clinic at Neuilly."
+   },
+   {
+    "year": 1901,
+    "text": "Dies at Malromé, 9 September."
+   }
+  ],
+  "valadon": [
+   {
+    "year": 1865,
+    "text": "Born at Bessines, 23 September; grows up in Montmartre."
+   },
+   {
+    "year": 1880,
+    "text": "A fall ends her work as a circus acrobat; she becomes a model."
+   },
+   {
+    "year": 1883,
+    "text": "Her son Maurice is born."
+   },
+   {
+    "year": 1894,
+    "text": "First woman admitted to the Société nationale des beaux-arts."
+   },
+   {
+    "year": 1909,
+    "text": "Leaves her husband for André Utter."
+   },
+   {
+    "year": 1912,
+    "text": "The studio on rue Cortot."
+   },
+   {
+    "year": 1938,
+    "text": "Dies in Paris, 7 April."
+   }
+  ],
+  "satie": [
+   {
+    "year": 1866,
+    "text": "Born in Honfleur, 17 May."
+   },
+   {
+    "year": 1887,
+    "text": "Leaves home for Montmartre; plays at the Chat Noir. The Sarabandes."
+   },
+   {
+    "year": 1888,
+    "text": "The Gymnopédies."
+   },
+   {
+    "year": 1898,
+    "text": "Moves to Arcueil."
+   },
+   {
+    "year": 1917,
+    "text": "Parade, with Cocteau and Picasso."
+   },
+   {
+    "year": 1924,
+    "text": "Relâche."
+   },
+   {
+    "year": 1925,
+    "text": "Dies in Paris, 1 July."
+   }
+  ],
+  "stein": [
+   {
+    "year": 1874,
+    "text": "Born in Allegheny, Pennsylvania, 3 February."
+   },
+   {
+    "year": 1903,
+    "text": "Settles at 27 rue de Fleurus with her brother Leo."
+   },
+   {
+    "year": 1906,
+    "text": "Picasso's portrait of her."
+   },
+   {
+    "year": 1907,
+    "text": "Meets Alice B. Toklas."
+   },
+   {
+    "year": 1925,
+    "text": "The Making of Americans published."
+   },
+   {
+    "year": 1933,
+    "text": "The Autobiography of Alice B. Toklas, a bestseller."
+   },
+   {
+    "year": 1946,
+    "text": "Dies at Neuilly, 27 July."
+   }
+  ],
+  "hemingway": [
+   {
+    "year": 1899,
+    "text": "Born in Oak Park, Illinois, 21 July."
+   },
+   {
+    "year": 1921,
+    "text": "Marries Hadley; they sail for Paris."
+   },
+   {
+    "year": 1922,
+    "text": "Hadley loses his manuscripts at the Gare de Lyon."
+   },
+   {
+    "year": 1925,
+    "text": "In Our Time published in New York."
+   },
+   {
+    "year": 1926,
+    "text": "The Sun Also Rises."
+   },
+   {
+    "year": 1927,
+    "text": "Divorces Hadley, marries Pauline Pfeiffer."
+   },
+   {
+    "year": 1929,
+    "text": "A Farewell to Arms."
+   },
+   {
+    "year": 1961,
+    "text": "Dies in Ketchum, Idaho."
+   }
+  ],
+  "fitzgerald": [
+   {
+    "year": 1896,
+    "text": "Born in St. Paul, Minnesota, 24 September."
+   },
+   {
+    "year": 1920,
+    "text": "This Side of Paradise; marries Zelda."
+   },
+   {
+    "year": 1925,
+    "text": "The Great Gatsby; meets Hemingway in Paris."
+   },
+   {
+    "year": 1930,
+    "text": "Zelda's breakdown."
+   },
+   {
+    "year": 1934,
+    "text": "Tender Is the Night."
+   },
+   {
+    "year": 1940,
+    "text": "Dies in Hollywood, 21 December."
+   }
+  ],
+  "colette": [
+   {
+    "year": 1873,
+    "text": "Born at Saint-Sauveur-en-Puisaye, 28 January."
+   },
+   {
+    "year": 1893,
+    "text": "Marries Willy, who publishes her Claudine novels under his name."
+   },
+   {
+    "year": 1906,
+    "text": "On the music-hall stage."
+   },
+   {
+    "year": 1920,
+    "text": "Chéri."
+   },
+   {
+    "year": 1925,
+    "text": "Meets Maurice Goudeket."
+   },
+   {
+    "year": 1945,
+    "text": "Elected to the Académie Goncourt; its president from 1949."
+   },
+   {
+    "year": 1954,
+    "text": "Dies in Paris, 3 August; a state funeral."
+   }
+  ],
+  "baker": [
+   {
+    "year": 1906,
+    "text": "Born in St. Louis, Missouri, 3 June."
+   },
+   {
+    "year": 1925,
+    "text": "La Revue Nègre at the Théâtre des Champs-Élysées."
+   },
+   {
+    "year": 1926,
+    "text": "The banana skirt at the Folies Bergère."
+   },
+   {
+    "year": 1937,
+    "text": "Becomes French."
+   },
+   {
+    "year": 1940,
+    "text": "Joins the Resistance."
+   },
+   {
+    "year": 1947,
+    "text": "Buys Les Milandes; marries Jo Bouillon."
+   },
+   {
+    "year": 1963,
+    "text": "Speaks at the March on Washington."
+   },
+   {
+    "year": 1975,
+    "text": "Dies in Paris, 12 April."
+   }
+  ],
+  "picasso": [
+   {
+    "year": 1881,
+    "text": "Born in Málaga, 25 October."
+   },
+   {
+    "year": 1904,
+    "text": "Settles at the Bateau-Lavoir."
+   },
+   {
+    "year": 1907,
+    "text": "Les Demoiselles d'Avignon."
+   },
+   {
+    "year": 1918,
+    "text": "Marries Olga Khokhlova."
+   },
+   {
+    "year": 1937,
+    "text": "Guernica."
+   },
+   {
+    "year": 1946,
+    "text": "Begins working in clay at Madoura, Vallauris."
+   },
+   {
+    "year": 1973,
+    "text": "Dies at Mougins, 8 April."
+   }
+  ],
+  "kiki": [
+   {
+    "year": 1901,
+    "text": "Born Alice Prin in Châtillon-sur-Seine, 2 October."
+   },
+   {
+    "year": 1921,
+    "text": "Meets Man Ray."
+   },
+   {
+    "year": 1924,
+    "text": "Le Violon d'Ingres."
+   },
+   {
+    "year": 1927,
+    "text": "Her paintings shown at Henri Broca's gallery."
+   },
+   {
+    "year": 1929,
+    "text": "Her memoirs; crowned Queen of Montparnasse."
+   },
+   {
+    "year": 1953,
+    "text": "Dies in Paris, 29 April."
+   }
+  ],
+  "dali": [
+   {
+    "year": 1904,
+    "text": "Born in Figueres, 11 May."
+   },
+   {
+    "year": 1929,
+    "text": "Un Chien andalou; meets Gala at Cadaqués; joins the Surrealists."
+   },
+   {
+    "year": 1931,
+    "text": "The Persistence of Memory."
+   },
+   {
+    "year": 1934,
+    "text": "Marries Gala in a civil ceremony."
+   },
+   {
+    "year": 1969,
+    "text": "Buys the castle at Púbol for Gala."
+   },
+   {
+    "year": 1974,
+    "text": "Opens his Theatre-Museum in Figueres."
+   },
+   {
+    "year": 1989,
+    "text": "Dies in Figueres, 23 January."
+   }
+  ],
+  "beauvoir": [
+   {
+    "year": 1908,
+    "text": "Born in Paris, 9 January."
+   },
+   {
+    "year": 1929,
+    "text": "Meets Sartre; second in the agrégation, behind him."
+   },
+   {
+    "year": 1943,
+    "text": "She Came to Stay."
+   },
+   {
+    "year": 1947,
+    "text": "First journey to America; meets Nelson Algren."
+   },
+   {
+    "year": 1949,
+    "text": "The Second Sex."
+   },
+   {
+    "year": 1954,
+    "text": "The Mandarins wins the Goncourt."
+   },
+   {
+    "year": 1971,
+    "text": "Signs the Manifesto of the 343."
+   },
+   {
+    "year": 1986,
+    "text": "Dies in Paris, 14 April."
+   }
+  ],
+  "sartre": [
+   {
+    "year": 1905,
+    "text": "Born in Paris, 21 June."
+   },
+   {
+    "year": 1938,
+    "text": "Nausea."
+   },
+   {
+    "year": 1943,
+    "text": "Being and Nothingness."
+   },
+   {
+    "year": 1945,
+    "text": "Founds Les Temps modernes."
+   },
+   {
+    "year": 1964,
+    "text": "Refuses the Nobel Prize."
+   },
+   {
+    "year": 1971,
+    "text": "The first volumes of his Flaubert."
+   },
+   {
+    "year": 1980,
+    "text": "Dies in Paris, 15 April."
+   }
+  ],
+  "morrison": [
+   {
+    "year": 1943,
+    "text": "Born in Melbourne, Florida, 8 December."
+   },
+   {
+    "year": 1965,
+    "text": "Founds the Doors in Los Angeles."
+   },
+   {
+    "year": 1967,
+    "text": "'Light My Fire'."
+   },
+   {
+    "year": 1971,
+    "text": "L.A. Woman; moves to Paris in March."
+   },
+   {
+    "year": 1971,
+    "text": "Dies in Paris, 3 July; buried at Père Lachaise."
+   }
+  ],
+  "kerlan": [
+   {
+    "year": 1944,
+    "text": "Born in Brest (invented life)."
+   },
+   {
+    "year": 1964,
+    "text": "Comes to Paris with a borrowed guitar."
+   },
+   {
+    "year": 1968,
+    "text": "Sings in the streets in May."
+   },
+   {
+    "year": 1971,
+    "text": "The Breton folk revival is everywhere."
+   }
+  ]
+ }
+}
