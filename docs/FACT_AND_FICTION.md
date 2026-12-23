@@ -1180,3 +1180,5 @@ Women passers-by wear the shape of their decade:
 - the mini skirt, from the mid-1960s.
 
 Suppers (day 219): friends invite you to supper at their haunt. The dishes follow each era: pot-au-feu and blanquette, onion soup at Les Halles, choucroute in the 1920s brasseries, rationing in 1947 (bread rationing in France lasted until 1949), couscous on rue Mouffetard in 1971.
+
+Washing at the windows (day 219): on dry days, washing hangs out from the windows of the old plaster and timber houses, as it did in Montmartre and the poorer quarters.
