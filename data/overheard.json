@@ -484,6 +484,266 @@
      "Morrison: I used to. Now I just listen."
     ]
    ]
+  },
+  {
+   "a": "pillet",
+   "b": "durand_ruel",
+   "era": "1872",
+   "talk": [
+    [
+     "Pillet: Your Impressionists won't fetch fifty francs at Drouot.",
+     "Durand-Ruel: Then I'll buy them at fifty, and wait."
+    ]
+   ]
+  },
+  {
+   "a": "durand_ruel",
+   "b": "rose",
+   "era": "1872",
+   "talk": [
+    [
+     "Madame Rose: You've a painting for my wall, Monsieur?",
+     "Durand-Ruel: You'd never part with it, madame. That's how you'd know it was good."
+    ]
+   ]
+  },
+  {
+   "a": "zola",
+   "b": "bastien",
+   "era": "1872",
+   "talk": [
+    [
+     "Zola: How many cabbages come through here in a night?",
+     "Bastien: Ask the cabbages, Monsieur. I just carry them."
+    ],
+    [
+     "Bastien: You're writing a book about us?",
+     "Zola: About the belly of Paris. You're in it."
+    ]
+   ]
+  },
+  {
+   "a": "pillet",
+   "b": "durand_ruel",
+   "era": "1874",
+   "talk": [
+    [
+     "Durand-Ruel: They've hung their own show at Nadar's old studio.",
+     "Pillet: Then they've hung themselves."
+    ]
+   ]
+  },
+  {
+   "a": "leroy",
+   "b": "lemerre",
+   "era": "1874",
+   "talk": [
+    [
+     "Lemerre: You were cruel to those painters.",
+     "Leroy: I was funny. In Paris that's crueller."
+    ]
+   ]
+  },
+  {
+   "a": "nadar",
+   "b": "jules_frame",
+   "era": "1874",
+   "talk": [
+    [
+     "Nadar: Hang the Monet lower. People must see the water.",
+     "Jules: It's a sunrise, Monsieur.",
+     "Nadar: Then higher."
+    ]
+   ]
+  },
+  {
+   "a": "monet",
+   "b": "celeste",
+   "era": "1874",
+   "talk": [
+    [
+     "Céleste: You'll paint me again?",
+     "Monet: If the river lets me."
+    ]
+   ]
+  },
+  {
+   "a": "salis",
+   "b": "agostina",
+   "era": "1887",
+   "talk": [
+    [
+     "Salis: Your café's full of Dutchmen with paint on their cuffs.",
+     "Agostina: Better than your poets with debts on theirs."
+    ]
+   ]
+  },
+  {
+   "a": "cormon",
+   "b": "durand_ruel",
+   "era": "1887",
+   "talk": [
+    [
+     "Cormon: My students want to paint like your Impressionists.",
+     "Durand-Ruel: Then you'll soon have rich students."
+    ]
+   ]
+  },
+  {
+   "a": "tanguy",
+   "b": "firmin",
+   "era": "1887",
+   "talk": [
+    [
+     "Firmin: You give the paint away, Père Tanguy.",
+     "Tanguy: I give it to painters. It comes to the same."
+    ]
+   ]
+  },
+  {
+   "a": "valadon",
+   "b": "barnabe",
+   "era": "1887",
+   "talk": [
+    [
+     "Barnabé: Your boy's been climbing my fences again.",
+     "Valadon: He'll climb all Montmartre one day."
+    ]
+   ]
+  },
+  {
+   "a": "blanche",
+   "b": "gaspard",
+   "era": "1925",
+   "talk": [
+    [
+     "Blanche: He wants the willow branches thinned.",
+     "Gaspard: He wanted them thicker last week.",
+     "Blanche: That was last week's light."
+    ]
+   ]
+  },
+  {
+   "a": "blanche",
+   "b": "gaspard",
+   "era": "1929",
+   "talk": [
+    [
+     "Gaspard: The lilies don't know he's gone.",
+     "Blanche: We'll keep them as he liked. That's the job now."
+    ]
+   ]
+  },
+  {
+   "a": "picasso",
+   "b": "utrillo",
+   "era": "1925",
+   "talk": [
+    [
+     "Picasso: You paint the same street a hundred times.",
+     "Utrillo: And you paint a hundred faces in one."
+    ]
+   ]
+  },
+  {
+   "a": "simenon",
+   "b": "bourdelle",
+   "era": "1925",
+   "talk": [
+    [
+     "Bourdelle: How many books this month, young man?",
+     "Simenon: Four. Five if it rains."
+    ]
+   ]
+  },
+  {
+   "a": "goudeket",
+   "b": "margot",
+   "era": "1925",
+   "talk": [
+    [
+     "Margot: Who's the pearl man with a book?",
+     "Goudeket: Nobody yet. Ask me in a year."
+    ]
+   ]
+  },
+  {
+   "a": "bunuel",
+   "b": "kiki",
+   "era": "1929",
+   "talk": [
+    [
+     "Kiki: Put me in your film.",
+     "Buñuel: You wouldn't like the ending.",
+     "Kiki: I never do."
+    ]
+   ]
+  },
+  {
+   "a": "stein",
+   "b": "breton",
+   "era": "1929",
+   "talk": [
+    [
+     "Breton: Your salon is too bourgeois, madame.",
+     "Stein: Yes. Do have some cake."
+    ]
+   ]
+  },
+  {
+   "a": "pauline",
+   "b": "toklas",
+   "era": "1929",
+   "talk": [
+    [
+     "Pauline: Ernest sends his regards.",
+     "Toklas: How kind of him to send them."
+    ]
+   ]
+  },
+  {
+   "a": "man_ray",
+   "b": "miro",
+   "era": "1929",
+   "talk": [
+    [
+     "Man Ray: Hold still. I want your shadow too.",
+     "Miró: Take it. I have another."
+    ]
+   ]
+  },
+  {
+   "a": "broca",
+   "b": "marcel",
+   "era": "1929",
+   "talk": [
+    [
+     "Broca: Put Kiki's pictures up in the café, Marcel.",
+     "Marcel: The patron says only if she sings."
+    ]
+   ]
+  },
+  {
+   "a": "giacometti",
+   "b": "francoise",
+   "era": "1947",
+   "talk": [
+    [
+     "Françoise: Why are your figures so thin?",
+     "Giacometti: That's how far away people are."
+    ]
+   ]
+  },
+  {
+   "a": "odile",
+   "b": "queneau",
+   "era": "1947",
+   "talk": [
+    [
+     "Odile: Can I photograph you reading?",
+     "Queneau: Only if you don't ask what I'm reading. It's my own book."
+    ]
+   ]
   }
  ]
 }
