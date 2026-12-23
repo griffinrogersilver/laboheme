@@ -171,6 +171,7 @@ func _ready() -> void:
 	test_cafe_job()
 	test_close_lines()
 	test_press()
+	test_letters()
 	test_demons()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
@@ -3702,6 +3703,32 @@ func test_demons() -> void:
 	check(DM.key() == "monet_1925" and DM.mine().get("name", "") == "The Dimming", "in 1925 Monet's demon is the dimming of his eyes")
 	Game.bump("step_done:monet_1925:studio")
 	check(DM.check() and DM.is_near(), "it comes after the days in the big studio")
+	Game.ui_lock = 0
+
+
+func test_letters() -> void:
+	var LE = load("res://scripts/systems/letters.gd")
+	for id in Data.character_order:
+		if id != "custom":
+			check(LE.cfg().get("lives", {}).get(id, []).size() >= 2, "%s gets letters" % id)
+	Game.new_game("cezanne", {})
+	Game.ui_lock = 0
+	Game.day = 1
+	check(not LE.morning(), "no post on the first morning")
+	Game.day = 5
+	check(LE.morning() and not LE.waiting().is_empty() and LE.actions_at("home").size() == 1, "a letter comes, and waits at home")
+	var money := Game.money
+	var first: String = LE.waiting()["id"]
+	LE.perform({})
+	check(LE.waiting().is_empty() and Game.has_flag("letter_read:" + first), "reading it clears it")
+	Game.day = 6
+	check(not LE.morning(), "the next one waits a few days")
+	Game.day = 9
+	check(LE.morning() and String(LE.waiting()["id"]) != first, "then another, a different one")
+	LE.perform({})
+	check(Game.money > money, "your father's allowance arrives with the post")
+	Game.era_id = "1874"
+	check(LE.mine().is_empty(), "letters are for the life's own era")
 	Game.ui_lock = 0
 
 

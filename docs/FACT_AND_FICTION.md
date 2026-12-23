@@ -916,3 +916,14 @@ All are real; the wording is the game's, and the order they come in is not the c
 night two policemen walk their round. Paris's sergents de ville were renamed gardiens de la paix
 in 1870 (the game's name for them in 1872–1887); later the game calls them agents, in the caped
 pèlerine. The people are invented.
+
+## Letters (day 211)
+
+Every few days a letter comes for the life you're playing (data/letters.json), from someone who
+really wrote to them: Izambard and Verlaine to Rimbaud; Manet, Boudin and Durand-Ruel to Monet;
+Zola, Pissarro and his father to Cézanne; Van Gogh's mother in Breda and his sister Wil; Pound and
+Max Perkins to Hemingway; Perkins and Edmund Wilson to Fitzgerald; Ravel and Marguerite Moreno to
+Colette; Edward Titus (who published Kiki's memoirs in English, 1930) to Kiki; Lorca (in New York,
+1929) and Dalí's father; Algren to Beauvoir; Camus and Genet to Sartre; Michael McClure to
+Morrison. The correspondences are real; the letters' words are the game's, and a few writers
+(Kiki's correspondent in Châtillon, the student in Lyon, Scottie's nanny) are invented.
