@@ -1044,12 +1044,16 @@ for _p in (load("overheard.json") or {}).get("pairs", []):
 
 # Day 212: favours are done at a place in the quarter, with known kinds of reward.
 _seine_slots = set((load("scenes/seine.json") or {}).get("slots", {}).values())
-for _cid, _fs in (load("favours.json") or {}).get("lives", {}).items():
-    if _cid not in characters:
+import glob as _glob, os as _os
+_all_places = set(_seine_slots) | {l.get("id") for l in (load("locations.json") or [])}
+for _sf in _glob.glob(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "data", "scenes", "*.json")):
+    _all_places |= set((json.load(open(_sf, encoding="utf-8")).get("slots", {}) or {}).values())
+for _cid, _fs in list((load("favours.json") or {}).get("lives", {}).items()) + list((load("favours.json") or {}).get("chapters", {}).items()):
+    if _cid not in characters and _cid not in plots:
         errors.append(f"favours: unknown life {_cid}")
     for _f in _fs:
-        if _f.get("at") not in _seine_slots:
-            errors.append(f"favour {_f.get('id')}: {_f.get('at')} is not on the quai")
+        if _f.get("at") not in _all_places:
+            errors.append(f"favour {_f.get('id')}: no place {_f.get('at')}")
         for _ek in _f.get("effects", {}):
             if _ek not in ("money", "rep", "needs", "xp"):
                 errors.append(f"favour {_f.get('id')}: unknown effect {_ek}")
