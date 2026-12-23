@@ -991,6 +991,11 @@ for _n in _npc_list:
         if not isinstance(_l, str) or len(_l) < 12:
             errors.append(f"npc {_n['id']}: a close line is too short")
 
+# Day 211: the morning papers have news in every era.
+for _e in eras:
+    if len((load("headlines.json") or {}).get("eras", {}).get(_e, [])) < 6:
+        errors.append(f"headlines: fewer than six for {_e}")
+
 # Day 210: daily habits name real lives, places and eras, with hours in 0-23 and every card written.
 _locs = {l["id"] for l in (load("locations.json") or [])}
 _hids = set()

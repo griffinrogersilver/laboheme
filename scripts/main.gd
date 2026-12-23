@@ -25,6 +25,7 @@ const Routines = preload("res://scripts/systems/routines.gd")
 const CafeJob = preload("res://scripts/systems/cafe_job.gd")
 
 const Demons = preload("res://scripts/systems/demons.gd")
+const Press = preload("res://scripts/systems/press.gd")
 
 var world
 var player
@@ -89,6 +90,7 @@ func _ready() -> void:
 	Events.plot_advanced.connect(func(_p, _s): History.deliver())
 	Events.day_started.connect(func(_d): History.deliver())
 	Events.day_started.connect(func(_d): Demons.check())   # day 210: the inner demon comes
+	Events.day_started.connect(func(_d): Press.morning())   # day 211: the morning papers
 	Events.minigame_requested.connect(_open_demon)
 
 
