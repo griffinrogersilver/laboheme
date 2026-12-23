@@ -5,20 +5,135 @@
  "staff_meal": 30,
  "tiredness": 22,
  "eras": {
-  "1872": {"menu": ["coffee", "wine", "absinthe", "bread"], "regular": "an old Communard who has read everything"},
-  "1874": {"menu": ["coffee", "wine", "absinthe", "beer"], "regular": "a retired engraver who argues about Manet"},
-  "1887": {"menu": ["coffee", "wine", "absinthe", "beer"], "regular": "a model between sittings"},
-  "1925": {"menu": ["creme", "cocktail", "wine", "croissant"], "regular": "an American student with a notebook"},
-  "1929": {"menu": ["creme", "cocktail", "wine", "croissant"], "regular": "a Russian émigré who drives a taxi"},
-  "1947": {"menu": ["creme", "chocolate", "wine", "omelette"], "regular": "a young philosophy student in a black polo neck"},
-  "1971": {"menu": ["creme", "chocolate", "beer", "omelette"], "regular": "a student from the barricades of '68"}
+  "1872": {
+   "menu": [
+    "coffee",
+    "wine",
+    "absinthe",
+    "bread"
+   ],
+   "regular": "an old Communard who has read everything",
+   "famous": [
+    "Verlaine",
+    "Rimbaud",
+    "Courbet, just out of prison"
+   ]
+  },
+  "1874": {
+   "menu": [
+    "coffee",
+    "wine",
+    "absinthe",
+    "beer"
+   ],
+   "regular": "a retired engraver who argues about Manet",
+   "famous": [
+    "Manet",
+    "Degas",
+    "Zola"
+   ]
+  },
+  "1887": {
+   "menu": [
+    "coffee",
+    "wine",
+    "absinthe",
+    "beer"
+   ],
+   "regular": "a model between sittings",
+   "famous": [
+    "Van Gogh",
+    "Lautrec",
+    "Émile Bernard"
+   ]
+  },
+  "1925": {
+   "menu": [
+    "creme",
+    "cocktail",
+    "wine",
+    "croissant"
+   ],
+   "regular": "an American student with a notebook",
+   "famous": [
+    "Hemingway",
+    "Foujita",
+    "Kiki"
+   ]
+  },
+  "1929": {
+   "menu": [
+    "creme",
+    "cocktail",
+    "wine",
+    "croissant"
+   ],
+   "regular": "a Russian émigré who drives a taxi",
+   "famous": [
+    "Man Ray",
+    "Kiki",
+    "Picasso"
+   ]
+  },
+  "1947": {
+   "menu": [
+    "creme",
+    "chocolate",
+    "wine",
+    "omelette"
+   ],
+   "regular": "a young philosophy student in a black polo neck",
+   "famous": [
+    "Sartre",
+    "Simone de Beauvoir",
+    "Camus"
+   ]
+  },
+  "1971": {
+   "menu": [
+    "creme",
+    "chocolate",
+    "beer",
+    "omelette"
+   ],
+   "regular": "a student from the barricades of '68",
+   "famous": [
+    "Juliette Gréco",
+    "Marguerite Duras",
+    "Jean-Luc Godard"
+   ]
+  }
  },
  "looks": [
-  {"coat": "#3a3a4a", "hat": "#1a1a1a", "beard": true},
-  {"coat": "#6a3a3a", "dress": true, "hair": "#3a2010"},
-  {"coat": "#2a4a3a", "hair": "#c8a060"},
-  {"coat": "#5a4a6a", "dress": true, "hair": "#101010"},
-  {"coat": "#4a4030", "hat": "#3a3020"},
-  {"coat": "#7a6a50", "hair": "#6a4a30", "beard": true}
- ]
+  {
+   "coat": "#3a3a4a",
+   "hat": "#1a1a1a",
+   "beard": true
+  },
+  {
+   "coat": "#6a3a3a",
+   "dress": true,
+   "hair": "#3a2010"
+  },
+  {
+   "coat": "#2a4a3a",
+   "hair": "#c8a060"
+  },
+  {
+   "coat": "#5a4a6a",
+   "dress": true,
+   "hair": "#101010"
+  },
+  {
+   "coat": "#4a4030",
+   "hat": "#3a3020"
+  },
+  {
+   "coat": "#7a6a50",
+   "hair": "#6a4a30",
+   "beard": true
+  }
+ ],
+ "promotion_at": 5,
+ "head_waiter_wage": 6.0
 }

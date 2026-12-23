@@ -1213,6 +1213,232 @@
     "text": "At the café a producer tells you again: sing in English and you'll sell records. You order another coffee and don't answer.",
     "need": "inspiration"
    }
+  ],
+  "custom": [
+   {
+    "id": "custom_1872_home",
+    "era": "1872",
+    "location": "home",
+    "title": "Rent day",
+    "text": "The concierge knocks: rent, and news. Her nephew was a Communard; he's in New Caledonia now. She asks you to write him a letter, because she can't.",
+    "need": "social"
+   },
+   {
+    "id": "custom_1872_quay",
+    "era": "1872",
+    "location": "quay",
+    "title": "The burnt city",
+    "text": "Along the quai you pass the black shell of the Tuileries and the scaffolding on the Hôtel de Ville. Paris is rebuilding itself, and so are you.",
+    "need": "inspiration"
+   },
+   {
+    "id": "custom_1872_cafe",
+    "era": "1872",
+    "location": "cafe",
+    "title": "The Rat Mort",
+    "text": "Someone at the next table is reciting a poem nobody understands, standing on a chair. The waiter waits for him to finish, then takes his order.",
+    "need": "social"
+   },
+   {
+    "id": "custom_1872_market",
+    "era": "1872",
+    "location": "market",
+    "title": "Les Halles at dawn",
+    "text": "You go to Les Halles at five, when the market porters are drinking onion soup, and fill a notebook with their faces.",
+    "need": "inspiration"
+   },
+   {
+    "id": "custom_1874_gallery",
+    "era": "1874",
+    "location": "gallery",
+    "title": "Nadar's",
+    "text": "You go to see the painters at Nadar's. People are laughing out loud at the pictures. You stand in front of one for a long time and don't laugh.",
+    "need": "inspiration"
+   },
+   {
+    "id": "custom_1874_cafe",
+    "era": "1874",
+    "location": "cafe",
+    "title": "The Guerbois",
+    "text": "At the Café Guerbois the painters argue on Thursdays. You sit two tables away and listen to every word.",
+    "need": "social"
+   },
+   {
+    "id": "custom_1874_park",
+    "era": "1874",
+    "location": "park",
+    "title": "The Luxembourg",
+    "text": "Students, nannies, old soldiers, a man feeding sparrows from his hat. You draw them all and nobody minds.",
+    "need": "inspiration"
+   },
+   {
+    "id": "custom_1874_home",
+    "era": "1874",
+    "location": "home",
+    "title": "A cold room",
+    "text": "The stove smokes and the window won't shut. You work in your coat. One day you'll have a studio with north light.",
+    "need": "energy"
+   },
+   {
+    "id": "custom_1887_galette",
+    "era": "1887",
+    "location": "galette",
+    "title": "The Galette",
+    "text": "Sunday dancing at the Moulin de la Galette: the girls from the laundries, the boys from the workshops, a lamp-lit garden, a band that never stops.",
+    "need": "social"
+   },
+   {
+    "id": "custom_1887_cafe",
+    "era": "1887",
+    "location": "cafe",
+    "title": "The Tambourin",
+    "text": "The tables at the Tambourin are shaped like tambourines, and the walls are covered with Japanese prints someone has pinned up. You hear it was a Dutch painter.",
+    "need": "inspiration"
+   },
+   {
+    "id": "custom_1887_quay",
+    "era": "1887",
+    "location": "quay",
+    "title": "The tower",
+    "text": "From the quay you can see the foundations of Monsieur Eiffel's tower going in on the Champ-de-Mars. Half Paris says it'll be hideous. You go and watch them work.",
+    "need": "inspiration"
+   },
+   {
+    "id": "custom_1887_cabaret",
+    "era": "1887",
+    "location": "cabaret",
+    "title": "The Mirliton",
+    "text": "At Bruant's cabaret the singer insults everyone who comes in. You get insulted too, and feel you've arrived.",
+    "need": "social"
+   },
+   {
+    "id": "custom_1925_cafe",
+    "era": "1925",
+    "location": "cafe",
+    "title": "The Dôme",
+    "text": "At the Dôme the Americans talk about money and the Russians talk about the revolution. Nobody talks about painting, and everyone's a painter.",
+    "need": "social"
+   },
+   {
+    "id": "custom_1925_quay",
+    "era": "1925",
+    "location": "quay",
+    "title": "The exhibition",
+    "text": "The Decorative Arts exhibition fills both banks of the Seine with pavilions that look like jewel boxes. You walk it twice.",
+    "need": "inspiration"
+   },
+   {
+    "id": "custom_1925_home",
+    "era": "1925",
+    "location": "home",
+    "title": "Your hotel room",
+    "text": "A room in a hotel in Montparnasse, a bed, a table, a basin, a window over the courtyard. It's enough.",
+    "need": "energy"
+   },
+   {
+    "id": "custom_1925_cabaret",
+    "era": "1925",
+    "location": "cabaret",
+    "title": "Jazz",
+    "text": "A dance hall in the rue de Lappe, an accordion and a saxophone taking turns, and an American who teaches you the Charleston badly.",
+    "need": "social"
+   },
+   {
+    "id": "custom_1929_cafe",
+    "era": "1929",
+    "location": "cafe",
+    "title": "La Coupole",
+    "text": "La Coupole, two years old and enormous, serves four hundred people at once. Somewhere in the noise you hear someone say the American banks are in trouble.",
+    "need": "social"
+   },
+   {
+    "id": "custom_1929_park",
+    "era": "1929",
+    "location": "park",
+    "title": "The Luxembourg in autumn",
+    "text": "The chestnut leaves come down. You sketch the old men playing boules and think about going home, and don't.",
+    "need": "inspiration"
+   },
+   {
+    "id": "custom_1929_bookshop",
+    "era": "1929",
+    "location": "bookshop",
+    "title": "Shakespeare and Company",
+    "text": "At Sylvia Beach's shop you read Ulysses in the corner because you can't afford to buy it. She pretends not to notice.",
+    "need": "inspiration"
+   },
+   {
+    "id": "custom_1929_home",
+    "era": "1929",
+    "location": "home",
+    "title": "A letter from home",
+    "text": "A letter from home asks when you'll get a real job. You write back about the light on the Seine, which isn't an answer.",
+    "need": "social"
+   },
+   {
+    "id": "custom_1947_cafe",
+    "era": "1947",
+    "location": "cafe",
+    "title": "The Flore",
+    "text": "The Flore's upstairs is full of people writing. Downstairs is full of people looking at them. You sit downstairs, with your notebook.",
+    "need": "inspiration"
+   },
+   {
+    "id": "custom_1947_market",
+    "era": "1947",
+    "location": "market",
+    "title": "The bread queue",
+    "text": "You queue for your two hundred grams of bread with a woman who was in the Resistance and a man who wasn't, and they don't speak.",
+    "need": "social"
+   },
+   {
+    "id": "custom_1947_cabaret",
+    "era": "1947",
+    "location": "cabaret",
+    "title": "The cellar",
+    "text": "In a cellar in the rue Dauphine a clarinettist plays until the walls sweat. Everyone is young, and the war is over, and nobody goes home.",
+    "need": "social"
+   },
+   {
+    "id": "custom_1947_home",
+    "era": "1947",
+    "location": "home",
+    "title": "A cold winter",
+    "text": "No coal. You write in bed, in gloves, and go to the café for the stove.",
+    "need": "energy"
+   },
+   {
+    "id": "custom_1971_cafe",
+    "era": "1971",
+    "location": "cafe",
+    "title": "A café in the Latin Quarter",
+    "text": "Students who were at the barricades in '68 argue about whether it changed anything. The waiter, who's sixty, thinks not.",
+    "need": "social"
+   },
+   {
+    "id": "custom_1971_market",
+    "era": "1971",
+    "location": "market",
+    "title": "Les Halles coming down",
+    "text": "The old iron pavilions of Les Halles are being pulled down. People come with cameras to watch. Someone has saved a piece of the ironwork and is selling it.",
+    "need": "inspiration"
+   },
+   {
+    "id": "custom_1971_quay",
+    "era": "1971",
+    "location": "quay",
+    "title": "The bouquinistes",
+    "text": "The green boxes along the quai: old postcards, old maps, a book of poems someone has written in. You buy it for the notes.",
+    "need": "inspiration"
+   },
+   {
+    "id": "custom_1971_home",
+    "era": "1971",
+    "location": "home",
+    "title": "Your chambre de bonne",
+    "text": "A maid's room under the roof, seventh floor, no lift, a tap on the landing. The view is of all of Paris.",
+    "need": "energy"
+   }
   ]
  }
 }

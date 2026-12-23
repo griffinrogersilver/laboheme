@@ -744,6 +744,11 @@ Café Cyrano and Dalí's Cadaqués guests (summer 1929); Algren's letters and *L
 (1947); 42 rue Bonaparte (from 1946); rue Beautreillis (1971). Which café table, which words and
 whose glance are invented.
 
+A life of your own has scenes too, four in each era (the Tuileries in ruins, the laughter at Nadar's,
+the Tambourin's tables shaped like tambourines, the Eiffel Tower's foundations, the rue de Lappe, La
+Coupole, the bread queue of 1947, the cellars of the rue Dauphine, Les Halles coming down). The
+places are real; the people in them are invented.
+
 The later chapters each gained a third scene: Rimbaud's British Museum reader's ticket (1874), Verlaine's
 room under the Vincennes viaduct, Cézanne refusing Manet his unwashed hand, Monet's bridge green in 1899 and
 red in the cataract years, the washhouse at Essoyes, the "accursed trinity" at 12 rue Cortot, Satie under
@@ -763,12 +768,16 @@ sketchbooks, pipes) is the game's shorthand for their work and habits.
 
 **Faces (day 210).** A few famous people carry the detail they were known by: Sartre's round
 glasses, Satie's pince-nez and umbrella (he owned dozens), Lautrec's pince-nez and cane, Dalí's
-waxed moustache, Kiki's, Colette's and Toklas's fringes, Beauvoir's turban of the 1940s.
+waxed moustache, Kiki's, Colette's and Toklas's fringes, Beauvoir's turban of the 1940s. Some looks change with the chapter: Picasso bald and in a Breton
+shirt at Vallauris (1947), Monet's beard white and his clothes pale at Giverny (1925), Stein's
+hair cropped short (she had it cut in 1926), Verlaine bald in 1887, Colette and Sartre grey.
 
 **More street trades (day 210).** Knife grinders, glaziers with panes on their backs, coal men in
 autumn and winter and the marchandes des quatre-saisons were Paris street trades through most of
 these eras; the rag-pickers are shown until the 1880s (Poubelle's dustbins came in 1884), the
-water carriers in the 1870s, before most flats had a tap, and the portrait sketchers from the 1920s.
+water carriers in the 1870s, before most flats had a tap, and the portrait sketchers from the 1920s. Savoyard chimney sweeps in autumn and winter, coco sellers with
+their brass fountains and bells, goatherds selling milk from the goat (into the 1920s), the
+porteuses de pain delivering bread, and street photographers from the 1920s are all period trades.
 
 **Seasons, terraces and the lamplighter (day 209).** Leaves, snow and blossom are decoration on
 the game's own calendar, not records of real weather. Paris lit its streets with gas from the
@@ -864,7 +873,12 @@ the game at a café table. The cafés are the game's choice for each era (the Ra
 Guerbois, the Tambourin, the Dôme, La Coupole, and the Café de Flore in 1947 and 1971; the Flore
 opened in the 1880s but became the writers' café only in the 1930s and 40s). The menus follow
 the period: absinthe until it was banned in France in 1915, cocktails in the 1920s, the Flore's
-hot chocolate after the war. The customers, regulars and wages are invented.
+hot chocolate after the war. The customers, regulars and wages are invented. Now and then a
+famous regular of that café sits at one of your tables (Courbet just out of prison in 1872; Manet,
+Degas and Zola at the Guerbois; Van Gogh, Lautrec and Bernard at the Tambourin; Hemingway,
+Foujita and Kiki at the Dôme; Sartre, Beauvoir and Camus at the Flore; Gréco, Duras and Godard
+in 1971): they were regulars there, but waiting on them is the game's. After five shifts you're
+made head waiter.
 
 ## Inner demons (day 210)
 
@@ -877,6 +891,9 @@ their whispers and the fights are the game's. By design the game never shows a w
 oneself, and losing a fight never ends a life. Van Gogh swallowed paint during attacks in 1889–90
 at Saint-Rémy, after the Paris years the game covers; whether he meant to harm himself is not
 known, and the game doesn't show it. Annie Kerlan's demon is invented, as she is.
+
+A demon comes back stronger each time it's beaten; after the third win, bad nights no longer bring
+it back (a story turning point still can).
 
 Sixteen later chapters have a demon of their own, from that time of the life: Monet's fear of
 blindness (1925), Satie's last illness, Fitzgerald's fear for Zelda before her 1930 breakdown,
@@ -906,3 +923,30 @@ Decorative Arts exhibition and Citroën's name on the Eiffel Tower (1925), Foch'
 Zeppelin and the Wall Street crash (1929), the 200-gram bread ration, the Marshall Plan and Dior's
 New Look (1947), Chanel's death, the manifesto of the 343 and the demolition of Les Halles (1971).
 All are real; the wording is the game's, and the order they come in is not the calendar's.
+
+**The night streets (day 211).** After eleven, revellers weave home from the cabarets; once a
+night two policemen walk their round. Paris's sergents de ville were renamed gardiens de la paix
+in 1870 (the game's name for them in 1872–1887); later the game calls them agents, in the caped
+pèlerine. The people are invented. Rats come out along the walls after dark (until 1971, when the game's
+streets are cleaner), and ducks paddle on the river and the ponds by day.
+
+## Letters (day 211)
+
+Every few days a letter comes for the life you're playing (data/letters.json), from someone who
+really wrote to them: Izambard and Verlaine to Rimbaud; Manet, Boudin and Durand-Ruel to Monet;
+Zola, Pissarro and his father to Cézanne; Van Gogh's mother in Breda and his sister Wil; Pound and
+Max Perkins to Hemingway; Perkins and Edmund Wilson to Fitzgerald; Ravel and Marguerite Moreno to
+Colette; Edward Titus (who published Kiki's memoirs in English, 1930) to Kiki; Lorca (in New York,
+1929) and Dalí's father; Algren to Beauvoir; Camus and Genet to Sartre; Michael McClure to
+Morrison. The correspondences are real; the letters' words are the game's, and a few writers
+(Kiki's correspondent in Châtillon, the student in Lyon, Scottie's nanny) are invented.
+
+## Festivals (day 211)
+
+The year's festivals come round on the game's calendar, each only in the eras that kept it
+(data/festivals.json): the Fourteenth of July (the national holiday from 1880: flags, the review
+at Longchamp, dancing at the crossroads, fireworks; the firemen's balls from 1937), Christmas and
+the réveillon, New Year's Day and its étrennes, the First of May with lily of the valley (the
+custom grew in the early 1900s), and Mi-Carême with the washhouse queens (1925 and 1929). The
+street is dressed for them: tricolour bunting and fireworks, confetti, sprigs of muguet, candles
+in the windows. The dates on the game's calendar are approximate.

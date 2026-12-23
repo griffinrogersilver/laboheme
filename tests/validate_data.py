@@ -991,6 +991,34 @@ for _n in _npc_list:
         if not isinstance(_l, str) or len(_l) < 12:
             errors.append(f"npc {_n['id']}: a close line is too short")
 
+# Day 211: letters: every life has some, ids unique, effects of the known kinds.
+_lt_ids = set()
+for _cid, _ls in (load("letters.json") or {}).get("lives", {}).items():
+    if _cid not in characters:
+        errors.append(f"letters: unknown life {_cid}")
+    for _l in _ls:
+        if _l.get("id") in _lt_ids:
+            errors.append(f"letters: duplicate id {_l.get('id')}")
+        _lt_ids.add(_l.get("id"))
+        if not (_l.get("from") and _l.get("text")):
+            errors.append(f"letters {_l.get('id')}: missing from or text")
+        for _ek in _l.get("effects", {}):
+            if _ek not in ("money", "rep", "needs", "xp"):
+                errors.append(f"letters {_l.get('id')}: unknown effect {_ek}")
+for _cid in characters:
+    if _cid != "custom" and len((load("letters.json") or {}).get("lives", {}).get(_cid, [])) < 2:
+        errors.append(f"letters: {_cid} gets fewer than two letters")
+
+# Day 211: festivals sit on real seasons and days, in real eras; the 14th of July only from 1880.
+for _f in (load("festivals.json") or {}).get("festivals", []):
+    if _f.get("season") not in ("Spring", "Summer", "Autumn", "Winter") or not (0 <= int(_f.get("day", -1)) < 14):
+        errors.append(f"festival {_f.get('id')}: bad season or day")
+    for _e in _f.get("eras", {}):
+        if _e not in eras:
+            errors.append(f"festival {_f.get('id')}: unknown era {_e}")
+    if _f.get("id") == "bastille" and any(int(_e) < 1880 for _e in _f.get("eras", {})):
+        errors.append("festival bastille: the Fourteenth of July became the national holiday in 1880")
+
 # Day 211: the morning papers have news in every era.
 for _e in eras:
     if len((load("headlines.json") or {}).get("eras", {}).get(_e, [])) < 6:

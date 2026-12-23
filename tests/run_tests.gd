@@ -167,10 +167,15 @@ func _ready() -> void:
 	test_gallery()
 	test_street_life()
 	test_vignettes()
+	test_own_scenes()
 	test_routines()
 	test_cafe_job()
 	test_close_lines()
 	test_press()
+	test_letters()
+	test_era_looks()
+
+	test_festivals()
 	test_demons()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
@@ -3576,6 +3581,31 @@ func test_street_life() -> void:
 	check(not lamps_here or not w4.street_life.lamplighter.is_empty(), "a lamplighter comes out at dusk in 1887")
 	Game.minute = 12 * 60
 	w4.queue_free()
+	# Day 211: the night streets.
+	Game.new_game("custom", {"name": "Noctambule", "career": "poet", "era": "1887"})
+	Game.ui_lock = 0
+	var w6 = WorldScript.new()
+	add_child(w6)
+	Game.minute = 23 * 60 + 30
+	for i in 300:
+		w6.street_life._step_night(0.1)
+	var kinds6: Array = w6.street_life.walkers.map(func(wk): return wk.get("kind", ""))
+	check(kinds6.has("reveller") and kinds6.count("patrol") == 2, "at half past eleven: revellers, and two policemen (%s)" % [kinds6])
+	for i in 100:
+		w6.street_life._step_night(0.1)
+	check(w6.street_life.walkers.map(func(wk): return wk.get("kind", "")).count("patrol") == 2, "one patrol a night")
+	check(w6.street_life.police_word() == "gardiens de la paix", "in 1887 they're gardiens de la paix")
+	Game.minute = 23 * 60 + 30
+	for i in 3000:
+		if w6.street_life.animals.any(func(a): return a["kind"] == "rat"):
+			break
+		w6.street_life._step_night(0.1)
+	check(w6.street_life.animals.any(func(a): return a["kind"] == "rat"), "the rats come out after dark")
+	Game.minute = 12 * 60
+	w6.street_life._clear_rats()
+	check(not w6.street_life.animals.any(func(a): return a["kind"] == "rat"), "and they're gone by day")
+	Game.minute = 12 * 60
+	w6.queue_free()
 	# Day 210: umbrellas go up in the rain.
 	Game.new_game("custom", {"name": "Flâneur", "career": "poet", "era": "1925"})
 	Game.ui_lock = 0
@@ -3679,6 +3709,29 @@ func test_demons() -> void:
 	check(Game.count("demons_hard_nights") == 1 and float(Game.needs["energy"]) <= 30.0 and (Game.day > day_before or Game.minute != minute_before), "a lost night costs energy and time, and nothing worse")
 	lv.free()
 	idle.free()
+	# it comes back stronger; three wins keep it at bay on bad nights
+	Game.new_game("satie", {})
+	Game.ui_lock = 0
+	for rn in 3:
+		Game.set_flag("demon_near")
+		var f2 = DM.make_fight(800 + rn)
+		check(f2.hard == rn, "round %d is harder (hard %d)" % [rn + 1, f2.hard])
+		f2.begin()
+		var g2 := 0
+		while f2.state == "play" and g2 < 5000:
+			var m3: Array = f2.autopilot()
+			f2.step(1.0 / 30.0, m3[0], m3[1])
+			g2 += 1
+		check(f2.won(), "and it can still be beaten (round %d)" % [rn + 1])
+		DM.settle(f2)
+		f2.free()
+		Game.ui_lock = 0
+	Game.flags.erase("demon_near")
+	Game.day += 10
+	for n in Game.needs:
+		Game.needs[n] = 5.0
+	check(DM.wins() == 3 and not DM.check(), "after three wins, a bad night doesn't bring it back")
+	Game.ui_lock = 0
 	# later chapters have their own demon
 	Game.new_game("monet", {})
 	Game.ui_lock = 0
@@ -3686,6 +3739,69 @@ func test_demons() -> void:
 	check(DM.key() == "monet_1925" and DM.mine().get("name", "") == "The Dimming", "in 1925 Monet's demon is the dimming of his eyes")
 	Game.bump("step_done:monet_1925:studio")
 	check(DM.check() and DM.is_near(), "it comes after the days in the big studio")
+	Game.ui_lock = 0
+
+
+func test_era_looks() -> void:
+	var look: Dictionary = Data.characters["picasso"]["look"]
+	Game.era_id = "1925"
+	var young: Image = Pixel.character_frames(look)[0].get_image()
+	Game.era_id = "1947"
+	var old: Image = Pixel.character_frames(look)[0].get_image()
+	check(young.get_pixel(7, 1) != old.get_pixel(7, 1), "Picasso is bald by 1947")
+	check(old.get_pixel(4, 10).r > 0.9 and young.get_pixel(4, 10).r < 0.5, "and wears a striped shirt at Vallauris")
+	Game.era_id = "1874"
+
+
+func test_letters() -> void:
+	var LE = load("res://scripts/systems/letters.gd")
+	for id in Data.character_order:
+		if id != "custom":
+			check(LE.cfg().get("lives", {}).get(id, []).size() >= 2, "%s gets letters" % id)
+	Game.new_game("cezanne", {})
+	Game.ui_lock = 0
+	Game.day = 1
+	check(not LE.morning(), "no post on the first morning")
+	Game.day = 5
+	check(LE.morning() and not LE.waiting().is_empty() and LE.actions_at("home").size() == 1, "a letter comes, and waits at home")
+	var money := Game.money
+	var first: String = LE.waiting()["id"]
+	LE.perform({})
+	check(LE.waiting().is_empty() and Game.has_flag("letter_read:" + first), "reading it clears it")
+	Game.day = 6
+	check(not LE.morning(), "the next one waits a few days")
+	Game.day = 9
+	check(LE.morning() and String(LE.waiting()["id"]) != first, "then another, a different one")
+	LE.perform({})
+	check(Game.money > money, "your father's allowance arrives with the post")
+	Game.era_id = "1874"
+	check(LE.mine().is_empty(), "letters are for the life's own era")
+
+func test_festivals() -> void:
+	var FE = load("res://scripts/systems/festivals.gd")
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.new_game("custom", {"name": "Fêtard", "career": "poet", "era": "1887"})
+	Game.ui_lock = 0
+	Game.day = per + 6 + 1   # summer, day 6
+	check(FE.today().get("id", "") == "bastille" and FE.decor() == "bunting", "the Fourteenth of July in 1887")
+	check(FE.morning(), "and a card in the morning")
+	Game.era_id = "1874"
+	check(FE.today().is_empty(), "not a national holiday until 1880")
+	Game.era_id = "1947"
+	Game.day = 3 * per + 3 + 1
+	check(FE.today().get("id", "") == "christmas", "Christmas in winter")
+	Game.day = 2
+	check(FE.today().is_empty(), "an ordinary spring day")
+	var w7 = WorldScript.new()
+	add_child(w7)
+	Game.day = per + 6 + 1
+	Game.minute = 22 * 60 + 30
+	for i in 120:
+		w7.festival_layer._process(0.05)
+	check(w7.festival_layer.fireworks_on() and not w7.festival_layer._rockets.is_empty(), "fireworks after dark on the Fourteenth")
+	w7.queue_free()
+	Game.day = 1
+	Game.minute = 12 * 60
 	Game.ui_lock = 0
 
 
@@ -3753,6 +3869,25 @@ func test_cafe_job() -> void:
 	var line: String = CJ.settle(lv)
 	check(Game.money > money and float(Game.needs["hunger"]) > 40.0 and line.contains("₣"), "a shift pays wages and tips, and the staff meal fills you")
 	check(Game.count("cafe_shifts") == 1, "shifts are counted")
+	check(not CJ.head_waiter() and CJ.wage() == 4.0, "a new waiter earns the ordinary wage")
+	Game.bump("cafe_shifts", 4)
+	check(CJ.head_waiter() and CJ.wage() > 4.0 and String(CJ.actions_at("cafe")[0]["label"]).begins_with("Work a shift as head waiter"), "after five shifts, head waiter")
+	var famous_seen := false
+	for sd in 12:
+		var fl = CJ.make_shift(9000 + sd)
+		fl.begin()
+		var g := 0
+		while fl.state == "play" and g < 4000:
+			var m2: Array = fl.autopilot()
+			fl.step(1.0 / 30.0, m2[0], m2[1])
+			g += 1
+		if String(fl.famous_served) != "":
+			famous_seen = true
+			check(["Sartre", "Simone de Beauvoir", "Camus"].has(fl.famous_served), "at the Flore in 1947, the famous are the Flore's (%s)" % fl.famous_served)
+		fl.free()
+		if famous_seen:
+			break
+	check(famous_seen, "sometimes someone famous sits at your table")
 	var real_prefix: String = SaveLoad.prefix
 	SaveLoad.prefix = "user://test_cafe_slot"
 	var msg: String = CJ.perform({"special": "cafe_write"})
@@ -3790,6 +3925,22 @@ func test_routines() -> void:
 	Game.era_id = "1925"
 	Game.minute = 5 * 60
 	check(R.habit_here("easel").is_empty() and not R.habit_here("lily_pond").is_empty(), "in 1925 the habit moves to the lily pond")
+	Game.ui_lock = 0
+
+
+func test_own_scenes() -> void:
+	var V = load("res://scripts/systems/vignettes.gd")
+	for era in Data.eras:
+		Game.new_game("custom", {"name": "Moi", "career": "painter", "era": era})
+		Game.ui_lock = 0
+		var n := 0
+		for v in V.for_life("custom"):
+			if String(v.get("era", "")) == era:
+				n += 1
+		check(n >= 4, "a life of your own has scenes in %s too (%d)" % [era, n])
+	Game.new_game("custom", {"name": "Moi", "career": "painter", "era": "1887"})
+	Game.ui_lock = 0
+	check(not V.pending("galette").is_empty() and V.pending("galette")["title"] == "The Galette", "in 1887 the Galette has a scene for you")
 	Game.ui_lock = 0
 
 
