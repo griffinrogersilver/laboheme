@@ -182,6 +182,7 @@ func _ready() -> void:
 	test_favours()
 	test_night_shutters()
 	test_sunday_closing()
+	test_rain_hurry()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -4270,3 +4271,25 @@ func test_sunday_closing() -> void:
 	Game.era_id = "1887"
 	check(not FC.sunday_rest(), "but open on Sundays before the 1906 law")
 	Game.day = 1
+
+
+func test_rain_hurry() -> void:
+	Game.new_game("custom", {"name": "Pluie", "career": "poet", "era": "1925"})
+	var w = WorldScript.new()
+	add_child(w)
+	Game.weather = "clear"
+	var sl = w.street_life
+	for i in 30:
+		sl._add_walker(true)
+	var bare: Dictionary = {}
+	for wk in sl.walkers:
+		if (wk["node"] as Node).get_node_or_null("umbrella") == null and wk.get("kind", "") == "":
+			bare = wk
+			break
+	check(not bare.is_empty(), "some people go out without an umbrella")
+	check(sl.hurry(bare) == 1.0, "no hurry in the sun")
+	Game.weather = "rain"
+	sl._check_umbrellas()
+	check(sl.hurry(bare) > 1.0 and (bare["node"] as Node).get_node("paper").visible, "in the rain they hurry, a newspaper over their heads")
+	Game.weather = "clear"
+	w.queue_free()
