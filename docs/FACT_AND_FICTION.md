@@ -909,5 +909,5 @@ All are real; the wording is the game's, and the order they come in is not the c
 
 **The night streets (day 211).** After eleven, revellers weave home from the cabarets; once a
 night two policemen walk their round. Paris's sergents de ville were renamed gardiens de la paix
-in 1870 and carried a short sword until the 1920s (the game says so in 1872–1887); later they
-are agents, in the caped pèlerine. The people are invented.
+in 1870 (the game's name for them in 1872–1887); later the game calls them agents, in the caped
+pèlerine. The people are invented.

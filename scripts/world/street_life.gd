@@ -415,7 +415,7 @@ func _step_night(delta: float) -> void:
 		var b := _add_walker(false, look, "patrol")
 		(b["node"] as Sprite2D).position = (a["node"] as Sprite2D).position + Vector2(10, 2)
 		b["path"] = (a["path"] as Array).duplicate()
-		_note_once("patrol", ("Two %s walk their round in step, swords at their sides." if int(Game.era_id) < 1900 else "Two %s walk their round in step, capes buttoned.") % police_word())
+		_note_once("patrol", ("Two %s walk their round in step, kepis straight." if int(Game.era_id) < 1900 else "Two %s walk their round in step, capes buttoned.") % police_word())
 
 
 func _note_once(key: String, line: String) -> void:
