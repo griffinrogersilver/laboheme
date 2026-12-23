@@ -1065,6 +1065,15 @@ Bills are only pasted up in Paris. Paris street plaques have been blue enamel wi
     Ulysses in 1922; Hadley's son was born in 1923; the biguine played at the Bal Nègre; the
     Malraux law of 1962 saved the Marais mansions; and Sartre moved upstairs at the Flore to
     escape visitors.
+  - Day 214's exchanges are also invented around real facts:
+    - Durand-Ruel kept buying the Impressionists when the sales at Drouot went badly.
+    - Zola researched Le Ventre de Paris (1873) at Les Halles.
+    - The 1874 show hung in Nadar's old studio.
+    - Tanguy gave painters credit.
+    - Valadon's son Maurice was born in 1883.
+    - Blanche kept the garden at Giverny after Monet died in 1926.
+    - Breton despised salons.
+    - Giacometti's thin figures date from 1947.
 
 ## Favours (day 212)
 
@@ -1103,3 +1112,26 @@ rolling metal shutters spread in the early 20th. The exact cut-off year of 1900 
 Sundays: the law of 13 July 1906 gave workers a weekly day of rest, usually Sunday. From the 1925
 chapters on, bookshops, galleries and watchmakers are shut all Sunday. Bakers, florists, butchers
 and tabacs were allowed to open, and they stay open.
+
+## Les Halles by night (day 213)
+
+- The market worked through the night. The forts des Halles, porters in broad-brimmed hats,
+  carried the produce in before dawn.
+- The wholesale market moved to Rungis in 1969.
+- The pavilions were taken down from August 1971.
+- The hours shown (3 to 9 in the morning) and the cabbages in the crates are simplified.
+
+## Children in the street (day 213)
+
+- Jules Ferry's laws of 1881–82 made primary school free and compulsory. Before them, children
+  are out all day in the game.
+- From 1882, Thursday was the weekly school day off (Wednesday from 1972).
+- Hoops and sticks were the classic street toy into the 1920s.
+- The exact hours shown are simplified.
+
+## The real life, year by year (day 213)
+
+`data/timelines.json` lists four to nine real dates for each life, shown at the end of the
+journal's Stories page. Each date has been checked against the standard biographies. Two notes:
+- Colette was the second woman in the Académie Goncourt, after Judith Gautier.
+- Kerlan's timeline is invented.

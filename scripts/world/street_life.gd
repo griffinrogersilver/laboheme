@@ -114,7 +114,132 @@ func target_passers() -> int:
 		n *= 0.6
 	if ["rain", "storm", "snow"].has(Game.weather):
 		n *= 0.5
+	if halles_rush():
+		n = maxf(n, float(cfg.get("passers", 0))) * 1.6   # day 213: the market's night and dawn
 	return int(round(n))
+
+
+## Day 213: Les Halles works by night: from three till nine the porters carry the crates in and
+## the buyers crowd the pavilions (until the market left for Rungis in 1969). In 1971 the
+## pavilions come down, and workmen in helmets cross the site by day.
+func halles_rush() -> bool:
+	var h := Game.minute / 60
+	return Game.scene_id == "les_halles" and int(Game.era_id) < 1969 and h >= 3 and h < 9
+
+
+func halles_works() -> bool:
+	var h := Game.minute / 60
+	return Game.scene_id == "les_halles" and int(Game.era_id) >= 1971 and h >= 7 and h < 17
+
+
+func _step_halles(delta: float) -> void:
+	var kind := "porter" if halles_rush() else ("workman" if halles_works() else "")
+	if kind == "":
+		return
+	var n := walkers.filter(func(w): return w.get("kind", "") == kind).size()
+	if n < 4 and rng.randf() < delta * 0.5:
+		var look := {"coat": "#3a4a6a", "shirt": "#d8d0c0", "hat": "#2a2420", "skin": skins_pick(), "hair": "#3a2a1a"}
+		if kind == "workman":
+			look = {"coat": "#3a4a5a", "shirt": "#c8c0b0", "hat": "#e0b020", "skin": skins_pick(), "hair": "#3a2a1a"}
+		var w := _add_walker(false, look, kind)
+		var u = (w["node"] as Node).get_node_or_null("umbrella")
+		if u != null:
+			u.queue_free()
+		if kind == "porter":
+			var crate := Sprite2D.new()
+			crate.texture = _crate_texture()
+			crate.position = Vector2(0, -16)
+			crate.name = "crate"
+			(w["node"] as Node).add_child(crate)
+			w["speed"] = 24.0
+			_note_once("halles_porters", "The forts des Halles go by under their crates, broad hats on, at a trot.")
+		else:
+			_note_once("halles_works", "Workmen in helmets cross the site. The pavilions are coming down.")
+
+
+## Day 213: children play in the street with hoops (to 1929) or a ball. Before Jules Ferry's
+## laws made school compulsory (1882) they're out all day; after, only after school, and all
+## day on Thursdays (the weekly day off until 1972) and Sundays.
+func children_out() -> bool:
+	var h := float(Game.minute) / 60.0
+	if raining() or h < 8.0 or h >= 19.0:
+		return false
+	if int(Game.era_id) < 1882:
+		return true
+	var wd := (Game.day - 1) % 7   # 0 Monday … 3 Thursday … 6 Sunday
+	return wd == 3 or wd == 6 or h >= 16.5
+
+
+func _step_children(delta: float) -> void:
+	var kids: Array = walkers.filter(func(w): return w.get("kind", "") == "child")
+	if not children_out():
+		for k in kids:
+			k["path"] = []   # home for supper
+		return
+	if kids.size() < 3 and rng.randf() < delta * 0.3:
+		var look := random_look()
+		look.erase("hat")
+		look.erase("beard")
+		var w := _add_walker(false, look, "child")
+		var s: Sprite2D = w["node"]
+		s.scale = Vector2(0.72, 0.72)
+		var u = s.get_node_or_null("umbrella")
+		if u != null:
+			u.queue_free()
+		var pp = s.get_node_or_null("paper")
+		if pp != null:
+			pp.queue_free()
+		var toy := Sprite2D.new()
+		toy.texture = _toy_texture(int(Game.era_id) <= 1929)
+		toy.position = Vector2(7, -2)
+		toy.name = "toy"
+		s.add_child(toy)
+		w["speed"] = rng.randf_range(34.0, 50.0)
+		_note_once("children", "Children run past, bowling a hoop with a stick." if int(Game.era_id) <= 1929 else "Children run past, kicking a ball between them.")
+
+
+var _toys := {}
+
+
+func _toy_texture(hoop: bool) -> ImageTexture:
+	if _toys.has(hoop):
+		return _toys[hoop]
+	var img := Image.create(8, 8, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var c := Color(0.55, 0.38, 0.2) if hoop else Color(0.85, 0.2, 0.2)
+	for y in 8:
+		for x in 8:
+			var d := Vector2(x - 3.5, y - 3.5).length()
+			if (hoop and d > 2.6 and d < 3.8) or (not hoop and d < 2.2):
+				img.set_pixel(x, y, c)
+	_toys[hoop] = ImageTexture.create_from_image(img)
+	return _toys[hoop]
+
+
+func skins_pick() -> String:
+	var sk: Array = cfg.get("skins", ["#e8c4a4"])
+	return String(sk[rng.randi() % sk.size()])
+
+
+var _crate: ImageTexture = null
+
+
+func _crate_texture() -> ImageTexture:
+	if _crate != null:
+		return _crate
+	var img := Image.create(10, 6, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.62, 0.45, 0.25))
+	for x in 10:
+		img.set_pixel(x, 0, Color(0.45, 0.3, 0.15))
+		img.set_pixel(x, 5, Color(0.45, 0.3, 0.15))
+	for y in 6:
+		img.set_pixel(0, y, Color(0.45, 0.3, 0.15))
+		img.set_pixel(9, y, Color(0.45, 0.3, 0.15))
+	for x in [3, 6]:   # cabbages peeping over the slats
+		img.set_pixel(x, 1, Color(0.4, 0.65, 0.3))
+		img.set_pixel(x + 1, 1, Color(0.5, 0.75, 0.35))
+	_crate = ImageTexture.create_from_image(img)
+	return _crate
 
 
 func _pick(key: String, fallback: String) -> String:
@@ -166,6 +291,14 @@ func _add_walker(anywhere: bool, look: Dictionary = {}, kind: String = "") -> Di
 		u.name = "umbrella"
 		u.visible = raining()
 		s.add_child(u)
+	else:
+		# Day 213: the ones without hold a newspaper over their heads and hurry.
+		var p := Sprite2D.new()
+		p.texture = _paper_texture()
+		p.position = Vector2(0, -15)
+		p.name = "paper"
+		p.visible = raining()
+		s.add_child(p)
 	var w := {"node": s, "frames": frames, "path": [], "speed": rng.randf_range(26.0, 40.0), "anim": 0.0, "kind": kind}
 	if kind == "reveller":
 		w["speed"] = rng.randf_range(16.0, 24.0)
@@ -404,6 +537,35 @@ func _check_umbrellas() -> void:
 		var u = (w["node"] as Node).get_node_or_null("umbrella")
 		if u != null:
 			u.visible = r
+		var p = (w["node"] as Node).get_node_or_null("paper")
+		if p != null:
+			p.visible = r
+
+
+## Day 213: caught in the rain without an umbrella, people walk faster.
+func hurry(w: Dictionary) -> float:
+	if w.get("kind", "") == "child":
+		return 1.0 + 0.3 * sin(float(w.get("anim", 0.0)) * 4.0)   # running, stopping, running
+	if raining() and w.get("kind", "") == "" and (w["node"] as Node).get_node_or_null("umbrella") == null:
+		return 1.8
+	return 1.0
+
+
+var _paper: ImageTexture = null
+
+
+func _paper_texture() -> ImageTexture:
+	if _paper != null:
+		return _paper
+	var img := Image.create(9, 4, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.9, 0.88, 0.8))
+	for x in range(1, 8, 2):
+		img.set_pixel(x, 1, Color(0.45, 0.45, 0.45))
+		img.set_pixel(x, 2, Color(0.55, 0.55, 0.55))
+	for x in 9:
+		img.set_pixel(x, 3, Color(0.7, 0.68, 0.6))
+	_paper = ImageTexture.create_from_image(img)
+	return _paper
 
 
 func _process(delta: float) -> void:
@@ -413,6 +575,8 @@ func _process(delta: float) -> void:
 	_step_trades(delta)
 	_step_lamplighter(delta)
 	_step_night(delta)
+	_step_halles(delta)   # day 213
+	_step_children(delta)
 	_step_boats(delta)
 	_clear_rats()
 	_step_walkers(delta)
@@ -565,7 +729,7 @@ func _step_walkers(delta: float) -> void:
 			continue
 		var goal := _center(path[0])
 		var to := goal - s.position
-		var step := float(w["speed"]) * delta
+		var step := float(w["speed"]) * hurry(w) * delta
 		if to.length() <= step:
 			s.position = goal
 			path.pop_front()

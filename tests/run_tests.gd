@@ -182,6 +182,11 @@ func _ready() -> void:
 	test_favours()
 	test_night_shutters()
 	test_sunday_closing()
+	test_rain_hurry()
+	test_halles_dawn()
+	test_gossip_about_you()
+	test_children()
+	test_timelines()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -4270,3 +4275,102 @@ func test_sunday_closing() -> void:
 	Game.era_id = "1887"
 	check(not FC.sunday_rest(), "but open on Sundays before the 1906 law")
 	Game.day = 1
+
+
+func test_rain_hurry() -> void:
+	Game.new_game("custom", {"name": "Pluie", "career": "poet", "era": "1925"})
+	var w = WorldScript.new()
+	add_child(w)
+	Game.weather = "clear"
+	var sl = w.street_life
+	for i in 30:
+		sl._add_walker(true)
+	var bare: Dictionary = {}
+	for wk in sl.walkers:
+		if (wk["node"] as Node).get_node_or_null("umbrella") == null and wk.get("kind", "") == "":
+			bare = wk
+			break
+	check(not bare.is_empty(), "some people go out without an umbrella")
+	check(sl.hurry(bare) == 1.0, "no hurry in the sun")
+	Game.weather = "rain"
+	sl._check_umbrellas()
+	check(sl.hurry(bare) > 1.0 and (bare["node"] as Node).get_node("paper").visible, "in the rain they hurry, a newspaper over their heads")
+	Game.weather = "clear"
+	w.queue_free()
+
+
+func test_halles_dawn() -> void:
+	Game.new_game("custom", {"name": "Fort", "career": "poet", "era": "1887"})
+	Game.scene_id = "les_halles"
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	Game.minute = 12 * 60
+	var noon: int = sl.target_passers()
+	Game.minute = 5 * 60
+	check(sl.halles_rush() and sl.target_passers() > noon, "Les Halles is busiest before dawn")
+	var porter := false
+	for i in 2000:
+		sl._step_halles(0.1)
+		if sl.walkers.any(func(wk): return wk.get("kind", "") == "porter" and (wk["node"] as Node).get_node_or_null("crate") != null):
+			porter = true
+			break
+	check(porter, "porters trot by under their crates")
+	Game.era_id = "1971"
+	check(not sl.halles_rush(), "the market has gone to Rungis by 1971")
+	Game.minute = 10 * 60
+	check(sl.halles_works(), "and the workmen take down the pavilions")
+	Game.minute = 12 * 60
+	Game.scene_id = "seine"
+	w.queue_free()
+func test_gossip_about_you() -> void:
+	var OH = load("res://scripts/systems/overheard.gd")
+	Game.new_game("custom", {"name": "Lucienne", "career": "painter", "era": "1925"})
+	Game.reputation = 5
+	Game.works.append({"type": "painting", "title": "Rain on the Rue Vavin", "quality": 72, "value": 40, "era": "1925", "day": 1})
+	check(OH.gossip().is_empty(), "nobody talks about an unknown")
+	Game.reputation = 30
+	var g: Array = OH.gossip()
+	check(g.size() == 2 and (String(g[0]) + String(g[1])).contains("Rain on the Rue Vavin"), "with a name, strangers talk about your best picture")
+	check(OH.gossip().is_empty(), "once a day")
+	Game.era_id = "1929"
+	Game.day += 1
+	check(OH.gossip().is_empty(), "and only about work done in this era")
+	Game.day = 1
+
+
+func test_children() -> void:
+	Game.new_game("custom", {"name": "Gamin", "career": "poet", "era": "1874"})
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	Game.weather = "clear"
+	Game.day = 1   # a Monday
+	Game.minute = 11 * 60
+	check(sl.children_out(), "in 1874, before school was compulsory, children are out all day")
+	var kid := false
+	for i in 2000:
+		sl._step_children(0.1)
+		if sl.walkers.any(func(wk): return wk.get("kind", "") == "child" and (wk["node"] as Node).get_node_or_null("toy") != null):
+			kid = true
+			break
+	check(kid, "a child bowls a hoop down the street")
+	Game.era_id = "1925"
+	check(not sl.children_out(), "in 1925 they're at school on a Monday morning")
+	Game.day = 4
+	check(sl.children_out(), "but Thursday is their day off")
+	Game.day = 1
+	Game.minute = 17 * 60
+	check(sl.children_out(), "and they're out after school")
+	Game.minute = 12 * 60
+	w.queue_free()
+func test_timelines() -> void:
+	var TL = load("res://scripts/systems/timelines.gd")
+	for id in Data.character_order:
+		if id != "custom":
+			check(TL.cfg().get("lives", {}).get(id, []).size() >= 4, "%s has a real timeline" % id)
+	Game.new_game("van_gogh", {})
+	var t: String = TL.text()
+	check(t.contains("1887 — you are here") and t.find("1886") < t.find("you are here") and t.find("1888") > t.find("you are here"), "Vincent's Paris years, with Arles still ahead")
+	Game.new_game("custom", {"name": "X", "career": "poet", "era": "1887"})
+	check(TL.text() == "", "a life of your own makes its own timeline")
