@@ -3736,7 +3736,7 @@ func test_era_looks() -> void:
 	var young: Image = Pixel.character_frames(look)[0].get_image()
 	Game.era_id = "1947"
 	var old: Image = Pixel.character_frames(look)[0].get_image()
-	check(young.get_pixel(7, 0) != old.get_pixel(7, 0), "Picasso is bald by 1947")
+	check(young.get_pixel(7, 1) != old.get_pixel(7, 1), "Picasso is bald by 1947")
 	check(old.get_pixel(4, 10).r > 0.9 and young.get_pixel(4, 10).r < 0.5, "and wears a striped shirt at Vallauris")
 	Game.era_id = "1874"
 
