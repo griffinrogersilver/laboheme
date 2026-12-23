@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_summer_boaters()
 	test_papers_about_you()
 	test_dreams()
 	test_season_light()
@@ -4518,3 +4519,22 @@ func test_papers_about_you() -> void:
 	Game.works.append({"type": "painting", "title": "Cellar Light", "quality": 60, "value": 30, "era": "1947", "day": 1})
 	check(PR.about_you().contains("Cellar Light"), "a whole column on your picture")
 	check(PR.about_you() == "", "each only once")
+
+
+func test_summer_boaters() -> void:
+	Game.new_game("custom", {"name": "Canotier", "career": "poet", "era": "1887"})
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.day = per + 2
+	check(sl.boater_summer(), "boater weather in summer 1887")
+	var straw := 0
+	for i in 200:
+		if String(sl.random_look().get("hat", "")) == "#d8c078":
+			straw += 1
+	check(straw > 10, "straw boaters on the street (%d)" % straw)
+	Game.era_id = "1947"
+	check(not sl.boater_summer(), "gone by 1947")
+	Game.day = 1
+	w.queue_free()
