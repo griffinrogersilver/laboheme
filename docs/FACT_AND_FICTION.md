@@ -1120,3 +1120,11 @@ and tabacs were allowed to open, and they stay open.
 - The wholesale market moved to Rungis in 1969.
 - The pavilions were taken down from August 1971.
 - The hours shown (3 to 9 in the morning) and the cabbages in the crates are simplified.
+
+## Children in the street (day 213)
+
+- Jules Ferry's laws of 1881–82 made primary school free and compulsory. Before them, children
+  are out all day in the game.
+- From 1882, Thursday was the weekly school day off (Wednesday from 1972).
+- Hoops and sticks were the classic street toy into the 1920s.
+- The exact hours shown are simplified.

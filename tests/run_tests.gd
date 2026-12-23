@@ -185,6 +185,7 @@ func _ready() -> void:
 	test_rain_hurry()
 	test_halles_dawn()
 	test_gossip_about_you()
+	test_children()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -4335,3 +4336,30 @@ func test_gossip_about_you() -> void:
 	Game.day += 1
 	check(OH.gossip().is_empty(), "and only about work done in this era")
 	Game.day = 1
+
+
+func test_children() -> void:
+	Game.new_game("custom", {"name": "Gamin", "career": "poet", "era": "1874"})
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	Game.weather = "clear"
+	Game.day = 1   # a Monday
+	Game.minute = 11 * 60
+	check(sl.children_out(), "in 1874, before school was compulsory, children are out all day")
+	var kid := false
+	for i in 2000:
+		sl._step_children(0.1)
+		if sl.walkers.any(func(wk): return wk.get("kind", "") == "child" and (wk["node"] as Node).get_node_or_null("toy") != null):
+			kid = true
+			break
+	check(kid, "a child bowls a hoop down the street")
+	Game.era_id = "1925"
+	check(not sl.children_out(), "in 1925 they're at school on a Monday morning")
+	Game.day = 4
+	check(sl.children_out(), "but Thursday is their day off")
+	Game.day = 1
+	Game.minute = 17 * 60
+	check(sl.children_out(), "and they're out after school")
+	Game.minute = 12 * 60
+	w.queue_free()
