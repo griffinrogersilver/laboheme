@@ -1153,3 +1153,9 @@ banned in 1915. From the 1920s the tables have aniseed aperitifs, wine, beer and
 `data/dreams.json`: every dream is invented. Each one is drawn from the life's own images and
 works (Monet's water garden, Stein's rose, Dalí's melting clocks), with no more than a phrase
 taken from any work.
+
+## The light through the year (day 216)
+
+Real Paris sunsets run from about 16:55 in December to about 21:58 in June. In the game, summer
+dawns come an hour earlier and summer dusks an hour and a half later; winter dawns come an hour
+and a half later and winter dusks two hours earlier. The spring and autumn light is unchanged.
