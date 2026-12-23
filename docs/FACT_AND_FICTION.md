@@ -1178,3 +1178,5 @@ Women passers-by wear the shape of their decade:
 - the cloche hat, in the 1920s;
 - Dior's New Look, shown in February 1947;
 - the mini skirt, from the mid-1960s.
+
+Suppers (day 219): friends invite you to supper at their haunt. The dishes follow each era: pot-au-feu and blanquette, onion soup at Les Halles, choucroute in the 1920s brasseries, rationing in 1947 (bread rationing in France lasted until 1949), couscous on rue Mouffetard in 1971.

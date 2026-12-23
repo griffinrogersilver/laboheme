@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_invitations()
 	test_era_fashion()
 	test_church_bells()
 	test_summer_boaters()
@@ -4567,3 +4568,27 @@ func test_era_fashion() -> void:
 		check(Pixel.character_frames(l)[0].get_image().get_data() != plain.get_data(), "the %s changes the silhouette" % m)
 	Game.era_id = "1887"
 	w.queue_free()
+
+
+func test_invitations() -> void:
+	var IV = load("res://scripts/systems/invitations.gd")
+	Game.new_game("custom", {"name": "Convive", "career": "poet", "era": "1947"})
+	Game.day = 10
+	check(not IV.morning(), "no friends, no suppers")
+	Game.relationships["gaston"] = 50
+	check(IV.morning() and String(IV.today().get("npc", "")) == "gaston", "Gaston asks you to supper")
+	var at: String = IV.today()["at"]
+	Game.minute = 15 * 60
+	check(IV.actions_at(at).is_empty(), "not till seven")
+	Game.minute = 20 * 60
+	check(IV.actions_at(at).size() == 1, "at eight, supper is on")
+	IV.perform({})
+	check(Game.relationship("gaston") > 50 and IV.today().is_empty(), "you go, and you're closer")
+	Game.day = 15
+	check(IV.morning(), "another invitation days later")
+	var rel := Game.relationship("gaston")
+	Game.day = 16
+	IV.morning()
+	check(Game.relationship("gaston") < rel, "missing it stings a little")
+	Game.minute = 12 * 60
+	Game.day = 1
