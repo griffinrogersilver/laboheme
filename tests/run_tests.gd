@@ -190,6 +190,7 @@ func _ready() -> void:
 	test_terrace_drinks()
 	test_pets()
 	test_chimney_smoke()
+	test_sunday_promenade()
 	test_first_met()
 	test_anglers()
 	test_lamp_colours()
@@ -4772,6 +4773,17 @@ func test_chimney_smoke() -> void:
 	for i in 60:
 		cs.step(0.1)
 	check(not cs.puffs.is_empty(), "smoke rises")
+func test_sunday_promenade() -> void:
+	Game.new_game("custom", {"name": "Flaneur", "career": "poet", "era": "1925"})
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	Game.weather = "clear"
+	Game.minute = 15 * 60
+	Game.day = 6
+	var sat: int = sl.target_passers()
+	Game.day = 7
+	check(sl.sunday_afternoon() and sl.target_passers() > sat, "more people out on a Sunday afternoon")
 	Game.day = 1
 	Game.minute = 12 * 60
 	w.queue_free()

@@ -115,6 +115,8 @@ func target_passers() -> int:
 		n *= 0.6
 	if ["rain", "storm", "snow"].has(Game.weather):
 		n *= 0.5
+	if sunday_afternoon():
+		n *= 1.4   # day 222: the whole of Paris out walking in its Sunday best
 	if halles_rush():
 		n = maxf(n, float(cfg.get("passers", 0))) * 1.6   # day 213: the market's night and dawn
 	return int(round(n))
@@ -123,6 +125,11 @@ func target_passers() -> int:
 ## Day 213: Les Halles works by night: from three till nine the porters carry the crates in and
 ## the buyers crowd the pavilions (until the market left for Rungis in 1969). In 1971 the
 ## pavilions come down, and workmen in helmets cross the site by day.
+func sunday_afternoon() -> bool:
+	var h := Game.minute / 60
+	return (Game.day - 1) % 7 == 6 and h >= 13 and h < 19 and not ["rain", "storm", "snow"].has(Game.weather)
+
+
 func halles_rush() -> bool:
 	var h := Game.minute / 60
 	return Game.scene_id == "les_halles" and int(Game.era_id) < 1969 and h >= 3 and h < 9
