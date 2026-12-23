@@ -1135,3 +1135,8 @@ and tabacs were allowed to open, and they stay open.
 journal's Stories page. Each date has been checked against the standard biographies. Two notes:
 - Colette was the second woman in the Académie Goncourt, after Judith Gautier.
 - Kerlan's timeline is invented.
+
+## On the café tables (day 214)
+
+Coffee in the morning, and absinthe at l'heure verte (the early evening) until absinthe was
+banned in 1915. From the 1920s the tables have aniseed aperitifs, wine, beer and citron pressé.
