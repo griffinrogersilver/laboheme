@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_autobus()
 	test_weather_talk()
 	test_morning_sweepers()
 	test_parasols()
@@ -4673,3 +4674,16 @@ func test_morning_sweepers() -> void:
 	Game.minute = 12 * 60
 	check(not sl.sweeping_hour(), "done by noon")
 	w.queue_free()
+
+
+func test_autobus() -> void:
+	var SP = load("res://scripts/art/street_props.gd")
+	var img := Image.create(48, 32, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	SP.paint("autobus", img, RandomNumberGenerator.new(), 0)
+	check(img.get_pixel(20, 14).a > 0.0 and img.get_pixel(20, 8).r > 0.8, "a green-and-cream bus")
+	var SLd: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/street_life.json"))
+	var kinds := []
+	for v in SLd["eras"]["1887"]["vehicles"]:
+		kinds.append(v[0])
+	check(not kinds.has("autobus"), "no motor buses in 1887")
