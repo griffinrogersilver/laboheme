@@ -190,6 +190,7 @@ func _ready() -> void:
 	test_terrace_drinks()
 	test_pets()
 	test_errands_on_hud()
+	test_gift_likes()
 	test_gifts()
 	test_places_known()
 	test_postman()
@@ -4917,3 +4918,17 @@ func test_errands_on_hud() -> void:
 	Game.set_flag("gift:a bag of oranges")
 	var l: Array = HUD.errand_lines()
 	check(l.size() == 2 and String(l[0]).begins_with("Favour for Camille") and String(l[1]).contains("oranges"), "the favour and the gift show under the goals")
+func test_gift_likes() -> void:
+	var GF = load("res://scripts/systems/gifts.gd")
+	Game.new_game("custom", {"name": "Donateur", "career": "poet", "era": "1925"})
+	Game.set_flag("gift:a bag of oranges")
+	var r1 := Game.relationship("ruth")
+	GF.on_talk("ruth")
+	var plain := Game.relationship("ruth") - r1
+	Game.set_flag("gift:an old book of poems")
+	var r2 := Game.relationship("sylvia")
+	GF.on_talk("sylvia")
+	check(Game.relationship("sylvia") - r2 > plain, "Sylvia Beach loves a book more than Ruth loves oranges")
+	for k in GF.LIKES:
+		for id in GF.LIKES[k]:
+			check(Data.npcs.has(id), "%s is someone in the game" % id)
