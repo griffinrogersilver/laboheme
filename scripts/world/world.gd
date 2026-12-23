@@ -25,10 +25,12 @@ const FestivalLayer := preload("res://scripts/world/festival_layer.gd")
 const PosterLayer := preload("res://scripts/world/poster_layer.gd")
 const OverheardLayer := preload("res://scripts/world/overheard_layer.gd")
 const PetScript := preload("res://scripts/world/pet.gd")
+const Footprints := preload("res://scripts/world/footprints.gd")
 var festival_layer: Node2D   # day 211: bunting, fireworks, confetti on festival days
 var poster_layer: Node2D     # day 211: bills on the walls
 var overheard_layer: Node2D  # day 212: snatches of talk
 var pet: Node2D = null       # day 214: the life's own animal
+var footprints: Node2D       # day 216: prints in the snow
 var season_layer: Node2D   # day 209: leaves, snow on the roofs, blossom
 var street_life: Node2D   # day 209: passers-by, traffic, pigeons
 var night_lights: NightLights
@@ -53,6 +55,8 @@ func _ready() -> void:
 	add_child(fairy_lights)
 	season_layer = SeasonLayer.new()
 	add_child(season_layer)
+	footprints = Footprints.new()
+	add_child(footprints)
 	festival_layer = FestivalLayer.new()
 	add_child(festival_layer)
 	poster_layer = PosterLayer.new()
@@ -119,6 +123,7 @@ func rebuild() -> void:
 	street_life.setup(self)
 	season_layer.setup(self)
 	festival_layer.setup(self)
+	footprints.setup(self)
 	poster_layer.setup(self)
 	overheard_layer.setup(self)
 	_place_pet()

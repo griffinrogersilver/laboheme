@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_footprints()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -4419,3 +4420,21 @@ func test_pets() -> void:
 	w.queue_free()
 	Game.new_game("rimbaud", {})
 	check(PS.mine().is_empty(), "Rimbaud has no dog")
+
+
+func test_footprints() -> void:
+	var FP = load("res://scripts/world/footprints.gd").new()
+	add_child(FP)
+	Game.weather = "clear"
+	FP.step_at(Vector2(0, 0), 0.1)
+	FP.step_at(Vector2(20, 0), 0.1)
+	check(FP.prints.is_empty(), "no prints on a dry day")
+	Game.weather = "snow"
+	for i in 10:
+		FP.step_at(Vector2(i * 8, 0), 0.1)
+	check(FP.prints.size() >= 9, "a trail in the snow")
+	check(FP.prints[0]["left"] != FP.prints[1]["left"], "left, right, left")
+	FP.step_at(Vector2(80, 0), 40.0)
+	check(FP.prints.size() <= 1, "and they fade")
+	Game.weather = "clear"
+	FP.queue_free()
