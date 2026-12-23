@@ -1,5 +1,5 @@
 {
- "note": "Day 211: bills on the walls, by era. Real businesses, venues and papers of that year; the wording is ours. Bills only in Paris; blue enamel street plaques (Paris has used them since 1844) with real street names of each quarter.",
+ "note": "Day 211: bills on the walls, by era. Real businesses, venues and papers of that year; the wording is ours. Bills only in Paris; blue enamel street plaques (Paris has used them since 1844) with real street names of each quarter. \"plats\": the plat du jour chalked on the slate outside each café, by era. \"theatre\": what's playing, on the Morris columns and poster walls.",
  "eras": {
   "1872": [
    {
@@ -270,6 +270,73 @@
    "Quai Malaquais",
    "Quai des Grands-Augustins",
    "Quai de Conti"
+  ]
+ },
+ "plats": {
+  "1872": [
+   "Pot-au-feu",
+   "Haricot de mouton",
+   "Soupe aux choux",
+   "Bœuf mode"
+  ],
+  "1874": [
+   "Blanquette de veau",
+   "Gibelotte de lapin",
+   "Matelote d'anguille",
+   "Pot-au-feu"
+  ],
+  "1887": [
+   "Gratinée à l'oignon",
+   "Petit salé aux lentilles",
+   "Tête de veau",
+   "Navarin d'agneau"
+  ],
+  "1925": [
+   "Choucroute garnie",
+   "Steak frites",
+   "Coq au vin",
+   "Sole meunière"
+  ],
+  "1929": [
+   "Choucroute garnie",
+   "Hachis parmentier",
+   "Steak frites",
+   "Œufs mayonnaise"
+  ],
+  "1947": [
+   "Topinambours sautés",
+   "Omelette (ticket de rationnement)",
+   "Soupe de légumes",
+   "Lapin aux pruneaux"
+  ],
+  "1971": [
+   "Steak frites",
+   "Couscous",
+   "Croque-monsieur",
+   "Quiche lorraine"
+  ]
+ },
+ "theatre": {
+  "1872": [
+   "Ruy Blas at the Odéon, with Sarah Bernhardt as the Queen"
+  ],
+  "1874": [
+   "Around the World in Eighty Days at the Porte-Saint-Martin, with a live elephant"
+  ],
+  "1887": [
+   "La Tosca by Sardou, with Sarah Bernhardt, at the Porte-Saint-Martin"
+  ],
+  "1925": [
+   "La Revue Nègre at the Théâtre des Champs-Élysées"
+  ],
+  "1929": [
+   "Topaze by Marcel Pagnol at the Variétés"
+  ],
+  "1947": [
+   "The Maids by Jean Genet at the Athénée"
+  ],
+  "1971": [
+   "The Bald Soprano and The Lesson by Ionesco at the Théâtre de la Huchette"
   ]
  }
 }

@@ -189,6 +189,13 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_errands_on_hud()
+	test_gift_likes()
+	test_gifts()
+	test_places_known()
+	test_postman()
+	test_diary_by_day()
+	test_lamp_moths()
 	test_vendanges()
 	test_regulars()
 	test_chimney_smoke()
@@ -4146,6 +4153,8 @@ func test_posters() -> void:
 		titles.append(p["text"])
 	check(titles.has(spot["poster"]["text"]), "and they're bills of 1887")
 	check(not w.poster_layer.near(spot["pos"] + Vector2(4, 14)).is_empty(), "stand by one to read it")
+	check(w.poster_layer.columns.is_empty() or String(w.poster_layer.columns[0]["text"]).contains("Tosca"), "the Morris column has what's on in 1887")
+	check(w.poster_layer.slates.is_empty() or PL.cfg()["plats"][Game.era_id].has(w.poster_layer.slates[0]["text"]), "the plat du jour chalked outside the café")
 	check(not w.poster_layer.plaques.is_empty() and PL.cfg()["plaques"].get(Game.scene_id, []).has(w.poster_layer.plaques[0]["name"]), "blue plaques name the quarter's streets (%s)" % Game.scene_id)
 	var pl: Dictionary = w.poster_layer.plaques[0]
 	check(String(w.poster_layer.near(pl["pos"] + Vector2(6, 20)).get("text", "")) == pl["name"], "and you can read them")
@@ -4382,6 +4391,9 @@ func test_children() -> void:
 			kid = true
 			break
 	check(kid, "a child bowls a hoop down the street")
+	Game.weather = "snow"
+	check(sl.children_out() and sl._snowball_texture() != null, "and in the snow, snowballs")
+	Game.weather = "clear"
 	Game.era_id = "1925"
 	check(not sl.children_out(), "in 1925 they're at school on a Monday morning")
 	Game.day = 4
@@ -4818,3 +4830,105 @@ func test_vendanges() -> void:
 	Game.era_id = "1929"
 	check(FE.today().is_empty(), "no harvest before the vineyard was planted in 1933")
 	Game.day = 1
+
+
+func test_lamp_moths() -> void:
+	Game.new_game("custom", {"name": "Papillon", "career": "poet", "era": "1887"})
+	var w = WorldScript.new()
+	add_child(w)
+	var lm = w.lamp_moths
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.weather = "clear"
+	Game.day = per + 2
+	Game.minute = 23 * 60
+	check(lm.lamps.is_empty() or (lm.active() and lm.moth_positions().size() == lm.lamps.size() * 3), "moths round every lamp on a summer night")
+	Game.minute = 12 * 60
+	check(not lm.active(), "none by day")
+	Game.day = 3 * per + 2
+	Game.minute = 23 * 60
+	check(not lm.active(), "none in winter")
+	Game.day = 1
+	Game.minute = 12 * 60
+	w.queue_free()
+
+
+func test_postman() -> void:
+	Game.new_game("custom", {"name": "Facteur", "career": "poet", "era": "1887"})
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	Game.minute = 9 * 60
+	var found := false
+	for i in 1000:
+		sl._step_postman(0.1)
+		if sl.walkers.any(func(wk): return wk.get("kind", "") == "postman" and (wk["node"] as Node).get_node_or_null("satchel") != null):
+			found = true
+			break
+	check(found, "the postman's morning round")
+	Game.minute = 16 * 60
+	check(sl.post_hour(), "and an afternoon round in 1887")
+	Game.era_id = "1971"
+	check(not sl.post_hour(), "but only mornings in 1971")
+	Game.minute = 12 * 60
+	w.queue_free()
+func test_diary_by_day() -> void:
+	Game.new_game("custom", {"name": "Diariste", "career": "poet", "era": "1887"})
+	Game.log_lines.clear()
+	Game.day = 2
+	Game.log_event("Bought bread.")
+	Game.day = 3
+	Game.log_event("Met a painter.")
+	Game.log_event("Wrote a poem.")
+	var JN = load("res://scripts/ui/journal.gd")
+	var t: String = JN.diary_text()
+	check(t.find("Day 3 · Wednesday") < t.find("Day 2 · Tuesday") and t.find("Wrote a poem") < t.find("Bought bread"), "the diary shows the newest day first, under its heading")
+	Game.day = 1
+
+
+func test_places_known() -> void:
+	Game.new_game("custom", {"name": "Habitant", "career": "poet", "era": "1887"})
+	var JN = load("res://scripts/ui/journal.gd")
+	check(JN.places_text() == "", "nowhere yet")
+	Game.bump("visit:cafe", 5)
+	Game.bump("visit:market", 2)
+	var t: String = JN.places_text()
+	check(t.contains("5 visits") and t.find("5 visits") < t.find("2 visits"), "your places, most visited first")
+
+
+func test_gifts() -> void:
+	var GF = load("res://scripts/systems/gifts.gd")
+	Game.new_game("custom", {"name": "Donateur", "career": "poet", "era": "1925"})
+	Game.money = 10
+	var a: Array = GF.actions_at("flowers")
+	check(a.size() == 1 and String(a[0]["label"]).contains("violets"), "violets to give at the flower cart")
+	GF.perform(a[0])
+	check(GF.carrying() == "a bunch of violets" and Game.money < 10, "you carry them")
+	check(GF.actions_at("bookstalls").is_empty(), "one gift at a time")
+	var rel := Game.relationship("margot")
+	check(GF.on_talk("margot") and Game.relationship("margot") > rel and GF.carrying() == "", "Margot is touched")
+	Game.money = 0
+	check(GF.blocker(GF.actions_at("market")[0]) != "", "no money, no oranges")
+
+
+func test_errands_on_hud() -> void:
+	var HUD = load("res://scripts/ui/hud.gd")
+	Game.new_game("monet", {})
+	check(HUD.errand_lines().is_empty(), "nothing to do yet")
+	Game.set_flag("favour_asked:monet_0")
+	Game.set_flag("gift:a bag of oranges")
+	var l: Array = HUD.errand_lines()
+	check(l.size() == 2 and String(l[0]).begins_with("Favour for Camille") and String(l[1]).contains("oranges"), "the favour and the gift show under the goals")
+func test_gift_likes() -> void:
+	var GF = load("res://scripts/systems/gifts.gd")
+	Game.new_game("custom", {"name": "Donateur", "career": "poet", "era": "1925"})
+	Game.set_flag("gift:a bag of oranges")
+	var r1 := Game.relationship("ruth")
+	GF.on_talk("ruth")
+	var plain := Game.relationship("ruth") - r1
+	Game.set_flag("gift:an old book of poems")
+	var r2 := Game.relationship("sylvia")
+	GF.on_talk("sylvia")
+	check(Game.relationship("sylvia") - r2 > plain, "Sylvia Beach loves a book more than Ruth loves oranges")
+	for k in GF.LIKES:
+		for id in GF.LIKES[k]:
+			check(Data.npcs.has(id), "%s is someone in the game" % id)

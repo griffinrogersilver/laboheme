@@ -198,12 +198,30 @@ func _step_children(delta: float) -> void:
 		if pp != null:
 			pp.queue_free()
 		var toy := Sprite2D.new()
-		toy.texture = _toy_texture(int(Game.era_id) <= 1929)
+		toy.texture = _snowball_texture() if Game.weather == "snow" else _toy_texture(int(Game.era_id) <= 1929)
 		toy.position = Vector2(7, -2)
 		toy.name = "toy"
 		s.add_child(toy)
 		w["speed"] = rng.randf_range(34.0, 50.0)
-		_note_once("children", "Children run past, bowling a hoop with a stick." if int(Game.era_id) <= 1929 else "Children run past, kicking a ball between them.")
+		if Game.weather == "snow":
+			_note_once("snowballs", "Children pelt each other with snowballs, and miss, and hit a gentleman's hat.")
+		else:
+			_note_once("children", "Children run past, bowling a hoop with a stick." if int(Game.era_id) <= 1929 else "Children run past, kicking a ball between them.")
+
+
+var _snowball: ImageTexture = null
+
+
+func _snowball_texture() -> ImageTexture:
+	if _snowball != null:
+		return _snowball
+	var img := Image.create(4, 4, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	for q in [Vector2i(1, 0), Vector2i(2, 0), Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1), Vector2i(0, 2), Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2), Vector2i(1, 3), Vector2i(2, 3)]:
+		img.set_pixelv(q, Color(0.97, 0.98, 1.0))
+	img.set_pixel(2, 2, Color(0.8, 0.84, 0.92))
+	_snowball = ImageTexture.create_from_image(img)
+	return _snowball
 
 
 var _toys := {}
@@ -349,6 +367,43 @@ func _place_anglers() -> void:
 		anglers.append(s)
 	if not anglers.is_empty():
 		_note_once("anglers", "Anglers sit along the bank with their long rods. Nobody has ever seen one catch anything.")
+
+
+## Day 224: the postman's round. The facteur, in his blue uniform with a leather satchel, walks
+## the street in the morning (Paris had several deliveries a day), and in the afternoon too
+## before the 1940s.
+func post_hour() -> bool:
+	var h := Game.minute / 60
+	if h >= 8 and h < 11:
+		return true
+	return int(Game.era_id) < 1940 and h >= 15 and h < 17
+
+
+func _step_postman(delta: float) -> void:
+	var pm: Array = walkers.filter(func(w): return w.get("kind", "") == "postman")
+	if not post_hour():
+		for k in pm:
+			k["path"] = []
+		return
+	if pm.is_empty() and rng.randf() < delta * 0.3:
+		var look := {"coat": "#24345a", "shirt": "#c8c0b0", "hat": "#1a2440", "skin": skins_pick(), "hair": "#3a2a1a", "beard": int(Game.era_id) < 1900}
+		var w := _add_walker(false, look, "postman")
+		for n in ["umbrella", "paper", "parasol"]:
+			var x = (w["node"] as Node).get_node_or_null(n)
+			if x != null:
+				x.queue_free()
+		var bag := Sprite2D.new()
+		var img := Image.create(5, 5, false, Image.FORMAT_RGBA8)
+		img.fill(Color(0.45, 0.28, 0.14))
+		for x in 5:
+			img.set_pixel(x, 0, Color(0.35, 0.2, 0.1))
+		img.set_pixel(2, 2, Color(0.8, 0.7, 0.3))   # the buckle
+		bag.texture = ImageTexture.create_from_image(img)
+		bag.position = Vector2(-5, 1)
+		bag.name = "satchel"
+		(w["node"] as Node).add_child(bag)
+		w["speed"] = 30.0
+		_note_once("postman", "The postman goes door to door with his satchel. Somebody always runs out to ask if there's anything for them.")
 
 
 func skins_pick() -> String:
@@ -814,6 +869,7 @@ func _process(delta: float) -> void:
 	_step_children(delta)
 	_step_sweepers(delta)   # day 220
 	_step_couples(delta)   # day 221
+	_step_postman(delta)   # day 224
 	_step_boats(delta)
 	_clear_rats()
 	_step_walkers(delta)

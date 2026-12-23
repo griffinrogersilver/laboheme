@@ -84,7 +84,7 @@ func _content() -> String:
 		"letters":
 			return letters_text()
 		"diary":
-			return "[b]Diary[/b]\n" + "\n".join(PackedStringArray(Game.log_lines.duplicate()))
+			return diary_text()
 	return _life()
 
 
@@ -162,7 +162,24 @@ func _stories() -> String:
 		elif st.get("done", false):
 			s += "  [color=#9c9]Story complete.[/color]\n"
 		s += "\n"
-	return s + Timelines.text()   # day 213: the real life, year by year
+	return s + Timelines.text() + "\n" + places_text()   # day 213: the real life; day 225: your places
+
+
+## Day 225: the places you know best, by how often you've been.
+static func places_text() -> String:
+	var counts := []
+	for k in Game.counters:
+		var key := String(k)
+		if key.begins_with("visit:") and Data.locations.has(key.substr(6)):
+			counts.append([key.substr(6), Game.count(key)])
+	if counts.is_empty():
+		return ""
+	counts.sort_custom(func(a, b): return int(a[1]) > int(b[1]))
+	var s := "[b][color=#dcae5c]Your places[/color][/b]\n"
+	for c in counts.slice(0, 8):
+		var reg := " · a regular" if Game.has_flag("regular:%s:%s" % [Game.era_id, c[0]]) else ""
+		s += "  %s — %d visit%s%s\n" % [Data.location_name(String(c[0]), Game.era_id), int(c[1]), "" if int(c[1]) == 1 else "s", reg]
+	return s
 
 
 func _works() -> String:
@@ -227,6 +244,35 @@ func _people() -> String:
 		s += "      now: %s · routine: %s\n" % [where, Schedules.describe(n)]
 	if ids.is_empty():
 		s += "  Nobody yet. Walk up to someone and press E.\n"
+	return s
+
+
+## Day 224: the diary, newest day first, each day under its own heading.
+static func diary_text() -> String:
+	var s := "[b]Diary[/b]\n"
+	var days := {}
+	var order := []
+	for l in Game.log_lines:
+		var line := String(l)
+		var d := -1
+		if line.begins_with("Day ") and line.contains(" — "):
+			d = int(line.get_slice(" ", 1))
+			line = line.substr(line.find(" — ") + 3)
+		if not days.has(d):
+			days[d] = []
+			order.append(d)
+		days[d].append(line)
+	order.reverse()
+	var per := int(Data.weather.get("days_per_season", 14))
+	for d in order:
+		if int(d) >= 1:
+			var wd: String = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][(int(d) - 1) % 7]
+			var season: String = ["Spring", "Summer", "Autumn", "Winter"][int((int(d) - 1) / per) % 4]
+			s += "\n[color=#dcae5c]Day %d · %s · %s[/color]\n" % [d, wd, season]
+		for line in days[d]:
+			s += "  %s\n" % line
+	if Game.log_lines.is_empty():
+		s += "Nothing written yet.\n"
 	return s
 
 
