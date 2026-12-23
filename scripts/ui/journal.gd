@@ -227,7 +227,7 @@ func _people() -> String:
 static func letters_text() -> String:
 	var s := "[b]Letters[/b]\n"
 	var any := false
-	for l in Letters.cfg().get("lives", {}).get(Game.character_id, []):
+	for l in Letters.mine():   # this life's letters, or this chapter's
 		if Game.has_flag("letter_read:" + String(l["id"])):
 			s += "[color=#dcae5c]%s[/color] — %s\n\n" % [l["from"], l["text"]]
 			any = true
