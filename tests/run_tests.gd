@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_lamp_colours()
 	test_autobus()
 	test_weather_talk()
 	test_morning_sweepers()
@@ -4687,3 +4688,13 @@ func test_autobus() -> void:
 	for v in SLd["eras"]["1887"]["vehicles"]:
 		kinds.append(v[0])
 	check(not kinds.has("autobus"), "no motor buses in 1887")
+
+
+func test_lamp_colours() -> void:
+	var NL = load("res://scripts/world/night_lights.gd")
+	var gas: Color = NL.lamp_colour("1872")
+	var mantle: Color = NL.lamp_colour("1925")
+	var mercury: Color = NL.lamp_colour("1971")
+	check(gas.r > gas.b + 0.4, "gas flames burn yellow in 1872")
+	check(mantle.g > gas.g, "the gas mantles of the 1920s are whiter")
+	check(mercury.b > mercury.r, "mercury lamps are blue-white in 1971")
