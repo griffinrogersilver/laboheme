@@ -187,6 +187,7 @@ func _ready() -> void:
 	test_gossip_about_you()
 	test_children()
 	test_timelines()
+	test_terrace_drinks()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -4374,3 +4375,24 @@ func test_timelines() -> void:
 	check(t.contains("1887 — you are here") and t.find("1886") < t.find("you are here") and t.find("1888") > t.find("you are here"), "Vincent's Paris years, with Arles still ahead")
 	Game.new_game("custom", {"name": "X", "career": "poet", "era": "1887"})
 	check(TL.text() == "", "a life of your own makes its own timeline")
+
+
+func test_terrace_drinks() -> void:
+	Game.new_game("custom", {"name": "Buveur", "career": "poet", "era": "1887"})
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	Game.minute = 9 * 60
+	check(["coffee", "croissant"].has(sl.terrace_drink(0.5)), "coffee in the morning")
+	Game.minute = 18 * 60
+	var green := false
+	for i in 20:
+		green = green or sl.terrace_drink(i / 20.0) == "absinthe"
+	check(green, "absinthe at the green hour in 1887")
+	Game.era_id = "1925"
+	var any := false
+	for i in 20:
+		any = any or sl.terrace_drink(i / 20.0) == "absinthe"
+	check(not any, "none after the 1915 ban")
+	Game.minute = 12 * 60
+	w.queue_free()

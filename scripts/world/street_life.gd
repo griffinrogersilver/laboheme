@@ -401,7 +401,64 @@ func _seat_terraces() -> void:
 			s.position = Vector2(int(p["x"]) * T + 6 + seat * 14, int(p["y"]) * T + 10)
 			s.flip_h = seat % 2 == 1
 			add_child(s)
-			sitters.append({"node": s})
+			# Day 214: something on the table in front of them, by era and hour.
+			var drink := terrace_drink(rng.randf())
+			var g := Sprite2D.new()
+			g.texture = _drink_texture(drink)
+			g.position = Vector2(-5 if seat % 2 == 1 else 5, 0)
+			g.name = "drink"
+			s.add_child(g)
+			sitters.append({"node": s, "drink": drink})
+
+
+## Day 214: what's on the café table: coffee in the morning; absinthe at the green hour until
+## the 1915 ban; then pastis-coloured aperitifs, wine, beer, a citron pressé.
+func terrace_drink(roll: float) -> String:
+	var h := Game.minute / 60
+	if h < 11:
+		return "coffee" if roll < 0.8 else "croissant"
+	var opts := ["wine", "beer", "coffee"]
+	if int(Game.era_id) < 1915 and h >= 17 and h < 20:
+		opts = ["absinthe", "absinthe", "wine", "beer"]
+	elif int(Game.era_id) >= 1925:
+		opts = ["wine", "beer", "coffee", "citron", "aperitif"]
+	return opts[int(roll * opts.size()) % opts.size()]
+
+
+var _drinks := {}
+
+
+func _drink_texture(kind: String) -> ImageTexture:
+	if _drinks.has(kind):
+		return _drinks[kind]
+	var img := Image.create(4, 5, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var glass := Color(0.85, 0.9, 0.92, 0.7)
+	var c: Color = {"absinthe": Color(0.55, 0.85, 0.45), "wine": Color(0.5, 0.08, 0.15), "beer": Color(0.9, 0.7, 0.2),
+		"citron": Color(0.95, 0.92, 0.5), "aperitif": Color(0.9, 0.75, 0.35), "coffee": Color(0.3, 0.18, 0.1), "croissant": Color(0.85, 0.6, 0.25)}.get(kind, glass)
+	match kind:
+		"coffee":
+			for x in 4:
+				img.set_pixel(x, 2, Color(0.95, 0.95, 0.95))
+				img.set_pixel(x, 3, Color(0.95, 0.95, 0.95))
+			img.set_pixel(1, 2, c)
+			img.set_pixel(2, 2, c)
+			img.set_pixel(0, 4, Color(0.85, 0.85, 0.85))
+			img.set_pixel(3, 4, Color(0.85, 0.85, 0.85))
+		"croissant":
+			for x in 4:
+				img.set_pixel(x, 3, c)
+			img.set_pixel(1, 2, c.lightened(0.2))
+			img.set_pixel(2, 2, c.lightened(0.2))
+		_:
+			for y in range(0, 5):
+				img.set_pixel(1, y, glass)
+				img.set_pixel(2, y, glass)
+			for y in range(2, 5):
+				img.set_pixel(1, y, c)
+				img.set_pixel(2, y, c)
+	_drinks[kind] = ImageTexture.create_from_image(img)
+	return _drinks[kind]
 
 
 ## Day 209: at dusk in the gas-lamp eras, a lamplighter walks from lamp to lamp with his pole.
