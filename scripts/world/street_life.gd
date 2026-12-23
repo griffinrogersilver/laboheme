@@ -298,7 +298,8 @@ func _center(t: Vector2i) -> Vector2:
 
 
 func _add_walker(anywhere: bool, look: Dictionary = {}, kind: String = "") -> Dictionary:
-	var frames := Pixel.character_frames(look if not look.is_empty() else random_look())
+	var lk: Dictionary = look if not look.is_empty() else random_look()
+	var frames := Pixel.character_frames(lk)
 	var s := Sprite2D.new()
 	s.texture = frames[0]
 	s.offset = Vector2(0, -6)
@@ -328,6 +329,14 @@ func _add_walker(anywhere: bool, look: Dictionary = {}, kind: String = "") -> Di
 		p.name = "paper"
 		p.visible = raining()
 		s.add_child(p)
+	# Day 219: on sunny summer afternoons, to the 1920s, women carry a parasol.
+	if kind == "" and lk.get("dress", false) and rng.randf() < 0.6:
+		var ps := Sprite2D.new()
+		ps.texture = _parasol_texture(rng.randi() % 4)
+		ps.position = Vector2(2, -17)
+		ps.name = "parasol"
+		ps.visible = parasol_weather()
+		s.add_child(ps)
 	var w := {"node": s, "frames": frames, "path": [], "speed": rng.randf_range(26.0, 40.0), "anim": 0.0, "kind": kind}
 	if kind == "reveller":
 		w["speed"] = rng.randf_range(16.0, 24.0)
@@ -658,6 +667,7 @@ func _process(delta: float) -> void:
 	if world == null or open_tiles.is_empty() or Game.ui_lock > 0:
 		return
 	_check_umbrellas()
+	_check_parasols()
 	_step_trades(delta)
 	_step_lamplighter(delta)
 	_step_night(delta)
@@ -1008,6 +1018,48 @@ func _trade_texture(kind: String) -> ImageTexture:
 			for i in 7:
 				img.set_pixel(2 + (i * 3) % 8, 4 + (i * 5) % 3, [Color(0.6, 0.35, 0.75), Color(0.9, 0.3, 0.35), Color(0.95, 0.9, 0.95)][i % 3])
 	return ImageTexture.create_from_image(img)
+
+
+func parasol_weather() -> bool:
+	var per := int(Data.weather.get("days_per_season", 14))
+	var summer := int((Game.day - 1) / per) % 4 == 1
+	var h := Game.minute / 60
+	return summer and Game.weather == "clear" and h >= 11 and h < 18 and int(Game.era_id) <= 1929
+
+
+var _parasol_was := false
+
+
+func _check_parasols() -> void:
+	var p := parasol_weather()
+	if p == _parasol_was:
+		return
+	_parasol_was = p
+	for w in walkers:
+		var ps = (w["node"] as Node).get_node_or_null("parasol")
+		if ps != null:
+			ps.visible = p
+
+
+var _parasols := {}
+
+
+func _parasol_texture(variant: int) -> ImageTexture:
+	if _parasols.has(variant):
+		return _parasols[variant]
+	var img := Image.create(14, 9, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var c: Color = [Color(0.97, 0.95, 0.9), Color(0.95, 0.8, 0.82), Color(0.8, 0.88, 0.95), Color(0.95, 0.92, 0.7)][variant]
+	for y in 3:
+		for x in range(5 - y * 2, 9 + y * 2):
+			if x >= 0 and x < 14:
+				img.set_pixel(x, y + 1, c if (x + y) % 4 != 0 else c.darkened(0.08))
+	for x in range(0, 14, 2):
+		img.set_pixel(x, 4, Color(1, 1, 1))   # lace at the edge
+	for y in range(4, 9):
+		img.set_pixel(7, y, Color(0.75, 0.7, 0.6))
+	_parasols[variant] = ImageTexture.create_from_image(img)
+	return _parasols[variant]
 
 
 func _umbrella_texture(variant: int) -> ImageTexture:
