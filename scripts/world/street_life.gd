@@ -796,6 +796,10 @@ func _process(delta: float) -> void:
 		return
 	_check_umbrellas()
 	_check_parasols()
+	var ah := angling_hour()   # day 221: anglers pack up at dusk or when it rains
+	for a in anglers:
+		if is_instance_valid(a):
+			a.visible = ah
 	_step_trades(delta)
 	_step_lamplighter(delta)
 	_step_night(delta)
