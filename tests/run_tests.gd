@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_era_fashion()
 	test_church_bells()
 	test_summer_boaters()
 	test_papers_about_you()
@@ -4547,3 +4548,22 @@ func test_church_bells() -> void:
 	check(AU.bell_due(12 * 60 + 2, 3) == "noon:3", "the angelus at noon")
 	check(AU.bell_due(10 * 60 + 1, 7) == "mass:7" and AU.bell_due(10 * 60 + 1, 3) == "", "bells for Mass at ten on Sunday only")
 	check(AU.bell_due(15 * 60, 3) == "", "quiet in the afternoon")
+
+
+func test_era_fashion() -> void:
+	Game.new_game("custom", {"name": "Modiste", "career": "poet", "era": "1887"})
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	var expect := {"1872": "bustle", "1887": "bustle", "1925": "cloche", "1929": "cloche", "1947": "newlook", "1971": "mini"}
+	for e in expect:
+		Game.era_id = e
+		check(sl.era_fashion() == expect[e], "%s dresses: %s" % [e, expect[e]])
+	var base := {"coat": "#6a3a5a", "skin": "#e8c4a4", "dress": true}
+	var plain: Image = Pixel.character_frames(base)[0].get_image()
+	for m in ["bustle", "cloche", "newlook", "mini"]:
+		var l := base.duplicate()
+		l["marks"] = [m]
+		check(Pixel.character_frames(l)[0].get_image().get_data() != plain.get_data(), "the %s changes the silhouette" % m)
+	Game.era_id = "1887"
+	w.queue_free()

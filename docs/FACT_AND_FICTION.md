@@ -1170,3 +1170,11 @@ say about you is invented.
 Straw boaters (day 218): in summer, from the 1880s to the 1930s, about half the men in hats wear a canotier, the summer hat of the period.
 
 Church bells (day 218): the angelus is rung at noon every day (traditionally also at 7 and 19, left out here), and bells ring for Sunday Mass at ten.
+
+## Dresses by era (day 219)
+
+Women passers-by wear the shape of their decade:
+- the bustle, worn from the 1870s to the late 1880s;
+- the cloche hat, in the 1920s;
+- Dior's New Look, shown in February 1947;
+- the mini skirt, from the mid-1960s.
