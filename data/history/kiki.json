@@ -46,6 +46,20 @@
      "energy": -8
     }
    }
+  },
+  {
+   "id": "kik47_drinks",
+   "date": "1947",
+   "year": 1947,
+   "title": "Hard times: paid in drinks",
+   "text": "The clubs pay you in drinks now, and sometimes in nothing. Your friends slip you money and pretend they haven't.",
+   "after": {
+    "plot": "kiki_1947",
+    "step": "sing"
+   },
+   "effects": {
+    "money": -15
+   }
   }
  ]
 }

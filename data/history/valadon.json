@@ -76,6 +76,22 @@
      "energy": -10
     }
    }
+  },
+  {
+   "id": "val25_clinic",
+   "date": "1920s",
+   "year": 1925,
+   "title": "Hard times: Maurice again",
+   "text": "Maurice has been taken to a clinic again, to dry out. The dealers ask when he'll be painting. You ask when he'll be well.",
+   "after": {
+    "plot": "valadon_1925",
+    "step": "maurice"
+   },
+   "effects": {
+    "needs": {
+     "social": -6
+    }
+   }
   }
  ]
 }

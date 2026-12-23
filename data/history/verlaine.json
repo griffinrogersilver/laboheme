@@ -78,6 +78,22 @@
    "effects": {
     "money": -20
    }
+  },
+  {
+   "id": "ver87_leg",
+   "date": "1886–1887",
+   "year": 1887,
+   "title": "Hard times: the leg",
+   "text": "The ulcer on your leg won't heal. From hospital to hospital, Broussais, Tenon, Cochin: you know the wards better than the cafés now.",
+   "after": {
+    "plot": "verlaine_1887",
+    "step": "advance"
+   },
+   "effects": {
+    "needs": {
+     "health": -8
+    }
+   }
   }
  ]
 }

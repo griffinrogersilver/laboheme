@@ -47,6 +47,20 @@
      "inspiration": -5
     }
    }
+  },
+  {
+   "id": "ren87_dry",
+   "date": "1887",
+   "year": 1887,
+   "title": "Hard times: the new manner doesn't sell",
+   "text": "The dealers liked the soft, pretty Renoirs. The new, hard-edged ones, after three years on the Bathers, don't sell.",
+   "after": {
+    "plot": "renoir_1887",
+    "step": "bathers"
+   },
+   "effects": {
+    "money": -20
+   }
   }
  ]
 }

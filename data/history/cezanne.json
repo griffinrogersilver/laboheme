@@ -64,6 +64,20 @@
    "effects": {
     "money": -15
    }
+  },
+  {
+   "id": "cez74_two",
+   "date": "1874",
+   "year": 1874,
+   "title": "Hard times: two households",
+   "text": "Your father's allowance was meant for one man in Paris. It keeps three: you, Hortense and the boy, and nobody in Aix must know.",
+   "after": {
+    "plot": "cezanne_1874",
+    "step": "critics"
+   },
+   "effects": {
+    "money": -15
+   }
   }
  ]
 }

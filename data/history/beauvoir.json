@@ -98,6 +98,22 @@
      "hunger": -10
     }
    }
+  },
+  {
+   "id": "bea71_sartre",
+   "date": "1971",
+   "year": 1971,
+   "title": "Hard times: Sartre",
+   "text": "Sartre has had a small stroke. He jokes about it. You don't. You watch him on the stairs.",
+   "after": {
+    "plot": "beauvoir_1971",
+    "step": "sartre"
+   },
+   "effects": {
+    "needs": {
+     "social": -6
+    }
+   }
   }
  ]
 }

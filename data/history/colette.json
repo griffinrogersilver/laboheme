@@ -76,6 +76,23 @@
      "energy": -10
     }
    }
+  },
+  {
+   "id": "col47_winter",
+   "date": "Winter 1946–47",
+   "year": 1947,
+   "title": "Hard times: the cold",
+   "text": "The worst winter anyone remembers, and no coal. You write in mittens on the raft, with a cat on your feet for warmth.",
+   "after": {
+    "plot": "colette_1947",
+    "step": "raft"
+   },
+   "effects": {
+    "needs": {
+     "health": -5,
+     "energy": -5
+    }
+   }
   }
  ]
 }

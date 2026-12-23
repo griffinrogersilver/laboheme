@@ -102,6 +102,20 @@
      "health": -5
     }
    }
+  },
+  {
+   "id": "bak47_bills",
+   "date": "1947",
+   "year": 1947,
+   "title": "Hard times: the bills",
+   "text": "Les Milandes swallows money: roofs, plumbing, the farm, the staff. You go back on tour to feed it.",
+   "after": {
+    "plot": "baker_1947",
+    "step": "milandes"
+   },
+   "effects": {
+    "money": -30
+   }
   }
  ]
 }
