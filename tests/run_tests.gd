@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_regulars()
 	test_chimney_smoke()
 	test_sunday_promenade()
 	test_first_met()
@@ -4787,3 +4788,20 @@ func test_sunday_promenade() -> void:
 	Game.day = 1
 	Game.minute = 12 * 60
 	w.queue_free()
+
+
+func test_regulars() -> void:
+	var RG = load("res://scripts/systems/regulars.gd")
+	Game.new_game("custom", {"name": "Habitue", "career": "poet", "era": "1929"})
+	check(RG.on_location("market") == "", "nobody's a regular at the market")
+	for i in 9:
+		RG.on_location("coupole")
+	check(not RG.is_regular("coupole"), "not after nine visits")
+	check(RG.on_location("coupole").contains("regular"), "the tenth makes you a regular")
+	var social := float(Game.needs["social"])
+	Game.day += 1
+	check(RG.on_location("coupole") != "" and float(Game.needs["social"]) > social, "they nod as you come in")
+	check(RG.on_location("coupole") == "", "once a day")
+	Game.era_id = "1947"
+	check(not RG.is_regular("coupole"), "a new era, a new start")
+	Game.day = 1

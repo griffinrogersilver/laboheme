@@ -31,6 +31,7 @@ const Keepsakes = preload("res://scripts/systems/keepsakes.gd")
 const Birthdays = preload("res://scripts/systems/birthdays.gd")
 const Favours = preload("res://scripts/systems/favours.gd")
 const Invitations = preload("res://scripts/systems/invitations.gd")
+const Regulars = preload("res://scripts/systems/regulars.gd")
 const Festivals = preload("res://scripts/systems/festivals.gd")
 
 var world
@@ -87,6 +88,7 @@ func _ready() -> void:
 	Events.location_opened.connect(func(id): action_menu.open_location(id))
 	Events.location_opened.connect(func(id): Vignettes.on_location(id))   # day 209: scenes at the haunts
 	Events.location_opened.connect(func(id): Routines.on_location(id))   # day 210: each life's daily habit
+	Events.location_opened.connect(func(id): Regulars.on_location(id))   # day 222: becoming a regular
 	Events.minigame_requested.connect(_open_minigame)   # day 210: the café shift
 	Events.dialogue_requested.connect(func(id): dialogue.talk(id))
 	action_menu.travel_requested.connect(func(): era_menu.open_menu())
