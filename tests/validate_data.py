@@ -1009,6 +1009,22 @@ for _cid in characters:
     if _cid != "custom" and len((load("letters.json") or {}).get("lives", {}).get(_cid, [])) < 2:
         errors.append(f"letters: {_cid} gets fewer than two letters")
 
+# Day 211: keepsakes come after a real step of that life's story.
+_ks_ids = set()
+for _cid, _ks in (load("keepsakes.json") or {}).get("lives", {}).items():
+    if _cid not in characters:
+        errors.append(f"keepsakes: unknown life {_cid}")
+        continue
+    _steps = {st.get("id") for st in plots.get(_cid, {}).get("steps", [])} if isinstance(plots.get(_cid), dict) else set()
+    for _k in _ks:
+        if _k.get("id") in _ks_ids:
+            errors.append(f"keepsakes: duplicate id {_k.get('id')}")
+        _ks_ids.add(_k.get("id"))
+        if _steps and _k.get("after") not in _steps:
+            errors.append(f"keepsake {_k.get('id')}: no step {_k.get('after')}")
+        if not (_k.get("name") and len(_k.get("text", "")) > 30):
+            errors.append(f"keepsake {_k.get('id')}: missing name or text")
+
 # Day 211: festivals sit on real seasons and days, in real eras; the 14th of July only from 1880.
 for _f in (load("festivals.json") or {}).get("festivals", []):
     if _f.get("season") not in ("Spring", "Summer", "Autumn", "Winter") or not (0 <= int(_f.get("day", -1)) < 14):
