@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_world_soak()
 	test_river_mist()
 	test_barrel_organ()
 	test_errands_on_hud()
@@ -4949,6 +4950,40 @@ func test_barrel_organ() -> void:
 	check(buf.size() > 11025 * 5 and loud > 0.05, "the organ grinder's waltz plays")
 
 
+## Day 229: a soak test. Every era, on the Seine, through a whole day and night in each season and
+## kind of weather, driving every street-life step and layer: nothing may error (CI fails on any
+## script error), and the street keeps its people within bounds.
+func test_world_soak() -> void:
+	var per := int(Data.weather.get("days_per_season", 14))
+	for e in Data.eras:
+		Game.new_game("custom", {"name": "Soak", "career": "poet", "era": String(e)})
+		Game.ui_lock = 0
+		Game.scene_id = "seine"
+		var w = WorldScript.new()
+		add_child(w)
+		if w.player == null:
+			var pl := Node2D.new()
+			pl.position = Vector2(200, 200)
+			w.add_child(pl)
+			w.player = pl
+		var most := 0
+		for season in 4:
+			Game.day = season * per + 1 + (season * 3) % 7
+			Game.weather = ["clear", "rain", "snow", "fog", "heat", "storm"][(season + int(String(e)) ) % 6]
+			for hour in range(0, 24, 2):
+				Game.minute = hour * 60 + 15
+				for i in 10:
+					w.street_life._process(0.2)
+					for layer in [w.poster_layer, w.overheard_layer, w.greet_layer, w.footprints, w.chimney_smoke, w.lamp_moths, w.river_mist, w.festival_layer]:
+						if layer != null and layer.has_method("_process"):
+							layer._process(0.2)
+				most = maxi(most, w.street_life.walkers.size())
+				w.player.position += Vector2(9, 0)
+		check(most < 80, "the street in %s stays sane all year (at most %d people)" % [e, most])
+		w.queue_free()
+	Game.weather = "clear"
+	Game.minute = 12 * 60
+	Game.day = 1
 func test_river_mist() -> void:
 	Game.new_game("custom", {"name": "Brume", "career": "poet", "era": "1874"})
 	Game.scene_id = "seine"
