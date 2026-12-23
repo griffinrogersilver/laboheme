@@ -1030,6 +1030,12 @@ for _cid, _b in (load("birthdays.json") or {}).get("lives", {}).items():
         errors.append(f"birthday {_cid}: bad date"); continue
     if _cid not in characters or _d.year >= int(characters[_cid].get("era", "0")) or not _b.get("line"):
         errors.append(f"birthday {_cid}: unknown life, born after its era, or no line")
+for _nid, _bd in (load("birthdays.json") or {}).get("friends", {}).items():
+    try:
+        _dt.date.fromisoformat(_bd)
+    except ValueError:
+        errors.append(f"friend's birthday {_nid}: bad date")
+
 
 # Day 212: overheard talk is between two real people of that era, and each line names its speaker.
 _npc_by = {n["id"]: n for n in (load("npcs.json") or [])} if isinstance(load("npcs.json"), list) else {n["id"]: n for n in (load("npcs.json") or {}).get("npcs", [])}

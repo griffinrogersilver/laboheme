@@ -1042,6 +1042,8 @@ Bills are only pasted up in Paris. Paris street plaques have been blue enamel wi
   the same mapping.
 - The line on each card is invented, though it leans on real people (Sartre and Beauvoir did dine
   at La Coupole).
+- Friends' birthdays (44 people) are their real dates of birth. Gala's is given in the new style
+  (7 September 1894). A friend's birthday only comes up in an era when they were alive and in Paris.
 
 ## Overheard (day 212)
 

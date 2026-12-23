@@ -4141,6 +4141,14 @@ func test_birthdays() -> void:
 	check(not BD.is_today(), "not on other days")
 	Game.new_game("morrison", {})
 	check(BD.mine().is_empty(), "Morrison never sees his December birthday in 1971")
+	Game.new_game("hemingway", {})
+	var per2 := int(Data.weather.get("days_per_season", 14))
+	var gz: Array = BD.game_date(7, 24)
+	Game.day = per2 + int(gz[1]) + 1
+	check(BD.friends_today().has("zelda") and BD.friends_morning() >= 1, "Zelda's birthday in July")
+	var rz := Game.relationship("zelda")
+	check(BD.on_talk("zelda") and Game.relationship("zelda") > rz and not BD.on_talk("zelda"), "wish her well, once")
+	check(not BD.on_talk("stein"), "not Gertrude's birthday")
 	Game.day = 1
 
 
