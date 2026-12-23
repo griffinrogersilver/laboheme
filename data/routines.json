@@ -432,6 +432,30 @@
    "title": "Court at the Meurice",
    "text": "Late mornings in the suite at the Meurice: visitors, journalists, a model or two, and Babou the ocelot on the carpet.",
    "settled": "Each spring the Meurice keeps your suite. The staff know to hide the small dogs."
+  },
+  {
+   "id": "own_walk",
+   "life": "custom",
+   "eras": [
+    "1872",
+    "1874",
+    "1887",
+    "1925",
+    "1929",
+    "1947",
+    "1971"
+   ],
+   "places": [
+    "quay",
+    "park",
+    "bridge"
+   ],
+   "from": 6,
+   "to": 9,
+   "need": "inspiration",
+   "title": "The morning walk",
+   "text": "Early, before the city wakes, you walk by the river and look. Everyone who came to Paris to make something does this, at first.",
+   "settled": "The walk is yours now. The fishermen on the quai nod to you, and the bouquinistes know your name."
   }
  ]
 }
