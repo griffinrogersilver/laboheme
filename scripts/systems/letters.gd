@@ -22,7 +22,7 @@ static func cfg() -> Dictionary:
 static func mine() -> Array:
 	var native := String(Data.characters.get(Game.character_id, {}).get("era", ""))
 	if Game.era_id != native:
-		return []
+		return cfg().get("chapters", {}).get("%s_%s" % [Game.character_id, Game.era_id], [])   # day 211: later chapters' post
 	return cfg().get("lives", {}).get(Game.character_id, [])
 
 

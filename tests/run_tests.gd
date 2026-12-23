@@ -3775,7 +3775,9 @@ func test_letters() -> void:
 	LE.perform({})
 	check(Game.money > money, "your father's allowance arrives with the post")
 	Game.era_id = "1874"
-	check(LE.mine().is_empty(), "letters are for the life's own era")
+	check(LE.mine().size() == 2 and String(LE.mine()[0]["from"]) == "Camille Pissarro", "in 1874 Cézanne's post is his chapter's own")
+	Game.era_id = "1929"
+	check(LE.mine().is_empty(), "and none in an era that isn't his")
 
 func test_festivals() -> void:
 	var FE = load("res://scripts/systems/festivals.gd")
