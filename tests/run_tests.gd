@@ -172,6 +172,7 @@ func _ready() -> void:
 	test_cafe_job()
 	test_close_lines()
 	test_lines_by_era()
+	test_shadows()
 	test_press()
 	test_seasonal_market()
 	test_letters()
@@ -3868,6 +3869,13 @@ func test_lines_by_era() -> void:
 			heard = true
 	check(heard, "in 1971 Mère Josette talks about Les Halles moving to Rungis")
 	Game.ui_lock = 0
+func test_shadows() -> void:
+	var sh: ImageTexture = Pixel.shadow()
+	var img := sh.get_image()
+	check(img.get_pixel(6, 2).a > 0.1 and img.get_pixel(0, 0).a == 0.0, "a soft oval shadow, clear at the corners")
+	var node: Sprite2D = Pixel.shadow_node()
+	check(node.show_behind_parent and node.texture == sh, "drawn behind whoever stands on it")
+	node.free()
 
 
 func test_close_lines() -> void:

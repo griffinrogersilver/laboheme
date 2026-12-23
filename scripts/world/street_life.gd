@@ -149,6 +149,7 @@ func _add_walker(anywhere: bool, look: Dictionary = {}, kind: String = "") -> Di
 	s.texture = frames[0]
 	s.offset = Vector2(0, -6)
 	s.modulate = Color(1, 1, 1, 0.95)
+	s.add_child(Pixel.shadow_node())   # day 211: walkers stand on the street
 	add_child(s)
 	var from := _random_open()
 	if not anywhere:
@@ -198,6 +199,10 @@ func _add_animal(kind: String) -> void:
 	s.texture = _animal_texture(kind, rng.randi() % 3)
 	s.offset = Vector2(0, -3)
 	s.position = _center(_animal_spot(kind))
+	if kind != "duck":
+		var sh := Pixel.shadow_node(1.0)
+		sh.scale = Vector2(0.8, 0.8)
+		s.add_child(sh)
 	add_child(s)
 	animals.append({"node": s, "kind": kind, "target": s.position, "wait": rng.randf_range(0.5, 4.0)})
 
