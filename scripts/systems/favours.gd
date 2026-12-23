@@ -21,6 +21,8 @@ static func cfg() -> Dictionary:
 
 
 static func mine() -> Array:
+	if Game.character_id == "custom":   # a life of your own: the regulars of whichever era you chose
+		return cfg().get("lives", {}).get("custom", []).filter(func(f): return String(f.get("era", "")) == Game.era_id)
 	var native := String(Data.characters.get(Game.character_id, {}).get("era", ""))
 	if Game.era_id != native:
 		return cfg().get("chapters", {}).get("%s_%s" % [Game.character_id, Game.era_id], [])   # later chapters

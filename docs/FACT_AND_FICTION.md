@@ -1090,6 +1090,8 @@ Later chapters, one favour each:
 - Stein shopped at Belley market, and Baker married Jo Bouillon in 1947.
 - Dalí's museum at Figueres was being built in 1970–74, with its dome and eggs.
 
+A life of your own gets two favours in every era, from the quarter's regulars, who are invented. The details around them are real: the Eiffel Tower was begun in January 1887, and screen-printed posters were still pasted up in 1971.
+
 ## Shops shut at night (day 212)
 
 Late at night the shops are shut: wooden panels over the windows before 1900, and rolled iron

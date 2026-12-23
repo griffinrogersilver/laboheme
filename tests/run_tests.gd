@@ -4223,6 +4223,9 @@ func test_favours() -> void:
 	check(FV.mine().is_empty(), "none where Monet has no chapter")
 	Game.era_id = "1925"
 	check(FV.mine().size() == 1 and String(FV.mine()[0]["from"]) == "Blanche", "at Giverny Blanche asks one")
+	for e in Data.eras:
+		Game.new_game("custom", {"name": "Moi", "career": "poet", "era": String(e)})
+		check(FV.mine().size() >= 2, "a life of your own gets favours in %s" % e)
 	Game.day = 1
 
 
