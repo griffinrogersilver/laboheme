@@ -171,6 +171,7 @@ func _ready() -> void:
 	test_routines()
 	test_cafe_job()
 	test_close_lines()
+	test_lines_by_era()
 	test_press()
 	test_seasonal_market()
 	test_letters()
@@ -3853,6 +3854,19 @@ func test_press() -> void:
 	check(a != "" and PR.today() != a and PR.morning() != "", "a different headline each morning")
 	check(String(Game.log_lines.back()).contains("papers"), "and it goes in the log")
 	Game.day = 1
+	Game.ui_lock = 0
+
+
+func test_lines_by_era() -> void:
+	Game.new_game("custom", {"name": "Habitué", "career": "poet", "era": "1971"})
+	Game.ui_lock = 0
+	var later: Array = Data.npcs["mere_josette"]["lines_by_era"]["1971"]
+	var heard := false
+	for i in 30:
+		Game.relationships["mere_josette"] = 0
+		if later.has(Game.talk_to("mere_josette")):
+			heard = true
+	check(heard, "in 1971 Mère Josette talks about Les Halles moving to Rungis")
 	Game.ui_lock = 0
 
 

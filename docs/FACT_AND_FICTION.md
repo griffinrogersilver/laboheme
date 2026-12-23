@@ -920,7 +920,10 @@ arrest in 1941, and more; fourteen more in the later eras (Nadar's balloon crash
 on melancholy, Durand-Ruel's London exile of 1870, Juliette Gréco's arrest in 1943, Vian's heart, Queneau at
 Gallimard). Twenty-eight more on day 211 (Banville's lodger, Carjat and the sword-stick, Theo's
 health, Lautrec's legs, Picasso's vow at thirteen, Éluard and Gala at the sanatorium, Monet at
-Camille's deathbed, Daubigny resigning from the Salon jury over Monet, Gallimard turning down Proust). The facts behind them are documented; the words are the game's.
+Camille's deathbed, Daubigny resigning from the Salon jury over Monet, Gallimard turning down Proust). The people of the market, the cafés and the Marais also talk about their own era:
+Mère Josette watching Les Halles leave for Rungis (1969–71), the concierge of the place des Vosges
+on the deportations of 1942 and the façade-cleaning law of 1962, the models of the Grande Chaumière
+on the GI Bill Americans, Durand-Ruel back from New York (1886–87). The facts behind them are documented; the words are the game's.
 
 ## The morning papers (day 211)
 
