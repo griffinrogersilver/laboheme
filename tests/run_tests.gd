@@ -167,6 +167,7 @@ func _ready() -> void:
 	test_gallery()
 	test_street_life()
 	test_vignettes()
+	test_own_scenes()
 	test_routines()
 	test_cafe_job()
 	test_close_lines()
@@ -3915,6 +3916,22 @@ func test_routines() -> void:
 	Game.era_id = "1925"
 	Game.minute = 5 * 60
 	check(R.habit_here("easel").is_empty() and not R.habit_here("lily_pond").is_empty(), "in 1925 the habit moves to the lily pond")
+	Game.ui_lock = 0
+
+
+func test_own_scenes() -> void:
+	var V = load("res://scripts/systems/vignettes.gd")
+	for era in Data.eras:
+		Game.new_game("custom", {"name": "Moi", "career": "painter", "era": era})
+		Game.ui_lock = 0
+		var n := 0
+		for v in V.for_life("custom"):
+			if String(v.get("era", "")) == era:
+				n += 1
+		check(n >= 4, "a life of your own has scenes in %s too (%d)" % [era, n])
+	Game.new_game("custom", {"name": "Moi", "career": "painter", "era": "1887"})
+	Game.ui_lock = 0
+	check(not V.pending("galette").is_empty() and V.pending("galette")["title"] == "The Galette", "in 1887 the Galette has a scene for you")
 	Game.ui_lock = 0
 
 

@@ -744,6 +744,11 @@ Café Cyrano and Dalí's Cadaqués guests (summer 1929); Algren's letters and *L
 (1947); 42 rue Bonaparte (from 1946); rue Beautreillis (1971). Which café table, which words and
 whose glance are invented.
 
+A life of your own has scenes too, four in each era (the Tuileries in ruins, the laughter at Nadar's,
+the Tambourin's tables shaped like tambourines, the Eiffel Tower's foundations, the rue de Lappe, La
+Coupole, the bread queue of 1947, the cellars of the rue Dauphine, Les Halles coming down). The
+places are real; the people in them are invented.
+
 The later chapters each gained a third scene: Rimbaud's British Museum reader's ticket (1874), Verlaine's
 room under the Vincennes viaduct, Cézanne refusing Manet his unwashed hand, Monet's bridge green in 1899 and
 red in the cataract years, the washhouse at Essoyes, the "accursed trinity" at 12 rue Cortot, Satie under
