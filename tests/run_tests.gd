@@ -3696,6 +3696,29 @@ func test_demons() -> void:
 	check(Game.count("demons_hard_nights") == 1 and float(Game.needs["energy"]) <= 30.0 and (Game.day > day_before or Game.minute != minute_before), "a lost night costs energy and time, and nothing worse")
 	lv.free()
 	idle.free()
+	# it comes back stronger; three wins keep it at bay on bad nights
+	Game.new_game("satie", {})
+	Game.ui_lock = 0
+	for rn in 3:
+		Game.set_flag("demon_near")
+		var f2 = DM.make_fight(800 + rn)
+		check(f2.hard == rn, "round %d is harder (hard %d)" % [rn + 1, f2.hard])
+		f2.begin()
+		var g2 := 0
+		while f2.state == "play" and g2 < 5000:
+			var m3: Array = f2.autopilot()
+			f2.step(1.0 / 30.0, m3[0], m3[1])
+			g2 += 1
+		check(f2.won(), "and it can still be beaten (round %d)" % [rn + 1])
+		DM.settle(f2)
+		f2.free()
+		Game.ui_lock = 0
+	Game.flags.erase("demon_near")
+	Game.day += 10
+	for n in Game.needs:
+		Game.needs[n] = 5.0
+	check(DM.wins() == 3 and not DM.check(), "after three wins, a bad night doesn't bring it back")
+	Game.ui_lock = 0
 	# later chapters have their own demon
 	Game.new_game("monet", {})
 	Game.ui_lock = 0

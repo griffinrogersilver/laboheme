@@ -885,6 +885,9 @@ oneself, and losing a fight never ends a life. Van Gogh swallowed paint during a
 at Saint-Rémy, after the Paris years the game covers; whether he meant to harm himself is not
 known, and the game doesn't show it. Annie Kerlan's demon is invented, as she is.
 
+A demon comes back stronger each time it's beaten; after the third win, bad nights no longer bring
+it back (a story turning point still can).
+
 Sixteen later chapters have a demon of their own, from that time of the life: Monet's fear of
 blindness (1925), Satie's last illness, Fitzgerald's fear for Zelda before her 1930 breakdown,
 Colette's arthritis, Picasso's dread of age, Kiki's drinking in her last years, Beauvoir's *Old
