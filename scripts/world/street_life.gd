@@ -93,6 +93,7 @@ func setup(w) -> void:
 		for i in rng.randi_range(2, 4):
 			_add_animal("duck")
 	_seat_terraces()
+	_place_anglers()   # day 221
 	# Street trades and buskers, by era and season, at most two per scene, by day.
 	var hour := Game.minute / 60
 	if hour >= 7 and hour < 22:
@@ -260,6 +261,87 @@ func _broom_texture() -> ImageTexture:
 				img.set_pixel(x, y, Color(0.55, 0.5, 0.3))   # twigs bound together
 	_broom = ImageTexture.create_from_image(img)
 	return _broom
+
+
+## Day 221: on fine spring and summer evenings, couples stroll arm in arm.
+func strolling_hour() -> bool:
+	var per := int(Data.weather.get("days_per_season", 14))
+	var season := int((Game.day - 1) / per) % 4
+	var h := Game.minute / 60
+	return (season == 0 or season == 1) and h >= 19 and h < 22 and ["clear", "cloudy", "heat"].has(Game.weather)
+
+
+func _step_couples(delta: float) -> void:
+	var n := walkers.filter(func(w): return w.get("kind", "") == "couple").size()
+	if not strolling_hour():
+		for w in walkers:
+			if w.get("kind", "") == "couple":
+				w["path"] = []
+		return
+	if n < 4 and rng.randf() < delta * 0.15:
+		var him := random_look()
+		him.erase("dress")
+		him["coat"] = _pick("coats", "#3a3a4a")
+		var her := random_look()
+		her["dress"] = true
+		her["coat"] = _pick("dresses", "#5a3a3a")
+		var a := _add_walker(false, him, "couple")
+		var b := _add_walker(false, her, "couple")
+		(b["node"] as Sprite2D).position = (a["node"] as Sprite2D).position + Vector2(8, 1)
+		b["path"] = (a["path"] as Array).duplicate()
+		a["speed"] = 16.0
+		b["speed"] = 16.0
+		for w in [a, b]:
+			for nm in ["umbrella", "paper"]:
+				var x = (w["node"] as Node).get_node_or_null(nm)
+				if x != null:
+					x.queue_free()
+		_note_once("couples", "Couples stroll arm in arm in the long evening light.")
+
+
+## Day 221: the anglers of the quays, sitting on the bank with a long rod, as they did in every
+## era: by day, in dry weather, at the river's edge (a bank tile with water just below).
+var anglers: Array = []
+
+
+func angling_hour() -> bool:
+	var h := Game.minute / 60
+	return h >= 6 and h < 19 and not ["rain", "storm", "snow"].has(Game.weather)
+
+
+func _place_anglers() -> void:
+	for a in anglers:
+		if is_instance_valid(a):
+			a.queue_free()
+	anglers.clear()
+	if water_tiles.is_empty() or not angling_hour():
+		return
+	var spots: Array = open_tiles.filter(func(t): return water_tiles.has(t + Vector2i(0, 1)))
+	spots.shuffle()
+	for t in spots.slice(0, mini(3, spots.size())):
+		var look := random_look()
+		look.erase("dress")
+		look["coat"] = _pick("coats", "#3a3a4a")
+		var s := Sprite2D.new()
+		s.texture = Pixel.character_frames(look)[0]
+		s.offset = Vector2(0, -6)
+		s.scale = Vector2(1, 0.85)   # sitting on the edge
+		s.position = _center(t) + Vector2(0, 5)
+		var rod := Line2D.new()
+		rod.width = 1.0
+		rod.default_color = Color(0.4, 0.3, 0.18)
+		rod.points = PackedVector2Array([Vector2(4, -4), Vector2(20, 6)])
+		rod.name = "rod"
+		s.add_child(rod)
+		var line := Line2D.new()
+		line.width = 1.0
+		line.default_color = Color(0.85, 0.85, 0.85, 0.6)
+		line.points = PackedVector2Array([Vector2(20, 6), Vector2(20, 18)])
+		s.add_child(line)
+		add_child(s)
+		anglers.append(s)
+	if not anglers.is_empty():
+		_note_once("anglers", "Anglers sit along the bank with their long rods. Nobody has ever seen one catch anything.")
 
 
 func skins_pick() -> String:
@@ -714,12 +796,17 @@ func _process(delta: float) -> void:
 		return
 	_check_umbrellas()
 	_check_parasols()
+	var ah := angling_hour()   # day 221: anglers pack up at dusk or when it rains
+	for a in anglers:
+		if is_instance_valid(a):
+			a.visible = ah
 	_step_trades(delta)
 	_step_lamplighter(delta)
 	_step_night(delta)
 	_step_halles(delta)   # day 213
 	_step_children(delta)
 	_step_sweepers(delta)   # day 220
+	_step_couples(delta)   # day 221
 	_step_boats(delta)
 	_clear_rats()
 	_step_walkers(delta)

@@ -1188,3 +1188,7 @@ Washing at the windows (day 219): on dry days, washing hangs out from the window
 Morning sweepers (day 220): Paris's cantonniers have opened the water valves at the kerb and swept the gutters clean every morning since the 19th century. They used twig brooms (balais de bruyère), and from 1950 their uniforms are blue-green in the game.
 
 Buses (day 220): from 1906 Paris had motor buses. The green-and-cream livery with an open rear platform lasted from the Schneider buses of the 1920s through the Renault TN (1930s–1971) to the Saviem SC10 (from 1965).
+
+Street lamps by era (day 221): Paris streets were lit by open gas flames until Auer's incandescent mantle (patented in the 1880s and widespread in the 1890s) gave a whiter, slightly green light. Gas lamps lasted in Paris until 1962. Electric lamps spread from the 1930s, and mercury-vapour lamps lit the 1960s and 1970s.
+
+Anglers (day 221): the pêcheurs à la ligne of the Seine quays were a Paris institution in every era; the joke that they never catch anything is just as old.

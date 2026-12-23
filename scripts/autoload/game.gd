@@ -382,6 +382,8 @@ func talk_to(npc_id: String) -> String:
 	change_need("social", 10)
 	add_skill_xp("charm", 3)
 	bump("talk:" + npc_id)
+	if count("talk:" + npc_id) == 1:   # day 221: remember where and when you met
+		set_flag("met:%s:%s:%d:%s" % [npc_id, era_id, day, scene_id])
 	Relationships.on_talk(npc_id)
 	bump("talk_any")
 	advance_time(15)

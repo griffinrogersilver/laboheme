@@ -10,6 +10,20 @@ const LAMP := [WARM, 96, 0.9]
 const SHOPFRONT := [SHOP, 80, 0.7]
 const TERRACE := [WARM, 72, 0.6]
 
+## Day 221: the street lamps' light by era: open gas flames (yellow-orange) to the 1880s,
+## incandescent gas mantles (a greenish white) in the 1920s, warm electric bulbs by 1947 and the
+## cold blue-white of mercury lamps in 1971.
+static func lamp_colour(era: String) -> Color:
+	var y := int(era)
+	if y < 1895:
+		return Color(1.0, 0.78, 0.42)
+	if y < 1940:
+		return Color(0.93, 0.96, 0.78)
+	if y < 1960:
+		return Color(1.0, 0.88, 0.66)
+	return Color(0.82, 0.9, 1.0)
+
+
 var _lights: Array = []
 var _amount := -1.0
 static var _tex: Texture2D
@@ -23,7 +37,7 @@ func setup(scene: RefCounted) -> void:
 	for y in scene.height():
 		for x in scene.width():
 			if scene.char_at(Vector2i(x, y)) == "L":
-				_add(Vector2(x * T + 8, y * T + 3), LAMP)
+				_add(Vector2(x * T + 8, y * T + 3), [lamp_colour(Game.era_id), LAMP[1], LAMP[2]])
 	for b in scene.buildings:
 		if String(b.get("shop", "")) != "":
 			_add(Vector2((int(b["x"]) + int(b["w"]) * 0.5) * T, (int(b["y"]) + int(b["h"])) * T - 6), SHOPFRONT)
