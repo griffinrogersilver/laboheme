@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_church_bells()
 	test_summer_boaters()
 	test_papers_about_you()
 	test_dreams()
@@ -4538,3 +4539,11 @@ func test_summer_boaters() -> void:
 	check(not sl.boater_summer(), "gone by 1947")
 	Game.day = 1
 	w.queue_free()
+
+
+func test_church_bells() -> void:
+	var AU = load("res://scripts/autoload/audio.gd")
+	check(AU.make_sfx("bells").size() > 11025 * 4, "a church bell, three strokes")
+	check(AU.bell_due(12 * 60 + 2, 3) == "noon:3", "the angelus at noon")
+	check(AU.bell_due(10 * 60 + 1, 7) == "mass:7" and AU.bell_due(10 * 60 + 1, 3) == "", "bells for Mass at ten on Sunday only")
+	check(AU.bell_due(15 * 60, 3) == "", "quiet in the afternoon")

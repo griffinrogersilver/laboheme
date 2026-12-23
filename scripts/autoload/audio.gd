@@ -184,7 +184,24 @@ func play_sfx(name: String) -> void:
 	p.play()
 
 
+## Day 218: the bells. The angelus rings at noon every day, and the bells ring for Mass at ten
+## on Sunday mornings.
+static func bell_due(minute: int, day: int) -> String:
+	if minute >= 12 * 60 and minute < 12 * 60 + 10:
+		return "noon:%d" % day
+	if (day - 1) % 7 == 6 and minute >= 10 * 60 and minute < 10 * 60 + 10:
+		return "mass:%d" % day
+	return ""
+
+
+var _rung := ""
+
+
 func _on_time_changed() -> void:
+	var due := bell_due(Game.minute, Game.day)
+	if due != "" and due != _rung:
+		_rung = due
+		play_sfx("bells")
 	var night := Game.minute >= 22 * 60 or Game.minute < 6 * 60
 	var drop := NIGHT_DROP_DB if night else 0.0
 	if _fade == null or not _fade.is_running():
@@ -336,6 +353,17 @@ static func make_sfx(name: String) -> PackedFloat32Array:
 				var t := float(i) / out.size()
 				lp += 0.3 * (rng.randf_range(-1.0, 1.0) - lp)
 				out[i] = lp * sin(PI * t) * 0.7
+		"bells":   # day 218: a church bell, three strokes, with a bell's out-of-tune partials
+			out.resize(int(4.5 * RATE))
+			var partials := [[0.5, 0.35], [1.0, 0.5], [1.19, 0.3], [1.5, 0.22], [2.0, 0.18], [2.51, 0.1], [3.0, 0.06]]
+			for k in 3:
+				var start := int(k * 1.3 * RATE)
+				for i in range(start, out.size()):
+					var t := float(i - start) / RATE
+					var s := 0.0
+					for p in partials:
+						s += float(p[1]) * sin(TAU * 392.0 * float(p[0]) * t) * exp(-t * (1.2 + float(p[0]) * 0.6))
+					out[i] += 0.28 * s
 		"levelup":
 			out.resize(int(0.6 * RATE))
 			for k in 4:
