@@ -18,6 +18,8 @@ static func cfg() -> Dictionary:
 
 ## The story whose steps bring this life's keepsakes: the life's own, or its later chapter.
 static func plot_id() -> String:
+	if Game.character_id == "custom":
+		return "custom_bohemian"   # day 217: a life of your own keeps things too
 	var native := String(Data.characters.get(Game.character_id, {}).get("era", ""))
 	if Game.character_id != "custom" and Game.era_id != native:
 		return "%s_%s" % [Game.character_id, Game.era_id]

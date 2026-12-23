@@ -4081,7 +4081,9 @@ func test_keepsakes() -> void:
 	var JN = load("res://scripts/ui/journal.gd")
 	check(JN.letters_text().contains(String(k["name"])), "the journal keeps it")
 	Game.new_game("custom", {})
-	check(KS.mine().is_empty() and not JN.letters_text().contains("Keepsakes"), "a life of your own has none to show")
+	check(KS.mine().size() == 4 and JN.letters_text().contains("Nothing yet"), "a life of your own has keepsakes to come")
+	Game.bump("step_done:custom_bohemian:sale")
+	check(KS.check() == 1 and String(KS.kept()[0]["name"]) == "The first franc", "the first franc, kept in a matchbox")
 	Game.new_game("monet", {})
 	Game.era_id = "1925"
 	check(KS.plot_id() == "monet_1925" and KS.mine().size() == 1, "Monet at Giverny has a keepsake of his own")
