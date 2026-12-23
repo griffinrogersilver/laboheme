@@ -12,6 +12,7 @@ const Exhibitions = preload("res://scripts/systems/exhibitions.gd")
 const JournalSections = preload("res://scripts/ui/journal_sections.gd")
 const SkillBook = preload("res://scripts/systems/skill_book.gd")
 const Letters = preload("res://scripts/systems/letters.gd")
+const Keepsakes = preload("res://scripts/systems/keepsakes.gd")
 const Routines = preload("res://scripts/systems/routines.gd")
 const Demons = preload("res://scripts/systems/demons.gd")
 
@@ -233,6 +234,14 @@ static func letters_text() -> String:
 			any = true
 	if not any:
 		s += "No letters yet. The post comes every few days.\n\n"
+	var keeps := Keepsakes.kept()
+	if not Keepsakes.mine().is_empty():
+		s += "[b]Keepsakes[/b]\n"
+		for k in keeps:
+			s += "[color=#dcae5c]%s[/color] — %s\n" % [k["name"], k["text"]]
+		if keeps.is_empty():
+			s += "Nothing yet. Things come your way as your story goes on.\n"
+		s += "\n"
 	s += "[b]Habits[/b]\n"
 	var habits := 0
 	for h in Routines.cfg().get("habits", []):

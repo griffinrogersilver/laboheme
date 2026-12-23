@@ -174,6 +174,8 @@ func _ready() -> void:
 	test_close_lines()
 	test_lines_by_era()
 	test_shadows()
+	test_keepsakes()
+	test_activity_anim()
 	test_press()
 	test_seasonal_market()
 	test_letters()
@@ -4041,3 +4043,43 @@ func test_vignettes() -> void:
 	Game.era_id = "1887"
 	check(not V.pending("bookshop").is_empty(), "Verlaine's 1887 chapter has its own scene at Vanier's")
 	Game.ui_lock = 0
+
+
+func test_keepsakes() -> void:
+	var KS = load("res://scripts/systems/keepsakes.gd")
+	for id in Data.character_order:
+		if id != "custom":
+			check(KS.cfg().get("lives", {}).get(id, []).size() >= 2, "%s has keepsakes" % id)
+	Game.new_game("beauvoir", {})
+	check(KS.kept().is_empty() and KS.check() == 0, "none at the start")
+	var k: Dictionary = KS.mine()[0]
+	Game.bump("step_done:beauvoir:" + String(k["after"]))
+	check(KS.check() == 1 and KS.kept().size() == 1, "finishing that step brings the keepsake")
+	check(KS.check() == 0, "only once")
+	var JN = load("res://scripts/ui/journal.gd")
+	check(JN.letters_text().contains(String(k["name"])), "the journal keeps it")
+	Game.new_game("custom", {})
+	check(KS.mine().is_empty() and not JN.letters_text().contains("Keepsakes"), "a life of your own has none to show")
+
+
+func test_activity_anim() -> void:
+	var npc = load("res://scripts/world/npc.gd").new()
+	var sprite := Sprite2D.new()
+	npc.set("_sprite", sprite)
+	var prop := Sprite2D.new()
+	npc.set("_activity", prop)
+	npc.add_child(sprite)
+	npc.add_child(prop)
+	npc.activity = "guitar"
+	var bobbed := false
+	for i in 20:
+		npc._animate_activity(0.05, true)
+		bobbed = bobbed or sprite.position.y < 0.0
+	check(bobbed and npc.get("_note") != null and npc.get("_note").visible, "a musician taps a foot and notes rise")
+	npc._animate_activity(0.05, false)
+	check(sprite.position.y == 0.0 and not npc.get("_note").visible, "walking, the music stops")
+	npc.activity = "camera"
+	npc.set("_act_t", 8.95)
+	npc._animate_activity(0.06, true)
+	check(prop.modulate.r > 1.0, "a camera flashes now and then")
+	npc.free()

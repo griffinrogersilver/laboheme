@@ -968,3 +968,36 @@ the réveillon, New Year's Day and its étrennes, the First of May with lily of 
 custom grew in the early 1900s), and Mi-Carême with the washhouse queens (1925 and 1929). The
 street is dressed for them: tricolour bunting and fireworks, confetti, sprigs of muguet, candles
 in the windows. The dates on the game's calendar are approximate.
+
+## Keepsakes (day 211)
+
+`data/keepsakes.json`: two objects per life, handed over when a story step is done.
+
+Fact:
+- Carjat photographed Rimbaud in 1871, before the sword-stick incident of 1872.
+- Verlaine called Rimbaud "the man with soles of wind".
+- Romances sans paroles was printed in 1874 while Verlaine was in prison.
+- Renoir painted porcelain as a boy.
+- Zola and Cézanne wrote to each other from their schooldays in Aix.
+- Van Gogh bought Japanese prints from Bing and copied Hiroshige in oil.
+- Bruant wore a red scarf, and Degas bought Valadon's drawings and called her "terrible Maria".
+- Satie wrote out his music in calligraphy.
+- Picasso painted Stein's portrait (1905–06), and Stein's Ford was "Auntie".
+- Hemingway carried a rabbit's foot and borrowed from Shakespeare and Company.
+- Colette treasured Sido's letters, and she played Léa in the stage Chéri.
+- Baker came over on the Berengaria and Paul Colin drew the Revue Nègre poster.
+- Picasso painted Paulo as Harlequin (1924).
+- Man Ray made Le Violon d'Ingres (1924), and Kiki's memoirs appeared in 1929.
+- Dalí and Buñuel wrote Un Chien andalou at Figueres.
+- Algren gave Beauvoir a ring she wore until she died.
+- Sartre's 1947 radio programme was taken off the air.
+
+Invention:
+- That Fantin gave Verlaine a sketch.
+- That Bruant gave Lautrec his scarf.
+- That Theo's letter said those words, and the Perkins telegram.
+- Valadon's first drawing on a laundry bill.
+- Stein kept the horn, Picasso kept Olga's shoes, and Gala's note.
+- Zelda's claim to the eyes on the Gatsby jacket.
+- Morrison's notebook and his copy of Rimbaud.
+- Everything of Kerlan's (she is invented).
