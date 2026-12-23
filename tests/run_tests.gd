@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_errands_on_hud()
 	test_gifts()
 	test_places_known()
 	test_postman()
@@ -4906,3 +4907,13 @@ func test_gifts() -> void:
 	check(GF.on_talk("margot") and Game.relationship("margot") > rel and GF.carrying() == "", "Margot is touched")
 	Game.money = 0
 	check(GF.blocker(GF.actions_at("market")[0]) != "", "no money, no oranges")
+
+
+func test_errands_on_hud() -> void:
+	var HUD = load("res://scripts/ui/hud.gd")
+	Game.new_game("monet", {})
+	check(HUD.errand_lines().is_empty(), "nothing to do yet")
+	Game.set_flag("favour_asked:monet_0")
+	Game.set_flag("gift:a bag of oranges")
+	var l: Array = HUD.errand_lines()
+	check(l.size() == 2 and String(l[0]).begins_with("Favour for Camille") and String(l[1]).contains("oranges"), "the favour and the gift show under the goals")

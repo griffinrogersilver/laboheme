@@ -118,7 +118,25 @@ func refresh() -> void:
 	_mood.text = Needs.mood_label()
 	_speed.text = "❚❚" if Game.speed == 0 else "▶".repeat(Game.speed)
 	var lines := Plots.objective_lines()
-	_objectives.text = "\n".join(PackedStringArray(lines.slice(0, 3)))
+	lines = lines.slice(0, 3)
+	lines.append_array(errand_lines())   # day 227: a favour asked, supper tonight
+	_objectives.text = "\n".join(PackedStringArray(lines))
+
+
+## Day 227: the day's small errands under the story goals: a favour a friend asked, tonight's
+## supper invitation, a gift you're carrying.
+static func errand_lines() -> Array:
+	var out := []
+	var f: Dictionary = load("res://scripts/systems/favours.gd").active()
+	if not f.is_empty():
+		out.append("Favour for %s: %s at %s." % [f["from"], String(f["label"]).to_lower(), Data.location_name(String(f["at"]), Game.era_id)])
+	var inv: Dictionary = load("res://scripts/systems/invitations.gd").today()
+	if not inv.is_empty():
+		out.append("Supper with %s at %s, from seven." % [Data.npcs.get(inv["npc"], {}).get("name", inv["npc"]), Data.location_name(String(inv["at"]), Game.era_id)])
+	var g: String = load("res://scripts/systems/gifts.gd").carrying()
+	if g != "":
+		out.append("Carrying %s to give someone." % g)
+	return out
 
 
 func show_toast(text: String) -> void:
