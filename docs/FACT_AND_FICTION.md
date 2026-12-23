@@ -1170,3 +1170,21 @@ say about you is invented.
 Straw boaters (day 218): in summer, from the 1880s to the 1930s, about half the men in hats wear a canotier, the summer hat of the period.
 
 Church bells (day 218): the angelus is rung at noon every day (traditionally also at 7 and 19, left out here), and bells ring for Sunday Mass at ten.
+
+## Dresses by era (day 219)
+
+Women passers-by wear the shape of their decade:
+- the bustle, worn from the 1870s to the late 1880s;
+- the cloche hat, in the 1920s;
+- Dior's New Look, shown in February 1947;
+- the mini skirt, from the mid-1960s.
+
+Suppers (day 219): friends invite you to supper at their haunt. The dishes follow each era: pot-au-feu and blanquette, onion soup at Les Halles, choucroute in the 1920s brasseries, rationing in 1947 (bread rationing in France lasted until 1949), couscous on rue Mouffetard in 1971.
+
+Parasols (day 219): on sunny summer afternoons, women carry lace parasols, as the Impressionists painted them (Monet's Woman with a Parasol, 1875), until they go out of fashion after the 1920s.
+
+Washing at the windows (day 219): on dry days, washing hangs out from the windows of the old plaster and timber houses, as it did in Montmartre and the poorer quarters.
+
+Morning sweepers (day 220): Paris's cantonniers have opened the water valves at the kerb and swept the gutters clean every morning since the 19th century. They used twig brooms (balais de bruyère), and from 1950 their uniforms are blue-green in the game.
+
+Buses (day 220): from 1906 Paris had motor buses. The green-and-cream livery with an open rear platform lasted from the Schneider buses of the 1920s through the Renault TN (1930s–1971) to the Saviem SC10 (from 1965).

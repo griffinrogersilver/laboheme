@@ -2,6 +2,7 @@ extends Node
 ## Single source of truth for the running game. Systems in scripts/systems/ are
 ## stateless helpers that read and write this node.
 
+const SmallTalk = preload("res://scripts/systems/small_talk.gd")
 const TimeSys = preload("res://scripts/systems/time_system.gd")
 const Needs = preload("res://scripts/systems/needs_system.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
@@ -393,6 +394,10 @@ func talk_to(npc_id: String) -> String:
 			if has_flag(String(v.get("flag", ""))) and (not v.has("eras") or v["eras"].has(era_id)):
 				lines = v["lines"]
 		line = lines[randi() % lines.size()]
+		if gain > 1:   # day 220: the first talk of the day may start with the weather
+			var wr := SmallTalk.remark(npc_id)
+			if wr != "":
+				line = wr + " " + line
 	check_progress()
 	return line
 

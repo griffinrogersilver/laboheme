@@ -13,9 +13,11 @@ static var _cfg: Dictionary = {}
 var world: Node = null
 var spots: Array = []   # {pos: Vector2 (top-left), poster: Dictionary}
 var plaques: Array = []  # {pos: Vector2, name: String}
+var washing: Array = []  # day 219: {pos, w, colours} lines of washing from the windows
 var _key := ""
 var _label: Label = null
 var _check := 0.0
+var _washing_was := false
 
 
 static func cfg() -> Dictionary:
@@ -43,6 +45,18 @@ func _place() -> void:
 	_key = k
 	spots.clear()
 	plaques.clear()
+	washing.clear()
+	# Day 219: washing hung out from the windows of the old plaster and timber houses.
+	var wr := RandomNumberGenerator.new()
+	wr.seed = hash(k + "washing")
+	for b in world.scene.buildings:
+		if not ["plaster", "timber"].has(String(b.get("style", ""))) or int(b["w"]) < 3 or wr.randf() < 0.4:
+			continue
+		var cols := []
+		for i in wr.randi_range(3, 5):
+			cols.append([Color(0.95, 0.94, 0.9), Color(0.85, 0.88, 0.95), Color(0.9, 0.8, 0.8), Color(0.75, 0.8, 0.7), Color(0.95, 0.92, 0.8)][wr.randi() % 5])
+		var lw := mini(int(b["w"]) * T - 8, 40)
+		washing.append({"pos": Vector2(int(b["x"]) * T + 4, int(b["y"]) * T + 26 + wr.randi_range(0, 6)), "w": lw, "colours": cols})
 	var bills := for_era(Game.era_id)
 	if not cfg().get("paris_scenes", []).has(Game.scene_id):
 		bills = []
@@ -88,6 +102,10 @@ func _process(delta: float) -> void:
 		return
 	_check = 0.25
 	_place()
+	var wo := washing_out()
+	if wo != _washing_was:
+		_washing_was = wo
+		queue_redraw()
 	if world == null or world.player == null:
 		return
 	var p := near(world.player.position)
@@ -110,7 +128,22 @@ func _process(delta: float) -> void:
 	_label.visible = true
 
 
+func washing_out() -> bool:
+	return not ["rain", "storm", "snow"].has(Game.weather) and Game.minute >= 7 * 60 and Game.minute < 20 * 60
+
+
 func _draw() -> void:
+	if washing_out():
+		for l in washing:
+			var p: Vector2 = l["pos"]
+			var lw := int(l["w"])
+			draw_line(p, p + Vector2(lw, 2), Color(0.3, 0.28, 0.25), 1.0)
+			var cols: Array = l["colours"]
+			for i in cols.size():
+				var x := 3 + i * (lw - 6) / maxi(1, cols.size())
+				var c: Color = cols[i]
+				draw_rect(Rect2(p + Vector2(x, 1 + 2.0 * x / lw), Vector2(4, 5 if i % 2 == 0 else 3)), c)
+				draw_rect(Rect2(p + Vector2(x, 1 + 2.0 * x / lw), Vector2(4, 1)), c.darkened(0.15))
 	for s in plaques:
 		var q: Vector2 = s["pos"]
 		draw_rect(Rect2(q - Vector2(1, 1), Vector2(14, 7)), Color(0.15, 0.25, 0.2))   # green frame

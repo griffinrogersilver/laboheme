@@ -216,6 +216,52 @@ func _toy_texture(hoop: bool) -> ImageTexture:
 	return _toys[hoop]
 
 
+## Day 220: every morning the cantonniers open the water valves and sweep the gutters clean.
+func sweeping_hour() -> bool:
+	var h := Game.minute / 60
+	return h >= 6 and h < 9 and Game.scene_id != "" and not ["snow"].has(Game.weather)
+
+
+func _step_sweepers(delta: float) -> void:
+	var sw: Array = walkers.filter(func(w): return w.get("kind", "") == "sweeper")
+	if not sweeping_hour():
+		for k in sw:
+			k["path"] = []
+		return
+	if sw.size() < 1 and rng.randf() < delta * 0.4:
+		var look := {"coat": "#3a4a3a" if int(Game.era_id) < 1950 else "#3a5a7a", "shirt": "#c8c0b0", "hat": "#2a2420", "skin": skins_pick(), "hair": "#3a2a1a"}
+		var w := _add_walker(false, look, "sweeper")
+		for n in ["umbrella", "paper", "parasol"]:
+			var x = (w["node"] as Node).get_node_or_null(n)
+			if x != null:
+				x.queue_free()
+		var broom := Sprite2D.new()
+		broom.texture = _broom_texture()
+		broom.position = Vector2(-7, -2)
+		broom.name = "broom"
+		(w["node"] as Node).add_child(broom)
+		w["speed"] = 14.0
+		_note_once("sweepers", "A cantonnier opens the water valve and sweeps the gutter, as every morning.")
+
+
+var _broom: ImageTexture = null
+
+
+func _broom_texture() -> ImageTexture:
+	if _broom != null:
+		return _broom
+	var img := Image.create(6, 12, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	for y in range(0, 8):
+		img.set_pixel(4 - y / 3, y, Color(0.45, 0.32, 0.18))   # the handle, slanted
+	for x in 5:
+		for y in range(8, 12):
+			if (x + y) % 2 == 0 or y > 9:
+				img.set_pixel(x, y, Color(0.55, 0.5, 0.3))   # twigs bound together
+	_broom = ImageTexture.create_from_image(img)
+	return _broom
+
+
 func skins_pick() -> String:
 	var sk: Array = cfg.get("skins", ["#e8c4a4"])
 	return String(sk[rng.randi() % sk.size()])
@@ -253,12 +299,32 @@ func boater_summer() -> bool:
 	return summer and int(Game.era_id) >= 1880 and int(Game.era_id) <= 1935
 
 
+## Day 219: the shape of a dress by era: bustles to the 1880s, cloche hats in the 1920s, Dior's
+## New Look in 1947, the mini in 1971.
+func era_fashion() -> String:
+	var y := int(Game.era_id)
+	if y <= 1889:
+		return "bustle"
+	if y >= 1922 and y <= 1932:
+		return "cloche"
+	if y >= 1947 and y <= 1955:
+		return "newlook"
+	if y >= 1966:
+		return "mini"
+	return ""
+
+
 func random_look() -> Dictionary:
 	var look := {"skin": _pick("skins", "#e8c4a4"), "hair": ["#2a1a10", "#5a3a1a", "#8a6a3a", "#1a1010", "#b0a090"][rng.randi() % 5],
 		"coat": _pick("coats", "#3a3a4a")}
 	if rng.randf() < 0.45:
 		look["dress"] = true
 		look["coat"] = _pick("dresses", "#5a3a3a")
+		var f := era_fashion()   # day 219
+		if f != "":
+			look["marks"] = [f]
+			if f == "cloche":
+				look["hat"] = ["#5a3a4a", "#2a2a3a", "#7a5a3a", "#3a4a5a"][rng.randi() % 4]
 	elif rng.randf() < 0.6 and not (cfg.get("hats", []) as Array).is_empty():
 		look["hat"] = _pick("hats", "#2a2a2a")
 		# Day 218: in summer, from the 1880s to the 1930s, half the men wear a straw boater.
@@ -278,7 +344,8 @@ func _center(t: Vector2i) -> Vector2:
 
 
 func _add_walker(anywhere: bool, look: Dictionary = {}, kind: String = "") -> Dictionary:
-	var frames := Pixel.character_frames(look if not look.is_empty() else random_look())
+	var lk: Dictionary = look if not look.is_empty() else random_look()
+	var frames := Pixel.character_frames(lk)
 	var s := Sprite2D.new()
 	s.texture = frames[0]
 	s.offset = Vector2(0, -6)
@@ -308,6 +375,14 @@ func _add_walker(anywhere: bool, look: Dictionary = {}, kind: String = "") -> Di
 		p.name = "paper"
 		p.visible = raining()
 		s.add_child(p)
+	# Day 219: on sunny summer afternoons, to the 1920s, women carry a parasol.
+	if kind == "" and lk.get("dress", false) and rng.randf() < 0.6:
+		var ps := Sprite2D.new()
+		ps.texture = _parasol_texture(rng.randi() % 4)
+		ps.position = Vector2(2, -17)
+		ps.name = "parasol"
+		ps.visible = parasol_weather()
+		s.add_child(ps)
 	var w := {"node": s, "frames": frames, "path": [], "speed": rng.randf_range(26.0, 40.0), "anim": 0.0, "kind": kind}
 	if kind == "reveller":
 		w["speed"] = rng.randf_range(16.0, 24.0)
@@ -638,11 +713,13 @@ func _process(delta: float) -> void:
 	if world == null or open_tiles.is_empty() or Game.ui_lock > 0:
 		return
 	_check_umbrellas()
+	_check_parasols()
 	_step_trades(delta)
 	_step_lamplighter(delta)
 	_step_night(delta)
 	_step_halles(delta)   # day 213
 	_step_children(delta)
+	_step_sweepers(delta)   # day 220
 	_step_boats(delta)
 	_clear_rats()
 	_step_walkers(delta)
@@ -988,6 +1065,48 @@ func _trade_texture(kind: String) -> ImageTexture:
 			for i in 7:
 				img.set_pixel(2 + (i * 3) % 8, 4 + (i * 5) % 3, [Color(0.6, 0.35, 0.75), Color(0.9, 0.3, 0.35), Color(0.95, 0.9, 0.95)][i % 3])
 	return ImageTexture.create_from_image(img)
+
+
+func parasol_weather() -> bool:
+	var per := int(Data.weather.get("days_per_season", 14))
+	var summer := int((Game.day - 1) / per) % 4 == 1
+	var h := Game.minute / 60
+	return summer and Game.weather == "clear" and h >= 11 and h < 18 and int(Game.era_id) <= 1929
+
+
+var _parasol_was := false
+
+
+func _check_parasols() -> void:
+	var p := parasol_weather()
+	if p == _parasol_was:
+		return
+	_parasol_was = p
+	for w in walkers:
+		var ps = (w["node"] as Node).get_node_or_null("parasol")
+		if ps != null:
+			ps.visible = p
+
+
+var _parasols := {}
+
+
+func _parasol_texture(variant: int) -> ImageTexture:
+	if _parasols.has(variant):
+		return _parasols[variant]
+	var img := Image.create(14, 9, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var c: Color = [Color(0.97, 0.95, 0.9), Color(0.95, 0.8, 0.82), Color(0.8, 0.88, 0.95), Color(0.95, 0.92, 0.7)][variant]
+	for y in 3:
+		for x in range(5 - y * 2, 9 + y * 2):
+			if x >= 0 and x < 14:
+				img.set_pixel(x, y + 1, c if (x + y) % 4 != 0 else c.darkened(0.08))
+	for x in range(0, 14, 2):
+		img.set_pixel(x, 4, Color(1, 1, 1))   # lace at the edge
+	for y in range(4, 9):
+		img.set_pixel(7, y, Color(0.75, 0.7, 0.6))
+	_parasols[variant] = ImageTexture.create_from_image(img)
+	return _parasols[variant]
 
 
 func _umbrella_texture(variant: int) -> ImageTexture:

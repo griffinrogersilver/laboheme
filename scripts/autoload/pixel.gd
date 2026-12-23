@@ -203,6 +203,31 @@ func _marks(img: Image, look: Dictionary, skin: Color, hair: Color, coat: Color)
 					img.set_pixel(x, 8, sc if x % 2 == 0 else sc.darkened(0.15))
 				img.set_pixel(10, 9, sc)    # the loose end
 				img.set_pixel(10, 10, sc.darkened(0.15))
+			# Day 219: the silhouette of each era's dresses.
+			"bustle":   # 1870s–80s: the skirt gathered out behind
+				var bc := coat.darkened(0.12)
+				for q in [Vector2i(12, 11), Vector2i(12, 12), Vector2i(13, 12), Vector2i(12, 13), Vector2i(13, 13), Vector2i(12, 14)]:
+					img.set_pixelv(q, bc)
+			"cloche":   # 1920s: a bell-shaped hat pulled down to the eyebrows
+				var hc := Color(look.get("hat", "#5a3a4a"))
+				for y in range(0, 4):
+					for x in range(4, 12):
+						if y == 0 and (x < 5 or x > 10):
+							continue
+						img.set_pixel(x, y, hc if y < 3 else hc.darkened(0.2))
+				img.set_pixel(3, 3, hc.darkened(0.2))
+				img.set_pixel(12, 3, hc.darkened(0.2))
+			"newlook":  # 1947: Dior's narrow waist and full skirt
+				for x in range(3, 13):
+					img.set_pixel(x, 13, coat)
+					img.set_pixel(x, 14, coat.darkened(0.08))
+				img.set_pixel(4, 12, Color(0, 0, 0, 0))
+				img.set_pixel(11, 12, Color(0, 0, 0, 0))
+			"mini":     # 1971: a short skirt, and legs
+				for x in [5, 6, 9, 10]:
+					img.set_pixel(x, 14, skin)
+				for x in [4, 7, 8, 11]:
+					img.set_pixel(x, 14, Color(0, 0, 0, 0))
 			"cane":
 				for y in range(9, 16):
 					img.set_pixel(13, y, Color(0.35, 0.22, 0.12))

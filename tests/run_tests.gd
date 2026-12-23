@@ -189,6 +189,13 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_autobus()
+	test_weather_talk()
+	test_morning_sweepers()
+	test_parasols()
+	test_washing()
+	test_invitations()
+	test_era_fashion()
 	test_church_bells()
 	test_summer_boaters()
 	test_papers_about_you()
@@ -4547,3 +4554,136 @@ func test_church_bells() -> void:
 	check(AU.bell_due(12 * 60 + 2, 3) == "noon:3", "the angelus at noon")
 	check(AU.bell_due(10 * 60 + 1, 7) == "mass:7" and AU.bell_due(10 * 60 + 1, 3) == "", "bells for Mass at ten on Sunday only")
 	check(AU.bell_due(15 * 60, 3) == "", "quiet in the afternoon")
+
+
+func test_era_fashion() -> void:
+	Game.new_game("custom", {"name": "Modiste", "career": "poet", "era": "1887"})
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	var expect := {"1872": "bustle", "1887": "bustle", "1925": "cloche", "1929": "cloche", "1947": "newlook", "1971": "mini"}
+	for e in expect:
+		Game.era_id = e
+		check(sl.era_fashion() == expect[e], "%s dresses: %s" % [e, expect[e]])
+	var base := {"coat": "#6a3a5a", "skin": "#e8c4a4", "dress": true}
+	var plain: Image = Pixel.character_frames(base)[0].get_image()
+	for m in ["bustle", "cloche", "newlook", "mini"]:
+		var l := base.duplicate()
+		l["marks"] = [m]
+		check(Pixel.character_frames(l)[0].get_image().get_data() != plain.get_data(), "the %s changes the silhouette" % m)
+	Game.era_id = "1887"
+	w.queue_free()
+
+
+func test_invitations() -> void:
+	var IV = load("res://scripts/systems/invitations.gd")
+	Game.new_game("custom", {"name": "Convive", "career": "poet", "era": "1947"})
+	Game.day = 10
+	check(not IV.morning(), "no friends, no suppers")
+	Game.relationships["gaston"] = 50
+	check(IV.morning() and String(IV.today().get("npc", "")) == "gaston", "Gaston asks you to supper")
+	var at: String = IV.today()["at"]
+	Game.minute = 15 * 60
+	check(IV.actions_at(at).is_empty(), "not till seven")
+	Game.minute = 20 * 60
+	check(IV.actions_at(at).size() == 1, "at eight, supper is on")
+	IV.perform({})
+	check(Game.relationship("gaston") > 50 and IV.today().is_empty(), "you go, and you're closer")
+	Game.day = 15
+	check(IV.morning(), "another invitation days later")
+	var rel := Game.relationship("gaston")
+	Game.day = 16
+	IV.morning()
+	check(Game.relationship("gaston") < rel, "missing it stings a little")
+	Game.minute = 12 * 60
+	Game.day = 1
+
+
+func test_parasols() -> void:
+	Game.new_game("custom", {"name": "Ombrelle", "career": "poet", "era": "1874"})
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.day = per + 3
+	Game.minute = 14 * 60
+	Game.weather = "clear"
+	check(sl.parasol_weather(), "a sunny summer afternoon in 1874")
+	for i in 40:
+		sl._add_walker(true)
+	sl._check_parasols()
+	var shown := 0
+	for wk in sl.walkers:
+		var ps = (wk["node"] as Node).get_node_or_null("parasol")
+		if ps != null and ps.visible:
+			shown += 1
+	check(shown > 0, "parasols up (%d)" % shown)
+	Game.weather = "rain"
+	check(not sl.parasol_weather(), "not in the rain")
+	Game.weather = "clear"
+	Game.era_id = "1947"
+	check(not sl.parasol_weather(), "out of fashion by 1947")
+	Game.day = 1
+	Game.minute = 12 * 60
+func test_washing() -> void:
+	Game.new_game("lautrec", {})
+	Game.scene_id = "montmartre"
+	var w = WorldScript.new()
+	add_child(w)
+	check(not w.poster_layer.washing.is_empty(), "washing hung out in Montmartre")
+	Game.weather = "clear"
+	Game.minute = 11 * 60
+	check(w.poster_layer.washing_out(), "on a dry morning")
+	Game.weather = "rain"
+	check(not w.poster_layer.washing_out(), "taken in when it rains")
+	Game.weather = "clear"
+	Game.minute = 12 * 60
+	Game.scene_id = "seine"
+	w.queue_free()
+
+
+func test_weather_talk() -> void:
+	var ST = load("res://scripts/systems/small_talk.gd")
+	Game.new_game("custom", {"name": "Bavard", "career": "poet", "era": "1925"})
+	Game.weather = "clear"
+	check(ST.remark("margot") == "", "nothing to say about a clear day")
+	Game.weather = "snow"
+	var any := false
+	for d in range(1, 5):
+		Game.day = d
+		var r: String = ST.remark("margot")
+		any = any or ST.REMARKS["snow"].has(r)
+	check(any, "snow gets talked about")
+	Game.weather = "clear"
+	Game.day = 1
+func test_morning_sweepers() -> void:
+	Game.new_game("custom", {"name": "Matinal", "career": "poet", "era": "1887"})
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	Game.weather = "clear"
+	Game.minute = 7 * 60
+	check(sl.sweeping_hour(), "the gutters are swept in the early morning")
+	var found := false
+	for i in 1000:
+		sl._step_sweepers(0.1)
+		if sl.walkers.any(func(wk): return wk.get("kind", "") == "sweeper" and (wk["node"] as Node).get_node_or_null("broom") != null):
+			found = true
+			break
+	check(found, "a cantonnier with his broom")
+	Game.minute = 12 * 60
+	check(not sl.sweeping_hour(), "done by noon")
+	w.queue_free()
+
+
+func test_autobus() -> void:
+	var SP = load("res://scripts/art/street_props.gd")
+	var img := Image.create(48, 32, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	SP.paint("autobus", img, RandomNumberGenerator.new(), 0)
+	check(img.get_pixel(20, 14).a > 0.0 and img.get_pixel(20, 6).r > 0.8, "a green-and-cream bus")
+	var SLd: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/street_life.json"))
+	var kinds := []
+	for v in SLd["eras"]["1887"]["vehicles"]:
+		kinds.append(v[0])
+	check(not kinds.has("autobus"), "no motor buses in 1887")
