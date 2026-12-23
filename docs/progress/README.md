@@ -51,7 +51,7 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 209–213](days-209-213.md) | 209-213 | The world and the lives in depth; the café shift; inner demons; letters, keepsakes, favours, birthdays, overheard talk | 3 |
 | [Days 214–218](days-214-218.md) | 214-218 | More of the street and the lives: rain, Les Halles at night, children, café tables, pets, real timelines, greetings, dreams, seasonal light, the papers about you, bells | 3 |
 | [Days 219–223](days-219-223.md) | 219-223 | Dresses by era, suppers with friends, parasols, washing, sweepers, weather talk, buses, lamps by era, couples, anglers, chimney smoke, regulars, the grape harvest | 3 |
-| [Days 224–228](days-224-228.md) | 224-228 | Moths, café slates, the postman, the diary by day, what's playing, your places, gifts, snowballs (224–226 so far) | 3 |
+| [Days 224–228](days-224-228.md) | 224-228 | Moths, café slates, the postman, the diary by day, what's playing, your places, gifts, snowballs, errands on the HUD (224–227 so far) | 3 |
 
 ## Long-lived branches
 
