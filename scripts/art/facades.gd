@@ -50,7 +50,7 @@ static var _cache := {}
 ## draw, so as the share falls the same windows stay lit and the others go dark one by one.
 static func building(spec: Dictionary, pal: Dictionary, lit) -> ImageTexture:
 	var share: float = (0.45 if lit else 0.0) if lit is bool else float(lit)
-	var key := "%s|%s|%.2f|%s" % [JSON.stringify(spec), JSON.stringify(pal), share, Game.era_id if shut(share) else ""]
+	var key := "%s|%s|%.2f|%s|%s" % [JSON.stringify(spec), JSON.stringify(pal), share, Game.era_id if shut(share) else "", "sun" if sunday_rest() else ""]
 	if _cache.has(key):
 		return _cache[key]
 	var w := int(spec.get("w", 4)) * T
@@ -270,6 +270,16 @@ static func _fins(img: Image, w: int, y0: int, y1: int, wall: Color) -> void:
 const CLOSING := ["boulangerie", "librairie", "tabac", "fleuriste", "galerie", "horlogerie", "boucherie", "cremerie", "vins"]
 
 
+## Day 212: from the law of 1906 on the weekly day of rest, the bookshops, galleries and
+## watchmakers keep their shutters down all Sunday. Bakers, florists, butchers and tabacs still
+## open, as they did.
+const SUNDAY_SHUT := ["librairie", "galerie", "horlogerie"]
+
+
+static func sunday_rest() -> bool:
+	return (Game.day - 1) % 7 == 6 and int(Game.era_id) >= 1906
+
+
 static func shut(share: float) -> bool:
 	return share > 0.0 and share <= 0.15
 
@@ -314,7 +324,7 @@ static func _shopfront(img: Image, w: int, h: int, shop_h: int, spec: Dictionary
 		_rect(img, x, y + 9, 10, shop_h - 11, GLASS_LIT.darkened(0.1) if glow else GLASS.lightened(0.05))
 		_display(img, x, y + 9, 10, shop_h - 11, shop, rng)
 		_rect(img, x + 4, y + 9, 1, shop_h - 11, paint.darkened(0.3))
-		if shut(lit) and CLOSING.has(shop):
+		if (shut(lit) and CLOSING.has(shop)) or (sunday_rest() and SUNDAY_SHUT.has(shop)):
 			_shutter_over(img, x, y + 9, 10, shop_h - 11, Game.era_id)
 		x += 14
 	# Day 209: a striped awning over the food shops and cafés, and the tabac's red "carotte".
