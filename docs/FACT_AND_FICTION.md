@@ -1044,3 +1044,7 @@ Bills are only pasted up in Paris. Paris street plaques have been blue enamel wi
   - Callaghan boxed Hemingway in 1929, with Fitzgerald keeping time.
   - Queneau sat on Gallimard's reading committee, and Vian played trumpet at Le Tabou.
   - Sartre sold banned papers in the street in 1970–71.
+  - The regulars' exchanges (day 212) are invented around real facts: Sylvia Beach published
+    Ulysses in 1922; Hadley's son was born in 1923; the biguine played at the Bal Nègre; the
+    Malraux law of 1962 saved the Marais mansions; and Sartre moved upstairs at the Flore to
+    escape visitors.
