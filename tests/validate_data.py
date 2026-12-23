@@ -993,8 +993,8 @@ for _n in _npc_list:
 
 # Day 211: letters: every life has some, ids unique, effects of the known kinds.
 _lt_ids = set()
-for _cid, _ls in (load("letters.json") or {}).get("lives", {}).items():
-    if _cid not in characters:
+for _cid, _ls in list((load("letters.json") or {}).get("lives", {}).items()) + list((load("letters.json") or {}).get("chapters", {}).items()):
+    if _cid not in characters and _cid not in plots:
         errors.append(f"letters: unknown life {_cid}")
     for _l in _ls:
         if _l.get("id") in _lt_ids:

@@ -941,7 +941,12 @@ Max Perkins to Hemingway; Perkins and Edmund Wilson to Fitzgerald; Ravel and Mar
 Colette; Edward Titus (who published Kiki's memoirs in English, 1930) to Kiki; Lorca (in New York,
 1929) and Dalí's father; Algren to Beauvoir; Camus and Genet to Sartre; Michael McClure to
 Morrison. The correspondences are real; the letters' words are the game's, and a few writers
-(Kiki's correspondent in Châtillon, the student in Lyon, Scottie's nanny) are invented.
+(Kiki's correspondent in Châtillon, the student in Lyon, Scottie's nanny) are invented. The later
+chapters have their own post: Delahaye to Rimbaud in London, Mallarmé to Verlaine, Clemenceau and
+Dr Coutela to Monet, Durand-Ruel from New York to Renoir, Bernheim-Jeune to Valadon, the Milhauds
+and Sauguet to Satie, Carl Van Vechten to Stein, Perkins on the Boston ban of June 1929, Jacques
+Abtey to Baker (his book on her secret war came out in 1948), Matisse and Kahnweiler to Picasso, Man
+Ray from Hollywood to Kiki, Gala's invitation cards from Púbol, Gisèle Halimi to Beauvoir.
 
 ## Festivals (day 211)
 
