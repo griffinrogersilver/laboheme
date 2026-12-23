@@ -171,6 +171,7 @@ func _ready() -> void:
 	test_routines()
 	test_cafe_job()
 	test_close_lines()
+	test_shadows()
 	test_press()
 	test_seasonal_market()
 	test_letters()
@@ -3854,6 +3855,15 @@ func test_press() -> void:
 	check(String(Game.log_lines.back()).contains("papers"), "and it goes in the log")
 	Game.day = 1
 	Game.ui_lock = 0
+
+
+func test_shadows() -> void:
+	var sh: ImageTexture = Pixel.shadow()
+	var img := sh.get_image()
+	check(img.get_pixel(6, 2).a > 0.1 and img.get_pixel(0, 0).a == 0.0, "a soft oval shadow, clear at the corners")
+	var node: Sprite2D = Pixel.shadow_node()
+	check(node.show_behind_parent and node.texture == sh, "drawn behind whoever stands on it")
+	node.free()
 
 
 func test_close_lines() -> void:
