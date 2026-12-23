@@ -235,7 +235,7 @@ static func met_text(id: String) -> String:
 		var parts := String(f).split(":")
 		if parts.size() == 5 and parts[0] == "met" and parts[1] == id:
 			var place := String(Data.scenes.get(parts[4], {}).get("name", parts[4]))
-			return "first met in %s, on day %s, %s" % [parts[2], parts[3], place.to_lower() if place.begins_with("The ") else "in " + place]
+			return "first met in %s, on day %s (%s)" % [parts[2], parts[3], place]
 	return ""
 
 
