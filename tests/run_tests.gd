@@ -190,6 +190,7 @@ func _ready() -> void:
 	test_terrace_drinks()
 	test_pets()
 	test_parasols()
+	test_washing()
 	test_invitations()
 	test_era_fashion()
 	test_church_bells()
@@ -4621,4 +4622,18 @@ func test_parasols() -> void:
 	check(not sl.parasol_weather(), "out of fashion by 1947")
 	Game.day = 1
 	Game.minute = 12 * 60
+func test_washing() -> void:
+	Game.new_game("lautrec", {})
+	Game.scene_id = "montmartre"
+	var w = WorldScript.new()
+	add_child(w)
+	check(not w.poster_layer.washing.is_empty(), "washing hung out in Montmartre")
+	Game.weather = "clear"
+	Game.minute = 11 * 60
+	check(w.poster_layer.washing_out(), "on a dry morning")
+	Game.weather = "rain"
+	check(not w.poster_layer.washing_out(), "taken in when it rains")
+	Game.weather = "clear"
+	Game.minute = 12 * 60
+	Game.scene_id = "seine"
 	w.queue_free()
