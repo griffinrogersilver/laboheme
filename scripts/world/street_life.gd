@@ -166,6 +166,14 @@ func _add_walker(anywhere: bool, look: Dictionary = {}, kind: String = "") -> Di
 		u.name = "umbrella"
 		u.visible = raining()
 		s.add_child(u)
+	else:
+		# Day 213: the ones without hold a newspaper over their heads and hurry.
+		var p := Sprite2D.new()
+		p.texture = _paper_texture()
+		p.position = Vector2(0, -15)
+		p.name = "paper"
+		p.visible = raining()
+		s.add_child(p)
 	var w := {"node": s, "frames": frames, "path": [], "speed": rng.randf_range(26.0, 40.0), "anim": 0.0, "kind": kind}
 	if kind == "reveller":
 		w["speed"] = rng.randf_range(16.0, 24.0)
@@ -404,6 +412,33 @@ func _check_umbrellas() -> void:
 		var u = (w["node"] as Node).get_node_or_null("umbrella")
 		if u != null:
 			u.visible = r
+		var p = (w["node"] as Node).get_node_or_null("paper")
+		if p != null:
+			p.visible = r
+
+
+## Day 213: caught in the rain without an umbrella, people walk faster.
+func hurry(w: Dictionary) -> float:
+	if raining() and w.get("kind", "") == "" and (w["node"] as Node).get_node_or_null("umbrella") == null:
+		return 1.8
+	return 1.0
+
+
+var _paper: ImageTexture = null
+
+
+func _paper_texture() -> ImageTexture:
+	if _paper != null:
+		return _paper
+	var img := Image.create(9, 4, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.9, 0.88, 0.8))
+	for x in range(1, 8, 2):
+		img.set_pixel(x, 1, Color(0.45, 0.45, 0.45))
+		img.set_pixel(x, 2, Color(0.55, 0.55, 0.55))
+	for x in 9:
+		img.set_pixel(x, 3, Color(0.7, 0.68, 0.6))
+	_paper = ImageTexture.create_from_image(img)
+	return _paper
 
 
 func _process(delta: float) -> void:
@@ -565,7 +600,7 @@ func _step_walkers(delta: float) -> void:
 			continue
 		var goal := _center(path[0])
 		var to := goal - s.position
-		var step := float(w["speed"]) * delta
+		var step := float(w["speed"]) * hurry(w) * delta
 		if to.length() <= step:
 			s.position = goal
 			path.pop_front()
