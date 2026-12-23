@@ -330,6 +330,18 @@ func _ready() -> void:
 	main.player.camera.reset_smoothing()
 	await _shot("36k_seine_1925_rain")
 	Game.weather = "clear"
+	# Day 211: the Fourteenth of July, 1887, at night: bunting and fireworks.
+	var per2 := int(Data.weather.get("days_per_season", 14))
+	var day_was2: int = Game.day
+	Game.day = per2 + 7
+	Game.era_id = "1887"
+	Game.minute = 22 * 60 + 30
+	main.world._on_era_changed("1887")
+	Events.time_changed.emit()
+	await _frames(90)
+	await _shot("36l_bastille_night_1887")
+	Game.day = day_was2
+	Game.minute = 12 * 60
 	Game.era_id = "1874"
 	Game.scene_id = "seine"
 	Events.scene_changed.emit("seine", "home")

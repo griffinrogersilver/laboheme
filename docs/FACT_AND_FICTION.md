@@ -770,7 +770,9 @@ hair cropped short (she had it cut in 1926), Verlaine bald in 1887, Colette and 
 **More street trades (day 210).** Knife grinders, glaziers with panes on their backs, coal men in
 autumn and winter and the marchandes des quatre-saisons were Paris street trades through most of
 these eras; the rag-pickers are shown until the 1880s (Poubelle's dustbins came in 1884), the
-water carriers in the 1870s, before most flats had a tap, and the portrait sketchers from the 1920s.
+water carriers in the 1870s, before most flats had a tap, and the portrait sketchers from the 1920s. Savoyard chimney sweeps in autumn and winter, coco sellers with
+their brass fountains and bells, goatherds selling milk from the goat (into the 1920s), the
+porteuses de pain delivering bread, and street photographers from the 1920s are all period trades.
 
 **Seasons, terraces and the lamplighter (day 209).** Leaves, snow and blossom are decoration on
 the game's own calendar, not records of real weather. Paris lit its streets with gas from the
@@ -932,3 +934,13 @@ Colette; Edward Titus (who published Kiki's memoirs in English, 1930) to Kiki; L
 1929) and Dalí's father; Algren to Beauvoir; Camus and Genet to Sartre; Michael McClure to
 Morrison. The correspondences are real; the letters' words are the game's, and a few writers
 (Kiki's correspondent in Châtillon, the student in Lyon, Scottie's nanny) are invented.
+
+## Festivals (day 211)
+
+The year's festivals come round on the game's calendar, each only in the eras that kept it
+(data/festivals.json): the Fourteenth of July (the national holiday from 1880: flags, the review
+at Longchamp, dancing at the crossroads, fireworks; the firemen's balls from 1937), Christmas and
+the réveillon, New Year's Day and its étrennes, the First of May with lily of the valley (the
+custom grew in the early 1900s), and Mi-Carême with the washhouse queens (1925 and 1929). The
+street is dressed for them: tricolour bunting and fireworks, confetti, sprigs of muguet, candles
+in the windows. The dates on the game's calendar are approximate.
