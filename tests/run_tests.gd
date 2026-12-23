@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_anglers()
 	test_lamp_colours()
 	test_evening_couples()
 	test_autobus()
@@ -4720,5 +4721,22 @@ func test_evening_couples() -> void:
 	check(not sl.strolling_hour(), "not in the rain")
 	Game.weather = "clear"
 	Game.day = 1
+	Game.minute = 12 * 60
+	w.queue_free()
+
+
+func test_anglers() -> void:
+	Game.new_game("custom", {"name": "Pecheur", "career": "poet", "era": "1874"})
+	Game.weather = "clear"
+	Game.minute = 10 * 60
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	sl._place_anglers()
+	check(sl.water_tiles.is_empty() or not sl.anglers.is_empty(), "anglers on the bank by the Seine")
+	Game.weather = "rain"
+	sl._place_anglers()
+	check(sl.anglers.is_empty(), "gone home in the rain")
+	Game.weather = "clear"
 	Game.minute = 12 * 60
 	w.queue_free()
