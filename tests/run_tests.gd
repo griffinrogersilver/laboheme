@@ -3606,7 +3606,22 @@ func test_street_life() -> void:
 	check(not w6.street_life.animals.any(func(a): return a["kind"] == "rat"), "and they're gone by day")
 	Game.minute = 12 * 60
 	w6.queue_free()
-	# Day 210: umbrellas go up in the rain.
+	# Day 211: boats on the river.
+	Game.new_game("custom", {"name": "Marinier", "career": "poet", "era": "1887"})
+	Game.ui_lock = 0
+	var w8 = WorldScript.new()
+	add_child(w8)
+	w8.load_scene("seine")
+	if not w8.street_life.river_lanes.is_empty():
+		for i in 600:
+			w8.street_life._step_boats(0.1)
+			if not w8.street_life.boats.is_empty():
+				break
+		check(not w8.street_life.boats.is_empty() and w8.street_life.boats[0]["kind"] == "omnibus", "a bateau-omnibus on the Seine in 1887")
+	else:
+		check(false, "the Seine scene has a river to sail on")
+	w8.queue_free()
+		# Day 210: umbrellas go up in the rain.
 	Game.new_game("custom", {"name": "Flâneur", "career": "poet", "era": "1925"})
 	Game.ui_lock = 0
 	var w5 = WorldScript.new()

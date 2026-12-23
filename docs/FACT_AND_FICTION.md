@@ -932,7 +932,9 @@ All are real; the wording is the game's, and the order they come in is not the c
 night two policemen walk their round. Paris's sergents de ville were renamed gardiens de la paix
 in 1870 (the game's name for them in 1872–1887); later the game calls them agents, in the caped
 pèlerine. The people are invented. Rats come out along the walls after dark (until 1971, when the game's
-streets are cleaner), and ducks paddle on the river and the ponds by day.
+streets are cleaner), and ducks paddle on the river and the ponds by day. Boats pass on the Seine: the steam bateaux-omnibus that carried
+Parisians up and down the river from 1867 until 1934, working barges, and from 1949 the tourists'
+bateaux-mouches (in 1971).
 
 ## Letters (day 211)
 
