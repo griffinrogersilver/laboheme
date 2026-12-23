@@ -5,6 +5,13 @@ extends RefCounted
 
 const HANDLES := ["buy_gift"]
 const WARMTH := 10
+## Day 227: some people love one kind of gift: books for the writers, flowers for those who
+## painted or kept gardens, fruit for the hard-working. They're twice as touched.
+const LIKES := {
+	"an old book of poems": ["verlaine", "rimbaud", "banville", "stein", "toklas", "sylvia", "beauvoir", "sartre", "camus", "queneau", "whitman", "morrison", "ruth", "vanier", "lemerre", "breton", "eluard"],
+	"a bunch of violets": ["camille", "aline", "zelda", "kiki", "olga", "hadley", "colette", "blanche", "gala", "greco", "monet", "monet_old", "renoir", "morisot", "pamela"],
+	"a bag of oranges": ["tanguy", "bastien", "firmin", "mere_josette", "madame_rose", "gaston", "marcel", "emile_select", "celeste", "barnabe", "theo_barrault", "lili", "dede"],
+}
 const GIFTS := {
 	"flowers": ["a bunch of violets", 1.0],
 	"bookstalls": ["an old book of poems", 2.0],
@@ -48,7 +55,8 @@ static func on_talk(npc_id: String) -> bool:
 	if g == "" or not Data.npcs.has(npc_id):
 		return false
 	Game.flags.erase("gift:" + g)
-	Game.relationships[npc_id] = clampi(Game.relationship(npc_id) + WARMTH, -100, 100)
+	var loved: bool = LIKES.get(g, []).has(npc_id)
+	Game.relationships[npc_id] = clampi(Game.relationship(npc_id) + WARMTH * (2 if loved else 1), -100, 100)
 	Game.bump("gifts_given")
-	Events.toast.emit("You give %s %s. They're touched." % [Data.npcs[npc_id]["name"], g])
+	Events.toast.emit("You give %s %s. %s" % [Data.npcs[npc_id]["name"], g, "It's just what they love." if loved else "They're touched."])
 	return true

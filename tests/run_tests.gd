@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_gift_likes()
 	test_gifts()
 	test_places_known()
 	test_postman()
@@ -4906,3 +4907,19 @@ func test_gifts() -> void:
 	check(GF.on_talk("margot") and Game.relationship("margot") > rel and GF.carrying() == "", "Margot is touched")
 	Game.money = 0
 	check(GF.blocker(GF.actions_at("market")[0]) != "", "no money, no oranges")
+
+
+func test_gift_likes() -> void:
+	var GF = load("res://scripts/systems/gifts.gd")
+	Game.new_game("custom", {"name": "Donateur", "career": "poet", "era": "1925"})
+	Game.set_flag("gift:a bag of oranges")
+	var r1 := Game.relationship("ruth")
+	GF.on_talk("ruth")
+	var plain := Game.relationship("ruth") - r1
+	Game.set_flag("gift:an old book of poems")
+	var r2 := Game.relationship("sylvia")
+	GF.on_talk("sylvia")
+	check(Game.relationship("sylvia") - r2 > plain, "Sylvia Beach loves a book more than Ruth loves oranges")
+	for k in GF.LIKES:
+		for id in GF.LIKES[k]:
+			check(Data.npcs.has(id), "%s is someone in the game" % id)
