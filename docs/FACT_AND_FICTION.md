@@ -896,3 +896,13 @@ his real name, Kiki on her childhood in Burgundy, Hadley on the lost suitcase, G
 arrest in 1941, and more; fourteen more in the later eras (Nadar's balloon crash of 1863, Dr Gachet's thesis
 on melancholy, Durand-Ruel's London exile of 1870, Juliette Gréco's arrest in 1943, Vian's heart, Queneau at
 Gallimard). The facts behind them are documented; the words are the game's.
+
+## The morning papers (day 211)
+
+Each morning a headline from the era comes up (data/headlines.json): the new military service law
+and the Communard trials (1872), the painters at Nadar's and Hugo's *Ninety-Three* (1874), the
+first work on the Eiffel Tower, the Opéra-Comique fire and Grévy's resignation (1887), the
+Decorative Arts exhibition and Citroën's name on the Eiffel Tower (1925), Foch's death, the Graf
+Zeppelin and the Wall Street crash (1929), the 200-gram bread ration, the Marshall Plan and Dior's
+New Look (1947), Chanel's death, the manifesto of the 343 and the demolition of Les Halles (1971).
+All are real; the wording is the game's, and the order they come in is not the calendar's.
