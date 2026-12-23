@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_dreams()
 	test_friend_greetings()
 	test_footprints()
 	test_activity_anim()
@@ -4462,3 +4463,22 @@ func test_footprints() -> void:
 	check(FP.prints.size() <= 1, "and they fade")
 	Game.weather = "clear"
 	FP.queue_free()
+
+
+func test_dreams() -> void:
+	var DR = load("res://scripts/systems/dreams.gd")
+	for id in Data.character_order:
+		check(DR.cfg().get("lives", {}).get(id, []).size() >= 3, "%s dreams" % id)
+	Game.new_game("dali", {})
+	var seen := 0
+	var first := ""
+	for d in range(1, 10):
+		Game.day = d
+		var t: String = DR.tonight()
+		if t != "":
+			seen += 1
+			if first == "":
+				first = t
+	check(seen == 3, "one night in three")
+	check(DR.cfg()["lives"]["dali"].has(first), "his own dreams")
+	Game.day = 1
