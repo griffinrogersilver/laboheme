@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_postman()
 	test_lamp_moths()
 	test_vendanges()
 	test_regulars()
@@ -4838,5 +4839,26 @@ func test_lamp_moths() -> void:
 	Game.minute = 23 * 60
 	check(not lm.active(), "none in winter")
 	Game.day = 1
+	Game.minute = 12 * 60
+	w.queue_free()
+
+
+func test_postman() -> void:
+	Game.new_game("custom", {"name": "Facteur", "career": "poet", "era": "1887"})
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	Game.minute = 9 * 60
+	var found := false
+	for i in 1000:
+		sl._step_postman(0.1)
+		if sl.walkers.any(func(wk): return wk.get("kind", "") == "postman" and (wk["node"] as Node).get_node_or_null("satchel") != null):
+			found = true
+			break
+	check(found, "the postman's morning round")
+	Game.minute = 16 * 60
+	check(sl.post_hour(), "and an afternoon round in 1887")
+	Game.era_id = "1971"
+	check(not sl.post_hour(), "but only mornings in 1971")
 	Game.minute = 12 * 60
 	w.queue_free()

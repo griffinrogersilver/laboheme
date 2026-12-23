@@ -1196,3 +1196,5 @@ Anglers (day 221): the pêcheurs à la ligne of the Seine quays were a Paris ins
 The Montmartre grape harvest (day 223): the little vineyard on rue des Saules was planted in 1933, and the first Fête des Vendanges was held in 1934. The wine was famously poor, and it is sold for the Butte's charities. So the harvest appears only in 1947 and 1971.
 
 The plat du jour (day 224): every dish chalked outside the cafés belongs to its period: pot-au-feu and blanquette in the 1870s, onion soup at Les Halles, choucroute in the 1920s brasseries, Jerusalem artichokes and ration tickets in 1947 (France kept rationing until 1949), and couscous and croque-monsieur in 1971.
+
+The postman (day 224): in the 19th and early 20th centuries Paris had several postal deliveries a day. Later there were fewer, and by the 1970s there was one morning round, which the game shows.
