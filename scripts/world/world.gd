@@ -24,9 +24,11 @@ const SeasonLayer := preload("res://scripts/world/season_layer.gd")
 const FestivalLayer := preload("res://scripts/world/festival_layer.gd")
 const PosterLayer := preload("res://scripts/world/poster_layer.gd")
 const OverheardLayer := preload("res://scripts/world/overheard_layer.gd")
+const PetScript := preload("res://scripts/world/pet.gd")
 var festival_layer: Node2D   # day 211: bunting, fireworks, confetti on festival days
 var poster_layer: Node2D     # day 211: bills on the walls
 var overheard_layer: Node2D  # day 212: snatches of talk
+var pet: Node2D = null       # day 214: the life's own animal
 var season_layer: Node2D   # day 209: leaves, snow on the roofs, blossom
 var street_life: Node2D   # day 209: passers-by, traffic, pigeons
 var night_lights: NightLights
@@ -119,6 +121,7 @@ func rebuild() -> void:
 	festival_layer.setup(self)
 	poster_layer.setup(self)
 	overheard_layer.setup(self)
+	_place_pet()
 	queue_redraw()
 	_update_light()
 
@@ -370,3 +373,16 @@ func _update_light() -> void:
 		queue_redraw()
 	var tint := Color(palette.get("tint", "#ffffff"))
 	_light.color = c * tint * Weather.tint_multiplier()
+
+
+## Day 214: the life's own animal, if it has one (Basket, F. Puss, Babou).
+func _place_pet() -> void:
+	if pet != null and is_instance_valid(pet):
+		pet.queue_free()
+	pet = null
+	var p: Dictionary = PetScript.mine()
+	if p.is_empty():
+		return
+	pet = PetScript.new()
+	add_child(pet)
+	pet.setup(self, p)
