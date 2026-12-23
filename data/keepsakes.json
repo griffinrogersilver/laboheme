@@ -1,0 +1,299 @@
+{
+ "note": "Day 211: keepsakes. When a story step is done, an object from that life comes to you; the journal keeps them.",
+ "lives": {
+  "rimbaud": [
+   {
+    "id": "rimbaud_carjat",
+    "after": "bonshommes",
+    "name": "Carjat's photograph",
+    "text": "The portrait Étienne Carjat took of you before the sword-stick business: seventeen, hair uncombed, looking past the lens."
+   },
+   {
+    "id": "rimbaud_soles",
+    "after": "leave",
+    "name": "Worn-out boots",
+    "text": "The boots you walked out of Charleville in, soles gone. Verlaine calls you the man with soles of wind."
+   }
+  ],
+  "verlaine": [
+   {
+    "id": "verlaine_corner",
+    "after": "corner",
+    "name": "Fantin-Latour's sketch",
+    "text": "A charcoal study for Un coin de table, which Fantin gave you: you and Rimbaud at the end of the table."
+   },
+   {
+    "id": "verlaine_romances",
+    "after": "romances",
+    "name": "Romances sans paroles",
+    "text": "The first copy of your new book, the songs without words, printed while you were away."
+   }
+  ],
+  "monet": [
+   {
+    "id": "monet_print",
+    "after": "light",
+    "name": "A Japanese print",
+    "text": "A Hokusai wave bought for a few sous at a shop near the port. You keep it pinned by the easel."
+   },
+   {
+    "id": "monet_boatkey",
+    "after": "boat",
+    "name": "The studio-boat's tiller",
+    "text": "Not a key, just the worn tiller of the boat you paint from, which you've learned by heart."
+   }
+  ],
+  "renoir": [
+   {
+    "id": "renoir_plate",
+    "after": "show",
+    "name": "A porcelain plate",
+    "text": "A plate you painted with little roses at thirteen, in the china workshop. Your mother kept it."
+   },
+   {
+    "id": "renoir_galette",
+    "after": "galette",
+    "name": "A Sunday at the Galette",
+    "text": "A sketch of the dancers under the acacias, done on the spot, for the big picture."
+   }
+  ],
+  "cezanne": [
+   {
+    "id": "cezanne_letters",
+    "after": "zola",
+    "name": "Zola's schoolboy letters",
+    "text": "A bundle of letters from Émile, written when you were both boys in Aix, full of plans to conquer Paris."
+   },
+   {
+    "id": "cezanne_hanged",
+    "after": "hanged",
+    "name": "The Hanged Man's House",
+    "text": "A small study of the house at Auvers, the one you finally let people see."
+   }
+  ],
+  "van_gogh": [
+   {
+    "id": "van_gogh_prints",
+    "after": "tambourin",
+    "name": "Japanese prints",
+    "text": "Prints from Bing's attic: Hiroshige's bridge in the rain, a courtesan, a flowering plum. You copy them in oil."
+   },
+   {
+    "id": "van_gogh_letter",
+    "after": "theo_plea",
+    "name": "Theo's letter",
+    "text": "A letter from Theo with fifty francs folded inside, and the words 'take care of yourself'."
+   }
+  ],
+  "lautrec": [
+   {
+    "id": "lautrec_scarf",
+    "after": "mirliton",
+    "name": "Bruant's red scarf",
+    "text": "Aristide Bruant tied his red scarf round your neck one night as a joke, and you never gave it back."
+   },
+   {
+    "id": "lautrec_sketch",
+    "after": "suzanne",
+    "name": "A sketch of Suzanne",
+    "text": "Your drawing of the woman the painters call Maria, who is Suzanne, and who draws better than you."
+   }
+  ],
+  "valadon": [
+   {
+    "id": "valadon_drawing",
+    "after": "lines",
+    "name": "Your first drawing",
+    "text": "A drawing you did at fifteen of your mother at the stove, on the back of a laundry bill."
+   },
+   {
+    "id": "valadon_degas",
+    "after": "degas",
+    "name": "Degas's letter",
+    "text": "A note from Degas: he has bought your drawings and wants to see more. 'Terrible Maria,' he calls you."
+   }
+  ],
+  "satie": [
+   {
+    "id": "satie_sarabandes",
+    "after": "sarabandes",
+    "name": "Three Sarabandes",
+    "text": "Your manuscript of the three sarabandes, in your best calligraphy, every bar line ruled."
+   },
+   {
+    "id": "satie_ticket",
+    "after": "cabaret",
+    "name": "A Chat Noir programme",
+    "text": "A programme from the Chat Noir, with the shadow plays and your name in very small letters."
+   }
+  ],
+  "stein": [
+   {
+    "id": "stein_portrait",
+    "after": "saturdays",
+    "name": "Picasso's portrait",
+    "text": "The portrait Picasso painted of you in 1906, over the fireplace at the rue de Fleurus."
+   },
+   {
+    "id": "stein_auto",
+    "after": "auto",
+    "name": "The Ford's horn",
+    "text": "The horn from Auntie, your old Ford, kept when you sold her."
+   }
+  ],
+  "hemingway": [
+   {
+    "id": "hemingway_rabbit",
+    "after": "poor",
+    "name": "A rabbit's foot",
+    "text": "The rabbit's foot in your right pocket, the fur worn off it by your fingers while you wrote."
+   },
+   {
+    "id": "hemingway_card",
+    "after": "sylvia",
+    "name": "Sylvia's library card",
+    "text": "Your card from Shakespeare and Company's lending library, in Sylvia Beach's handwriting."
+   }
+  ],
+  "fitzgerald": [
+   {
+    "id": "fitzgerald_gatsby",
+    "after": "reviews",
+    "name": "A first edition of Gatsby",
+    "text": "The book in its dark blue jacket, the eyes over the carnival. Zelda says the eyes are hers."
+   },
+   {
+    "id": "fitzgerald_telegram",
+    "after": "perkins",
+    "name": "Perkins's telegram",
+    "text": "A telegram from Max Perkins that just says: 'Advance cabled. Keep writing.'"
+   }
+  ],
+  "colette": [
+   {
+    "id": "colette_sido",
+    "after": "alone",
+    "name": "Sido's letters",
+    "text": "Your mother's letters from Saint-Sauveur, about the garden, the cats and the weather, which you read again when you can't write."
+   },
+   {
+    "id": "colette_cheri",
+    "after": "cheri",
+    "name": "Chéri's programme",
+    "text": "The programme from the stage Chéri, with your name as Léa."
+   }
+  ],
+  "baker": [
+   {
+    "id": "baker_poster",
+    "after": "poster",
+    "name": "Paul Colin's poster",
+    "text": "A proof of the Revue Nègre poster, still smelling of ink."
+   },
+   {
+    "id": "baker_berengaria",
+    "after": "cherbourg",
+    "name": "A Berengaria luggage label",
+    "text": "The label from your trunk, crossed out by the porters at Cherbourg."
+   }
+  ],
+  "picasso": [
+   {
+    "id": "picasso_harlequin",
+    "after": "boetie",
+    "name": "Paulo's harlequin costume",
+    "text": "The little harlequin costume you painted your son in, folded in a drawer."
+   },
+   {
+    "id": "picasso_shoes",
+    "after": "olga",
+    "name": "Olga's ballet shoes",
+    "text": "A pair of Olga's old pointe shoes, from the Ballets Russes. She doesn't know you kept them."
+   }
+  ],
+  "kiki": [
+   {
+    "id": "kiki_violin",
+    "after": "man_ray",
+    "name": "Le Violon d'Ingres",
+    "text": "Man Ray's print of your back with the two black f-holes painted on it."
+   },
+   {
+    "id": "kiki_memoirs",
+    "after": "memoirs",
+    "name": "Your memoirs",
+    "text": "The first copy of your memoirs, with your spelling left as it was."
+   }
+  ],
+  "dali": [
+   {
+    "id": "dali_script",
+    "after": "film",
+    "name": "A page of the script",
+    "text": "A page of the film script you and Buñuel wrote at Figueres, with the line about the razor crossed out and put back."
+   },
+   {
+    "id": "dali_letter",
+    "after": "gala",
+    "name": "Gala's note",
+    "text": "A note from Gala, two lines, that you carry everywhere."
+   }
+  ],
+  "beauvoir": [
+   {
+    "id": "beauvoir_ring",
+    "after": "chicago",
+    "name": "Algren's ring",
+    "text": "A cheap silver ring Nelson Algren bought you in Chicago. You'll wear it for the rest of your life."
+   },
+   {
+    "id": "beauvoir_notes",
+    "after": "woman",
+    "name": "Notes on women",
+    "text": "The first notebook of notes for the book about women, which is turning into two volumes."
+   }
+  ],
+  "sartre": [
+   {
+    "id": "sartre_pipe",
+    "after": "upstairs",
+    "name": "Your pipe",
+    "text": "Your pipe, chewed at the stem, which you lose in a different café every week."
+   },
+   {
+    "id": "sartre_radio",
+    "after": "radio",
+    "name": "A recording",
+    "text": "An acetate of your radio broadcast, the one the government took off the air."
+   }
+  ],
+  "morrison": [
+   {
+    "id": "morrison_notebook",
+    "after": "beautreillis",
+    "name": "A notebook from the Marais",
+    "text": "A notebook filled at the table by the window on the rue Beautreillis."
+   },
+   {
+    "id": "morrison_rimbaud",
+    "after": "rimbaud",
+    "name": "A Rimbaud from the quays",
+    "text": "A cheap old copy of Rimbaud from a bouquiniste's box, full of someone else's notes."
+   }
+  ],
+  "kerlan": [
+   {
+    "id": "kerlan_bombarde",
+    "after": "fest_noz",
+    "name": "A bombarde",
+    "text": "The reed pipe Yann gave you after the fest-noz, though you can't really play it."
+   },
+   {
+    "id": "kerlan_record",
+    "after": "record",
+    "name": "Your first record",
+    "text": "A test pressing of your first record, with the label written in biro."
+   }
+  ]
+ }
+}

@@ -168,10 +168,16 @@ func _ready() -> void:
 	test_street_life()
 	test_vignettes()
 	test_own_scenes()
+	test_own_life_depth()
 	test_routines()
 	test_cafe_job()
 	test_close_lines()
+	test_lines_by_era()
+	test_shadows()
+	test_keepsakes()
+	test_activity_anim()
 	test_press()
+	test_seasonal_market()
 	test_letters()
 	test_era_looks()
 
@@ -3606,7 +3612,22 @@ func test_street_life() -> void:
 	check(not w6.street_life.animals.any(func(a): return a["kind"] == "rat"), "and they're gone by day")
 	Game.minute = 12 * 60
 	w6.queue_free()
-	# Day 210: umbrellas go up in the rain.
+	# Day 211: boats on the river.
+	Game.new_game("custom", {"name": "Marinier", "career": "poet", "era": "1887"})
+	Game.ui_lock = 0
+	var w8 = WorldScript.new()
+	add_child(w8)
+	w8.load_scene("seine")
+	if not w8.street_life.river_lanes.is_empty():
+		for i in 600:
+			w8.street_life._step_boats(0.1)
+			if not w8.street_life.boats.is_empty():
+				break
+		check(not w8.street_life.boats.is_empty() and w8.street_life.boats[0]["kind"] == "omnibus", "a bateau-omnibus on the Seine in 1887")
+	else:
+		check(false, "the Seine scene has a river to sail on")
+	w8.queue_free()
+		# Day 210: umbrellas go up in the rain.
 	Game.new_game("custom", {"name": "Flâneur", "career": "poet", "era": "1925"})
 	Game.ui_lock = 0
 	var w5 = WorldScript.new()
@@ -3809,6 +3830,22 @@ func test_festivals() -> void:
 	Game.ui_lock = 0
 
 
+func test_seasonal_market() -> void:
+	var SM = load("res://scripts/systems/seasonal_market.gd")
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.new_game("custom", {"name": "Gourmand", "career": "poet", "era": "1887"})
+	Game.ui_lock = 0
+	Game.day = 3 * per + 2
+	var a: Array = SM.actions_at("market")
+	check(a.size() == 1 and String(a[0]["label"]).begins_with("Oysters"), "oysters at the market in winter")
+	Game.money = 10.0
+	Game.needs["hunger"] = 30.0
+	check(SM.perform(a[0]).contains("oysters") and float(Game.needs["hunger"]) > 30.0 and Game.money < 10.0, "and they feed you")
+	Game.day = 1
+	check(String(SM.actions_at("market")[0]["label"]).begins_with("Asparagus"), "asparagus in spring")
+	Game.ui_lock = 0
+
+
 func test_press() -> void:
 	var PR = load("res://scripts/systems/press.gd")
 	for era in Data.eras:
@@ -3822,6 +3859,26 @@ func test_press() -> void:
 	check(String(Game.log_lines.back()).contains("papers"), "and it goes in the log")
 	Game.day = 1
 	Game.ui_lock = 0
+
+
+func test_lines_by_era() -> void:
+	Game.new_game("custom", {"name": "Habitué", "career": "poet", "era": "1971"})
+	Game.ui_lock = 0
+	var later: Array = Data.npcs["mere_josette"]["lines_by_era"]["1971"]
+	var heard := false
+	for i in 30:
+		Game.relationships["mere_josette"] = 0
+		if later.has(Game.talk_to("mere_josette")):
+			heard = true
+	check(heard, "in 1971 Mère Josette talks about Les Halles moving to Rungis")
+	Game.ui_lock = 0
+func test_shadows() -> void:
+	var sh: ImageTexture = Pixel.shadow()
+	var img := sh.get_image()
+	check(img.get_pixel(6, 2).a > 0.1 and img.get_pixel(0, 0).a == 0.0, "a soft oval shadow, clear at the corners")
+	var node: Sprite2D = Pixel.shadow_node()
+	check(node.show_behind_parent and node.texture == sh, "drawn behind whoever stands on it")
+	node.free()
 
 
 func test_close_lines() -> void:
@@ -3935,6 +3992,20 @@ func test_routines() -> void:
 	Game.ui_lock = 0
 
 
+func test_own_life_depth() -> void:
+	var DM = load("res://scripts/systems/demons.gd")
+	var LE = load("res://scripts/systems/letters.gd")
+	var R = load("res://scripts/systems/routines.gd")
+	Game.new_game("custom", {"name": "Moi", "career": "painter", "era": "1925"})
+	Game.ui_lock = 0
+	check(DM.mine().get("name", "") == "Self-doubt", "a life of your own has a demon too")
+	check(LE.mine().size() >= 3, "and letters from home, in whichever era you chose")
+	Game.minute = 7 * 60
+	check(not R.habit_here("quay").is_empty(), "and a morning walk by the river")
+	Game.minute = 12 * 60
+	Game.ui_lock = 0
+
+
 func test_own_scenes() -> void:
 	var V = load("res://scripts/systems/vignettes.gd")
 	for era in Data.eras:
@@ -3972,3 +4043,43 @@ func test_vignettes() -> void:
 	Game.era_id = "1887"
 	check(not V.pending("bookshop").is_empty(), "Verlaine's 1887 chapter has its own scene at Vanier's")
 	Game.ui_lock = 0
+
+
+func test_keepsakes() -> void:
+	var KS = load("res://scripts/systems/keepsakes.gd")
+	for id in Data.character_order:
+		if id != "custom":
+			check(KS.cfg().get("lives", {}).get(id, []).size() >= 2, "%s has keepsakes" % id)
+	Game.new_game("beauvoir", {})
+	check(KS.kept().is_empty() and KS.check() == 0, "none at the start")
+	var k: Dictionary = KS.mine()[0]
+	Game.bump("step_done:beauvoir:" + String(k["after"]))
+	check(KS.check() == 1 and KS.kept().size() == 1, "finishing that step brings the keepsake")
+	check(KS.check() == 0, "only once")
+	var JN = load("res://scripts/ui/journal.gd")
+	check(JN.letters_text().contains(String(k["name"])), "the journal keeps it")
+	Game.new_game("custom", {})
+	check(KS.mine().is_empty() and not JN.letters_text().contains("Keepsakes"), "a life of your own has none to show")
+
+
+func test_activity_anim() -> void:
+	var npc = load("res://scripts/world/npc.gd").new()
+	var sprite := Sprite2D.new()
+	npc.set("_sprite", sprite)
+	var prop := Sprite2D.new()
+	npc.set("_activity", prop)
+	npc.add_child(sprite)
+	npc.add_child(prop)
+	npc.activity = "guitar"
+	var bobbed := false
+	for i in 20:
+		npc._animate_activity(0.05, true)
+		bobbed = bobbed or sprite.position.y < 0.0
+	check(bobbed and npc.get("_note") != null and npc.get("_note").visible, "a musician taps a foot and notes rise")
+	npc._animate_activity(0.05, false)
+	check(sprite.position.y == 0.0 and not npc.get("_note").visible, "walking, the music stops")
+	npc.activity = "camera"
+	npc.set("_act_t", 8.95)
+	npc._animate_activity(0.06, true)
+	check(prop.modulate.r > 1.0, "a camera flashes now and then")
+	npc.free()

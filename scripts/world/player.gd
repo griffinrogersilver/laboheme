@@ -14,6 +14,7 @@ var camera: Camera2D
 func _ready() -> void:
 	_sprite = Sprite2D.new()
 	_sprite.offset = Vector2(0, -6)
+	add_child(Pixel.shadow_node())   # day 211
 	add_child(_sprite)
 	camera = Camera2D.new()
 	camera.zoom = Vector2(2, 2)

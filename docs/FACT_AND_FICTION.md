@@ -851,7 +851,11 @@ trapeze at fifteen; Satie's poverty in Montmartre; the unsold *Making of America
 with McAlmon; Hemingway's rejection slips; Fitzgerald living on Scribner's advances; Colette's
 lecture and theatre tours; Baker's memory of the East St. Louis riots of 1917; the rationing and
 the cold of 1947 for Beauvoir and Sartre; Kiki at work from the age of twelve; Baker's long illness
-in Casablanca in 1941–42, when she was reported dead. All are documented; the wording is the game's.
+in Casablanca in 1941–42, when she was reported dead. Twelve later chapters have one too: Monet's
+cough (he was a lifelong smoker), Satie's hospital room paid for by Count Étienne de Beaumont,
+Rimbaud's London, Verlaine's ulcerated leg and the hospitals, Cézanne's secret household, Renoir's
+new manner not selling, Utrillo's cures, the hard winter of 1946–47, the bills of Les Milandes,
+Kiki paid in drinks, Sartre's first small stroke in 1971 and Beauvoir watching him. All are documented; the wording is the game's.
 
 ## Era landmarks (day 210)
 
@@ -914,7 +918,12 @@ used as duckboards, Tanguy on the Commune, Dalí on the brother he was named aft
 his real name, Kiki on her childhood in Burgundy, Hadley on the lost suitcase, Goudeket on his
 arrest in 1941, and more; fourteen more in the later eras (Nadar's balloon crash of 1863, Dr Gachet's thesis
 on melancholy, Durand-Ruel's London exile of 1870, Juliette Gréco's arrest in 1943, Vian's heart, Queneau at
-Gallimard). The facts behind them are documented; the words are the game's.
+Gallimard). Twenty-eight more on day 211 (Banville's lodger, Carjat and the sword-stick, Theo's
+health, Lautrec's legs, Picasso's vow at thirteen, Éluard and Gala at the sanatorium, Monet at
+Camille's deathbed, Daubigny resigning from the Salon jury over Monet, Gallimard turning down Proust). The people of the market, the cafés and the Marais also talk about their own era:
+Mère Josette watching Les Halles leave for Rungis (1969–71), the concierge of the place des Vosges
+on the deportations of 1942 and the façade-cleaning law of 1962, the models of the Grande Chaumière
+on the GI Bill Americans, Durand-Ruel back from New York (1886–87). The facts behind them are documented; the words are the game's.
 
 ## The morning papers (day 211)
 
@@ -930,7 +939,9 @@ All are real; the wording is the game's, and the order they come in is not the c
 night two policemen walk their round. Paris's sergents de ville were renamed gardiens de la paix
 in 1870 (the game's name for them in 1872–1887); later the game calls them agents, in the caped
 pèlerine. The people are invented. Rats come out along the walls after dark (until 1971, when the game's
-streets are cleaner), and ducks paddle on the river and the ponds by day.
+streets are cleaner), and ducks paddle on the river and the ponds by day. Boats pass on the Seine: the steam bateaux-omnibus that carried
+Parisians up and down the river from 1867 until 1934, working barges, and from 1949 the tourists'
+bateaux-mouches (in 1971).
 
 ## Letters (day 211)
 
@@ -957,3 +968,36 @@ the réveillon, New Year's Day and its étrennes, the First of May with lily of 
 custom grew in the early 1900s), and Mi-Carême with the washhouse queens (1925 and 1929). The
 street is dressed for them: tricolour bunting and fireworks, confetti, sprigs of muguet, candles
 in the windows. The dates on the game's calendar are approximate.
+
+## Keepsakes (day 211)
+
+`data/keepsakes.json`: two objects per life, handed over when a story step is done.
+
+Fact:
+- Carjat photographed Rimbaud in 1871, before the sword-stick incident of 1872.
+- Verlaine called Rimbaud "the man with soles of wind".
+- Romances sans paroles was printed in 1874 while Verlaine was in prison.
+- Renoir painted porcelain as a boy.
+- Zola and Cézanne wrote to each other from their schooldays in Aix.
+- Van Gogh bought Japanese prints from Bing and copied Hiroshige in oil.
+- Bruant wore a red scarf, and Degas bought Valadon's drawings and called her "terrible Maria".
+- Satie wrote out his music in calligraphy.
+- Picasso painted Stein's portrait (1905–06), and Stein's Ford was "Auntie".
+- Hemingway carried a rabbit's foot and borrowed from Shakespeare and Company.
+- Colette treasured Sido's letters, and she played Léa in the stage Chéri.
+- Baker came over on the Berengaria and Paul Colin drew the Revue Nègre poster.
+- Picasso painted Paulo as Harlequin (1924).
+- Man Ray made Le Violon d'Ingres (1924), and Kiki's memoirs appeared in 1929.
+- Dalí and Buñuel wrote Un Chien andalou at Figueres.
+- Algren gave Beauvoir a ring she wore until she died.
+- Sartre's 1947 radio programme was taken off the air.
+
+Invention:
+- That Fantin gave Verlaine a sketch.
+- That Bruant gave Lautrec his scarf.
+- That Theo's letter said those words, and the Perkins telegram.
+- Valadon's first drawing on a laundry bill.
+- Stein kept the horn, Picasso kept Olga's shoes, and Gala's note.
+- Zelda's claim to the eyes on the Gatsby jacket.
+- Morrison's notebook and his copy of Rimbaud.
+- Everything of Kerlan's (she is invented).

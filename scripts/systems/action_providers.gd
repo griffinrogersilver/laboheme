@@ -18,6 +18,7 @@ const PROVIDERS := [
 	preload("res://scripts/systems/life_threads.gd"),
 	preload("res://scripts/systems/demons.gd"),   # day 210: facing the inner demon at home
 	preload("res://scripts/systems/letters.gd"),   # day 211: reading the post at home
+	preload("res://scripts/systems/seasonal_market.gd"),   # day 211: what's in season
 ]
 
 

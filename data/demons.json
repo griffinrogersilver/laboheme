@@ -358,6 +358,24 @@
    "friend": "Yann, and the songs from home",
    "win": "You sing the old song from Brest unaccompanied, and you know why you came. (Annie Kerlan is invented.)",
    "lose": "You don't go to the club. Yann comes round with a bottle of cider and his guitar, and you sing in the kitchen."
+  },
+  "custom": {
+   "name": "Self-doubt",
+   "after": {
+    "plot": "custom_bohemian",
+    "step": "rival"
+   },
+   "intro": "The rival's success is in every café. The voice says you came to Paris for nothing, and everyone back home knew it.",
+   "whispers": [
+    "Everyone here is better than you.",
+    "Go home before they laugh.",
+    "You're too late. It's all been done.",
+    "Nobody asked for your work."
+   ],
+   "weapon": "the next piece of work",
+   "friend": "the friends you've made here",
+   "win": "You work through the night, and in the morning there's something on the table that's yours and nobody else's. The voice is quieter.",
+   "lose": "You lie in your room with the shutters closed. A friend from the café comes up the stairs, sits on the end of the bed, and talks about nothing until you're ready to get up."
   }
  },
  "chapters": {

@@ -27,6 +27,7 @@ const CafeJob = preload("res://scripts/systems/cafe_job.gd")
 const Demons = preload("res://scripts/systems/demons.gd")
 const Press = preload("res://scripts/systems/press.gd")
 const Letters = preload("res://scripts/systems/letters.gd")
+const Keepsakes = preload("res://scripts/systems/keepsakes.gd")
 const Festivals = preload("res://scripts/systems/festivals.gd")
 
 var world
@@ -90,6 +91,7 @@ func _ready() -> void:
 	Events.scene_changed.connect(_on_scene_changed)
 	# v3: real history arrives as plots advance and days pass.
 	Events.plot_advanced.connect(func(_p, _s): History.deliver())
+	Events.plot_advanced.connect(func(_p, _s): Keepsakes.check())   # day 211: keepsakes
 	Events.day_started.connect(func(_d): History.deliver())
 	Events.day_started.connect(func(_d): Demons.check())   # day 210: the inner demon comes
 	Events.day_started.connect(func(_d): Press.morning())   # day 211: the morning papers

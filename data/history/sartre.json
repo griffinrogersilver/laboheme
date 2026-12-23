@@ -106,6 +106,22 @@
      "hunger": -10
     }
    }
+  },
+  {
+   "id": "sar71_attack",
+   "date": "1971",
+   "year": 1971,
+   "title": "Hard times: the attack",
+   "text": "One morning your mouth won't work properly and your arm is weak. A small stroke, the doctors say. You go back to Flaubert as soon as they let you.",
+   "after": {
+    "plot": "sartre_1971",
+    "step": "priority"
+   },
+   "effects": {
+    "needs": {
+     "health": -10
+    }
+   }
   }
  ]
 }
