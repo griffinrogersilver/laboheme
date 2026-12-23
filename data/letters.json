@@ -643,5 +643,370 @@
     }
    }
   ]
+ },
+ "chapters": {
+  "rimbaud_1874": [
+   {
+    "id": "rim74_delahaye",
+    "from": "Ernest Delahaye",
+    "text": "Delahaye writes from Charleville with all the town's news, which is none, and asks whether London is as foggy as they say.",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   },
+   {
+    "id": "rim74_mother",
+    "from": "Your mother",
+    "text": "Your mother writes that she and Vitalie will come to London in July, to see for themselves.",
+    "effects": {
+     "needs": {
+      "social": 2
+     }
+    }
+   }
+  ],
+  "verlaine_1887": [
+   {
+    "id": "ver87_mallarme",
+    "from": "Stéphane Mallarmé",
+    "text": "Mallarmé writes, in his careful, beautiful hand, to say the young poets talk of nothing but you, and to ask after your leg.",
+    "effects": {
+     "needs": {
+      "inspiration": 8
+     }
+    }
+   },
+   {
+    "id": "ver87_lepelletier",
+    "from": "Edmond Lepelletier",
+    "text": "Your old schoolfriend Lepelletier writes from his newspaper: he's sending a little money and he'd like a poem for Sunday.",
+    "effects": {
+     "money": 20
+    }
+   }
+  ],
+  "cezanne_1874": [
+   {
+    "id": "cez74_pissarro",
+    "from": "Camille Pissarro",
+    "text": "Pissarro writes after the show at Nadar's: they laughed, yes, but they looked. Come back to Pontoise.",
+    "effects": {
+     "needs": {
+      "inspiration": 6
+     }
+    }
+   },
+   {
+    "id": "cez74_zola",
+    "from": "Émile Zola",
+    "text": "Zola writes, a little stiffly, that he's heard about the exhibition, and asks what you'll do next.",
+    "effects": {
+     "needs": {
+      "social": 4
+     }
+    }
+   }
+  ],
+  "monet_1925": [
+   {
+    "id": "mon25_clemenceau",
+    "from": "Georges Clemenceau",
+    "text": "Clemenceau writes from the Vendée, rude and loving as always: finish the panels, he says, or he'll come and finish you.",
+    "effects": {
+     "needs": {
+      "inspiration": 8
+     }
+    }
+   },
+   {
+    "id": "mon25_doctor",
+    "from": "Dr Coutela",
+    "text": "Dr Coutela writes about the new lenses: patience, he says; the colours will settle.",
+    "effects": {
+     "needs": {
+      "energy": 4
+     }
+    }
+   }
+  ],
+  "renoir_1887": [
+   {
+    "id": "ren87_durand",
+    "from": "Paul Durand-Ruel",
+    "text": "Durand-Ruel writes from New York: the Americans are buying, actually buying, and they want more of you.",
+    "effects": {
+     "money": 40
+    }
+   },
+   {
+    "id": "ren87_morisot",
+    "from": "Berthe Morisot",
+    "text": "Berthe Morisot invites you to dinner on Thursday with Mallarmé and Degas, and asks you to bring the drawings for the Bathers.",
+    "effects": {
+     "needs": {
+      "social": 8
+     }
+    }
+   }
+  ],
+  "valadon_1925": [
+   {
+    "id": "val25_bernheim",
+    "from": "Bernheim-Jeune",
+    "text": "The Bernheim-Jeune gallery writes about the contract: your pictures as well as Maurice's, at a proper price.",
+    "effects": {
+     "money": 50
+    }
+   },
+   {
+    "id": "val25_stranger",
+    "from": "A collector",
+    "text": "A collector you've never met writes that he has bought one of your nudes, and that it frightens his wife. He means it as praise.",
+    "effects": {
+     "needs": {
+      "inspiration": 6
+     }
+    }
+   }
+  ],
+  "satie_1925": [
+   {
+    "id": "sat25_milhaud",
+    "from": "Darius Milhaud",
+    "text": "Milhaud writes that he and Madeleine will come again tomorrow, with clean collars and the newspapers.",
+    "effects": {
+     "needs": {
+      "social": 8
+     }
+    }
+   },
+   {
+    "id": "sat25_sauguet",
+    "from": "Henri Sauguet",
+    "text": "Sauguet writes to his master with news of the young composers, and a little piece he's written for you.",
+    "effects": {
+     "needs": {
+      "inspiration": 6
+     }
+    }
+   }
+  ],
+  "stein_1929": [
+   {
+    "id": "ste29_vanvechten",
+    "from": "Carl Van Vechten",
+    "text": "Carl Van Vechten writes from New York that he's still telling every publisher in America to print you.",
+    "effects": {
+     "needs": {
+      "inspiration": 6
+     }
+    }
+   },
+   {
+    "id": "ste29_anderson",
+    "from": "Sherwood Anderson",
+    "text": "Sherwood Anderson writes, warmly and at length, and doesn't mention Hemingway once.",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   }
+  ],
+  "hemingway_1929": [
+   {
+    "id": "hem29_perkins",
+    "from": "Max Perkins",
+    "text": "Perkins writes that the war novel is running in Scribner's Magazine, and that Boston has banned the June issue.",
+    "effects": {
+     "needs": {
+      "inspiration": 6
+     }
+    }
+   },
+   {
+    "id": "hem29_fitzgerald",
+    "from": "Scott Fitzgerald",
+    "text": "Scott writes a long, generous, slightly drunk letter about your novel, with ten pages of suggestions.",
+    "effects": {
+     "needs": {
+      "social": 4
+     }
+    }
+   }
+  ],
+  "fitzgerald_1929": [
+   {
+    "id": "fit29_perkins",
+    "from": "Max Perkins",
+    "text": "Perkins sends another advance and asks, gently, how the novel is coming.",
+    "effects": {
+     "money": 60
+    }
+   },
+   {
+    "id": "fit29_hemingway",
+    "from": "Ernest Hemingway",
+    "text": "Ernest writes from Spain about the bulls and the novel, and tells you to stop drinking and write.",
+    "effects": {
+     "needs": {
+      "inspiration": 4,
+      "social": -2
+     }
+    }
+   }
+  ],
+  "colette_1947": [
+   {
+    "id": "col47_stranger",
+    "from": "A schoolgirl in Lyon",
+    "text": "A schoolgirl in Lyon writes that she has read Claudine four times and would like to be you.",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   },
+   {
+    "id": "col47_bel",
+    "from": "Bel-Gazou",
+    "text": "Your daughter writes from the Corrèze about the house, the garden and the cats she's adopted.",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   }
+  ],
+  "baker_1947": [
+   {
+    "id": "bak47_abtey",
+    "from": "Jacques Abtey",
+    "text": "Jacques Abtey, your officer in the war, writes that he's writing a book about your secret war together, and asks what you'd like left out.",
+    "effects": {
+     "needs": {
+      "inspiration": 8
+     }
+    }
+   },
+   {
+    "id": "bak47_stlouis",
+    "from": "St. Louis",
+    "text": "A letter from St. Louis: your mother is well, and asks when she'll see the château.",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   }
+  ],
+  "picasso_1947": [
+   {
+    "id": "pic47_matisse",
+    "from": "Henri Matisse",
+    "text": "Matisse writes from Vence about the chapel he's dreaming of, and asks what you're doing with all that clay.",
+    "effects": {
+     "needs": {
+      "inspiration": 8
+     }
+    }
+   },
+   {
+    "id": "pic47_kahnweiler",
+    "from": "Daniel-Henry Kahnweiler",
+    "text": "Kahnweiler writes that the new pictures will sell, and the pots, he supposes, will too.",
+    "effects": {
+     "money": 40
+    }
+   }
+  ],
+  "kiki_1947": [
+   {
+    "id": "kik47_manray",
+    "from": "Man Ray",
+    "text": "Man Ray writes from Hollywood: the sun shines every day and he misses the rain on the boulevard Montparnasse.",
+    "effects": {
+     "needs": {
+      "social": 8
+     }
+    }
+   },
+   {
+    "id": "kik47_fan",
+    "from": "A soldier",
+    "text": "An American soldier who heard you sing at the Liberation writes from Ohio to say he's never forgotten it.",
+    "effects": {
+     "needs": {
+      "inspiration": 6
+     }
+    }
+   }
+  ],
+  "dali_1971": [
+   {
+    "id": "dal71_gala",
+    "from": "Gala",
+    "text": "A card from Gala at Púbol: you may visit on Thursday, at four.",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   },
+   {
+    "id": "dal71_morse",
+    "from": "Reynolds Morse",
+    "text": "Reynolds Morse writes from Ohio about the museum and asks for one more picture.",
+    "effects": {
+     "money": 60
+    }
+   }
+  ],
+  "beauvoir_1971": [
+   {
+    "id": "bea71_halimi",
+    "from": "Gisèle Halimi",
+    "text": "Gisèle Halimi writes about Choisir: three hundred new members this week, and a case in Bobigny she means to win.",
+    "effects": {
+     "needs": {
+      "inspiration": 8
+     }
+    }
+   },
+   {
+    "id": "bea71_helene",
+    "from": "Hélène",
+    "text": "Your sister Hélène writes from Alsace: she's painting, and she's furious about the insults in the papers.",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   }
+  ],
+  "sartre_1971": [
+   {
+    "id": "sar71_worker",
+    "from": "A worker at Billancourt",
+    "text": "A worker from the Renault factory writes that he heard you speak from the barrel last year, and that nothing has changed.",
+    "effects": {
+     "needs": {
+      "inspiration": 4
+     }
+    }
+   },
+   {
+    "id": "sar71_reader",
+    "from": "A reader in Dakar",
+    "text": "A student in Dakar writes about Black Orpheus, your preface of 1948, and what it meant to him.",
+    "effects": {
+     "needs": {
+      "inspiration": 8
+     }
+    }
+   }
+  ]
  }
 }

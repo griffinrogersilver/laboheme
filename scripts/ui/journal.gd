@@ -11,6 +11,9 @@ const Memoirs = preload("res://scripts/systems/memoirs.gd")
 const Exhibitions = preload("res://scripts/systems/exhibitions.gd")
 const JournalSections = preload("res://scripts/ui/journal_sections.gd")
 const SkillBook = preload("res://scripts/systems/skill_book.gd")
+const Letters = preload("res://scripts/systems/letters.gd")
+const Routines = preload("res://scripts/systems/routines.gd")
+const Demons = preload("res://scripts/systems/demons.gd")
 
 var _text: RichTextLabel
 var _tab := "life"
@@ -29,7 +32,7 @@ func _build() -> void:
 	UiKit.clear(body)
 	var tabs := HBoxContainer.new()
 	body.add_child(tabs)
-	for t in [["life", "Life"], ["skills", "Skills"], ["stories", "Stories"], ["works", "Works"], ["people", "People"], ["memoirs", "Memoirs"], ["diary", "Diary"]]:
+	for t in [["life", "Life"], ["skills", "Skills"], ["stories", "Stories"], ["works", "Works"], ["people", "People"], ["memoirs", "Memoirs"], ["letters", "Letters"], ["diary", "Diary"]]:
 		var key: String = t[0]
 		var b := UiKit.button(t[1], func(): _switch(key))
 		b.disabled = key == _tab
@@ -74,6 +77,8 @@ func _content() -> String:
 			return _people()
 		"memoirs":
 			return Memoirs.journal_text()
+		"letters":
+			return letters_text()
 		"diary":
 			return "[b]Diary[/b]\n" + "\n".join(PackedStringArray(Game.log_lines.duplicate()))
 	return _life()
@@ -215,4 +220,31 @@ func _people() -> String:
 		s += "      now: %s · routine: %s\n" % [where, Schedules.describe(n)]
 	if ids.is_empty():
 		s += "  Nobody yet. Walk up to someone and press E.\n"
+	return s
+
+
+## Day 211: the letters you've had, your habits, and the demons you've faced.
+static func letters_text() -> String:
+	var s := "[b]Letters[/b]\n"
+	var any := false
+	for l in Letters.mine():   # this life's letters, or this chapter's
+		if Game.has_flag("letter_read:" + String(l["id"])):
+			s += "[color=#dcae5c]%s[/color] — %s\n\n" % [l["from"], l["text"]]
+			any = true
+	if not any:
+		s += "No letters yet. The post comes every few days.\n\n"
+	s += "[b]Habits[/b]\n"
+	var habits := 0
+	for h in Routines.cfg().get("habits", []):
+		if h.get("life", "") == Game.character_id:
+			var n := Game.count("routine:" + String(h["id"]))
+			s += "%s: %s\n" % [h["title"], ("%d days%s" % [n, " (yours now)" if n >= Routines.SETTLED_AT else ""]) if n > 0 else "not yet"]
+			habits += 1
+	if habits == 0:
+		s += "None.\n"
+	var d := Demons.mine()
+	if not d.is_empty():
+		s += "\n[b]%s[/b]\n" % d.get("name", "")
+		var w := Demons.wins()
+		s += ("Faced and beaten %d time%s.%s\n" % [w, "" if w == 1 else "s", " Kept at bay." if w >= Demons.AT_BAY else ""]) if w > 0 else "Not yet faced.\n"
 	return s

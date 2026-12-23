@@ -45,9 +45,12 @@ func _process(delta: float) -> void:
 		_launch -= delta
 		if _launch <= 0.0 and world != null:
 			_launch = rng.randf_range(0.6, 1.4)
-			var x := rng.randf_range(40.0, world.scene.width() * T - 40.0)
+			# launched where the player can see them: from below the view, bursting above it
+			var px: float = world.player.position.x if world.player != null else world.scene.width() * T * 0.5
+			var py: float = world.player.position.y if world.player != null else world.scene.height() * T * 0.5
+			var x := clampf(px + rng.randf_range(-220.0, 220.0), 20.0, world.scene.width() * T - 20.0)
 			var c: Color = [Color(0.2, 0.35, 0.9), Color(0.95, 0.95, 0.95), Color(0.9, 0.2, 0.2), Color(1.0, 0.85, 0.3)][rng.randi() % 4]
-			_rockets.append({"pos": Vector2(x, world.scene.height() * T), "vel": Vector2(rng.randf_range(-10, 10), -rng.randf_range(140, 190)), "life": rng.randf_range(1.0, 1.6), "color": c, "burst": -1.0})
+			_rockets.append({"pos": Vector2(x, py + 120.0), "vel": Vector2(rng.randf_range(-10, 10), -rng.randf_range(150, 200)), "life": rng.randf_range(1.0, 1.5), "color": c, "burst": -1.0})
 	for r in _rockets:
 		if float(r["burst"]) < 0.0:
 			r["pos"] = (r["pos"] as Vector2) + (r["vel"] as Vector2) * delta

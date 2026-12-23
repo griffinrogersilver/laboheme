@@ -105,6 +105,52 @@
    "outro": "Paris in spring. For an afternoon, nothing else exists."
   },
   {
+   "id": "poems",
+   "title": "His poems",
+   "intro": "Jim reads you a poem from his notebook, then asks, as if it doesn't matter, what you think.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:morrison_guest:poems",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "honest",
+     "label": "Tell him what works and what doesn't",
+     "text": "He listens, crosses out two lines, and buys the next round.",
+     "rewards": {
+      "needs": {
+       "inspiration": 6
+      }
+     }
+    },
+    {
+     "id": "kind",
+     "label": "Tell him it's good",
+     "text": "He smiles, and you can't tell if he believes you.",
+     "rewards": {
+      "needs": {
+       "social": 6
+      }
+     }
+    },
+    {
+     "id": "aloud",
+     "label": "Ask him to read it again, slower",
+     "text": "The second time it's better, and he knows it.",
+     "rewards": {
+      "needs": {
+       "inspiration": 4,
+       "social": 4
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "friends",
    "title": "Friends",
    "intro": "You meet often that spring.",

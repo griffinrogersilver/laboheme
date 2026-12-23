@@ -205,6 +205,55 @@
    "outro": "Porters in wide hats, carts of cabbages, the sky going grey over Saint-Eustache. Ruth is very quiet, and very happy."
   },
   {
+   "id": "verdict",
+   "title": "Ruth's pages",
+   "intro": "Ruth waits while you read, watching your face.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:lost_generation:verdict",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "honest",
+     "label": "Tell her the truth: the first half is bad, the second is good",
+     "text": "She takes the pages back without a word, and comes back a week later with a better first half.",
+     "rewards": {
+      "needs": {
+       "inspiration": 6
+      }
+     },
+     "requires": {
+      "prose": 3
+     }
+    },
+    {
+     "id": "kind",
+     "label": "Tell her it's good",
+     "text": "She glows, and goes out to celebrate. You hope she'll find the bad half herself.",
+     "rewards": {
+      "needs": {
+       "social": 8
+      }
+     }
+    },
+    {
+     "id": "sylvia",
+     "label": "Take her to Sylvia Beach",
+     "text": "Sylvia reads two pages and says: 'Keep going.' It's worth more from her than from you.",
+     "rewards": {
+      "needs": {
+       "social": 4,
+       "inspiration": 4
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "pages",
    "title": "Pages",
    "intro": "A week later Ruth knocks on your door with a sheaf of pages, the ink hardly dry.",

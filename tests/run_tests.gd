@@ -3768,6 +3768,8 @@ func test_letters() -> void:
 	var first: String = LE.waiting()["id"]
 	LE.perform({})
 	check(LE.waiting().is_empty() and Game.has_flag("letter_read:" + first), "reading it clears it")
+	var JN = load("res://scripts/ui/journal.gd")
+	check(JN.letters_text().contains(String(LE.cfg()["lives"]["cezanne"][0]["text"]).substr(0, 20)), "and it's kept in the journal's Letters page")
 	Game.day = 6
 	check(not LE.morning(), "the next one waits a few days")
 	Game.day = 9
@@ -3775,7 +3777,9 @@ func test_letters() -> void:
 	LE.perform({})
 	check(Game.money > money, "your father's allowance arrives with the post")
 	Game.era_id = "1874"
-	check(LE.mine().is_empty(), "letters are for the life's own era")
+	check(LE.mine().size() == 2 and String(LE.mine()[0]["from"]) == "Camille Pissarro", "in 1874 Cézanne's post is his chapter's own")
+	Game.era_id = "1929"
+	check(LE.mine().is_empty(), "and none in an era that isn't his")
 
 func test_festivals() -> void:
 	var FE = load("res://scripts/systems/festivals.gd")
@@ -3892,6 +3896,9 @@ func test_cafe_job() -> void:
 	SaveLoad.prefix = "user://test_cafe_slot"
 	var msg: String = CJ.perform({"special": "cafe_write"})
 	check(msg.contains("Flore") and FileAccess.file_exists(SaveLoad.path(SaveLoad.slot)), "writing at your table saves the game")
+	var t1: String = CJ.perform({"special": "cafe_talk"})
+	var t2: String = CJ.perform({"special": "cafe_talk"})
+	check(t1.contains("\"") and t1 != t2, "the regular has a different piece of gossip each time")
 	SaveLoad.prefix = real_prefix
 	lv.free()
 	idle.free()

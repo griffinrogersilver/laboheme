@@ -878,7 +878,9 @@ famous regular of that café sits at one of your tables (Courbet just out of pri
 Degas and Zola at the Guerbois; Van Gogh, Lautrec and Bernard at the Tambourin; Hemingway,
 Foujita and Kiki at the Dôme; Sartre, Beauvoir and Camus at the Flore; Gréco, Duras and Godard
 in 1971): they were regulars there, but waiting on them is the game's. After five shifts you're
-made head waiter.
+made head waiter. The regulars' gossip is real news of the day (Hugo losing the 1872 by-election, the
+letter against the Eiffel Tower, Le Corbusier's tree through the roof, Callaghan knocking Hemingway
+down, the New Look skirt torn in the rue Lepic, the pipes outside the Beaubourg design).
 
 ## Inner demons (day 210)
 
@@ -939,7 +941,12 @@ Max Perkins to Hemingway; Perkins and Edmund Wilson to Fitzgerald; Ravel and Mar
 Colette; Edward Titus (who published Kiki's memoirs in English, 1930) to Kiki; Lorca (in New York,
 1929) and Dalí's father; Algren to Beauvoir; Camus and Genet to Sartre; Michael McClure to
 Morrison. The correspondences are real; the letters' words are the game's, and a few writers
-(Kiki's correspondent in Châtillon, the student in Lyon, Scottie's nanny) are invented.
+(Kiki's correspondent in Châtillon, the student in Lyon, Scottie's nanny) are invented. The later
+chapters have their own post: Delahaye to Rimbaud in London, Mallarmé to Verlaine, Clemenceau and
+Dr Coutela to Monet, Durand-Ruel from New York to Renoir, Bernheim-Jeune to Valadon, the Milhauds
+and Sauguet to Satie, Carl Van Vechten to Stein, Perkins on the Boston ban of June 1929, Jacques
+Abtey to Baker (his book on her secret war came out in 1948), Matisse and Kahnweiler to Picasso, Man
+Ray from Hollywood to Kiki, Gala's invitation cards from Púbol, Gisèle Halimi to Beauvoir.
 
 ## Festivals (day 211)
 
