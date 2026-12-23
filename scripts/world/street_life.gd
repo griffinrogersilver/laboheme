@@ -157,6 +157,65 @@ func _step_halles(delta: float) -> void:
 			_note_once("halles_works", "Workmen in helmets cross the site. The pavilions are coming down.")
 
 
+## Day 213: children play in the street with hoops (to 1929) or a ball. Before Jules Ferry's
+## laws made school compulsory (1882) they're out all day; after, only after school, and all
+## day on Thursdays (the weekly day off until 1972) and Sundays.
+func children_out() -> bool:
+	var h := float(Game.minute) / 60.0
+	if raining() or h < 8.0 or h >= 19.0:
+		return false
+	if int(Game.era_id) < 1882:
+		return true
+	var wd := (Game.day - 1) % 7   # 0 Monday … 3 Thursday … 6 Sunday
+	return wd == 3 or wd == 6 or h >= 16.5
+
+
+func _step_children(delta: float) -> void:
+	var kids: Array = walkers.filter(func(w): return w.get("kind", "") == "child")
+	if not children_out():
+		for k in kids:
+			k["path"] = []   # home for supper
+		return
+	if kids.size() < 3 and rng.randf() < delta * 0.3:
+		var look := random_look()
+		look.erase("hat")
+		look.erase("beard")
+		var w := _add_walker(false, look, "child")
+		var s: Sprite2D = w["node"]
+		s.scale = Vector2(0.72, 0.72)
+		var u = s.get_node_or_null("umbrella")
+		if u != null:
+			u.queue_free()
+		var pp = s.get_node_or_null("paper")
+		if pp != null:
+			pp.queue_free()
+		var toy := Sprite2D.new()
+		toy.texture = _toy_texture(int(Game.era_id) <= 1929)
+		toy.position = Vector2(7, -2)
+		toy.name = "toy"
+		s.add_child(toy)
+		w["speed"] = rng.randf_range(34.0, 50.0)
+		_note_once("children", "Children run past, bowling a hoop with a stick." if int(Game.era_id) <= 1929 else "Children run past, kicking a ball between them.")
+
+
+var _toys := {}
+
+
+func _toy_texture(hoop: bool) -> ImageTexture:
+	if _toys.has(hoop):
+		return _toys[hoop]
+	var img := Image.create(8, 8, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var c := Color(0.55, 0.38, 0.2) if hoop else Color(0.85, 0.2, 0.2)
+	for y in 8:
+		for x in 8:
+			var d := Vector2(x - 3.5, y - 3.5).length()
+			if (hoop and d > 2.6 and d < 3.8) or (not hoop and d < 2.2):
+				img.set_pixel(x, y, c)
+	_toys[hoop] = ImageTexture.create_from_image(img)
+	return _toys[hoop]
+
+
 func skins_pick() -> String:
 	var sk: Array = cfg.get("skins", ["#e8c4a4"])
 	return String(sk[rng.randi() % sk.size()])
@@ -485,6 +544,8 @@ func _check_umbrellas() -> void:
 
 ## Day 213: caught in the rain without an umbrella, people walk faster.
 func hurry(w: Dictionary) -> float:
+	if w.get("kind", "") == "child":
+		return 1.0 + 0.3 * sin(float(w.get("anim", 0.0)) * 4.0)   # running, stopping, running
 	if raining() and w.get("kind", "") == "" and (w["node"] as Node).get_node_or_null("umbrella") == null:
 		return 1.8
 	return 1.0
@@ -515,6 +576,7 @@ func _process(delta: float) -> void:
 	_step_lamplighter(delta)
 	_step_night(delta)
 	_step_halles(delta)   # day 213
+	_step_children(delta)
 	_step_boats(delta)
 	_clear_rats()
 	_step_walkers(delta)
