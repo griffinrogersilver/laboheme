@@ -34,7 +34,20 @@ static func next_talk(a: String, b: String) -> Array:
 		return []
 	var t: Array = talks[Game.count(key)]
 	Game.bump(key)
+	Game.set_flag("heard:%s|%s" % [p["a"], p["b"]])   # day 222: kept in the journal
 	return t
+
+
+## Day 222: the pairs you've overheard, for the journal ("Stein and Toklas").
+static func heard() -> Array:
+	var out := []
+	for f in Game.flags:
+		var s := String(f)
+		if s.begins_with("heard:"):
+			var ab := s.substr(6).split("|")
+			if ab.size() == 2:
+				out.append("%s and %s" % [Data.npcs.get(ab[0], {}).get("name", ab[0]), Data.npcs.get(ab[1], {}).get("name", ab[1])])
+	return out
 
 
 
