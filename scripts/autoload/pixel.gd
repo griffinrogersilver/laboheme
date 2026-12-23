@@ -77,6 +77,14 @@ func character_frames(look_in: Dictionary) -> Array:
 		var over: Dictionary = look_in["by_era"].get(Game.era_id, {})
 		for k in over:
 			look[k] = over[k]
+	# Day 212: everyone wraps up in winter, a scarf in a colour of their own.
+	if _winter():
+		if look == look_in:
+			look = look_in.duplicate()
+		var marks: Array = (look.get("marks", []) as Array).duplicate()
+		if not marks.has("scarf"):
+			marks.append("scarf")
+		look["marks"] = marks
 	var key := "char:" + JSON.stringify(look)
 	if _cache.has(key):
 		return _cache[key]
@@ -89,6 +97,11 @@ func character_frames(look_in: Dictionary) -> Array:
 	var frames := [a, b]
 	_cache[key] = frames
 	return frames
+
+
+func _winter() -> bool:
+	var per := int(Data.weather.get("days_per_season", 14))
+	return int((Game.day - 1) / per) % 4 == 3
 
 
 func _paint_body(template: Array, look: Dictionary) -> ImageTexture:
@@ -184,6 +197,12 @@ func _marks(img: Image, look: Dictionary, skin: Color, hair: Color, coat: Color)
 							img.set_pixel(x, y, skin)
 				for x in range(5, 11):
 					img.set_pixel(x, 2, skin)
+			"scarf":
+				var sc := Color.from_hsv(fmod(coat.h + 0.45, 1.0), 0.55, 0.7)
+				for x in range(5, 11):
+					img.set_pixel(x, 8, sc if x % 2 == 0 else sc.darkened(0.15))
+				img.set_pixel(10, 9, sc)    # the loose end
+				img.set_pixel(10, 10, sc.darkened(0.15))
 			"cane":
 				for y in range(9, 16):
 					img.set_pixel(13, y, Color(0.35, 0.22, 0.12))

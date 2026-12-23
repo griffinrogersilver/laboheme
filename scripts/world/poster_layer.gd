@@ -97,13 +97,16 @@ func _process(delta: float) -> void:
 		return
 	if _label == null:
 		_label = Label.new()
-		_label.add_theme_font_size_override("font_size", 8)
+		_label.add_theme_font_size_override("font_size", 5)
+		_label.size = Vector2(160, 8)
+		_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_label.z_index = 6
 		_label.add_theme_color_override("font_color", Color(1, 0.95, 0.8))
 		_label.add_theme_color_override("font_outline_color", Color(0, 0, 0))
-		_label.add_theme_constant_override("outline_size", 3)
+		_label.add_theme_constant_override("outline_size", 2)
 		add_child(_label)
 	_label.text = "%s — %s" % [p["text"], p["sub"]]
-	_label.position = world.player.position + Vector2(-60, -40)
+	_label.position = world.player.position + Vector2(-80, -34)
 	_label.visible = true
 
 

@@ -64,15 +64,18 @@ func _show() -> void:
 		return
 	if _label == null:
 		_label = Label.new()
-		_label.add_theme_font_size_override("font_size", 8)
+		_label.add_theme_font_size_override("font_size", 5)
+		_label.size = Vector2(160, 8)
+		_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_label.z_index = 6
 		_label.add_theme_color_override("font_color", Color(1.0, 1.0, 0.92))
 		_label.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.08))
-		_label.add_theme_constant_override("outline_size", 3)
+		_label.add_theme_constant_override("outline_size", 2)
 		add_child(_label)
 	var line := String(_lines[0])
 	var s := _speaker_for(line)
 	_label.text = "“%s”" % line.get_slice(":", 1).strip_edges() if line.contains(":") else line
-	_label.position = (s.position if s != null else world.player.position) + Vector2(-50, -46)
+	_label.position = (s.position if s != null else world.player.position) + Vector2(-80, -34)
 	_label.visible = true
 
 
