@@ -864,7 +864,12 @@ the game at a café table. The cafés are the game's choice for each era (the Ra
 Guerbois, the Tambourin, the Dôme, La Coupole, and the Café de Flore in 1947 and 1971; the Flore
 opened in the 1880s but became the writers' café only in the 1930s and 40s). The menus follow
 the period: absinthe until it was banned in France in 1915, cocktails in the 1920s, the Flore's
-hot chocolate after the war. The customers, regulars and wages are invented.
+hot chocolate after the war. The customers, regulars and wages are invented. Now and then a
+famous regular of that café sits at one of your tables (Courbet just out of prison in 1872; Manet,
+Degas and Zola at the Guerbois; Van Gogh, Lautrec and Bernard at the Tambourin; Hemingway,
+Foujita and Kiki at the Dôme; Sartre, Beauvoir and Camus at the Flore; Gréco, Duras and Godard
+in 1971): they were regulars there, but waiting on them is the game's. After five shifts you're
+made head waiter.
 
 ## Inner demons (day 210)
 

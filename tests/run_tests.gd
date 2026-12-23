@@ -3769,6 +3769,25 @@ func test_cafe_job() -> void:
 	var line: String = CJ.settle(lv)
 	check(Game.money > money and float(Game.needs["hunger"]) > 40.0 and line.contains("₣"), "a shift pays wages and tips, and the staff meal fills you")
 	check(Game.count("cafe_shifts") == 1, "shifts are counted")
+	check(not CJ.head_waiter() and CJ.wage() == 4.0, "a new waiter earns the ordinary wage")
+	Game.bump("cafe_shifts", 4)
+	check(CJ.head_waiter() and CJ.wage() > 4.0 and String(CJ.actions_at("cafe")[0]["label"]).begins_with("Work a shift as head waiter"), "after five shifts, head waiter")
+	var famous_seen := false
+	for sd in 12:
+		var fl = CJ.make_shift(9000 + sd)
+		fl.begin()
+		var g := 0
+		while fl.state == "play" and g < 4000:
+			var m2: Array = fl.autopilot()
+			fl.step(1.0 / 30.0, m2[0], m2[1])
+			g += 1
+		if String(fl.famous_served) != "":
+			famous_seen = true
+			check(["Sartre", "Simone de Beauvoir", "Camus"].has(fl.famous_served), "at the Flore in 1947, the famous are the Flore's (%s)" % fl.famous_served)
+		fl.free()
+		if famous_seen:
+			break
+	check(famous_seen, "sometimes someone famous sits at your table")
 	var real_prefix: String = SaveLoad.prefix
 	SaveLoad.prefix = "user://test_cafe_slot"
 	var msg: String = CJ.perform({"special": "cafe_write"})

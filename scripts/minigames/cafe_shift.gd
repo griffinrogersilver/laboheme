@@ -25,6 +25,8 @@ var target := 10
 var _spawn := 1.0
 var _looks: Array = []
 var menu: Array = ["coffee"]
+var famous_served := ""      # day 211: someone famous sat at one of your tables, and you served them
+var _famous_left: Array = []
 
 
 ## No encores: the shift's end card goes straight back to the café (the host listens for `left`).
@@ -35,8 +37,9 @@ func _has_encore() -> bool:
 func _setup() -> void:
 	target = 10 + hard * 2
 	menu = work.get("menu", ["coffee", "wine"])
+	_famous_left = (work.get("famous", []) as Array).duplicate()
 	for i in TABLES.size():
-		tables.append({"state": "empty", "patience": 0.0, "look": {}, "item": ""})
+		tables.append({"state": "empty", "patience": 0.0, "look": {}, "item": "", "famous": ""})
 
 
 func _progress() -> float:
@@ -60,7 +63,10 @@ func _step(delta: float, dir: Vector2, _act: bool) -> void:
 				free.append(i)
 		if not free.is_empty():
 			var i: int = free[rng.randi() % free.size()]
-			tables[i] = {"state": "order", "patience": PATIENCE["order"], "look": _random_look(), "item": menu[rng.randi() % menu.size()]}
+			tables[i] = {"state": "order", "patience": PATIENCE["order"], "look": _random_look(), "item": menu[rng.randi() % menu.size()], "famous": ""}
+			if famous_served == "" and not _famous_left.is_empty() and t > 15.0 and rng.randf() < 0.25:
+				tables[i]["famous"] = _famous_left.pop_at(rng.randi() % _famous_left.size())
+				tables[i]["patience"] = PATIENCE["order"] * 1.3
 	# the patron makes the orders
 	for k in kitchen:
 		k["ready_in"] = float(k["ready_in"]) - delta
@@ -99,6 +105,9 @@ func _step(delta: float, dir: Vector2, _act: bool) -> void:
 					tb["patience"] = PATIENCE["eat"]
 			"pay":
 				tips += 0.15 + 0.35 * clampf(float(tb["patience"]) / PATIENCE["pay"], 0.0, 1.0)
+				if String(tb.get("famous", "")) != "":
+					famous_served = String(tb["famous"])
+					tips += 1.0   # a famous customer tips like one, sometimes
 				served += 1
 				_leave(i, true)
 
@@ -109,7 +118,7 @@ func _leave(i: int, paid: bool) -> void:
 		tray.erase(i)
 		on_zinc.erase(i)
 		kitchen = kitchen.filter(func(k): return int(k["table"]) != i)
-	tables[i] = {"state": "empty", "patience": 0.0, "look": {}, "item": ""}
+	tables[i] = {"state": "empty", "patience": 0.0, "look": {}, "item": "", "famous": ""}
 
 
 func _random_look() -> Dictionary:
@@ -150,6 +159,8 @@ func _draw_level() -> void:
 		if tb["state"] == "empty":
 			continue
 		draw_texture_rect(Pixel.character_frames(tb["look"])[0], Rect2(p + Vector2(-16, -48), Vector2(32, 32)), false)
+		if String(tb.get("famous", "")) != "":
+			draw_string(font, p + Vector2(-60, 22), String(tb["famous"]), HORIZONTAL_ALIGNMENT_CENTER, 120, 8, GOLD)
 		var frac := clampf(float(tb["patience"]) / float(PATIENCE.get(String(tb["state"]), 10.0)), 0.0, 1.0)
 		var bar := Color(0.35, 0.75, 0.35).lerp(Color(0.85, 0.25, 0.2), 1.0 - frac)
 		draw_rect(Rect2(p.x - 14, p.y - 54, 28, 3), Color(0, 0, 0, 0.5))
