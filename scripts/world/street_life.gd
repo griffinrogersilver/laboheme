@@ -262,6 +262,42 @@ func _broom_texture() -> ImageTexture:
 	return _broom
 
 
+## Day 221: on fine spring and summer evenings, couples stroll arm in arm.
+func strolling_hour() -> bool:
+	var per := int(Data.weather.get("days_per_season", 14))
+	var season := int((Game.day - 1) / per) % 4
+	var h := Game.minute / 60
+	return (season == 0 or season == 1) and h >= 19 and h < 22 and ["clear", "cloudy", "heat"].has(Game.weather)
+
+
+func _step_couples(delta: float) -> void:
+	var n := walkers.filter(func(w): return w.get("kind", "") == "couple").size()
+	if not strolling_hour():
+		for w in walkers:
+			if w.get("kind", "") == "couple":
+				w["path"] = []
+		return
+	if n < 4 and rng.randf() < delta * 0.15:
+		var him := random_look()
+		him.erase("dress")
+		him["coat"] = _pick("coats", "#3a3a4a")
+		var her := random_look()
+		her["dress"] = true
+		her["coat"] = _pick("dresses", "#5a3a3a")
+		var a := _add_walker(false, him, "couple")
+		var b := _add_walker(false, her, "couple")
+		(b["node"] as Sprite2D).position = (a["node"] as Sprite2D).position + Vector2(8, 1)
+		b["path"] = (a["path"] as Array).duplicate()
+		a["speed"] = 16.0
+		b["speed"] = 16.0
+		for w in [a, b]:
+			for nm in ["umbrella", "paper"]:
+				var x = (w["node"] as Node).get_node_or_null(nm)
+				if x != null:
+					x.queue_free()
+		_note_once("couples", "Couples stroll arm in arm in the long evening light.")
+
+
 func skins_pick() -> String:
 	var sk: Array = cfg.get("skins", ["#e8c4a4"])
 	return String(sk[rng.randi() % sk.size()])
@@ -720,6 +756,7 @@ func _process(delta: float) -> void:
 	_step_halles(delta)   # day 213
 	_step_children(delta)
 	_step_sweepers(delta)   # day 220
+	_step_couples(delta)   # day 221
 	_step_boats(delta)
 	_clear_rats()
 	_step_walkers(delta)
