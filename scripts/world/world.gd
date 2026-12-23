@@ -25,10 +25,12 @@ const FestivalLayer := preload("res://scripts/world/festival_layer.gd")
 const PosterLayer := preload("res://scripts/world/poster_layer.gd")
 const OverheardLayer := preload("res://scripts/world/overheard_layer.gd")
 const PetScript := preload("res://scripts/world/pet.gd")
+const GreetLayer := preload("res://scripts/world/greet_layer.gd")
 var festival_layer: Node2D   # day 211: bunting, fireworks, confetti on festival days
 var poster_layer: Node2D     # day 211: bills on the walls
 var overheard_layer: Node2D  # day 212: snatches of talk
 var pet: Node2D = null       # day 214: the life's own animal
+var greet_layer: Node2D      # day 216: friends say hello
 var season_layer: Node2D   # day 209: leaves, snow on the roofs, blossom
 var street_life: Node2D   # day 209: passers-by, traffic, pigeons
 var night_lights: NightLights
@@ -59,6 +61,8 @@ func _ready() -> void:
 	add_child(poster_layer)
 	overheard_layer = OverheardLayer.new()
 	add_child(overheard_layer)
+	greet_layer = GreetLayer.new()
+	add_child(greet_layer)
 	street_life = StreetLife.new()
 	add_child(street_life)
 	_set_scene(Game.scene_id if Data.scenes.has(Game.scene_id) else DEFAULT_SCENE)
@@ -121,6 +125,7 @@ func rebuild() -> void:
 	festival_layer.setup(self)
 	poster_layer.setup(self)
 	overheard_layer.setup(self)
+	greet_layer.setup(self)
 	_place_pet()
 	queue_redraw()
 	_update_light()

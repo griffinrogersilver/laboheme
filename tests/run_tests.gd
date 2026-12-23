@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_friend_greetings()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -4419,3 +4420,28 @@ func test_pets() -> void:
 	w.queue_free()
 	Game.new_game("rimbaud", {})
 	check(PS.mine().is_empty(), "Rimbaud has no dog")
+
+
+func test_friend_greetings() -> void:
+	var GL = load("res://scripts/world/greet_layer.gd")
+	Game.new_game("custom", {"name": "Odette Morel", "career": "poet", "era": "1925"})
+	check(GL.greeting("margot", 9 * 60) == "", "strangers don't greet you")
+	Game.relationships["margot"] = 30
+	check(GL.greeting("margot", 9 * 60) == "Bonjour, Odette!", "a friend says good morning, by your first name")
+	check(GL.greeting("margot", 20 * 60).begins_with("Bonsoir"), "and good evening")
+	Game.relationships["margot"] = 60
+	check(GL.greeting("margot", 9 * 60).length() > "Bonjour, Odette!".length(), "a close friend says more")
+	var w = WorldScript.new()
+	add_child(w)
+	if w.player == null:
+		var pl := Node2D.new()
+		pl.position = Vector2(200, 200)
+		w.add_child(pl)
+		w.player = pl
+	var n = w.npc_nodes[0]
+	n.npc_id = "margot"
+	n.visible = true
+	n.position = w.player.position + Vector2(10, 0)
+	check(w.greet_layer.look() != "", "passing her, she greets you")
+	check(w.greet_layer.look() == "", "once a day")
+	w.queue_free()
