@@ -1014,3 +1014,5 @@ Invention:
 - Le Monde (1944), the Nouvel Observateur (1964) and Rohmer's Le Genou de Claire (1970).
 
 The wording on every bill is ours, and where each one hangs is invented.
+
+Bills are only pasted up in Paris. Paris street plaques have been blue enamel with white letters since 1844; every street named on a plaque is a real street of that quarter, which existed under that name in every era it appears in. Which wall carries which plaque is invented.

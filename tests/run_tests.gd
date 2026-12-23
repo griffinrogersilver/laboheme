@@ -4100,4 +4100,10 @@ func test_posters() -> void:
 		titles.append(p["text"])
 	check(titles.has(spot["poster"]["text"]), "and they're bills of 1887")
 	check(not w.poster_layer.near(spot["pos"] + Vector2(4, 14)).is_empty(), "stand by one to read it")
+	check(not w.poster_layer.plaques.is_empty() and PL.cfg()["plaques"]["montmartre"].has(w.poster_layer.plaques[0]["name"]), "blue plaques name Montmartre's streets")
+	var pl: Dictionary = w.poster_layer.plaques[0]
+	check(String(w.poster_layer.near(pl["pos"] + Vector2(6, 20)).get("text", "")) == pl["name"], "and you can read them")
+	Game.scene_id = "london"
+	w.poster_layer._place()
+	check(w.poster_layer.spots.is_empty() and w.poster_layer.plaques.is_empty(), "no Paris bills in London")
 	w.queue_free()

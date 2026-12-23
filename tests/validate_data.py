@@ -1018,6 +1018,10 @@ for _e, _ps in (load("posters.json") or {}).get("eras", {}).items():
         if not (_p.get("text") and _p.get("sub")) or not all(_re.fullmatch(r"#[0-9a-fA-F]{6}", _p.get(c, "")) for c in ("bg", "fg")):
             errors.append(f"poster {_p.get('text')} in {_e}: missing text or bad colour")
 
+for _sid, _ns in (load("posters.json") or {}).get("plaques", {}).items():
+    if _sid not in (load("posters.json") or {}).get("paris_scenes", []) or len(_ns) < 3:
+        errors.append(f"plaques: {_sid} is not a Paris scene or has too few streets")
+
 # Day 211: keepsakes come after a real step of that life's story.
 _ks_ids = set()
 for _cid, _ks in (load("keepsakes.json") or {}).get("lives", {}).items():
