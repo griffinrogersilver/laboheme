@@ -180,6 +180,7 @@ func _ready() -> void:
 	test_overheard()
 	test_winter_scarves()
 	test_favours()
+	test_night_shutters()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -4211,3 +4212,22 @@ func test_favours() -> void:
 	Game.era_id = "1925"
 	check(FV.mine().is_empty(), "favours only in the life's own era")
 	Game.day = 1
+
+
+func test_night_shutters() -> void:
+	var FC = load("res://scripts/art/facades.gd")
+	var spec := {"x": 0, "y": 0, "w": 4, "h": 5, "style": "haussmann", "shop": "boulangerie", "seed": 7}
+	var pal := {}
+	Game.era_id = "1887"
+	var day: Image = FC.building(spec, pal, 0.0).get_image()
+	var night: Image = FC.building(spec, pal, 0.05).get_image()
+	var hgt: int = day.get_height()
+	var p := Vector2i(5, hgt - 6)
+	check(day.get_pixelv(p) != night.get_pixelv(p), "the baker's windows are boarded up at night")
+	check(not FC.iron_shutters("1887") and FC.iron_shutters("1925"), "wooden boards in 1887, iron shutters in 1925")
+	Game.era_id = "1925"
+	var night25: Image = FC.building(spec, pal, 0.05).get_image()
+	check(night25.get_pixelv(p) != night.get_pixelv(p), "and they look different")
+	var cafe := spec.duplicate()
+	cafe["shop"] = "cafe"
+	check(FC.building(cafe, pal, 0.05).get_image().get_pixelv(p) != Color(0.42, 0.44, 0.46), "the café stays open")
