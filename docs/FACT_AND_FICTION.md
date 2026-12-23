@@ -1128,3 +1128,10 @@ and tabacs were allowed to open, and they stay open.
 - From 1882, Thursday was the weekly school day off (Wednesday from 1972).
 - Hoops and sticks were the classic street toy into the 1920s.
 - The exact hours shown are simplified.
+
+## The real life, year by year (day 213)
+
+`data/timelines.json` lists four to nine real dates for each life, shown at the end of the
+journal's Stories page. Each date has been checked against the standard biographies. Two notes:
+- Colette was the second woman in the Académie Goncourt, after Judith Gautier.
+- Kerlan's timeline is invented.

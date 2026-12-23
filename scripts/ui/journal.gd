@@ -14,6 +14,7 @@ const SkillBook = preload("res://scripts/systems/skill_book.gd")
 const Letters = preload("res://scripts/systems/letters.gd")
 const Keepsakes = preload("res://scripts/systems/keepsakes.gd")
 const Favours = preload("res://scripts/systems/favours.gd")
+const Timelines = preload("res://scripts/systems/timelines.gd")
 const Routines = preload("res://scripts/systems/routines.gd")
 const Demons = preload("res://scripts/systems/demons.gd")
 
@@ -160,7 +161,7 @@ func _stories() -> String:
 		elif st.get("done", false):
 			s += "  [color=#9c9]Story complete.[/color]\n"
 		s += "\n"
-	return s
+	return s + Timelines.text()   # day 213: the real life, year by year
 
 
 func _works() -> String:

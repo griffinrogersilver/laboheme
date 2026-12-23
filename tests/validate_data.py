@@ -1067,6 +1067,12 @@ for _cid, _fs in list((load("favours.json") or {}).get("lives", {}).items()) + l
             if _sk not in ("painting", "poetry", "music", "prose", "commerce", "charm"):
                 errors.append(f"favour {_f.get('id')}: unknown skill {_sk}")
 
+# Day 213: timelines run in order, from birth to after the life's era.
+for _cid, _tl in (load("timelines.json") or {}).get("lives", {}).items():
+    _ys = [int(e.get("year", 0)) for e in _tl]
+    if _cid not in characters or _ys != sorted(_ys) or not _ys or _ys[0] >= int(characters[_cid].get("era", "0")):
+        errors.append(f"timeline {_cid}: unknown life, out of order, or starts after its era")
+
 # Day 211: keepsakes come after a real step of that life's story.
 _ks_ids = set()
 for _cid, _ks in list((load("keepsakes.json") or {}).get("lives", {}).items()) + list((load("keepsakes.json") or {}).get("chapters", {}).items()):
