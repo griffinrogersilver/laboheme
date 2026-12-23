@@ -310,6 +310,10 @@ func _add_trade(kind: String) -> void:
 
 ## A line in the corner the first time you pass a trader in this scene.
 func note_for(kind: String) -> String:
+	if kind == "newsboy":   # day 211: he cries the morning's real headline
+		var h: String = load("res://scripts/systems/press.gd").today()
+		if h != "":
+			return "A newsboy runs past with the papers, shouting: " + h
 	return String(_static_cfg.get("trade_notes", {}).get(kind, ""))
 
 
@@ -328,6 +332,8 @@ func _step_trades(delta: float) -> void:
 				p.modulate = Color(1, 0.9 + sin(a * 6.0) * 0.1, 0.85)
 			"knife_grinder":
 				p.modulate = Color(1, 1, 1) if int(a * 8.0) % 2 == 0 else Color(1, 0.92, 0.8)   # the wheel and the sparks
+			"newsboy":
+				p.position.y = -2 + (1 if int(a * 4.0) % 2 == 0 else 0)   # he can't keep still
 			"four_seasons", "water_carrier":
 				p.position.y = -2 + (1 if int(a * 2.0) % 2 == 0 else 0)
 			"newspapers":
@@ -495,6 +501,11 @@ func _trade_texture(kind: String) -> ImageTexture:
 			put.call(1, 3, 6, 8, Color(0.92, 0.9, 0.84))
 			for y in [4, 6, 8]:
 				put.call(2, y, 4, 1, Color(0.35, 0.35, 0.35))
+		"newsboy":
+			put.call(1, 3, 8, 7, Color(0.9, 0.88, 0.8))   # a bundle of papers under his arm
+			for y in [4, 6, 8]:
+				put.call(2, y, 6, 1, Color(0.35, 0.35, 0.35))
+			put.call(0, 2, 10, 1, Color(0.75, 0.72, 0.65))
 		"knife_grinder":
 			put.call(1, 9, 9, 1, Color(0.35, 0.25, 0.15))   # the barrow
 			put.call(3, 4, 5, 5, Color(0.55, 0.55, 0.58))   # the wheel

@@ -58,7 +58,8 @@
     "rag_picker",
     "water_carrier",
     "coal_man",
-    "four_seasons"
+    "four_seasons",
+    "newsboy"
    ]
   },
   "1874": {
@@ -110,7 +111,8 @@
     "rag_picker",
     "water_carrier",
     "coal_man",
-    "four_seasons"
+    "four_seasons",
+    "newsboy"
    ]
   },
   "1887": {
@@ -165,7 +167,8 @@
     "glazier",
     "rag_picker",
     "coal_man",
-    "four_seasons"
+    "four_seasons",
+    "newsboy"
    ]
   },
   "1925": {
@@ -229,7 +232,8 @@
     "glazier",
     "coal_man",
     "four_seasons",
-    "sketch_artist"
+    "sketch_artist",
+    "newsboy"
    ]
   },
   "1929": {
@@ -289,7 +293,8 @@
     "glazier",
     "coal_man",
     "four_seasons",
-    "sketch_artist"
+    "sketch_artist",
+    "newsboy"
    ]
   },
   "1947": {
@@ -356,7 +361,8 @@
     "knife_grinder",
     "coal_man",
     "four_seasons",
-    "sketch_artist"
+    "sketch_artist",
+    "newsboy"
    ]
   },
   "1971": {
@@ -417,7 +423,8 @@
     "newspapers",
     "flowers",
     "four_seasons",
-    "sketch_artist"
+    "sketch_artist",
+    "newsboy"
    ]
   }
  },
@@ -434,7 +441,8 @@
   "water_carrier": "A water carrier sells buckets of water to the flats that have no tap yet.",
   "coal_man": "A coal man, black to the eyebrows, carries a sack up to someone's stove.",
   "four_seasons": "A marchande des quatre-saisons pushes her cart of fruit and vegetables, calling the prices.",
-  "sketch_artist": "A street artist offers to draw your portrait in five minutes, for a few francs."
+  "sketch_artist": "A street artist offers to draw your portrait in five minutes, for a few francs.",
+  "newsboy": "A newsboy runs past with the papers, shouting the headlines."
  },
  "seasonal": {
   "chestnuts": [
