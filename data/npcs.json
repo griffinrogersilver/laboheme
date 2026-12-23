@@ -238,6 +238,11 @@
      "Paul went out for medicine and never came back."
     ]
    }
+  ],
+  "lines_close": [
+   "I was seventeen when I married him. I thought poets were gentle.",
+   "My father wants a separation. I want my husband back, the one who wrote me poems.",
+   "The boy from Charleville looks at me as if I'm furniture."
   ]
  },
  {
@@ -273,7 +278,12 @@
    "level": 8,
    "how": "He goes through your lines one syllable at a time, and is kinder than you deserve."
   },
-  "activity": "book"
+  "activity": "book",
+  "lines_close": [
+   "I gave that boy Rimbaud a room in my house. He broke the furniture and sunbathed naked at the window.",
+   "I write rules for verse because I love it, not because I'm a schoolmaster. They never understand that.",
+   "The young always think we're finished. Some of us are. Not all."
+  ]
  },
  {
   "id": "carjat",
@@ -301,7 +311,12 @@
    "area": "Ninth arrondissement",
    "exit": "north"
   },
-  "activity": "camera"
+  "activity": "camera",
+  "lines_close": [
+   "I photographed Baudelaire, Hugo, everyone. I photographed that boy too. Then he stabbed at me with a sword-stick.",
+   "Caricature pays the bills. Photographs are for remembering.",
+   "Caricature pays better than portraits. Portraits last longer."
+  ]
  },
  {
   "id": "nina",
@@ -330,7 +345,12 @@
    "area": "Batignolles",
    "exit": "west"
   },
-  "activity": "glass"
+  "activity": "glass",
+  "lines_close": [
+   "My salon was the Commune's before it was the Commune. Half my guests are dead or deported.",
+   "I play Chopin when the poets get too loud. It works on most of them.",
+   "Verlaine used to be charming. He still is, for the first hour."
+  ]
  },
  {
   "id": "rose",
@@ -443,7 +463,12 @@
    "exit": "north"
   },
   "character": "renoir",
-  "activity": "easel"
+  "activity": "easel",
+  "lines_close": [
+   "I started out painting porcelain at thirteen. I still think about the plates sometimes, little roses for the cups.",
+   "Monet's the brave one. I just like painting girls in the sun.",
+   "When the money runs out I paint portraits of bankers' wives. It's not shameful. It's rent."
+  ]
  },
  {
   "id": "morisot",
@@ -539,7 +564,12 @@
    "area": "Grands Boulevards",
    "exit": "north"
   },
-  "activity": "newspaper"
+  "activity": "newspaper",
+  "lines_close": [
+   "I meant it as a joke, 'impressionists'. Now they're using it themselves.",
+   "Between us, the sunrise isn't bad. Don't quote me.",
+   "A critic is a man who's paid to be clever on a deadline."
+  ]
  },
  {
   "id": "camille",
@@ -719,7 +749,12 @@
     ]
    }
   ],
-  "activity": "letter"
+  "activity": "letter",
+  "lines_close": [
+   "Vincent's my brother. Living with him is impossible. Living without him would be worse.",
+   "At the gallery I sell Bouguereau. At home I keep Vincent's pictures under the bed.",
+   "My health isn't good. I don't tell him. He has enough to carry."
+  ]
  },
  {
   "id": "lautrec",
@@ -783,7 +818,12 @@
     ]
    }
   ],
-  "activity": "sketchbook"
+  "activity": "sketchbook",
+  "lines_close": [
+   "My mother is a saint. My father is a fool on a horse. I'm what came of it.",
+   "I broke both my legs as a boy and they stopped growing. The rest of me didn't.",
+   "Draw the dancers when they're tired, not when they're smiling. That's when they're true."
+  ]
  },
  {
   "id": "tanguy",
@@ -1258,7 +1298,12 @@
     "Gertrude and I are the only ones left from the old days."
    ]
   },
-  "activity": "sketchbook"
+  "activity": "sketchbook",
+  "lines_close": [
+   "My little sister Conchita died when I was thirteen. I promised God I'd stop painting if she lived. She didn't, and I didn't.",
+   "Olga wants a Paris drawing room. I want a studio with the door shut.",
+   "I painted my friend Casagemas dead. Then for two years everything was blue."
+  ]
  },
  {
   "id": "jacques",
@@ -2042,7 +2087,12 @@
    "address": "A room in Montparnasse",
    "area": "Montparnasse",
    "exit": "south"
-  }
+  },
+  "lines_close": [
+   "I box, I drink and I distrust everything with a crucifix on it. Dalí is the only one who keeps up.",
+   "Gala looks at Salvador like a buyer looking at a horse. I don't like it.",
+   "In the film we put in nothing that could be explained. It was harder than you'd think."
+  ]
  },
  {
   "id": "breton",
@@ -2160,7 +2210,12 @@
    "level": 7,
    "how": "He talks about images: two far-apart things set side by side."
   },
-  "activity": "notebook"
+  "activity": "notebook",
+  "lines_close": [
+   "I was gassed in the war. My lungs still remind me.",
+   "Gala and I have been together since the sanatorium at sixteen. I think I'm losing her to a Spaniard.",
+   "Love and poetry are the same subject. I've never written about anything else."
+  ]
  },
  {
   "id": "man_ray",
@@ -2306,7 +2361,12 @@
    "address": "A flat near his gallery on rue de Seine",
    "area": "Saint-Germain",
    "exit": "south"
-  }
+  },
+  "lines_close": [
+   "I'm a poet who sells pictures. It pays better than poetry.",
+   "The Spaniard's pictures will cause a scandal. Good. Scandals sell.",
+   "Magritte says I owe him money. He may be right."
+  ]
  },
  {
   "id": "marcel",
@@ -2395,7 +2455,12 @@
    "level": 9,
    "how": "He sits you in front of the pond and says nothing for an hour, then one sentence."
   },
-  "activity": "easel"
+  "activity": "easel",
+  "lines_close": [
+   "My Camille died in 1879. I painted her on her deathbed. I've never forgiven myself for looking at her colours.",
+   "Blanche runs the house. Without her I'd be dead or drowned in the pond.",
+   "The panels are for France. I want them to have them. I also can't let them go."
+  ]
  },
  {
   "id": "blanche",
@@ -2687,7 +2752,12 @@
    "address": "His house and studio in Auvers",
    "door": "daubigny_studio"
   },
-  "activity": "easel"
+  "activity": "easel",
+  "lines_close": [
+   "I paint from a boat on the Oise. The young ones took the idea and ran with it. Good.",
+   "I resigned from the Salon jury because they refused Monet. They called me sentimental.",
+   "In London in the war I sent Monet to Durand-Ruel. Best thing I ever did."
+  ]
  },
  {
   "id": "pissarro",
@@ -2802,7 +2872,12 @@
   "home": {
    "address": "A studio in Montparnasse",
    "exit": "west"
-  }
+  },
+  "lines_close": [
+   "I trained as an engineer. Wire was the next logical thing.",
+   "The circus started as a joke for friends. Now painters come to watch.",
+   "Paris is the only city where people take a wire circus seriously."
+  ]
  },
  {
   "id": "emile_select",
@@ -3582,7 +3657,12 @@
    "address": "12 rue Cortot",
    "area": "Montmartre",
    "exit": "north"
-  }
+  },
+  "lines_close": [
+   "I'm married to a woman twenty-one years older than me, and my best friend is her son. Montmartre laughs. Let it.",
+   "I sell Maurice's pictures and drink the money. I know. Suzanne knows.",
+   "She's the real painter in this house. I'm the one with the contacts."
+  ]
  },
  {
   "id": "francoise",
@@ -3719,6 +3799,11 @@
      "Can I at least choose the cover?"
     ]
    }
+  ],
+  "lines_close": [
+   "I draw cartoons for the papers and publish what I like. This year, Kiki.",
+   "I'm in love with her. Everyone in Montparnasse is, a little. I'm the one who printed her book.",
+   "Her spelling is terrible. I left it alone."
   ]
  },
  {
@@ -3878,7 +3963,12 @@
    "address": "Avenue Montaigne",
    "area": "Eighth arrondissement",
    "exit": "south"
-  }
+  },
+  "lines_close": [
+   "I'm Swedish and rich and I spent it on dancers. There are worse uses.",
+   "Satie's last ballet was a scandal and a delight. I'd pay for it again.",
+   "The Ballets suédois ends this year. Everything ends."
+  ]
  },
  {
   "id": "colin",
@@ -3905,7 +3995,12 @@
    "address": "Rue Saint-Placide",
    "area": "Sixth arrondissement",
    "exit": "south"
-  }
+  },
+  "lines_close": [
+   "I'm thirty-three. This poster is the most important thing I'll ever do, and I knew it the moment she danced.",
+   "She pulled faces while I sketched her, to make me draw faster.",
+   "Everyone wants a poster in the black-and-red style now. I've created a monster."
+  ]
  },
  {
   "id": "lemerre",
@@ -3933,7 +4028,12 @@
    "address": "Passage Choiseul",
    "area": "Second arrondissement",
    "exit": "south"
-  }
+  },
+  "lines_close": [
+   "I publish poets in my shop in the passage Choiseul. The Parnasse meets upstairs on Saturdays.",
+   "Poetry sells badly and slowly. I'm in it for the long run.",
+   "Young Verlaine's first book came from my press. I'm glad. I worry about him."
+  ]
  },
  {
   "id": "bird",
@@ -3960,7 +4060,12 @@
    "address": "Quai d'Anjou",
    "area": "Île Saint-Louis",
    "exit": "south"
-  }
+  },
+  "lines_close": [
+   "I set the type by hand. Ernest's book is all of thirty-two pages, and it took me a month.",
+   "I'm a newspaperman, really. The press is my hobby. It costs me a fortune.",
+   "Pound edits everything we print. He'd edit the bible."
+  ]
  },
  {
   "id": "gallimard",
@@ -3987,7 +4092,12 @@
    "address": "Gallimard's offices, Saint-Germain",
    "area": "Seventh arrondissement",
    "exit": "south"
-  }
+  },
+  "lines_close": [
+   "We turned Proust down in 1912 and spent years getting him back. Publishing is learning from your mistakes.",
+   "Camus is my reader now. A good one.",
+   "Every writer in France thinks I owe him money. Some of them are right."
+  ]
  },
  {
   "id": "queneau",
@@ -4057,7 +4167,12 @@
    "skill": "painting",
    "level": 6,
    "how": "Correct the drawing, then the drawing, then the drawing."
-  }
+  },
+  "lines_close": [
+   "My students call me 'father Cormon'. They mock my cave-men pictures and copy my drawing.",
+   "The little count, Lautrec, draws better than any of them. He'll never paint a cave-man.",
+   "The Dutchman came for three months and argued for all three."
+  ]
  },
  {
   "id": "bourdelle",
@@ -4085,7 +4200,12 @@
    "address": "Impasse du Maine",
    "area": "Montparnasse",
    "exit": "south"
-  }
+  },
+  "lines_close": [
+   "I worked for Rodin for fifteen years. Then I had to leave to find my own hand.",
+   "At the Grande Chaumière I tell them: draw the structure first, then the skin.",
+   "Giacometti was my student. Too impatient. He'll go far."
+  ]
  },
  {
   "id": "pillet",
@@ -4114,7 +4234,12 @@
    "address": "Rue Drouot",
    "area": "Ninth arrondissement",
    "exit": "south"
-  }
+  },
+  "lines_close": [
+   "I've sold everything under this hammer: castles, Rembrandts, the furniture of the dead.",
+   "The Impressionists' sale went for nothing, with jeers. I've seen that before. I've seen what happens after.",
+   "At Drouot the crowd decides. Never the auctioneer."
+  ]
  },
  {
   "id": "durand_ruel",
@@ -4181,7 +4306,12 @@
    "address": "Château de Malromé",
    "area": "Gironde",
    "exit": "south"
-  }
+  },
+  "lines_close": [
+   "My son is a count, a genius and a drunk. I love all three.",
+   "His father never understood him. I'm not sure I do. I go on loving him anyway.",
+   "I keep his childhood drawings at Malromé. Horses, mostly. He always drew horses."
+  ]
  },
  {
   "id": "nouveau",
@@ -4303,7 +4433,12 @@
    "address": "6 rue Férou",
    "area": "Saint-Sulpice",
    "exit": "south"
-  }
+  },
+  "lines_close": [
+   "I work at Vogue. I know what's fashionable. Ernest is fashionable.",
+   "Hadley was my friend. I'm not proud of everything.",
+   "My uncle Gus pays for the flat. Ernest doesn't like to talk about it."
+  ]
  },
  {
   "id": "pamela",
