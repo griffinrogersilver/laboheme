@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_vendanges()
 	test_regulars()
 	test_chimney_smoke()
 	test_sunday_promenade()
@@ -4805,4 +4806,15 @@ func test_regulars() -> void:
 	check(RG.on_location("coupole") == "", "once a day")
 	Game.era_id = "1947"
 	check(not RG.is_regular("coupole"), "a new era, a new start")
+	Game.day = 1
+
+
+func test_vendanges() -> void:
+	var FE = load("res://scripts/systems/festivals.gd")
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.new_game("custom", {"name": "Vigneron", "career": "poet", "era": "1947"})
+	Game.day = 2 * per + 5 + 1
+	check(String(FE.today().get("id", "")) == "vendanges", "the Montmartre grape harvest in October 1947")
+	Game.era_id = "1929"
+	check(FE.today().is_empty(), "no harvest before the vineyard was planted in 1933")
 	Game.day = 1
