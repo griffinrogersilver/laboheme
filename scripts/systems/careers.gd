@@ -16,6 +16,7 @@ extends RefCounted
 ##   consume_work "type", requires.works {type: n}
 ##   once (only once per game), set_flags [..], story {title, body}  (used by plot actions)
 
+const Dreams = preload("res://scripts/systems/dreams.gd")
 const Needs = preload("res://scripts/systems/needs_system.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
 const Leveling = preload("res://scripts/systems/leveling.gd")
@@ -273,6 +274,9 @@ static func perform(a: Dictionary) -> void:
 		"sleep":
 			Needs.sleep(maxi(60, TimeSys.minutes_until_morning()), Economy.sleep_quality())
 			message = "You sleep in your %s." % Economy.home_name().to_lower()
+			var dream := Dreams.tonight()   # day 216
+			if dream != "":
+				message += " " + dream
 		"nap":
 			Needs.sleep(minutes, Economy.sleep_quality())
 			minutes = 0

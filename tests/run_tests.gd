@@ -189,6 +189,11 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_papers_about_you()
+	test_dreams()
+	test_season_light()
+	test_friend_greetings()
+	test_footprints()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -4077,7 +4082,9 @@ func test_keepsakes() -> void:
 	var JN = load("res://scripts/ui/journal.gd")
 	check(JN.letters_text().contains(String(k["name"])), "the journal keeps it")
 	Game.new_game("custom", {})
-	check(KS.mine().is_empty() and not JN.letters_text().contains("Keepsakes"), "a life of your own has none to show")
+	check(KS.mine().size() == 4 and JN.letters_text().contains("Nothing yet"), "a life of your own has keepsakes to come")
+	Game.bump("step_done:custom_bohemian:sale")
+	check(KS.check() == 1 and String(KS.kept()[0]["name"]) == "The first franc", "the first franc, kept in a matchbox")
 	Game.new_game("monet", {})
 	Game.era_id = "1925"
 	check(KS.plot_id() == "monet_1925" and KS.mine().size() == 1, "Monet at Giverny has a keepsake of his own")
@@ -4419,3 +4426,95 @@ func test_pets() -> void:
 	w.queue_free()
 	Game.new_game("rimbaud", {})
 	check(PS.mine().is_empty(), "Rimbaud has no dog")
+
+
+func test_friend_greetings() -> void:
+	var GL = load("res://scripts/world/greet_layer.gd")
+	Game.new_game("custom", {"name": "Odette Morel", "career": "poet", "era": "1925"})
+	check(GL.greeting("margot", 9 * 60) == "", "strangers don't greet you")
+	Game.relationships["margot"] = 30
+	check(GL.greeting("margot", 9 * 60) == "Bonjour, Odette!", "a friend says good morning, by your first name")
+	check(GL.greeting("margot", 20 * 60).begins_with("Bonsoir"), "and good evening")
+	Game.relationships["margot"] = 60
+	check(GL.greeting("margot", 9 * 60).length() > "Bonjour, Odette!".length(), "a close friend says more")
+	Game.rivalry["margot"] = 40
+	check(GL.SNUBS.has(GL.greeting("margot", 9 * 60)), "a rival snubs you")
+	Game.rivalry.erase("margot")
+	Game.romance["margot"] = 50
+	check(GL.greeting("margot", 9 * 60).begins_with("Odette!"), "a sweetheart is glad to see you")
+	Game.romance.erase("margot")
+	var w = WorldScript.new()
+	add_child(w)
+	if w.player == null:
+		var pl := Node2D.new()
+		pl.position = Vector2(200, 200)
+		w.add_child(pl)
+		w.player = pl
+	var n = w.npc_nodes[0]
+	n.npc_id = "margot"
+	n.visible = true
+	n.position = w.player.position + Vector2(10, 0)
+	check(w.greet_layer.look() != "", "passing her, she greets you")
+	check(w.greet_layer.look() == "", "once a day")
+	w.queue_free()
+func test_footprints() -> void:
+	var FP = load("res://scripts/world/footprints.gd").new()
+	add_child(FP)
+	Game.weather = "clear"
+	FP.step_at(Vector2(0, 0), 0.1)
+	FP.step_at(Vector2(20, 0), 0.1)
+	check(FP.prints.is_empty(), "no prints on a dry day")
+	Game.weather = "snow"
+	for i in 10:
+		FP.step_at(Vector2(i * 8, 0), 0.1)
+	check(FP.prints.size() >= 9, "a trail in the snow")
+	check(FP.prints[0]["left"] != FP.prints[1]["left"], "left, right, left")
+	FP.step_at(Vector2(80, 0), 40.0)
+	check(FP.prints.size() <= 1, "and they fade")
+	Game.weather = "clear"
+	FP.queue_free()
+
+
+func test_dreams() -> void:
+	var DR = load("res://scripts/systems/dreams.gd")
+	for id in Data.character_order:
+		check(DR.cfg().get("lives", {}).get(id, []).size() >= 3, "%s dreams" % id)
+	Game.new_game("dali", {})
+	var seen := 0
+	var first := ""
+	for d in range(1, 10):
+		Game.day = d
+		var t: String = DR.tonight()
+		if t != "":
+			seen += 1
+			if first == "":
+				first = t
+	check(seen == 3, "one night in three")
+	check(DR.cfg()["lives"]["dali"].has(first), "his own dreams")
+func test_season_light() -> void:
+	var DL = load("res://scripts/world/daylight.gd")
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.day = 1
+	var spring: float = DL.lamps(20 * 60 + 30)
+	Game.day = per + 1
+	check(DL.lamps(20 * 60 + 30) < spring, "summer evenings stay light longer")
+	check(DL.lamps(13 * 60) == 0.0 and DL.sky(12 * 60).r > 0.95, "noon is noon all year")
+	Game.day = 3 * per + 1
+	check(DL.lamps(18 * 60 + 15) > 0.5, "winter dark by a quarter past six")
+	check(DL.lamps(7 * 60) > 0.0, "and still dark-ish at seven in the morning")
+	Game.day = 1
+
+
+func test_papers_about_you() -> void:
+	var PR = load("res://scripts/systems/press.gd")
+	Game.new_game("custom", {"name": "Lucienne Vauclair", "career": "painter", "era": "1947"})
+	Game.reputation = 10
+	check(PR.about_you() == "", "nobody writes about you yet")
+	Game.reputation = 45
+	var a: String = PR.about_you()
+	check(a.contains("Lucienne Vauclair") and PR.morning().contains("Combat"), "then the papers notice you, Combat in 1947")
+	Game.reputation = 65
+	check(PR.about_you() == "", "a column needs a work to write about")
+	Game.works.append({"type": "painting", "title": "Cellar Light", "quality": 60, "value": 30, "era": "1947", "day": 1})
+	check(PR.about_you().contains("Cellar Light"), "a whole column on your picture")
+	check(PR.about_you() == "", "each only once")

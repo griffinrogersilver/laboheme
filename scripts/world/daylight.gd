@@ -23,8 +23,30 @@ const LIGHTS_FULL_MORNING := 5 * 60
 const LIGHTS_OFF := 6 * 60 + 30
 
 
-static func sky(minute: int) -> Color:
+## Day 216: the days lengthen and shorten with the seasons. The keys above are for spring and
+## autumn (dawn about six, dusk about eight). In summer, dawn comes an hour earlier and dusk an
+## hour and a half later; in winter, dawn comes an hour and a half later and dusk two hours earlier.
+## Paris does run from about 16:55 sunsets in December to 21:58 in June.
+const SHIFT := {"Summer": [-60, 90], "Winter": [90, -120]}
+
+
+static func shift() -> Array:
+	var per := int(Data.weather.get("days_per_season", 14))
+	var s: String = ["Spring", "Summer", "Autumn", "Winter"][int((Game.day - 1) / per) % 4]
+	return SHIFT.get(s, [0, 0])
+
+
+## The spring-and-autumn minute that looks like `minute` today.
+static func equivalent(minute: int) -> int:
 	var m := posmod(minute, 24 * 60)
+	var sh := shift()
+	if m < 13 * 60:
+		return clampi(m - int(sh[0]), 0, 13 * 60 - 1)
+	return clampi(m - int(sh[1]), 13 * 60, 24 * 60 - 1)
+
+
+static func sky(minute: int) -> Color:
+	var m := equivalent(minute)
 	for i in range(1, KEYS.size()):
 		var b: Array = KEYS[i]
 		if m <= int(b[0]):
@@ -36,7 +58,7 @@ static func sky(minute: int) -> Color:
 
 ## 0 by day, 1 at night: how brightly lamps, terraces and windows glow.
 static func lamps(minute: int) -> float:
-	var m := posmod(minute, 24 * 60)
+	var m := equivalent(minute)
 	if m >= LIGHTS_FULL_EVENING or m <= LIGHTS_FULL_MORNING:
 		return 1.0
 	if m >= LIGHTS_ON:
