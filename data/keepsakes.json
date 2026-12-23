@@ -432,6 +432,32 @@
     "name": "A key to Púbol",
     "text": "The key to the castle you gave Gala, which you may only visit by her written invitation."
    }
+  ],
+  "custom_bohemian": [
+   {
+    "id": "own_suitcase",
+    "after": "suitcase",
+    "name": "The suitcase label",
+    "text": "The luggage label from the train that brought you to Paris, with your town's name half rubbed off."
+   },
+   {
+    "id": "own_franc",
+    "after": "sale",
+    "name": "The first franc",
+    "text": "The first coin you ever earned from your art, kept in a matchbox and never spent."
+   },
+   {
+    "id": "own_key",
+    "after": "nest",
+    "name": "Your own key",
+    "text": "The key to a room of your own, on a string, warm from your pocket."
+   },
+   {
+    "id": "own_photo",
+    "after": "masterpiece",
+    "name": "A photograph",
+    "text": "A photograph of you beside the big work, squinting, a little proud, trying not to show it."
+   }
   ]
  }
 }
