@@ -1147,3 +1147,9 @@ banned in 1915. From the 1920s the tables have aniseed aperitifs, wine, beer and
 - Stein's white poodle Basket arrived in 1929.
 - In the late 1960s and 70s Dalí went about with Babou the ocelot.
 - Colette kept a grey Chartreux she called La Chatte.
+
+## Dreams (day 216)
+
+`data/dreams.json`: every dream is invented. Each one is drawn from the life's own images and
+works (Monet's water garden, Stein's rose, Dalí's melting clocks), with no more than a phrase
+taken from any work.

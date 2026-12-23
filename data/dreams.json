@@ -1,0 +1,118 @@
+{
+ "note": "Day 216: dreams, one night in three, invented, drawn from each life's images and works (no quotation longer than a phrase).",
+ "lives": {
+  "rimbaud": [
+   "You dream you are a boat with no crew, drifting down a river of milk and stars.",
+   "You dream of Charleville's square, and your mother counting the bells.",
+   "You dream of a desert, white and hot, and you're not afraid of it."
+  ],
+  "verlaine": [
+   "You dream of Mathilde at the piano, playing something you can't hear.",
+   "You dream of autumn violins, long sobs, and wake with the line almost in your mouth.",
+   "You dream of a church, very quiet, and a light that waits for you."
+  ],
+  "monet": [
+   "You dream the river is painting you.",
+   "You dream of Le Havre's harbour at dawn, all orange and grey.",
+   "You dream of a garden of water, and you are bending over it forever."
+  ],
+  "renoir": [
+   "You dream of a dance under the trees, and every face turning to the light.",
+   "You dream of the china workshop, painting roses on a thousand plates.",
+   "You dream of red, a warm red, the red of cheeks and cherries."
+  ],
+  "cezanne": [
+   "You dream of a mountain that won't sit still.",
+   "You dream of apples arguing with each other on a table.",
+   "You dream of Zola as a boy, swimming in the Arc."
+  ],
+  "van_gogh": [
+   "You dream of a café at night under a sky of yellow stars.",
+   "You dream of a field of wheat that moves like the sea.",
+   "You dream of Theo's room in Paris, warm, and the two of you talking till dawn."
+  ],
+  "lautrec": [
+   "You dream you are tall, and dancing, and nobody looks.",
+   "You dream of horses at full gallop at Malromé.",
+   "You dream of a red scarf and a song you sang along to, all of it."
+  ],
+  "valadon": [
+   "You dream you're flying on the trapeze again, and this time you don't fall.",
+   "You dream of Maurice as a child, painting the walls.",
+   "You dream of a woman bathing, drawn in one strong line."
+  ],
+  "satie": [
+   "You dream of a very slow dance in a very white room.",
+   "You dream you own twelve identical velvet suits. You do.",
+   "You dream of Honfleur's harbour, and a bell that rings in no key at all."
+  ],
+  "stein": [
+   "You dream that a rose is a rose is a rose.",
+   "You dream of the Saturday room full of pictures, and every picture talking.",
+   "You dream of driving the Ford through France with the roof down."
+  ],
+  "hemingway": [
+   "You dream of a clean, well-lit place.",
+   "You dream of trout in a cold river in Michigan.",
+   "You dream of the bulls running, and you are not afraid."
+  ],
+  "fitzgerald": [
+   "You dream of a green light at the end of a dock.",
+   "You dream of Zelda in a fountain, laughing.",
+   "You dream of a party that never ends, and wake tired from it."
+  ],
+  "colette": [
+   "You dream of Sido's garden in Burgundy and the cats asleep in the sun.",
+   "You dream you're on the music-hall stage again and you've forgotten the steps. You dance anyway.",
+   "You dream of a blue envelope with no letter in it."
+  ],
+  "baker": [
+   "You dream of the stage at St. Louis, and then of the Champs-Élysées, and they're the same stage.",
+   "You dream of a château full of children.",
+   "You dream you are dancing on the ceiling."
+  ],
+  "picasso": [
+   "You dream of a face seen from the front and from the side at once.",
+   "You dream of Málaga and the doves on the plaza.",
+   "You dream of a harlequin who won't stop changing costume."
+  ],
+  "kiki": [
+   "You dream of Châtillon and your grandmother's kitchen.",
+   "You dream you are a violin, and you're laughing about it.",
+   "You dream of the Jockey at dawn, everyone singing."
+  ],
+  "dali": [
+   "You dream of clocks melting over the branches of an olive tree.",
+   "You dream of Cadaqués and the rocks shaped like animals.",
+   "You dream of an egg, and you are inside it, and it is very comfortable."
+  ],
+  "beauvoir": [
+   "You dream of a long walk in the mountains with a bag of bread and no map.",
+   "You dream of Chicago, all snow and neon.",
+   "You dream of a book that writes itself, in your hand."
+  ],
+  "sartre": [
+   "You dream of a chestnut tree's root, and it is too much.",
+   "You dream of the Flore, and everyone is you.",
+   "You dream of a play where no one can leave the room."
+  ],
+  "morrison": [
+   "You dream of a desert road and a sky that goes on forever.",
+   "You dream of a doorway, and what's on the other side.",
+   "You dream of Rimbaud on the quay, and he nods at you."
+  ],
+  "kerlan": [
+   "You dream of Brest harbour in the rain, and your father's boat.",
+   "You dream of a fest-noz where every dancer is someone you've lost touch with.",
+   "You dream of a record with your name on it, playing in a stranger's room."
+  ],
+  "custom": [
+   "You dream of the town you came from, smaller than you remember.",
+   "You dream of a gallery with only your work on the walls.",
+   "You dream you've missed the last train, and you're glad.",
+   "You dream of a stranger who knows all your poems by heart.",
+   "You dream of the Seine running backwards.",
+   "You dream of a room full of light and a blank canvas."
+  ]
+ }
+}
