@@ -172,6 +172,7 @@ func _ready() -> void:
 	test_close_lines()
 	test_press()
 	test_letters()
+	test_era_looks()
 	test_demons()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
@@ -3727,6 +3728,17 @@ func test_demons() -> void:
 	Game.bump("step_done:monet_1925:studio")
 	check(DM.check() and DM.is_near(), "it comes after the days in the big studio")
 	Game.ui_lock = 0
+
+
+func test_era_looks() -> void:
+	var look: Dictionary = Data.characters["picasso"]["look"]
+	Game.era_id = "1925"
+	var young: Image = Pixel.character_frames(look)[0].get_image()
+	Game.era_id = "1947"
+	var old: Image = Pixel.character_frames(look)[0].get_image()
+	check(young.get_pixel(7, 0) != old.get_pixel(7, 0), "Picasso is bald by 1947")
+	check(old.get_pixel(4, 10).r > 0.9 and young.get_pixel(4, 10).r < 0.5, "and wears a striped shirt at Vallauris")
+	Game.era_id = "1874"
 
 
 func test_letters() -> void:
