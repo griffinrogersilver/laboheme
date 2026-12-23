@@ -70,6 +70,17 @@
     "1947": "New Year's Day: étrennes, small ones this year.",
     "1971": "New Year's Day: the President on the television, and étrennes for the postman."
    }
+  },
+  {
+   "id": "vendanges",
+   "season": "Autumn",
+   "day": 5,
+   "name": "The Montmartre grape harvest",
+   "decor": "vendanges",
+   "eras": {
+    "1947": "The Fête des Vendanges on the Butte: the little vineyard on rue des Saules is picked, there's a parade, and the wine is terrible and sold for charity.",
+    "1971": "The Montmartre grape harvest: a brass band, the Free Commune of Montmartre in costume, and the year's few hundred bottles auctioned for the old people of the Butte."
+   }
   }
  ]
 }

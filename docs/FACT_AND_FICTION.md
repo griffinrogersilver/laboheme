@@ -1192,3 +1192,5 @@ Buses (day 220): from 1906 Paris had motor buses. The green-and-cream livery wit
 Street lamps by era (day 221): Paris streets were lit by open gas flames until Auer's incandescent mantle (patented in the 1880s and widespread in the 1890s) gave a whiter, slightly green light. Gas lamps lasted in Paris until 1962. Electric lamps spread from the 1930s, and mercury-vapour lamps lit the 1960s and 1970s.
 
 Anglers (day 221): the pêcheurs à la ligne of the Seine quays were a Paris institution in every era; the joke that they never catch anything is just as old.
+
+The Montmartre grape harvest (day 223): the little vineyard on rue des Saules was planted in 1933, and the first Fête des Vendanges was held in 1934. The wine was famously poor, and it is sold for the Butte's charities. So the harvest appears only in 1947 and 1971.

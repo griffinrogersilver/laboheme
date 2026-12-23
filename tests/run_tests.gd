@@ -189,6 +189,10 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_vendanges()
+	test_regulars()
+	test_chimney_smoke()
+	test_sunday_promenade()
 	test_first_met()
 	test_anglers()
 	test_lamp_colours()
@@ -4212,6 +4216,7 @@ func test_overheard() -> void:
 		w.overheard_layer.listen()
 	w.overheard_layer._lines = []
 	check(not w.overheard_layer.listen(), "each exchange is heard once a day")
+	check(load("res://scripts/ui/journal.gd").letters_text().contains("Overheard"), "the journal notes who you overheard")
 	b.position = w.player.position + Vector2(-200, 0)
 	Game.day += 1
 	check(not w.overheard_layer.listen(), "not when they're apart")
@@ -4753,3 +4758,63 @@ func test_anglers() -> void:
 	Game.weather = "clear"
 	Game.minute = 12 * 60
 	w.queue_free()
+
+
+func test_chimney_smoke() -> void:
+	Game.new_game("custom", {"name": "Fumee", "career": "poet", "era": "1887"})
+	var w = WorldScript.new()
+	add_child(w)
+	var cs = w.chimney_smoke
+	var per := int(Data.weather.get("days_per_season", 14))
+	check(not cs.stacks.is_empty(), "chimneys on the roofs")
+	Game.day = 2
+	Game.minute = 12 * 60
+	check(cs.intensity() == 0.0, "no fires lit on a spring day")
+	Game.day = 3 * per + 2
+	Game.minute = 7 * 60
+	check(cs.intensity() == 1.0, "every stove going on a winter morning")
+	for i in 60:
+		cs.step(0.1)
+	check(not cs.puffs.is_empty(), "smoke rises")
+func test_sunday_promenade() -> void:
+	Game.new_game("custom", {"name": "Flaneur", "career": "poet", "era": "1925"})
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	Game.weather = "clear"
+	Game.minute = 15 * 60
+	Game.day = 6
+	var sat: int = sl.target_passers()
+	Game.day = 7
+	check(sl.sunday_afternoon() and sl.target_passers() > sat, "more people out on a Sunday afternoon")
+	Game.day = 1
+	Game.minute = 12 * 60
+	w.queue_free()
+
+
+func test_regulars() -> void:
+	var RG = load("res://scripts/systems/regulars.gd")
+	Game.new_game("custom", {"name": "Habitue", "career": "poet", "era": "1929"})
+	check(RG.on_location("market") == "", "nobody's a regular at the market")
+	for i in 9:
+		RG.on_location("coupole")
+	check(not RG.is_regular("coupole"), "not after nine visits")
+	check(RG.on_location("coupole").contains("regular"), "the tenth makes you a regular")
+	var social := float(Game.needs["social"])
+	Game.day += 1
+	check(RG.on_location("coupole") != "" and float(Game.needs["social"]) > social, "they nod as you come in")
+	check(RG.on_location("coupole") == "", "once a day")
+	Game.era_id = "1947"
+	check(not RG.is_regular("coupole"), "a new era, a new start")
+	Game.day = 1
+
+
+func test_vendanges() -> void:
+	var FE = load("res://scripts/systems/festivals.gd")
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.new_game("custom", {"name": "Vigneron", "career": "poet", "era": "1947"})
+	Game.day = 2 * per + 5 + 1
+	check(String(FE.today().get("id", "")) == "vendanges", "the Montmartre grape harvest in October 1947")
+	Game.era_id = "1929"
+	check(FE.today().is_empty(), "no harvest before the vineyard was planted in 1933")
+	Game.day = 1
