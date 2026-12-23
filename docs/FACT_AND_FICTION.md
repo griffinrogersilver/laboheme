@@ -1112,3 +1112,11 @@ rolling metal shutters spread in the early 20th. The exact cut-off year of 1900 
 Sundays: the law of 13 July 1906 gave workers a weekly day of rest, usually Sunday. From the 1925
 chapters on, bookshops, galleries and watchmakers are shut all Sunday. Bakers, florists, butchers
 and tabacs were allowed to open, and they stay open.
+
+## Les Halles by night (day 213)
+
+- The market worked through the night. The forts des Halles, porters in broad-brimmed hats,
+  carried the produce in before dawn.
+- The wholesale market moved to Rungis in 1969.
+- The pavilions were taken down from August 1971.
+- The hours shown (3 to 9 in the morning) and the cabbages in the crates are simplified.

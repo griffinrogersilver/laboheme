@@ -183,6 +183,7 @@ func _ready() -> void:
 	test_night_shutters()
 	test_sunday_closing()
 	test_rain_hurry()
+	test_halles_dawn()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -4292,4 +4293,30 @@ func test_rain_hurry() -> void:
 	sl._check_umbrellas()
 	check(sl.hurry(bare) > 1.0 and (bare["node"] as Node).get_node("paper").visible, "in the rain they hurry, a newspaper over their heads")
 	Game.weather = "clear"
+	w.queue_free()
+
+
+func test_halles_dawn() -> void:
+	Game.new_game("custom", {"name": "Fort", "career": "poet", "era": "1887"})
+	Game.scene_id = "les_halles"
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	Game.minute = 12 * 60
+	var noon: int = sl.target_passers()
+	Game.minute = 5 * 60
+	check(sl.halles_rush() and sl.target_passers() > noon, "Les Halles is busiest before dawn")
+	var porter := false
+	for i in 2000:
+		sl._step_halles(0.1)
+		if sl.walkers.any(func(wk): return wk.get("kind", "") == "porter" and (wk["node"] as Node).get_node_or_null("crate") != null):
+			porter = true
+			break
+	check(porter, "porters trot by under their crates")
+	Game.era_id = "1971"
+	check(not sl.halles_rush(), "the market has gone to Rungis by 1971")
+	Game.minute = 10 * 60
+	check(sl.halles_works(), "and the workmen take down the pavilions")
+	Game.minute = 12 * 60
+	Game.scene_id = "seine"
 	w.queue_free()
