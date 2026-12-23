@@ -23,6 +23,7 @@ static func mine() -> Array:
 	var native := String(Data.characters.get(Game.character_id, {}).get("era", ""))
 	if Game.character_id == "custom":
 		native = Game.era_id   # a life of your own belongs to whichever era you chose
+	if Game.era_id != native:
 		return cfg().get("chapters", {}).get("%s_%s" % [Game.character_id, Game.era_id], [])   # day 211: later chapters' post
 	return cfg().get("lives", {}).get(Game.character_id, [])
 
