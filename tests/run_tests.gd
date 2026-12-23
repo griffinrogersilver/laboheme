@@ -168,6 +168,7 @@ func _ready() -> void:
 	test_street_life()
 	test_vignettes()
 	test_own_scenes()
+	test_own_life_depth()
 	test_routines()
 	test_cafe_job()
 	test_close_lines()
@@ -3964,6 +3965,20 @@ func test_routines() -> void:
 	Game.era_id = "1925"
 	Game.minute = 5 * 60
 	check(R.habit_here("easel").is_empty() and not R.habit_here("lily_pond").is_empty(), "in 1925 the habit moves to the lily pond")
+	Game.ui_lock = 0
+
+
+func test_own_life_depth() -> void:
+	var DM = load("res://scripts/systems/demons.gd")
+	var LE = load("res://scripts/systems/letters.gd")
+	var R = load("res://scripts/systems/routines.gd")
+	Game.new_game("custom", {"name": "Moi", "career": "painter", "era": "1925"})
+	Game.ui_lock = 0
+	check(DM.mine().get("name", "") == "Self-doubt", "a life of your own has a demon too")
+	check(LE.mine().size() >= 3, "and letters from home, in whichever era you chose")
+	Game.minute = 7 * 60
+	check(not R.habit_here("quay").is_empty(), "and a morning walk by the river")
+	Game.minute = 12 * 60
 	Game.ui_lock = 0
 
 

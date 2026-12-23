@@ -642,6 +642,46 @@
      }
     }
    }
+  ],
+  "custom": [
+   {
+    "id": "own_mother",
+    "from": "Home",
+    "text": "A letter from home, in your mother's careful hand: the weather, the neighbours, and a question she's too polite to ask outright. Are you eating?",
+    "effects": {
+     "needs": {
+      "social": 6
+     }
+    }
+   },
+   {
+    "id": "own_friend",
+    "from": "An old friend",
+    "text": "A friend from school writes that he's married, has a job at the bank, and envies you terribly. He encloses a little money 'for paint, or bread, or both'.",
+    "effects": {
+     "money": 15
+    }
+   },
+   {
+    "id": "own_teacher",
+    "from": "Your old teacher",
+    "text": "The teacher who first told you you had talent writes to ask what you're making. You write back four pages, and feel better for it.",
+    "effects": {
+     "needs": {
+      "inspiration": 8
+     }
+    }
+   },
+   {
+    "id": "own_sister",
+    "from": "Your sister",
+    "text": "Your sister writes that the family read your name in a Paris paper. Your father pretended not to care, and cut it out.",
+    "effects": {
+     "needs": {
+      "social": 8
+     }
+    }
+   }
   ]
  },
  "chapters": {
