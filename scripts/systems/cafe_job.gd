@@ -70,6 +70,12 @@ static func perform(a: Dictionary) -> String:
 			Game.change_need("social", 8.0)
 			Game.advance_time(45)
 			Game.save_game()
+			var g: Array = era_cfg().get("gossip", [])
+			if not g.is_empty():
+				# day 211: the regular has news, real gossip of the day, a different piece each visit
+				var line := String(g[Game.count("cafe_gossip") % g.size()])
+				Game.bump("cafe_gossip")
+				return "You talk for an hour with %s. \"%s\"" % [era_cfg().get("regular", "a regular"), line]
 			return "You talk for an hour with %s." % era_cfg().get("regular", "a regular")
 	return ""
 
