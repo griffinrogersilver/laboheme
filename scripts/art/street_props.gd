@@ -28,6 +28,7 @@ const SIZES := {
 	"memorial_plaque": Vector2i(1, 1),   # day 210: the plaques of August 1944
 	"bicycle": Vector2i(1, 1),   # day 210: riders on the road (painted facing left, like the cars)
 	"triporteur": Vector2i(2, 1),
+	"autobus": Vector2i(3, 2),   # day 220: the green-and-cream Paris bus with its open back platform
 	"scooter": Vector2i(1, 1),
 	# day 210: furniture for the walk-in interiors (academy, Drouot, printing works, backstage, hospital)
 	"bed": Vector2i(1, 2),
@@ -83,6 +84,7 @@ static func paint(kind: String, img: Image, rng: RandomNumberGenerator, variant:
 		"memorial_plaque": _memorial_plaque(img)
 		"bicycle": _bicycle(img, rng, variant)
 		"triporteur": _triporteur(img, rng)
+		"autobus": _autobus(img, variant)
 		"scooter": _scooter(img, rng)
 		"bed": _bed(img)
 		"chair_row": _chair_row(img)
@@ -292,6 +294,29 @@ static func _omnibus(img: Image, variant: int) -> void:
 	_rect(img, 17, 20, 30, 2, Color(0.85, 0.8, 0.6))           # the route board
 	_wheel(img, 22, 26, 5, Color(0.1, 0.1, 0.1), body.darkened(0.2))
 	_wheel(img, 40, 26, 5, Color(0.1, 0.1, 0.1), body.darkened(0.2))
+
+
+## Day 220: the Paris bus, green below and cream above, with the open platform at the back where
+## you could ride in the fresh air: 0 the 1920s Schneider, 1 the 1947 Renault TN, 2 the 1971
+## Saviem, squarer and with bigger windows.
+static func _autobus(img: Image, variant: int) -> void:
+	var green := Color(0.18, 0.38, 0.28)
+	var cream := Color(0.9, 0.86, 0.72)
+	var top := 6 if variant < 2 else 4
+	_rect(img, 6, top, 38, 6, cream)
+	_rect(img, 6, top + 6, 38, 12 - (top - 4), green)
+	_rect(img, 2, top + 6, 6, 10, green.darkened(0.15))    # the bonnet (the 1971 bus has none)
+	if variant == 2:
+		_rect(img, 2, top, 6, 16, cream)
+	var win := 5 if variant < 2 else 7
+	for i in range(0, 5):
+		_rect(img, 9 + i * 7, top + 1, win, 4, Color(0.4, 0.5, 0.6))
+	_rect(img, 40, top + 2, 6, 14, Color(0, 0, 0, 0))       # the open platform at the back
+	_rect(img, 40, top + 14, 6, 2, green.darkened(0.3))
+	_rect(img, 43, top + 2, 1, 12, Color(0.6, 0.6, 0.6))     # its rail
+	_rect(img, 10, top + 9, 20, 2, Color(0.95, 0.9, 0.55))   # route board
+	_wheel(img, 12, 26, 4, Color(0.05, 0.05, 0.05), Color(0.5, 0.5, 0.5))
+	_wheel(img, 36, 26, 4, Color(0.05, 0.05, 0.05), Color(0.5, 0.5, 0.5))
 
 
 ## Motor cars: 0 a 1920s taxi, 1 a black Traction Avant (1947), 2 a 2CV (1971).

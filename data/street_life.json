@@ -205,6 +205,10 @@
     [
      "triporteur",
      0
+    ],
+    [
+     "autobus",
+     0
     ]
    ],
    "pigeons": 8,
@@ -272,6 +276,10 @@
     ],
     [
      "triporteur",
+     0
+    ],
+    [
+     "autobus",
      0
     ]
    ],
@@ -344,6 +352,10 @@
     [
      "triporteur",
      0
+    ],
+    [
+     "autobus",
+     1
     ]
    ],
    "pigeons": 8,
@@ -410,6 +422,10 @@
     [
      "scooter",
      0
+    ],
+    [
+     "autobus",
+     2
     ]
    ],
    "pigeons": 9,
