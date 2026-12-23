@@ -1166,3 +1166,7 @@ When your reputation passes 20, 40, 60 and 80, the morning paper writes about yo
 are real papers of each era: Le Figaro, Le Charivari, Gil Blas, Paris-Midi (from 1911),
 Paris-Soir (from 1923), Combat (from the Resistance, daily from 1944) and Le Monde. What they
 say about you is invented.
+
+Straw boaters (day 218): in summer, from the 1880s to the 1930s, about half the men in hats wear a canotier, the summer hat of the period.
+
+Church bells (day 218): the angelus is rung at noon every day (traditionally also at 7 and 19, left out here), and bells ring for Sunday Mass at ten.

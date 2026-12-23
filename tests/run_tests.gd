@@ -189,6 +189,8 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_church_bells()
+	test_summer_boaters()
 	test_papers_about_you()
 	test_dreams()
 	test_season_light()
@@ -4518,3 +4520,30 @@ func test_papers_about_you() -> void:
 	Game.works.append({"type": "painting", "title": "Cellar Light", "quality": 60, "value": 30, "era": "1947", "day": 1})
 	check(PR.about_you().contains("Cellar Light"), "a whole column on your picture")
 	check(PR.about_you() == "", "each only once")
+
+
+func test_summer_boaters() -> void:
+	Game.new_game("custom", {"name": "Canotier", "career": "poet", "era": "1887"})
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.day = per + 2
+	check(sl.boater_summer(), "boater weather in summer 1887")
+	var straw := 0
+	for i in 200:
+		if String(sl.random_look().get("hat", "")) == "#d8c078":
+			straw += 1
+	check(straw > 10, "straw boaters on the street (%d)" % straw)
+	Game.era_id = "1947"
+	check(not sl.boater_summer(), "gone by 1947")
+	Game.day = 1
+	w.queue_free()
+
+
+func test_church_bells() -> void:
+	var AU = load("res://scripts/autoload/audio.gd")
+	check(AU.make_sfx("bells").size() > 11025 * 4, "a church bell, three strokes")
+	check(AU.bell_due(12 * 60 + 2, 3) == "noon:3", "the angelus at noon")
+	check(AU.bell_due(10 * 60 + 1, 7) == "mass:7" and AU.bell_due(10 * 60 + 1, 3) == "", "bells for Mass at ten on Sunday only")
+	check(AU.bell_due(15 * 60, 3) == "", "quiet in the afternoon")
