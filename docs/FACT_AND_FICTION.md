@@ -812,6 +812,14 @@ library at Shakespeare and Company), Dalí and Miró (his guide to Paris in 1929
 Valadon (neighbours on the rue Tourlaque; Lautrec urged her to show Degas). The events are real;
 the words are the game's.
 
+The later chapters have friendships of their own: Monet and Clemenceau (who bullied him into
+finishing the Water Lilies), Colette and her Palais-Royal neighbour Cocteau, Verlaine and his
+publisher Léon Vanier, Rimbaud and Germain Nouveau in London (1874), Baker and Jo Bouillon (married
+at Les Milandes in June 1947), Picasso and Suzanne Ramié of the Madoura pottery, Morrison and
+Pamela Courson, Hemingway and Morley Callaghan (the 1929 bout Fitzgerald timed), Kiki and the
+invented photographer Odile; Stein's, Hemingway's and Fitzgerald's 1925 friendships carry on into
+1929.
+
 ## Daily habits (day 210)
 
 Each life has a real working habit (data/routines.json): Monet at the water at first light and,
