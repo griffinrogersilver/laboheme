@@ -170,6 +170,7 @@ func _ready() -> void:
 	test_routines()
 	test_cafe_job()
 	test_close_lines()
+	test_press()
 	test_demons()
 	test_playthroughs()
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
@@ -3685,6 +3686,21 @@ func test_demons() -> void:
 	check(DM.key() == "monet_1925" and DM.mine().get("name", "") == "The Dimming", "in 1925 Monet's demon is the dimming of his eyes")
 	Game.bump("step_done:monet_1925:studio")
 	check(DM.check() and DM.is_near(), "it comes after the days in the big studio")
+	Game.ui_lock = 0
+
+
+func test_press() -> void:
+	var PR = load("res://scripts/systems/press.gd")
+	for era in Data.eras:
+		check(PR.cfg().get("eras", {}).get(era, []).size() >= 6, "the papers have news in %s" % era)
+	Game.new_game("custom", {"name": "Lecteur", "career": "poet", "era": "1887"})
+	Game.ui_lock = 0
+	Game.day = 1
+	var a: String = PR.today()
+	Game.day = 2
+	check(a != "" and PR.today() != a and PR.morning() != "", "a different headline each morning")
+	check(String(Game.log_lines.back()).contains("papers"), "and it goes in the log")
+	Game.day = 1
 	Game.ui_lock = 0
 
 
