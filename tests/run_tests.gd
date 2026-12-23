@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_river_mist()
 	test_barrel_organ()
 	test_errands_on_hud()
 	test_gift_likes()
@@ -4946,3 +4947,26 @@ func test_barrel_organ() -> void:
 	for i in range(0, buf.size(), 97):
 		loud = maxf(loud, absf(buf[i]))
 	check(buf.size() > 11025 * 5 and loud > 0.05, "the organ grinder's waltz plays")
+
+
+func test_river_mist() -> void:
+	Game.new_game("custom", {"name": "Brume", "career": "poet", "era": "1874"})
+	Game.scene_id = "seine"
+	var w = WorldScript.new()
+	add_child(w)
+	var rm = w.river_mist
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.weather = "clear"
+	Game.day = 2 * per + 2
+	Game.minute = 7 * 60
+	check(rm.water.is_empty() or rm.thickness() > 0.5, "mist on the Seine on an autumn morning")
+	Game.minute = 10 * 60
+	check(rm.water.is_empty() or (rm.thickness() > 0.0 and rm.thickness() < 0.5), "burning off by ten")
+	Game.minute = 13 * 60
+	check(rm.thickness() == 0.0, "gone by lunch")
+	Game.day = per + 2
+	Game.minute = 7 * 60
+	check(rm.thickness() == 0.0, "no mist on summer mornings")
+	Game.day = 1
+	Game.minute = 12 * 60
+	w.queue_free()
