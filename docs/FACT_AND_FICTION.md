@@ -1180,3 +1180,5 @@ Women passers-by wear the shape of their decade:
 - the mini skirt, from the mid-1960s.
 
 Suppers (day 219): friends invite you to supper at their haunt. The dishes follow each era: pot-au-feu and blanquette, onion soup at Les Halles, choucroute in the 1920s brasseries, rationing in 1947 (bread rationing in France lasted until 1949), couscous on rue Mouffetard in 1971.
+
+Parasols (day 219): on sunny summer afternoons, women carry lace parasols, as the Impressionists painted them (Monet's Woman with a Parasol, 1875), until they go out of fashion after the 1920s.

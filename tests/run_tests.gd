@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_parasols()
 	test_invitations()
 	test_era_fashion()
 	test_church_bells()
@@ -4592,3 +4593,32 @@ func test_invitations() -> void:
 	check(Game.relationship("gaston") < rel, "missing it stings a little")
 	Game.minute = 12 * 60
 	Game.day = 1
+
+
+func test_parasols() -> void:
+	Game.new_game("custom", {"name": "Ombrelle", "career": "poet", "era": "1874"})
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.day = per + 3
+	Game.minute = 14 * 60
+	Game.weather = "clear"
+	check(sl.parasol_weather(), "a sunny summer afternoon in 1874")
+	for i in 40:
+		sl._add_walker(true)
+	sl._check_parasols()
+	var shown := 0
+	for wk in sl.walkers:
+		var ps = (wk["node"] as Node).get_node_or_null("parasol")
+		if ps != null and ps.visible:
+			shown += 1
+	check(shown > 0, "parasols up (%d)" % shown)
+	Game.weather = "rain"
+	check(not sl.parasol_weather(), "not in the rain")
+	Game.weather = "clear"
+	Game.era_id = "1947"
+	check(not sl.parasol_weather(), "out of fashion by 1947")
+	Game.day = 1
+	Game.minute = 12 * 60
+	w.queue_free()
