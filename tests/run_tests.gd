@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_morning_sweepers()
 	test_parasols()
 	test_washing()
 	test_invitations()
@@ -4636,4 +4637,24 @@ func test_washing() -> void:
 	Game.weather = "clear"
 	Game.minute = 12 * 60
 	Game.scene_id = "seine"
+	w.queue_free()
+
+
+func test_morning_sweepers() -> void:
+	Game.new_game("custom", {"name": "Matinal", "career": "poet", "era": "1887"})
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	Game.weather = "clear"
+	Game.minute = 7 * 60
+	check(sl.sweeping_hour(), "the gutters are swept in the early morning")
+	var found := false
+	for i in 1000:
+		sl._step_sweepers(0.1)
+		if sl.walkers.any(func(wk): return wk.get("kind", "") == "sweeper" and (wk["node"] as Node).get_node_or_null("broom") != null):
+			found = true
+			break
+	check(found, "a cantonnier with his broom")
+	Game.minute = 12 * 60
+	check(not sl.sweeping_hour(), "done by noon")
 	w.queue_free()
