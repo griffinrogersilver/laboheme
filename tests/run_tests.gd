@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_first_met()
 	test_lamp_colours()
 	test_evening_couples()
 	test_autobus()
@@ -4722,3 +4723,17 @@ func test_evening_couples() -> void:
 	Game.day = 1
 	Game.minute = 12 * 60
 	w.queue_free()
+
+
+func test_first_met() -> void:
+	Game.new_game("hemingway", {})
+	Game.ui_lock = 0
+	Game.day = 4
+	Game.talk_to("sylvia")
+	var JN = load("res://scripts/ui/journal.gd")
+	var t: String = JN.met_text("sylvia")
+	check(t.begins_with("first met in 1925, on day 4"), "the journal remembers meeting Sylvia (%s)" % t)
+	Game.day = 9
+	Game.talk_to("sylvia")
+	check(JN.met_text("sylvia") == t, "only the first time counts")
+	Game.day = 1

@@ -218,12 +218,25 @@ func _people() -> String:
 			s += "      ♥ romance %d\n" % Relationships.romance(id)
 		if Relationships.rivalry(id) > 0:
 			s += "      ⚔ rivalry %d — it sharpens your work%s\n" % [Relationships.rivalry(id), ("  " + "★".repeat(mini(5, Exhibitions.fame(id))) + " famous") if Exhibitions.fame(id) > 0 else ""]
+		var met := met_text(id)
+		if met != "":
+			s += "      %s\n" % met
 		var now := Schedules.location_at(n, Game.minute / 60)
 		var where := "asleep" if now == "off" else Data.location_name(now, Game.era_id)
 		s += "      now: %s · routine: %s\n" % [where, Schedules.describe(n)]
 	if ids.is_empty():
 		s += "  Nobody yet. Walk up to someone and press E.\n"
 	return s
+
+
+## Day 221: "first met in 1887, on day 12, on the Seine".
+static func met_text(id: String) -> String:
+	for f in Game.flags:
+		var parts := String(f).split(":")
+		if parts.size() == 5 and parts[0] == "met" and parts[1] == id:
+			var place := String(Data.scenes.get(parts[4], {}).get("name", parts[4]))
+			return "first met in %s, on day %s (%s)" % [parts[2], parts[3], place]
+	return ""
 
 
 ## Day 211: the letters you've had, your habits, and the demons you've faced.
