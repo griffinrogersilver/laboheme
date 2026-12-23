@@ -378,6 +378,55 @@ func _ready() -> void:
 		await _frames(20)
 		OHd["pairs"].pop_back()
 	await _shot("36o_overheard")
+	# Day 216: children with hoops (1874, a Monday morning), café tables, then snow and footprints,
+	# a shuttered street at 2 a.m., and Stein's poodle.
+	var era_was3: String = Game.era_id
+	var day_was3: int = Game.day
+	var who_was3: String = Game.character_id
+	Game.era_id = "1874"
+	Game.day = 1
+	Game.minute = 11 * 60
+	Game.weather = "clear"
+	Events.era_changed.emit("1874")
+	await _frames(10)
+	for i in 400:
+		main.world.street_life._step_children(0.1)
+	for wk in main.world.street_life.walkers:
+		if wk.get("kind", "") == "child":
+			(wk["node"] as Sprite2D).position = main.player.position + Vector2(30, 10)
+			break
+	await _frames(20)
+	await _shot("36p_children_1874")
+	var per3 := int(Data.weather.get("days_per_season", 14))
+	Game.day = 3 * per3 + 2
+	Game.weather = "snow"
+	Events.time_changed.emit()
+	for i in 12:
+		main.player.position += Vector2(7, 0)
+		main.world.footprints.step_at(main.player.position, 0.1)
+	main.player.camera.reset_smoothing()
+	await _frames(20)
+	await _shot("36q_snow_footprints")
+	Game.weather = "clear"
+	Game.minute = 2 * 60
+	Events.time_changed.emit()
+	await _frames(20)
+	await _shot("36r_shutters_2am")
+	Game.minute = 12 * 60
+	Game.day = day_was3
+	Game.character_id = "stein"
+	Game.era_id = "1929"
+	Events.era_changed.emit("1929")
+	await _frames(10)
+	main.world._place_pet()
+	await _frames(30)
+	await _shot("36s_basket")
+	Game.character_id = who_was3
+	Game.era_id = era_was3
+	Events.era_changed.emit(era_was3)
+	main.world._place_pet()
+	Events.time_changed.emit()
+	await _frames(10)
 	Game.day = day_was2
 	Game.minute = 12 * 60
 	Game.era_id = "1874"
