@@ -1078,3 +1078,9 @@ Each one rests on a real link:
 - Algren had not yet seen Paris in 1947.
 - George Whitman's shop took the name Shakespeare and Company in 1964.
 - Kerlan's friends are invented.
+
+## Shops shut at night (day 212)
+
+Late at night the shops are shut: wooden panels over the windows before 1900, and rolled iron
+shutters after. Parisian shops did put up wooden shutters for the night in the 19th century, and
+rolling metal shutters spread in the early 20th. The exact cut-off year of 1900 is ours.
