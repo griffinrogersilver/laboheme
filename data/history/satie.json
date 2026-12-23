@@ -74,6 +74,23 @@
    "effects": {
     "money": -15
    }
+  },
+  {
+   "id": "sat25_bills",
+   "date": "1925",
+   "year": 1925,
+   "title": "Hard times: the hospital",
+   "text": "The hotel can't keep you; the hospital can. Count Étienne de Beaumont pays for a private room at Saint-Joseph, and you hate owing anyone.",
+   "after": {
+    "plot": "satie_1925",
+    "step": "istria"
+   },
+   "effects": {
+    "needs": {
+     "health": -8,
+     "social": 4
+    }
+   }
   }
  ]
 }

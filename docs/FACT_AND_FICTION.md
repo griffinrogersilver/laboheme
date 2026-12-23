@@ -851,7 +851,11 @@ trapeze at fifteen; Satie's poverty in Montmartre; the unsold *Making of America
 with McAlmon; Hemingway's rejection slips; Fitzgerald living on Scribner's advances; Colette's
 lecture and theatre tours; Baker's memory of the East St. Louis riots of 1917; the rationing and
 the cold of 1947 for Beauvoir and Sartre; Kiki at work from the age of twelve; Baker's long illness
-in Casablanca in 1941–42, when she was reported dead. All are documented; the wording is the game's.
+in Casablanca in 1941–42, when she was reported dead. Twelve later chapters have one too: Monet's
+cough (he was a lifelong smoker), Satie's hospital room paid for by Count Étienne de Beaumont,
+Rimbaud's London, Verlaine's ulcerated leg and the hospitals, Cézanne's secret household, Renoir's
+new manner not selling, Utrillo's cures, the hard winter of 1946–47, the bills of Les Milandes,
+Kiki paid in drinks, Sartre's first small stroke in 1971 and Beauvoir watching him. All are documented; the wording is the game's.
 
 ## Era landmarks (day 210)
 

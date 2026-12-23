@@ -86,6 +86,22 @@
    "effects": {
     "money": -25
    }
+  },
+  {
+   "id": "mon25_smoke",
+   "date": "1925",
+   "year": 1925,
+   "title": "Hard times: the cough",
+   "text": "You've smoked all your life, and the cough won't go now. The doctor says rest. You go out to the pond.",
+   "after": {
+    "plot": "monet_1925",
+    "step": "studio"
+   },
+   "effects": {
+    "needs": {
+     "health": -6
+    }
+   }
   }
  ]
 }

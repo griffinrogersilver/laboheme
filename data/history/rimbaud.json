@@ -114,6 +114,23 @@
      "health": -5
     }
    }
+  },
+  {
+   "id": "rim74_fog",
+   "date": "1874",
+   "year": 1874,
+   "title": "Hard times: London",
+   "text": "Fog, rent, no pupils yet. You eat at the cheapest places off the Strand and walk to keep warm.",
+   "after": {
+    "plot": "rimbaud_1874",
+    "step": "nouveau_leaves"
+   },
+   "effects": {
+    "money": -15,
+    "needs": {
+     "hunger": -8
+    }
+   }
   }
  ]
 }
