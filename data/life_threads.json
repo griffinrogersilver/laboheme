@@ -40,6 +40,36 @@
      }
     }
    ]
+  },
+  {
+   "kind": "bond",
+   "npc": "nouveau",
+   "eras": [
+    "1874"
+   ],
+   "start": 45,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 60,
+     "title": "London",
+     "text": "Germain Nouveau is cheerful, devout and poor, and walks London with you all day. He copies two of your poems out in his own hand."
+    },
+    {
+     "at": 80,
+     "title": "A friend",
+     "text": "He's the first friend in years who wants nothing from you."
+    }
+   ],
+   "strain": {
+    "below": 20,
+    "title": "Home",
+    "text": "Nouveau has gone back to France. The room is quiet.",
+    "inspiration": 5
+   }
   }
  ],
  "verlaine": [
@@ -80,6 +110,36 @@
    "letter_label": "Write to your mother for money",
    "no_letter": "Your mother hasn't heard from you. No money this week.",
    "letter_done": "You write your mother a loving letter. You'll ask about money in the postscript."
+  },
+  {
+   "kind": "bond",
+   "npc": "vanier",
+   "eras": [
+    "1887"
+   ],
+   "start": 40,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 60,
+     "title": "The shop on the quai",
+     "text": "Vanier publishes you, pays you in small advances, and takes the profits. He's also the only publisher who'll have you."
+    },
+    {
+     "at": 80,
+     "title": "The young men",
+     "text": "Vanier sends the young poets to your hospital bed with his compliments, and copies of your own books to sign."
+    }
+   ],
+   "strain": {
+    "below": 20,
+    "title": "Money",
+    "text": "You've quarrelled with Vanier about money again. He'll send an advance anyway; he always does.",
+    "inspiration": 5
+   }
   }
  ],
  "monet": [
@@ -173,6 +233,36 @@
     "below": 20,
     "title": "Quiet",
     "text": "You haven't seen Renoir in weeks. He's busy with portraits that pay. You can't blame him.",
+    "inspiration": 5
+   }
+  },
+  {
+   "kind": "bond",
+   "npc": "clemenceau",
+   "eras": [
+    "1925"
+   ],
+   "start": 55,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 65,
+     "title": "The Tiger",
+     "text": "Clemenceau comes down from Paris on Sundays, inspects the panels like troops, and tells you they're finished. You tell him they're not."
+    },
+    {
+     "at": 85,
+     "title": "Brothers",
+     "text": "He writes to you like an old brother. You've stopped pretending you'd manage without him."
+    }
+   ],
+   "strain": {
+    "below": 25,
+    "title": "Sulking",
+    "text": "You told Clemenceau you'd never deliver the panels. He hasn't written for a fortnight. You miss the bullying.",
     "inspiration": 5
    }
   }
@@ -530,6 +620,10 @@
      "title": "Alice",
      "text": "Alice runs the house, types your manuscripts, cooks, and decides who stays to dinner. You couldn't write without her, and you both know it."
     }
+   ],
+   "eras": [
+    "1925",
+    "1929"
    ]
   },
   {
@@ -557,7 +651,11 @@
     "title": "A sulk",
     "text": "Pablo hasn't been round for weeks. Alice says he's busy with Olga's friends. You know better: he's sulking, and so are you.",
     "inspiration": 5
-   }
+   },
+   "eras": [
+    "1925",
+    "1929"
+   ]
   }
  ],
  "hemingway": [
@@ -630,7 +728,11 @@
     "title": "Scott drunk",
     "text": "Scott turns up at two in the morning, drunk, and wants to talk about Zelda. You don't open the door.",
     "inspiration": 5
-   }
+   },
+   "eras": [
+    "1925",
+    "1929"
+   ]
   },
   {
    "kind": "bond",
@@ -656,6 +758,36 @@
     "below": 20,
     "title": "Owed",
     "text": "You owe Sylvia for three months of books. You go the long way round, past the rue de l'Odéon.",
+    "inspiration": 5
+   }
+  },
+  {
+   "kind": "bond",
+   "npc": "callaghan",
+   "eras": [
+    "1929"
+   ],
+   "start": 40,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 60,
+     "title": "The bout",
+     "text": "Morley Callaghan boxes with you at the American Club. He's better than you expected. Scott is keeping time."
+    },
+    {
+     "at": 80,
+     "title": "Friends after all",
+     "text": "You and Callaghan go back to talking about books, which is safer."
+    }
+   ],
+   "strain": {
+    "below": 20,
+    "title": "The round",
+    "text": "Everyone in Paris has heard that Scott let a round run long and Callaghan knocked you down. You're furious with all of them.",
     "inspiration": 5
    }
   }
@@ -695,6 +827,10 @@
      "title": "The fountain",
      "text": "Zelda dives into a fountain, dances on tables, and asks you why you write down everything she says. You don't have an answer."
     }
+   ],
+   "eras": [
+    "1925",
+    "1929"
    ]
   },
   {
@@ -733,7 +869,11 @@
     "title": "Cold",
     "text": "Ernest has started making jokes about you in front of other people. You laugh along, and drink.",
     "inspiration": 5
-   }
+   },
+   "eras": [
+    "1925",
+    "1929"
+   ]
   }
  ],
  "picasso": [
@@ -808,6 +948,40 @@
     "below": 25,
     "title": "Too many words",
     "text": "Gertrude has written another portrait of you, in words, and you can't make head or tail of it. You stay away a while.",
+    "inspiration": 5
+   },
+   "eras": [
+    "1925",
+    "1929"
+   ]
+  },
+  {
+   "kind": "bond",
+   "npc": "suzanne_ramie",
+   "eras": [
+    "1947"
+   ],
+   "start": 40,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 60,
+     "title": "The Madoura",
+     "text": "Suzanne Ramié gives you a corner of the pottery at Vallauris and her best potters, and watches what you do to her clay without a word."
+    },
+    {
+     "at": 80,
+     "title": "The kiln",
+     "text": "She opens the kiln and lifts out your owl-jug, still warm, and for once you're nervous."
+    }
+   ],
+   "strain": {
+    "below": 20,
+    "title": "Her pots",
+    "text": "You've broken three of Suzanne's best moulds. She forgives you, slowly.",
     "inspiration": 5
    }
   }
@@ -1036,6 +1210,36 @@
      }
     }
    ]
+  },
+  {
+   "kind": "bond",
+   "npc": "cocteau",
+   "eras": [
+    "1947"
+   ],
+   "start": 50,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 60,
+     "title": "Across the gardens",
+     "text": "Cocteau climbs your stairs with gossip, a drawing, half a poem. He leaves with half your cake and all your best lines."
+    },
+    {
+     "at": 85,
+     "title": "Old friends",
+     "text": "You're the two old monsters of the Palais-Royal, he says. You let him say it."
+    }
+   ],
+   "strain": {
+    "below": 25,
+    "title": "Busy",
+    "text": "Cocteau is filming again and hasn't been round. The cats notice before you do.",
+    "inspiration": 5
+   }
   }
  ],
  "kiki": [
@@ -1109,6 +1313,36 @@
     "text": "Foujita is surrounded by admirers these days, in his round glasses and earrings. You see him across the room at the Dôme.",
     "inspiration": 5
    }
+  },
+  {
+   "kind": "bond",
+   "npc": "odile",
+   "eras": [
+    "1947"
+   ],
+   "start": 40,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 60,
+     "title": "The young photographer",
+     "text": "Odile photographs you in the cafés, the way Man Ray used to, and asks about everyone you knew."
+    },
+    {
+     "at": 80,
+     "title": "Lessons",
+     "text": "You teach her how to hold a pose and how to hold a crowd. She's a quick study."
+    }
+   ],
+   "strain": {
+    "below": 20,
+    "title": "Busy",
+    "text": "Odile has a job on a magazine now and comes less often.",
+    "inspiration": 5
+   }
   }
  ],
  "kerlan": [
@@ -1158,6 +1392,70 @@
    "pay_label": "Pay off the guitar",
    "clear_title": "Your guitar",
    "clear_text": "It's yours now, every scratch of it."
+  }
+ ],
+ "baker": [
+  {
+   "kind": "bond",
+   "npc": "bouillon",
+   "eras": [
+    "1947"
+   ],
+   "start": 55,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 65,
+     "title": "The band",
+     "text": "Jo Bouillon leads the band at your shows and argues about tempos. In June you marry him at Les Milandes."
+    },
+    {
+     "at": 85,
+     "title": "The plan",
+     "text": "Jo says yes to the farm, the hotel, the children you mean to adopt. He doesn't know yet how many."
+    }
+   ],
+   "strain": {
+    "below": 25,
+    "title": "The bills",
+    "text": "Jo has seen the builders' bills for Les Milandes. He goes very quiet.",
+    "inspiration": 5
+   }
+  }
+ ],
+ "morrison": [
+  {
+   "kind": "bond",
+   "npc": "pamela",
+   "eras": [
+    "1971"
+   ],
+   "start": 60,
+   "drift_after": 3,
+   "drift": 2,
+   "muse_at": 60,
+   "muse": 4,
+   "beats": [
+    {
+     "at": 70,
+     "title": "The flat",
+     "text": "Pamela found the flat on the rue Beautreillis. She reads in the window while you write."
+    },
+    {
+     "at": 85,
+     "title": "Plans",
+     "text": "You talk about staying in Paris, about poems, about anything but the band."
+    }
+   ],
+   "strain": {
+    "below": 30,
+    "title": "Quarrels",
+    "text": "You and Pamela have argued again. She's gone out walking. You don't follow.",
+    "inspiration": 5
+   }
   }
  ]
 }
