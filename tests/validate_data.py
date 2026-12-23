@@ -1009,13 +1009,48 @@ for _cid in characters:
     if _cid != "custom" and len((load("letters.json") or {}).get("lives", {}).get(_cid, [])) < 2:
         errors.append(f"letters: {_cid} gets fewer than two letters")
 
+# Day 211: bills on the walls: every era has some, each with a title, a line and two colours.
+import re as _re
+for _e, _ps in (load("posters.json") or {}).get("eras", {}).items():
+    if len(_ps) < 4:
+        errors.append(f"posters: fewer than four in {_e}")
+    for _p in _ps:
+        if not (_p.get("text") and _p.get("sub")) or not all(_re.fullmatch(r"#[0-9a-fA-F]{6}", _p.get(c, "")) for c in ("bg", "fg")):
+            errors.append(f"poster {_p.get('text')} in {_e}: missing text or bad colour")
+
+for _sid, _ns in (load("posters.json") or {}).get("plaques", {}).items():
+    if _sid not in (load("posters.json") or {}).get("paris_scenes", []) or len(_ns) < 3:
+        errors.append(f"plaques: {_sid} is not a Paris scene or has too few streets")
+# Day 212: birthdays are real dates, before the era they're kept in.
+import datetime as _dt
+for _cid, _b in (load("birthdays.json") or {}).get("lives", {}).items():
+    try:
+        _d = _dt.date.fromisoformat(_b.get("born", ""))
+    except ValueError:
+        errors.append(f"birthday {_cid}: bad date"); continue
+    if _cid not in characters or _d.year >= int(characters[_cid].get("era", "0")) or not _b.get("line"):
+        errors.append(f"birthday {_cid}: unknown life, born after its era, or no line")
+
+# Day 212: overheard talk is between two real people of that era, and each line names its speaker.
+_npc_by = {n["id"]: n for n in (load("npcs.json") or [])} if isinstance(load("npcs.json"), list) else {n["id"]: n for n in (load("npcs.json") or {}).get("npcs", [])}
+for _p in (load("overheard.json") or {}).get("pairs", []):
+    for _who in (_p.get("a"), _p.get("b")):
+        if _who not in _npc_by or str(_p.get("era")) not in [str(e) for e in _npc_by[_who].get("eras", [])]:
+            errors.append(f"overheard: {_who} is not in {_p.get('era')}")
+    for _t in _p.get("talk", []):
+        for _l in _t:
+            if ":" not in _l:
+                errors.append(f"overheard {_p.get('a')}/{_p.get('b')}: a line without a speaker")
+
 # Day 211: keepsakes come after a real step of that life's story.
 _ks_ids = set()
-for _cid, _ks in (load("keepsakes.json") or {}).get("lives", {}).items():
-    if _cid not in characters:
+for _cid, _ks in list((load("keepsakes.json") or {}).get("lives", {}).items()) + list((load("keepsakes.json") or {}).get("chapters", {}).items()):
+    if _cid not in characters and _cid not in plots:
         errors.append(f"keepsakes: unknown life {_cid}")
         continue
     _steps = {st.get("id") for st in plots.get(_cid, {}).get("steps", [])} if isinstance(plots.get(_cid), dict) else set()
+    if _cid in plots and not _steps:
+        errors.append(f"keepsakes: {_cid} has no steps")
     for _k in _ks:
         if _k.get("id") in _ks_ids:
             errors.append(f"keepsakes: duplicate id {_k.get('id')}")

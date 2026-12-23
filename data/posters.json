@@ -1,0 +1,275 @@
+{
+ "note": "Day 211: bills on the walls, by era. Real businesses, venues and papers of that year; the wording is ours. Bills only in Paris; blue enamel street plaques (Paris has used them since 1844) with real street names of each quarter.",
+ "eras": {
+  "1872": [
+   {
+    "text": "CHOCOLAT MENIER",
+    "sub": "The chocolate from Noisiel, in yellow wrappers",
+    "bg": "#e0b030",
+    "fg": "#5a2a10"
+   },
+   {
+    "text": "AU BON MARCHÉ",
+    "sub": "Novelties, silks, gloves. Rue de Sèvres",
+    "bg": "#2a4a7a",
+    "fg": "#f0e6c8"
+   },
+   {
+    "text": "FOLIES-BERGÈRE",
+    "sub": "Operetta and pantomime every evening",
+    "bg": "#b02a2a",
+    "fg": "#f6e7b0"
+   },
+   {
+    "text": "LE PETIT JOURNAL",
+    "sub": "One sou. The paper everyone reads",
+    "bg": "#f0e6c8",
+    "fg": "#202020"
+   },
+   {
+    "text": "BAL BULLIER",
+    "sub": "Dancing at the Closerie des Lilas",
+    "bg": "#3a6a3a",
+    "fg": "#f6e7b0"
+   }
+  ],
+  "1874": [
+   {
+    "text": "CHOCOLAT MENIER",
+    "sub": "The chocolate from Noisiel",
+    "bg": "#e0b030",
+    "fg": "#5a2a10"
+   },
+   {
+    "text": "PRINTEMPS",
+    "sub": "Grands magasins, boulevard Haussmann",
+    "bg": "#7a2a5a",
+    "fg": "#f6e7b0"
+   },
+   {
+    "text": "CIRQUE D'HIVER",
+    "sub": "Horses, clowns and the trapeze",
+    "bg": "#b02a2a",
+    "fg": "#f6e7b0"
+   },
+   {
+    "text": "BAL MABILLE",
+    "sub": "Gas lamps and quadrilles, avenue Montaigne",
+    "bg": "#203a60",
+    "fg": "#f0d070"
+   },
+   {
+    "text": "LE PETIT JOURNAL",
+    "sub": "One sou",
+    "bg": "#f0e6c8",
+    "fg": "#202020"
+   }
+  ],
+  "1887": [
+   {
+    "text": "LE CHAT NOIR",
+    "sub": "Cabaret. Shadow plays. Rue de Laval",
+    "bg": "#f0d070",
+    "fg": "#101010"
+   },
+   {
+    "text": "LE MIRLITON",
+    "sub": "Aristide Bruant sings. Boulevard Rochechouart",
+    "bg": "#b02a2a",
+    "fg": "#101010"
+   },
+   {
+    "text": "ÉLYSÉE-MONTMARTRE",
+    "sub": "Bal. Quadrille every night",
+    "bg": "#3a2a6a",
+    "fg": "#f6e7b0"
+   },
+   {
+    "text": "FOLIES-BERGÈRE",
+    "sub": "Revue",
+    "bg": "#e07030",
+    "fg": "#202020"
+   },
+   {
+    "text": "CHOCOLAT MENIER",
+    "sub": "Beware of imitations",
+    "bg": "#e0b030",
+    "fg": "#5a2a10"
+   }
+  ],
+  "1925": [
+   {
+    "text": "EXPOSITION DES ARTS DÉCORATIFS",
+    "sub": "Esplanade des Invalides, 1925",
+    "bg": "#203a60",
+    "fg": "#f0d070"
+   },
+   {
+    "text": "LA REVUE NÈGRE",
+    "sub": "Théâtre des Champs-Élysées",
+    "bg": "#101010",
+    "fg": "#f0a030"
+   },
+   {
+    "text": "CITROËN",
+    "sub": "Look up at the Eiffel Tower tonight",
+    "bg": "#1a3a8a",
+    "fg": "#f6e7b0"
+   },
+   {
+    "text": "LE BŒUF SUR LE TOIT",
+    "sub": "Jazz until dawn. Rue Boissy-d'Anglas",
+    "bg": "#b02a2a",
+    "fg": "#f6e7b0"
+   },
+   {
+    "text": "GALERIES LAFAYETTE",
+    "sub": "Under the dome",
+    "bg": "#e0b030",
+    "fg": "#202020"
+   }
+  ],
+  "1929": [
+   {
+    "text": "LA COUPOLE",
+    "sub": "Boulevard du Montparnasse. Dancing downstairs",
+    "bg": "#3a6a3a",
+    "fg": "#f6e7b0"
+   },
+   {
+    "text": "CASINO DE PARIS",
+    "sub": "Grand revue",
+    "bg": "#b02a2a",
+    "fg": "#f0d070"
+   },
+   {
+    "text": "CITROËN",
+    "sub": "The C6 is here",
+    "bg": "#1a3a8a",
+    "fg": "#f6e7b0"
+   },
+   {
+    "text": "DUBONNET",
+    "sub": "Aperitif",
+    "bg": "#7a1a2a",
+    "fg": "#f0e6c8"
+   },
+   {
+    "text": "PARIS-SOIR",
+    "sub": "Evening paper",
+    "bg": "#f0e6c8",
+    "fg": "#202020"
+   }
+  ],
+  "1947": [
+   {
+    "text": "LE TABOU",
+    "sub": "Cellar. Jazz. Rue Dauphine",
+    "bg": "#101010",
+    "fg": "#e8e0c0"
+   },
+   {
+    "text": "LA ROSE ROUGE",
+    "sub": "Cabaret. Rue de Rennes",
+    "bg": "#b02a2a",
+    "fg": "#f0e6c8"
+   },
+   {
+    "text": "RENAULT 4CV",
+    "sub": "The little car for everyone",
+    "bg": "#3a5a8a",
+    "fg": "#f0e6c8"
+   },
+   {
+    "text": "BYRRH",
+    "sub": "Tonic wine",
+    "bg": "#7a1a2a",
+    "fg": "#f0d070"
+   },
+   {
+    "text": "LE MONDE",
+    "sub": "Evening paper",
+    "bg": "#f0e6c8",
+    "fg": "#202020"
+   }
+  ],
+  "1971": [
+   {
+    "text": "OLYMPIA",
+    "sub": "Concert tonight, boulevard des Capucines",
+    "bg": "#b02a2a",
+    "fg": "#f6e7b0"
+   },
+   {
+    "text": "CITROËN 2CV",
+    "sub": "Four wheels under an umbrella",
+    "bg": "#e07030",
+    "fg": "#202020"
+   },
+   {
+    "text": "LE NOUVEL OBSERVATEUR",
+    "sub": "This week",
+    "bg": "#f0e6c8",
+    "fg": "#202020"
+   },
+   {
+    "text": "MARCHÉ AUX PUCES",
+    "sub": "Saint-Ouen, every weekend",
+    "bg": "#3a6a3a",
+    "fg": "#f6e7b0"
+   },
+   {
+    "text": "CINÉMA",
+    "sub": "Le Genou de Claire, d'Éric Rohmer",
+    "bg": "#203a60",
+    "fg": "#f0d070"
+   }
+  ]
+ },
+ "paris_scenes": [
+  "seine",
+  "montmartre",
+  "montparnasse",
+  "latin_quarter",
+  "les_halles",
+  "marais"
+ ],
+ "plaques": {
+  "montmartre": [
+   "Rue Lepic",
+   "Rue des Abbesses",
+   "Rue Norvins",
+   "Rue Caulaincourt"
+  ],
+  "montparnasse": [
+   "Boulevard du Montparnasse",
+   "Rue de la Grande-Chaumière",
+   "Rue Delambre",
+   "Rue Vavin"
+  ],
+  "latin_quarter": [
+   "Boulevard Saint-Michel",
+   "Rue Saint-Jacques",
+   "Rue de la Huchette",
+   "Rue Monsieur-le-Prince"
+  ],
+  "les_halles": [
+   "Rue Montorgueil",
+   "Rue Saint-Denis",
+   "Rue de la Ferronnerie",
+   "Rue Rambuteau"
+  ],
+  "marais": [
+   "Rue des Rosiers",
+   "Rue Beautreillis",
+   "Rue Saint-Antoine",
+   "Rue des Francs-Bourgeois"
+  ],
+  "seine": [
+   "Quai Voltaire",
+   "Quai Malaquais",
+   "Quai des Grands-Augustins",
+   "Quai de Conti"
+  ]
+ }
+}

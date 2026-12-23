@@ -1001,3 +1001,65 @@ Invention:
 - Zelda's claim to the eyes on the Gatsby jacket.
 - Morrison's notebook and his copy of Rimbaud.
 - Everything of Kerlan's (she is invented).
+
+Later chapters (day 212), one keepsake each:
+- Fact:
+  - Critics called Cézanne mad in 1874.
+  - Monet got Zeiss lenses after his 1923 cataract operation.
+  - Valadon had a studio on rue Cortot, and Colette kept her paperweights by her "raft".
+  - Renoir made red chalk studies for The Large Bathers, and Vanier published Verlaine.
+  - The 343 manifesto appeared in the Nouvel Observateur in 1971, and La Cause du peuple was
+    seized.
+  - Relâche's first night was cancelled in 1924.
+  - Germain Nouveau copied some of the Illuminations.
+  - A Farewell to Arms had words cut and replaced with dashes.
+  - Stein rented Bilignin in 1929, and Baker bought Les Milandes in 1947.
+  - Gala received Dalí at Púbol only by written invitation.
+- Invention: Picasso's clay dove, and Kiki's song sheet.
+
+## Bills on the walls (day 211)
+
+`data/posters.json`: these businesses, venues and papers existed in the era they are pasted in:
+- Menier chocolate, Bon Marché, Printemps and the Folies-Bergère.
+- Bal Bullier and Bal Mabille (closed 1875), and the Cirque d'Hiver (named so from 1873).
+- Le Chat Noir (from 1881), Le Mirliton (from 1885) and the Élysée-Montmartre.
+- The 1925 Exhibition of Decorative Arts and the Revue Nègre (Champs-Élysées, 1925).
+- The Citroën sign on the Eiffel Tower (from 1925) and Le Bœuf sur le Toit (from 1922).
+- La Coupole (1927), the Citroën C6 (1928), Le Tabou (1947) and the Renault 4CV (on sale 1947).
+- Le Monde (1944), the Nouvel Observateur (1964) and Rohmer's Le Genou de Claire (1970).
+
+The wording on every bill is ours, and where each one hangs is invented.
+
+Bills are only pasted up in Paris. Paris street plaques have been blue enamel with white letters since 1844; every street named on a plaque is a real street of that quarter, which existed under that name in every era it appears in. Which wall carries which plaque is invented.
+
+## Birthdays (day 212)
+
+`data/birthdays.json`:
+- Every date of birth is real, except Kerlan's, which is invented.
+- Ages are worked out from the era's year: Rimbaud turns 18 in 1872, Beauvoir 39 in 1947.
+- Morrison has no birthday card, because he died in July 1971, before his December birthday.
+- Real dates are mapped onto the game's 14-day seasons (Spring is March to May). The festivals use
+  the same mapping.
+- The line on each card is invented, though it leans on real people (Sartre and Beauvoir did dine
+  at La Coupole).
+
+## Overheard (day 212)
+
+`data/overheard.json`: short exchanges between two people at the same haunt.
+- Every line is invented, except Stein's "remarks are not literature", which she did say to
+  Hemingway.
+- Each line rests on a real link:
+  - Lemerre published Verlaine, and Rimbaud lodged with Banville in 1871.
+  - Leroy's review named the Impressionists in 1874.
+  - Toklas kept the wives company at the rue de Fleurus, and the poodle Basket came in 1929.
+  - Gatsby had good reviews and slow sales, and Zelda trained with Egorova.
+  - Bird printed Hemingway at Three Mountains Press, and de Maré and Colin made the Revue Nègre.
+  - Utter was Valadon's husband and Utrillo's friend.
+  - The surrealists voted members in and out, and Dalí invited the Éluards to Cadaqués in 1929.
+  - Callaghan boxed Hemingway in 1929, with Fitzgerald keeping time.
+  - Queneau sat on Gallimard's reading committee, and Vian played trumpet at Le Tabou.
+  - Sartre sold banned papers in the street in 1970–71.
+  - The regulars' exchanges (day 212) are invented around real facts: Sylvia Beach published
+    Ulysses in 1922; Hadley's son was born in 1923; the biguine played at the Bal Nègre; the
+    Malraux law of 1962 saved the Marais mansions; and Sartre moved upstairs at the Flore to
+    escape visitors.

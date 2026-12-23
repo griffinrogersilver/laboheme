@@ -175,6 +175,10 @@ func _ready() -> void:
 	test_lines_by_era()
 	test_shadows()
 	test_keepsakes()
+	test_posters()
+	test_birthdays()
+	test_overheard()
+	test_winter_scarves()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -4060,6 +4064,11 @@ func test_keepsakes() -> void:
 	check(JN.letters_text().contains(String(k["name"])), "the journal keeps it")
 	Game.new_game("custom", {})
 	check(KS.mine().is_empty() and not JN.letters_text().contains("Keepsakes"), "a life of your own has none to show")
+	Game.new_game("monet", {})
+	Game.era_id = "1925"
+	check(KS.plot_id() == "monet_1925" and KS.mine().size() == 1, "Monet at Giverny has a keepsake of his own")
+	Game.bump("step_done:monet_1925:lenses")
+	check(KS.check() == 1 and String(KS.kept()[0]["name"]) == "New spectacles", "the spectacles after the operation")
 
 
 func test_activity_anim() -> void:
@@ -4083,3 +4092,93 @@ func test_activity_anim() -> void:
 	npc._animate_activity(0.06, true)
 	check(prop.modulate.r > 1.0, "a camera flashes now and then")
 	npc.free()
+
+
+func test_posters() -> void:
+	var PL = load("res://scripts/world/poster_layer.gd")
+	for e in Data.eras:
+		check(PL.for_era(String(e)).size() >= 4, "bills on the walls in %s" % e)
+	Game.new_game("lautrec", {})
+	var w = WorldScript.new()
+	add_child(w)
+	check(not w.poster_layer.spots.is_empty(), "Montmartre's walls have bills")
+	var spot: Dictionary = w.poster_layer.spots[0]
+	var titles := []
+	for p in PL.for_era("1887"):
+		titles.append(p["text"])
+	check(titles.has(spot["poster"]["text"]), "and they're bills of 1887")
+	check(not w.poster_layer.near(spot["pos"] + Vector2(4, 14)).is_empty(), "stand by one to read it")
+	check(not w.poster_layer.plaques.is_empty() and PL.cfg()["plaques"].get(Game.scene_id, []).has(w.poster_layer.plaques[0]["name"]), "blue plaques name the quarter's streets (%s)" % Game.scene_id)
+	var pl: Dictionary = w.poster_layer.plaques[0]
+	check(String(w.poster_layer.near(pl["pos"] + Vector2(6, 20)).get("text", "")) == pl["name"], "and you can read them")
+	Game.scene_id = "london"
+	w.poster_layer._place()
+	check(w.poster_layer.spots.is_empty() and w.poster_layer.plaques.is_empty(), "no Paris bills in London")
+	w.queue_free()
+
+
+func test_birthdays() -> void:
+	var BD = load("res://scripts/systems/birthdays.gd")
+	check(BD.game_date(7, 14) == ["Summer", 6] and BD.game_date(12, 25) == ["Winter", 3] and BD.game_date(1, 1) == ["Winter", 4], "real dates land where the festivals do")
+	check(BD.game_date(3, 1) == ["Spring", 0] and BD.game_date(5, 31)[0] == "Spring", "spring is March to May")
+	Game.new_game("rimbaud", {})
+	Game.ui_lock = 0
+	check(BD.age() == 18, "Rimbaud turns eighteen in 1872")
+	var per := int(Data.weather.get("days_per_season", 14))
+	var gd: Array = BD.game_date(10, 20)
+	Game.day = 2 * per + int(gd[1]) + 1
+	var social := float(Game.needs["social"])
+	check(BD.is_today() and BD.morning(), "a card on his birthday")
+	check(float(Game.needs["social"]) > social and not BD.morning(), "friends come round, once")
+	Game.day = 3
+	check(not BD.is_today(), "not on other days")
+	Game.new_game("morrison", {})
+	check(BD.mine().is_empty(), "Morrison never sees his December birthday in 1971")
+	Game.day = 1
+
+
+func test_overheard() -> void:
+	var OH = load("res://scripts/systems/overheard.gd")
+	Game.new_game("beauvoir", {})
+	Game.ui_lock = 0
+	check(not OH.pair("beauvoir", "sartre").is_empty() and OH.pair("sartre", "rimbaud").is_empty(), "pairs who know each other, in their era")
+	var w = WorldScript.new()
+	add_child(w)
+	check(w.npc_nodes.size() >= 2, "people about")
+	var a = w.npc_nodes[0]
+	var b = w.npc_nodes[1]
+	a.npc_id = "sartre"
+	b.npc_id = "beauvoir"
+	a.visible = true
+	b.visible = true
+	a.position = w.player.position + Vector2(20, 0)
+	b.position = w.player.position + Vector2(40, 0)
+	check(w.overheard_layer.listen() and w.overheard_layer.speaking(), "passing two friends, you hear them")
+	var n: int = OH.pair("sartre", "beauvoir")["talk"].size()
+	for i in 200:
+		w.overheard_layer._process(0.1)
+		if not w.overheard_layer.speaking():
+			break
+	check(not w.overheard_layer.speaking(), "the exchange ends")
+	for i in n:
+		w.overheard_layer._lines = []
+		w.overheard_layer.listen()
+	w.overheard_layer._lines = []
+	check(not w.overheard_layer.listen(), "each exchange is heard once a day")
+	b.position = w.player.position + Vector2(-200, 0)
+	Game.day += 1
+	check(not w.overheard_layer.listen(), "not when they're apart")
+	w.queue_free()
+	Game.day = 1
+
+
+func test_winter_scarves() -> void:
+	var per := int(Data.weather.get("days_per_season", 14))
+	var look := {"coat": "#3a4a6a", "skin": "#e8b896"}
+	Game.day = 2
+	var spring: Image = Pixel.character_frames(look)[0].get_image()
+	Game.day = 3 * per + 2
+	var winter: Image = Pixel.character_frames(look)[0].get_image()
+	check(spring.get_pixel(6, 8) != winter.get_pixel(6, 8) and winter.get_pixel(10, 9).a > 0.0, "a scarf round the neck in winter")
+	check(not look.has("marks"), "without changing the look itself")
+	Game.day = 1
