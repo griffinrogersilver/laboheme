@@ -934,3 +934,13 @@ Colette; Edward Titus (who published Kiki's memoirs in English, 1930) to Kiki; L
 1929) and Dalí's father; Algren to Beauvoir; Camus and Genet to Sartre; Michael McClure to
 Morrison. The correspondences are real; the letters' words are the game's, and a few writers
 (Kiki's correspondent in Châtillon, the student in Lyon, Scottie's nanny) are invented.
+
+## Festivals (day 211)
+
+The year's festivals come round on the game's calendar, each only in the eras that kept it
+(data/festivals.json): the Fourteenth of July (the national holiday from 1880: flags, the review
+at Longchamp, dancing at the crossroads, fireworks; the firemen's balls from 1937), Christmas and
+the réveillon, New Year's Day and its étrennes, the First of May with lily of the valley (the
+custom grew in the early 1900s), and Mi-Carême with the washhouse queens (1925 and 1929). The
+street is dressed for them: tricolour bunting and fireworks, confetti, sprigs of muguet, candles
+in the windows. The dates on the game's calendar are approximate.

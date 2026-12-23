@@ -1,0 +1,75 @@
+{
+ "note": "Day 211: the year's festivals on the game's calendar (four seasons of days_per_season days, from spring). 'day' is the day within the season (0 = first). 'eras' limits a festival to the eras it was kept; each era has its own card.",
+ "festivals": [
+  {
+   "id": "mi_careme",
+   "season": "Spring",
+   "day": 1,
+   "name": "Mi-Carême",
+   "decor": "confetti",
+   "eras": {
+    "1925": "Mi-Carême: halfway through Lent, the washerwomen of Paris elect their queens and parade them through the streets on floats. Confetti in the gutters by evening.",
+    "1929": "Mi-Carême: the queens of the washhouses ride through Paris on decorated floats, and the boulevards throw confetti."
+   }
+  },
+  {
+   "id": "may_day",
+   "season": "Spring",
+   "day": 4,
+   "name": "The First of May",
+   "decor": "muguet",
+   "eras": {
+    "1925": "The first of May: sprigs of lily of the valley on every barrow, for luck, and the unions marching.",
+    "1929": "The first of May: lily of the valley for luck, and the police out in force for the marches.",
+    "1947": "The first of May: the first since the war with flowers for everyone, and huge marches from the République.",
+    "1971": "The first of May: lily of the valley on the pavements, and the unions and the students marching, not together."
+   }
+  },
+  {
+   "id": "bastille",
+   "season": "Summer",
+   "day": 6,
+   "name": "The Fourteenth of July",
+   "decor": "bunting",
+   "eras": {
+    "1887": "The Fourteenth of July, the Republic's festival since 1880: flags from every window, the review at Longchamp, dancing at every crossroads all night, and fireworks over the river.",
+    "1925": "The Fourteenth of July: the review of the troops at Longchamp, flags everywhere, dances in the squares until dawn, fireworks after dark.",
+    "1929": "The Fourteenth of July: the review, the flags, the accordion bands at the crossroads, and the fireworks.",
+    "1947": "The Fourteenth of July: the third free one since the Liberation. The bands play, Paris dances in the streets, and there are fireworks again.",
+    "1971": "The Fourteenth of July: the military parade in the morning, the firemen's balls at night, fireworks over the Seine."
+   }
+  },
+  {
+   "id": "christmas",
+   "season": "Winter",
+   "day": 3,
+   "name": "Christmas",
+   "decor": "christmas",
+   "eras": {
+    "1872": "Christmas: midnight mass, and the réveillon after it, black pudding and white, for those who can afford it. Only the second Christmas since the siege.",
+    "1874": "Christmas: midnight mass at Saint-Sulpice, the réveillon supper, chestnuts on the corners.",
+    "1887": "Christmas: midnight mass at Saint-Pierre de Montmartre for those on the Butte, oysters and white pudding at the réveillon for those with the money.",
+    "1925": "Christmas: the department-store windows on the boulevard Haussmann, the réveillon in the cafés until dawn.",
+    "1929": "Christmas: the department-store windows, and fewer Americans at the réveillon this year.",
+    "1947": "Christmas: still rationed. Oysters if you know someone, a candle in the window, midnight mass.",
+    "1971": "Christmas: the lit windows of the department stores, the réveillon, and a bûche from the pâtisserie."
+   }
+  },
+  {
+   "id": "new_year",
+   "season": "Winter",
+   "day": 4,
+   "name": "New Year's Day",
+   "decor": "",
+   "eras": {
+    "1872": "New Year's Day: visits and étrennes, the little gifts everyone gives. The concierge expects one.",
+    "1874": "New Year's Day: étrennes for the concierge, the postman and the children, and calling cards left all over Paris.",
+    "1887": "New Year's Day: étrennes, calling cards, and the toy stalls along the boulevards.",
+    "1925": "New Year's Day: the étrennes, and kisses at midnight under the mistletoe in the cafés.",
+    "1929": "New Year's Day: étrennes, and resolutions nobody keeps.",
+    "1947": "New Year's Day: étrennes, small ones this year.",
+    "1971": "New Year's Day: the President on the television, and étrennes for the postman."
+   }
+  }
+ ]
+}
