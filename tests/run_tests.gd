@@ -190,6 +190,7 @@ func _ready() -> void:
 	test_terrace_drinks()
 	test_pets()
 	test_postman()
+	test_diary_by_day()
 	test_lamp_moths()
 	test_vendanges()
 	test_regulars()
@@ -4862,3 +4863,15 @@ func test_postman() -> void:
 	check(not sl.post_hour(), "but only mornings in 1971")
 	Game.minute = 12 * 60
 	w.queue_free()
+func test_diary_by_day() -> void:
+	Game.new_game("custom", {"name": "Diariste", "career": "poet", "era": "1887"})
+	Game.log_lines.clear()
+	Game.day = 2
+	Game.log_event("Bought bread.")
+	Game.day = 3
+	Game.log_event("Met a painter.")
+	Game.log_event("Wrote a poem.")
+	var JN = load("res://scripts/ui/journal.gd")
+	var t: String = JN.diary_text()
+	check(t.find("Day 3 · Wednesday") < t.find("Day 2 · Tuesday") and t.find("Wrote a poem") < t.find("Bought bread"), "the diary shows the newest day first, under its heading")
+	Game.day = 1
