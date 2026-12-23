@@ -373,6 +373,17 @@ static func make_sfx(name: String) -> PackedFloat32Array:
 				var t := float(i) / out.size()
 				lp += 0.3 * (rng.randf_range(-1.0, 1.0) - lp)
 				out[i] = lp * sin(PI * t) * 0.7
+		"barrel_organ":   # day 228: a few bars of a waltz on a street organ, reedy and a little wheezy
+			out.resize(int(5.2 * RATE))
+			var tune := [67, 72, 76, 79, 77, 76, 74, 71, 74, 77, 76, 74, 72, 76, 72, 67, 72, 0]
+			var beat := 0.28
+			for i in tune.size():
+				if int(tune[i]) > 0:
+					out = _add_note(out, i * beat, beat * 0.9, int(tune[i]), "accordion", 0.3)
+				if i % 3 == 0:
+					out = _add_note(out, i * beat, beat * 0.8, 48 + (0 if (i / 6) % 2 == 0 else 7), "bass", 0.35)
+				else:
+					out = _add_note(out, i * beat, beat * 0.5, 64 + (0 if (i / 6) % 2 == 0 else 2), "accordion", 0.12)
 		"bells":   # day 218: a church bell, three strokes, with a bell's out-of-tune partials
 			out.resize(int(4.5 * RATE))
 			var partials := [[0.5, 0.35], [1.0, 0.5], [1.19, 0.3], [1.5, 0.22], [2.0, 0.18], [2.51, 0.1], [3.0, 0.06]]

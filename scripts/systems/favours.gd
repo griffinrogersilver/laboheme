@@ -74,7 +74,23 @@ static func perform(_a: Dictionary) -> String:
 	if npc != "":
 		Game.relationships[npc] = clampi(Game.relationship(npc) + FRIENDSHIP, -100, 100)
 	Events.story_card.emit("A favour for %s" % f["from"], String(f["done"]))
+	_all_done()
 	return ""
+
+
+## Day 228: once you've done every favour in a life, word gets round that you're a good friend.
+static func _all_done() -> bool:
+	var m := mine()
+	if m.is_empty() or Game.has_flag("favours_all:%s:%s" % [Game.character_id, Game.era_id]):
+		return false
+	for f in m:
+		if not Game.has_flag("favour_done:" + String(f["id"])):
+			return false
+	Game.set_flag("favours_all:%s:%s" % [Game.character_id, Game.era_id])
+	Game.reputation = clampf(Game.reputation + 3.0, 0.0, 100.0)
+	Events.toast.emit("Word gets round: you're the friend people can count on.")
+	Game.log_event("Every favour done. People know they can count on you.")
+	return true
 
 
 ## For the journal: what's been asked and done.

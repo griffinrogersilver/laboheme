@@ -1,4 +1,4 @@
-# Status — day 223, 23 December 2026 (early morning)
+# Status — day 228, 23 December 2026 (morning)
 
 **Stopping point:** `main` is green (about 7030 engine tests in CI; PC smoke run clean on day 212). Nothing is half-done. **v3.5.0 is published** (the Gallery); before it, v3.4.0 (https://github.com/griffinrogersilver/laboheme/releases/tag/v3.4.0,
 both Windows builds), as the owner asked; its notes are docs/release-notes-v3.4.0.md (the
@@ -7,6 +7,7 @@ GitHub page shows only the changelog link: paste the notes in if wanted).
 | Item | State |
 |---|---|
 | Waiting on the owner | #13 encores and #14 Gallery picks (Gallery on hold). #15 settled (A + B). |
+| New (days 224–228) | Moths round the lamps, café slates with the plat du jour, the postman, the diary by day, what's playing on the Morris columns, your places, gifts (and who loves which), snowballs, errands on the HUD, the barrel organ, thanks for every favour done. Detail in docs/progress/days-224-228.md. |
 | New (days 219–223) | Dresses by era, suppers with friends, parasols, washing, morning sweepers, weather talk, buses, street lamps by era, evening couples, anglers, the date you met each person, chimney smoke, Sunday crowds, regulars, the Montmartre grape harvest. Detail in docs/progress/days-219-223.md. |
 | New (days 214–218) | Rain, Les Halles at night, children, café tables, pets, real timelines, greetings (and snubs), footprints, dreams, seasonal light, the papers about you, boaters, bells. Detail in docs/progress/days-214-218.md. |
 | New (days 211–212) | **Systems:** the café shift, inner demons, letters, keepsakes, favours (lives and later chapters), birthdays, overheard talk, festivals, the morning papers. **World:** the night streets, boats on the Seine, bills and street plaques, shops shut at night, winter scarves, shadows, people moving at what they do. Detail in docs/progress/days-209-213.md. |
@@ -17,4 +18,4 @@ GitHub page shows only the changelog link: paste the notes in if wanted).
 | Testing | `tools/run_tests_background.sh tests` / `smoke` with the editor open, or CI on every push (engine tests, data checks, a bot that plays every story) |
 | Saves | GitHub griffinrogersilver/laboheme (`main`, `develop`, `checkpoints/day-NN` to day 200, `backup/2026-12-21-day197`, `backups` with bundles); PC `C:\dev\bohemian-paris` and `C:\dev\bohemian-paris-backups` |
 | Saved versions | `snapshot/day-206-gallery`, `snapshot/day-209-evening` (tools/snapshots/README.md) |
-| Next | Checkpoint 57 at day 227; report 224–228; keep deepening the world and the lives (minigames other than the café and demons on hold). |
+| Next | Checkpoint 58 at day 231; report 229–233; sync the PC when it's back on the desktop link; keep deepening the world and the lives (minigames other than the café and demons on hold). |

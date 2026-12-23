@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_barrel_organ()
 	test_errands_on_hud()
 	test_gift_likes()
 	test_gifts()
@@ -4272,6 +4273,10 @@ func test_favours() -> void:
 	check(FV.mine().is_empty(), "none where Monet has no chapter")
 	Game.era_id = "1925"
 	check(FV.mine().size() == 1 and String(FV.mine()[0]["from"]) == "Blanche", "at Giverny Blanche asks one")
+	Game.set_flag("favour_asked:monet_1925_fav")
+	var rep0 := Game.reputation
+	FV.perform({})
+	check(Game.reputation > rep0 and Game.has_flag("favours_all:monet:1925"), "every favour done: people know they can count on you")
 	for e in Data.eras:
 		Game.new_game("custom", {"name": "Moi", "career": "poet", "era": String(e)})
 		check(FV.mine().size() >= 2, "a life of your own gets favours in %s" % e)
@@ -4932,3 +4937,12 @@ func test_gift_likes() -> void:
 	for k in GF.LIKES:
 		for id in GF.LIKES[k]:
 			check(Data.npcs.has(id), "%s is someone in the game" % id)
+
+
+func test_barrel_organ() -> void:
+	var AU = load("res://scripts/autoload/audio.gd")
+	var buf: PackedFloat32Array = AU.make_sfx("barrel_organ")
+	var loud := 0.0
+	for i in range(0, buf.size(), 97):
+		loud = maxf(loud, absf(buf[i]))
+	check(buf.size() > 11025 * 5 and loud > 0.05, "the organ grinder's waltz plays")
