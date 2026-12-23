@@ -4272,6 +4272,10 @@ func test_favours() -> void:
 	check(FV.mine().is_empty(), "none where Monet has no chapter")
 	Game.era_id = "1925"
 	check(FV.mine().size() == 1 and String(FV.mine()[0]["from"]) == "Blanche", "at Giverny Blanche asks one")
+	Game.set_flag("favour_asked:monet_1925_fav")
+	var rep0 := Game.reputation
+	FV.perform({})
+	check(Game.reputation > rep0 and Game.has_flag("favours_all:monet:1925"), "every favour done: people know they can count on you")
 	for e in Data.eras:
 		Game.new_game("custom", {"name": "Moi", "career": "poet", "era": String(e)})
 		check(FV.mine().size() >= 2, "a life of your own gets favours in %s" % e)
