@@ -1,11 +1,16 @@
 extends Node2D
 ## Day 216: friends say hello. Pass within a few steps of someone who counts you a friend
 ## (friendship 25+) and they greet you by name, once a day: "Bonjour" before six in the evening,
-## "Bonsoir" after; close friends (50+) add something warmer.
+## "Bonsoir" after; close friends (50+) add something warmer. Day 217: rivals snub you, and a
+## sweetheart is glad to see you.
 
 const NEAR := 34.0
 const FRIEND := 25
 const CLOSE := 50
+const SNUBS := ["Oh. It's you.", "Still painting, are we?", "I saw your last effort. Brave.", "Hm.", "Don't let me keep you."]
+const SWEET := ["There you are. I missed you.", "Walk with me later?", "I kept you a seat.", "You came!"]
+const RIVAL_AT := 25
+const LOVE_AT := 30
 const WARM := ["Come and sit with me later.", "I was hoping I'd see you.", "You look tired. Eat something.", "Any news?", "There you are!"]
 
 var world: Node = null
@@ -24,9 +29,14 @@ func setup(w: Node) -> void:
 
 static func greeting(npc_id: String, minute: int) -> String:
 	var rel := Game.relationship(npc_id)
+	var first := String(Game.display_name).get_slice(" ", 0)
+	# Day 217: a rival snubs you; a sweetheart is glad to see you.
+	if int(Game.rivalry.get(npc_id, 0)) >= RIVAL_AT:
+		return SNUBS[(hash(npc_id) + Game.day) % SNUBS.size()]
+	if int(Game.romance.get(npc_id, 0)) >= LOVE_AT:
+		return "%s! %s" % [first, SWEET[(hash(npc_id) + Game.day) % SWEET.size()]]
 	if rel < FRIEND:
 		return ""
-	var first := String(Game.display_name).get_slice(" ", 0)
 	var hello := "Bonjour" if minute < 18 * 60 else "Bonsoir"
 	var s := "%s, %s!" % [hello, first]
 	if rel >= CLOSE:

@@ -4434,6 +4434,12 @@ func test_friend_greetings() -> void:
 	check(GL.greeting("margot", 20 * 60).begins_with("Bonsoir"), "and good evening")
 	Game.relationships["margot"] = 60
 	check(GL.greeting("margot", 9 * 60).length() > "Bonjour, Odette!".length(), "a close friend says more")
+	Game.rivalry["margot"] = 40
+	check(GL.SNUBS.has(GL.greeting("margot", 9 * 60)), "a rival snubs you")
+	Game.rivalry.erase("margot")
+	Game.romance["margot"] = 50
+	check(GL.greeting("margot", 9 * 60).begins_with("Odette!"), "a sweetheart is glad to see you")
+	Game.romance.erase("margot")
 	var w = WorldScript.new()
 	add_child(w)
 	if w.player == null:
