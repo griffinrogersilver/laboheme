@@ -13,6 +13,7 @@ static var _cfg: Dictionary = {}
 var world: Node = null
 var spots: Array = []   # {pos: Vector2 (top-left), poster: Dictionary}
 var plaques: Array = []  # {pos: Vector2, name: String}
+var slates: Array = []   # day 224: the plat du jour chalked outside the cafés {pos, text}
 var washing: Array = []  # day 219: {pos, w, colours} lines of washing from the windows
 var _key := ""
 var _label: Label = null
@@ -39,12 +40,19 @@ func setup(w: Node) -> void:
 
 ## One bill on every other building, on its lowest row, where the wall meets the street.
 func _place() -> void:
-	var k := "%s|%s" % [Game.scene_id, Game.era_id]
+	var k := "%s|%s|%d" % [Game.scene_id, Game.era_id, Game.day]
 	if k == _key or world == null:
 		return
 	_key = k
 	spots.clear()
 	plaques.clear()
+	slates.clear()
+	var plats: Array = cfg().get("plats", {}).get(Game.era_id, [])
+	if not plats.is_empty():
+		for b in world.scene.buildings:
+			if ["cafe", "bistro", "soupe", "dome", "rotonde", "select", "coupole", "closerie"].has(String(b.get("shop", ""))):
+				var plat := String(plats[(Game.day + int(b["x"])) % plats.size()])
+				slates.append({"pos": Vector2((int(b["x"]) + int(b["w"])) * T - 12, (int(b["y"]) + int(b.get("h", 1))) * T + 1), "text": plat})
 	washing.clear()
 	# Day 219: washing hung out from the windows of the old plaster and timber houses.
 	var wr := RandomNumberGenerator.new()
@@ -90,6 +98,9 @@ func near(p: Vector2) -> Dictionary:
 	for s in spots:
 		if (s["pos"] as Vector2 + Vector2(W / 2.0, H)).distance_to(p) < 18.0:
 			return s["poster"]
+	for s in slates:
+		if (s["pos"] as Vector2 + Vector2(4, 8)).distance_to(p) < 16.0:
+			return {"text": "Plat du jour", "sub": s["text"]}
 	for s in plaques:
 		if (s["pos"] as Vector2 + Vector2(6, 20)).distance_to(p) < 20.0:
 			return {"text": s["name"], "sub": "the street plaque"}
@@ -132,7 +143,18 @@ func washing_out() -> bool:
 	return not ["rain", "storm", "snow"].has(Game.weather) and Game.minute >= 7 * 60 and Game.minute < 20 * 60
 
 
+func _draw_slates() -> void:
+	for s in slates:
+		var q: Vector2 = s["pos"]
+		draw_line(q + Vector2(1, 10), q + Vector2(4, 0), Color(0.45, 0.3, 0.15), 1.0)   # the easel legs
+		draw_line(q + Vector2(7, 10), q + Vector2(4, 0), Color(0.45, 0.3, 0.15), 1.0)
+		draw_rect(Rect2(q + Vector2(0, 0), Vector2(9, 7)), Color(0.12, 0.13, 0.12))
+		draw_rect(Rect2(q + Vector2(1, 2), Vector2(6, 1)), Color(0.9, 0.9, 0.88, 0.8))   # chalk
+		draw_rect(Rect2(q + Vector2(1, 4), Vector2(4, 1)), Color(0.9, 0.9, 0.88, 0.7))
+
+
 func _draw() -> void:
+	_draw_slates()
 	if washing_out():
 		for l in washing:
 			var p: Vector2 = l["pos"]
