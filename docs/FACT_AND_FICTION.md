@@ -1063,3 +1063,18 @@ Bills are only pasted up in Paris. Paris street plaques have been blue enamel wi
     Ulysses in 1922; Hadley's son was born in 1923; the biguine played at the Bal Nègre; the
     Malraux law of 1962 saved the Marais mansions; and Sartre moved upstairs at the Flore to
     escape visitors.
+
+## Favours (day 212)
+
+`data/favours.json`: two favours a friend asks in each life. The favours themselves are invented.
+Each one rests on a real link:
+- Verlaine loved Baudelaire, and Rimbaud lodged with Banville.
+- Monet borrowed from friends and Renoir lent, and Camille and Jean were short of food.
+- Pissarro taught Cézanne patience, and Zola gathered notes on the painters.
+- Tanguy was a Communard and let Vincent pay in pictures.
+- Lautrec painted for Bruant's Mirliton, and Satie set Contamine de Latour's poems.
+- Sylvia Beach lent Hemingway Turgenev, and Colette told Simenon to cut "the literature".
+- Colin painted the Revue Nègre poster, Man Ray photographed Kiki, and Broca showed her pictures.
+- Algren had not yet seen Paris in 1947.
+- George Whitman's shop took the name Shakespeare and Company in 1964.
+- Kerlan's friends are invented.

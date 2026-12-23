@@ -1,0 +1,638 @@
+{
+ "note": "Day 212: small favours friends ask, one every few days, done at a place in the quarter. The friend is real (Kerlan's are invented); the favour is invented.",
+ "lives": {
+  "rimbaud": [
+   {
+    "id": "rimbaud_0",
+    "npc": "verlaine",
+    "from": "Verlaine",
+    "ask": "Find me a copy of Baudelaire on the quays. Mine's in pawn.",
+    "at": "bookstalls",
+    "label": "Buy a Baudelaire for Verlaine",
+    "done": "Verlaine reads 'Le Voyage' aloud on the spot, badly, and weeps.",
+    "effects": {
+     "money": -2,
+     "needs": {
+      "inspiration": 15
+     }
+    }
+   },
+   {
+    "id": "rimbaud_1",
+    "npc": "banville",
+    "from": "Banville",
+    "ask": "Take my note round to the salon. They'll give you supper.",
+    "at": "salon",
+    "label": "Deliver Banville's note",
+    "done": "You're fed and stared at. Someone asks you to recite. You don't.",
+    "effects": {
+     "needs": {
+      "hunger": 30
+     }
+    }
+   }
+  ],
+  "verlaine": [
+   {
+    "id": "verlaine_0",
+    "npc": "rimbaud",
+    "from": "Rimbaud",
+    "ask": "Bring absinthe and paper to the café. I've had an idea.",
+    "at": "cafe",
+    "label": "Bring Rimbaud paper and absinthe",
+    "done": "He writes four lines, tears them up, and keeps the fifth.",
+    "effects": {
+     "money": -2,
+     "needs": {
+      "inspiration": 15
+     }
+    }
+   },
+   {
+    "id": "verlaine_1",
+    "npc": "mathilde",
+    "from": "Mathilde",
+    "ask": "Buy flowers on your way home. Please.",
+    "at": "flowers",
+    "label": "Buy flowers for Mathilde",
+    "done": "She puts them in water and almost smiles.",
+    "effects": {
+     "money": -1,
+     "needs": {
+      "social": 15
+     }
+    }
+   }
+  ],
+  "monet": [
+   {
+    "id": "monet_0",
+    "npc": "camille",
+    "from": "Camille",
+    "ask": "The grocer won't wait any more. Take him what we have.",
+    "at": "market",
+    "label": "Pay the grocer for Camille",
+    "done": "He takes it and gives Jean a pear.",
+    "effects": {
+     "money": -4,
+     "needs": {
+      "social": 10
+     }
+    }
+   },
+   {
+    "id": "monet_1",
+    "npc": "renoir",
+    "from": "Renoir",
+    "ask": "Bring a canvas to the quay. I've found the light.",
+    "at": "quay",
+    "label": "Take Renoir a canvas",
+    "done": "You paint side by side till the light goes.",
+    "effects": {
+     "xp": {
+      "painting": 12
+     }
+    }
+   }
+  ],
+  "renoir": [
+   {
+    "id": "renoir_0",
+    "npc": "monet",
+    "from": "Monet",
+    "ask": "Can you lend me five francs till Saturday?",
+    "at": "cafe",
+    "label": "Lend Monet five francs",
+    "done": "He promises Saturday. Saturday will be a long time coming.",
+    "effects": {
+     "money": -5,
+     "needs": {
+      "social": 15
+     }
+    }
+   },
+   {
+    "id": "renoir_1",
+    "npc": "morisot",
+    "from": "Berthe Morisot",
+    "ask": "Come to the gallery and tell me honestly what you think.",
+    "at": "gallery",
+    "label": "Look at Morisot's pictures",
+    "done": "You tell her honestly. She already knew.",
+    "effects": {
+     "xp": {
+      "painting": 10
+     }
+    }
+   }
+  ],
+  "cezanne": [
+   {
+    "id": "cezanne_0",
+    "npc": "pissarro",
+    "from": "Pissarro",
+    "ask": "Come out and paint the road with me. Bring your patience.",
+    "at": "park",
+    "label": "Paint beside Pissarro",
+    "done": "He says 'slowly' eleven times. You count.",
+    "effects": {
+     "xp": {
+      "painting": 12
+     }
+    }
+   },
+   {
+    "id": "cezanne_1",
+    "npc": "zola",
+    "from": "Zola",
+    "ask": "Bring me news of the painters for my novel. I'll buy dinner.",
+    "at": "cafe",
+    "label": "Give Zola his news",
+    "done": "He takes notes. You feel uneasy and well fed.",
+    "effects": {
+     "needs": {
+      "hunger": 30
+     }
+    }
+   }
+  ],
+  "van_gogh": [
+   {
+    "id": "van_gogh_0",
+    "npc": "theo",
+    "from": "Theo",
+    "ask": "Take these to the gallery. The boss wants to see something cheerful.",
+    "at": "gallery",
+    "label": "Show Theo's boss your flowers",
+    "done": "He sees them. He does not see anything cheerful.",
+    "effects": {
+     "xp": {
+      "painting": 8
+     }
+    }
+   },
+   {
+    "id": "van_gogh_1",
+    "npc": "tanguy",
+    "from": "Père Tanguy",
+    "ask": "Bring me back the empty tubes. I'll fill them for nothing.",
+    "at": "market",
+    "label": "Return Tanguy's tubes",
+    "done": "He fills them, and gives you a lecture on socialism free.",
+    "effects": {
+     "money": 3
+    }
+   }
+  ],
+  "lautrec": [
+   {
+    "id": "lautrec_0",
+    "npc": "valadon",
+    "from": "Suzanne Valadon",
+    "ask": "Bring me pastels from the market. You owe me a sitting.",
+    "at": "market",
+    "label": "Buy pastels for Suzanne",
+    "done": "She draws you while you wait. It's better than yours.",
+    "effects": {
+     "money": -2,
+     "xp": {
+      "painting": 8
+     }
+    }
+   },
+   {
+    "id": "lautrec_1",
+    "npc": "bruant",
+    "from": "Bruant",
+    "ask": "Paint me something for the Mirliton's walls. Make them look at me.",
+    "at": "cabaret",
+    "label": "Paint for Bruant's walls",
+    "done": "He hangs it by the door and insults the customers who don't look.",
+    "effects": {
+     "rep": 3
+    }
+   }
+  ],
+  "valadon": [
+   {
+    "id": "valadon_0",
+    "npc": "lautrec",
+    "from": "Lautrec",
+    "ask": "Sit for me at the cabaret tonight. You'll be the only one sober.",
+    "at": "cabaret",
+    "label": "Sit for Lautrec",
+    "done": "He draws you with a hangover you haven't got yet.",
+    "effects": {
+     "money": 4
+    }
+   },
+   {
+    "id": "valadon_1",
+    "npc": "",
+    "from": "Your mother",
+    "ask": "Fetch the washing from the quay before it rains.",
+    "at": "quay",
+    "label": "Fetch the washing",
+    "done": "It rains anyway. You laugh, both of you.",
+    "effects": {
+     "needs": {
+      "social": 15
+     }
+    }
+   }
+  ],
+  "satie": [
+   {
+    "id": "satie_0",
+    "npc": "",
+    "from": "Contamine de Latour",
+    "ask": "Meet me at the bookshop. I've a new poem for you to set.",
+    "at": "bookshop",
+    "label": "Read Latour's poem",
+    "done": "It's very bad and very beautiful. You set it that night.",
+    "effects": {
+     "xp": {
+      "music": 10
+     }
+    }
+   },
+   {
+    "id": "satie_1",
+    "npc": "salis",
+    "from": "Salis",
+    "ask": "Play the piano at the cabaret tonight. I can't pay you much.",
+    "at": "cabaret",
+    "label": "Play for Salis",
+    "done": "He doesn't pay you much.",
+    "effects": {
+     "money": 3,
+     "xp": {
+      "music": 8
+     }
+    }
+   }
+  ],
+  "stein": [
+   {
+    "id": "stein_0",
+    "npc": "toklas",
+    "from": "Alice",
+    "ask": "Pick up the cake things at the market. Saturday is coming.",
+    "at": "market",
+    "label": "Shop for Saturday",
+    "done": "Alice checks every item and approves of three.",
+    "effects": {
+     "money": -3,
+     "needs": {
+      "social": 10
+     }
+    }
+   },
+   {
+    "id": "stein_1",
+    "npc": "picasso",
+    "from": "Picasso",
+    "ask": "Come and see the new pictures before anyone else does.",
+    "at": "studio",
+    "label": "Visit Picasso's studio",
+    "done": "He shows you everything except the one he's working on.",
+    "effects": {
+     "needs": {
+      "inspiration": 15
+     }
+    }
+   }
+  ],
+  "hemingway": [
+   {
+    "id": "hemingway_0",
+    "npc": "hadley",
+    "from": "Hadley",
+    "ask": "Bring home a loaf. We'll pretend it's dinner.",
+    "at": "market",
+    "label": "Bring a loaf home",
+    "done": "You eat it with the last of the cheese and call it a feast.",
+    "effects": {
+     "money": -1,
+     "needs": {
+      "hunger": 25,
+      "social": 10
+     }
+    }
+   },
+   {
+    "id": "hemingway_1",
+    "npc": "sylvia",
+    "from": "Sylvia Beach",
+    "ask": "Return the Turgenev when you're done. Others are waiting.",
+    "at": "bookshop",
+    "label": "Return the Turgenev",
+    "done": "She lends you the Dostoyevsky instead.",
+    "effects": {
+     "needs": {
+      "inspiration": 15
+     }
+    }
+   }
+  ],
+  "fitzgerald": [
+   {
+    "id": "fitzgerald_0",
+    "npc": "zelda",
+    "from": "Zelda",
+    "ask": "Meet me at the cabaret. Bring money. Bring more money.",
+    "at": "cabaret",
+    "label": "Meet Zelda at the cabaret",
+    "done": "You both dance until the band goes home.",
+    "effects": {
+     "money": -8,
+     "needs": {
+      "social": 25
+     }
+    }
+   },
+   {
+    "id": "fitzgerald_1",
+    "npc": "hemingway",
+    "from": "Hemingway",
+    "ask": "Come to the café and read my pages. Be honest.",
+    "at": "cafe",
+    "label": "Read Hemingway's pages",
+    "done": "You're honest. He's annoyed. He's right.",
+    "effects": {
+     "xp": {
+      "prose": 10
+     }
+    }
+   }
+  ],
+  "colette": [
+   {
+    "id": "colette_0",
+    "npc": "goudeket",
+    "from": "Maurice",
+    "ask": "Bring a bunch of violets from the flower stall. For no reason.",
+    "at": "flowers",
+    "label": "Buy violets",
+    "done": "He was right. No reason is the best one.",
+    "effects": {
+     "money": -1,
+     "needs": {
+      "social": 15
+     }
+    }
+   },
+   {
+    "id": "colette_1",
+    "npc": "simenon",
+    "from": "Simenon",
+    "ask": "Read my stories at the café. I write them in a day.",
+    "at": "cafe",
+    "label": "Read Simenon's stories",
+    "done": "Cut the literature, you tell him. He does.",
+    "effects": {
+     "xp": {
+      "prose": 10
+     }
+    }
+   }
+  ],
+  "baker": [
+   {
+    "id": "baker_0",
+    "npc": "colin",
+    "from": "Paul Colin",
+    "ask": "Sit for me in the studio. The poster has to move.",
+    "at": "studio",
+    "label": "Sit for Paul Colin",
+    "done": "He draws you dancing while you stand still.",
+    "effects": {
+     "rep": 3
+    }
+   },
+   {
+    "id": "baker_1",
+    "npc": "de_mare",
+    "from": "De Maré",
+    "ask": "Come to the cabaret. There's someone you should meet.",
+    "at": "cabaret",
+    "label": "Meet de Maré's guest",
+    "done": "It's a journalist. Then another. You're news now.",
+    "effects": {
+     "rep": 2
+    }
+   }
+  ],
+  "picasso": [
+   {
+    "id": "picasso_0",
+    "npc": "olga",
+    "from": "Olga",
+    "ask": "Come to the gallery opening with me. And wear the suit.",
+    "at": "gallery",
+    "label": "Go to the opening with Olga",
+    "done": "You wear the suit. You hate the suit. She's happy.",
+    "effects": {
+     "needs": {
+      "social": 15
+     }
+    }
+   },
+   {
+    "id": "picasso_1",
+    "npc": "stein",
+    "from": "Gertrude",
+    "ask": "Bring the new drawings. I want first look.",
+    "at": "salon",
+    "label": "Show Gertrude the drawings",
+    "done": "She buys one and tells you which one you should keep.",
+    "effects": {
+     "money": 10
+    }
+   }
+  ],
+  "kiki": [
+   {
+    "id": "kiki_0",
+    "npc": "man_ray",
+    "from": "Man Ray",
+    "ask": "Come to the studio. I want to try something with the light.",
+    "at": "studio",
+    "label": "Pose for Man Ray",
+    "done": "Two hours in the dark. The print will be famous.",
+    "effects": {
+     "money": 5,
+     "rep": 2
+    }
+   },
+   {
+    "id": "kiki_1",
+    "npc": "broca",
+    "from": "Henri Broca",
+    "ask": "Bring me the paintings for the gallery. I'll sell them.",
+    "at": "gallery",
+    "label": "Take your paintings to Broca",
+    "done": "He sells one. He takes most of it.",
+    "effects": {
+     "money": 8
+    }
+   }
+  ],
+  "dali": [
+   {
+    "id": "dali_0",
+    "npc": "bunuel",
+    "from": "Buñuel",
+    "ask": "Come to the cabaret. We're writing scenes on napkins.",
+    "at": "cabaret",
+    "label": "Write with Buñuel",
+    "done": "You fill six napkins and the waiter keeps one.",
+    "effects": {
+     "xp": {
+      "painting": 8
+     },
+     "needs": {
+      "inspiration": 15
+     }
+    }
+   },
+   {
+    "id": "dali_1",
+    "npc": "gala",
+    "from": "Gala",
+    "ask": "Meet me at the quay. Alone.",
+    "at": "quay",
+    "label": "Meet Gala by the Seine",
+    "done": "She tells you who you are. You believe her.",
+    "effects": {
+     "needs": {
+      "inspiration": 20
+     }
+    }
+   }
+  ],
+  "beauvoir": [
+   {
+    "id": "beauvoir_0",
+    "npc": "sartre",
+    "from": "Sartre",
+    "ask": "Bring me the proofs from the publisher. I've lost mine.",
+    "at": "bookshop",
+    "label": "Fetch Sartre's proofs",
+    "done": "He's lost them again by evening.",
+    "effects": {
+     "needs": {
+      "social": 10
+     }
+    }
+   },
+   {
+    "id": "beauvoir_1",
+    "npc": "algren",
+    "from": "Algren",
+    "ask": "Send me a postcard of the Seine. I've never seen it.",
+    "at": "bookstalls",
+    "label": "Buy Algren a postcard",
+    "done": "You write too much on the back.",
+    "effects": {
+     "money": -1,
+     "needs": {
+      "social": 15
+     }
+    }
+   }
+  ],
+  "sartre": [
+   {
+    "id": "sartre_0",
+    "npc": "beauvoir",
+    "from": "The Castor",
+    "ask": "Come to the café. I've written forty pages and need you to cut thirty.",
+    "at": "cafe",
+    "label": "Let the Castor read your pages",
+    "done": "She cuts thirty-two.",
+    "effects": {
+     "xp": {
+      "prose": 10
+     }
+    }
+   },
+   {
+    "id": "sartre_1",
+    "npc": "camus",
+    "from": "Camus",
+    "ask": "Meet me at the cabaret. We'll argue later.",
+    "at": "cabaret",
+    "label": "Meet Camus",
+    "done": "You don't argue. You dance, badly, both of you.",
+    "effects": {
+     "needs": {
+      "social": 20
+     }
+    }
+   }
+  ],
+  "morrison": [
+   {
+    "id": "morrison_0",
+    "npc": "pamela",
+    "from": "Pamela",
+    "ask": "Bring flowers from the stall. I want the flat to look like spring.",
+    "at": "flowers",
+    "label": "Buy flowers for Pamela",
+    "done": "She puts them everywhere. It looks like spring.",
+    "effects": {
+     "money": -1,
+     "needs": {
+      "social": 15
+     }
+    }
+   },
+   {
+    "id": "morrison_1",
+    "npc": "whitman",
+    "from": "George Whitman",
+    "ask": "Read at the bookshop on Sunday. Nobody will know you.",
+    "at": "bookshop",
+    "label": "Read at Shakespeare and Company",
+    "done": "Three people listen. One of them cries.",
+    "effects": {
+     "needs": {
+      "inspiration": 20
+     }
+    }
+   }
+  ],
+  "kerlan": [
+   {
+    "id": "kerlan_0",
+    "npc": "yann",
+    "from": "Yann",
+    "ask": "Come and play at the café. We'll pass the hat.",
+    "at": "cafe",
+    "label": "Play with Yann",
+    "done": "The hat comes back with coins and a ticket stub.",
+    "effects": {
+     "money": 3,
+     "xp": {
+      "music": 8
+     }
+    }
+   },
+   {
+    "id": "kerlan_1",
+    "npc": "agnes_s",
+    "from": "Agnès",
+    "ask": "Help me paste posters by the quay. Quickly, before the police come.",
+    "at": "quay",
+    "label": "Paste posters with Agnès",
+    "done": "You run. You laugh all the way to the Contrescarpe.",
+    "effects": {
+     "needs": {
+      "social": 15
+     }
+    }
+   }
+  ]
+ }
+}

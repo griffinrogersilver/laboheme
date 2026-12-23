@@ -1042,6 +1042,21 @@ for _p in (load("overheard.json") or {}).get("pairs", []):
             if ":" not in _l:
                 errors.append(f"overheard {_p.get('a')}/{_p.get('b')}: a line without a speaker")
 
+# Day 212: favours are done at a place in the quarter, with known kinds of reward.
+_seine_slots = set((load("scenes/seine.json") or {}).get("slots", {}).values())
+for _cid, _fs in (load("favours.json") or {}).get("lives", {}).items():
+    if _cid not in characters:
+        errors.append(f"favours: unknown life {_cid}")
+    for _f in _fs:
+        if _f.get("at") not in _seine_slots:
+            errors.append(f"favour {_f.get('id')}: {_f.get('at')} is not on the quai")
+        for _ek in _f.get("effects", {}):
+            if _ek not in ("money", "rep", "needs", "xp"):
+                errors.append(f"favour {_f.get('id')}: unknown effect {_ek}")
+        for _sk in _f.get("effects", {}).get("xp", {}):
+            if _sk not in ("painting", "poetry", "music", "prose", "commerce", "charm"):
+                errors.append(f"favour {_f.get('id')}: unknown skill {_sk}")
+
 # Day 211: keepsakes come after a real step of that life's story.
 _ks_ids = set()
 for _cid, _ks in list((load("keepsakes.json") or {}).get("lives", {}).items()) + list((load("keepsakes.json") or {}).get("chapters", {}).items()):

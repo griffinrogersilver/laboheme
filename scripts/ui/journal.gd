@@ -13,6 +13,7 @@ const JournalSections = preload("res://scripts/ui/journal_sections.gd")
 const SkillBook = preload("res://scripts/systems/skill_book.gd")
 const Letters = preload("res://scripts/systems/letters.gd")
 const Keepsakes = preload("res://scripts/systems/keepsakes.gd")
+const Favours = preload("res://scripts/systems/favours.gd")
 const Routines = preload("res://scripts/systems/routines.gd")
 const Demons = preload("res://scripts/systems/demons.gd")
 
@@ -234,6 +235,9 @@ static func letters_text() -> String:
 			any = true
 	if not any:
 		s += "No letters yet. The post comes every few days.\n\n"
+	var fav: Array = Favours.journal_lines()
+	if not fav.is_empty():
+		s += "[b]Favours[/b]\n" + "\n".join(fav) + "\n\n"
 	var keeps := Keepsakes.kept()
 	if not Keepsakes.mine().is_empty():
 		s += "[b]Keepsakes[/b]\n"
