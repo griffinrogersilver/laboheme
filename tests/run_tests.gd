@@ -177,6 +177,7 @@ func _ready() -> void:
 	test_keepsakes()
 	test_posters()
 	test_birthdays()
+	test_overheard()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -4127,4 +4128,39 @@ func test_birthdays() -> void:
 	check(not BD.is_today(), "not on other days")
 	Game.new_game("morrison", {})
 	check(BD.mine().is_empty(), "Morrison never sees his December birthday in 1971")
+	Game.day = 1
+
+
+func test_overheard() -> void:
+	var OH = load("res://scripts/systems/overheard.gd")
+	Game.new_game("beauvoir", {})
+	Game.ui_lock = 0
+	check(not OH.pair("beauvoir", "sartre").is_empty() and OH.pair("sartre", "rimbaud").is_empty(), "pairs who know each other, in their era")
+	var w = WorldScript.new()
+	add_child(w)
+	check(w.npc_nodes.size() >= 2, "people about")
+	var a = w.npc_nodes[0]
+	var b = w.npc_nodes[1]
+	a.npc_id = "sartre"
+	b.npc_id = "beauvoir"
+	a.visible = true
+	b.visible = true
+	a.position = w.player.position + Vector2(20, 0)
+	b.position = w.player.position + Vector2(40, 0)
+	check(w.overheard_layer.listen() and w.overheard_layer.speaking(), "passing two friends, you hear them")
+	var n: int = OH.pair("sartre", "beauvoir")["talk"].size()
+	for i in 200:
+		w.overheard_layer._process(0.1)
+		if not w.overheard_layer.speaking():
+			break
+	check(not w.overheard_layer.speaking(), "the exchange ends")
+	for i in n:
+		w.overheard_layer._lines = []
+		w.overheard_layer.listen()
+	w.overheard_layer._lines = []
+	check(not w.overheard_layer.listen(), "each exchange is heard once a day")
+	b.position = w.player.position + Vector2(-200, 0)
+	Game.day += 1
+	check(not w.overheard_layer.listen(), "not when they're apart")
+	w.queue_free()
 	Game.day = 1
