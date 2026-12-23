@@ -178,6 +178,7 @@ func _ready() -> void:
 	test_posters()
 	test_birthdays()
 	test_overheard()
+	test_winter_scarves()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -4163,4 +4164,16 @@ func test_overheard() -> void:
 	Game.day += 1
 	check(not w.overheard_layer.listen(), "not when they're apart")
 	w.queue_free()
+	Game.day = 1
+
+
+func test_winter_scarves() -> void:
+	var per := int(Data.weather.get("days_per_season", 14))
+	var look := {"coat": "#3a4a6a", "skin": "#e8b896"}
+	Game.day = 2
+	var spring: Image = Pixel.character_frames(look)[0].get_image()
+	Game.day = 3 * per + 2
+	var winter: Image = Pixel.character_frames(look)[0].get_image()
+	check(spring.get_pixel(6, 8) != winter.get_pixel(6, 8) and winter.get_pixel(10, 9).a > 0.0, "a scarf round the neck in winter")
+	check(not look.has("marks"), "without changing the look itself")
 	Game.day = 1
