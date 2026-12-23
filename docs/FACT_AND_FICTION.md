@@ -878,7 +878,9 @@ famous regular of that café sits at one of your tables (Courbet just out of pri
 Degas and Zola at the Guerbois; Van Gogh, Lautrec and Bernard at the Tambourin; Hemingway,
 Foujita and Kiki at the Dôme; Sartre, Beauvoir and Camus at the Flore; Gréco, Duras and Godard
 in 1971): they were regulars there, but waiting on them is the game's. After five shifts you're
-made head waiter.
+made head waiter. The regulars' gossip is real news of the day (Hugo losing the 1872 by-election, the
+letter against the Eiffel Tower, Le Corbusier's tree through the roof, Callaghan knocking Hemingway
+down, the New Look skirt torn in the rue Lepic, the pipes outside the Beaubourg design).
 
 ## Inner demons (day 210)
 

@@ -3892,6 +3892,9 @@ func test_cafe_job() -> void:
 	SaveLoad.prefix = "user://test_cafe_slot"
 	var msg: String = CJ.perform({"special": "cafe_write"})
 	check(msg.contains("Flore") and FileAccess.file_exists(SaveLoad.path(SaveLoad.slot)), "writing at your table saves the game")
+	var t1: String = CJ.perform({"special": "cafe_talk"})
+	var t2: String = CJ.perform({"special": "cafe_talk"})
+	check(t1.contains("\"") and t1 != t2, "the regular has a different piece of gossip each time")
 	SaveLoad.prefix = real_prefix
 	lv.free()
 	idle.free()
