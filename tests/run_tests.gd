@@ -2772,7 +2772,8 @@ func test_later_chapters_3() -> void:
 	Game.new_game("verlaine", {})
 	Game.ui_lock = 0
 	Game.era_id = "1887"
-	check(LT.threads().is_empty(), "in 1887 his mother is dead and Rimbaud is in Africa")
+	var v87: Array = LT.threads().map(func(t): return t.get("npc", t.get("kind", "")))
+	check(not v87.has("rimbaud") and not v87.has("allowance") and v87 == ["vanier"], "in 1887 his mother is dead and Rimbaud is in Africa; there's Vanier, his publisher (%s)" % [v87])
 	Game.plot_state["verlaine"]["done"] = true
 	Game.bump("plot_done:verlaine")
 	Plots.check()
