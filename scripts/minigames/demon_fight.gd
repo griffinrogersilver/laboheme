@@ -11,6 +11,7 @@ const DEMON_HP := 26.0
 var me := Vector2(320, 300)
 var demon := Vector2(320, 90)
 var demon_hp := DEMON_HP
+var max_hp := DEMON_HP   # day 211: it comes back stronger each time you beat it (hard 0–2)
 var hearts := HEARTS
 var whispers: Array = []   # {pos, vel, text}
 var lights: Array = []     # {pos}
@@ -22,12 +23,17 @@ var _ally_in := 9.0
 var _hurt := 0.0
 
 
+func _setup() -> void:
+	max_hp = DEMON_HP + 8.0 * hard
+	demon_hp = max_hp
+
+
 func _has_encore() -> bool:
 	return false
 
 
 func _progress() -> float:
-	return 1.0 - demon_hp / DEMON_HP
+	return 1.0 - demon_hp / max_hp
 
 
 func _done() -> bool:
@@ -48,7 +54,7 @@ func _step(delta: float, dir: Vector2, act: bool) -> void:
 	# the whispers
 	_whisper_in -= delta
 	if _whisper_in <= 0.0:
-		_whisper_in = maxf(0.55, 1.3 - t / 80.0)
+		_whisper_in = maxf(0.5, (1.3 - t / 80.0) * pow(0.85, hard))
 		var lines: Array = work.get("whispers", ["..."])
 		var aim := (me - demon).normalized().rotated(rng.randf_range(-0.25, 0.25))
 		whispers.append({"pos": demon + Vector2(0, 18), "vel": aim * rng.randf_range(85.0, 120.0), "text": lines[rng.randi() % lines.size()]})
@@ -85,7 +91,7 @@ func _draw_level() -> void:
 	draw_rect(Rect2(0, 0, W, H), Color(0.06, 0.05, 0.09))
 	var font := get_theme_default_font()
 	# the demon: a shape of smoke with two pale eyes, its name above it
-	var fade := clampf(demon_hp / DEMON_HP, 0.15, 1.0)
+	var fade := clampf(demon_hp / max_hp, 0.15, 1.0)
 	for i in 7:
 		var off := Vector2(sin(t * 2.0 + i) * 14.0, cos(t * 1.7 + i * 2.0) * 9.0)
 		draw_circle(demon + off, 26.0 - i * 2.0, Color(0.18, 0.12, 0.22, 0.35 * fade))
@@ -93,7 +99,7 @@ func _draw_level() -> void:
 	draw_circle(demon + Vector2(8, -3), 3, Color(0.85, 0.85, 0.75, fade))
 	draw_string(font, Vector2(0, 40), String(work.get("name", "")), HORIZONTAL_ALIGNMENT_CENTER, W, 11, Color(0.7, 0.6, 0.8, fade))
 	draw_rect(Rect2(220, 46, 200, 3), Color(0.2, 0.15, 0.25))
-	draw_rect(Rect2(220, 46, 200.0 * demon_hp / DEMON_HP, 3), Color(0.55, 0.4, 0.65))
+	draw_rect(Rect2(220, 46, 200.0 * demon_hp / max_hp, 3), Color(0.55, 0.4, 0.65))
 	# the whispers
 	for w in whispers:
 		draw_string(font, (w["pos"] as Vector2) + Vector2(-60, 0), String(w["text"]), HORIZONTAL_ALIGNMENT_CENTER, 120, 7, Color(0.75, 0.7, 0.8))
