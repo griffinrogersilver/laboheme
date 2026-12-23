@@ -199,6 +199,52 @@
    ]
   },
   {
+   "id": "plan",
+   "title": "The drawing",
+   "intro": "Théo's drawing of the finished tower is good, better than he knows. What should he do with it?",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:iron_tower:plan",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "eiffel",
+     "label": "Take it to the engineers' office",
+     "text": "They laugh, then pin it on the wall. Théo is made a foreman's mate.",
+     "rewards": {
+      "needs": {
+       "social": 6
+      }
+     }
+    },
+    {
+     "id": "keep",
+     "label": "Keep it, and finish the tower first",
+     "text": "He folds it into his cap. 'When it's done,' he says, 'I'll draw it again from the top.'",
+     "rewards": {
+      "needs": {
+       "inspiration": 6
+      }
+     }
+    },
+    {
+     "id": "sell",
+     "label": "Sell it to a newspaper",
+     "text": "The paper prints it next to a cartoon mocking the tower. Théo doesn't mind: they paid.",
+     "rewards": {
+      "money": 10
+     },
+     "requires": {
+      "commerce": 2
+     }
+    }
+   ]
+  },
+  {
    "id": "drawing",
    "title": "The tower on paper",
    "intro": "Théo has been drawing the tower as it will be, on the back of a delivery note.",

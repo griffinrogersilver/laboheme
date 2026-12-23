@@ -195,6 +195,56 @@
    ]
   },
   {
+   "id": "presidency",
+   "title": "The presidency",
+   "intro": "Gisèle Halimi wants you as president of Choisir. Your name will protect the signatories; it will also bring the insults to your door.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:beauvoir_1971:presidency",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "accept",
+     "label": "Accept the presidency",
+     "text": "You lend Choisir your name and your time. (Beauvoir co-founded Choisir with Halimi in 1971 and was its president.)",
+     "rewards": {
+      "rep": 3,
+      "needs": {
+       "energy": -8
+      }
+     }
+    },
+    {
+     "id": "name",
+     "label": "Lend your name, and leave the work to the young",
+     "text": "They run it; you sign, speak and answer the journalists.",
+     "rewards": {
+      "rep": 1,
+      "needs": {
+       "social": 6
+      }
+     }
+    },
+    {
+     "id": "write",
+     "label": "Write for them instead",
+     "text": "An article a week, sharp and clear, in every paper that will print you.",
+     "rewards": {
+      "needs": {
+       "inspiration": 8
+      }
+     },
+     "requires": {
+      "prose": 4
+     }
+    }
+   ]
+  },
+  {
    "id": "law",
    "title": "The law",
    "intro": "You keep writing: memoirs, interviews, the last volume of your life.",

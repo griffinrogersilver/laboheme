@@ -251,6 +251,49 @@
    ]
   },
   {
+   "id": "choice",
+   "title": "The one picture",
+   "intro": "Odile can enlarge only one negative for the gallery on the rue de Seine. She asks you to choose.",
+   "objective": "Decide what to do.",
+   "conditions": [
+    {
+     "type": "flag",
+     "flag": "chose:contact_sheets:choice",
+     "label": "Make your choice"
+    }
+   ],
+   "choices": [
+    {
+     "id": "halles",
+     "label": "The porters at Les Halles",
+     "text": "Big men eating soup at dawn, steam and lamplight. It's the one people stop in front of.",
+     "rewards": {
+      "needs": {
+       "social": 6
+      }
+     }
+    },
+    {
+     "id": "students",
+     "label": "The students at the Contrescarpe",
+     "text": "Faces too young for what they've seen. Odile cries when she prints it.",
+     "rewards": {
+      "needs": {
+       "inspiration": 8
+      }
+     }
+    },
+    {
+     "id": "cellar",
+     "label": "The cellar on the rue Dauphine",
+     "text": "Blurred dancers and one clear face. It sells to the magazine after all, on Odile's terms.",
+     "rewards": {
+      "money": 15
+     }
+    }
+   ]
+  },
+  {
    "id": "prints",
    "title": "Contact sheets",
    "intro": "A week later Odile has her contact sheets: a hundred and forty-four tiny squares of Paris.",
