@@ -187,6 +187,7 @@ func _ready() -> void:
 	test_gossip_about_you()
 	test_children()
 	test_timelines()
+	test_pets()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -4374,3 +4375,27 @@ func test_timelines() -> void:
 	check(t.contains("1887 — you are here") and t.find("1886") < t.find("you are here") and t.find("1888") > t.find("you are here"), "Vincent's Paris years, with Arles still ahead")
 	Game.new_game("custom", {"name": "X", "career": "poet", "era": "1887"})
 	check(TL.text() == "", "a life of your own makes its own timeline")
+
+
+func test_pets() -> void:
+	var PS = load("res://scripts/world/pet.gd")
+	Game.new_game("stein", {})
+	check(PS.mine().is_empty(), "no Basket yet in 1925")
+	Game.era_id = "1929"
+	check(String(PS.mine().get("name", "")) == "Basket", "Basket the poodle in 1929")
+	var w = WorldScript.new()
+	add_child(w)
+	if w.player == null:
+		var pl := Node2D.new()
+		pl.position = Vector2(200, 200)
+		w.add_child(pl)
+		w.player = pl
+	w._place_pet()
+	check(w.pet != null, "Basket comes along")
+	w.player.position += Vector2(120, 0)
+	for i in 120:
+		w.pet._process(0.05)
+	check(w.pet.position.distance_to(w.player.position) < 30.0, "and keeps up with you")
+	w.queue_free()
+	Game.new_game("rimbaud", {})
+	check(PS.mine().is_empty(), "Rimbaud has no dog")

@@ -1,0 +1,9 @@
+{
+ "note": "Day 214: the animals that went everywhere with some of the lives. They follow you about; their name tag shows when you stop.",
+ "lives": {
+  "hemingway": {"kind": "cat", "name": "F. Puss", "coat": "#d8c8a8", "line": "F. Puss, the big cat who minds Bumby while you're at the café."},
+  "stein_1929": {"kind": "dog", "name": "Basket", "coat": "#f2f0ea", "line": "Basket, the white poodle, new this year."},
+  "dali_1971": {"kind": "cat", "name": "Babou", "coat": "#c89850", "spots": true, "line": "Babou the ocelot, on a jewelled lead. The waiters keep their distance."},
+  "colette": {"kind": "cat", "name": "La Chatte", "coat": "#8a8c90", "line": "La Chatte, your grey Chartreux, who chooses when to follow."}
+ }
+}

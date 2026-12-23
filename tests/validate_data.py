@@ -1073,6 +1073,12 @@ for _cid, _tl in (load("timelines.json") or {}).get("lives", {}).items():
     if _cid not in characters or _ys != sorted(_ys) or not _ys or _ys[0] >= int(characters[_cid].get("era", "0")):
         errors.append(f"timeline {_cid}: unknown life, out of order, or starts after its era")
 
+for _pid, _pt in (load("pets.json") or {}).get("lives", {}).items():
+    if _pid not in characters and _pid not in plots:
+        errors.append(f"pet: unknown life {_pid}")
+    if _pt.get("kind") not in ("cat", "dog") or not _pt.get("name"):
+        errors.append(f"pet {_pid}: bad kind or no name")
+
 # Day 211: keepsakes come after a real step of that life's story.
 _ks_ids = set()
 for _cid, _ks in list((load("keepsakes.json") or {}).get("lives", {}).items()) + list((load("keepsakes.json") or {}).get("chapters", {}).items()):
