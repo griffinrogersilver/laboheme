@@ -1184,3 +1184,5 @@ Suppers (day 219): friends invite you to supper at their haunt. The dishes follo
 Parasols (day 219): on sunny summer afternoons, women carry lace parasols, as the Impressionists painted them (Monet's Woman with a Parasol, 1875), until they go out of fashion after the 1920s.
 
 Washing at the windows (day 219): on dry days, washing hangs out from the windows of the old plaster and timber houses, as it did in Montmartre and the poorer quarters.
+
+Morning sweepers (day 220): Paris's cantonniers have opened the water valves at the kerb and swept the gutters clean every morning since the 19th century. They used twig brooms (balais de bruyère), and from 1950 their uniforms are blue-green in the game.

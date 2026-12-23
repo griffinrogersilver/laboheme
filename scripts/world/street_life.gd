@@ -216,6 +216,52 @@ func _toy_texture(hoop: bool) -> ImageTexture:
 	return _toys[hoop]
 
 
+## Day 220: every morning the cantonniers open the water valves and sweep the gutters clean.
+func sweeping_hour() -> bool:
+	var h := Game.minute / 60
+	return h >= 6 and h < 9 and Game.scene_id != "" and not ["snow"].has(Game.weather)
+
+
+func _step_sweepers(delta: float) -> void:
+	var sw: Array = walkers.filter(func(w): return w.get("kind", "") == "sweeper")
+	if not sweeping_hour():
+		for k in sw:
+			k["path"] = []
+		return
+	if sw.size() < 1 and rng.randf() < delta * 0.4:
+		var look := {"coat": "#3a4a3a" if int(Game.era_id) < 1950 else "#3a5a7a", "shirt": "#c8c0b0", "hat": "#2a2420", "skin": skins_pick(), "hair": "#3a2a1a"}
+		var w := _add_walker(false, look, "sweeper")
+		for n in ["umbrella", "paper", "parasol"]:
+			var x = (w["node"] as Node).get_node_or_null(n)
+			if x != null:
+				x.queue_free()
+		var broom := Sprite2D.new()
+		broom.texture = _broom_texture()
+		broom.position = Vector2(-7, -2)
+		broom.name = "broom"
+		(w["node"] as Node).add_child(broom)
+		w["speed"] = 14.0
+		_note_once("sweepers", "A cantonnier opens the water valve and sweeps the gutter, as every morning.")
+
+
+var _broom: ImageTexture = null
+
+
+func _broom_texture() -> ImageTexture:
+	if _broom != null:
+		return _broom
+	var img := Image.create(6, 12, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	for y in range(0, 8):
+		img.set_pixel(4 - y / 3, y, Color(0.45, 0.32, 0.18))   # the handle, slanted
+	for x in 5:
+		for y in range(8, 12):
+			if (x + y) % 2 == 0 or y > 9:
+				img.set_pixel(x, y, Color(0.55, 0.5, 0.3))   # twigs bound together
+	_broom = ImageTexture.create_from_image(img)
+	return _broom
+
+
 func skins_pick() -> String:
 	var sk: Array = cfg.get("skins", ["#e8c4a4"])
 	return String(sk[rng.randi() % sk.size()])
@@ -673,6 +719,7 @@ func _process(delta: float) -> void:
 	_step_night(delta)
 	_step_halles(delta)   # day 213
 	_step_children(delta)
+	_step_sweepers(delta)   # day 220
 	_step_boats(delta)
 	_clear_rats()
 	_step_walkers(delta)
