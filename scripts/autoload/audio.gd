@@ -145,6 +145,10 @@ func poll_tasks() -> void:
 		_mutex.unlock()
 		if stream == null:
 			continue
+		if key == "_bells":
+			_sfx_cache["bells"] = stream
+			play_sfx("bells")
+			continue
 		if key == "_ambience":
 			ambience_player.stream = stream
 			ambience_player.play()
@@ -197,11 +201,27 @@ static func bell_due(minute: int, day: int) -> String:
 var _rung := ""
 
 
+## The bell takes a moment to synthesise, so the first time it's built on a worker thread and
+## rings as soon as it's ready.
+func _ring_bells() -> void:
+	if _sfx_cache.has("bells"):
+		play_sfx("bells")
+	elif not _tasks.has("_bells"):
+		_tasks["_bells"] = WorkerThreadPool.add_task(_build_bells)
+
+
+func _build_bells() -> void:  # runs on a worker thread
+	var s := to_wav(make_sfx("bells"), false)
+	_mutex.lock()
+	_finished["_bells"] = s
+	_mutex.unlock()
+
+
 func _on_time_changed() -> void:
 	var due := bell_due(Game.minute, Game.day)
 	if due != "" and due != _rung:
 		_rung = due
-		play_sfx("bells")
+		_ring_bells()
 	var night := Game.minute >= 22 * 60 or Game.minute < 6 * 60
 	var drop := NIGHT_DROP_DB if night else 0.0
 	if _fade == null or not _fade.is_running():
