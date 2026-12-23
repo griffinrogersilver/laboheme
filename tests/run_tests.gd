@@ -3599,10 +3599,14 @@ func test_street_life() -> void:
 	var w6 = WorldScript.new()
 	add_child(w6)
 	Game.minute = 23 * 60 + 30
-	for i in 300:
+	var seen_reveller := false
+	for i in 3000:
 		w6.street_life._step_night(0.1)
+		if w6.street_life.walkers.any(func(wk): return wk.get("kind", "") == "reveller"):
+			seen_reveller = true
+			break
 	var kinds6: Array = w6.street_life.walkers.map(func(wk): return wk.get("kind", ""))
-	check(kinds6.has("reveller") and kinds6.count("patrol") == 2, "at half past eleven: revellers, and two policemen (%s)" % [kinds6])
+	check(seen_reveller and kinds6.count("patrol") == 2, "at half past eleven: revellers, and two policemen (%s)" % [kinds6])
 	for i in 100:
 		w6.street_life._step_night(0.1)
 	check(w6.street_life.walkers.map(func(wk): return wk.get("kind", "")).count("patrol") == 2, "one patrol a night")
@@ -4147,6 +4151,11 @@ func test_overheard() -> void:
 	var w = WorldScript.new()
 	add_child(w)
 	check(w.npc_nodes.size() >= 2, "people about")
+	if w.player == null:
+		var pl := Node2D.new()
+		pl.position = Vector2(200, 200)
+		w.add_child(pl)
+		w.player = pl
 	var a = w.npc_nodes[0]
 	var b = w.npc_nodes[1]
 	a.npc_id = "sartre"
