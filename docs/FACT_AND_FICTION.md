@@ -1014,3 +1014,14 @@ Invention:
 - Le Monde (1944), the Nouvel Observateur (1964) and Rohmer's Le Genou de Claire (1970).
 
 The wording on every bill is ours, and where each one hangs is invented.
+
+## Birthdays (day 212)
+
+`data/birthdays.json`:
+- Every date of birth is real, except Kerlan's, which is invented.
+- Ages are worked out from the era's year: Rimbaud turns 18 in 1872, Beauvoir 39 in 1947.
+- Morrison has no birthday card, because he died in July 1971, before his December birthday.
+- Real dates are mapped onto the game's 14-day seasons (Spring is March to May). The festivals use
+  the same mapping.
+- The line on each card is invented, though it leans on real people (Sartre and Beauvoir did dine
+  at La Coupole).

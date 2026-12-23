@@ -1018,6 +1018,16 @@ for _e, _ps in (load("posters.json") or {}).get("eras", {}).items():
         if not (_p.get("text") and _p.get("sub")) or not all(_re.fullmatch(r"#[0-9a-fA-F]{6}", _p.get(c, "")) for c in ("bg", "fg")):
             errors.append(f"poster {_p.get('text')} in {_e}: missing text or bad colour")
 
+# Day 212: birthdays are real dates, before the era they're kept in.
+import datetime as _dt
+for _cid, _b in (load("birthdays.json") or {}).get("lives", {}).items():
+    try:
+        _d = _dt.date.fromisoformat(_b.get("born", ""))
+    except ValueError:
+        errors.append(f"birthday {_cid}: bad date"); continue
+    if _cid not in characters or _d.year >= int(characters[_cid].get("era", "0")) or not _b.get("line"):
+        errors.append(f"birthday {_cid}: unknown life, born after its era, or no line")
+
 # Day 211: keepsakes come after a real step of that life's story.
 _ks_ids = set()
 for _cid, _ks in (load("keepsakes.json") or {}).get("lives", {}).items():

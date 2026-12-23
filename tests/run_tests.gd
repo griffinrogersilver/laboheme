@@ -176,6 +176,7 @@ func _ready() -> void:
 	test_shadows()
 	test_keepsakes()
 	test_posters()
+	test_birthdays()
 	test_activity_anim()
 	test_press()
 	test_seasonal_market()
@@ -4101,3 +4102,23 @@ func test_posters() -> void:
 	check(titles.has(spot["poster"]["text"]), "and they're bills of 1887")
 	check(not w.poster_layer.near(spot["pos"] + Vector2(4, 14)).is_empty(), "stand by one to read it")
 	w.queue_free()
+
+
+func test_birthdays() -> void:
+	var BD = load("res://scripts/systems/birthdays.gd")
+	check(BD.game_date(7, 14) == ["Summer", 6] and BD.game_date(12, 25) == ["Winter", 3] and BD.game_date(1, 1) == ["Winter", 4], "real dates land where the festivals do")
+	check(BD.game_date(3, 1) == ["Spring", 0] and BD.game_date(5, 31)[0] == "Spring", "spring is March to May")
+	Game.new_game("rimbaud", {})
+	Game.ui_lock = 0
+	check(BD.age() == 18, "Rimbaud turns eighteen in 1872")
+	var per := int(Data.weather.get("days_per_season", 14))
+	var gd: Array = BD.game_date(10, 20)
+	Game.day = 2 * per + int(gd[1]) + 1
+	var social := float(Game.needs["social"])
+	check(BD.is_today() and BD.morning(), "a card on his birthday")
+	check(float(Game.needs["social"]) > social and not BD.morning(), "friends come round, once")
+	Game.day = 3
+	check(not BD.is_today(), "not on other days")
+	Game.new_game("morrison", {})
+	check(BD.mine().is_empty(), "Morrison never sees his December birthday in 1971")
+	Game.day = 1
