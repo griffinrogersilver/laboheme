@@ -23,6 +23,11 @@ env:
 permissions:
   contents: write
 
+# One build at a time; a newer push cancels an older run, so the apk-builds branch never races.
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   apk:
     runs-on: ubuntu-latest
