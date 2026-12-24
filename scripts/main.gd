@@ -196,6 +196,21 @@ func _process(_delta: float) -> void:
 ## Android MVP: remember whether the player is on keys, a pad or the touchscreen.
 func _input(event: InputEvent) -> void:
 	InputMode.note(event)
+	if _android_log and (event is InputEventKey or event is InputEventScreenTouch or event is InputEventJoypadButton) and event.is_pressed():
+		print("BP: input %s" % event.as_text())
+
+
+## Android MVP: a heartbeat in the device log (frames per second, whether a life is running), so
+## an emulator run can tell a slow device from a stuck one.
+var _android_log := OS.has_feature("android")
+var _beat := 0.0
+
+
+func _process_android_log(delta: float) -> void:
+	_beat += delta
+	if _beat >= 5.0:
+		_beat = 0.0
+		print("BP: fps=%d running=%s ui_lock=%d" % [Engine.get_frames_per_second(), Game.running, Game.ui_lock])
 
 
 ## Android MVP: the phone's Back button (or gesture) closes what's open, like B on a pad; with

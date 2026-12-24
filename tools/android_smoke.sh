@@ -11,7 +11,7 @@ adb install -r "$APK" | tee "$OUT/install.txt"
 adb logcat -c
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
-sleep 45; shot 01_start
+sleep 90; shot 01_start
 key() { adb shell input keyevent "$1"; sleep "${2:-3}"; }
 key KEYCODE_ENTER 6; shot 02_enter
 key KEYCODE_ENTER 6; shot 03_enter2
@@ -27,6 +27,7 @@ tap() { adb shell input tap "$(python3 -c "print(int(188+$1*2.77))")" "$(python3
 tap 40 290 0.3; tap 40 290 0.3; tap 40 290 2; shot 09_touch_left
 adb logcat -d > "$OUT/logcat_full.txt"
 grep -iE "godot|SCRIPT ERROR|FATAL|AndroidRuntime" "$OUT/logcat_full.txt" | tail -300 > "$OUT/logcat_godot.txt"
+grep "BP:" "$OUT/logcat_full.txt" > "$OUT/heartbeat.txt"; tail -20 "$OUT/heartbeat.txt"
 pid=$(adb shell pidof "$PKG" | tr -d '\r')
 echo "pid after run: ${pid:-none}" | tee "$OUT/alive.txt"
 if grep -q "SCRIPT ERROR" "$OUT/logcat_full.txt"; then echo "script errors on Android"; grep -A3 "SCRIPT ERROR" "$OUT/logcat_full.txt" | head -40; exit 1; fi
