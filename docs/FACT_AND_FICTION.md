@@ -1212,3 +1212,5 @@ The Morris columns and poster walls carry a real production that was on in each 
 - Ionesco at the Huchette (since 1957).
 
 The bouquinistes (day 230): the booksellers' green boxes on the parapets are opened in the day and padlocked shut at night, as they still are.
+
+Sandwich-men (day 231): the homme-sandwich, who carried advertising boards front and back, was a familiar sight on the boulevards from the mid-19th century into the 1930s. The bill on his boards is one of that era's posters.
