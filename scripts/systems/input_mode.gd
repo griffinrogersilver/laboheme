@@ -6,6 +6,14 @@ extends RefCounted
 static var mode := "keys"
 
 
+## At start-up: a pad if one is plugged in, else touch on a phone, else keys.
+static func start() -> void:
+	if not Input.get_connected_joypads().is_empty():
+		mode = "pad"
+	elif DisplayServer.is_touchscreen_available():
+		mode = "touch"
+
+
 static func note(event: InputEvent) -> void:
 	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.4):
 		mode = "pad"

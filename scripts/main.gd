@@ -52,6 +52,7 @@ var settings
 
 
 func _ready() -> void:
+	InputMode.start()
 	add_child(TouchControlsScript.new())   # Android MVP: on-screen buttons on a touchscreen
 	var fx_layer := CanvasLayer.new()
 	fx_layer.layer = 5
