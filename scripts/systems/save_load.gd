@@ -32,9 +32,60 @@ static func has_slot(s: int) -> bool:
 	return FileAccess.file_exists(path(s))
 
 
+# --- Resume files (day 234) --------------------------------------------------------------
+## On a phone the system can close a game that's in the background at any moment. main.gd calls
+## save_resume() when the app is paused, which writes the life to a file of its own beside the
+## slot. Your own save in the slot is never touched: F9 and Load game still go back to it. The
+## title screen offers whichever is newer. Saving by hand makes the resume file redundant, so
+## that removes it.
+static func resume_path(s: int) -> String:
+	return "%s_%d_resume.json" % [prefix, s]
+
+
+static func has_resume(s: int) -> bool:
+	return FileAccess.file_exists(resume_path(s))
+
+
+static func save_resume() -> bool:
+	if not Game.running:
+		return false
+	var tmp := resume_path(slot) + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(JSON.stringify(to_dict()))
+	f.close()
+	# Written beside it and swapped in, so being killed halfway never leaves half a file.
+	return DirAccess.rename_absolute(tmp, resume_path(slot)) == OK
+
+
+static func clear_resume(s: int) -> void:
+	if has_resume(s):
+		DirAccess.remove_absolute(resume_path(s))
+
+
+static func played_at(s: int) -> int:
+	var t := 0
+	for p in [path(s), resume_path(s)]:
+		if FileAccess.file_exists(p):
+			t = maxi(t, int(FileAccess.get_modified_time(p)))
+	return t
+
+
+## The file that holds the newest state of slot `s`.
+static func newest_path(s: int) -> String:
+	if has_resume(s) and (not has_slot(s) or FileAccess.get_modified_time(resume_path(s)) >= FileAccess.get_modified_time(path(s))):
+		return resume_path(s)
+	return path(s)
+
+
+static func in_use(s: int) -> bool:
+	return has_slot(s) or has_resume(s)
+
+
 static func has_save() -> bool:
 	for s in range(1, SLOTS + 1):
-		if has_slot(s):
+		if in_use(s):
 			return true
 	return false
 
@@ -43,9 +94,9 @@ static func has_save() -> bool:
 static func free_slot() -> int:
 	var oldest := 1
 	for s in range(1, SLOTS + 1):
-		if not has_slot(s):
+		if not in_use(s):
 			return s
-		if FileAccess.get_modified_time(path(s)) < FileAccess.get_modified_time(path(oldest)):
+		if played_at(s) < played_at(oldest):
 			oldest = s
 	return oldest
 
@@ -54,16 +105,16 @@ static func free_slot() -> int:
 static func latest_slot() -> int:
 	var best := 0
 	for s in range(1, SLOTS + 1):
-		if has_slot(s) and (best == 0 or FileAccess.get_modified_time(path(s)) > FileAccess.get_modified_time(path(best))):
+		if in_use(s) and (best == 0 or played_at(s) > played_at(best)):
 			best = s
 	return best
 
 
 ## A one-line description of a slot for the title screen ("" if empty).
 static func slot_info(s: int) -> String:
-	if not has_slot(s):
+	if not in_use(s):
 		return ""
-	var d = JSON.parse_string(FileAccess.get_file_as_string(path(s)))
+	var d = JSON.parse_string(FileAccess.get_file_as_string(newest_path(s)))
 	if not d is Dictionary:
 		return "Slot %d: damaged save" % s
 	var era: String = Data.era(String(d.get("era_id", ""))).get("name", d.get("era_id", ""))
@@ -109,6 +160,7 @@ static func save_game() -> bool:
 		return false
 	f.store_string(JSON.stringify(to_dict(), "\t"))
 	f.close()
+	clear_resume(slot)
 	Events.toast.emit("Game saved in slot %d (day %d)." % [slot, Game.day])
 	return true
 
@@ -124,14 +176,30 @@ static func load_game(s: int = -1) -> bool:
 	if not parsed is Dictionary:
 		Events.toast.emit("The save file is damaged.")
 		return false
-	from_dict(parsed)
+	_start(parsed, s)
+	return true
+
+
+## Day 234: the title screen's way in: slot `s` where you left off, from the resume file if
+## that's newer than your own save. A damaged resume file falls back to the save.
+static func continue_game(s: int) -> bool:
+	if newest_path(s) == resume_path(s):
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string(resume_path(s)))
+		if parsed is Dictionary:
+			_start(parsed, s)
+			return true
+		clear_resume(s)
+	return load_game(s)
+
+
+static func _start(d: Dictionary, s: int) -> void:
+	from_dict(d)
 	slot = s
 	Game.running = true
 	Events.game_started.emit()
 	Events.era_changed.emit(Game.era_id)
 	Events.stats_changed.emit()
 	Events.toast.emit("Welcome back, %s." % Game.display_name)
-	return true
 
 
 static func unlocks() -> Array:

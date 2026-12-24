@@ -1025,7 +1025,8 @@ Later chapters (day 212), one keepsake each:
 - Le Chat Noir (from 1881), Le Mirliton (from 1885) and the Élysée-Montmartre.
 - The 1925 Exhibition of Decorative Arts and the Revue Nègre (Champs-Élysées, 1925).
 - The Citroën sign on the Eiffel Tower (from 1925) and Le Bœuf sur le Toit (from 1922).
-- La Coupole (1927), the Citroën C6 (1928), Le Tabou (1947) and the Renault 4CV (on sale 1947).
+- La Coupole (1927), the Citroën C6 (1928), Le Tabou (April 1947) and the Renault 4CV (on sale
+  1947). La Rose Rouge opened in 1947 on rue de la Harpe; rue de Rennes came in 1948.
 - Le Monde (1944), the Nouvel Observateur (1964) and Rohmer's Le Genou de Claire (1970).
 
 The wording on every bill is ours, and where each one hangs is invented.
@@ -1085,7 +1086,8 @@ Each one rests on a real link:
 - Tanguy was a Communard and let Vincent pay in pictures.
 - Lautrec painted for Bruant's Mirliton, and Satie set Contamine de Latour's poems.
 - Sylvia Beach lent Hemingway Turgenev, and Colette told Simenon to cut "the literature".
-- Colin painted the Revue Nègre poster, Man Ray photographed Kiki, and Broca showed her pictures.
+- Colin painted the Revue Nègre poster, and Man Ray photographed Kiki. Broca published her
+  memoirs; that he sells her pictures in the game is invented.
 - Algren had not yet seen Paris in 1947.
 - George Whitman's shop took the name Shakespeare and Company in 1964.
 - Kerlan's friends are invented.
@@ -1132,9 +1134,21 @@ and tabacs were allowed to open, and they stay open.
 ## The real life, year by year (day 213)
 
 `data/timelines.json` lists four to nine real dates for each life, shown at the end of the
-journal's Stories page. Each date has been checked against the standard biographies. Two notes:
-- Colette was the second woman in the Académie Goncourt, after Judith Gautier.
-- Kerlan's timeline is invented.
+journal's Stories page. They were written from general knowledge, and an earlier version of this
+guide wrongly said that each one had been checked. On day 234 the doubtful ones were looked up:
+- **Kiki, 1927.** Corrected: her show was at the Galerie Au Sacre du Printemps, not at Broca's
+  (Metropolitan Museum).
+- **Picasso.** Corrected: he modelled three pieces at Madoura in July 1946, and the real work
+  began in the summer of 1947 (Museu Picasso, Barcelona).
+- **Valadon, 1894.** "First woman admitted" is often repeated, but it wasn't looked up, so the
+  line now says only that she showed there.
+- **Colette.** Confirmed: elected in 1945, the second woman after Judith Gautier (1910), and
+  president from 1949.
+- **Stein.** Confirmed by the Smithsonian's chronology: Basket and Bilignin, both 1929. Another
+  chronology puts Basket in 1928.
+- **Dalí.** Confirmed: Púbol, 1969. The deed is from June 1970.
+
+The other dates have not been looked up one by one. Kerlan's timeline is invented.
 
 ## On the café tables (day 214)
 
@@ -1145,7 +1159,7 @@ banned in 1915. From the 1920s the tables have aniseed aperitifs, wine, beer and
 
 - Hemingway's big cat F. Puss minded his son Bumby in Paris; the story is in A Moveable Feast.
 - Stein's white poodle Basket arrived in 1929.
-- In the late 1960s and 70s Dalí went about with Babou the ocelot.
+- Dalí went about with Babou the ocelot in the 1960s. Having him still there in 1971 is a stretch.
 - Colette kept a grey Chartreux she called La Chatte.
 
 ## Dreams (day 216)

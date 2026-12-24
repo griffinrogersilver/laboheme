@@ -9,6 +9,7 @@ signal left(score: int)
 signal encore_requested(hard: int)   # day 206: play again, harder, after a good score
 
 const Gallery = preload("res://scripts/systems/gallery.gd")
+const InputMode = preload("res://scripts/systems/input_mode.gd")
 const W := 640.0
 const H := 360.0
 const PAPER := Color(1.0, 0.93, 0.8)
@@ -54,7 +55,17 @@ func _has_encore() -> bool:
 
 
 func _ready() -> void:
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# Day 234: a level is always 640x360. On a wider or taller screen it sits in the middle with
+	# black round it, instead of in the corner.
+	add_to_group("art_level")
+	anchor_left = 0.5
+	anchor_right = 0.5
+	anchor_top = 0.5
+	anchor_bottom = 0.5
+	offset_left = -W / 2.0
+	offset_right = W / 2.0
+	offset_top = -H / 2.0
+	offset_bottom = H / 2.0
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	focus_mode = Control.FOCUS_ALL
 	grab_focus.call_deferred()
@@ -148,22 +159,25 @@ func _advance() -> void:
 
 
 func _draw() -> void:
+	draw_rect(Rect2(-W, -H, W * 3.0, H * 3.0), Color(0, 0, 0))
 	draw_rect(Rect2(0, 0, W, H), Color(0.05, 0.05, 0.07))   # nothing behind a level shows through
 	_draw_level()
+	for r in [Rect2(-W, -H, W, H * 3.0), Rect2(W, -H, W, H * 3.0), Rect2(0, -H, W, H), Rect2(0, H, W, H)]:
+		draw_rect(r, Color(0, 0, 0))   # and nothing drawn off the edge shows outside it
 	var font := get_theme_default_font()
 	if state == "play":
 		draw_rect(Rect2(0, 0, W, 16), Color(0, 0, 0, 0.45))
 		draw_string(font, Vector2(6, 12), String(work.get("title", "")) + ("  · encore %d" % hard if hard > 0 else ""), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, PAPER)
-		var info := "%d%%   %d s   Esc ends" % [int(_progress() * 100.0), ceili(maxf(time_left, 0.0))]
+		var info := "%d%%   %d s   %s ends" % [int(_progress() * 100.0), ceili(maxf(time_left, 0.0)), InputMode.back_key()]
 		draw_string(font, Vector2(6, 12), info, HORIZONTAL_ALIGNMENT_RIGHT, W - 12, 9, GOLD)
 	elif state == "intro":
 		_card(font, String(work.get("title", "")),
 			"%s · %s · %s" % [work.get("artist", ""), work.get("year", ""), work.get("kind", "")],
-			"%s\n\n%s" % [work.get("blurb", ""), work.get("how", "")], "E or click — begin    Esc — back    (A / B on a gamepad)")
+			"%s\n\n%s" % [work.get("blurb", ""), work.get("how", "")], "%s — begin    %s — back" % [InputMode.go_key(), InputMode.back_key()])
 	else:
 		var best := Gallery.best(String(work.get("id", ""))) if keep_record else -1
 		var head := "%d%%%s" % [score, "  — a new best" if new_best else ("   (best %d%%)" % best if best >= 0 else "")]
-		var foot := ("E or click — encore, with less time    Esc — back to %s" % back_to) if can_encore() else ("E or click — back to %s" % back_to)
+		var foot := ("%s — encore, with less time    %s — back to %s" % [InputMode.go_key(), InputMode.back_key(), back_to]) if can_encore() else ("%s — back to %s" % [InputMode.go_key(), back_to])
 		var title := String(work.get("title", "")) + ("  · encore %d" % hard if hard > 0 else "")
 		_card(font, title, head, String(work.get("about", "")), foot)
 

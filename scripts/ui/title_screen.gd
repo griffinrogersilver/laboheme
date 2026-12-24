@@ -19,6 +19,7 @@ const LOOK_PRESETS := [
 ## Layout of the title screen's pages (polish). Content is centred above the skyline strip,
 ## and every scrolling page (characters, past lives, How to play) uses the same height.
 const SKYLINE_TOP := 296
+const SKYLINE_COLS := 70
 const PAGE_HEIGHT := 214
 var _content: VBoxContainer
 var _name_edit: LineEdit
@@ -49,9 +50,17 @@ func _add_skyline() -> void:
 	var pal: Dictionary = Data.era("1887").get("palette", {})
 	var strip := HBoxContainer.new()
 	strip.add_theme_constant_override("separation", 0)
-	strip.position = Vector2(0, SKYLINE_TOP)
+	# Day 234: centred on the bottom edge and wide enough for any phone.
+	strip.anchor_left = 0.5
+	strip.anchor_right = 0.5
+	strip.anchor_top = 1.0
+	strip.anchor_bottom = 1.0
+	strip.offset_left = -SKYLINE_COLS * 8
+	strip.offset_right = SKYLINE_COLS * 8
+	strip.offset_top = SKYLINE_TOP - 360
+	strip.offset_bottom = 0
 	add_child(strip)
-	for x in 40:
+	for x in SKYLINE_COLS:
 		var col := VBoxContainer.new()
 		col.add_theme_constant_override("separation", 0)
 		strip.add_child(col)
@@ -75,10 +84,10 @@ func show_main() -> void:
 	_content.add_child(sub)
 	_content.add_child(Control.new())
 	if SaveLoad.has_save():
-		_content.add_child(_big_button("Continue your life", func(): SaveLoad.load_game(SaveLoad.latest_slot())))
+		_content.add_child(_big_button("Continue your life", func(): SaveLoad.continue_game(SaveLoad.latest_slot())))
 		var saved := 0
 		for s in range(1, SaveLoad.SLOTS + 1):
-			saved += 1 if SaveLoad.has_slot(s) else 0
+			saved += 1 if SaveLoad.in_use(s) else 0
 		if saved > 1:
 			_content.add_child(_big_button("Load another life…", show_slots))
 	_content.add_child(_big_button("Begin a new life", show_characters))
@@ -103,8 +112,8 @@ func show_slots() -> void:
 	UiKit.clear(_content)
 	_content.add_child(UiKit.label("Saved lives", 14, UiKit.GOLD))
 	for s in range(1, SaveLoad.SLOTS + 1):
-		if SaveLoad.has_slot(s):
-			_content.add_child(_big_button(SaveLoad.slot_info(s), SaveLoad.load_game.bind(s)))
+		if SaveLoad.in_use(s):
+			_content.add_child(_big_button(SaveLoad.slot_info(s), SaveLoad.continue_game.bind(s)))
 	_content.add_child(_back_button(show_main))
 	_focus_first.call_deferred()
 
@@ -343,10 +352,4 @@ func _focus_first() -> void:
 
 
 static func first_button(root: Node) -> BaseButton:
-	if root is BaseButton and root.is_visible_in_tree() and not root.disabled:
-		return root
-	for c in root.get_children():
-		var b := first_button(c)
-		if b != null:
-			return b
-	return null
+	return UiKit.first_button(root)

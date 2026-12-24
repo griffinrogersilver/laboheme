@@ -35,12 +35,12 @@ func _process(delta: float) -> void:
 					d[0] += Vector2(sin(d[2]) * 12.0, 28.0 * d[1]) * delta
 				"fog":
 					d[0] += Vector2(6.0 * d[1], 0.0) * delta
-			if d[0].y > 360.0:
-				d[0] = Vector2(randf() * 700.0, -4.0)
+			if d[0].y > size.y:
+				d[0] = Vector2(randf() * (size.x + 60.0), -4.0)
 			if d[0].x < -20.0:
-				d[0].x += 680.0
-			if d[0].x > 660.0:
-				d[0].x -= 680.0
+				d[0].x += size.x + 40.0
+			if d[0].x > size.x + 20.0:
+				d[0].x -= size.x + 40.0
 		if Weather.current().get("lightning", false) and randf() < delta * 0.08:
 			_flash = 1.0
 	_flash = maxf(0.0, _flash - delta * 3.0)
@@ -58,10 +58,10 @@ func _draw() -> void:
 				var p: Vector2 = d[0]
 				draw_rect(Rect2(p.floor(), Vector2(2, 2) if d[1] > 1.0 else Vector2(1, 1)), Color(1, 1, 1, 0.85))
 		"fog":
-			draw_rect(Rect2(Vector2.ZERO, Vector2(640, 360)), Color(0.85, 0.87, 0.9, 0.14))
+			draw_rect(Rect2(Vector2.ZERO, size), Color(0.85, 0.87, 0.9, 0.14))
 			for i in 18:
 				var d: Array = _drops[i]
 				var p: Vector2 = d[0]
 				draw_rect(Rect2(Vector2(p.x - 60.0, p.y), Vector2(140, 22)), Color(0.9, 0.92, 0.95, 0.07))
 	if _flash > 0.0:
-		draw_rect(Rect2(Vector2.ZERO, Vector2(640, 360)), Color(1, 1, 1, 0.35 * _flash))
+		draw_rect(Rect2(Vector2.ZERO, size), Color(1, 1, 1, 0.35 * _flash))

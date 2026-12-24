@@ -190,6 +190,9 @@ func _ready() -> void:
 	test_terrace_drinks()
 	test_pets()
 	test_android_input()
+	test_resume_file()
+	test_any_screen_shape()
+	test_touch_buttons()
 	test_sandwich_men()
 	test_reveillon()
 	test_bouquinistes_shut()
@@ -5119,3 +5122,92 @@ func test_android_input() -> void:
 	var PRP = load("res://scripts/systems/pad_replay.gd")
 	check(not PRP.wanted(), "the pad replay only runs when the emulator test asks for it")
 	check(PRP.BUTTONS["A"] == JOY_BUTTON_A and PRP.BUTTONS["START"] == JOY_BUTTON_START, "it presses real pad buttons")
+
+
+## Day 234: a phone can close the game in the background, so pausing keeps your place in a file of
+## its own, and never writes over the player's save.
+func test_resume_file() -> void:
+	var real_prefix: String = SaveLoad.prefix
+	SaveLoad.prefix = "user://test_resume"
+	for s in range(1, SaveLoad.SLOTS + 1):
+		SaveLoad.clear_resume(s)
+		if SaveLoad.has_slot(s):
+			DirAccess.remove_absolute(SaveLoad.path(s))
+	Game.running = false
+	check(not SaveLoad.save_resume() and not SaveLoad.has_save(), "nothing to keep on the title screen")
+	Game.new_game("custom", {"name": "Nomade", "career": "poet", "era": "1887"})
+	Game.day = 6
+	check(SaveLoad.save_resume() and SaveLoad.has_resume(1) and not SaveLoad.has_slot(1), "pausing writes the resume file, not the slot")
+	check(SaveLoad.has_save() and SaveLoad.latest_slot() == 1 and SaveLoad.slot_info(1).contains("day 6"), "and the title offers it")
+	check(SaveLoad.free_slot() == 2, "a new life won't take a slot that's only been paused")
+	Game.day = 99
+	check(SaveLoad.continue_game(1) and Game.day == 6 and Game.running, "Continue goes back to where you left off")
+	SaveLoad.save_game()
+	check(SaveLoad.has_slot(1) and not SaveLoad.has_resume(1), "saving by hand makes the resume file redundant")
+	Game.day = 8
+	SaveLoad.save_resume()
+	check(SaveLoad.load_game(1) and Game.day == 6, "F9 still loads your own save")
+	check(SaveLoad.continue_game(1) and Game.day == 8, "Continue takes the newer one")
+	var f := FileAccess.open(SaveLoad.resume_path(1), FileAccess.WRITE)
+	f.store_string("{ half a fi")
+	f.close()
+	check(SaveLoad.continue_game(1) and Game.day == 6, "a damaged resume file falls back to your save")
+	SaveLoad.clear_resume(1)
+	DirAccess.remove_absolute(SaveLoad.path(1))
+	SaveLoad.prefix = real_prefix
+	SaveLoad.slot = 1
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 234: the HUD, the title and the levels on a wide phone and on a squarer tablet.
+func test_any_screen_shape() -> void:
+	var SF = load("res://scripts/systems/screen_fit.gd")
+	check(SF.from_safe_area(Rect2(90, 0, 2190, 1080), Vector2(2280, 1080), Vector2(760, 360)).is_equal_approx(Vector2(30, 0)), "a camera cut-out on the left keeps 30 units clear")
+	check(SF.from_safe_area(Rect2(0, 0, 0, 0), Vector2(2280, 1080), Vector2(760, 360)) == Vector2.ZERO, "no safe area reported, nothing kept clear")
+	Game.new_game("custom", {"name": "Ecran", "career": "poet", "era": "1887"})
+	var hud_script = load("res://scripts/ui/hud.gd")
+	var level_script = load("res://scripts/minigames/cafe_shift.gd")
+	for dims in [Vector2(640, 360), Vector2(800, 360), Vector2(640, 480)]:
+		var frame := Control.new()
+		frame.size = dims
+		add_child(frame)
+		var h = hud_script.new()
+		frame.add_child(h)
+		var all := Rect2(Vector2.ZERO, dims)
+		for c in [h.prompt, h.stat_hub, h._toasts]:
+			check(all.encloses(c.get_rect()), "%s fits a %s screen (%s)" % [c.get_class(), dims, c.get_rect()])
+		check(absf(h.prompt.get_rect().get_center().x - dims.x / 2.0) < 1.0, "the prompt is in the middle")
+		h.set_touch_layout(true)
+		check(all.encloses(h.stat_hub.get_rect()) and h.stat_hub.get_rect().end.y < dims.y - 120.0, "the stat hub moves above the d-pad")
+		h.set_touch_layout(false)
+		var lv = level_script.new()
+		frame.add_child(lv)
+		check(lv.size == Vector2(640, 360) and lv.position == (dims - Vector2(640, 360)) / 2.0, "a level sits in the middle of a %s screen (%s)" % [dims, lv.position])
+		frame.free()
+	Game.running = false
+	Game.ui_lock = 0
+
+
+func test_touch_buttons() -> void:
+	var tc = load("res://scripts/ui/touch_controls.gd").new()
+	add_child(tc)
+	var view: Vector2 = tc.get_viewport().get_visible_rect().size
+	for b in tc.buttons:
+		check(Rect2(Vector2.ZERO, view).encloses(Rect2(b.position, Vector2(tc.R, tc.R) * 2.0)), "%s is on the screen" % b.action)
+		check(tc.over_button(b.position + Vector2(tc.R, tc.R)), "a tap on %s belongs to the button, not what's under it" % b.action)
+		for o in tc.buttons:
+			check(o == b or o.position.distance_to(b.position) > tc.R * 2.0, "%s and %s don't overlap" % [b.action, o.action])
+	check(not tc.over_button(view / 2.0), "a tap in the middle goes through")
+	tc.queue_free()
+	var UK = load("res://scripts/ui/ui_kit.gd")
+	var root := VBoxContainer.new()
+	var inner := VBoxContainer.new()
+	var first := Button.new()
+	var back := Button.new()
+	inner.add_child(first)
+	root.add_child(inner)
+	root.add_child(back)
+	add_child(root)
+	check(UK.first_button(root) == first, "a pad starts on the first choice in a menu, not on Back")
+	root.queue_free()
