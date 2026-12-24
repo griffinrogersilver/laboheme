@@ -175,6 +175,8 @@ func _place_player_at(loc_id: String) -> void:
 
 
 func _process(_delta: float) -> void:
+	if _android_log:
+		_process_android_log(_delta)
 	if hud == null or not hud.visible or world == null:
 		return
 	if Game.ui_lock > 0:
