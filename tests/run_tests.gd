@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_met_anniversaries()
 	test_world_soak()
 	test_river_mist()
 	test_barrel_organ()
@@ -5005,3 +5006,18 @@ func test_river_mist() -> void:
 	Game.day = 1
 	Game.minute = 12 * 60
 	w.queue_free()
+
+
+func test_met_anniversaries() -> void:
+	var BD = load("res://scripts/systems/birthdays.gd")
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.new_game("hemingway", {})
+	Game.day = 3
+	Game.talk_to("sylvia")
+	Game.relationships["sylvia"] = 40
+	Game.day = 3 + per * 4
+	check(BD.anniversaries() == ["sylvia"], "a year since you met Sylvia")
+	check(BD.anniversary_morning() == 1 and Game.relationship("sylvia") > 40, "and the friendship warms")
+	Game.day = 4 + per * 4
+	check(BD.anniversaries().is_empty(), "only on the day")
+	Game.day = 1
