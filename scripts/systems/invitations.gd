@@ -17,6 +17,28 @@ const DISHES := {
 }
 
 
+## Day 231: Christmas Eve (the day before the game's Christmas, Winter day 3) is the réveillon:
+## your closest friend always asks you, whatever the date of the last supper, and there are
+## oysters and a bûche de Noël.
+const REVEILLON_FRIEND := 25
+
+
+static func christmas_eve() -> bool:
+	var per := int(Data.weather.get("days_per_season", 14))
+	var d := Game.day - 1
+	return int(d / per) % 4 == 3 and d % per == 2
+
+
+static func closest() -> String:
+	var best := ""
+	for id in Game.relationships:
+		var n: Dictionary = Data.npcs.get(id, {})
+		if Game.relationship(id) >= REVEILLON_FRIEND and n.get("eras", []).has(Game.era_id) and String(n.get("haunt", "")) not in ["", "home"]:
+			if best == "" or Game.relationship(id) > Game.relationship(best):
+				best = id
+	return best
+
+
 static func friends() -> Array:
 	var out := []
 	for id in Game.relationships:
@@ -45,6 +67,12 @@ static func morning() -> bool:
 			var id := s.get_slice(":", 2)
 			Game.relationships[id] = clampi(Game.relationship(id) - MISSED, -100, 100)
 			Game.flags.erase(f)
+	if christmas_eve() and closest() != "":
+		var c := closest()
+		Game.set_flag("invite:%d:%s" % [Game.day, c])
+		Game.set_flag("reveillon:%d" % Game.day)
+		Events.toast.emit("%s asks you to the réveillon tonight, at %s, from seven." % [Data.npcs[c]["name"], Data.location_name(String(Data.npcs[c]["haunt"]), Game.era_id)])
+		return true
 	var fs := friends()
 	if fs.is_empty() or Game.day - Game.count("invite_last_day") < EVERY:
 		return false
@@ -77,5 +105,9 @@ static func perform(_a: Dictionary) -> String:
 	Game.change_need("social", 30.0)
 	Game.bump("suppers")
 	var dish := String(DISHES.get(Game.era_id, "supper"))
+	if Game.has_flag("reveillon:%d" % Game.day):
+		Game.change_need("social", 20.0)
+		Events.story_card.emit("The réveillon with %s" % Data.npcs[id]["name"], "Oysters, a goose if anyone could find one, a bûche de Noël, and midnight bells across the roofs.")
+		return ""
 	Events.story_card.emit("Supper with %s" % Data.npcs[id]["name"], "%s, a bottle, and talk until the candle gutters." % dish.capitalize())
 	return ""

@@ -190,6 +190,7 @@ func _ready() -> void:
 	test_terrace_drinks()
 	test_pets()
 	test_sandwich_men()
+	test_reveillon()
 	test_bouquinistes_shut()
 	test_met_anniversaries()
 	test_world_soak()
@@ -5048,3 +5049,18 @@ func test_sandwich_men() -> void:
 	check(not sl.sandwich_era(), "gone by 1971")
 	Game.minute = 12 * 60
 	w.queue_free()
+func test_reveillon() -> void:
+	var IV = load("res://scripts/systems/invitations.gd")
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.new_game("custom", {"name": "Noel", "career": "poet", "era": "1925"})
+	Game.relationships["margot"] = 30
+	Game.relationships["jacques"] = 45
+	Game.day = 3 * per + 3
+	check(IV.christmas_eve(), "the day before Christmas")
+	Game.bump("invite_last_day", Game.day - 1)
+	check(IV.morning() and String(IV.today()["npc"]) == "jacques", "your closest friend asks you to the réveillon")
+	Game.minute = 21 * 60
+	IV.perform({})
+	check(Game.relationship("jacques") > 45, "and you go")
+	Game.minute = 12 * 60
+	Game.day = 1
