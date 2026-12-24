@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_sandwich_men()
 	test_bouquinistes_shut()
 	test_met_anniversaries()
 	test_world_soak()
@@ -5027,3 +5028,23 @@ func test_met_anniversaries() -> void:
 	Game.day = 4 + per * 4
 	check(BD.anniversaries().is_empty(), "only on the day")
 	Game.day = 1
+
+
+func test_sandwich_men() -> void:
+	Game.new_game("custom", {"name": "Reclame", "career": "poet", "era": "1887"})
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	Game.weather = "clear"
+	Game.minute = 11 * 60
+	var found := false
+	for i in 2000:
+		sl._step_sandwich(0.1)
+		if sl.walkers.any(func(wk): return wk.get("kind", "") == "sandwich" and (wk["node"] as Node).get_node_or_null("board") != null):
+			found = true
+			break
+	check(found, "a sandwich-man between his boards")
+	Game.era_id = "1971"
+	check(not sl.sandwich_era(), "gone by 1971")
+	Game.minute = 12 * 60
+	w.queue_free()

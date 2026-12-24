@@ -406,6 +406,50 @@ func _step_postman(delta: float) -> void:
 		_note_once("postman", "The postman goes door to door with his satchel. Somebody always runs out to ask if there's anything for them.")
 
 
+## Day 231: sandwich-men, boards front and back with one of the era's bills, walking slowly up
+## and down by day (from the 19th century to the 1930s).
+func sandwich_era() -> bool:
+	return int(Game.era_id) <= 1935
+
+
+func _step_sandwich(delta: float) -> void:
+	var sw: Array = walkers.filter(func(w): return w.get("kind", "") == "sandwich")
+	var h := Game.minute / 60
+	if not sandwich_era() or h < 9 or h >= 18 or raining():
+		for k in sw:
+			k["path"] = []
+		return
+	if sw.is_empty() and rng.randf() < delta * 0.15:
+		var bills: Array = load("res://scripts/world/poster_layer.gd").for_era(Game.era_id)
+		if bills.is_empty():
+			return
+		var bill: Dictionary = bills[rng.randi() % bills.size()]
+		var look := {"coat": "#4a4038", "shirt": "#c8c0b0", "hat": "#2a2420", "skin": skins_pick(), "hair": "#3a2a1a"}
+		var w := _add_walker(false, look, "sandwich")
+		for n in ["umbrella", "paper", "parasol"]:
+			var x = (w["node"] as Node).get_node_or_null(n)
+			if x != null:
+				x.queue_free()
+		var img := Image.create(9, 11, false, Image.FORMAT_RGBA8)
+		img.fill(Color(String(bill.get("bg", "#f0e6c8"))))
+		var fg := Color(String(bill.get("fg", "#202020")))
+		for x in range(1, 8):
+			img.set_pixel(x, 2, fg)
+			img.set_pixel(x, 3, fg)
+		for x in range(2, 7):
+			img.set_pixel(x, 6, fg.lerp(Color(String(bill.get("bg", "#f0e6c8"))), 0.4))
+		for x in range(1, 8):
+			img.set_pixel(x, 9, fg)
+		var board := Sprite2D.new()
+		board.texture = ImageTexture.create_from_image(img)
+		board.position = Vector2(0, -7)
+		board.name = "board"
+		(w["node"] as Node).add_child(board)
+		w["speed"] = 12.0
+		w["bill"] = String(bill.get("text", ""))
+		_note_once("sandwich", "A sandwich-man plods by between two boards: %s." % bill.get("text", ""))
+
+
 func skins_pick() -> String:
 	var sk: Array = cfg.get("skins", ["#e8c4a4"])
 	return String(sk[rng.randi() % sk.size()])
@@ -872,6 +916,7 @@ func _process(delta: float) -> void:
 	_step_sweepers(delta)   # day 220
 	_step_couples(delta)   # day 221
 	_step_postman(delta)   # day 224
+	_step_sandwich(delta)   # day 231
 	_step_boats(delta)
 	_clear_rats()
 	_step_walkers(delta)
