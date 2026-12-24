@@ -4984,7 +4984,8 @@ func test_world_soak() -> void:
 				most = maxi(most, w.street_life.walkers.size())
 				w.player.position += Vector2(9, 0)
 		check(most < 80, "the street in %s stays sane all year (at most %d people)" % [e, most])
-		w.queue_free()
+		remove_child(w)
+		w.free()   # at once, so the soak doesn't pile deferred calls on the message queue
 	Game.weather = "clear"
 	Game.minute = 12 * 60
 	Game.day = 1
