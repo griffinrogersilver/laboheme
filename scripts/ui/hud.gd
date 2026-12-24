@@ -107,9 +107,14 @@ func _ready() -> void:
 	refresh()
 
 
-func refresh() -> void:
+## The help line follows the input in use: keys, a pad or the touchscreen (Android MVP).
+func refresh_help() -> void:
 	if _help != null:
-		_help.text = Keybinds.help_text()
+		_help.text = Keybinds.help_text(load("res://scripts/systems/input_mode.gd").mode)
+
+
+func refresh() -> void:
+	refresh_help()
 	if Game.character_id == "" and Game.display_name == "":
 		return
 	_name.text = "%s · %s %s" % [Game.display_name, Game.career_title(), "(" + Game.career_name() + ")"]

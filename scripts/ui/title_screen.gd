@@ -334,12 +334,19 @@ func _start(id: String, custom: Dictionary) -> void:
 	Game.new_game(id, custom)
 
 
-## Keyboard/gamepad focus on the first enabled button (day 34).
+## Keyboard/gamepad focus on the first enabled button (day 34). Android MVP: in reading order
+## (depth first), so on the character page it's the first "Live this life", not "Back".
 func _focus_first() -> void:
-	var stack: Array = [_content]
-	while not stack.is_empty():
-		var n = stack.pop_front()
-		if n is BaseButton and n.is_visible_in_tree() and not n.disabled:
-			n.grab_focus()
-			return
-		stack.append_array(n.get_children())
+	var b := first_button(_content)
+	if b != null:
+		b.grab_focus()
+
+
+static func first_button(root: Node) -> BaseButton:
+	if root is BaseButton and root.is_visible_in_tree() and not root.disabled:
+		return root
+	for c in root.get_children():
+		var b := first_button(c)
+		if b != null:
+			return b
+	return null

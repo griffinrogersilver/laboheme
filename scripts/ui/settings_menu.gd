@@ -88,7 +88,8 @@ func open_menu() -> void:
 		speed_row.add_child(b)
 	body.add_child(speed_row)
 	body.add_child(_toggle("Large text", "large_text"))
-	body.add_child(_toggle("Fullscreen", "fullscreen"))
+	if not OS.has_feature("mobile"):   # Android MVP: a phone is always full screen
+		body.add_child(_toggle("Fullscreen", "fullscreen"))
 	body.add_child(_toggle("Hints for new players", "hints"))
 	body.add_child(_toggle("Weather effects (rain, snow, fog)", "weather_fx"))
 	var extra := HBoxContainer.new()
