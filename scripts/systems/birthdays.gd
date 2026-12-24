@@ -102,3 +102,27 @@ static func on_talk(npc_id: String) -> bool:
 	Game.relationships[npc_id] = clampi(Game.relationship(npc_id) + WISH, -100, 100)
 	Events.toast.emit("You wish %s a happy birthday." % Data.npcs[npc_id]["name"])
 	return true
+
+
+
+## Day 230: a year (four seasons) since you first met a friend: a line in the morning, and the
+## friendship warms a little.
+static func anniversaries() -> Array:
+	var per := int(Data.weather.get("days_per_season", 14))
+	var year := per * 4
+	var out := []
+	for f in Game.flags:
+		var parts := String(f).split(":")
+		if parts.size() == 5 and parts[0] == "met" and parts[2] == Game.era_id:
+			var d := Game.day - int(parts[3])
+			if d > 0 and d % year == 0 and Game.relationship(parts[1]) >= 25:
+				out.append(parts[1])
+	return out
+
+
+static func anniversary_morning() -> int:
+	var ids := anniversaries()
+	for id in ids:
+		Game.relationships[id] = clampi(Game.relationship(id) + 3, -100, 100)
+		Events.toast.emit("A year ago today you first met %s." % Data.npcs.get(id, {}).get("name", id))
+	return ids.size()

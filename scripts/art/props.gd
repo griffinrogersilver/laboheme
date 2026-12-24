@@ -9,6 +9,7 @@ const T := 16
 const StreetProps := preload("res://scripts/art/street_props.gd")
 const SIZES := {   # kind -> size in tiles
 	"bouquiniste": Vector2i(2, 1),
+	"bouquiniste_shut": Vector2i(2, 1),
 	"plane_tree": Vector2i(3, 3),
 	"peniche": Vector2i(7, 2),
 	"rowboat": Vector2i(2, 1),
@@ -53,6 +54,7 @@ static func texture(kind: String, pal: Dictionary, variant: int = 0) -> ImageTex
 	rng.seed = hash(kind) + variant * 104729
 	match kind:
 		"bouquiniste": _bouquiniste(img, rng)
+		"bouquiniste_shut": _bouquiniste_shut(img)
 		"plane_tree": _plane_tree(img, Color(pal.get("tree", "#2f5a2a")), rng)
 		"peniche": _peniche(img, rng, variant)
 		"rowboat": _rowboat(img, variant)
@@ -102,6 +104,16 @@ static func _bouquiniste(img: Image, rng: RandomNumberGenerator) -> void:
 		x += w + 1
 	_rect(img, 1, 14, 30, 1, IRON)
 	img.set_pixel(15, 11, Color(0.8, 0.7, 0.3))      # padlock
+
+
+## Day 230: the same green box, lid down and padlocked, at night.
+static func _bouquiniste_shut(img: Image) -> void:
+	var green := Color(0.17, 0.33, 0.22)
+	_rect(img, 1, 4, 30, 2, green.lightened(0.1))   # the closed lid
+	_rect(img, 1, 6, 30, 9, green)
+	_rect(img, 1, 14, 30, 1, IRON)
+	_rect(img, 14, 7, 3, 3, Color(0.75, 0.65, 0.3))   # the padlock
+	img.set_pixel(15, 7, Color(0.2, 0.2, 0.2))
 
 
 ## A London plane: mottled trunk, broad canopy.

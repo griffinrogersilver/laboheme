@@ -189,6 +189,10 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_sandwich_men()
+	test_reveillon()
+	test_bouquinistes_shut()
+	test_met_anniversaries()
 	test_world_soak()
 	test_river_mist()
 	test_barrel_organ()
@@ -4980,7 +4984,8 @@ func test_world_soak() -> void:
 				most = maxi(most, w.street_life.walkers.size())
 				w.player.position += Vector2(9, 0)
 		check(most < 80, "the street in %s stays sane all year (at most %d people)" % [e, most])
-		w.queue_free()
+		remove_child(w)
+		w.free()   # at once, so the soak doesn't pile deferred calls on the message queue
 	Game.weather = "clear"
 	Game.minute = 12 * 60
 	Game.day = 1
@@ -5005,3 +5010,58 @@ func test_river_mist() -> void:
 	Game.day = 1
 	Game.minute = 12 * 60
 	w.queue_free()
+
+
+func test_bouquinistes_shut() -> void:
+	var PR = load("res://scripts/art/props.gd")
+	var open_img: Image = PR.texture("bouquiniste", {}).get_image()
+	var shut_img: Image = PR.texture("bouquiniste_shut", {}).get_image()
+	check(open_img.get_size() == shut_img.get_size() and open_img.get_pixel(5, 2) != shut_img.get_pixel(5, 2), "the bouquinistes' boxes close for the night")
+func test_met_anniversaries() -> void:
+	var BD = load("res://scripts/systems/birthdays.gd")
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.new_game("hemingway", {})
+	Game.day = 3
+	Game.talk_to("sylvia")
+	Game.relationships["sylvia"] = 40
+	Game.day = 3 + per * 4
+	check(BD.anniversaries() == ["sylvia"], "a year since you met Sylvia")
+	check(BD.anniversary_morning() == 1 and Game.relationship("sylvia") > 40, "and the friendship warms")
+	Game.day = 4 + per * 4
+	check(BD.anniversaries().is_empty(), "only on the day")
+	Game.day = 1
+
+
+func test_sandwich_men() -> void:
+	Game.new_game("custom", {"name": "Reclame", "career": "poet", "era": "1887"})
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	Game.weather = "clear"
+	Game.minute = 11 * 60
+	var found := false
+	for i in 2000:
+		sl._step_sandwich(0.1)
+		if sl.walkers.any(func(wk): return wk.get("kind", "") == "sandwich" and (wk["node"] as Node).get_node_or_null("board") != null):
+			found = true
+			break
+	check(found, "a sandwich-man between his boards")
+	Game.era_id = "1971"
+	check(not sl.sandwich_era(), "gone by 1971")
+	Game.minute = 12 * 60
+	w.queue_free()
+func test_reveillon() -> void:
+	var IV = load("res://scripts/systems/invitations.gd")
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.new_game("custom", {"name": "Noel", "career": "poet", "era": "1925"})
+	Game.relationships["margot"] = 30
+	Game.relationships["jacques"] = 45
+	Game.day = 3 * per + 3
+	check(IV.christmas_eve(), "the day before Christmas")
+	Game.bump("invite_last_day", Game.day - 1)
+	check(IV.morning() and String(IV.today()["npc"]) == "jacques", "your closest friend asks you to the réveillon")
+	Game.minute = 21 * 60
+	IV.perform({})
+	check(Game.relationship("jacques") > 45, "and you go")
+	Game.minute = 12 * 60
+	Game.day = 1
