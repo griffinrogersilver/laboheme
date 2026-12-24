@@ -3,7 +3,7 @@
 ## What you get
 
 A debug-signed APK, `BohemianParis-debug.apk` (about 55 MB). It runs on arm64 phones and
-tablets with Android 6 or later, and on x86_64 emulators. It's the whole game, not a cut-down
+tablets with a recent Android (7 or later), and on x86_64 emulators. It's the whole game, not a cut-down
 version: every life, every era, saves and the café shift.
 
 ## Installing it
