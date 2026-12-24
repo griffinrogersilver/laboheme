@@ -5099,3 +5099,6 @@ func test_android_input() -> void:
 	check(pg.contains("config/quit_on_go_back=false") and pg.contains('rendering_method.mobile="gl_compatibility"'), "Back doesn't quit, and phones use the compatibility renderer")
 	var ep: String = FileAccess.get_file_as_string("res://export_presets.cfg")
 	check(ep.contains('platform="Android"') and ep.contains("architectures/arm64-v8a=true"), "an Android export preset for arm64 phones")
+	var PRP = load("res://scripts/systems/pad_replay.gd")
+	check(not PRP.wanted(), "the pad replay only runs when the emulator test asks for it")
+	check(PRP.BUTTONS["A"] == JOY_BUTTON_A and PRP.BUTTONS["START"] == JOY_BUTTON_START, "it presses real pad buttons")

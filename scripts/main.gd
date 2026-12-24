@@ -3,6 +3,7 @@ extends Node
 
 const UiKit = preload("res://scripts/ui/ui_kit.gd")
 const InputMode = preload("res://scripts/systems/input_mode.gd")
+const PadReplay = preload("res://scripts/systems/pad_replay.gd")
 const TouchControlsScript = preload("res://scripts/ui/touch_controls.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
 const WorldScript = preload("res://scripts/world/world.gd")
@@ -53,6 +54,8 @@ var settings
 
 func _ready() -> void:
 	InputMode.start()
+	if PadReplay.wanted():   # Android MVP: the emulator test's controller presses
+		add_child(PadReplay.new())
 	add_child(TouchControlsScript.new())   # Android MVP: on-screen buttons on a touchscreen
 	var fx_layer := CanvasLayer.new()
 	fx_layer.layer = 5
