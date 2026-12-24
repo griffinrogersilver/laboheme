@@ -134,11 +134,39 @@ func _register_inputs() -> void:
 		jm.axis = axes[action][0]
 		jm.axis_value = axes[action][1]
 		InputMap.action_add_event(action, jm)
+	# Android MVP: menus on a pad. This Godot's built-in ui_accept has no pad button, so A never
+	# pressed a focused menu button; add A to ui_accept, B to ui_cancel, and the d-pad and left
+	# stick to ui_up/down/left/right where they're missing.
+	_add_pad_button("ui_accept", JOY_BUTTON_A)
+	_add_pad_button("ui_cancel", JOY_BUTTON_B)
+	for ui in [["ui_up", JOY_BUTTON_DPAD_UP, JOY_AXIS_LEFT_Y, -1.0], ["ui_down", JOY_BUTTON_DPAD_DOWN, JOY_AXIS_LEFT_Y, 1.0],
+			["ui_left", JOY_BUTTON_DPAD_LEFT, JOY_AXIS_LEFT_X, -1.0], ["ui_right", JOY_BUTTON_DPAD_RIGHT, JOY_AXIS_LEFT_X, 1.0]]:
+		_add_pad_button(ui[0], ui[1])
+		var has_axis := false
+		for e in InputMap.action_get_events(ui[0]):
+			if e is InputEventJoypadMotion and (e as InputEventJoypadMotion).axis == ui[2]:
+				has_axis = true
+		if not has_axis:
+			var um := InputEventJoypadMotion.new()
+			um.axis = ui[2]
+			um.axis_value = ui[3]
+			InputMap.action_add_event(ui[0], um)
 	if not InputMap.has_action("settings"):
 		InputMap.add_action("settings")
 		var st := InputEventJoypadButton.new()
 		st.button_index = JOY_BUTTON_START
 		InputMap.action_add_event("settings", st)
+
+
+func _add_pad_button(action: String, button: int) -> void:
+	if not InputMap.has_action(action):
+		InputMap.add_action(action)
+	for e in InputMap.action_get_events(action):
+		if e is InputEventJoypadButton and (e as InputEventJoypadButton).button_index == button:
+			return
+	var jb := InputEventJoypadButton.new()
+	jb.button_index = button
+	InputMap.action_add_event(action, jb)
 
 
 func reset_state() -> void:

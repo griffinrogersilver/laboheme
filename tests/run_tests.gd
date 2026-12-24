@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_android_input()
 	test_sandwich_men()
 	test_reveillon()
 	test_bouquinistes_shut()
@@ -5065,3 +5066,56 @@ func test_reveillon() -> void:
 	check(Game.relationship("jacques") > 45, "and you go")
 	Game.minute = 12 * 60
 	Game.day = 1
+
+
+## Android MVP: prompts follow the input in use, the touch controls press the same actions, and
+## the phone's Back button behaves like B.
+func test_android_input() -> void:
+	var IM = load("res://scripts/systems/input_mode.gd")
+	var pad := InputEventJoypadButton.new()
+	pad.button_index = JOY_BUTTON_A
+	pad.pressed = true
+	IM.note(pad)
+	check(IM.mode == "pad" and IM.interact_key() == "A", "on a pad the prompt says A")
+	var touch := InputEventScreenTouch.new()
+	touch.pressed = true
+	IM.note(touch)
+	check(IM.mode == "touch" and IM.interact_key() == "Tap A", "on a touchscreen, tap A")
+	var key := InputEventKey.new()
+	key.keycode = KEY_E
+	key.pressed = true
+	IM.note(key)
+	check(IM.interact_key() == "E", "on a keyboard, E")
+	var tc = load("res://scripts/ui/touch_controls.gd").new()
+	add_child(tc)
+	var actions := []
+	for b in tc.buttons:
+		actions.append(b.action)
+		check(InputMap.has_action(b.action), "the %s button presses a real action" % b.action)
+	check(actions.size() == 7 and actions.has("interact") and actions.has("move_left") and actions.has("ui_close"), "a d-pad and A, B, Y on screen")
+	check(not tc.visible or DisplayServer.is_touchscreen_available(), "only on a touchscreen")
+	tc.queue_free()
+	var pg: String = FileAccess.get_file_as_string("res://project.godot")
+	check(pg.contains("config/quit_on_go_back=false") and pg.contains('rendering_method.mobile="gl_compatibility"'), "Back doesn't quit, and phones use the compatibility renderer")
+	var ep: String = FileAccess.get_file_as_string("res://export_presets.cfg")
+	check(ep.contains('platform="Android"') and ep.contains("architectures/arm64-v8a=true"), "an Android export preset for arm64 phones")
+	var a_accepts := false
+	for e in InputMap.action_get_events("ui_accept"):
+		a_accepts = a_accepts or (e is InputEventJoypadButton and e.button_index == JOY_BUTTON_A)
+	check(a_accepts, "A on a pad presses the focused menu button")
+	var pad_down := InputEventJoypadButton.new()
+	pad_down.button_index = JOY_BUTTON_DPAD_DOWN
+	pad_down.pressed = true
+	check(pad_down.is_action("ui_down"), "and the d-pad moves between buttons")
+	var TS = load("res://scripts/ui/title_screen.gd")
+	var ts = TS.new()
+	add_child(ts)
+	ts.show_characters()
+	var fb = TS.first_button(ts._content)
+	check(fb != null and String(fb.text) != "Back", "on the character page a pad starts on a life, not on Back")
+	ts.queue_free()
+	var KB = load("res://scripts/systems/keybinds.gd")
+	check(KB.help_text("pad").contains("Start menu") and KB.help_text("touch").contains("tap") and KB.help_text().contains("interact"), "the help line names the controls in use")
+	var PRP = load("res://scripts/systems/pad_replay.gd")
+	check(not PRP.wanted(), "the pad replay only runs when the emulator test asks for it")
+	check(PRP.BUTTONS["A"] == JOY_BUTTON_A and PRP.BUTTONS["START"] == JOY_BUTTON_START, "it presses real pad buttons")
