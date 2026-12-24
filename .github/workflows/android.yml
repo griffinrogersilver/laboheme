@@ -1,0 +1,149 @@
+# Bohemian Paris — Android build (MVP)
+#
+# Builds a debug-signed APK (arm64 for phones, x86_64 for the emulator), installs it on an
+# Android emulator, launches it, presses controller buttons through the start screen, and
+# checks the log for script errors.
+#
+# The APK, the emulator screenshots and the log excerpt are kept on the run page (Artifacts)
+# and force-pushed to the `apk-builds` branch, which only ever holds the latest build.
+#
+# Runs on pushes to android/** branches and to main, and by hand from the Actions tab.
+# It is a debug build: installable by sideloading, not for the Play Store.
+
+name: Android
+
+on:
+  push:
+    branches: ["android/**", "main"]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.8"
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Cache Godot and export templates
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-templates
+
+      - name: Download Godot and export templates
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          V="${GODOT_VERSION}-stable"
+          BASE="https://github.com/godotengine/godot/releases/download/${V}"
+          mkdir -p ~/godot ~/.local/share/godot/export_templates
+          wget -q "${BASE}/Godot_v${V}_linux.x86_64.zip" -O /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${V}_linux.x86_64 ~/godot/godot
+          wget -q "${BASE}/Godot_v${V}_export_templates.tpz" -O /tmp/t.tpz
+          unzip -q /tmp/t.tpz -d /tmp/t
+          mv /tmp/t/templates ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+
+      - name: Debug keystore and editor settings
+        run: |
+          set -e
+          keytool -genkeypair -v -keystore ~/debug.keystore -storepass android -alias androiddebugkey \
+            -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          mkdir -p ~/.config/godot
+          for f in editor_settings-4.tres editor_settings-${GODOT_VERSION}.tres; do
+            cat > ~/.config/godot/$f <<EOS
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "$SDK"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          export/android/debug_keystore = "$HOME/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          EOS
+            sed -i 's/^          //' ~/.config/godot/$f
+          done
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$HOME/debug.keystore" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
+          cat ~/.config/godot/editor_settings-4.tres
+
+      - name: Import project
+        run: ~/godot/godot --headless --path . --import || true
+
+      - name: Export the APK
+        run: |
+          set -o pipefail
+          mkdir -p export/android
+          ~/godot/godot --headless --path . --export-debug "Android" export/android/BohemianParis-debug.apk 2>&1 | tee export_log.txt
+          ls -la export/android
+          test -s export/android/BohemianParis-debug.apk
+
+      - name: Keep the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: |
+            export/android/BohemianParis-debug.apk
+            export_log.txt
+
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run it on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: google_apis
+          profile: pixel_4
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          disable-animations: true
+          script: bash tools/android_smoke.sh export/android/BohemianParis-debug.apk emulator_out
+
+      - name: Keep the emulator results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-emulator
+          path: emulator_out
+          if-no-files-found: ignore
+
+      - name: Publish the build to the apk-builds branch
+        if: always() && hashFiles('export/android/BohemianParis-debug.apk') != ''
+        run: |
+          set -e
+          mkdir -p /tmp/pub && cp export/android/BohemianParis-debug.apk /tmp/pub/
+          [ -d emulator_out ] && cp -r emulator_out /tmp/pub/ || true
+          cd /tmp/pub
+          cat > README.md <<EOS
+          # Latest Android build of Bohemian Paris
+
+          Built from ${GITHUB_SHA::7} on ${GITHUB_REF_NAME}, $(date -u +"%Y-%m-%d %H:%M UTC").
+          Debug-signed APK; install by sideloading. This branch is force-pushed on every build.
+          EOS
+          sed -i 's/^          //' README.md
+          git init -q -b apk-builds
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A && git commit -qm "Android build from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" apk-builds

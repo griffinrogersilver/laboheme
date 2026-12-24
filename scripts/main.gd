@@ -2,6 +2,8 @@ extends Node
 ## Root scene: builds the world, the player and every UI layer, and routes global input.
 
 const UiKit = preload("res://scripts/ui/ui_kit.gd")
+const InputMode = preload("res://scripts/systems/input_mode.gd")
+const TouchControlsScript = preload("res://scripts/ui/touch_controls.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
 const WorldScript = preload("res://scripts/world/world.gd")
 const PlayerScript = preload("res://scripts/world/player.gd")
@@ -50,6 +52,7 @@ var settings
 
 
 func _ready() -> void:
+	add_child(TouchControlsScript.new())   # Android MVP: on-screen buttons on a touchscreen
 	var fx_layer := CanvasLayer.new()
 	fx_layer.layer = 5
 	add_child(fx_layer)
@@ -183,10 +186,25 @@ func _process(_delta: float) -> void:
 		StreetNotes.read(note)
 	var npc = world.npc_near(player.position)
 	if npc != null:
-		hud.prompt.text = "E — talk to %s" % Data.npcs.get(npc.npc_id, {}).get("name", "")
+		hud.prompt.text = "%s — talk to %s" % [InputMode.interact_key(), Data.npcs.get(npc.npc_id, {}).get("name", "")]
 		return
 	var loc: String = world.location_near(player.position)
-	hud.prompt.text = "E — %s" % Data.location_name(loc, Game.era_id) if loc != "" else ""
+	hud.prompt.text = "%s — %s" % [InputMode.interact_key(), Data.location_name(loc, Game.era_id)] if loc != "" else ""
+
+
+## Android MVP: remember whether the player is on keys, a pad or the touchscreen.
+func _input(event: InputEvent) -> void:
+	InputMode.note(event)
+
+
+## Android MVP: the phone's Back button (or gesture) closes what's open, like B on a pad; with
+## nothing open it brings up the menu instead of quitting the game.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		var ev := InputEventAction.new()
+		ev.action = "ui_close"
+		ev.pressed = true
+		Input.parse_input_event(ev)
 
 
 func _unhandled_input(event: InputEvent) -> void:
