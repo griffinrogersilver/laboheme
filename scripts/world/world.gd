@@ -172,7 +172,10 @@ func _draw() -> void:
 	for p in scene.props:
 		if not scene.prop_in_era(p, Game.era_id):
 			continue   # v3.2: e.g. the Sacré-Cœur's scaffolding only from 1875
-		draw_texture(Props.texture(p["kind"], palette, int(p.get("variant", 0))), Vector2(int(p["x"]) * T, int(p["y"]) * T))
+		var kind := String(p["kind"])
+		if kind == "bouquiniste" and _lit > 0.0:
+			kind = "bouquiniste_shut"   # day 230: the green boxes are locked up for the night
+		draw_texture(Props.texture(kind, palette, int(p.get("variant", 0))), Vector2(int(p["x"]) * T, int(p["y"]) * T))
 
 
 func _rebuild_labels() -> void:

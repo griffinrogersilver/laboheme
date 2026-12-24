@@ -189,6 +189,7 @@ func _ready() -> void:
 	test_timelines()
 	test_terrace_drinks()
 	test_pets()
+	test_bouquinistes_shut()
 	test_world_soak()
 	test_river_mist()
 	test_barrel_organ()
@@ -5005,3 +5006,10 @@ func test_river_mist() -> void:
 	Game.day = 1
 	Game.minute = 12 * 60
 	w.queue_free()
+
+
+func test_bouquinistes_shut() -> void:
+	var PR = load("res://scripts/art/props.gd")
+	var open_img: Image = PR.texture("bouquiniste", {}).get_image()
+	var shut_img: Image = PR.texture("bouquiniste_shut", {}).get_image()
+	check(open_img.get_size() == shut_img.get_size() and open_img.get_pixel(5, 2) != shut_img.get_pixel(5, 2), "the bouquinistes' boxes close for the night")

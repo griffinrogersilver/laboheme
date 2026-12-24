@@ -1210,3 +1210,5 @@ The Morris columns and poster walls carry a real production that was on in each 
 - Pagnol's Topaze at the Variétés (from 1928).
 - Genet's The Maids at the Athénée (April 1947).
 - Ionesco at the Huchette (since 1957).
+
+The bouquinistes (day 230): the booksellers' green boxes on the parapets are opened in the day and padlocked shut at night, as they still are.
