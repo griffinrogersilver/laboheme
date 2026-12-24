@@ -16,7 +16,8 @@ adb push /tmp/pad_test.txt /data/local/tmp/pad_test.txt
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
 sleep 8
 adb shell am force-stop "$PKG"
-adb shell run-as "$PKG" sh -c "mkdir -p files && cp /data/local/tmp/pad_test.txt files/pad_test.txt && ls -la files"
+adb shell chmod 644 /data/local/tmp/pad_test.txt
+adb shell "run-as $PKG sh -c 'mkdir -p files; cp /data/local/tmp/pad_test.txt files/pad_test.txt; ls -la files'" | tee "$OUT/run_as.txt"
 adb logcat -c
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
