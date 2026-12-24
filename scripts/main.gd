@@ -2,6 +2,8 @@ extends Node
 ## Root scene: builds the world, the player and every UI layer, and routes global input.
 
 const UiKit = preload("res://scripts/ui/ui_kit.gd")
+const ScreenFit = preload("res://scripts/systems/screen_fit.gd")
+const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const InputMode = preload("res://scripts/systems/input_mode.gd")
 const PadReplay = preload("res://scripts/systems/pad_replay.gd")
 const TouchControlsScript = preload("res://scripts/ui/touch_controls.gd")
@@ -56,7 +58,9 @@ func _ready() -> void:
 	InputMode.start()
 	if PadReplay.wanted():   # Android MVP: the emulator test's controller presses
 		add_child(PadReplay.new())
-	add_child(TouchControlsScript.new())   # Android MVP: on-screen buttons on a touchscreen
+	var touch := TouchControlsScript.new()   # Android MVP: on-screen buttons on a touchscreen
+	touch.layout_wanted.connect(_on_touch_layout)
+	add_child(touch)
 	var fx_layer := CanvasLayer.new()
 	fx_layer.layer = 5
 	add_child(fx_layer)
@@ -91,6 +95,8 @@ func _ready() -> void:
 	story = StoryScript.new()
 	ui_root.add_child(story)
 
+	_fit_hud()
+	get_viewport().size_changed.connect(_fit_hud)
 	Events.game_started.connect(_on_game_started)
 	Events.game_over.connect(_on_game_over)
 	Events.location_opened.connect(func(id): action_menu.open_location(id))
@@ -118,6 +124,18 @@ func _ready() -> void:
 	Events.day_started.connect(func(_d): Invitations.morning())   # day 219: suppers
 	Events.day_started.connect(func(_d): Festivals.morning())   # day 211: the year's festivals
 	Events.minigame_requested.connect(_open_demon)
+
+
+func _on_touch_layout(on: bool) -> void:
+	if hud != null:
+		hud.set_touch_layout(on)
+
+
+## Day 234: the HUD keeps clear of a phone's camera cut-out; the world still fills the screen.
+func _fit_hud() -> void:
+	var inset := ScreenFit.insets(get_viewport())
+	hud.offset_left = inset.x
+	hud.offset_right = -inset.y
 
 
 func _on_game_started() -> void:
@@ -218,12 +236,23 @@ func _process_android_log(delta: float) -> void:
 	_beat += delta
 	if _beat >= 5.0:
 		_beat = 0.0
-		print("BP: fps=%d running=%s ui_lock=%d" % [Engine.get_frames_per_second(), Game.running, Game.ui_lock])
+		# Day 234: script time per frame and draw calls tell a slow game from a slow emulator GPU.
+		print("BP: fps=%d running=%s ui_lock=%d cpu_ms=%.1f physics_ms=%.1f draws=%d view=%s player=%s" % [
+			Engine.get_frames_per_second(), Game.running, Game.ui_lock,
+			Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
+			Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0,
+			int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
+			str(get_viewport().get_visible_rect().size), str(player.position.round()) if player != null else "-"])
 
 
 ## Android MVP: the phone's Back button (or gesture) closes what's open, like B on a pad; with
 ## nothing open it brings up the menu instead of quitting the game.
+## Day 234: when the app goes to the background, keep your place in the resume file.
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED and Game.running:
+		var ok := SaveLoad.save_resume()
+		if _android_log:
+			print("BP: paused, resume saved=%s day=%d minute=%d" % [ok, Game.day, Game.minute])
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		var ev := InputEventAction.new()
 		ev.action = "ui_close"

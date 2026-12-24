@@ -64,11 +64,33 @@ jobs:
           unzip -q /tmp/t.tpz -d /tmp/t
           mv /tmp/t/templates ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
 
+      - name: Keep the signing key between builds
+        uses: actions/cache@v4
+        with:
+          path: ~/bp-key
+          key: bp-debug-key-v1
+
       - name: Debug keystore and editor settings
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_B64 }}
         run: |
           set -e
-          keytool -genkeypair -v -keystore ~/debug.keystore -storepass android -alias androiddebugkey \
-            -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          # The same key every time (day 234), so a new APK installs over the last one and keeps the
+          # saves: the owner's secret if it's set, else the key kept in the cache, else a new one.
+          # The key is never in the repository, which is public.
+          mkdir -p ~/bp-key
+          if [ -n "${KEYSTORE_B64:-}" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > ~/bp-key/debug.keystore
+            echo "signing with the ANDROID_DEBUG_KEYSTORE_B64 secret"
+          elif [ -s ~/bp-key/debug.keystore ]; then
+            echo "signing with the cached key"
+          else
+            echo "::warning::New signing key. An older APK has to be uninstalled before this one installs."
+            keytool -genkeypair -keystore ~/bp-key/debug.keystore -storepass android -alias androiddebugkey \
+              -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          cp ~/bp-key/debug.keystore ~/debug.keystore
+          keytool -list -v -keystore ~/debug.keystore -storepass android | grep "SHA256:"
           SDK="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
           mkdir -p ~/.config/godot
           for f in editor_settings-4.tres editor_settings-${GODOT_VERSION}.tres; do

@@ -39,13 +39,9 @@ func open_modal() -> void:
 
 ## Gives keyboard/gamepad focus to the first enabled button, so menus work without a mouse.
 func _focus_first() -> void:
-	var stack: Array = [self]
-	while not stack.is_empty():
-		var n = stack.pop_front()
-		if n is BaseButton and n.is_visible_in_tree() and not n.disabled:
-			n.grab_focus()
-			return
-		stack.append_array(n.get_children())
+	var b := UiKit.first_button(self)
+	if b != null:
+		b.grab_focus()
 
 
 func close_modal() -> void:

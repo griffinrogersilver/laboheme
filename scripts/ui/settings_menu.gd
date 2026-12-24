@@ -3,6 +3,7 @@ extends "res://scripts/ui/modal.gd"
 ## fullscreen, save / load / quit. Persisted in user://settings.cfg.
 
 const Lives = preload("res://scripts/systems/lives.gd")
+const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const Keybinds = preload("res://scripts/systems/keybinds.gd")
 const Help = preload("res://scripts/systems/help.gd")
 const PATH := "user://settings.cfg"
@@ -56,7 +57,10 @@ func apply_all() -> void:
 		Keybinds.from_dict(values["keys"])
 	if values["pad"] is Dictionary:
 		Keybinds.pad_from_dict(values["pad"])
-	var mode := DisplayServer.WINDOW_MODE_FULLSCREEN if values["fullscreen"] else DisplayServer.WINDOW_MODE_WINDOWED
+	# Day 234: a phone is always full screen. "Windowed" there means the status bar and the
+	# navigation buttons come back, which is what the first APK did.
+	var full: bool = bool(values["fullscreen"]) or OS.has_feature("mobile")
+	var mode := DisplayServer.WINDOW_MODE_FULLSCREEN if full else DisplayServer.WINDOW_MODE_WINDOWED
 	if DisplayServer.get_name() != "headless" and DisplayServer.window_get_mode() != mode:
 		DisplayServer.window_set_mode(mode)
 
@@ -102,10 +106,17 @@ func open_menu() -> void:
 		row2.add_child(UiKit.button("Save game", func(): Game.save_game(), 8))
 		row2.add_child(UiKit.button("Really retire? Press again" if _retire_armed else "Retire…", _retire, 8))
 	row2.add_child(UiKit.button("Load game", _load, 8))
-	row2.add_child(UiKit.button("Quit", func(): get_tree().quit(), 8))
+	row2.add_child(UiKit.button("Quit", _quit, 8))
 	body.add_child(row2)
 	body.add_child(UiKit.button("Resume", close_modal))
 	_focus_first()
+
+
+## Day 234: leaving on a phone keeps your place, like switching apps does.
+func _quit() -> void:
+	if OS.has_feature("mobile"):
+		SaveLoad.save_resume()
+	get_tree().quit()
 
 
 ## Day 77: How to play, inside Settings.

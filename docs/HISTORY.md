@@ -544,6 +544,19 @@ café can play it.
   Barbara Ehrlich White, *Renoir*, 1984). Hemingway at San Fermín, July 1929; the Fitzgeralds at
   Cannes, summer 1929 (Bruccoli).
 
+## Day 234: timeline and poster dates looked up
+
+- Kiki's sold-out show of paintings at the Galerie Au Sacre du Printemps, 1927 (Metropolitan
+  Museum, Modern Art Index Project; Kunstmuseum Basel).
+- Picasso's three first pieces at Madoura, July 1946; sustained work from summer 1947 (Museu
+  Picasso, Barcelona; picasso.fr).
+- La Rose Rouge at 53 rue de la Harpe from 1947, at 76 rue de Rennes from September 1948
+  (data.bnf.fr; paris.fr). Le Tabou, 33 rue Dauphine, 11 April 1947.
+- Colette in the Académie Goncourt, May 1945, president 1949 (Universalis); Judith Gautier the
+  first woman there, 1910 (Classiques Garnier).
+- Stein's Bilignin lease and her poodle Basket, 1929 (National Portrait Gallery, Smithsonian).
+- Púbol: deed dated 1 June 1970; work there from 1969 (Fundació Gala-Salvador Dalí).
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.

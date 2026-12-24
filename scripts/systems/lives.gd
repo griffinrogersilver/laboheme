@@ -45,6 +45,8 @@ static func retire() -> Dictionary:
 	if move_save and FileAccess.file_exists(live_path):
 		var dest := retired_save_path if SaveLoad.slot == 1 else retired_save_path.replace(".json", "_%d.json" % SaveLoad.slot)
 		DirAccess.rename_absolute(live_path, dest)
+	if move_save:
+		SaveLoad.clear_resume(SaveLoad.slot)   # day 234: a retired life can't be resumed
 	Game.log_event("Retired after %d days." % Game.day)
 	Game.running = false
 	Game.ui_lock = 0
