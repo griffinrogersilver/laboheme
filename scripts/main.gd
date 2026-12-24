@@ -200,7 +200,10 @@ func _process(_delta: float) -> void:
 
 ## Android MVP: remember whether the player is on keys, a pad or the touchscreen.
 func _input(event: InputEvent) -> void:
+	var was := InputMode.mode
 	InputMode.note(event)
+	if InputMode.mode != was and hud != null:
+		hud.refresh_help()
 	if _android_log and (event is InputEventKey or event is InputEventScreenTouch or event is InputEventJoypadButton) and event.is_pressed():
 		print("BP: input %s" % event.as_text())
 

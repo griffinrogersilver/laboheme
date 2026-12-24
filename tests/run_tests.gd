@@ -5114,6 +5114,8 @@ func test_android_input() -> void:
 	var fb = TS.first_button(ts._content)
 	check(fb != null and String(fb.text) != "Back", "on the character page a pad starts on a life, not on Back")
 	ts.queue_free()
+	var KB = load("res://scripts/systems/keybinds.gd")
+	check(KB.help_text("pad").contains("Start menu") and KB.help_text("touch").contains("tap") and KB.help_text().contains("interact"), "the help line names the controls in use")
 	var PRP = load("res://scripts/systems/pad_replay.gd")
 	check(not PRP.wanted(), "the pad replay only runs when the emulator test asks for it")
 	check(PRP.BUTTONS["A"] == JOY_BUTTON_A and PRP.BUTTONS["START"] == JOY_BUTTON_START, "it presses real pad buttons")
