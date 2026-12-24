@@ -1,6 +1,6 @@
-# Status — day 233, 23 December 2026 (night)
+# Status — day 234, 24 December 2026
 
-**Stopping point:** `main` is green (about 7030 engine tests in CI; PC smoke run clean on day 212). Nothing is half-done. **v3.5.0 is published** (the Gallery); before it, v3.4.0 (https://github.com/griffinrogersilver/laboheme/releases/tag/v3.4.0,
+**Stopping point:** `main` is green (7445 engine tests in CI). Nothing is half-done. **v3.5.0 is published** (the Gallery); before it, v3.4.0 (https://github.com/griffinrogersilver/laboheme/releases/tag/v3.4.0,
 both Windows builds), as the owner asked; its notes are docs/release-notes-v3.4.0.md (the
 GitHub page shows only the changelog link: paste the notes in if wanted).
 
@@ -8,6 +8,7 @@ GitHub page shows only the changelog link: paste the notes in if wanted).
 |---|---|
 | Waiting on the owner | #13 encores and #14 Gallery picks (Gallery on hold). #15 settled (A + B). |
 | Android (day 233) | A debug APK built and tested on an emulator in CI on every push to android/** and main (`.github/workflows/android.yml`; latest build on the `apk-builds` branch). Controller and touch both work; see docs/ANDROID.md. Not signed for the Play Store. |
+| New (day 234) | Android 0.2.0: really full screen, wide screens filled, your place kept in the background, touch buttons clear of the stats, a stricter emulator test, updates that install over each other. Six timeline facts looked up; three corrected. |
 | New (days 229–233) | River mist, the CI script-error guard fixed, a soak test, bookstalls shut at night, a year since you met, sandwich-men, the réveillon, the message-queue fix, the Android MVP. |
 | New (days 224–228) | Moths round the lamps, café slates with the plat du jour, the postman, the diary by day, what's playing on the Morris columns, your places, gifts (and who loves which), snowballs, errands on the HUD, the barrel organ, thanks for every favour done. Detail in docs/progress/days-224-228.md. |
 | New (days 219–223) | Dresses by era, suppers with friends, parasols, washing, morning sweepers, weather talk, buses, street lamps by era, evening couples, anglers, the date you met each person, chimney smoke, Sunday crowds, regulars, the Montmartre grape harvest. Detail in docs/progress/days-219-223.md. |
