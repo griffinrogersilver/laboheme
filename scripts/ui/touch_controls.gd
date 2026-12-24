@@ -4,7 +4,7 @@ extends CanvasLayer
 ## actions the keyboard and the pad do, so nothing else needs to know about them. They show only
 ## on a touchscreen, and hide while a controller is connected or being used.
 
-const R := 22.0
+const R := 17.0
 var buttons: Array = []
 var _root: Node2D
 
@@ -15,23 +15,23 @@ func _ready() -> void:
 	add_child(_root)
 	var vp := Vector2(640, 360)
 	# The d-pad, bottom left.
-	var c := Vector2(62, vp.y - 62)
-	_add("move_up", c + Vector2(0, -R * 1.5), "^")
-	_add("move_down", c + Vector2(0, R * 1.5), "v")
-	_add("move_left", c + Vector2(-R * 1.5, 0), "<")
-	_add("move_right", c + Vector2(R * 1.5, 0), ">")
+	var c := Vector2(70, vp.y - 70)
+	_add("move_up", c + Vector2(0, -R * 1.75), "^")
+	_add("move_down", c + Vector2(0, R * 1.75), "v")
+	_add("move_left", c + Vector2(-R * 1.75, 0), "<")
+	_add("move_right", c + Vector2(R * 1.75, 0), ">")
 	# The face buttons, bottom right.
-	var f := Vector2(vp.x - 70, vp.y - 66)
-	_add("interact", f + Vector2(R * 1.3, 0), "A")
-	_add("ui_close", f + Vector2(0, R * 1.3), "B")
-	_add("journal", f + Vector2(0, -R * 1.3), "Y")
+	var f := Vector2(vp.x - 80, vp.y - 70)
+	_add("interact", f + Vector2(R * 1.9, 0), "A")
+	_add("ui_close", f + Vector2(0, R * 1.9), "B")
+	_add("journal", f + Vector2(0, -R * 1.9), "Y")
 	_refresh()
 	Input.joy_connection_changed.connect(func(_d, _c): _refresh())
 
 
 func _add(action: String, center: Vector2, glyph: String) -> void:
 	var b := TouchScreenButton.new()
-	b.texture_normal = _disc(Color(1, 1, 1, 0.22))
+	b.texture_normal = _disc(Color(1, 1, 1, 0.16))
 	b.texture_pressed = _disc(Color(1, 0.9, 0.6, 0.45))
 	b.action = action
 	b.passby_press = action.begins_with("move_")   # slide a thumb across the d-pad
@@ -71,8 +71,19 @@ static func _disc(col: Color) -> ImageTexture:
 	return _discs[key]
 
 
+## Hidden on the title screen (you tap its buttons), and whenever a controller is in use.
 func _refresh() -> void:
-	visible = load("res://scripts/systems/input_mode.gd").show_touch()
+	visible = Game.running and load("res://scripts/systems/input_mode.gd").show_touch()
+
+
+var _check := 0.0
+
+
+func _process(delta: float) -> void:
+	_check -= delta
+	if _check <= 0.0:
+		_check = 0.5
+		_refresh()
 
 
 func _input(event: InputEvent) -> void:
