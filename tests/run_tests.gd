@@ -190,6 +190,7 @@ func _ready() -> void:
 	test_terrace_drinks()
 	test_pets()
 	test_bouquinistes_shut()
+	test_met_anniversaries()
 	test_world_soak()
 	test_river_mist()
 	test_barrel_organ()
@@ -5013,3 +5014,16 @@ func test_bouquinistes_shut() -> void:
 	var open_img: Image = PR.texture("bouquiniste", {}).get_image()
 	var shut_img: Image = PR.texture("bouquiniste_shut", {}).get_image()
 	check(open_img.get_size() == shut_img.get_size() and open_img.get_pixel(5, 2) != shut_img.get_pixel(5, 2), "the bouquinistes' boxes close for the night")
+func test_met_anniversaries() -> void:
+	var BD = load("res://scripts/systems/birthdays.gd")
+	var per := int(Data.weather.get("days_per_season", 14))
+	Game.new_game("hemingway", {})
+	Game.day = 3
+	Game.talk_to("sylvia")
+	Game.relationships["sylvia"] = 40
+	Game.day = 3 + per * 4
+	check(BD.anniversaries() == ["sylvia"], "a year since you met Sylvia")
+	check(BD.anniversary_morning() == 1 and Game.relationship("sylvia") > 40, "and the friendship warms")
+	Game.day = 4 + per * 4
+	check(BD.anniversaries().is_empty(), "only on the day")
+	Game.day = 1

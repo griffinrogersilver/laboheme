@@ -104,6 +104,7 @@ func _ready() -> void:
 	Events.day_started.connect(func(_d): Letters.morning())   # day 211: the post
 	Events.day_started.connect(func(_d): Birthdays.morning())   # day 212: your birthday
 	Events.day_started.connect(func(_d): Birthdays.friends_morning())   # and your friends'
+	Events.day_started.connect(func(_d): Birthdays.anniversary_morning())   # day 230: a year since you met
 	Events.dialogue_requested.connect(func(id): Birthdays.on_talk(id))
 	Events.dialogue_requested.connect(func(id): Gifts.on_talk(id))   # day 226
 	Events.day_started.connect(func(_d): Favours.morning())   # day 212: favours
