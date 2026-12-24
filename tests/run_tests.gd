@@ -5099,6 +5099,14 @@ func test_android_input() -> void:
 	check(pg.contains("config/quit_on_go_back=false") and pg.contains('rendering_method.mobile="gl_compatibility"'), "Back doesn't quit, and phones use the compatibility renderer")
 	var ep: String = FileAccess.get_file_as_string("res://export_presets.cfg")
 	check(ep.contains('platform="Android"') and ep.contains("architectures/arm64-v8a=true"), "an Android export preset for arm64 phones")
+	var a_accepts := false
+	for e in InputMap.action_get_events("ui_accept"):
+		a_accepts = a_accepts or (e is InputEventJoypadButton and e.button_index == JOY_BUTTON_A)
+	check(a_accepts, "A on a pad presses the focused menu button")
+	var pad_down := InputEventJoypadButton.new()
+	pad_down.button_index = JOY_BUTTON_DPAD_DOWN
+	pad_down.pressed = true
+	check(pad_down.is_action("ui_down"), "and the d-pad moves between buttons")
 	var PRP = load("res://scripts/systems/pad_replay.gd")
 	check(not PRP.wanted(), "the pad replay only runs when the emulator test asks for it")
 	check(PRP.BUTTONS["A"] == JOY_BUTTON_A and PRP.BUTTONS["START"] == JOY_BUTTON_START, "it presses real pad buttons")
