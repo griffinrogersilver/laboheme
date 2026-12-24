@@ -5107,6 +5107,13 @@ func test_android_input() -> void:
 	pad_down.button_index = JOY_BUTTON_DPAD_DOWN
 	pad_down.pressed = true
 	check(pad_down.is_action("ui_down"), "and the d-pad moves between buttons")
+	var TS = load("res://scripts/ui/title_screen.gd")
+	var ts = TS.new()
+	add_child(ts)
+	ts.show_characters()
+	var fb = TS.first_button(ts._content)
+	check(fb != null and String(fb.text) != "Back", "on the character page a pad starts on a life, not on Back")
+	ts.queue_free()
 	var PRP = load("res://scripts/systems/pad_replay.gd")
 	check(not PRP.wanted(), "the pad replay only runs when the emulator test asks for it")
 	check(PRP.BUTTONS["A"] == JOY_BUTTON_A and PRP.BUTTONS["START"] == JOY_BUTTON_START, "it presses real pad buttons")
