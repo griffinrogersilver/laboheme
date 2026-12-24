@@ -27,9 +27,39 @@ func show_note(text: String) -> void:
 	if note.text != text:
 		note.text = text
 		note_box.visible = text != ""
-		note_box.size = Vector2(232, 0)
+		_place_note()
 var _toasts
 var _help: Label
+
+
+static func _anchor(c: Control, ax: float, ay: float, r: Rect2) -> void:
+	c.anchor_left = ax
+	c.anchor_right = ax
+	c.anchor_top = ay
+	c.anchor_bottom = ay
+	c.offset_left = r.position.x
+	c.offset_top = r.position.y
+	c.offset_right = r.end.x
+	c.offset_bottom = r.end.y
+
+
+## Captions sit in the free space right of the needs and grow upwards.
+func _place_note() -> void:
+	_anchor(note_box, 0.0, 1.0, Rect2(162, -116, 232, 0))
+
+
+## Day 234: with the on-screen buttons showing, the stat hub moves up out of the d-pad's way and
+## the notices move clear of A, B and Y.
+var _touch_layout := false
+
+
+func set_touch_layout(on: bool) -> void:
+	if on == _touch_layout:
+		return
+	_touch_layout = on
+	stat_hub.offset_bottom = -132.0 if on else -14.0
+	stat_hub.offset_top = stat_hub.offset_bottom - StatHub.SIZE.y
+	_anchor(_toasts, 1.0, 1.0, Rect2(-240, -190 if on else -130, ToastStack.WIDTH, 60))
 
 
 func _ready() -> void:
@@ -66,8 +96,8 @@ func _ready() -> void:
 	prompt.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	prompt.add_theme_constant_override("outline_size", 4)
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	prompt.size = Vector2(360, 14)
-	prompt.position = Vector2(140, 300)
+	# Day 234: everything hangs off an edge or the middle, so the HUD fits any screen shape.
+	_anchor(prompt, 0.5, 1.0, Rect2(-180, -60, 360, 14))
 	add_child(prompt)
 	note_box = PanelContainer.new()   # day 122: in the free space between the needs and the toasts
 	var sb := StyleBoxFlat.new()
@@ -75,10 +105,9 @@ func _ready() -> void:
 	sb.set_content_margin_all(4)
 	sb.set_corner_radius_all(3)
 	note_box.add_theme_stylebox_override("panel", sb)
-	note_box.position = Vector2(162, 244)
 	note_box.custom_minimum_size = Vector2(232, 0)
-	note_box.size = Vector2(232, 0)
 	note_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_place_note()
 	note_box.visible = false
 	note = UiKit.label("", 8, Color(0.95, 0.9, 0.78))
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -89,14 +118,13 @@ func _ready() -> void:
 	_help = UiKit.label(Keybinds.help_text(), 6, Color(0.85, 0.8, 0.7))
 	_help.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	_help.add_theme_constant_override("outline_size", 3)
-	_help.position = Vector2(155, 348)
+	_anchor(_help, 0.0, 1.0, Rect2(155, -12, 300, 10))
 	add_child(_help)
 
 	add_child(TimeHub.new())   # day 95: time, day and season live in the top-right hub
 
 	_toasts = ToastStack.new()
-	_toasts.position = Vector2(400, 230)
-	_toasts.size = Vector2(ToastStack.WIDTH, 60)
+	_anchor(_toasts, 1.0, 1.0, Rect2(-240, -130, ToastStack.WIDTH, 60))
 	add_child(_toasts)
 
 	Events.stats_changed.connect(refresh)

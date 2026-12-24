@@ -96,6 +96,18 @@ static func centered_panel(min_size: Vector2) -> PanelContainer:
 	return p
 
 
+## Day 234: the first button you can press under `root`, in reading order, for pad and keyboard
+## focus. The title screen and every modal use this one.
+static func first_button(root: Node) -> BaseButton:
+	if root is BaseButton and root.is_visible_in_tree() and not root.disabled:
+		return root
+	for c in root.get_children():
+		var b := first_button(c)
+		if b != null:
+			return b
+	return null
+
+
 static func clear(node: Node) -> void:
 	for c in node.get_children():
 		node.remove_child(c)

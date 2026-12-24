@@ -9,3 +9,7 @@ screenshots/*.txt
 
 # Day 54: request file for addons/test_trigger
 .run_scene
+
+# Signing keys never go in the repository (it is public)
+*.keystore
+*.jks

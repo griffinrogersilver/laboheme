@@ -18,6 +18,16 @@ Because it's debug-signed, Play Protect may warn about an unknown developer. "In
 anyway" is fine for this build. A store build would need a release key; that's a decision
 for later.
 
+**Coming from 0.1.0?** Uninstall it first, once. Its signing key no longer exists, so Android
+won't install a newer build over it, and uninstalling removes its saves. Later builds are meant
+to share one key (see "The signing key") and install over each other.
+
+## Leaving the game
+
+When you switch apps, lock the phone or take a call, the game keeps your place in a file of its
+own (`save_N_resume.json`). "Continue your life" uses that or your own save, whichever is newer.
+It never overwrites your own save, and saving by hand or retiring a life clears it.
+
 ## Playing with a controller
 
 Pair the controller in Android's Bluetooth settings (or plug it in by USB-C), then start the
@@ -39,7 +49,8 @@ You can rebind buttons in Settings → Controls.
 ## Playing by touch
 
 With no controller connected, an on-screen d-pad appears bottom left, with A, B and Y
-bottom right. Menus and story cards are tapped directly. The phone's Back gesture works like B.
+bottom right, and the stats panel moves up out of their way. The buttons hide while a menu or
+story card is open. Menus and story cards are tapped directly. The phone's Back gesture works like B.
 
 ## How it's built and tested
 
@@ -47,20 +58,37 @@ bottom right. Menus and story cards are tapped directly. The phone's Back gestur
   mode. Phones use the Compatibility renderer.
 - `.github/workflows/android.yml` builds the APK on every push to `android/**` and to
   `main`, and on demand from the Actions tab.
-- Each build is installed on an Android 11 emulator and run in two ways:
-  - **With a controller:** the emulator has no gamepad, so the game replays real pad-button
-    events through Godot's input (debug builds only; see `scripts/systems/pad_replay.gd`).
-    The run goes from the title screen into a life, walks, opens the journal and the menu,
-    and must end with a life running.
-  - **By touch and keys:** taps and key presses go through the title screen.
-- Each run checks the log for script errors.
+- Each build is installed on an Android 11 emulator (2280x1080) and `tools/android_smoke.sh`
+  fails the build unless all of these hold:
+  - **Controller:** from the title into a new life. The emulator has no gamepad, so the game
+    replays real pad-button events through Godot's input (debug builds only; see
+    `scripts/systems/pad_replay.gd`).
+  - **Home button:** the resume file is written and the player's own save is left alone.
+  - **After being killed:** "Continue your life" brings the life back.
+  - **Touch:** a tap starts the life and holding the d-pad moves the player.
+  - The picture has the shape of the screen, there are no script errors, and the game is
+    still running at the end.
 - The APK, the screenshots and the logs are pushed to the `apk-builds` branch, which only
   ever holds the latest build.
+
+## The signing key
+
+Android only installs an update signed with the same key. The repository is public, so the key is
+never committed (`*.keystore` is ignored). The workflow uses, in this order:
+1. the repository secret `ANDROID_DEBUG_KEYSTORE_B64` (a base64 PKCS12 file, alias
+   `androiddebugkey`, password `android`), if the owner has set it;
+2. the key kept in GitHub's build cache;
+3. a new key, with a warning in the log. GitHub drops caches unused for about a week, so
+   without the secret this will happen after a quiet spell, and the old APK must be uninstalled.
+
+A cache made on a feature branch isn't seen by `main`, so install the APKs built from `main`.
 
 ## Known limits of the MVP
 
 - Debug-signed, so it's for sideloading, not for the Play Store.
-- The 16:9 picture is letterboxed on wider phones.
+- Gallery levels and the café shift are drawn 16:9, with black at the sides on wider phones.
+- Speed on a real phone is unmeasured: the emulator has no graphics chip and runs at 6–8 frames
+  a second.
 - The emulator test can't press a physical controller, so the first test with a real pad
   is on your phone.
 - Keyboard keys sent to the emulator reach the game but don't press menu buttons there.

@@ -33,6 +33,15 @@ static func interact_key() -> String:
 	return "E"
 
 
+## Day 234: the words a level's cards use for "go on" and "back".
+static func go_key() -> String:
+	return {"pad": "A", "touch": "Tap"}.get(mode, "E or click")
+
+
+static func back_key() -> String:
+	return {"pad": "B", "touch": "Back"}.get(mode, "Esc")
+
+
 ## Whether the on-screen buttons should show: on a touchscreen with no controller in use.
 static func show_touch() -> bool:
 	return DisplayServer.is_touchscreen_available() and mode != "pad" and Input.get_connected_joypads().is_empty()
