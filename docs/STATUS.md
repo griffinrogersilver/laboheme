@@ -1,4 +1,4 @@
-# Status — day 234, 24 December 2026
+# Status — day 236, 24 December 2026 (evening)
 
 **Stopping point:** `main` is green (7445 engine tests in CI). Nothing is half-done. **v3.5.0 is published** (the Gallery); before it, v3.4.0 (https://github.com/griffinrogersilver/laboheme/releases/tag/v3.4.0,
 both Windows builds), as the owner asked; its notes are docs/release-notes-v3.4.0.md (the
@@ -8,6 +8,7 @@ GitHub page shows only the changelog link: paste the notes in if wanted).
 |---|---|
 | Waiting on the owner | #13 encores and #14 Gallery picks (Gallery on hold). #15 settled (A + B). |
 | Android (day 233) | A debug APK built and tested on an emulator in CI on every push to android/** and main (`.github/workflows/android.yml`; latest build on the `apk-builds` branch). Controller and touch both work; see docs/ANDROID.md. Not signed for the Play Store. |
+| New (days 235–236) | The ground is one picture instead of 1,152 tiles (about 1,065 draws a frame down to 160 on the emulator). All Saints', Saint Catherine's Day and Epiphany, with their flowers, hats and galettes; on All Saints' Day 17 lives remember their own dead. |
 | New (day 234) | Android 0.2.0: really full screen, wide screens filled, your place kept in the background, touch buttons clear of the stats, a stricter emulator test, updates that install over each other. Six timeline facts looked up; three corrected. |
 | New (days 229–233) | River mist, the CI script-error guard fixed, a soak test, bookstalls shut at night, a year since you met, sandwich-men, the réveillon, the message-queue fix, the Android MVP. |
 | New (days 224–228) | Moths round the lamps, café slates with the plat du jour, the postman, the diary by day, what's playing on the Morris columns, your places, gifts (and who loves which), snowballs, errands on the HUD, the barrel organ, thanks for every favour done. Detail in docs/progress/days-224-228.md. |
@@ -21,4 +22,4 @@ GitHub page shows only the changelog link: paste the notes in if wanted).
 | Testing | `tools/run_tests_background.sh tests` / `smoke` with the editor open, or CI on every push (engine tests, data checks, a bot that plays every story) |
 | Saves | GitHub griffinrogersilver/laboheme (`main`, `develop`, `checkpoints/day-NN` to day 200, `backup/2026-12-21-day197`, `backups` with bundles); PC `C:\dev\bohemian-paris` and `C:\dev\bohemian-paris-backups` |
 | Saved versions | `snapshot/day-206-gallery`, `snapshot/day-209-evening` (tools/snapshots/README.md) |
-| Next | The owner tries the APK with a real controller; checkpoint 59 at day 235; report 234–238; keep deepening the world and the lives (minigames other than the café and demons on hold). |
+| Next | The owner tries APK 0.2.0 on a real phone with a real controller; report 234–238; checkpoint 60 at day 239; keep deepening the world and the lives (minigames other than the café and demons on hold). |

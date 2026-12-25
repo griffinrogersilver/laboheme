@@ -81,6 +81,118 @@
     "1947": "The Fête des Vendanges on the Butte: the little vineyard on rue des Saules is picked, there's a parade, and the wine is terrible and sold for charity.",
     "1971": "The Montmartre grape harvest: a brass band, the Free Commune of Montmartre in costume, and the year's few hundred bottles auctioned for the old people of the Butte."
    }
+  },
+  {
+   "id": "toussaint",
+   "season": "Autumn",
+   "day": 9,
+   "name": "All Saints' Day",
+   "decor": "toussaint",
+   "social": 0,
+   "eras": {
+    "1872": "All Saints': all Paris climbs to Père-Lachaise and Montmartre with candles and wreaths of immortelles. There are a great many new graves since the siege and the Commune.",
+    "1874": "All Saints': the cemeteries are crowded, and people carry candles and wreaths of immortelles to their dead.",
+    "1887": "All Saints': black coats on every road to the cemeteries, with wreaths of immortelles, and here and there a pot of the new autumn chrysanthemums.",
+    "1925": "All Saints': pots of chrysanthemums on every pavement. They became the flower of the dead at the first Armistice Day, in 1919, and there is hardly a family without a grave to visit.",
+    "1929": "All Saints': chrysanthemums in front of every florist, and full trams out to the cemeteries.",
+    "1947": "All Saints': chrysanthemums on the pavements, and flowers under the plaques to those shot in the streets in August 1944.",
+    "1971": "All Saints': the florists' pavements are yellow and white with chrysanthemums, and nobody would dream of giving one to a hostess."
+   }
+  },
+  {
+   "id": "sainte_catherine",
+   "season": "Autumn",
+   "day": 12,
+   "name": "Sainte-Catherine",
+   "decor": "hats",
+   "eras": {
+    "1925": "Saint Catherine's Day: the dressmakers' girls who are twenty-five and unmarried put on extravagant hats in green and yellow, and the workshops of the rue de la Paix stop for champagne and dancing.",
+    "1929": "Saint Catherine's Day: the midinettes are out arm in arm in green and yellow hats, and the fashion houses have pushed the tables back for dancing.",
+    "1947": "Saint Catherine's Day: green and yellow hats all over the couture quarter, and in the year of the New Look the houses mean to outdo each other.",
+    "1971": "Saint Catherine's Day: a few green and yellow hats still, near the fashion houses. The girls laugh about it, and wear them anyway."
+   }
+  },
+  {
+   "id": "epiphany",
+   "season": "Winter",
+   "day": 5,
+   "name": "Epiphany",
+   "decor": "galette",
+   "eras": {
+    "1872": "Epiphany: the bakers' windows are full of galettes. Whoever finds the bean in their slice is king for the evening, and the youngest sits under the table to say who gets which piece.",
+    "1874": "Epiphany: a galette in every baker's window, with a bean baked inside to choose the king.",
+    "1887": "Epiphany: galettes in every baker's window. The bean is often a little porcelain figure these days, and the dentists are said to be pleased.",
+    "1925": "Epiphany: galettes and gold paper crowns in the bakers' windows. The youngest goes under the table to say whose slice is whose.",
+    "1929": "Epiphany: galettes in the bakers' windows, and a gold paper crown for whoever bites on the bean.",
+    "1947": "Epiphany: a galette if the baker can find the butter. The bread ration is smaller than it was under the Occupation, but there's still a bean inside.",
+    "1971": "Epiphany: galettes in every bakery, with a gold paper crown, and offices all over Paris drawing the king at five o'clock."
+   }
   }
- ]
+ ],
+ "remember_note": "Day 236: whom each life remembers on All Saints' Day, by era. Real deaths only, and a life with none we are sure of has no card (docs/HISTORY.md).",
+ "remember": {
+  "rimbaud": {
+   "1872": "You think of the first Vitalie, your little sister, who lived a few weeks in the summer of 1857. The next girl was given her name.",
+   "1874": "You think of the first Vitalie, your little sister, who lived a few weeks in the summer of 1857. The next girl was given her name."
+  },
+  "verlaine": {
+   "1872": "Your father, the captain, died at the end of 1865, and your cousin Élisa, who paid for your first book, in 1867. You light a candle for each and stay longer at hers.",
+   "1887": "Your mother has been dead since January of last year, and Lucien Létinois since the spring of 1883. There is nobody left now to be sorry in front of."
+  },
+  "monet": {
+   "1874": "Frédéric Bazille, who shared his studio and his money with you, was killed at Beaune-la-Rolande in November 1870. He was twenty-eight. He'd have been on the wall at Nadar's this spring.",
+   "1925": "Camille, then Alice, then your son Jean. Blanche has cut the last of the garden for them. You go early, before anyone can take your arm."
+  },
+  "renoir": {
+   "1874": "Bazille gave you a corner of his studio when you had nothing. He was killed at Beaune-la-Rolande in November 1870, aged twenty-eight. You still have the way he stood, in paint."
+  },
+  "van_gogh": {
+   "1887": "Your father, the pastor, died at his own door in Nuenen in March 1885, with a good deal unsaid between you. You painted his Bible afterwards, open, with a novel beside it."
+  },
+  "lautrec": {
+   "1887": "Your little brother Richard died in 1868, hardly a year old. You were three. Your mother still speaks of the two of you as if there were two."
+  },
+  "valadon": {
+   "1925": "Madeleine, your mother, scrubbed floors on the Butte and minded Maurice while you painted. She died in 1915. You drew every line in her face, and she never once complained of it."
+  },
+  "satie": {
+   "1887": "Your mother Jane died when you were six, and you were sent back to Honfleur to your grandmother, who drowned there in 1878. You put on the good hat and tell no one where you're going.",
+   "1925": "Debussy has been dead since March 1918. He was the closest friend you had, until the quarrel over Parade. In 1920 you wrote a song for him, very short, and said nothing else about it."
+  },
+  "stein": {
+   "1925": "Guillaume Apollinaire died two days before the Armistice, in November 1918. The crowds under his window were shouting \"Down with Guillaume\", and meant the Kaiser.",
+   "1929": "Juan Gris died in May 1927, at forty. You wrote his life and death in your own way, and you still turn to where he used to sit."
+  },
+  "hemingway": {
+   "1925": "You think of the men beside you in the dugout at Fossalta, in July 1918, and of the one between you and the shell.",
+   "1929": "Your father died last December. You finished the war novel all the same, and you don't talk about it. You light a candle and stand there longer than you meant to."
+  },
+  "fitzgerald": {
+   "1925": "Two sisters died three months before you were born. You've said that that was when you started to be a writer. You never learned to say it lightly.",
+   "1929": "Two sisters died three months before you were born. You've said that that was when you started to be a writer. You never learned to say it lightly."
+  },
+  "colette": {
+   "1925": "Sido, your mother, died in September 1912, and you did not go to the funeral. You've been writing her back ever since, garden and all.",
+   "1947": "Sido has been dead for thirty-five years, and you know her better than you did then. You can't manage the stairs, so the chrysanthemums come up to you."
+  },
+  "picasso": {
+   "1925": "Your sister Conchita died of diphtheria in La Coruña in 1895, when she was seven. And Apollinaire, two days before the Armistice. You don't go to cemeteries. You draw instead.",
+   "1947": "Your mother died in Barcelona in January 1939. Max Jacob died in the camp at Drancy in March 1944. You don't go to cemeteries, and you keep the light on late."
+  },
+  "kiki": {
+   "1947": "Robert Desnos, who sat at your table for years and made everyone laugh, was arrested by the Gestapo. He died of typhus at Terezín in June 1945, after the camp was free."
+  },
+  "dali": {
+   "1929": "Your mother died in February 1921, when you were sixteen. And before you there was another Salvador, a brother, who died nine months before you were born. You were taken to see his grave with your own name on it.",
+   "1971": "You've outlived nearly all of them. You think of Federico García Lorca, shot outside Granada in August 1936, and of a summer at Cadaqués when he read to your family by the sea."
+  },
+  "beauvoir": {
+   "1947": "Zaza died in November 1929. She was twenty-one and brighter than any of you, and her family had other plans for her. You've tried to write her story more than once, and it has never been good enough for her.",
+   "1971": "Zaza, still, after forty-two years. And your mother, in 1963: you wrote that book in one winter."
+  },
+  "sartre": {
+   "1947": "Paul Nizan, your friend since school, was killed near Dunkirk in May 1940. The Party called him a traitor for leaving it, and you've put your name to a letter asking them to prove it.",
+   "1971": "Camus, in January 1960. Merleau-Ponty, in May 1961. You had quarrelled with both, and you wrote for both."
+  }
+ }
 }

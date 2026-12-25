@@ -209,6 +209,7 @@ func _ready() -> void:
 	test_diary_by_day()
 	test_lamp_moths()
 	test_vendanges()
+	test_autumn_festivals()
 	test_regulars()
 	test_chimney_smoke()
 	test_sunday_promenade()
@@ -4846,6 +4847,56 @@ func test_vendanges() -> void:
 	Game.era_id = "1929"
 	check(FE.today().is_empty(), "no harvest before the vineyard was planted in 1933")
 	Game.day = 1
+
+
+## Day 236: All Saints', Saint Catherine's Day and Epiphany, on their real dates.
+func test_autumn_festivals() -> void:
+	var FE = load("res://scripts/systems/festivals.gd")
+	var BD = load("res://scripts/systems/birthdays.gd")
+	var per := int(Data.weather.get("days_per_season", 14))
+	var start := {"Spring": 0, "Summer": 1, "Autumn": 2, "Winter": 3}
+	Game.new_game("custom", {"name": "Midinette", "career": "poet", "era": "1925"})
+	Game.ui_lock = 0
+	for row in [["toussaint", 11, 1], ["sainte_catherine", 11, 25], ["epiphany", 1, 6]]:
+		var gd: Array = BD.game_date(row[1], row[2])
+		Game.day = int(start[gd[0]]) * per + int(gd[1]) + 1
+		check(String(FE.today().get("id", "")) == row[0], "%s falls on its real date" % row[0])
+	Game.day = 2 * per + 9 + 1
+	Game.needs["social"] = 50.0
+	FE.morning()
+	check(is_equal_approx(float(Game.needs["social"]), 50.0), "All Saints' is no party")
+	check(FE.remembered() == "", "your own bohemian has no one in the books to remember")
+	Game.character_id = "colette"
+	check(FE.remembered().contains("Sido"), "Colette remembers Sido")
+	Game.day = 1
+	check(FE.remembered() == "", "only on the day")
+	Game.character_id = "custom"
+	Game.day = 2 * per + 12 + 1
+	Game.minute = 14 * 60
+	Game.weather = "clear"
+	Game.scene_id = "seine"
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	check(sl.catherinettes_out(), "the catherinettes are out in Paris in the afternoon")
+	sl._add_catherinettes()
+	var girls: Array = sl.walkers.filter(func(x): return x.get("kind", "") == "catherinette")
+	check(girls.size() == 3 and girls.all(func(g): return g["node"].has_node("hat")), "three of them, each with her hat")
+	check(girls[0]["path"] == girls[2]["path"], "going the same way")
+	Game.scene_id = "london"
+	check(not sl.catherinettes_out(), "but not in London")
+	Game.scene_id = "seine"
+	Game.era_id = "1887"
+	check(FE.today().is_empty(), "the hats belong to the twentieth century here")
+	Game.era_id = "1925"
+	Game.minute = 22 * 60
+	sl._step_catherinettes(0.1)
+	check(girls.all(func(g): return g["path"].is_empty()), "and by ten they have gone in to dance")
+	w.queue_free()
+	Game.day = 1
+	Game.minute = 12 * 60
+	Game.ui_lock = 0
+	Game.running = false
 
 
 func test_lamp_moths() -> void:

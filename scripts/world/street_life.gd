@@ -324,6 +324,76 @@ func _step_couples(delta: float) -> void:
 		_note_once("couples", "Couples stroll arm in arm in the long evening light.")
 
 
+## Day 236: on Saint Catherine's Day the dressmakers' unmarried twenty-five-year-olds go about
+## Paris arm in arm, in threes, wearing the green and yellow hats made for the day.
+const PARIS_STREETS := ["seine", "latin_quarter", "montmartre", "montparnasse", "marais", "les_halles"]
+
+
+func catherinettes_out() -> bool:
+	var h := Game.minute / 60
+	return h >= 11 and h < 21 and PARIS_STREETS.has(Game.scene_id) and load("res://scripts/systems/festivals.gd").decor() == "hats"
+
+
+func _step_catherinettes(delta: float) -> void:
+	var mine := walkers.filter(func(w): return w.get("kind", "") == "catherinette")
+	if not catherinettes_out():
+		for w in mine:
+			w["path"] = []
+		return
+	if mine.size() < 6 and rng.randf() < delta * 0.25:
+		_add_catherinettes()
+
+
+func _add_catherinettes() -> void:
+	var first: Dictionary = {}
+	for i in 3:
+		var look := random_look()
+		for k in ["beard", "hat"]:
+			look.erase(k)
+		look["dress"] = true
+		look["coat"] = _pick("dresses", "#5a3a3a")
+		look["marks"] = [era_fashion()] if era_fashion() not in ["", "cloche"] else []
+		var w := _add_walker(false, look, "catherinette")
+		var s: Sprite2D = w["node"]
+		for nm in ["umbrella", "paper"]:
+			var x = s.get_node_or_null(nm)
+			if x != null:
+				x.free()
+		var hat := Sprite2D.new()
+		hat.name = "hat"
+		hat.texture = _catherine_hat(i)
+		hat.position = Vector2(0, -16)
+		s.add_child(hat)
+		w["speed"] = 18.0
+		if first.is_empty():
+			first = w
+		else:
+			s.position = (first["node"] as Sprite2D).position + Vector2(9 * i, i % 2)
+			w["path"] = (first["path"] as Array).duplicate()
+	_note_once("catherine", "Three dressmakers' girls go by arm in arm, in enormous green and yellow hats. It's Saint Catherine's Day.")
+
+
+## Three hats, all in the saint's colours: a wide brim with a bow, a tall cone, a basket of flowers.
+func _catherine_hat(which: int) -> ImageTexture:
+	var img := Image.create(16, 9, false, Image.FORMAT_RGBA8)
+	var green := Color(0.2, 0.6, 0.28)
+	var yellow := Color(0.98, 0.84, 0.2)
+	match which % 3:
+		0:
+			img.fill_rect(Rect2i(1, 6, 14, 2), green)
+			img.fill_rect(Rect2i(4, 3, 8, 3), yellow)
+			img.fill_rect(Rect2i(10, 1, 4, 3), green)
+		1:
+			for y in 8:
+				img.fill_rect(Rect2i(7 - y / 2, y, 2 + (y / 2) * 2, 1), yellow if (y / 2) % 2 == 0 else green)
+		2:
+			img.fill_rect(Rect2i(2, 5, 12, 3), yellow)
+			for x in range(2, 14, 3):
+				img.fill_rect(Rect2i(x, 3 - (x % 2), 2, 2), green)
+				img.set_pixel(x, 2 - (x % 2), Color(0.95, 0.4, 0.4))
+	return ImageTexture.create_from_image(img)
+
+
 ## Day 221: the anglers of the quays, sitting on the bank with a long rod, as they did in every
 ## era: by day, in dry weather, at the river's edge (a bank tile with water just below).
 var anglers: Array = []
@@ -915,6 +985,7 @@ func _process(delta: float) -> void:
 	_step_children(delta)
 	_step_sweepers(delta)   # day 220
 	_step_couples(delta)   # day 221
+	_step_catherinettes(delta)   # day 236
 	_step_postman(delta)   # day 224
 	_step_sandwich(delta)   # day 231
 	_step_boats(delta)
