@@ -162,7 +162,7 @@ static func errand_lines() -> Array:
 	var out := []
 	var f: Dictionary = load("res://scripts/systems/favours.gd").active()
 	if not f.is_empty():
-		out.append("Favour for %s: %s at %s." % [f["from"], String(f["label"]).to_lower(), Data.location_name(String(f["at"]), Game.era_id)])
+		out.append("Favour for %s: %s at %s." % [load("res://scripts/systems/letters.gd").mid_sentence(String(f["from"])), String(f["label"]).left(1).to_lower() + String(f["label"]).substr(1), Data.location_name(String(f["at"]), Game.era_id)])
 	var inv: Dictionary = load("res://scripts/systems/invitations.gd").today()
 	if not inv.is_empty():
 		out.append("Supper with %s at %s, from seven." % [Data.npcs.get(inv["npc"], {}).get("name", inv["npc"]), Data.location_name(String(inv["at"]), Game.era_id)])

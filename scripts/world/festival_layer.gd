@@ -63,6 +63,17 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
+## The foot of every building standing in this era, a spot for each three tiles of its front.
+func fronts() -> Array:
+	var out: Array = []
+	for b in world.scene.buildings:
+		if b.has("eras") and not b["eras"].has(Game.era_id):
+			continue
+		for n in maxi(1, int(b["w"]) / 3):
+			out.append({"pos": Vector2((int(b["x"]) + n * 3) * T, (int(b["y"]) + int(b["h"])) * T), "shop": String(b.get("shop", ""))})
+	return out
+
+
 func _draw() -> void:
 	if world == null:
 		return
@@ -103,23 +114,26 @@ func _draw() -> void:
 		"toussaint":
 			# Day 236: flowers for the dead at the doors: pots of chrysanthemums once they became
 			# the custom (1919), wreaths of immortelles before that.
-			for b in world.scene.buildings:
-				if r2.randf() < 0.5:
-					var p := Vector2((int(b["x"]) + r2.randi_range(0, maxi(0, int(b["w"]) - 1))) * T + 3, (int(b["y"]) + int(b["h"])) * T + 1)
-					if int(Game.era_id) >= 1919:
-						for k in 3:
-							var q := p + Vector2(k * 6, r2.randi_range(0, 1))
-							var c: Color = [Color(0.95, 0.8, 0.25), Color(0.97, 0.96, 0.9), Color(0.72, 0.32, 0.2)][r2.randi() % 3]
-							draw_rect(Rect2(q + Vector2(1, 3), Vector2(3, 2)), Color(0.55, 0.3, 0.2))
-							draw_rect(Rect2(q, Vector2(5, 3)), c)
-							draw_rect(Rect2(q + Vector2(1, 2), Vector2(1, 1)), Color(0.25, 0.4, 0.2))
-					else:
-						draw_arc(p + Vector2(4, 1), 3.0, 0.0, TAU, 12, Color(0.88, 0.72, 0.25), 1.5)
+			for spot in fronts():
+				if spot["shop"] != "fleuriste" and r2.randf() >= 0.3:
+					continue
+				var p: Vector2 = spot["pos"] + Vector2(r2.randi_range(0, 20), -5)   # against the wall, behind the café tables
+				if int(Game.era_id) >= 1919:
+					for k in 3:
+						var q := p + Vector2(k * 6, r2.randi_range(0, 1))
+						var c: Color = [Color(0.95, 0.8, 0.25), Color(0.97, 0.96, 0.9), Color(0.72, 0.32, 0.2)][r2.randi() % 3]
+						draw_rect(Rect2(q + Vector2(1, 3), Vector2(3, 2)), Color(0.55, 0.3, 0.2))
+						draw_rect(Rect2(q, Vector2(5, 3)), c)
+						draw_rect(Rect2(q + Vector2(1, 2), Vector2(1, 1)), Color(0.25, 0.4, 0.2))
+				else:
+					draw_arc(p + Vector2(4, 1), 3.0, 0.0, TAU, 12, Color(0.88, 0.72, 0.25), 1.5)
 		"galette":
-			# Day 236: a galette in the window, with a gold paper crown standing on it.
-			for b in world.scene.buildings:
-				if r2.randf() < 0.4:
-					var p := Vector2((int(b["x"]) + r2.randi_range(0, maxi(0, int(b["w"]) - 1))) * T + 3, (int(b["y"]) + int(b["h"])) * T - 6)
+			# Day 236: a galette in the window, with a gold paper crown standing on it: in every
+			# baker's, and in some of the cafés.
+			for spot in fronts():
+				var shop: String = spot["shop"]
+				if shop == "boulangerie" or (["cafe", "bistro", "dome", "select", "rotonde"].has(shop) and r2.randf() < 0.4):
+					var p: Vector2 = spot["pos"] + Vector2(9, -7)
 					draw_rect(Rect2(p, Vector2(9, 2)), Color(0.8, 0.55, 0.25))
 					draw_rect(Rect2(p + Vector2(1, -1), Vector2(7, 1)), Color(0.92, 0.72, 0.38))
 					for k in 3:
