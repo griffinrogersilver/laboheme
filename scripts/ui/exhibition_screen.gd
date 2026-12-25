@@ -217,7 +217,7 @@ func _describe() -> void:
 		word = "Left and right to walk"
 	_hint.text = word
 	_hint.reset_size()
-	_hint.position = Vector2(clampf(me - _cam - _hint.size.x / 2.0, 6.0, size.x - _hint.size.x - 6.0), _floor - 12.0)
+	_hint.position = Vector2(clampf(me - _cam - _hint.size.x / 2.0, 6.0, size.x - _hint.size.x - 6.0), _floor - 19.0)   # over your head, not across it
 	_hint.visible = _close == null
 
 
