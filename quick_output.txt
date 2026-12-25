@@ -1,0 +1,14 @@
+bargain: 112 checks, 102 ms
+evenings: 258 checks, 187 ms
+exhibition: 62 checks, 3206 ms
+first_steps: 282 checks, 625 ms
+hunger: 56 checks, 12 ms
+legacy: 1133 checks, 452 ms
+making: 462 checks, 1982 ms
+old_saves: 443 checks, 11857 ms
+street: 11 checks, 1 ms
+table: 81 checks, 208 ms
+to_your_face: 719 checks, 1043 ms
+verdict: 101 checks, 549 ms
+words: 611 checks, 51 ms
+=== 4331 passed, 0 failed ===
