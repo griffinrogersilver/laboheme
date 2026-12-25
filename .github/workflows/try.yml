@@ -49,6 +49,7 @@ jobs:
 
       - name: Run what .try asks for
         run: |
+          set +e
           mkdir -p out screenshots
           # A script that doesn't parse leaves Godot waiting for ever: stop a run a few seconds after
           # its log first says so, and any run after five minutes.
