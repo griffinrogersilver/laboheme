@@ -7,6 +7,7 @@ extends RefCounted
 const PATH := "res://data/birthdays.json"
 const Weather = preload("res://scripts/systems/weather.gd")
 const Festivals = preload("res://scripts/systems/festivals.gd")
+const Table = preload("res://scripts/systems/table.gd")
 const SEASON_START := {"Spring": 3, "Summer": 6, "Autumn": 9, "Winter": 12}
 
 static var _cfg: Dictionary = {}
@@ -64,7 +65,7 @@ static func morning() -> bool:
 	Game.change_need("social", 20.0)
 	Game.change_need("inspiration", 10.0)
 	Game.bump("birthdays")
-	Events.story_card.emit("Your birthday", "You are %d today. %s" % [age(), b["line"]])
+	Events.story_card.emit("Your birthday", "You are %d today. %s" % [age(), b.get("then", {}).get(Game.era_id, b["line"])])   # day 249: "then", years later
 	return true
 
 
@@ -95,7 +96,7 @@ static func friends_today() -> Array:
 static func friends_morning() -> int:
 	var ids := friends_today()
 	for id in ids:
-		Events.toast.emit("It's %s's birthday today." % Data.npcs[id]["name"])
+		Events.toast.emit("It's %s's birthday today." % Table.name_of(id))
 	return ids.size()
 
 
@@ -105,7 +106,7 @@ static func on_talk(npc_id: String) -> bool:
 		return false
 	Game.set_flag(key)
 	Game.relationships[npc_id] = clampi(Game.relationship(npc_id) + WISH, -100, 100)
-	Events.toast.emit("You wish %s a happy birthday." % Data.npcs[npc_id]["name"])
+	Events.toast.emit("You wish %s a happy birthday." % Table.name_of(npc_id))
 	return true
 
 
@@ -129,5 +130,5 @@ static func anniversary_morning() -> int:
 	var ids := anniversaries()
 	for id in ids:
 		Game.relationships[id] = clampi(Game.relationship(id) + 3, -100, 100)
-		Events.toast.emit("A year ago today you first met %s." % Data.npcs.get(id, {}).get("name", id))
+		Events.toast.emit("A year ago today you first met %s." % Table.name_of(id))
 	return ids.size()

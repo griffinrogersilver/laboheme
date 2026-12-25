@@ -89,8 +89,12 @@ static func _bond_daily(t: Dictionary) -> void:
 		Game.relationships[npc] = clampi(Game.relationship(npc) - int(t.get("drift", 2)), -100, 100)
 	var v := Game.relationship(npc)
 	for b in t.get("beats", []):
-		var flag := "beat:%s:%d" % [_key(t), int(b["at"])]
-		if v >= int(b["at"]) and not Game.has_flag(flag):
+		if b.has("eras") and not b["eras"].has(Game.era_id):   # day 249: 1929 has its own memories
+			continue
+		if b.has("after") and Game.count("step_done:" + String(b["after"])) <= 0:   # and none from before you met
+			continue
+		var flag := "beat:%s:%d%s" % [_key(t), int(b["at"]), ":" + String(b["eras"][0]) if b.has("eras") else ""]
+		if v >= int(b["at"]) and not Game.has_flag(flag) and not load("res://scripts/systems/table.gd").is_cross(npc):   # day 249: no happy memories from the other side of the café
 			Game.flags[flag] = true
 			Events.story_card.emit(String(b["title"]), String(b["text"]))
 	if v >= int(t.get("muse_at", 60)):

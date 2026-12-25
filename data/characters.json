@@ -23,7 +23,8 @@
   "home": {
    "name": "Room on rue Monsieur-le-Prince",
    "note": "Rimbaud moves between borrowed rooms in 1872; rue Monsieur-le-Prince is one of them."
-  }
+  },
+  "pronoun": "he"
  },
  {
   "id": "verlaine",
@@ -59,7 +60,8 @@
   "home": {
    "name": "The Mautés' house, 14 rue Nicolet",
    "note": "You live with Mathilde, baby Georges and her parents in Montmartre."
-  }
+  },
+  "pronoun": "he"
  },
  {
   "id": "monet",
@@ -94,7 +96,8 @@
   "home": {
    "name": "Your room in Paris",
    "note": "Camille and Jean live in the rented house at Argenteuil; take the train from the station at the end of the street to go home to them."
-  }
+  },
+  "pronoun": "he"
  },
  {
   "id": "renoir",
@@ -125,7 +128,8 @@
   "home": {
    "name": "35 rue Saint-Georges",
    "note": "A studio in the ninth, cluttered with canvases, where the painters meet to argue about their exhibition."
-  }
+  },
+  "pronoun": "he"
  },
  {
   "id": "van_gogh",
@@ -152,7 +156,8 @@
   "home": {
    "name": "Theo's flat, 54 rue Lepic",
    "note": "You share your brother's flat in Montmartre, and his patience."
-  }
+  },
+  "pronoun": "he"
  },
  {
   "id": "lautrec",
@@ -183,7 +188,8 @@
   "home": {
    "name": "Your studio, 27 rue Caulaincourt",
    "note": "The top-floor studio on the corner of rue Tourlaque, cluttered with canvases, costumes and bottles."
-  }
+  },
+  "pronoun": "he"
  },
  {
   "id": "valadon",
@@ -209,7 +215,8 @@
   "home": {
    "name": "7 rue Tourlaque",
    "note": "You live with your mother Madeleine and little Maurice; Lautrec has the studio at the top of the stairs."
-  }
+  },
+  "pronoun": "she"
  },
  {
   "id": "cezanne",
@@ -237,7 +244,8 @@
   "home": {
    "name": "A cramped flat in Paris",
    "note": "Hortense, the baby, your canvases and your temper, all in two rooms."
-  }
+  },
+  "pronoun": "he"
  },
  {
   "id": "satie",
@@ -269,7 +277,8 @@
   "home": {
    "name": "A room at the foot of Montmartre",
    "note": "A small room near the cabarets, with a rented piano you can barely afford."
-  }
+  },
+  "pronoun": "he"
  },
  {
   "id": "stein",
@@ -301,22 +310,25 @@
   },
   "collection": [
    {
-    "title": "Woman with a Hat",
-    "artist": "Henri Matisse",
+    "title": "Flowers",
+    "artist": "Juan Gris",
     "value": 420,
-    "bought": 120
+    "bought": 120,
+    "real": true
    },
    {
     "title": "Portrait of Gertrude Stein",
     "artist": "Pablo Picasso",
     "value": 380,
-    "bought": 0
+    "bought": 0,
+    "real": true
    },
    {
     "title": "Madame Cézanne with a Fan",
     "artist": "Paul Cézanne",
     "value": 520,
-    "bought": 150
+    "bought": 150,
+    "real": true
    }
   ],
   "blurb": "American writer and collector at 27 rue de Fleurus. Her Saturday evenings bring Picasso, Matisse and the young American writers to her door.",
@@ -324,7 +336,8 @@
   "home": {
    "name": "27 rue de Fleurus",
    "note": "The pavilion and studio you have shared with Alice since 1910."
-  }
+  },
+  "pronoun": "she"
  },
  {
   "id": "hemingway",
@@ -355,7 +368,8 @@
   "home": {
    "name": "113 rue Notre-Dame-des-Champs",
    "note": "A flat over a sawmill with Hadley and Bumby; you write in cafés to escape the noise."
-  }
+  },
+  "pronoun": "he"
  },
  {
   "id": "fitzgerald",
@@ -381,7 +395,8 @@
   "home": {
    "name": "14 rue de Tilsitt",
    "note": "A gloomy, expensive flat near the Étoile with Zelda and Scottie."
-  }
+  },
+  "pronoun": "he"
  },
  {
   "id": "colette",
@@ -415,7 +430,8 @@
   "home": {
    "name": "A flat in Paris",
    "note": "Cats, a typewriter, a jar of blue writing paper and a view of the trees."
-  }
+  },
+  "pronoun": "she"
  },
  {
   "id": "baker",
@@ -441,7 +457,8 @@
   "home": {
    "name": "A hotel room near the Champs-Élysées",
    "note": "The company is lodged near the theatre; the room is full of costumes and flowers from strangers."
-  }
+  },
+  "pronoun": "she"
  },
  {
   "id": "picasso",
@@ -479,7 +496,8 @@
   "home": {
    "name": "23 rue La Boétie",
    "note": "Olga keeps the flat downstairs immaculate; upstairs, your studio is ankle-deep in paper and cigarette ends."
-  }
+  },
+  "pronoun": "he"
  },
  {
   "id": "kiki",
@@ -514,7 +532,8 @@
   "home": {
    "name": "A room in Montparnasse",
    "note": "Paints, a mirror for the make-up, a gramophone, and never quite enough for the rent."
-  }
+  },
+  "pronoun": "she"
  },
  {
   "id": "dali",
@@ -550,7 +569,8 @@
   "home": {
    "name": "Hotel room in Montparnasse",
    "note": "A cheap hotel room; you are too frightened of the Métro to go far, and take taxis you can't afford."
-  }
+  },
+  "pronoun": "he"
  },
  {
   "id": "beauvoir",
@@ -588,7 +608,8 @@
   "home": {
    "name": "Hôtel La Louisiane, 60 rue de Seine",
    "note": "A round room in an old hotel; no kitchen, so you eat in cafés."
-  }
+  },
+  "pronoun": "she"
  },
  {
   "id": "sartre",
@@ -622,7 +643,8 @@
   "home": {
    "name": "42 rue Bonaparte",
    "note": "A flat over the place Saint-Germain-des-Prés, shared with your mother since 1946."
-  }
+  },
+  "pronoun": "he"
  },
  {
   "id": "morrison",
@@ -652,7 +674,8 @@
   "home": {
    "name": "17–19 rue Beautreillis",
    "note": "Pamela found the flat in the Marais; you write at the window over the street."
-  }
+  },
+  "pronoun": "he"
  },
  {
   "id": "kerlan",
@@ -679,7 +702,8 @@
   "home": {
    "name": "A room off rue Mouffetard",
    "note": "A mattress, a guitar case, a Breton flag pinned over the damp patch."
-  }
+  },
+  "pronoun": "she"
  },
  {
   "id": "custom",

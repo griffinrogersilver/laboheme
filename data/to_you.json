@@ -1,0 +1,424 @@
+{
+ "_doc": "Day 249: what people say about you, said to your face (systems/to_you.gd). npcs.json has each line as anybody would hear it; here is the same line as it's said to the person it's about, by life. 'called' is what each life is called and 'kin' is who talks about them all day: the validator uses both to find a line that has been forgotten. 'called_here' are names that could be somebody else's, and only count in the life's own Paris; 'fine' are the lines it may leave alone.",
+ "called": {
+  "rimbaud": [
+   "Rimbaud",
+   "Charleville"
+  ],
+  "verlaine": [
+   "Verlaine"
+  ],
+  "monet": [
+   "Monet"
+  ],
+  "renoir": [
+   "Renoir"
+  ],
+  "van_gogh": [
+   "Vincent",
+   "Van Gogh",
+   "van Gogh",
+   "Dutchman"
+  ],
+  "lautrec": [
+   "Lautrec"
+  ],
+  "valadon": [
+   "Valadon"
+  ],
+  "cezanne": [
+   "Cézanne"
+  ],
+  "satie": [
+   "Satie"
+  ],
+  "stein": [
+   "Stein",
+   "Gertrude"
+  ],
+  "hemingway": [
+   "Hemingway",
+   "Tatie"
+  ],
+  "fitzgerald": [
+   "Fitzgerald",
+   "Scott"
+  ],
+  "colette": [
+   "Colette"
+  ],
+  "baker": [
+   "Baker",
+   "Joséphine"
+  ],
+  "picasso": [
+   "Picasso",
+   "Pablo"
+  ],
+  "kiki": [
+   "Kiki"
+  ],
+  "dali": [
+   "Dalí",
+   "Salvador"
+  ],
+  "beauvoir": [
+   "Beauvoir",
+   "Castor",
+   "Beaver"
+  ],
+  "sartre": [
+   "Sartre"
+  ],
+  "morrison": [
+   "Morrison"
+  ],
+  "kerlan": [
+   "Kerlan",
+   "Annie"
+  ]
+ },
+ "called_here": {
+  "rimbaud": [
+   "Arthur"
+  ],
+  "verlaine": [
+   "Paul"
+  ],
+  "monet": [
+   "Claude"
+  ],
+  "renoir": [
+   "Auguste"
+  ],
+  "lautrec": [
+   "Henri"
+  ],
+  "valadon": [
+   "Suzanne",
+   "Maman"
+  ],
+  "cezanne": [
+   "Paul"
+  ],
+  "satie": [
+   "Erik"
+  ],
+  "hemingway": [
+   "Ernest"
+  ],
+  "dali": [
+   "Spaniard"
+  ],
+  "beauvoir": [
+   "Simone"
+  ],
+  "morrison": [
+   "Jim"
+  ]
+ },
+ "kin": {
+  "verlaine": [
+   "mathilde",
+   "vanier"
+  ],
+  "monet": [
+   "camille",
+   "blanche",
+   "clemenceau",
+   "gaspard"
+  ],
+  "renoir": [
+   "aline"
+  ],
+  "van_gogh": [
+   "theo"
+  ],
+  "lautrec": [
+   "adele"
+  ],
+  "valadon": [
+   "utrillo",
+   "utter"
+  ],
+  "satie": [
+   "salis",
+   "de_mare"
+  ],
+  "stein": [
+   "toklas"
+  ],
+  "hemingway": [
+   "hadley",
+   "pauline"
+  ],
+  "fitzgerald": [
+   "zelda"
+  ],
+  "colette": [
+   "goudeket"
+  ],
+  "baker": [
+   "simenon",
+   "colin",
+   "bouillon"
+  ],
+  "picasso": [
+   "olga",
+   "francoise",
+   "suzanne_ramie"
+  ],
+  "kiki": [
+   "broca",
+   "man_ray"
+  ],
+  "dali": [
+   "gala"
+  ],
+  "morrison": [
+   "pamela"
+  ],
+  "kerlan": [
+   "yann"
+  ]
+ },
+ "fine": [
+  "A doctor for the body, an etcher for the soul — I sign my prints 'Paul van Ryssel'.",
+  "I come here with my friend Paul Alexis at every hour of the night. One day all of this goes into a novel.",
+  "Rimbaud walked these streets. I keep looking for his footprints.",
+  "My father wants a separation. I want my husband back, the one who wrote me poems.",
+  "My father's house is not an inn for vagabond poets.",
+  "I've seen how hard Paul works. Nobody works like that unless something hurts.",
+  "Paul thinks he's a madman. He's the most serious painter I know.",
+  "Paul and I swam in the river at Aix and swore we'd conquer Paris. I'm doing my half. I worry about his.",
+  "Paul was so gentle when we married. Then that boy came.",
+  "The baby is called Georges. Paul hardly sees him.",
+  "Pierre's asleep at last. Don't wake him with your singing.",
+  "Bruant used to sing here. Now he has his own place and insults the customers there instead.",
+  "Picabia wanted a wall of headlamps pointed at the audience, so we gave him one.",
+  "Lee Miller's taking over the studio. She's better than me at some of it.",
+  "I was in a sanatorium in Switzerland once, with a poet. I married him."
+ ],
+ "lines": {
+  "renoir": {
+   "He's redrawn that woman's arm forty times. I've counted.": "You've redrawn that woman's arm forty times, Auguste.",
+   "I've bought more of these new pictures than anyone. I'm also more in debt than anyone.": "I've bought more of your pictures than anyone. I'm also more in debt than anyone.",
+   "I pose for Renoir, for Puvis, for Lautrec upstairs. And I watch how they do it.": "I pose for you, for Puvis, for Lautrec upstairs. And I watch how you all do it.",
+   "I'm a dressmaker from Essoyes. Auguste paints me like a lady, and I let him.": "I'm a dressmaker from Essoyes. You paint me like a lady, and I let you.",
+   "We're not married yet. Pierre is two. Auguste's friends pretend not to notice.": "We're not married yet. Pierre is two. Your friends pretend not to notice.",
+   "He says his hands ache in the cold. I rub them for him.": "Your hands ache in the cold. You don't say so. Give them here."
+  },
+  "verlaine": {
+   "Everybody brings me poems. Nobody ever brings me a reader.": "Bring me the poems, Verlaine, and I'll bring you the advance.",
+   "The young ones buy Jadis et naguère by the dozen. They call Verlaine their master.": "The young ones buy Jadis et naguère by the dozen. They call you their master.",
+   "Verlaine cries when he's drunk. I despise it. Then he reads, and I don't.": "You cry when you're drunk. I despise it. Then you read, and I don't.",
+   "Paul was so gentle when we married. Then that boy came.": "You were so gentle when we married. Then that boy came.",
+   "The baby is called Georges. Paul hardly sees him.": "Georges smiled today. You'd have seen it if you'd been at home.",
+   "I was very young when I married him. I thought poets were gentle.": "I was very young when I married you. I thought poets were gentle.",
+   "Verlaine used to be charming. He still is, for the first hour.": "You used to be charming, Verlaine. You still are, for the first hour.",
+   "Young Verlaine's first book came from my press. I'm glad. I worry about him.": "Your first book came from my press. I'm glad. I worry about you.",
+   "Verlaine's the best poet in France and the worst businessman. Between us we make one sensible man.": "You're the best poet in France and the worst businessman. Between us we make one sensible man.",
+   "I keep his manuscripts in the back of the shop. One day they'll be worth more than the shop.": "I keep your manuscripts in the back of the shop. One day they'll be worth more than the shop."
+  },
+  "kiki": {
+   "The magazine needs a cover, and Kiki's the cover.": "Kiki, the magazine needs a cover, and you're the cover.",
+   "Everyone in Montparnasse knows her. Now all France will.": "Everyone in Montparnasse knows you. Now all France will.",
+   "Kiki was my model for eight years. She's still the best-known face in Montparnasse.": "You were my model for eight years. You're still the best-known face in Montparnasse.",
+   "Kiki and I fought like cats. I still miss her voice in the darkroom.": "We fought like cats, you and I. I still miss your voice in the darkroom.",
+   "Four hundred covers a night. I've served Foujita, Kiki, the Americans — and their debts.": "Four hundred covers a night. I've served Foujita, the Americans and you — and your debts.",
+   "Kiki has posed for me. My big nude of her at the 1922 Salon d'Automne made my name.": "You've posed for me, Kiki. My big picture of you at the 1922 Salon d'Automne made my name.",
+   "Kiki was my best model and my best friend. She'd tell you the opposite.": "You were my best model and my best friend. You'd tell anyone the opposite.",
+   "I draw cartoons for the papers and publish what I like. This year, Kiki.": "I draw cartoons for the papers and publish what I like. This year, you.",
+   "I'm in love with her. Everyone in Montparnasse is, a little. I'm the one who printed her book.": "I'm in love with you. Everyone in Montparnasse is, a little. I'm the one who printed your book.",
+   "Her spelling is terrible. I left it alone.": "Your spelling is terrible. I left it alone."
+  },
+  "baker": {
+   "I answer Joséphine's letters. Most of them are proposals.": "I'll answer your letters, Joséphine. All of them.",
+   "The orchestra plays better when she sings with it.": "The orchestra plays better when you sing with it.",
+   "Children? As many as she likes.": "Children? As many as you like.",
+   "I want the line of her arm for the poster, and she won't hold still. That's the poster.": "Hold still: I want the line of your arm for the poster.",
+   "I'm her secretary, officially. Unofficially I'm in over my head.": "I'm your secretary, officially. Unofficially I'm in over my head.",
+   "Everyone in Paris will have this face on their wall by Christmas.": "Everyone in Paris will have your face on their wall by Christmas.",
+   "I'm thirty-three. This poster is the most important thing I'll ever do, and I knew it the moment she danced.": "I'm thirty-three. This poster is the most important thing I'll ever do, and I knew it the moment you danced.",
+   "She pulled faces while I sketched her, to make me draw faster.": "You pulled faces while I sketched you, to make me draw faster.",
+   "I've led bands since I was a boy. I've never led one through a woman's plans before.": "I've led bands since I was a boy. I've never led one through your plans before.",
+   "Joséphine wants twelve children from twelve countries. I want to see the accounts first.": "You want twelve children from twelve countries, Joséphine. I want to see the accounts first.",
+   "She sings to the ducks on the farm. They seem to like it.": "You sing to the ducks on the farm. They seem to like it."
+  },
+  "kerlan": {
+   "Bobino, one day. I'll carry the guitar.": "Bobino, Annie. One day. I'll carry the guitar."
+  },
+  "rimbaud": {
+   "Rimbaud's poems are the best thing I've ever read. I copy them out for him.": "Your poems are the best thing I've ever read. Let me copy them out for you.",
+   "Paul was so gentle when we married. Then that boy came.": "Paul was so gentle when we married. Then you came.",
+   "The boy from Charleville looks at me as if I'm furniture.": "You look at me as if I'm furniture.",
+   "The young man from Charleville broke my furniture. Talented, though.": "You broke my furniture, young man. You're talented, though.",
+   "I gave that boy Rimbaud a room in my house. His old clothes went out of the window, one by one, and then most of the crockery.": "I gave you a room in my house. Your old clothes went out of the window, one by one, and then most of the crockery.",
+   "I photographed Baudelaire, Hugo, everyone. I photographed that boy too. Then he stabbed at me with a sword-stick.": "I photographed Baudelaire, Hugo, everyone. I photographed you too. Then you came at me with a sword-stick.",
+   "I pray every morning. Arthur laughs at me. I pray for him too.": "I pray every morning. You laugh at me. I pray for you too.",
+   "Don't tell Arthur, but I'm keeping a copy of everything he writes.": "Don't be angry, but I'm keeping a copy of everything you write."
+  },
+  "lautrec": {
+   "My son looks tired. Paris doesn't feed him properly.": "Henri, you look tired. Paris doesn't feed you properly.",
+   "Sit by the window. The light is better there.": "Sit by the window, darling. The light is better there.",
+   "My husband is out hunting, of course. He sends his regards, I suppose.": "Your father is out hunting, of course. He sends his regards, I suppose.",
+   "I pose for Renoir, for Puvis, for Lautrec upstairs. And I watch how they do it.": "I pose for Renoir, for Puvis, for you upstairs. And I watch how you all do it.",
+   "Lautrec calls me Suzanne. My name is Marie-Clémentine, but Suzanne suits a painter better.": "You're the one who calls me Suzanne. My name is Marie-Clémentine, but Suzanne suits a painter better.",
+   "The little count, Lautrec, draws better than any of them. He'll never paint a cave-man.": "You draw better than any of them, Lautrec. You'll never paint a cave-man.",
+   "My son is a count, a genius and a drunk. I love all three.": "You're a count, a genius and a drunk. I love all three.",
+   "His father never understood him. I'm not sure I do. I go on loving him anyway.": "Your father never understood you. I'm not sure I do. I go on loving you anyway.",
+   "I keep his childhood drawings at Malromé. Horses, mostly. He always drew horses.": "I keep your childhood drawings at Malromé. Horses, mostly. You always drew horses."
+  },
+  "picasso": {
+   "Vallauris was dying before Picasso came. The potters were closing one by one.": "Vallauris was dying before you came. The potters were closing one by one.",
+   "Pablo still comes. Pablo is the one who stays.": "You still come, Pablo. You're the one who stays.",
+   "I arrived in Paris and went straight to see Picasso. Then the Louvre. In that order.": "I arrived in Paris and went straight to see you. Then the Louvre. In that order.",
+   "Pablo lives upstairs in his studio. I live downstairs with Paulo and the guests.": "You live upstairs in your studio. I live downstairs with Paulo and the guests.",
+   "Pablo painted me in classical dresses when we married. Now he paints women with three eyes.": "You painted me in classical dresses when we married. Now you paint women with three eyes.",
+   "I gave up the ballet for him. Some nights I still do the exercises.": "I gave up the ballet for you. Some nights I still do the exercises.",
+   "He wants a child. I want to paint. We'll see who gets their way.": "You want a child. I want to paint. We'll see who gets their way.",
+   "I'm forty years younger than him. Everyone has an opinion about it. He doesn't care, and I'm learning not to.": "I'm forty years younger than you. Everyone has an opinion about it. You don't care, and I'm learning not to.",
+   "He says women are goddesses or doormats. I don't intend to be either.": "You say women are goddesses or doormats. I don't intend to be either.",
+   "He came to the potters' fair last summer and asked if he could play. Play! We gave him clay.": "You came to the potters' fair last summer and asked if you could play. Play! We gave you clay.",
+   "My potters were afraid of him at first. Now they argue with him. That's progress.": "My potters were afraid of you at first. Now they argue with you. That's progress."
+  },
+  "monet": {
+   "I've bought more of these new pictures than anyone. I'm also more in debt than anyone.": "I've bought more of your pictures than anyone. I'm also more in debt than anyone.",
+   "Claude and I used to share one loaf of bread. And one pot of paint.": "We used to share one loaf of bread, you and I. And one pot of paint.",
+   "Monet's the brave one. I just like painting girls in the sun.": "You're the brave one. I just like painting girls in the sun.",
+   "Wallpaper in its embryonic state is more finished than that seascape.": "Wallpaper in its embryonic state is more finished than your seascape.",
+   "Between us, the sunrise isn't bad. Don't quote me.": "Between us, your sunrise isn't bad. Don't quote me.",
+   "Everyone laughs at the sunrise. I like the sunrise.": "Everyone laughs at your sunrise. I like it.",
+   "Jean wants his father to paint the boats again.": "Jean wants you to paint the boats again.",
+   "Claude paints me in every light. I am tired of standing in the sun.": "You've painted me in every light there is, Claude. I'm tired of standing in the sun.",
+   "Claude's family cut off his allowance when he married me. We manage.": "Your family cut off your allowance when you married me. We manage.",
+   "When Claude paints me I feel like the most important person in the world, for an hour.": "When you paint me I feel like the most important person in the world, for an hour.",
+   "Monsieur Monet owes me for three lunches. He'll pay when the dealer pays.": "You owe me for three lunches, Monsieur Monet. I know: when the dealer pays.",
+   "When the Salon jury refused young Monet, I resigned from it. One does what one can.": "When the Salon jury refused you, I resigned from it. One does what one can.",
+   "I resigned from the Salon jury because they refused Monet. They called me sentimental.": "I resigned from the Salon jury because they refused you. They called me sentimental.",
+   "In London in the war I sent Monet to Durand-Ruel. Best thing I ever did.": "In London in the war I sent you to Durand-Ruel. Best thing I ever did.",
+   "In 1870 I fled to London and met Monet and Pissarro there, two Frenchmen as broke as I was.": "In 1870 I fled to London and met you and Pissarro there, two Frenchmen as broke as I was.",
+   "I paint too, you know. He taught me, out in the fields, when I was a girl.": "I paint too, you know. You taught me, out in the fields, when I was a girl.",
+   "I keep the house and the garden. Someone has to tell the gardeners what he wants.": "I keep the house and the garden. Someone has to tell the gardeners what you want.",
+   "My mother married him in 1892. I married his son. We're a complicated family.": "My mother married you in 1892. I married your son. We're a complicated family.",
+   "I was married to his son Jean. He died in 1914. I came back to look after Claude. Someone had to.": "I was married to your Jean. He died in 1914. I came back to look after you. Someone had to.",
+   "I gave up most of my own painting for the house. I still paint, when he's asleep.": "I gave up most of my own painting for the house. I still paint, when you're asleep.",
+   "He forgets I'm a painter too. I don't let him forget for long.": "You forget I'm a painter too. I don't let you forget for long.",
+   "I come down from Paris to bully him into finishing. It's what friends are for.": "I come down from Paris to bully you into finishing. It's what friends are for.",
+   "I won a war. Getting Monet to let go of a canvas is harder.": "I won a war. Getting you to let go of a canvas is harder.",
+   "Monet threatens to burn the panels once a week. I threaten to never speak to him again. It works for a few days.": "You threaten to burn the panels once a week. I threaten never to speak to you again. It works for a few days.",
+   "I've lost power and most of my friends. Monet's garden is what I have left.": "I've lost power and most of my friends. Your garden is what I have left.",
+   "Don't tell him I said so, but he's the greatest man I've known.": "Don't let it go to your head, but you're the greatest man I've known.",
+   "Six of us work here. Monsieur Monet wants the beds changed with every season.": "There are six of us, Monsieur Monet, and you want the beds changed with every season.",
+   "Dust from the road is the enemy. Monsieur Monet paid to have it tarred, so his lilies stay clean.": "Dust from the road is the enemy. You were right to have it tarred, Monsieur Monet. The lilies are clean.",
+   "He's been gone nearly three years. I still tell the gardeners what he wants.": "You've been gone nearly three years. I still tell the gardeners what you want.",
+   "I've started painting again, out there, where he used to stand.": "I've started painting again, out there, where you used to stand.",
+   "I leave his hat on its hook. It isn't for visitors. It's just where it goes.": "I leave your hat on its hook. It isn't for visitors. It's just where it goes.",
+   "Madame Blanche keeps the beds as he had them. We're fewer now, and we do it all the same.": "Madame Blanche keeps the beds as you had them. We're fewer now, and we do it all the same.",
+   "Dust from the road is the enemy. He used to say so. I say it for him.": "Dust from the road is the enemy. You used to say so. I say it for you."
+  },
+  "van_gogh": {
+   "Vincent paints six canvases a week. I sell none of them. Yet.": "You paint six canvases a week. I sell none of them. Yet.",
+   "Be kind to my brother. He is kinder than he seems.": "Be kind to yourself, Vincent. One of us has to, and I'm at the gallery all day.",
+   "Vincent's my brother. Living with him is impossible. Living without him would be worse.": "You're my brother. Living with you is impossible. Living without you would be worse.",
+   "At the gallery I sell Bouguereau. At home I keep Vincent's pictures under the bed.": "At the gallery I sell Bouguereau. At home I keep your pictures under the bed.",
+   "My health isn't good. I don't tell him. He has enough to carry.": "I'm a little tired, that's all. You've enough to carry.",
+   "When Vincent paints me, I sit very still. It's the least I can do.": "When you paint me, I sit very still. It's the least I can do.",
+   "Vincent wants to cover my walls in Japanese prints. Why not?": "You want to cover my walls in Japanese prints? Why not?",
+   "Vincent and I were close, for a while. Now he wants his paintings back, and I've hidden them.": "We were close, for a while. Now you want your paintings back, and I've hidden them.",
+   "Vincent and I trade canvases. Neither of us can sell them.": "Let's trade canvases again, Vincent. Neither of us can sell them.",
+   "Vincent writes to me like an older brother. He's nearly twice my age and half as sure of himself.": "You write to me like an older brother. You're nearly twice my age and half as sure of yourself.",
+   "The Dutchman came for three months and argued for all three.": "You came for three months and argued for all three."
+  },
+  "valadon": {
+   "Maman locks the door. I paint what I can see from the window.": "You lock the door, Maman. I paint what I can see from the window.",
+   "Maman loves me. She also locks me in. Both are true.": "You love me, Maman. You also lock me in. Both are true.",
+   "Suzanne paints better than all of us. Don't tell her I said so.": "You paint better than all of us. Don't tell Maurice I said so.",
+   "I'm married to a woman twenty-one years older than me, and my best friend is her son. Montmartre laughs. Let it.": "You're twenty-one years older than me, and my best friend is your son. Montmartre laughs. Let it.",
+   "I sell Maurice's pictures and drink the money. I know. Suzanne knows.": "I sell Maurice's pictures and drink the money. I know. You know.",
+   "She's the real painter in this house. I'm the one with the contacts.": "You're the real painter in this house. I'm the one with the contacts."
+  },
+  "cezanne": {
+   "Cézanne leaves his canvases with me. Nobody buys them. One day!": "You leave your canvases with me. Nobody buys them. One day!",
+   "Cézanne is difficult. That's how I know he's good.": "You're difficult. That's how I know you're good.",
+   "I've seen how hard Paul works. Nobody works like that unless something hurts.": "I've seen how hard you work. Nobody works like that unless something hurts.",
+   "Paint what you see, the way you see it. Cézanne listens, mostly.": "Paint what you see, the way you see it. You listen, mostly.",
+   "Paul thinks he's a madman. He's the most serious painter I know.": "You think you're a madman. You're the most serious painter I know.",
+   "Paul and I swam in the river at Aix and swore we'd conquer Paris. I'm doing my half. I worry about his.": "We swam in the river at Aix and swore we'd conquer Paris. I'm doing my half. I worry about yours."
+  },
+  "satie": {
+   "The shadow play starts at ten. The pianist starts when I say.": "The shadow play starts at ten. You start when I say.",
+   "Don't let the pianist hear me say it, but he's the strangest musician I've ever hired.": "Don't let it go to your head, but you're the strangest musician I've ever hired.",
+   "Satie writes music like nobody else: short, clear, and impossible to argue with.": "You write music like nobody else, Satie: short, clear, and impossible to argue with.",
+   "Satie's last ballet was a scandal and a delight. I'd pay for it again.": "Your last ballet was a scandal and a delight. I'd pay for it again."
+  },
+  "stein": {
+   "I sit with the wives. Geniuses talk to Gertrude.": "I sit with the wives. The geniuses are all yours.",
+   "Gertrude is working. Come back on Saturday.": "You're working. I'll tell them all to come back on Saturday.",
+   "Gertrude is writing a novel like a landscape.": "You're writing a novel like a landscape. I'm typing it.",
+   "I came to Paris to see the city and met Gertrude the first day. I never went home.": "I came to Paris to see the city and met you the first day. I never went home.",
+   "Gertrude can't boil an egg. That's why there's me.": "You can't boil an egg. That's why there's me.",
+   "Gertrude and I are the only ones left from the old days.": "You and I are the only ones left from the old days."
+  },
+  "hemingway": {
+   "There's a young man named Hemingway you simply must read.": "I've written to Max Perkins about you. I've told him that he simply must read you.",
+   "I box with Hemingway sometimes. He thinks I'm good. I'm not.": "We box sometimes. You think I'm good. I'm not.",
+   "Tatie works best in the mornings. I take the baby out so it's quiet.": "You work best in the mornings, Tatie. I'll take the baby out so it's quiet.",
+   "My mother died just before I met Ernest. My trust fund pays for all this, you know. He'd never say so.": "My mother died just before I met you. My trust fund pays for all this. You never say so.",
+   "I lost all his manuscripts at the Gare de Lyon. He's never quite forgiven me.": "I lost all your manuscripts at the Gare de Lyon. You've never quite forgiven me.",
+   "I play the piano when he's out. He doesn't know how good I am.": "I play the piano when you're out. You don't know how good I am.",
+   "Hemingway's little book is thirty-two pages and the best thing I've printed.": "Your little book is thirty-two pages and the best thing I've printed.",
+   "I set the type by hand. Ernest's book is all of thirty-two pages, and it took me a month.": "I set the type by hand. Your book is all of thirty-two pages, and it took me a month.",
+   "Ernest and I box at the American Club. Want to come and watch?": "The American Club, then. Bring your gloves, Ernest.",
+   "I met Ernest at the Toronto Star. He told me to stop writing like a newspaperman. He still does.": "I met you at the Toronto Star. You told me to stop writing like a newspaperman. You still do.",
+   "Scott let the round run four minutes. He was so ashamed afterwards. Ernest was worse.": "Scott let the round run four minutes. He was so ashamed afterwards. You were worse.",
+   "Ernest works in the mornings. Don't call before noon.": "You're working. I've told everybody not to call before noon.",
+   "I work at Vogue. I know what's fashionable. Ernest is fashionable.": "I work at Vogue. I know what's fashionable. You're fashionable.",
+   "My uncle Gus pays for the flat. Ernest doesn't like to talk about it.": "My uncle Gus pays for the flat. You don't like to talk about it."
+  },
+  "fitzgerald": {
+   "Scott writes our life down and sells it.": "You write our life down and sell it.",
+   "Scott writes. I dance. It's only fair.": "You write. I dance. It's only fair.",
+   "Scott takes my letters and diaries and puts them in his books. I'd like to write my own.": "You take my letters and diaries and put them in your books. I'd like to write my own.",
+   "Scott keeps time. Badly.": "You keep time, Scott. Badly.",
+   "Scott let the round run four minutes. He was so ashamed afterwards. Ernest was worse.": "You let the round run four minutes. You were so ashamed afterwards. Ernest was worse."
+  },
+  "colette": {
+   "Colette lives just across the gardens. We gossip like old women. It's the best part of my day.": "You're just across the gardens, and we gossip like old women. It's the best part of my day.",
+   "She can't walk to the window any more. I carry her there. She says it's the best view in Paris.": "You can't walk to the window any more, so I carry you there. You say it's the best view in Paris.",
+   "The publishers want her complete works. Fifteen volumes. I'm checking every page.": "The publishers want your complete works. Fifteen volumes. I'm checking every page.",
+   "The Gestapo arrested me in 1941. Colette got me out. I don't know how, and she won't say.": "The Gestapo arrested me in 1941. You got me out. I don't know how, and you won't say.",
+   "I manage the doctors, the publishers, the visitors. She writes. That's the arrangement, and it's a good one.": "I manage the doctors, the publishers, the visitors. You write. That's the arrangement, and it's a good one.",
+   "When she can't sleep I read to her. She corrects my pronunciation.": "When you can't sleep I read to you. You correct my pronunciation.",
+   "Everybody has warned me about her. I've thanked everybody.": "Everybody has warned me about you. I've thanked everybody.",
+   "I'm sixteen years younger than her. She says that it's my fault.": "I'm sixteen years younger than you. You say that it's my fault.",
+   "She read my hand at dinner. I don't believe in it. I've been very careful since.": "You read my hand at dinner. I don't believe in it. I've been very careful since."
+  },
+  "dali": {
+   "Dalí and I agreed on one rule: no image that could be explained.": "We agreed on one rule, Salvador: no image that could be explained.",
+   "I box, I drink and I distrust everything with a crucifix on it. Dalí is the only one who keeps up.": "I box, I drink and I distrust everything with a crucifix on it. You're the only one who keeps up.",
+   "Gala looks at Salvador like a buyer looking at a horse. I don't like it.": "Gala looks at you like a buyer looking at a horse. I don't like it.",
+   "Dalí frightens me a little. He believes it all.": "You frighten me a little, Dalí. You believe it all.",
+   "Cadaqués this summer, perhaps. Paul wants to visit the young Spaniard.": "Cadaqués this summer, perhaps. Paul wants to visit you.",
+   "Paul is a great poet and a hopeless husband. Salvador is a hopeless man and a great painter. I prefer the second.": "Paul is a great poet and a hopeless husband. You're a hopeless man and a great painter. I prefer the second.",
+   "I know exactly what Salvador is worth. More than they think.": "I know exactly what you're worth. More than they think.",
+   "I met Gala in a sanatorium, before the war. I think I'm losing her to a Spaniard.": "I met Gala in a sanatorium, before the war. I think I'm losing her to you.",
+   "I took young Dalí to see Goemans. He'll do well. Too well, maybe.": "I took you to see Goemans. You'll do well. Too well, maybe.",
+   "The Spaniard's pictures will cause a scandal. Good. Scandals sell.": "Your pictures will cause a scandal. Good. Scandals sell."
+  },
+  "beauvoir": {
+   "The Beaver is the only person I've never lied to. Well, almost.": "You're the only person I've never lied to, Castor. Well, almost."
+  },
+  "sartre": {
+   "Sartre works too hard. He won't listen.": "You work too hard. You won't listen.",
+   "Sartre and I made a pact: no lies, no marriage. It mostly works.": "We made a pact: no lies, no marriage. It mostly works.",
+   "Sartre and I agree on almost everything. For now.": "We agree on almost everything, you and I. For now.",
+   "Sartre and I argue about everything. We still drink at the same bar.": "We argue about everything, and we still drink at the same bar.",
+   "Sartre says he'll write me a song one day. I don't know if I'll dare sing it.": "You say that you'll write me a song one day. I don't know if I'll dare sing it.",
+   "My father read Sartre here. I read Foucault. Same chairs.": "My father read you here. I read Foucault. Same chairs."
+  },
+  "morrison": {
+   "Jim's writing again. Really writing. Don't tell anyone in LA.": "You're writing again. Really writing. I won't tell anyone in LA."
+  }
+ }
+}

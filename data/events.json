@@ -51,6 +51,47 @@
    "needs": {
     "social": 8
    }
+  },
+  "who": {
+   "rimbaud": {
+    "text": "Your mother writes from Charleville: four lines, no kisses. When are you coming home, and what do you mean to live on? There are a few francs folded inside. She's written down how many."
+   },
+   "verlaine": {
+    "eras": [
+     "1872"
+    ],
+    "text": "Your mother doesn't write. She comes, all the way up to the rue Nicolet, with a chicken and five francs, and says nothing at all about your wife's parents."
+   },
+   "renoir": {
+    "eras": [
+     "1874"
+    ],
+    "text": "Your mother writes from Louveciennes: your father coughs, the beans are in, and when are you coming to eat some? She has folded a few francs into the letter."
+   },
+   "cezanne": {
+    "text": "Your mother writes from Aix, while your father's at the bank. When are you coming home? She has folded a few francs into the letter, and asks you not to thank her for them."
+   },
+   "van_gogh": {
+    "text": "The letter from your mother is to Theo, and Theo reads it out. There's a paragraph for you at the end. Theo gives you five francs, and says that they were in it."
+   },
+   "lautrec": {
+    "text": "Your mother writes from Malromé: the vines look well, the curé asks after your soul, and when are you coming home to eat properly? There's a banknote in the middle, between two pieces of advice."
+   },
+   "hemingway": {
+    "eras": [
+     "1925"
+    ],
+    "text": "Your father writes from Oak Park. He's read the stories, and trusts that next time you'll find some nicer people to put in them. There are five dollars in it, for the baby."
+   },
+   "picasso": {
+    "eras": [
+     "1925"
+    ],
+    "text": "Your mother writes from Barcelona. She's heard everything about you, and believes all of it. She'd like to know whether the boy eats."
+   },
+   "kerlan": {
+    "text": "Your mother writes from Brest: the shop is quiet, your cousin is married, when are you coming home? She has folded ten francs into the letter."
+   }
   }
  },
  {
@@ -84,7 +125,14 @@
    "xp": {
     "charm": 5
    }
-  }
+  },
+  "as": {
+   "baker": "The neighbours throw a party and drag you into it. Somebody asks if you dance. You say that you do, a little."
+  },
+  "not": [
+   "monet:1925",
+   "colette:1947"
+  ]
  },
  {
   "id": "insomnia",
@@ -179,7 +227,7 @@
   ],
   "weight": 2,
   "title": "Rejected by the Salon",
-  "text": "The jury of the official Salon has rejected you again. Your friends say: then we will show without them.",
+  "text": "The Salon's jury has turned away half the painters you know. Your friends say: then we'll show without them.",
   "effects": {
    "needs": {
     "inspiration": 10,
@@ -257,7 +305,10 @@
    "xp": {
     "music": 6
    }
-  }
+  },
+  "not": [
+   "monet"
+  ]
  },
  {
   "id": "expo_deco",
@@ -362,7 +413,10 @@
     "energy": -10,
     "inspiration": 8
    }
-  }
+  },
+  "not": [
+   "colette"
+  ]
  },
  {
   "id": "existentialists",
@@ -371,7 +425,7 @@
   ],
   "weight": 2,
   "title": "\"Existentialists\"",
-  "text": "The newspapers call everyone in a black sweater an existentialist. Tourists come to the Flore to stare at you.",
+  "text": "The newspapers call everyone in a black sweater an existentialist. Tourists come to the Flore to stare at whoever's in the window.",
   "effects": {
    "needs": {
     "inspiration": 6

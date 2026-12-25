@@ -41,10 +41,12 @@ static func morning() -> bool:
 	if not active().is_empty() or Game.day < 3 or Game.day - Game.count("favour_last_day") < EVERY:
 		return false
 	for f in mine():
-		if not Game.has_flag("favour_asked:" + String(f["id"])):
+		if f.has("after") and Game.count("step_done:" + String(f["after"])) <= 0:   # day 249: nobody asks before you've met
+			continue
+		if not Game.has_flag("favour_asked:" + String(f["id"])) and not load("res://scripts/systems/table.gd").is_cross(String(f.get("npc", ""))):   # day 249: not while they're not speaking to you
 			Game.set_flag("favour_asked:" + String(f["id"]))
 			Game.bump("favour_last_day", Game.day - Game.count("favour_last_day"))
-			Events.toast.emit("%s asks a favour: \"%s\"" % [f["from"], f["ask"]])
+			Events.toast.emit("%s %s a favour: \"%s\"" % [f["from"], "ask" if f.get("many", false) else "asks", f["ask"]])
 			Game.log_event("%s asked a favour." % f["from"])
 			return true
 	return false
@@ -102,5 +104,5 @@ static func journal_lines() -> Array:
 		if Game.has_flag("favour_done:" + id):
 			out.append("%s — %s (done)" % [f["from"], f["label"]])
 		elif Game.has_flag("favour_asked:" + id):
-			out.append("%s — %s (at %s)" % [f["from"], f["label"], Data.location_name(String(f["at"]), Game.era_id)])
+			out.append("%s — %s (%s)" % [f["from"], f["label"], Data.at_place(String(f["at"]), Game.era_id)])
 	return out

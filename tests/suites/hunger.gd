@@ -13,6 +13,7 @@ func run(tests: Node) -> void:
 	t = tests
 	_supper()
 	_rent()
+	_by_hand()
 	_ruin()
 
 
@@ -60,13 +61,42 @@ func _rent() -> void:
 	Game.career_rank = 1
 	Game.money = 0.0
 	Economy._collect_rent()
-	t.check(Game.rent_arrears == 1 and Pay.actions_at("home").is_empty(), "behind with the rent, and nothing to offer")
+	t.check(Game.rent_arrears == 1 and Pay.actions_at("home").size() == 1 and Pay.actions_at("home")[0]["special"] == "rent_by_hand", "behind with the rent, and only the stairs to offer")
 	Game.works = [_work(3.0)]
-	t.check(Pay.actions_at("home").is_empty(), "she won't take a bad one")
+	t.check(Pay.actions_at("home")[0]["special"] == "rent_by_hand", "she won't take a bad one")
 	Game.works = [_work(3.0), _work(80.0)]
 	var a: Dictionary = Pay.actions_at("home")[0]
+	t.check(a["special"] == "rent_in_kind", "a good one, she will")
 	Careers.perform(a)
 	t.check(Game.rent_arrears == 0 and Game.works.size() == 1 and Game.legacy[-1]["left"]["way"] == "rent", "but a good one clears what you owe")
+
+
+## Day 249: those with nothing to hang give the concierge an evening's work instead. Once.
+func _by_hand() -> void:
+	for career in ["painter", "poet", "bard", "writer", "vendor", "patron"]:
+		Game.new_game("custom", {"name": "R", "career": career, "era": "1925", "look": {}})
+		Game.day = 8
+		Game.minute = 9 * 60
+		Game.money = 1.0
+		Game.works.clear()
+		var told: Array = []
+		var hear := func(s: String) -> void: told.append(s)
+		Events.toast.connect(hear)
+		Economy._collect_rent()
+		t.check(told.size() == 1 and String(told[0]).contains("the landing.” ") and String(told[0]).ends_with("."), "%s: the concierge drops a hint: %s" % [career, String(told[0]).right(60)])
+		var acts: Array = Pay.actions_at("home")
+		t.check(acts.size() == 1 and String(acts[0]["label"]).ends_with("against the rent"), "%s: %s" % [career, acts[0]["label"] if not acts.is_empty() else "nothing"])
+		var at := Game.minute
+		Careers.perform(acts[0])
+		t.check(Game.rent_arrears == 0 and Game.minute - at >= 180 and Game.count("rent_by_hand") == 1, "%s: an evening's work, and you're square" % career)
+		Game.day = 15
+		told.clear()
+		Economy._collect_rent()
+		t.check(Game.rent_arrears == 1 and Game.home_level > 0 and Pay.by_hand().is_empty() and Pay.actions_at("home").is_empty(), "%s: she won't ask twice" % career)
+		t.check(career == "painter" or String(told[0]).ends_with("landing.”"), "%s: and doesn't hint at it" % career)
+		Game.day = 29
+		t.check(not Pay.by_hand().is_empty(), "%s: next season she has another niece" % career)
+		Events.toast.disconnect(hear)
 
 
 ## Somebody who does nothing at all is out in the third week, and loses something on the way.

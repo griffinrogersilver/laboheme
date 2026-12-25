@@ -202,6 +202,25 @@ func location_name(loc_id: String, era_id: String) -> String:
 	return locations.get(loc_id, {}).get("name", loc_id)
 
 
+## Day 249: a place in the middle of a sentence: "at the Café de Flore", "on the Quai de Bourbon". A
+## location may say it its own way ("at": {"1887": "…", "": "…"} in locations.json).
+const PLACED := {"Café": "at the ", "Galerie": "at the ", "Académie": "at the ", "Atelier": "at the ", "Librairie": "at the ", "Cabaret": "at the ",
+	"Marché": "at the ", "Folies": "at the ", "Jardin": "in the ", "Parc": "in the ", "Place": "in the ", "Rue": "in the ", "Quai": "on the "}
+
+
+func at_place(loc_id: String, era_id: String) -> String:
+	var own: Dictionary = locations.get(loc_id, {}).get("at", {})
+	if own.has(era_id) or own.has(""):
+		return String(own.get(era_id, own.get("", "")))
+	var name := location_name(loc_id, era_id)
+	for article in ["The ", "A ", "An ", "Your "]:
+		if name.begins_with(article):
+			return "at " + name.left(1).to_lower() + name.substr(1)
+	if name.begins_with("Rue "):
+		return "in the rue " + name.substr(4)
+	return String(PLACED.get(name.get_slice(" ", 0), "at ")) + name
+
+
 ## Day 151: where an NPC lives in the current era ("homes_by_era" overrides "home").
 func npc_home(npc_id: String) -> Dictionary:
 	var n: Dictionary = npcs.get(npc_id, {})

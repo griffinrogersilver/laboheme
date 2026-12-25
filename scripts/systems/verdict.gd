@@ -72,7 +72,7 @@ static func can_hang() -> Array:
 	var out: Array = Game.works.filter(func(w): return not w.has("nail"))
 	if out.is_empty() or Game.career_id == "patron":
 		for c in Game.collection:
-			if not c.has("nail"):
+			if not c.has("nail") and not c.get("real", false):   # day 249: Picasso's portrait of Stein stays over the sofa
 				out.append(c)
 	out.sort_custom(func(a, b): return quality(a) > quality(b))
 	return out
@@ -289,19 +289,19 @@ static func _settle(w: Dictionary, out: Dictionary) -> void:
 ## A good Saturday brings somebody you barely know to your table. After a bad one, a friend moves closer.
 static func _at_the_table(n: int) -> void:
 	if n >= 4:
-		var fresh: Array = Data.npcs_in_era(Game.era_id).filter(func(d): return Table._here(d["id"]) and not Table.wont(d["id"]) and not d.get("scene_only", false) and not Table.seated().has(d["id"]) and Game.relationship(d["id"]) < 25 and not d.has("requires_flag"))
+		var fresh: Array = Data.npcs_in_era(Game.era_id).filter(func(d): return Table._here(d["id"]) and not Table.wont(d["id"]) and not Table.not_yet(d["id"]) and not d.get("scene_only", false) and not Table.seated().has(d["id"]) and Game.relationship(d["id"]) < 25 and not d.has("requires_flag"))
 		if not fresh.is_empty():
 			var who: Dictionary = fresh[(Game.day * 5) % fresh.size()]
 			Game.relationships[who["id"]] = clampi(Game.relationship(who["id"]) + 6, -100, 100)
-			Table.word_gets_round(who["id"], 7, _pick("new_friend").replace("{who}", String(who["name"])))
+			Table.word_gets_round(who["id"], 7, Table.named(_pick("new_friend"), "{who}", String(who["id"])))
 	elif n <= 1 and not Table.company().is_empty():
 		var f: String = Table.company()[Game.day % Table.company().size()]
-		Table.word_gets_round(f, 4, _pick("consoled").replace("{who}", Table.name_of(f)))
+		Table.word_gets_round(f, 4, Table.named(_pick("consoled"), "{who}", f))
 
 
 static func _pick(key: String) -> String:
 	var l: Array = cfg().get(key, [""])
-	return String(l[Game.day / 7 % l.size()])
+	return String(l[(Game.next_of("nail:" + key) + absi(hash(Game.character_id + key))) % l.size()])   # day 249: in turn, each life from somewhere else
 
 
 # --- a judge who buys ---------------------------------------------------------------------------------------------

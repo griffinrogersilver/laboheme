@@ -57,7 +57,8 @@ asked for; "winning" is asking her name.
 
 Rents are 1.8 times what they were and rise with your rank. The café takes a picture for supper, and hangs it;
 the concierge takes a good one against the rent. An eviction loses one work. See `docs/BALANCE.md`, days 242
-and 248.
+and 248. Since day 249 those with nothing to hang can give her an evening's work instead, once in three weeks:
+her letters, her niece's wedding, the stairs, the coal (`data/rent_by_hand.json`).
 
 ## 4. The first ten minutes
 

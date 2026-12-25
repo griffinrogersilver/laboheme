@@ -363,7 +363,7 @@ pick, the history cards that follow are the real ones.
 | La Revue nègre | The Folies Bergère | She starred at the Folies Bergère from 1926. |
 | A Year at the Flore | America | Beauvoir toured the United States from January to May 1947 and wrote it up as "America Day by Day". |
 | The Hanged Man's House | A letter to Aix | Cézanne hid his family from his father until 1878. |
-| The Andalusian Dog | Cadaqués | Gala left Éluard for Dalí in 1929; they were together for the rest of her life. |
+| The Andalusian Dog | Gala | Gala left Éluard for Dalí in 1929; they were together for the rest of her life. |
 | The Andalusian Dog | Your father's letter | This is what happened in December 1929. |
 | A Moveable Feast | The newspaper or the novel? | Hemingway gave up journalism in 1924 to concentrate on fiction. |
 | Le Mirliton | An invitation | Lautrec showed eleven works with Les XX in 1888. |

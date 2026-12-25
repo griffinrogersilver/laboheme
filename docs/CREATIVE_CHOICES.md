@@ -105,6 +105,20 @@ Swap: `ui/exhibition_screen.gd` is one wall; C would be half a day.
   Valadon could stand in for any of them.
 Swap: `data/prologue.json`; the three things are drawn in `art/prologue_sets.gd`.
 
+### 23. The rent, for somebody with nothing to hang (day 249)
+
+A painter who can't pay can offer the concierge a picture. Four of the six careers couldn't, and an ordinary
+player of a singer or a writer was on the landing on day 15.
+
+- **A.** *(built)* An evening's work for the concierge, once every three weeks: her letters, verses for her
+  niece's wedding, singing at it, painting the stairs, carrying the coal, tea with her cousins.
+- **B.** The municipal pawnshop, "chez ma tante": your overcoat goes in on Monday and has to come out by winter.
+  Truer to all of them, and a small system of its own.
+- **C.** A round of the friends at your table, who each lend a little, and remember it.
+- **D.** No way out: the landing on day 15 is the lesson.
+
+Swap: A is one file, `data/rent_by_hand.json`, and thirty lines in `systems/pay_in_kind.gd`.
+
 ## Settled
 
 Answered by the owner at 12:30 on 21 December 2026: the built version kept for **every** choice,

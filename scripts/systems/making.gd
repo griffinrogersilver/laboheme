@@ -355,7 +355,10 @@ static func _fill(t: String, plan: Dictionary) -> String:
 	for l in plan.get("lines", []):
 		if who == "" and l is Array and l.size() > 1:
 			who = String(l[1])
-	return t.replace("{place}", place_name(String(plan.get("at", "")))).replace("{hour}", hour_word(int(plan.get("minute", Game.minute)))) \
+	var place := place_name(String(plan.get("at", "")))
+	if not t.begins_with("{place}") and place.begins_with("The "):   # "Seen from the Maquis"
+		place = "the " + place.substr(4)
+	return t.replace("{place}", place).replace("{hour}", hour_word(int(plan.get("minute", Game.minute)))) \
 		.replace("{weather}", String(cfg().get("weather_words", {}).get(Game.weather, "Clear Weather"))).replace("{who}", who if who != "" else "Somebody")
 
 

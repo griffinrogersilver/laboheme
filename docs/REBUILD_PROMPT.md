@@ -94,7 +94,7 @@ recovery point objective of 4 days or less.
 - **Day 182:** Sims-style leveling: you continue a story only with enough levels in the right
   attribute (charm, writing, painting…).
 
-### C. What exists (day 248)
+### C. What exists (day 249)
 
 **Engine.** Godot 4.8, GDScript, Windows ARM64 target (portable editor `C:\Tools\godot\godot.exe`).
 Autoloads `Data`, `Game`, `Pixel`, `Events`. All art generated at runtime from palette
@@ -232,7 +232,11 @@ docs/design/TEN_IDEAS.md, files in docs/ARCHITECTURE.md:
 8. *The other chair* (`evenings`): nine evenings covering every life, from every chair.
 9. *Saturday* (`verdict`): the nail, five voices, 21 invented judges, *Le Clou* on Sunday.
 10. *The bargain* (`bargain`): three lies about your work, each of which can be caught out.
-Rules: no new artist and no new minigame; only the player's own invented works are at stake; every
+After them (day 249): what people say about a life is said to the person (`to_you`); an evening's work for the concierge
+against the rent; nobody asks a favour before you've met.
+Rules: no new artist and no new minigame; only the player's own invented works are at stake (a collector's real
+pictures don't hang on the nail and aren't for sale); Rimbaud is seventeen, and nothing between him and Verlaine is
+anything but poetry, drink, money and leaving; every
 rule in a system without UI, with a default for when nobody is there to choose.
 
 **Tests and tools.** About 10,000 engine tests (CI fails on any script error as well as on a
@@ -252,7 +256,7 @@ Kerlan, Montmartre 1925, the playthrough bot, life places); 179–188 more life 
 skill gates; 189–197 promotions, the Skill book, mentors, five more later chapters, Morrison's
 and Kerlan's stories deepened, decisions in later chapters; 198–206 the Gallery; 207–239 the street and the
 lives in depth, the café shift, the demons, Android; 240–248 the ten ideas, in this order: 1, 2 and 6, 3, 7, 9, 10,
-5, 8, 4. Day-by-day detail:
+5, 8, 4; 249 a month of every life read through, and what it turned up. Day-by-day detail:
 docs/progress/ and docs/DEVLOG.md.
 
 ### E. Working setup (as it was)
@@ -263,10 +267,10 @@ Windows PC through a device bridge (`C:\dev\sync-from-bundle.sh` applies
 plugin (`tools/run_tests_background.sh tests|smoke`) and in CI. Any setup that can run Godot
 headless works as well: `godot --headless --path . res://tests/test_runner.tscn`.
 
-### F. Next work (as planned on day 248)
+### F. Next work (as planned on day 249)
 
 1. The owner plays the ten ideas on a phone and a PC: above all the first ten minutes, and whether Saturday and
-   the table make him want one more week. His picks from docs/CREATIVE_CHOICES.md, 16 to 22.
+   the table make him want one more week. His picks from docs/CREATIVE_CHOICES.md, 16 to 23.
 2. Tune what play shows: how often things survive (`data/legacy.json`), what Saturday expects
    (`Verdict.expected`), how often the demon calls, how short the first steps are.
 3. Minigames stay on hold (the owner's call, 22 December), except the café shift and the demons. No new artists: deepen

@@ -63,12 +63,13 @@ data/*.json ──► Data (autoload) ──► systems (scripts/systems/*.gd, s
 | Making (day 240) | `systems/making.gd` (what's made, how, what's risked, what it's worth), `systems/notebook.gd` (lines overheard), `systems/tunes.gd`, `art/view_composer.gd` (the scene as a picture), `art/canvas_painter.gd` (manners), `art/sitters.gd`, `ui/making_screen.gd`, `data/making.json` | two or three choices inside the actions that make things; a work keeps its `how`, `pic` and `text`; `plan_default()` chooses when nobody is there to | careers, economy (`create_work` takes a plan) |
 | What survives (day 241) | `systems/legacy.gd`, `data/legacy.json`, `ui/find_card.gd`, `ui/work_picker.gd`; the café's story in `data/plots/lost_hours.json` | every work that leaves your hands (`Legacy.leave(work, way, opts)`) and what's become of it by any year (`alive_in`, `final`); things of yours that turn up in other eras | economy, gifts, pay_in_kind, exhibitions |
 | Time answers back (day 241) | `systems/traces.gd`, `world/traces_layer.gd`, `systems/aging.gd`, `data/traces.json` | the tree, the initials, the letters; how a picture yellows | clock travel |
-| Paying in kind (day 242) | `systems/pay_in_kind.gd` | supper and rent for a work (an action with `picks`, see `main._pay_in_kind`) | legacy |
+| Paying in kind (day 242) | `systems/pay_in_kind.gd` | supper and rent for a work (an action with `picks`, see `main._pay_in_kind`); rent for an evening's work (`data/rent_by_hand.json`, day 249) | legacy |
 | Your table (day 243) | `systems/table.gd`, `world/table_layer.gd`, `ui/chairs_strip.gd`, `data/table.json` | five chairs from six to eleven; what each friend thinks of each of the 257 story choices (`on_choice`) | plots, verdict, bargain |
 | The nail (day 244) | `systems/verdict.gd`, `ui/nail_screen.gd`, `ui/paper_screen.gd`, `data/verdict.json` | Saturday's five voices, Sunday's *Le Clou*, the 21 judges | table, making |
 | The bargain (day 245) | `systems/bargain.gd`, `ui/bargain_screen.gd`, `data/bargain.json` | the demon's three lies and how each is caught out; a good stretch (up to 6 points of quality) | making, table, demons |
 | The exhibition of 1971 (day 246) | `systems/exhibition_1971.gd`, `ui/exhibition_screen.gd`, `ui/exhibition_poster.gd`, `data/exhibition_1971.json` | what hangs, the labels, the visitors and their book, the poster (PNG); a past life keeps its own in lives.json | legacy, lives |
 | The evenings (day 247) | `systems/evenings.gd`, `ui/evening_screen.gd`, `art/evening_sets.gd`, `data/evenings.json` | nine nights from every chair; your choices in `user://evenings.json` | plots (opens one when a life's story ends) |
+| Said to your face (day 249) | `systems/to_you.gd`, `data/to_you.json` | what people say about a life, said to the person: `ToYou.said(line)`, `lines_of(npc, close)`, `quoted(line, who)`; the validator finds any line that names a life, or says he or she from somebody close, and has no second version | game.gd (talking), table |
 | The first ten minutes (day 248) | `ui/prologue.gd`, `art/prologue_sets.gd`, `systems/first_steps.gd`, `world/way_marker.gd`, `data/prologue.json`, `data/first_steps.json` | the flea market; one thing to do at a time, and only what's needed on the screen (`FirstSteps.hides(what)`, `only(actions)`) | hud, action_menu, story_card, title |
 | Saving | `systems/save_load.gd` | `FIELDS` (what is saved), three slots | Game |
 | World | `world/world.gd`, `scene_map.gd`, `daylight.gd`, `night_lights.gd`, `fairy_lights.gd`, `npc.gd`, `player.gd`, `weather_fx.gd`, `name_tag.gd`; art in `art/facades.gd`, `art/props.gd` | the scene from `data/scenes/`, light over the day, people walking home, weather effects, labels | systems (read only) |
@@ -223,6 +224,14 @@ Tests never touch a player's files: they redirect `SaveLoad.prefix` and `Lives.p
 - **Threads by era:** a life thread runs only in the life's own era unless it lists `"eras"`;
   one that starts in a later era sets itself up on its first day there.
 - **NPCs by era:** `"homes_by_era"` (read through `Data.npc_home`) and `"lines_by_era"`.
+- **Not before you've met (day 249):** `"not_yet"` in `table.json` lists who a life's story introduces, and at
+  which step; until then they don't sit down unasked or ask you to supper. A bond's beat and a favour can have
+  `"after": "<plot>:<step>"`, and a beat `"eras"`. Somebody who has left your table over something (`Table.is_cross`)
+  asks nothing and remembers nothing.
+- **Names and places in a sentence (day 249):** `Table.name_of(id)` is the short name once you know somebody
+  (`"short"`, `"called_by"` in `npcs.json`); `Table.named(line, "{who}", id)` uses the whole name once.
+  `Data.at_place(loc, era)` says "at the Café Guerbois", "on the Quai de Bourbon" (`"at"` in `locations.json`).
+- **A day's event for one life (day 249):** `"who"`, `"not"` and `"as"` in `events.json` (`RandomEvents.words`).
 - **Lasting choices:** a choice sets the flag `"<plot>:<choice>"`. Three hooks read it:
   `"intro_if"` / `"outro_if"` / `"objective_if"` on a step (`Plots.text`), `"lines_if"` on an NPC
   (`Game.talk_to`), and `"when"` on a life thread (`LifeThreads._after_choices`). The validator

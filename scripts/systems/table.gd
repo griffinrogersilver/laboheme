@@ -10,6 +10,7 @@ extends RefCounted
 ## State: Game.table = {seats: {era: [ids]}, mood: {id: n}, away: {id: until day}, hurt: {id: tries}, news: [...]}
 
 const Notebook = preload("res://scripts/systems/notebook.gd")
+const ToYou = preload("res://scripts/systems/to_you.gd")
 const PATH := "res://data/table.json"
 const HANDLES := ["sit_table", "mend", "ask_over"]
 const PLACE := "your_table"
@@ -22,6 +23,7 @@ const JOINS := 22            # friendship plus mood at which somebody sits down 
 const FROM := 18 * 60        # when they come…
 const UNTIL := 23 * 60       # …and go home
 const DRIFT := 11            # days without a word before a chair empties
+const FRIEND := 40           # from here on you're on short names
 
 static var _cfg: Dictionary = {}
 
@@ -34,7 +36,7 @@ static func cfg() -> Dictionary:
 
 
 static func _state() -> Dictionary:
-	for k in ["seats", "mood", "away", "hurt"]:
+	for k in ["seats", "mood", "away", "hurt", "met"]:
 		if not Game.table.has(k):
 			Game.table[k] = {}
 	if not Game.table.has("news"):
@@ -42,8 +44,40 @@ static func _state() -> Dictionary:
 	return Game.table
 
 
+## Day 249: what you call somebody. Vincent's brother is Theo; Lautrec is Henri de Toulouse-Lautrec until
+## you know him.
 static func name_of(id: String) -> String:
-	return String(Data.npcs.get(id, {}).get("name", id))
+	return short_of(id) if knows(id) else String(Data.npcs.get(id, {}).get("name", id))
+
+
+static func short_of(id: String) -> String:
+	var n: Dictionary = Data.npcs.get(id, {})
+	return String(n.get("called_by", {}).get(Game.character_id, n.get("short", n.get("name", id))))
+
+
+static func knows(id: String) -> bool:
+	if Game.relationship(id) >= FRIEND or ToYou.cfg().get("kin", {}).get(Game.character_id, []).has(id):
+		return true
+	var threads = Data.life_threads.get(Game.character_id, [])   # whoever mattered most, quarrel or no quarrel
+	return threads is Array and threads.any(func(th): return String(th.get("npc", "")) == id)
+
+
+## Puts somebody into a line: by name the first time, and after that by what one calls them.
+static func named(line: String, slot: String, id: String) -> String:
+	var at := line.find(slot)
+	if at < 0:
+		return line
+	return line.left(at) + name_of(id) + line.substr(at + slot.length()).replace(slot, short_of(id))
+
+
+## Has somebody left your table over something, or are they about to? They won't ask you to supper this week.
+static func is_cross(id: String) -> bool:
+	if is_away(id):
+		return true
+	for n in _state()["news"]:
+		if String(n["who"]) == id and int(n["by"]) <= GETS_UP:
+			return true
+	return false
 
 
 static func _here(id: String) -> bool:
@@ -59,6 +93,13 @@ static func wont(id: String) -> bool:
 		if (p[0] == id and p[1] == Game.character_id) or (p[1] == id and p[0] == Game.character_id):
 			return true
 	return id == "personne"      # nobody has ever seen Madame Personne sit down
+
+
+## Day 249: somebody your story hasn't introduced yet ("not_yet"): Goudeket doesn't ask Colette to supper
+## before the evening she meets him. What you've done may have introduced them already.
+static func not_yet(id: String) -> bool:
+	var step := String(cfg().get("not_yet", {}).get(Game.character_id, {}).get(id, ""))
+	return step != "" and Game.count("step_done:" + step) <= 0 and not _state()["met"].has(id)
 
 
 ## Would somebody get up if they came?
@@ -126,7 +167,7 @@ static func seat(id: String) -> Array:
 		var other: String = p[1] if p[0] == id else p[0]
 		if list.has(other):
 			list[list.find(other)] = ""
-			lines.append(String(p[2]).replace("{gone}", name_of(other)).replace("{came}", name_of(id)))
+			lines.append(String(p[2]).replace("{gone}", short_of(other)).replace("{came}", short_of(id)))
 	var at := list.find("")
 	if at < 0:
 		at = 0
@@ -213,6 +254,7 @@ static func _react(n: Dictionary) -> Array:
 	var was := seated().has(who)
 	s["mood"][who] = clampi(int(s["mood"].get(who, 0)) + by, -40, 60)
 	var lines: Array = [String(n["line"])]
+	s["met"][who] = Game.day
 	if by >= COMES:
 		s["mood"][who] = maxi(int(s["mood"][who]), JOINS - Game.relationship(who))
 		var others := seat(who)
@@ -234,7 +276,7 @@ static func _drift() -> Array:
 	if seated().has(""):
 		var best := ""
 		for id in Game.relationships:
-			if _here(id) and not seated().has(id) and not is_away(id) and not wont(id) and not _in_the_way(id) and Game.relationship(id) >= 10 and standing(id) >= JOINS and (best == "" or standing(id) > standing(best)):
+			if _here(id) and not seated().has(id) and not is_away(id) and not wont(id) and not not_yet(id) and not _in_the_way(id) and Game.relationship(id) >= 10 and standing(id) >= JOINS and (best == "" or standing(id) > standing(best)):
 				best = id
 		if best != "" and Game.day % 2 == 0:
 			var others := seat(best)
@@ -244,7 +286,7 @@ static func _drift() -> Array:
 
 static func _line(key: String, who: String) -> String:
 	var l: Array = cfg().get(key, ["…"])
-	return String(l[(Game.day + absi(hash(who))) % l.size()]).replace("{who}", name_of(who))
+	return named(String(l[(Game.next_of("table_line:" + key) + absi(hash(Game.character_id + key))) % l.size()]), "{who}", who)
 
 
 # --- in the evening ---------------------------------------------------------------------------------------------
@@ -285,7 +327,7 @@ static func actions_at(loc_id: String) -> Array:
 static func _would_come() -> String:
 	var best := ""
 	for id in Game.relationships:
-		if _here(id) and not seated().has(id) and not is_away(id) and not wont(id) and Game.relationship(id) >= 12 and (best == "" or standing(id) > standing(best)):
+		if _here(id) and not seated().has(id) and not is_away(id) and not wont(id) and not not_yet(id) and Game.relationship(id) >= 12 and (best == "" or standing(id) > standing(best)):
 			best = id
 	return best
 
@@ -320,9 +362,22 @@ static func perform(a: Dictionary) -> String:
 
 
 static func _sit() -> String:
+	return (_evening() + " " + _elsewhere()).strip_edges()
+
+
+## Day 249: and who isn't here, because they've asked you to supper and you've forgotten.
+static func _elsewhere() -> String:
+	var iv = load("res://scripts/systems/invitations.gd")
+	var id := String(iv.today().get("npc", ""))
+	if id == "" or not iv.expects(id):
+		return ""
+	return named(String(cfg().get("elsewhere", "")), "{who}", id).replace("{where}", iv.where(id))
+
+
+static func _evening() -> String:
 	Game.set_flag("sat:%d" % Game.day)
 	Game.bump("sat_at_table")
-	var here := company()
+	var here := company().filter(func(id): return not load("res://scripts/systems/invitations.gd").expects(id))   # day 249: at supper, waiting for you
 	if here.is_empty():
 		return String(cfg().get("alone", ""))
 	for id in here:
@@ -334,13 +389,13 @@ static func _sit() -> String:
 	var evening := Game.count("sat_at_table")
 	var who: String = here[evening % here.size()]
 	if evening % 2 == 0:      # day 248: every other evening, what they were talking about
-		var b := String(names[(evening / 2) % names.size()])
-		var a := String(names[(evening / 2 + 1) % names.size()])
-		return text + " " + (_next_line("topics").replace("{a}", a).replace("{b}", b) if names.size() > 1 else _next_line("solo").replace("{who}", list))
-	var says: Array = Data.npcs.get(who, {}).get("lines_by_era", {}).get(Game.era_id, Data.npcs.get(who, {}).get("lines", []))
+		var b := short_of(here[(evening / 2) % here.size()])
+		var a := short_of(here[(evening / 2 + 1) % here.size()])
+		return text + " " + (_next_line("topics").replace("{a}", a).replace("{b}", b) if here.size() > 1 else _next_line("solo").replace("{who}", short_of(here[0])))
+	var says := ToYou.lines_of(who)
 	if not says.is_empty():
-		var line := String(says[Game.next_of("table_said:" + who) % says.size()])
-		text += " “%s” says %s." % [line, name_of(who)]
+		var line := ToYou.said(String(says[Game.next_of("table_said:" + who) % says.size()]))
+		text += " " + ToYou.quoted(line, short_of(who))
 		Notebook.hear(line, name_of(who), "said")
 	return text
 

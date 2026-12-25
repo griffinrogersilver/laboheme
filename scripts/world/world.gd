@@ -31,6 +31,7 @@ const OverheardLayer := preload("res://scripts/world/overheard_layer.gd")
 const TracesLayer := preload("res://scripts/world/traces_layer.gd")
 const TableLayer := preload("res://scripts/world/table_layer.gd")
 const Table := preload("res://scripts/systems/table.gd")
+const Invitations = preload("res://scripts/systems/invitations.gd")
 const PetScript := preload("res://scripts/world/pet.gd")
 const GreetLayer := preload("res://scripts/world/greet_layer.gd")
 const Footprints := preload("res://scripts/world/footprints.gd")
@@ -291,6 +292,8 @@ func _people_here() -> Array:
 ## Where someone wants to be at this hour: their routine in Paris; in a scene with residents,
 ## their place there while they're up ("off" at night all the same).
 func want_for(data: Dictionary, hour: int) -> String:
+	if Invitations.expects(String(data.get("id", ""))) and spots.has(Invitations.place(String(data["id"]))):
+		return Invitations.place(String(data["id"]))   # day 249: whoever asked you to supper is there, waiting
 	if table_layer != null and table_layer.here():   # day 243: the evening at your table comes first
 		if Table.chair_for(String(data.get("id", "")), Game.minute) >= 0:
 			return Table.PLACE

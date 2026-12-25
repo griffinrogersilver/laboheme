@@ -130,8 +130,9 @@
   "lines_close": [
    "I call my mother the 'mouth of shadows'. Not to her face.",
    "Sometimes I think I'll stop writing altogether and go somewhere hot, and nobody will know where.",
-   "Verlaine cries when he's drunk. I despise it. I also wait for it."
-  ]
+   "Verlaine cries when he's drunk. I despise it. Then he reads, and I don't."
+  ],
+  "short": "Rimbaud"
  },
  {
   "id": "verlaine",
@@ -167,8 +168,8 @@
    {
     "flag": "rimbaud:letters",
     "lines": [
-     "I kept every letter. Every single one.",
-     "Mathilde found one. I told her it was about poetry."
+     "I kept every letter. The insults alone are worth the stamp.",
+     "Mathilde found one. She says the handwriting's very good."
     ]
    },
    {
@@ -189,7 +190,7 @@
     "flag": "rimbaud:mathilde",
     "lines": [
      "You sent me home. I hate you for it, and you were right.",
-     "Mathilde cries. The baby cries. I think of you."
+     "Mathilde cries. The baby cries. I haven't written a line for a week."
     ]
    }
   ],
@@ -200,10 +201,11 @@
   },
   "activity": "glass",
   "lines_close": [
-   "When I'm sober I love Mathilde. When I'm drunk I love Arthur. The trouble is the hours in between.",
+   "When I'm sober I go home. When I'm drunk I write. The trouble is the hours in between.",
    "My mother kept my dead brothers and sisters in jars. I was the one who lived. You see why I drink.",
    "Read me what you're writing. I'll tell you the truth, then lie about it in print."
-  ]
+  ],
+  "short": "Verlaine"
  },
  {
   "id": "mathilde",
@@ -255,10 +257,11 @@
    }
   ],
   "lines_close": [
-   "I was seventeen when I married him. I thought poets were gentle.",
+   "I was very young when I married him. I thought poets were gentle.",
    "My father wants a separation. I want my husband back, the one who wrote me poems.",
    "The boy from Charleville looks at me as if I'm furniture."
-  ]
+  ],
+  "short": "Mathilde"
  },
  {
   "id": "banville",
@@ -295,10 +298,11 @@
   },
   "activity": "book",
   "lines_close": [
-   "I gave that boy Rimbaud a room in my house. He broke the furniture and sunbathed naked at the window.",
+   "I gave that boy Rimbaud a room in my house. His old clothes went out of the window, one by one, and then most of the crockery.",
    "I write rules for verse because I love it, not because I'm a schoolmaster. They never understand that.",
    "The young always think we're finished. Some of us are. Not all."
-  ]
+  ],
+  "short": "Banville"
  },
  {
   "id": "carjat",
@@ -331,7 +335,8 @@
    "I photographed Baudelaire, Hugo, everyone. I photographed that boy too. Then he stabbed at me with a sword-stick.",
    "Caricature pays the bills. Photographs are for remembering.",
    "Caricature pays better than portraits. Portraits last longer."
-  ]
+  ],
+  "short": "Carjat"
  },
  {
   "id": "nina",
@@ -365,7 +370,9 @@
    "My salon was the Commune's before it was the Commune. Half my guests are dead or deported.",
    "I play Chopin when the poets get too loud. It works on most of them.",
    "Verlaine used to be charming. He still is, for the first hour."
-  ]
+  ],
+  "short": "Nina",
+  "supper_at": "at her salon"
  },
  {
   "id": "rose",
@@ -384,7 +391,7 @@
    "dress": true
   },
   "lines": [
-   "Pay for the last glass first, chéri.",
+   "Pay for the last glass first, my lamb.",
    "The poets drink, the painters argue, and I count.",
    "You look hungry. You all look hungry."
   ],
@@ -447,7 +454,8 @@
    "Camille is ill more often than she admits. I paint her in the sun so I don't have to see it.",
    "Some nights I think of throwing all of it in the river. Then the morning comes and the light is good.",
    "Manet lends me money and never mentions it. That's the rarest kind of friend."
-  ]
+  ],
+  "short": "Monet"
  },
  {
   "id": "renoir",
@@ -483,7 +491,8 @@
    "I started out painting porcelain at thirteen. I still think about the plates sometimes, little roses for the cups.",
    "Monet's the brave one. I just like painting girls in the sun.",
    "When the money runs out I paint portraits of bankers' wives. It's not shameful. It's rent."
-  ]
+  ],
+  "short": "Renoir"
  },
  {
   "id": "morisot",
@@ -518,7 +527,8 @@
    "My mother wanted me to marry and stop painting. I did one and not the other.",
    "Manet painted me many times. I'm marrying his brother. Draw your own conclusions.",
    "They say women can't be painters. Then they hang my pictures next to theirs and can't tell."
-  ]
+  ],
+  "short": "Berthe"
  },
  {
   "id": "nadar",
@@ -584,7 +594,8 @@
    "I meant it as a joke, 'impressionists'. Now they're using it themselves.",
    "Between us, the sunrise isn't bad. Don't quote me.",
    "A critic is a man who's paid to be clever on a deadline."
-  ]
+  ],
+  "short": "Leroy"
  },
  {
   "id": "camille",
@@ -643,10 +654,11 @@
    }
   ],
   "lines_close": [
-   "My family thinks I married beneath me. They don't come to see the baby.",
+   "My family thinks I married beneath me. They don't come to see Jean.",
    "Claude's family cut off his allowance when he married me. We manage.",
    "When Claude paints me I feel like the most important person in the world, for an hour."
-  ]
+  ],
+  "short": "Camille"
  },
  {
   "id": "van_gogh",
@@ -705,7 +717,8 @@
    "I was a preacher once, in the coal country. I gave away everything. They dismissed me for it.",
    "Some weeks the colours go grey and I can't get up. Theo knows. Don't tell him I told you.",
    "When I'm painting I'm not afraid. That's the whole secret."
-  ]
+  ],
+  "short": "Vincent"
  },
  {
   "id": "theo",
@@ -769,7 +782,8 @@
    "Vincent's my brother. Living with him is impossible. Living without him would be worse.",
    "At the gallery I sell Bouguereau. At home I keep Vincent's pictures under the bed.",
    "My health isn't good. I don't tell him. He has enough to carry."
-  ]
+  ],
+  "short": "Theo"
  },
  {
   "id": "lautrec",
@@ -838,7 +852,8 @@
    "My mother is a saint. My father is a fool on a horse. I'm what came of it.",
    "I broke both my legs as a boy and they stopped growing. The rest of me didn't.",
    "Draw the dancers when they're tired, not when they're smiling. That's when they're true."
-  ]
+  ],
+  "short": "Lautrec"
  },
  {
   "id": "tanguy",
@@ -872,7 +887,10 @@
    "I was a Communard. They sent me to Brest in a prison hulk. Now I sell paint. It's the same fight.",
    "My wife says I'll bankrupt us for painters. She's probably right.",
    "When Vincent paints me, I sit very still. It's the least I can do."
-  ]
+  ],
+  "short": "Tanguy",
+  "supper": "market",
+  "supper_at": "at the back of his shop"
  },
  {
   "id": "agostina",
@@ -918,7 +936,8 @@
    "Vincent and I were close, for a while. Now he wants his paintings back, and I've hidden them.",
    "I'm Italian, from Ancona. I came to Paris to model and stayed to run a café. Nobody tells you how hard that is.",
    "Some nights the men here frighten me. Not the painters. The other ones."
-  ]
+  ],
+  "short": "Agostina"
  },
  {
   "id": "bernard",
@@ -927,7 +946,7 @@
   "eras": [
    "1887"
   ],
-  "haunt": "studio",
+  "haunt": "market",
   "historical": true,
   "look": {
    "skin": "#f0caa8",
@@ -949,9 +968,10 @@
   "activity": "easel",
   "lines_close": [
    "My father forbids me to paint. So I paint at night, in the summer house at Asnières.",
-   "Vincent writes to me like an older brother. He's twice my age and half as sure of himself.",
+   "Vincent writes to me like an older brother. He's nearly twice my age and half as sure of himself.",
    "One day people will say I invented this way of painting, and they'll be half right."
-  ]
+  ],
+  "short": "Bernard"
  },
  {
   "id": "stein",
@@ -1000,7 +1020,12 @@
    "My brother Leo and I bought the pictures together. Now we've split them, and he's gone, and I miss arguing with him.",
    "I tell everyone I'm a genius so that one day they'll believe it.",
    "Alice is the only reader I trust. She types everything, and she knows when it's good."
-  ]
+  ],
+  "short": "Gertrude",
+  "called_by": {
+   "hemingway": "Miss Stein",
+   "fitzgerald": "Miss Stein"
+  }
  },
  {
   "id": "toklas",
@@ -1044,7 +1069,8 @@
    "I came to Paris to see the city and met Gertrude the first day. I never went home.",
    "Everyone thinks I'm the quiet one. I'm the one who decides who stays to dinner.",
    "Gertrude can't boil an egg. That's why there's me."
-  ]
+  ],
+  "short": "Alice"
  },
  {
   "id": "hemingway",
@@ -1080,14 +1106,14 @@
    {
     "flag": "stein:forgive",
     "lines": [
-     "Miss Stein says I'm forgiven. I didn't know I'd done anything.",
-     "She taught me a lot. I'll say so when it suits me."
+     "So I'm forgiven, Miss Stein. I didn't know I'd done anything.",
+     "You taught me a lot. I'll say so when it suits me."
     ]
    },
    {
     "flag": "stein:cut",
     "lines": [
-     "Miss Stein's door is shut. Fine. I had the best of her.",
+     "Your door's shut, Miss Stein. Fine. I had the best of what was behind it.",
      "Alice never liked me. Now she's won."
     ]
    }
@@ -1111,7 +1137,15 @@
    "My father taught me to fish and hunt. He's not well, and my mother won't let anyone say so.",
    "I was blown up in Italy at eighteen. I still can't sleep without a light on.",
    "Hadley's the best thing that ever happened to me. I'm afraid I'll ruin it."
-  ]
+  ],
+  "lines_close_by_era": {
+   "1929": [
+    "My father died in December. I've been rewriting the last page ever since.",
+    "Hadley has the money from the first novel. All of it. It was hers anyway.",
+    "I was blown up in Italy at eighteen. I still can't sleep without a light on."
+   ]
+  },
+  "short": "Hemingway"
  },
  {
   "id": "fitzgerald",
@@ -1155,7 +1189,8 @@
    "I'm worth more drunk on paper than sober. That's what the magazines pay for.",
    "Zelda's the most interesting person I know. Sometimes I'm afraid of her.",
    "I wanted to be a great writer. Now I'd settle for finishing a book."
-  ]
+  ],
+  "short": "Scott"
  },
  {
   "id": "zelda",
@@ -1226,7 +1261,8 @@
    "Scott takes my letters and diaries and puts them in his books. I'd like to write my own.",
    "Everyone says I'm too old to start ballet. That's exactly why I'm doing it.",
    "Sometimes the music in my head won't stop."
-  ]
+  ],
+  "short": "Zelda"
  },
  {
   "id": "sylvia",
@@ -1259,7 +1295,8 @@
    "My father's a Presbyterian minister in Princeton. He thinks I sell Bibles.",
    "Adrienne runs the French bookshop across the street. We share everything, including the bills.",
    "Publishing Ulysses nearly ruined me. I'd do it again tomorrow."
-  ]
+  ],
+  "short": "Sylvia"
  },
  {
   "id": "picasso",
@@ -1295,14 +1332,14 @@
    {
     "flag": "stein:picasso",
     "lines": [
-     "Gertrude hangs me over the sofa. Matisse can sulk.",
-     "She's the only one in Paris who understood me first."
+     "You've hung me over the sofa. Matisse can sulk.",
+     "You understood me before anybody else in Paris did."
     ]
    },
    {
     "flag": "stein:both",
     "lines": [
-     "Gertrude can't choose between us. Fine, as long as I'm the higher picture.",
+     "You can't choose between us. Fine, as long as I'm the higher picture.",
      "Matisse and me on one wall. Someone will get hurt."
     ]
    }
@@ -1318,7 +1355,8 @@
    "My little sister Conchita died when I was thirteen. I promised God I'd stop painting if she lived. She didn't, and I didn't.",
    "Olga wants a Paris drawing room. I want a studio with the door shut.",
    "I painted my friend Casagemas dead. Then for two years everything was blue."
-  ]
+  ],
+  "short": "Picasso"
  },
  {
   "id": "jacques",
@@ -1388,7 +1426,8 @@
    "Back home they think I'm hiding. I am hiding. That's what Paris is for.",
    "I've written more poems this spring than in the last three years.",
    "Some mornings I feel fine. Some mornings I don't. You can tell which by whether I'm at this table."
-  ]
+  ],
+  "short": "Jim"
  },
  {
   "id": "whitman",
@@ -1425,7 +1464,8 @@
    "I walked across America and half the world before I opened this place. It's what I learned on the road.",
    "The books upstairs are for anyone who needs to sleep. Some of them were written by people who slept here.",
    "My shop used to be called Le Mistral. Sylvia Beach let me take her old name. It's the best gift I've had."
-  ]
+  ],
+  "short": "Whitman"
  },
  {
   "id": "agnes_s",
@@ -1520,7 +1560,8 @@
    "skill": "commerce",
    "level": 6,
    "how": "She explains how a gallery really pays for itself."
-  }
+  },
+  "short": "Colette"
  },
  {
   "id": "firmin",
@@ -1548,7 +1589,8 @@
    "address": "Rue Mouffetard, over the greengrocer's",
    "area": "Mouffetard",
    "exit": "south"
-  }
+  },
+  "short": "Firmin"
  },
  {
   "id": "celeste",
@@ -1718,7 +1760,8 @@
    "I lost one eye's sight as a child. It's why I look at people so hard with the other.",
    "I was a prisoner of war. I learned more about freedom in the camp than anywhere.",
    "The Beaver is the only person I've never lied to. Well, almost."
-  ]
+  ],
+  "short": "Sartre"
  },
  {
   "id": "beauvoir",
@@ -1799,7 +1842,15 @@
    "I'm writing a book about women. I thought it would be an essay. It's going to be huge.",
    "Sartre and I made a pact: no lies, no marriage. It mostly works.",
    "My mother still prays for my soul. I let her."
-  ]
+  ],
+  "lines_close_by_era": {
+   "1971": [
+    "My mother died in 1963. I wrote a small book about it. It's the one people write to me about.",
+    "Sartre and I made a pact: no lies, no marriage. It mostly works.",
+    "I wrote six hundred pages about old age. People ask me why it isn't more cheerful."
+   ]
+  },
+  "short": "Beauvoir"
  },
  {
   "id": "camus",
@@ -1817,8 +1868,8 @@
    "coat": "#5a5040"
   },
   "lines": [
-   "The Plague is out this summer. People read it as a book about the Occupation. They're not wrong.",
-   "I left Combat in June. In the Resistance it was written in secret; in daylight it was harder.",
+   "The Plague is about a town with rats in it. People read it as a book about the Occupation. They're not wrong.",
+   "I've had enough of running a newspaper. In the Resistance we wrote Combat in secret; in daylight it was harder.",
    "Football taught me most of what I know about ethics.",
    "Sartre and I agree on almost everything. For now."
   ],
@@ -1838,7 +1889,8 @@
    "I grew up in Algiers with a deaf mother and no books in the house. Every page I write is for her.",
    "I have tuberculosis. It comes back. I swim and play football anyway.",
    "Sartre and I argue about everything. We still drink at the same bar."
-  ]
+  ],
+  "short": "Camus"
  },
  {
   "id": "greco",
@@ -1859,7 +1911,7 @@
    "Down the stairs, then left. Mind the trumpet.",
    "I wear black because it's what I have. Now everyone wears it.",
    "They tell me I should sing. Maybe one day.",
-   "Le Tabou opened in April. By summer the whole of Paris wanted to get in."
+   "Le Tabou's only a cellar. The whole of Paris wants to get into it."
   ],
   "schedule": "night_owl",
   "home": {
@@ -1871,7 +1923,8 @@
    "The Gestapo arrested me in 1943, with my mother and my sister. I was sixteen. They let me go. Not them.",
    "My mother came back from Ravensbrück. We don't talk about it.",
    "Sartre says he'll write me a song one day. I don't know if I'll dare sing it."
-  ]
+  ],
+  "short": "Gréco"
  },
  {
   "id": "vian",
@@ -1903,7 +1956,7 @@
    {
     "flag": "beauvoir:dance",
     "lines": [
-     "The Castor danced till six! Write that in your memoirs.",
+     "Till six, Castor! Write that in your memoirs.",
      "Come back Saturday. I'll play something slower for the philosophers."
     ]
    }
@@ -1913,7 +1966,8 @@
    "I had rheumatic fever as a boy. My heart is supposed to be careful. I play trumpet instead.",
    "I wrote a crime novel under an American name and it sold better than all my own books. Life is absurd.",
    "The cellars are full of philosophers who can't dance. I can't philosophise, so we're even."
-  ]
+  ],
+  "short": "Vian"
  },
  {
   "id": "giacometti",
@@ -1946,7 +2000,8 @@
    "I've been working on the same head for a year. Every evening I destroy it. Every morning I start again.",
    "I'm never satisfied. That's not modesty, it's the job.",
    "Annette puts up with the dust, the hours, everything. I don't deserve her."
-  ]
+  ],
+  "short": "Giacometti"
  },
  {
   "id": "cocteau",
@@ -1984,7 +2039,8 @@
    "Raymond Radiguet died at twenty. I've never got over it. Opium helped for a while.",
    "Everyone thinks I'm frivolous. Frivolity is very hard work.",
    "Colette lives just across the gardens. We gossip like old women. It's the best part of my day."
-  ]
+  ],
+  "short": "Cocteau"
  },
  {
   "id": "gaston",
@@ -2076,7 +2132,8 @@
    "My parents named me after my dead brother. I spent my childhood proving I wasn't him.",
    "I'm afraid of grasshoppers. Absolutely terrified. Don't laugh.",
    "My father will disown me if I stay with Gala. I'll stay with Gala."
-  ]
+  ],
+  "short": "Dalí"
  },
  {
   "id": "bunuel",
@@ -2107,7 +2164,8 @@
    "I box, I drink and I distrust everything with a crucifix on it. Dalí is the only one who keeps up.",
    "Gala looks at Salvador like a buyer looking at a horse. I don't like it.",
    "In the film we put in nothing that could be explained. It was harder than you'd think."
-  ]
+  ],
+  "short": "Buñuel"
  },
  {
   "id": "breton",
@@ -2145,7 +2203,8 @@
    "I was a medical student in the war, in a psychiatric ward. That's where surrealism started, really.",
    "Everyone I've thrown out of the group was a friend first.",
    "Dalí frightens me a little. He believes it all."
-  ]
+  ],
+  "short": "Breton"
  },
  {
   "id": "gala",
@@ -2228,9 +2287,10 @@
   "activity": "notebook",
   "lines_close": [
    "I was gassed in the war. My lungs still remind me.",
-   "Gala and I have been together since the sanatorium at sixteen. I think I'm losing her to a Spaniard.",
+   "I met Gala in a sanatorium, before the war. I think I'm losing her to a Spaniard.",
    "Love and poetry are the same subject. I've never written about anything else."
-  ]
+  ],
+  "short": "Éluard"
  },
  {
   "id": "man_ray",
@@ -2319,7 +2379,8 @@
    "My grandmother raised me in Burgundy. My mother sent for me at twelve and put me to work.",
    "Everyone thinks I'm always laughing. I am, mostly. Not always.",
    "I've never learned to spell. I write my memoirs anyway."
-  ]
+  ],
+  "short": "Kiki"
  },
  {
   "id": "miro",
@@ -2351,7 +2412,8 @@
    "My father wanted me to be a clerk. I had a breakdown and they sent me to the farm to recover. That's where I learned to paint.",
    "In Paris I'm silent. In Barcelona too. I talk in the paintings.",
    "I box with Hemingway sometimes. He thinks I'm good. I'm not."
-  ]
+  ],
+  "short": "Miró"
  },
  {
   "id": "goemans",
@@ -2381,7 +2443,8 @@
    "I'm a poet who sells pictures. It pays better than poetry.",
    "The Spaniard's pictures will cause a scandal. Good. Scandals sell.",
    "Magritte says I owe him money. He may be right."
-  ]
+  ],
+  "short": "Goemans"
  },
  {
   "id": "marcel",
@@ -2475,7 +2538,8 @@
    "My Camille died in 1879. I painted her on her deathbed. I've never forgiven myself for looking at her colours.",
    "Blanche runs the house. Without her I'd be dead or drowned in the pond.",
    "The panels are for France. I want them to have them. I also can't let them go."
-  ]
+  ],
+  "short": "Monet"
  },
  {
   "id": "blanche",
@@ -2517,7 +2581,22 @@
    "I was married to his son Jean. He died in 1914. I came back to look after Claude. Someone had to.",
    "I gave up most of my own painting for the house. I still paint, when he's asleep.",
    "He forgets I'm a painter too. I don't let him forget for long."
-  ]
+  ],
+  "lines_by_era": {
+   "1929": [
+    "He's been gone nearly three years. I still tell the gardeners what he wants.",
+    "I've started painting again, out there, where he used to stand.",
+    "The big panels are at the Orangerie. You'd have them to yourself, most days."
+   ]
+  },
+  "lines_close_by_era": {
+   "1929": [
+    "I gave up most of my own painting for the house. I'm taking it back, a morning at a time.",
+    "I leave his hat on its hook. It isn't for visitors. It's just where it goes."
+   ]
+  },
+  "short": "Blanche",
+  "supper": "giverny_house"
  },
  {
   "id": "clemenceau",
@@ -2550,7 +2629,9 @@
    "Monet threatens to burn the panels once a week. I threaten to never speak to him again. It works for a few days.",
    "I've lost power and most of my friends. Monet's garden is what I have left.",
    "Don't tell him I said so, but he's the greatest man I've known."
-  ]
+  ],
+  "short": "Clemenceau",
+  "supper": "giverny_house"
  },
  {
   "id": "gaspard",
@@ -2577,6 +2658,13 @@
   "home": {
    "address": "A cottage in the village",
    "exit": "east"
+  },
+  "lines_by_era": {
+   "1929": [
+    "Madame Blanche keeps the beds as he had them. We're fewer now, and we do it all the same.",
+    "One of us still rows out in the morning and washes the lily pads. Nobody's told us to stop.",
+    "Dust from the road is the enemy. He used to say so. I say it for him."
+   ]
   }
  },
  {
@@ -2612,7 +2700,11 @@
    "My mother never told me who my father was. I never told Maurice who his was. We're even.",
    "I fell from the trapeze at fifteen. That was the end of the circus and the start of everything else.",
    "Degas looks at my drawings like nobody else does. I'm saving that for later."
-  ]
+  ],
+  "short": "Valadon",
+  "called_by": {
+   "lautrec": "Suzanne"
+  }
  },
  {
   "id": "fernande",
@@ -2703,8 +2795,9 @@
   "lines_close": [
    "My father thinks I'm a failure. He still pays. That's worse than if he didn't.",
    "I have a son, you know. Nobody in Aix knows. Hortense and the boy live in Paris on what I can hide.",
-   "Zola is writing a novel about a painter who fails. I'm afraid to read it."
-  ]
+   "Zola means to put a painter in his novels. He asks me a great many questions."
+  ],
+  "short": "Cézanne"
  },
  {
   "id": "gachet",
@@ -2738,7 +2831,8 @@
    "I wrote my thesis on melancholy. I see a lot of it in painters.",
    "I prescribe walks, etching and good bread. Mostly the patients prefer absinthe.",
    "I've seen how hard Paul works. Nobody works like that unless something hurts."
-  ]
+  ],
+  "short": "Gachet"
  },
  {
   "id": "daubigny",
@@ -2772,7 +2866,8 @@
    "I paint from a boat on the Oise. The young ones took the idea and ran with it. Good.",
    "I resigned from the Salon jury because they refused Monet. They called me sentimental.",
    "In London in the war I sent Monet to Durand-Ruel. Best thing I ever did."
-  ]
+  ],
+  "short": "Daubigny"
  },
  {
   "id": "pissarro",
@@ -2821,7 +2916,8 @@
    "A houseful of children and no money. I paint anyway. What else would I teach them?",
    "Paul thinks he's a madman. He's the most serious painter I know.",
    "The Prussians used my canvases as duckboards in the mud. Twenty years of work. I started again."
-  ]
+  ],
+  "short": "Pissarro"
  },
  {
   "id": "foujita",
@@ -2860,7 +2956,8 @@
    "I came to France in 1913 with almost nothing. The war came the next year, and I stayed.",
    "My Japanese family thinks I've gone mad. My French friends think I've gone Japanese.",
    "Kiki was my best model and my best friend. She'd tell you the opposite."
-  ]
+  ],
+  "short": "Foujita"
  },
  {
   "id": "calder",
@@ -2892,7 +2989,8 @@
    "I trained as an engineer. Wire was the next logical thing.",
    "The circus started as a joke for friends. Now painters come to watch.",
    "Paris is the only city where people take a wire circus seriously."
-  ]
+  ],
+  "short": "Calder"
  },
  {
   "id": "emile_select",
@@ -2914,7 +3012,7 @@
   },
   "lines": [
    "A demi? A café crème? The Americans want cocktails now — we learn.",
-   "Monsieur, the Dôme is across the boulevard. But our chairs are warmer.",
+   "The Dôme is across the boulevard. But our chairs are warmer.",
    "Every great painter in Paris has owed me for a drink at least once.",
    "Sit as long as you like. A café is a waiting room for genius — and for the bill."
   ],
@@ -3027,7 +3125,8 @@
    "Paul and I swam in the river at Aix and swore we'd conquer Paris. I'm doing my half. I worry about his.",
    "I write a set number of lines every morning, rain or shine. No day without a line.",
    "Everyone wants me to be kind about their pictures. I can only be truthful."
-  ]
+  ],
+  "short": "Zola"
  },
  {
   "id": "bastien",
@@ -3172,7 +3271,7 @@
    "coat": "#4a6a3a"
   },
   "lines": [
-   "Leeks, carrots, a cabbage for the soup! Touch with your eyes, monsieur.",
+   "Leeks, carrots, a cabbage for the soup! Touch with your eyes.",
    "My mother had this pitch before me, and hers before her. This street has been a market longer than anyone remembers.",
    "Students pay in coins, poets pay in compliments. I prefer the students.",
    "Come at noon, when we're packing up — everything is half price."
@@ -3282,7 +3381,8 @@
    "address": "A hotel room near the boulevard Saint-Michel",
    "area": "Latin Quarter",
    "exit": "south"
-  }
+  },
+  "short": "Ruth"
  },
  {
   "id": "odile",
@@ -3309,7 +3409,8 @@
    "address": "A maid's room on rue de Buci",
    "area": "Saint-Germain",
    "exit": "south"
-  }
+  },
+  "short": "Odile"
  },
  {
   "id": "goudeket",
@@ -3370,6 +3471,17 @@
     "She can't walk to the window any more. I carry her there. She says it's the best view in Paris.",
     "The publishers want her complete works. Fifteen volumes. I'm checking every page."
    ]
+  },
+  "lines_close_by_era": {
+   "1925": [
+    "Everybody has warned me about her. I've thanked everybody.",
+    "I'm sixteen years younger than her. She says that it's my fault.",
+    "She read my hand at dinner. I don't believe in it. I've been very careful since."
+   ]
+  },
+  "short": "Goudeket",
+  "called_by": {
+   "colette": "Maurice"
   }
  },
  {
@@ -3435,7 +3547,8 @@
    "address": "A room in Grenelle, near the Champ de Mars",
    "area": "Grenelle",
    "exit": "west"
-  }
+  },
+  "short": "Barrault"
  },
  {
   "id": "jeanne_fabre",
@@ -3462,7 +3575,8 @@
    "address": "Two rooms in Belleville with her mother",
    "area": "Belleville",
    "exit": "east"
-  }
+  },
+  "short": "Jeanne"
  },
  {
   "id": "leon_dorval",
@@ -3490,7 +3604,8 @@
   "home": {
    "address": "A room on rue de la Gaîté",
    "exit": "west"
-  }
+  },
+  "short": "Léon"
  },
  {
   "id": "jules_frame",
@@ -3557,7 +3672,7 @@
     "Monsieur Hugo is back from exile, but he lives elsewhere now. People still ask for number six."
    ],
    "1925": [
-    "They want to make number six into a museum for Monsieur Hugo. It opened in 1903. People still knock on my door instead.",
+    "They've made number six into a museum for Monsieur Hugo. It opened in 1903, and people still knock on my door instead.",
     "Half the old houses are workshops now: furriers, printers, a man who makes dolls' eyes."
    ],
    "1947": [
@@ -3656,7 +3771,8 @@
    "My mother died just before I met Ernest. My trust fund pays for all this, you know. He'd never say so.",
    "I lost all his manuscripts at the Gare de Lyon. He's never quite forgiven me.",
    "I play the piano when he's out. He doesn't know how good I am."
-  ]
+  ],
+  "short": "Hadley"
  },
  {
   "id": "olga",
@@ -3688,7 +3804,8 @@
    "My family is still in Russia, or what's left of it. I don't hear from them.",
    "Pablo painted me in classical dresses when we married. Now he paints women with three eyes.",
    "I gave up the ballet for him. Some nights I still do the exercises."
-  ]
+  ],
+  "short": "Olga"
  },
  {
   "id": "utrillo",
@@ -3736,7 +3853,8 @@
    "Maman loves me. She also locks me in. Both are true.",
    "I started drinking at thirteen. The doctors say I paint to stay sober. I don't know if it works.",
    "When I paint the white walls of Montmartre I feel quiet."
-  ]
+  ],
+  "short": "Maurice"
  },
  {
   "id": "utter",
@@ -3754,7 +3872,7 @@
   },
   "lines": [
    "Bernheim-Jeune wants six more Utrillos by the spring.",
-   "Your mother paints better than all of us, Maurice. Don't tell her I said so.",
+   "Suzanne paints better than all of us. Don't tell her I said so.",
    "Money comes in the front door and goes out the back."
   ],
   "schedule": "stroller",
@@ -3767,7 +3885,8 @@
    "I'm married to a woman twenty-one years older than me, and my best friend is her son. Montmartre laughs. Let it.",
    "I sell Maurice's pictures and drink the money. I know. Suzanne knows.",
    "She's the real painter in this house. I'm the one with the contacts."
-  ]
+  ],
+  "short": "André"
  },
  {
   "id": "francoise",
@@ -3799,7 +3918,8 @@
    "I'm forty years younger than him. Everyone has an opinion about it. He doesn't care, and I'm learning not to.",
    "My father wanted me to be a lawyer. I'm a painter. That's my answer to everything.",
    "He says women are goddesses or doormats. I don't intend to be either."
-  ]
+  ],
+  "short": "Françoise"
  },
  {
   "id": "aline",
@@ -3819,7 +3939,7 @@
   "lines": [
    "Pierre's asleep at last. Don't wake him with your singing.",
    "In Essoyes we'd have vines and a garden. Here we have the stairs.",
-   "You've redrawn that woman's arm forty times, Auguste."
+   "He's redrawn that woman's arm forty times. I've counted."
   ],
   "schedule": "stroller",
   "home": {
@@ -3831,7 +3951,8 @@
    "I'm a dressmaker from Essoyes. Auguste paints me like a lady, and I let him.",
    "We're not married yet. Pierre is two. Auguste's friends pretend not to notice.",
    "He says his hands ache in the cold. I rub them for him."
-  ]
+  ],
+  "short": "Aline"
  },
  {
   "id": "vanier",
@@ -3848,8 +3969,8 @@
    "coat": "#2a2a3a"
   },
   "lines": [
-   "Bring me the poems, Verlaine, and I'll bring you the advance.",
-   "The young ones buy Jadis et naguère by the dozen. They call you their master.",
+   "Everybody brings me poems. Nobody ever brings me a reader.",
+   "The young ones buy Jadis et naguère by the dozen. They call Verlaine their master.",
    "Les Hommes d'aujourd'hui needs another portrait by Friday."
   ],
   "schedule": "stroller",
@@ -3862,7 +3983,8 @@
    "Everyone calls me a miser. I publish poets. Do you know what poetry sells for?",
    "Verlaine's the best poet in France and the worst businessman. Between us we make one sensible man.",
    "I keep his manuscripts in the back of the shop. One day they'll be worth more than the shop."
-  ]
+  ],
+  "short": "Vanier"
  },
  {
   "id": "broca",
@@ -3879,9 +4001,9 @@
    "coat": "#3a3a4a"
   },
   "lines": [
-   "Kiki, the magazine needs a cover, and you're the cover.",
+   "The magazine needs a cover, and Kiki's the cover.",
    "The memoirs will sell; I'll see to it.",
-   "Everyone in Montparnasse knows you. Now all France will."
+   "Everyone in Montparnasse knows her. Now all France will."
   ],
   "schedule": "stroller",
   "home": {
@@ -3909,7 +4031,8 @@
    "I draw cartoons for the papers and publish what I like. This year, Kiki.",
    "I'm in love with her. Everyone in Montparnasse is, a little. I'm the one who printed her book.",
    "Her spelling is terrible. I left it alone."
-  ]
+  ],
+  "short": "Broca"
  },
  {
   "id": "simenon",
@@ -3927,7 +4050,7 @@
   },
   "lines": [
    "Eighty pages a day. Under eleven names.",
-   "I'll answer your letters, Joséphine. All of them.",
+   "I answer Joséphine's letters. Most of them are proposals.",
    "One day I'll write a proper book. With a policeman in it, maybe."
   ],
   "schedule": "stroller",
@@ -3957,7 +4080,8 @@
    "I'm her secretary, officially. Unofficially I'm in over my head.",
    "I write a novel in eleven days. Then I can't bear to look at it.",
    "I tried being a pastry cook's apprentice once. Writing is easier."
-  ]
+  ],
+  "short": "Simenon"
  },
  {
   "id": "yann",
@@ -3982,7 +4106,7 @@
   "lines": [
    "Play the one about the boats. Nobody here has seen the sea.",
    "They want English? Let them learn Breton.",
-   "Bobino, Annie. One day. I'll carry the guitar."
+   "Bobino, one day. I'll carry the guitar."
   ],
   "lines_if": [
    {
@@ -4041,7 +4165,8 @@
    "I was a failed painter. So I opened a cabaret for painters. Now they pay me.",
    "Bruant used to sing here. Now he has his own place and insults the customers there instead.",
    "Don't let the pianist hear me say it, but he's the strangest musician I've ever hired."
-  ]
+  ],
+  "short": "Salis"
  },
  {
   "id": "de_mare",
@@ -4073,7 +4198,8 @@
    "I'm Swedish and rich and I spent it on dancers. There are worse uses.",
    "Satie's last ballet was a scandal and a delight. I'd pay for it again.",
    "The Ballets suédois ends this year. Everything ends."
-  ]
+  ],
+  "short": "De Maré"
  },
  {
   "id": "colin",
@@ -4091,7 +4217,7 @@
    "coat": "#4a3a5a"
   },
   "lines": [
-   "Hold still: I want the line of your arm for the poster.",
+   "I want the line of her arm for the poster, and she won't hold still. That's the poster.",
    "Everyone in Paris will have this face on their wall by Christmas.",
    "Posters should hit like a trumpet."
   ],
@@ -4105,7 +4231,8 @@
    "I'm thirty-three. This poster is the most important thing I'll ever do, and I knew it the moment she danced.",
    "She pulled faces while I sketched her, to make me draw faster.",
    "Everyone wants a poster in the black-and-red style now. I've created a monster."
-  ]
+  ],
+  "short": "Colin"
  },
  {
   "id": "lemerre",
@@ -4138,7 +4265,8 @@
    "I publish poets in my shop in the passage Choiseul. The Parnasse meets upstairs on Saturdays.",
    "Poetry sells badly and slowly. I'm in it for the long run.",
    "Young Verlaine's first book came from my press. I'm glad. I worry about him."
-  ]
+  ],
+  "short": "Lemerre"
  },
  {
   "id": "bird",
@@ -4170,7 +4298,8 @@
    "I set the type by hand. Ernest's book is all of thirty-two pages, and it took me a month.",
    "I'm a newspaperman, really. The press is my hobby. It costs me a fortune.",
    "Pound edits everything we print. He'd edit the bible."
-  ]
+  ],
+  "short": "Bird"
  },
  {
   "id": "gallimard",
@@ -4202,7 +4331,8 @@
    "We turned Proust down in 1912 and spent years getting him back. Publishing is learning from your mistakes.",
    "Camus is my reader now. A good one.",
    "Every writer in France thinks I owe him money. Some of them are right."
-  ]
+  ],
+  "short": "Gallimard"
  },
  {
   "id": "queneau",
@@ -4240,7 +4370,8 @@
    "I work at Gallimard by day reading other people's books. Mine get written at night.",
    "I tell the same tiny story ninety-nine ways because I couldn't decide which was right.",
    "Learn a little mathematics. It's the best cure for pretension."
-  ]
+  ],
+  "short": "Queneau"
  },
  {
   "id": "cormon",
@@ -4259,7 +4390,7 @@
   },
   "lines": [
    "Draw the figure first. Colour later. Much later.",
-   "Your outline wanders, Monsieur. Bring it back.",
+   "Your outline wanders. Bring it back.",
    "I painted cavemen for the Salon. My students paint the boulevard."
   ],
   "schedule": "stroller",
@@ -4277,7 +4408,8 @@
    "My students call me 'father Cormon'. They mock my cave-men pictures and copy my drawing.",
    "The little count, Lautrec, draws better than any of them. He'll never paint a cave-man.",
    "The Dutchman came for three months and argued for all three."
-  ]
+  ],
+  "short": "Cormon"
  },
  {
   "id": "bourdelle",
@@ -4310,7 +4442,8 @@
    "I worked for Rodin for fifteen years. Then I had to leave to find my own hand.",
    "At the Grande Chaumière I tell them: draw the structure first, then the skin.",
    "Giacometti was my student. Too impatient. He'll go far."
-  ]
+  ],
+  "short": "Bourdelle"
  },
  {
   "id": "pillet",
@@ -4350,7 +4483,20 @@
     "Prices for the new painters are creeping up. Slowly. I've seen it before: first the jeers, then the bids.",
     "Millet's pictures fetch fortunes now. Twenty years ago I couldn't give them away."
    ]
-  }
+  },
+  "lines_close_by_era": {
+   "1872": [
+    "I've sold everything under this hammer: castles, Rembrandts, the furniture of the dead.",
+    "People will bid on anything if they think that the man beside them wants it.",
+    "At Drouot the crowd decides. Never the auctioneer."
+   ],
+   "1874": [
+    "I've sold everything under this hammer: castles, Rembrandts, the furniture of the dead.",
+    "People will bid on anything if they think that the man beside them wants it.",
+    "At Drouot the crowd decides. Never the auctioneer."
+   ]
+  },
+  "short": "Pillet"
  },
  {
   "id": "durand_ruel",
@@ -4370,7 +4516,7 @@
    "coat": "#2a2a2a"
   },
   "lines": [
-   "I've bought more of your pictures than anyone. I'm also more in debt than anyone.",
+   "I've bought more of these new pictures than anyone. I'm also more in debt than anyone.",
    "Someone will buy what Paris laughs at today. Wait and see.",
    "Don't sell cheap at Drouot unless you must. Talk to me first."
   ],
@@ -4395,7 +4541,8 @@
     "New York bought what Paris laughed at. Three hundred pictures. Mark my words, it's only the start.",
     "The French dealers sneer at me for going to America. They'll follow me there."
    ]
-  }
+  },
+  "short": "Durand-Ruel"
  },
  {
   "id": "adele",
@@ -4414,9 +4561,9 @@
    "dress": true
   },
   "lines": [
-   "Henri, you look tired. Paris doesn't feed you properly.",
-   "Sit by the window, darling. The light is better there.",
-   "Your father is out hunting, of course. He sends his regards, I suppose."
+   "My son looks tired. Paris doesn't feed him properly.",
+   "Sit by the window. The light is better there.",
+   "My husband is out hunting, of course. He sends his regards, I suppose."
   ],
   "schedule": "host",
   "home": {
@@ -4428,7 +4575,8 @@
    "My son is a count, a genius and a drunk. I love all three.",
    "His father never understood him. I'm not sure I do. I go on loving him anyway.",
    "I keep his childhood drawings at Malromé. Horses, mostly. He always drew horses."
-  ]
+  ],
+  "short": "Adèle"
  },
  {
   "id": "nouveau",
@@ -4446,7 +4594,7 @@
    "beard": true
   },
   "lines": [
-   "Your poems are the best thing I've ever read. Let me copy them out for you.",
+   "Rimbaud's poems are the best thing I've ever read. I copy them out for him.",
    "London is grey, but the Museum is warm.",
    "I'll go home to Provence and become a saint, probably."
   ],
@@ -4461,7 +4609,8 @@
    "I pray every morning. Arthur laughs at me. I pray for him too.",
    "Sometimes I think I'll give it all away one day and walk the roads like a pilgrim.",
    "Don't tell Arthur, but I'm keeping a copy of everything he writes."
-  ]
+  ],
+  "short": "Nouveau"
  },
  {
   "id": "callaghan",
@@ -4492,7 +4641,8 @@
    "I met Ernest at the Toronto Star. He told me to stop writing like a newspaperman. He still does.",
    "Scott let the round run four minutes. He was so ashamed afterwards. Ernest was worse.",
    "My wife and I are going home in the autumn. Paris is a place to visit, not to stay."
-  ]
+  ],
+  "short": "Callaghan"
  },
  {
   "id": "bouillon",
@@ -4509,9 +4659,9 @@
    "coat": "#2a2a3a"
   },
   "lines": [
-   "The orchestra plays better when you sing with it.",
+   "The orchestra plays better when she sings with it.",
    "Les Milandes will need a great deal of work. I don't mind.",
-   "Children? As many as you like."
+   "Children? As many as she likes."
   ],
   "schedule": "host",
   "home": {
@@ -4524,7 +4674,8 @@
    "I've led bands since I was a boy. I've never led one through a woman's plans before.",
    "Joséphine wants twelve children from twelve countries. I want to see the accounts first.",
    "She sings to the ducks on the farm. They seem to like it."
-  ]
+  ],
+  "short": "Jo"
  },
  {
   "id": "pauline",
@@ -4555,7 +4706,8 @@
    "I work at Vogue. I know what's fashionable. Ernest is fashionable.",
    "Hadley was my friend. I'm not proud of everything.",
    "My uncle Gus pays for the flat. Ernest doesn't like to talk about it."
-  ]
+  ],
+  "short": "Pauline"
  },
  {
   "id": "pamela",
@@ -4582,7 +4734,8 @@
    "address": "17–19 rue Beautreillis",
    "area": "Marais",
    "exit": "east"
-  }
+  },
+  "short": "Pamela"
  },
  {
   "id": "suzanne_ramie",
@@ -4603,7 +4756,7 @@
   "lines": [
    "Take whatever clay you want. Georges will fire anything you make.",
    "You hold a plate like a canvas. Try holding it like a plate.",
-   "Vallauris was dying before you came. The potters were closing one by one."
+   "Vallauris was dying before Picasso came. The potters were closing one by one."
   ],
   "schedule": "host",
   "home": {
@@ -4615,6 +4768,7 @@
    "Georges and I took on this pottery in 1938, when Vallauris was dying. Now look.",
    "He came to the potters' fair last summer and asked if he could play. Play! We gave him clay.",
    "My potters were afraid of him at first. Now they argue with him. That's progress."
-  ]
+  ],
+  "short": "Suzanne"
  }
 ]
