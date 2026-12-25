@@ -28,6 +28,7 @@ func run(tests: Node) -> void:
 	_not_before()
 	_real_ones()
 	_introductions()
+	_bought()
 
 
 func _to_your_face() -> void:
@@ -312,6 +313,29 @@ func _buttons(n: Node) -> Array:
 			out.append(c.text)
 		out.append_array(_buttons(c))
 	return out
+
+
+## Everything a collector buys has a name of its own.
+func _bought() -> void:
+	Game.new_game("stein")
+	Game.money = 9000.0
+	for loc in ["cafe", "studio", "gallery"]:
+		for a in Data.careers["patron"]["actions"]:
+			if a.get("special", "") in ["buy_cheap_art", "commission"] and (a.get("location", "") == loc or a.get("locations", []).has(loc)):
+				for i in 12:
+					Game.needs["energy"] = 90.0
+					Game.needs["inspiration"] = 90.0
+					load("res://scripts/systems/careers.gd").perform(a)
+	var names := {}
+	for c in Game.collection:
+		names[c["title"]] = true
+		t.check(not String(c["title"]).contains("{") and not String(c["title"]).contains("Canvas from"), "“%s”" % c["title"])
+	t.check(Game.collection.size() >= 15 and names.size() == Game.collection.size(), "%d pictures, %d names" % [Game.collection.size(), names.size()])
+	Game.new_game("custom", {"name": "Nouveau venu", "career": "poet", "era": "1887"})
+	Game.day = 9
+	t.check(not Favours.morning(), "nobody asks a favour of somebody they've never spoken to")
+	Game.talk_to("theo_barrault")
+	t.check(Favours.morning() and String(Favours.active()["npc"]) == "theo_barrault", "and then they do")
 
 
 ## The people a story introduces wait to be introduced.

@@ -21,7 +21,7 @@ static func revalue(c: Dictionary, roll: float) -> float:
 		c["value"] = snappedf(before * 3.0, 0.5)
 		c["discovered"] = true
 		Game.bump("discovery")
-		Events.toast.emit("Collectors are suddenly talking about %s. Your “%s” is worth %s ₣." % [c["artist"], c["title"], str(c["value"])])
+		Events.toast.emit("Collectors are suddenly talking about %s. Your “%s” is worth %s ₣." % [c["artist"], c["title"], load("res://scripts/systems/economy.gd").fmt(c["value"])])
 		Game.log_event("%s was discovered; “%s” tripled in value." % [c["artist"], c["title"]])
 	else:
 		c["value"] = maxf(1.0, snappedf(before * randf_range(0.92, 1.08), 0.5))
