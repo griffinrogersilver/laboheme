@@ -6,28 +6,32 @@
    "from": [
     "Verlaine"
    ],
-   "line": "Verlaine says that makes you the oldest poet in Paris, and orders something green."
+   "line": "Verlaine says that makes you the oldest poet in Paris, and orders something green.",
+   "then": {"1874": "Nouveau sings to you, in a room where one is asked to be quiet. You're both asked to leave it."}
   },
   "verlaine": {
    "born": "1844-03-30",
    "from": [
     "Mathilde"
    ],
-   "line": "Mathilde has baked something. You mean to be home for it."
+   "line": "Mathilde has baked something. You mean to be home for it.",
+   "then": {"1887": "The ward sings to you. The sister pretends that she can't hear."}
   },
   "monet": {
    "born": "1840-11-14",
    "from": [
     "Camille"
    ],
-   "line": "Camille has found a bottle from somewhere. You'll pay the grocer later."
+   "line": "Camille has found a bottle from somewhere. You'll pay the grocer later.",
+   "then": {"1925": "Clemenceau sends a telegram, and then comes himself, to see that you've read it."}
   },
   "renoir": {
    "born": "1841-02-25",
    "from": [
     "Monet"
    ],
-   "line": "Monet says thirty-odd is no age at all for a painter."
+   "line": "Monet says thirty-odd is no age at all for a painter.",
+   "then": {"1887": "Aline has made a cake, and Pierre has put both his hands in it."}
   },
   "cezanne": {
    "born": "1839-01-19",
@@ -55,14 +59,16 @@
    "from": [
     "Maurice"
    ],
-   "line": "Nobody remembers but your mother, who remembers the wrong day."
+   "line": "Nobody remembers but your mother, who remembers the wrong day.",
+   "then": {"1925": "Maurice has painted you a bunch of flowers, and is asleep underneath it."}
   },
   "satie": {
    "born": "1866-05-17",
    "from": [
     "Debussy"
    ],
-   "line": "You buy yourself a very good umbrella, because nobody else will."
+   "line": "You buy yourself a very good umbrella, because nobody else will.",
+   "then": {"1925": "The children of Arcueil have made you a hat out of newspaper. You wear it with the umbrella."}
   },
   "stein": {
    "born": "1874-02-03",
@@ -76,28 +82,32 @@
    "from": [
     "Hadley"
    ],
-   "line": "Hadley gives you a good pencil and a new notebook."
+   "line": "Hadley gives you a good pencil and a new notebook.",
+   "then": {"1929": "Pauline has found a good bottle, and her uncle Gus has paid for it."}
   },
   "fitzgerald": {
    "born": "1896-09-24",
    "from": [
     "Zelda"
    ],
-   "line": "Zelda throws a party that nobody will forget, including the police."
+   "line": "Zelda throws a party that nobody will forget, including the police.",
+   "then": {"1929": "Zelda's at the barre all day. She's left you a drawing of a man with too many candles."}
   },
   "colette": {
    "born": "1873-01-28",
    "from": [
     "Sido"
    ],
-   "line": "Your mother would have sent a plant. You buy one for yourself."
+   "line": "Your mother would have sent a plant. You buy one for yourself.",
+   "then": {"1947": "Maurice has filled the window with hyacinths, since you can't go down to them."}
   },
   "baker": {
    "born": "1906-06-03", "late": true,
    "from": [
     "the company"
    ],
-   "line": "The whole company sings to you backstage between shows."
+   "line": "The whole company sings to you backstage between shows.",
+   "then": {"1947": "The band plays under your window at eight in the morning. The ducks join in."}
   },
   "picasso": {
    "born": "1881-10-25",
@@ -111,7 +121,8 @@
    "from": [
     "the Jockey"
    ],
-   "line": "The whole of the Jockey drinks to you, and you sing for them."
+   "line": "The whole of the Jockey drinks to you, and you sing for them.",
+   "then": {"1947": "The old waiters stand you a drink. The youngest one asks them who you are, and they tell him, for an hour."}
   },
   "dali": {
    "born": "1904-05-11",

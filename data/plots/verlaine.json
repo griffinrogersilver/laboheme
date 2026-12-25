@@ -3,7 +3,7 @@
  "title": "Songs Without Words",
  "character": "verlaine",
  "ending_title": "Prince of Poets",
- "summary": "1872: a gentle poet torn between his young family and the wild boy from Charleville.",
+ "summary": "1872: a gentle poet with a young family, too much absinthe, and a wild boy from Charleville telling him that his rhymes are dead.",
  "steps": [
   {
    "id": "clerk",
@@ -90,7 +90,7 @@
     {
      "id": "banville",
      "label": "Ask Banville to lend him a room",
-     "text": "Banville takes him in, kindly. Within days the boy is thrown out for stripping naked and throwing the furniture out of the window. (Banville did lodge Rimbaud briefly in 1871.)",
+     "text": "Banville takes him in, kindly. Within days the boy is asked to leave: his old clothes have gone out of the window, and then most of the crockery. (Banville did lodge Rimbaud briefly in 1871.)",
      "rewards": {
       "needs": {
        "social": 8,
@@ -141,7 +141,7 @@
   {
    "id": "torn",
    "title": "Home or the café",
-   "intro": "Mathilde wants a husband who comes home. Rimbaud wants a fellow seer who drinks until dawn. You are pulled in two.",
+   "intro": "Mathilde wants a husband who comes home. Rimbaud wants a fellow seer who'll argue until dawn. You are pulled in two.",
    "objective": "Choose: an evening at home with Mathilde, or a night out with Rimbaud.",
    "actions": [
     {
@@ -164,7 +164,7 @@
     },
     {
      "id": "vl_out",
-     "label": "Drink the green hour with Rimbaud",
+     "label": "Argue about poetry with Rimbaud till dawn",
      "location": "cafe",
      "minutes": 240,
      "once": true,
@@ -178,7 +178,7 @@
      },
      "story": {
       "title": "The green hour",
-      "body": "Absinthe, argument and poetry until the lamps go out. Rimbaud says that love must be reinvented. You walk home at dawn feeling like a criminal and a genius."
+      "body": "Argument and poetry until the lamps go out. Rimbaud says that everything must be reinvented, and that you're to start on Monday. You walk home at dawn, sure that you've written nothing in your life."
      }
     }
    ],

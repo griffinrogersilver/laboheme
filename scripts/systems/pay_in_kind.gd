@@ -7,13 +7,42 @@ extends RefCounted
 ##
 ## The player chooses the work (ui/work_picker.gd puts it in the action as "work"); left alone, the
 ## one worth least goes.
+##
+## Day 249: only painters could buy a week that way. Everybody else (and a painter with nothing good
+## enough) can give the concierge an evening's work: data/rent_by_hand.json, by career.
 
 const Legacy = preload("res://scripts/systems/legacy.gd")
-const HANDLES := ["supper_in_kind", "slate_supper", "rent_in_kind"]
+const HANDLES := ["supper_in_kind", "slate_supper", "rent_in_kind", "rent_by_hand"]
+const PATH := "res://data/rent_by_hand.json"
 const MEAL := 3.5            # the plat du jour (data/locations.json), before the era's prices
 const OF_ITS_WORTH := 0.6    # what a café owner allows for art
 const MOST := 6              # suppers for one work
 const RENT_SHARE := 0.45     # of a week's rent: what a picture must be worth to the concierge
+
+
+static var _cfg: Dictionary = {}
+
+
+static func cfg() -> Dictionary:
+	if _cfg.is_empty() and FileAccess.file_exists(PATH):
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+		_cfg = parsed if parsed is Dictionary else {}
+	return _cfg
+
+
+## What the concierge would let you do for her, or {}: she only has so many letters and so many nieces.
+static func by_hand() -> Dictionary:
+	var last := Game.count("rent_by_hand_day")
+	if last > 0 and Game.day - last < int(cfg().get("again_after", 21)):
+		return {}
+	return cfg().get("jobs", {}).get(Game.career_id, {})
+
+
+## The end of the warning on rent day: what she might take instead.
+static func hint() -> String:
+	if Game.career_id != "painter" and Game.works.any(func(w): return w["type"] == "painting"):
+		return "She might take a picture against it."
+	return String(by_hand().get("hint", "She might take a picture against it." if Game.career_id == "painter" else ""))
 
 
 static func edible() -> Array:
@@ -48,9 +77,14 @@ static func actions_at(loc_id: String) -> Array:
 		elif not edible().is_empty():
 			out.append({"id": "supper_in_kind", "label": "Pay for supper with something you made…", "location": loc_id, "minutes": 45, "special": "supper_in_kind", "picks": "supper",
 				"needs": {"hunger": 50, "social": 8, "health": 2}, "hint": "The patron keeps it. A good one is worth several suppers."})
-	elif loc_id == "home" and Game.rent_arrears > 0 and Game.home_level > 0 and not good_enough_for_rent().is_empty():
-		out.append({"id": "rent_in_kind", "label": "Offer the concierge a picture against the rent…", "location": loc_id, "minutes": 20, "special": "rent_in_kind", "picks": "rent",
-			"hint": "She has an eye. She won't take a bad one."})
+	elif loc_id == "home" and Game.rent_arrears > 0 and Game.home_level > 0:
+		if not good_enough_for_rent().is_empty():
+			out.append({"id": "rent_in_kind", "label": "Offer the concierge a picture against the rent…", "location": loc_id, "minutes": 20, "special": "rent_in_kind", "picks": "rent", "urgent": true,
+				"hint": "She has an eye. She won't take a bad one."})
+		elif not by_hand().is_empty():
+			var job := by_hand()
+			out.append({"id": "rent_by_hand", "label": String(job["label"]), "location": loc_id, "minutes": int(job["minutes"]), "special": "rent_by_hand", "urgent": true,
+				"needs": job.get("needs", {}), "hint": "It clears what you owe. She won't ask twice in a season."})
 	return out
 
 
@@ -80,6 +114,14 @@ static func perform(a: Dictionary) -> String:
 			return _supper(_chosen(a, edible()))
 		"rent_in_kind":
 			return _rent(_chosen(a, good_enough_for_rent()))
+		"rent_by_hand":
+			var job := by_hand()
+			Game.rent_arrears = 0
+			Game.counters["rent_by_hand_day"] = Game.day
+			Game.bump("rent_by_hand")
+			Game.log_event("The rent, paid in an evening's work for the concierge.")
+			Events.story_card.emit(String(job.get("title", "The rent")), String(job.get("done", "")))
+			return ""
 	return ""
 
 

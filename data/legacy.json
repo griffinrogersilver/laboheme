@@ -3,15 +3,15 @@
  "ways": {
   "gallery": {
    "base": 46,
-   "did": "Sold at {place}"
+   "did": "Sold {at}"
   },
   "market": {
    "base": 22,
-   "did": "Sold off a stall at {place}"
+   "did": "Sold off a stall {at}"
   },
   "cafe": {
    "base": 30,
-   "did": "Sold at {place}"
+   "did": "Sold {at}"
   },
   "print": {
    "base": 50,
@@ -31,7 +31,7 @@
   },
   "supper": {
    "base": 36,
-   "did": "Paid for a supper at {place}"
+   "did": "Paid for a supper {at}"
   },
   "story": {
    "base": 34,

@@ -4,6 +4,7 @@ extends Node
 
 const SmallTalk = preload("res://scripts/systems/small_talk.gd")
 const Notebook = preload("res://scripts/systems/notebook.gd")
+const ToYou = preload("res://scripts/systems/to_you.gd")
 const Legacy = preload("res://scripts/systems/legacy.gd")
 const TimeSys = preload("res://scripts/systems/time_system.gd")
 const Needs = preload("res://scripts/systems/needs_system.gd")
@@ -448,13 +449,15 @@ func talk_to(npc_id: String) -> String:
 	advance_time(15)
 	var line := Plots.dialogue_override(npc_id)
 	if line == "":
-		var lines: Array = npc.get("lines_by_era", {}).get(era_id, npc.get("lines", ["Bonjour."]))   # day 151
+		var lines: Array = ToYou.lines_of(npc_id)   # day 151: by era
 		if relationship(npc_id) >= CLOSE_FRIEND and npc.has("lines_close") and randf() < 0.5:
-			lines = npc["lines_close"]   # day 210: close friends tell you things they tell nobody
+			lines = ToYou.lines_of(npc_id, true)   # day 210: close friends tell you things they tell nobody
+		if lines.is_empty():
+			lines = ["Bonjour."]
 		for v in npc.get("lines_if", []):   # day 152: people remember what you chose
 			if has_flag(String(v.get("flag", ""))) and (not v.has("eras") or v["eras"].has(era_id)):
 				lines = v["lines"]
-		line = lines[randi() % lines.size()]
+		line = ToYou.said(String(lines[randi() % lines.size()]))   # day 249: about you, it's said to you
 		Notebook.hear(line, String(npc.get("name", npc_id)), "said")   # day 240
 		if gain > 1:   # day 220: the first talk of the day may start with the weather
 			var wr := SmallTalk.remark(npc_id)

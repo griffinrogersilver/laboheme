@@ -209,8 +209,8 @@
    "choices": [
     {
      "id": "letters",
-     "label": "Write Verlaine furious, loving letters every day",
-     "text": "He answers every one, and begs you to come back. (They did correspond through the spring of 1872.)",
+     "label": "Write Verlaine a furious letter every day",
+     "text": "He answers every one, and tells you what you're missing. (They did write to each other through the spring of 1872.)",
      "rewards": {
       "needs": {
        "social": 6

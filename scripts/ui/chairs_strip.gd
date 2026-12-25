@@ -41,7 +41,7 @@ func _chair(id: String, big: bool) -> Control:
 		none.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		none.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		frame.add_child(none)
-	var tag := UiKit.label(Table.name_of(id) if id != "" else "", 6)
+	var tag := UiKit.label(Table.short_of(id) if id != "" else "", 6)
 	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tag.clip_text = true
 	tag.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS

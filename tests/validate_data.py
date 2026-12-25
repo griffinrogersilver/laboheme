@@ -1414,6 +1414,52 @@ for _i in _pr.get("three", {}).get("items", []):
     if _i.get("life") not in characters or len(_who.get(_i.get("life"), [])) != 2:
         errors.append(f"prologue: whose is the {_i.get('thing')}?")
 
+# Day 249: nobody talks about you over your head (data/to_you.json), and nobody remembers what hasn't happened.
+_ty = load("to_you.json") or {}
+_said = {}                                     # line -> the people who say it
+for _n in npcs.values():
+    for _k in ("lines", "lines_close"):
+        for _l in _n.get(_k, []):
+            _said.setdefault(_l, []).append((_n, list(eras) if "all" in _n["eras"] else _n["eras"]))
+    for _k in ("lines_by_era", "lines_close_by_era"):
+        for _e, _ls in _n.get(_k, {}).items():
+            if _e not in eras or ("all" not in _n["eras"] and _e not in _n["eras"]):
+                errors.append(f"npc {_n['id']}: {_k} for {_e}, when they aren't there")
+            for _l in _ls:
+                _said.setdefault(_l, []).append((_n, [_e]))
+    if _n.get("supper") and _n["supper"] not in locations:
+        errors.append(f"npc {_n['id']}: supper at {_n['supper']}?")
+_story_eras = {c: {characters[c]["era"]} | {p["era"] for p in plots.values() if p and p.get("character") == c and p.get("era")} for c in characters}
+for _life, _m in _ty.get("lines", {}).items():
+    if _life not in characters:
+        errors.append(f"to_you: who is {_life}?")
+    for _old, _new in _m.items():
+        if _old not in _said:
+            errors.append(f"to_you/{_life}: nobody says “{_old}”")
+        elif all(_n.get("character") == _life for _n, _ in _said[_old]):
+            errors.append(f"to_you/{_life}: that's your own line: “{_old}”")
+        if not re.search(r"\b(you|your|yours|yourself|we|let's|darling)\b", _new, re.I) and not any(x in _new for x in _ty.get("called", {}).get(_life, [])):
+            errors.append(f"to_you/{_life}: not said to anybody: “{_new}”")
+for _l in _ty.get("fine", []):
+    if _l not in _said:
+        errors.append(f"to_you/fine: nobody says “{_l}”")
+for _life in characters:
+    _mine = _ty.get("lines", {}).get(_life, {})
+    _far = _ty.get("called", {}).get(_life, [])
+    _near = _ty.get("called_here", {}).get(_life, [])
+    for _l, _by in _said.items():
+        if _l in _mine or _l in _ty.get("fine", []):
+            continue
+        for _n, _es in _by:
+            if _n.get("character") == _life:
+                continue
+            _here_too = bool(set(_es) & _story_eras[_life])
+            _names = _far + (_near if _here_too else [])
+            if any(re.search(r"(?<!\w)" + re.escape(x) + r"(?!\w)", _l) for x in _names):
+                errors.append(f"to_you/{_life}: {_n['id']} talks about you over your head: “{_l}”")
+            elif _n["id"] in _ty.get("kin", {}).get(_life, []) and re.search(r"\b(he|him|his|she|her|hers|he's|she's|he'd|she'd|he'll|she'll)\b", _l, re.I):
+                errors.append(f"to_you/{_life}: {_n['id']} says he or she, and may mean you: “{_l}”")
+
 if errors:
     print("DATA ERRORS:")
     for e in errors:

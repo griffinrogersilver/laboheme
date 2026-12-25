@@ -26,7 +26,7 @@
    {
     "id": "rim_verlaine",
     "from": "Verlaine",
-    "text": "A note from Verlaine, written in a café and smelling of it: he's thinking of leaving everything, Mathilde, Paris, all of it, and he wants to know if you'd come.",
+    "text": "A note from Verlaine, written in a café and smelling of it: he's sick of Paris, the in-laws and the job hunting, and he's thinking of London. He wants to know what you think of London.",
     "effects": {
      "needs": {
       "social": 8
@@ -38,7 +38,7 @@
    {
     "id": "ver_rimbaud",
     "from": "Rimbaud",
-    "text": "Rimbaud writes from Charleville, bored to death, insulting everyone, and asking you to send money and books. You read it three times.",
+    "text": "Rimbaud writes from Charleville, bored to death, insulting everyone, and asking you to send money and books. You send the books.",
     "effects": {
      "needs": {
       "inspiration": 6

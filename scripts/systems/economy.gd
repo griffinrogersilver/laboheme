@@ -337,5 +337,5 @@ static func _collect_rent() -> void:
 			Game.log_event("Evicted by the concierge.")
 			Events.story_card.emit("Evicted!", "The concierge has had enough. Your few belongings are on the landing and the lock has been changed.\n\nYou can sleep rough on a park bench, or save up and rent a garret again at your old door.")
 		else:
-			Events.toast.emit("You can't pay the rent (%s ₣). “Next week,” says the concierge, “or the landing.” She might take a picture against it." % fmt(rent) if Game.works.any(func(w): return w["type"] == "painting") else "You can't pay the rent (%s ₣). “Next week,” says the concierge, “or the landing.”" % fmt(rent))
+			Events.toast.emit(("You can't pay the rent (%s ₣). “Next week,” says the concierge, “or the landing.” %s" % [fmt(rent), load("res://scripts/systems/pay_in_kind.gd").hint()]).strip_edges())   # day 249: there's a way out for everybody
 			Game.log_event("Missed the rent.")

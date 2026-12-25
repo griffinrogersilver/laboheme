@@ -46,7 +46,8 @@
      "needs": {
       "inspiration": 15
      }
-    }
+    },
+    "after": "verlaine:letters"
    },
    {
     "id": "verlaine_1",
@@ -181,7 +182,8 @@
     "done": "He fills them, and gives you a lecture on socialism free.",
     "effects": {
      "money": 3
-    }
+    },
+    "after": "van_gogh:tanguy"
    }
   ],
   "lautrec": [
@@ -198,7 +200,8 @@
      "xp": {
       "painting": 8
      }
-    }
+    },
+    "after": "lautrec:suzanne"
    },
    {
     "id": "lautrec_1",
@@ -210,7 +213,8 @@
     "done": "He hangs it by the door and insults the customers who don't look.",
     "effects": {
      "rep": 3
-    }
+    },
+    "after": "lautrec:mirliton"
    }
   ],
   "valadon": [
@@ -224,7 +228,8 @@
     "done": "He draws you with a hangover you haven't got yet.",
     "effects": {
      "money": 4
-    }
+    },
+    "after": "valadon:upstairs"
    },
    {
     "id": "valadon_1",
@@ -363,7 +368,8 @@
      "xp": {
       "prose": 10
      }
-    }
+    },
+    "after": "fitzgerald:dingo"
    }
   ],
   "colette": [
@@ -380,7 +386,8 @@
      "needs": {
       "social": 15
      }
-    }
+    },
+    "after": "colette:maurice"
    },
    {
     "id": "colette_1",
@@ -408,7 +415,8 @@
     "done": "He draws you dancing while you stand still.",
     "effects": {
      "rep": 3
-    }
+    },
+    "after": "baker:poster"
    },
    {
     "id": "baker_1",
@@ -508,7 +516,8 @@
      "needs": {
       "inspiration": 20
      }
-    }
+    },
+    "after": "dali:gala"
    }
   ],
   "beauvoir": [
@@ -931,7 +940,8 @@
      "needs": {
       "inspiration": 15
      }
-    }
+    },
+    "after": "picasso_1947:south"
    }
   ],
   "renoir_1887": [
@@ -1010,7 +1020,8 @@
      "needs": {
       "inspiration": 15
      }
-    }
+    },
+    "many": true
    }
   ],
   "rimbaud_1874": [
@@ -1108,7 +1119,8 @@
      "needs": {
       "social": 15
      }
-    }
+    },
+    "after": "kiki_1947:odile"
    }
   ],
   "dali_1971": [
@@ -1122,7 +1134,8 @@
     "done": "You order the dome made bigger, and an egg on every parapet.",
     "effects": {
      "rep": 2
-    }
+    },
+    "many": true
    }
   ]
  }

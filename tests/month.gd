@@ -127,6 +127,13 @@ func _month(life: String) -> void:
 		_slept = false
 		_until(8 * 60 + 30)
 		_go("home")
+		if Game.rent_arrears > 0:   # day 249: does what the concierge suggests
+			for a in Careers.actions_at("home"):
+				if String(a.get("special", "")).begins_with("rent_") and Careers.action_blocker(a) == "":
+					_note("RENT", String(a["label"]))
+					Game.do_action(a)
+					_tidy()
+					break
 		_go("cafe")
 		_eat("cafe")
 		_make(d)

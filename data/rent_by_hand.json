@@ -1,0 +1,54 @@
+{
+ "note": "Day 249: what the concierge takes against the rent from somebody with nothing to hang (systems/pay_in_kind.gd): an evening's work, once every three weeks. A painter may offer a picture instead, if it's good enough. 'hint' ends the warning on rent day.",
+ "again_after": 21,
+ "jobs": {
+  "writer": {
+   "title": "Eleven letters",
+   "label": "Write the concierge's letters for her, against the rent",
+   "minutes": 240,
+   "needs": {"energy": -14, "inspiration": -8, "social": 6},
+   "hint": "She has letters that want writing.",
+   "done": "Eleven letters: the landlord, the ministry, a sister in Nantes, a man called Gustave. You put something into Gustave's. She reads it twice, folds it very small, and can't remember what you owe her."
+  },
+  "poet": {
+   "title": "Forty lines",
+   "label": "Write the verses for the concierge's niece's wedding, against the rent",
+   "minutes": 180,
+   "needs": {"energy": -12, "inspiration": -14, "social": 8},
+   "hint": "Her niece is getting married, and would like verses.",
+   "done": "Forty lines, and all of them rhyme, because the family has paid for rhymes. An uncle asks for the one about the soup again. The concierge says that you may stay, if you promise not to print it."
+  },
+  "bard": {
+   "title": "The wedding",
+   "label": "Sing at the concierge's niece's wedding, against the rent",
+   "minutes": 240,
+   "needs": {"energy": -16, "hunger": 25, "social": 12},
+   "hint": "Her niece is getting married, and would like a singer.",
+   "done": "You sing until the cheese, and then again until the milk. The bride cries. The groom cries. The concierge says that by her reckoning the rent was paid at about midnight, and that the rest was for pleasure."
+  },
+  "painter": {
+   "title": "The stairs",
+   "label": "Paint the stairs for the concierge, against the rent",
+   "minutes": 300,
+   "needs": {"energy": -20, "inspiration": -6, "social": 6},
+   "hint": "She might take a picture against it. Otherwise there are the stairs.",
+   "done": "Five floors, two coats, the brown that all stairs are. It's the largest thing you've ever painted, and the first that the whole house agrees about."
+  },
+  "vendor": {
+   "title": "Nineteen buckets",
+   "label": "Carry the coal up for the whole house, against the rent",
+   "minutes": 180,
+   "needs": {"energy": -22, "health": -3, "social": 8},
+   "hint": "There's coal that wants carrying.",
+   "done": "Nineteen buckets. You meet all your neighbours, and they meet your coat. “That's the rent,” says the concierge, from the ground floor."
+  },
+  "patron": {
+   "title": "The cousins",
+   "label": "Come to tea with the concierge's cousins, against the rent",
+   "minutes": 180,
+   "needs": {"energy": -8, "hunger": 20, "social": 10},
+   "hint": "She has cousins who'd like to meet somebody who knows painters.",
+   "done": "You're introduced as somebody who knows painters. It lasts through three kinds of cake. A cousin asks whether they wash. You say that some of them do, and the rent isn't mentioned again."
+  }
+ }
+}

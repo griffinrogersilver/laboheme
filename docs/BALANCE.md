@@ -192,3 +192,11 @@ ordinary players, 3 for careless ones, who bring fewer works and so are judged a
 About a third of a week's rent a month more than on day 242: a round of drinks, as intended. Rent still
 bites a careless life. The other eras come out the same (ordinary painter 7.8, 5.5 and 7.2 weeks in 1872,
 1925 and 1971). No numbers changed.
+
+## Day 249 — an evening's work against the rent
+
+Reading a month of each of the twenty-one lives (`tests/month.gd`: somebody who follows the story, makes something most days and
+sells when a drawer is full) showed that the painters got through rent day by handing over a picture, and that
+singers, poets and writers were out on day 15. The concierge now takes an evening's work from anybody with
+nothing good enough to hang, once in three weeks. The same month puts them out on day 22, or not at all, and rent
+still bites. The simulator doesn't use it, so its figures above are a little hard on everyone but painters.

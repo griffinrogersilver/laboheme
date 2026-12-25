@@ -632,6 +632,17 @@ after the company landed at Cherbourg; Colette was fifty-two and divorced from H
 Gogh turned thirty-four in March 1887 and lived with Theo, who sold pictures for Boussod, Valadon & Cie and
 couldn't sell his. The potato is an old way of cleaning a dirty picture. Don't: it does harm.
 
+**What they say to your face (day 249).** The second-person lines only change who is spoken to. Changed because
+the old ones were wrong: Gertrude Stein no longer owned the *Woman with a Hat* in 1925 (she had sold it to her
+brother Michael and his wife Sarah; SFMOMA, "Matisse's Femme au chapeau: From Scandal to Icon"), so her walls have
+Juan Gris's *Flowers*, which she bought in 1914 (Metropolitan Museum, 2021.395.3). Suzanne Valadon's mother had been
+dead ten years by 1925, and Camille Monet forty-six; their birthdays say so now. Émile Bernard had been sent away from Cormon's
+in 1886, and is at Tanguy's shop. From the standard biographies, not looked up again: Fitzgerald's nine pages on
+*A Farewell to Arms* and what Hemingway wrote under them (June 1929); Dr Hemingway hoping for nicer people in the
+stories (December 1925, reworded); Lautrec pinning up Valadon's drawings and asking whose they were; Blanche
+Hoschedé-Monet staying on at Giverny after 1926. The letters from home are invented, for the mothers (and one
+father) who were alive to write them.
+
 **Names.** A search for a painter called Honorine Vial (the invented woman behind *What Survives*) found
 none. The judges, the paper *Le Clou* and its small ads are invented.
 

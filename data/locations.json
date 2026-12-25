@@ -216,7 +216,10 @@
      "prose": 12
     }
    }
-  ]
+  ],
+  "at": {
+   "": "at home"
+  }
  },
  {
   "id": "cafe",
@@ -432,7 +435,13 @@
     },
     "paints": "studio"
    }
-  ]
+  ],
+  "at": {
+   "1872": "at the atelier in the rue Campagne-Première",
+   "1874": "at the studio in the rue Saint-Pétersbourg",
+   "1925": "at La Ruche",
+   "1929": "at the studios in the rue Campagne-Première"
+  }
  },
  {
   "id": "salon",
@@ -492,7 +501,13 @@
      "charm": 6
     }
    }
-  ]
+  ],
+  "at": {
+   "1872": "at Nina de Villard's",
+   "1874": "at Madame Charpentier's",
+   "1887": "at Mallarmé's",
+   "1971": "at the salon on the Île Saint-Louis"
+  }
  },
  {
   "id": "gallery",
@@ -564,7 +579,11 @@
      "commerce": 10
     }
    }
-  ]
+  ],
+  "at": {
+   "1872": "at Durand-Ruel's, rue Laffitte",
+   "1971": "at the gallery in the rue de Seine"
+  }
  },
  {
   "id": "bookshop",
@@ -654,7 +673,11 @@
      "prose": 8
     }
    }
-  ]
+  ],
+  "at": {
+   "1872": "at Lemerre's, passage Choiseul",
+   "1887": "at Léon Vanier's, quai Saint-Michel"
+  }
  },
  {
   "id": "market",
@@ -728,7 +751,10 @@
      "commerce": 8
     }
    }
-  ]
+  ],
+  "at": {
+   "1887": "at Père Tanguy's shop"
+  }
  },
  {
   "id": "cabaret",
@@ -813,7 +839,11 @@
      "music": 8
     }
    }
-  ]
+  ],
+  "at": {
+   "1872": "at the Eldorado",
+   "1971": "at the Rock'n'Roll Circus"
+  }
  },
  {
   "id": "horloge",
@@ -878,7 +908,10 @@
     "hint": "Cold, damp, but free."
    }
   ],
-  "outdoor": true
+  "outdoor": true,
+  "at": {
+   "1887": "in the maquis of Montmartre"
+  }
  },
  {
   "id": "quay",
@@ -960,7 +993,10 @@
     "weather": "dry"
    }
   ],
-  "outdoor": true
+  "outdoor": true,
+  "at": {
+   "1872": "at the bookstalls on the quai Voltaire"
+  }
  },
  {
   "id": "easel",
@@ -1031,7 +1067,10 @@
     }
    }
   ],
-  "map_label": false
+  "map_label": false,
+  "at": {
+   "": "at the bookstalls on the quays"
+  }
  },
  {
   "id": "terrace",
@@ -1114,7 +1153,10 @@
     }
    }
   ],
-  "map_label": false
+  "map_label": false,
+  "at": {
+   "": "at the flower stall"
+  }
  },
  {
   "id": "station",
@@ -1329,7 +1371,10 @@
      "painting": 3
     }
    }
-  ]
+  ],
+  "at": {
+   "": "in the yellow dining room at Giverny"
+  }
  },
  {
   "id": "monet_atelier",
@@ -1431,7 +1476,10 @@
     },
     "weather": "dry"
    }
-  ]
+  ],
+  "at": {
+   "": "at the water-lily pond"
+  }
  },
  {
   "id": "japanese_bridge",

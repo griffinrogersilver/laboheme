@@ -183,11 +183,17 @@ static func _where(e: Dictionary) -> String:
 	return Data.location_name(loc, String(left.get("era", Game.era_id))) if Data.locations.has(loc) else "a stall"
 
 
-## "Sold at Boussod, Valadon & Cie, 1887."
+static func _at(e: Dictionary) -> String:
+	var left: Dictionary = e.get("left", {})
+	var loc := String(left.get("loc", ""))
+	return Data.at_place(loc, String(left.get("era", Game.era_id))) if Data.locations.has(loc) else "at a stall"
+
+
+## "Sold at the Café Guerbois, 1874."
 static func did(e: Dictionary) -> String:
 	var left: Dictionary = e.get("left", {})
 	var t := String(cfg().get("ways", {}).get(String(left.get("way", "kept")), {}).get("did", "Out in the world"))
-	return "%s, %s." % [t.replace("{who}", _who(e)).replace("{place}", _where(e)), left.get("era", e.get("era", ""))]
+	return "%s, %s." % [t.replace("{who}", _who(e)).replace("{place}", _where(e)).replace("{at}", _at(e)), left.get("era", e.get("era", ""))]
 
 
 ## Every work of this life as 1971 finds it: [{work, alive, t, lent}]. Works still with you count as

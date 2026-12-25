@@ -301,22 +301,25 @@
   },
   "collection": [
    {
-    "title": "Woman with a Hat",
-    "artist": "Henri Matisse",
+    "title": "Flowers",
+    "artist": "Juan Gris",
     "value": 420,
-    "bought": 120
+    "bought": 120,
+    "real": true
    },
    {
     "title": "Portrait of Gertrude Stein",
     "artist": "Pablo Picasso",
     "value": 380,
-    "bought": 0
+    "bought": 0,
+    "real": true
    },
    {
     "title": "Madame Cézanne with a Fan",
     "artist": "Paul Cézanne",
     "value": 520,
-    "bought": 150
+    "bought": 150,
+    "real": true
    }
   ],
   "blurb": "American writer and collector at 27 rue de Fleurus. Her Saturday evenings bring Picasso, Matisse and the young American writers to her door.",

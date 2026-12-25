@@ -83,7 +83,7 @@
     "rep": 3,
     "career_xp": 40
    },
-   "outro": "Theo writes home that Vincent's palette has become unrecognisable."
+   "outro": "Theo writes home that they wouldn't know your palette."
   },
   {
    "id": "tanguy",
@@ -140,7 +140,7 @@
   },
   {
    "id": "tanguy_portrait",
-   "title": "Père Tanguy",
+   "title": "A portrait of the old man",
    "intro": "You want to thank the old colour merchant the only way you can: with a portrait.",
    "objective": "Paint père Tanguy.",
    "conditions": [
@@ -304,7 +304,7 @@
    "id": "petit",
    "title": "Painters of the Petit Boulevard",
    "intro": "You organise a show with Bernard, Anquetin and Toulouse-Lautrec in a big working-class restaurant, calling yourselves painters of the “Petit Boulevard”, as opposed to the established Impressionists of the grand boulevards.",
-   "objective": "Reach reputation 15 and talk to Émile Bernard at the studio. You'll need Painting 5.",
+   "objective": "Reach reputation 15 and talk to Émile Bernard at Père Tanguy's shop. You'll need Painting 5.",
    "conditions": [
     {
      "type": "rep",
