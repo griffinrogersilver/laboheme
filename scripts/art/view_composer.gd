@@ -109,7 +109,7 @@ static func compose(scene: RefCounted, pal: Dictionary, cam: Dictionary, opts: D
 	var world := Image.create(W, H, false, Image.FORMAT_RGBA8)   # everything but the sky
 	world.fill(Color(0, 0, 0, 0))
 	var haze: Color = (skies[1] as Color).lerp(Color(0.72, 0.74, 0.78), 0.3)
-	var edge := (eye_y if look < 0 else scene.height() * T - eye_y)
+	var edge: float = eye_y if look < 0 else scene.height() * T - eye_y
 	if kind == "wall":
 		edge = _wall_ahead(scene, cam, eye_y)
 	_draw_beyond(world, kind, edge, pal, haze, rng, minute, weather)
@@ -396,7 +396,7 @@ static func _items(scene: RefCounted, pal: Dictionary, lit: float, era: String, 
 		var it := {"d": d, "x": px, "up": up, "tex": Props.texture(kind, pal, int(p.get("variant", 0))), "is": kind}
 		out.append(it)
 	for y in scene.height():
-		var d := ((y + 1) * T - 3 - eye_y) * look
+		var d: float = ((y + 1) * T - 3 - eye_y) * look
 		if d <= NEAREST or d > edge:
 			continue
 		for x in scene.width():
