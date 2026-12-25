@@ -151,6 +151,11 @@ and shows them in the journal. See docs/LIFE_DEPTH.md.
 `data/evenings.json` or `data/table.json` (`plot:step:choice`). The validator says who's missing from a
 chair, and which choice nobody has an opinion about.
 
+**…read what a player is told?** `tests/month.tscn` lives twenty-eight days of six lives as an ordinary player
+would, and writes every notice, card, paper and offer to `screenshots/month_<life>.txt` with its day and hour. It
+checks nothing; it's for reading, and it's the quickest way to hear a line that comes round too often. When
+something is said in turn, use `Game.next_of("key")`, which counts per life.
+
 **…make something new follow a work out of the door?** Call `Legacy.leave(work, "<way>", {...})` and add the
 way to `ways` in `data/legacy.json` with its `base` chance.
 

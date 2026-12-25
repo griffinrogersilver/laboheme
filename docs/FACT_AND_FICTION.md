@@ -927,13 +927,17 @@ on the GI Bill Americans, Durand-Ruel back from New York (1886–87). The facts 
 
 ## The morning papers (day 211)
 
-Each morning a headline from the era comes up (data/headlines.json): the new military service law
+Every few mornings a headline from the era comes up (data/headlines.json): the new military service law
 and the Communard trials (1872), the painters at Nadar's and Hugo's *Ninety-Three* (1874), the
 first work on the Eiffel Tower, the Opéra-Comique fire and Grévy's resignation (1887), the
 Decorative Arts exhibition and Citroën's name on the Eiffel Tower (1925), Foch's death, the Graf
 Zeppelin and the Wall Street crash (1929), the 200-gram bread ration, the Marshall Plan and Dior's
 New Look (1947), Chanel's death, the manifesto of the 343 and the demolition of Les Halles (1971).
-All are real; the wording is the game's, and the order they come in is not the calendar's.
+All are real; the wording is the game's. Since day 248 they come in the order they happened, each once.
+
+**Page four is invented.** On some of the mornings in between, the game quotes an item from the bottom of page
+four: a cow on a second floor, a goat without a ticket, a loaf that won't come out of its oven. Small items like
+these filled the French papers of the time, but none of the game's is a real one.
 
 **The night streets (day 211).** After eleven, revellers weave home from the cabarets; once a
 night two policemen walk their round. Paris's sergents de ville were renamed gardiens de la paix
@@ -1273,6 +1277,7 @@ and songs are exactly where they always were. Only things that you make up are a
 | Paying for supper, paint or the rent with a picture | Fact: it was done, and Père Tanguy is remembered for it. The café's wall and the concierge's terms are invented. |
 | The tree outside the café, your initials under a table, letters left in a bookstall for fifty years | Fiction. |
 | **Your table at the café**: who comes, who leaves over what you've done, and what they say about it | Interpretation and fiction. The friendships and quarrels are drawn from real ones; what they think of *your* choices is invented. |
+| What friends talk about at the table, and what people want to order from you | Fiction, all of it. When a line is quoted from somebody it's one of the lines they have elsewhere in the game (see "Overheard" and "Confidences"); everything they do with the salt and the tablecloth is made up. |
 | **The nail**: a work of yours on the wall every Saturday, five opinions, a hat passed round | Fiction. |
 | The 21 Saturday judges (Madame Paulin of 1872 to nine people and a goat in 1971) | Fiction, every one. |
 | *Le Clou*, "One nail. Every Saturday.", with its verdicts and small ads | Fiction. "Elsewhere" on the page is a real headline of that year. (*Clou* is French for a nail. There was a real Auberge du Clou in Montmartre.) |
