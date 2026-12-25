@@ -39,6 +39,7 @@
  ],
  "garlands": [{"from": [1.0, 12.0], "to": [30.0, 12.0], "sag": 0.4}],
  "exits": {},
+ "keep_clear": [33, 1, 14, 11],
  "props": [
   {"kind": "poster_wall", "x": 18, "y": 13, "note": "Posters for the fiesta of San Fermín: six days of bulls, from the seventh of July."},
   {"kind": "bull", "x": 39, "y": 5, "note": "A Miura bull. The real aficionados have stopped talking."},

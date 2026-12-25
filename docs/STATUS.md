@@ -24,4 +24,4 @@ GitHub page shows only the changelog link: paste the notes in if wanted).
 | Testing | `tools/run_tests_background.sh tests` / `smoke` with the editor open, or CI on every push (engine tests, data checks, a bot that plays every story) |
 | Saves | GitHub griffinrogersilver/laboheme (`main`, `develop`, `checkpoints/day-NN` to day 200, `backup/2026-12-21-day197`, `backups` with bundles); PC `C:\dev\bohemian-paris` and `C:\dev\bohemian-paris-backups` |
 | Saved versions | `snapshot/day-206-gallery`, `snapshot/day-209-evening` (tools/snapshots/README.md) |
-| Next | The owner tries APK 0.2.1 on a real phone with a real controller; checkpoint 60 at day 239; report 239–243; keep deepening the world and the lives (minigames other than the café and demons on hold). |
+| Next | The owner tries APK 0.3.0 on a real phone with a real controller; checkpoint 61 at day 243; report 239–243; keep deepening the world and the lives (minigames other than the café and demons on hold). |

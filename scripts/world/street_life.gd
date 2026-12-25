@@ -62,6 +62,8 @@ func setup(w) -> void:
 	if world == null or world.scene == null or cfg.is_empty():
 		return
 	var sc = world.scene
+	var kc: Array = Data.scenes.get(sc.id, {}).get("keep_clear", [0, 0, 0, 0])
+	var arena := Rect2i(int(kc[0]), int(kc[1]), int(kc[2]), int(kc[3]))
 	water_tiles.clear()
 	river_lanes.clear()
 	for y in sc.height():
@@ -77,6 +79,8 @@ func setup(w) -> void:
 			var kind: String = sc.tile_at(x, y)[0]
 			if kind == "water":
 				water_tiles.append(t)
+			if arena.has_point(t):
+				continue   # day 239: nobody strolls through the bullring
 			if not sc.is_solid(t) and OPEN_TILES.has(kind):
 				open_tiles.append(t)
 				if kind == "street":

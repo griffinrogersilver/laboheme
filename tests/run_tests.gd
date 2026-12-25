@@ -5378,6 +5378,9 @@ func test_travel_places() -> void:
 	var sl = w.street_life
 	check(not sl.walkers.is_empty(), "there are people about in Cadaqués, on the sand and the lanes")
 	check(sl.anglers.all(func(a): return not w.is_solid_at(a.position - Vector2(0, 5))), "and nobody fishing from the middle of the sea")
+	w.load_scene("pamplona")
+	w.rebuild()
+	check(sl.open_tiles.size() > 100 and not sl.open_tiles.any(func(t): return Rect2i(34, 2, 12, 8).has_point(t)), "nobody strolls through the bullring")
 	w.queue_free()
 	Game.running = false
 	var FA = load("res://scripts/art/facades.gd")
