@@ -704,47 +704,83 @@
   "painter": {
    "yes_all": [
     "“I'd have given up halfway,” says the painter at the next table. “I'm glad you didn't.”",
-    "The painter at the next table has stopped smiling, which is how you can tell."
+    "The painter at the next table has stopped smiling, which is how you can tell.",
+    "“You'll never do that again,” says the painter at the next table. He means it kindly. He also means it.",
+    "The painter at the next table gets up to have a closer look, and forgets to go back to his drink.",
+    "“Who taught you that?” asks the painter at the next table, and doesn't believe the answer."
    ],
    "yes": [
     "“It's honest,” says the painter at the next table, who owes money to everyone in the room.",
-    "The painter at the next table puts his hand up without turning round. He looked when you weren't looking."
+    "The painter at the next table puts his hand up without turning round. He looked when you weren't looking.",
+    "“There's a bit in the corner I'd steal,” says the painter at the next table. By Tuesday he has.",
+    "The painter at the next table says that it isn't bad. He has never said that before ten o'clock.",
+    "The painter at the next table looks at it with one eye shut, and then with the other. It passes both.",
+    "“I'd have gone on,” says the painter at the next table, “and spoilt it.”"
    ],
    "no_safe": [
     "“Very nice,” says the painter at the next table. He couldn't have said anything worse.",
-    "“I know that one,” says the painter at the next table. “I did that one. I burnt it.”"
+    "“I know that one,” says the painter at the next table. “I did that one. I burnt it.”",
+    "“My aunt would love that,” says the painter at the next table. His aunt has a house full of them.",
+    "The painter at the next table asks where one buys them.",
+    "“It's very finished,” says the painter at the next table, the way one says it of a candle."
    ],
    "no": [
     "“Nearly,” says the painter at the next table.",
-    "The painter at the next table is looking at his shoes. They aren't finished either."
+    "The painter at the next table is looking at his shoes. They aren't finished either.",
+    "“You were tired,” says the painter at the next table. He isn't asking.",
+    "The painter at the next table says that he'd keep the nail.",
+    "“It's an idea,” says the painter at the next table. “Bring it back when it's something else.”",
+    "The painter at the next table is about to say something, and orders instead."
    ]
   },
   "butcher": {
    "yes_safe": [
     "“I'd have that in the shop,” says the butcher. “Over the veal.”",
-    "“You can tell what it's meant to be,” says the butcher. “Somebody's taken trouble.”"
+    "“You can tell what it's meant to be,” says the butcher. “Somebody's taken trouble.”",
+    "“Now that,” says the butcher, “is one you could have with a meal.”",
+    "“You know where you are with that,” says the butcher. “You're here.”",
+    "The butcher would like to know whether it comes in a larger size."
    ],
    "yes": [
     "“I don't know anything about it,” says the butcher, with his hand up.",
-    "The butcher puts his hand up, sees that he's the only butcher who has, and leaves it there."
+    "The butcher puts his hand up, sees that he's the only butcher who has, and leaves it there.",
+    "“I've seen worse go for more,” says the butcher.",
+    "The butcher says that there's something in it, and that he'd know what if he could turn it over.",
+    "“My wife will ask me what I saw,” says the butcher, “and I shan't be able to tell her.” He puts his hand up all the same.",
+    "The butcher puts up a hand. It's a very large hand. The waiter counts it once, after some thought."
    ],
    "no_all": [
     "“Is it hurt?” asks the butcher.",
-    "“I've dropped things that landed better,” says the butcher."
+    "“I've dropped things that landed better,” says the butcher.",
+    "“Does it do that all night?” asks the butcher.",
+    "The butcher asks if anybody would mind the window being opened.",
+    "“I'd have stopped that,” says the butcher, “with something heavy.”"
    ],
    "no": [
     "“I'd want a bit taken off,” says the butcher.",
-    "The butcher weighs it up. It comes out light."
+    "The butcher weighs it up. It comes out light.",
+    "“I've nothing against it,” says the butcher, and moves his chair further off.",
+    "The butcher says that he'd need to see it in daylight. It's been tried in daylight.",
+    "“Mostly bone,” says the butcher.",
+    "The butcher says there's a time and a place, that this is both, and no."
    ]
   },
   "back": {
    "yes": [
     "Somebody at the back can't see, and votes for it on the strength of the others.",
-    "“What is it? What is it?” says somebody at the back, with both hands up."
+    "“What is it? What is it?” says somebody at the back, with both hands up.",
+    "Somebody at the back has been asleep, wakes up, sees hands, and adds one.",
+    "“Well, I like it,” says somebody at the back, to nobody, in the dark.",
+    "Somebody at the back gets up on a chair to see. The chair votes against. He votes for.",
+    "Somebody at the back says that it reminds him of his mother, and has to go and stand outside for a minute."
    ],
    "no": [
     "Somebody at the back was going to put a hand up, looks round, and scratches an ear with it.",
-    "“Shame,” says somebody at the back, who hasn't seen it."
+    "“Shame,” says somebody at the back, who hasn't seen it.",
+    "Somebody at the back asks when the music starts.",
+    "Somebody at the back had a hand up, but it was for the bill.",
+    "“Sit down!” says somebody at the back, to a person who is sitting down.",
+    "Somebody at the back says that he could have done that, and is asked why he hasn't."
    ]
   },
   "friend": {
@@ -752,21 +788,31 @@
     "{friend} has had a hand up since before you hung it.",
     "“That's my friend,” says {friend} to a man who hadn't asked.",
     "{friend} puts a hand up, and then puts up the hand of the man in the next chair.",
-    "{friend} claps, alone. It's a terrible sound, and it goes on until there are two of them."
+    "{friend} claps, alone. It's a terrible sound, and it goes on until there are two of them.",
+    "{friend} says “There,” as if it had been a long argument.",
+    "{friend} had promised to be fair, and has a hand up before you've finished.",
+    "{friend} tells everybody which part was done while {friend} was out fetching the bread."
    ],
    "no": [
     "{friend} is looking hard at the sugar. You'll hear about it later, kindly.",
-    "“I liked the last one,” says {friend}, which is what friends say."
+    "“I liked the last one,” says {friend}, which is what friends say.",
+    "{friend} asks whether you've been sleeping.",
+    "“It's very you,” says {friend}, and pats your sleeve.",
+    "{friend} drops a spoon just as they're voting, and is some time under the table."
    ]
   },
   "matches": {
    "yes": [
     "A woman who only came in for matches puts her hand up on the way out.",
-    "A woman who only came in for matches says “Oh!” and forgets the matches."
+    "A woman who only came in for matches says “Oh!” and forgets the matches.",
+    "A woman who only came in for matches says that her sister has to see this, and comes back with her sister.",
+    "A woman who only came in for matches lights one, to see it better."
    ],
    "no": [
     "A woman who only came in for matches looks at it, and asks for the matches.",
-    "A woman who only came in for matches laughs, and then sees that nobody else has."
+    "A woman who only came in for matches laughs, and then sees that nobody else has.",
+    "A woman who only came in for matches says that it isn't her place to say. Then it is.",
+    "A woman who only came in for matches asks whether it's like this every Saturday."
    ]
   }
  },
@@ -809,32 +855,44 @@
   "5": [
    "Five hands for “{title}”",
    "{name} fills the café",
-   "The nail has never held so much"
+   "The nail has never held so much",
+   "All five. We counted twice",
+   "{name} is asked to do it again, and sits down"
   ],
   "4": [
    "Four hands for “{title}”",
    "{name} nearly has the whole room",
-   "A very good Saturday for the nail"
+   "A very good Saturday for the nail",
+   "Four. The fifth was holding a glass",
+   "“{title}” wins over everyone but one, who's being spoken to"
   ],
   "3": [
    "“{title}” carries it by a hand",
    "{name} wins a short war, three to two",
-   "The hands have it, and are buying"
+   "The hands have it, and are buying",
+   "“{title}” gets in by the kitchen door",
+   "Three to two. There'll be letters"
   ],
   "2": [
    "Two hands for “{title}”, and some coughing",
    "{name} divides the café. It divides badly",
-   "Respectful silence. Also the other kind"
+   "Respectful silence. Also the other kind",
+   "Two for, three at the bar",
+   "“{title}” has friends. We counted them"
   ],
   "1": [
    "One hand for “{title}”. We've found out whose",
    "{name} has a supporter",
-   "The nail holds. Opinion doesn't"
+   "The nail holds. Opinion doesn't",
+   "A hand goes up. It may have been a yawn",
+   "“{title}” isn't alone, by one"
   ],
   "0": [
    "No hands for “{title}”",
    "{name} hangs alone",
-   "The nail regrets"
+   "The nail regrets",
+   "“{title}” has a quiet evening",
+   "Nobody. But nobody went home either"
   ]
  },
  "hung": {
@@ -848,50 +906,80 @@
  "close": {
   "safe_yes": [
    "It's a {work} nobody could object to, and nobody much did. We've been trying to remember it all morning.",
-   "Well made, well meant, well received. We think there was a tree."
+   "Well made, well meant, well received. We think there was a tree.",
+   "It was exactly what was wanted. It has already gone a little soft at the edges.",
+   "There was nothing wrong with it. We looked.",
+   "Everybody was pleased, and went home early."
   ],
   "safe_no": [
    "It took no risks, and neither did we.",
-   "It asked for our approval, and we said that we'd let it know."
+   "It asked for our approval, and we said that we'd let it know.",
+   "It did everything that was asked of it. Nobody had asked.",
+   "It was quite correct. So is the timetable.",
+   "We've seen it before, and it was shorter."
   ],
   "own_yes": [
    "It could only have been by {name}. That used to be a complaint.",
-   "You'd know it for {name}'s from across the road, and people crossed."
+   "You'd know it for {name}'s from across the road, and people crossed.",
+   "{name} did what {name} does. This time it was Saturday, and we were in.",
+   "We'd asked for nothing like it, and we'd like another.",
+   "It still had its working clothes on. So had we."
   ],
   "own_no": [
    "It could only have been by {name}. We'll leave it there.",
-   "{name} has a way of doing things. This is one of the things."
+   "{name} has a way of doing things. This is one of the things.",
+   "It was sincere. A good deal is.",
+   "There's a better one inside it. We hope that {name} goes back in for it.",
+   "{name} will be back. The nail isn't going anywhere."
   ],
   "all_yes": [
    "It could have gone very wrong. We'll still be thinking of it when we've forgotten the others.",
-   "Nobody has the least idea how it was done, and that includes {name}."
+   "Nobody has the least idea how it was done, and that includes {name}.",
+   "We don't know what it was. We've stopped asking, and sat down.",
+   "Somebody said that it oughtn't to be allowed. We're glad we saw it first.",
+   "It shouldn't have worked. We've been back to look, and it still does."
   ],
   "all_no": [
    "They laughed at it for an hour. We notice that nobody changed the subject.",
-   "It was terrible. Three people have asked us what time it can be seen."
+   "It was terrible. Three people have asked us what time it can be seen.",
+   "It fell from a great height. One has to get up there first.",
+   "Nobody put a hand up, and nobody went home.",
+   "We'd like it known that we were there."
   ],
   "collection_yes": [
    "{name} has an eye, and didn't mind lending it to us.",
-   "We'd have walked past it. That's the difference between {name} and us."
+   "We'd have walked past it. That's the difference between {name} and us.",
+   "We asked what it cost. {name} told us what it was worth, which took longer.",
+   "Whoever made it ought to be told. {name} says that they've been paid, which is the same thing."
   ],
   "collection_no": [
    "{name} says that we'll be sorry in thirty years. We'll be sorry for something.",
-   "There's no accounting for taste, but {name} has the receipt."
+   "There's no accounting for taste, but {name} has the receipt.",
+   "It's said to be very important. It looked as if it knew.",
+   "{name} took it home in a blanket. It was the blanket people asked about."
   ]
  },
  "nobody": [
   "Nobody hung anything on Saturday, so we judged the nail. Four hands.",
-  "Nobody hung anything on Saturday. {waiter} hung his coat. It was thought derivative.",
-  "The nail was empty on Saturday. Several people said it was the best yet."
+  "Nobody hung anything on Saturday. {waiter} hung a coat on it. It was thought derivative.",
+  "The nail was empty on Saturday. Several people said it was the best yet.",
+  "Nothing on the nail on Saturday. The judge gave an opinion anyway, and was asked to leave.",
+  "Nothing was hung on Saturday. A minute's silence was proposed, and lasted nine seconds.",
+  "The nail had the evening off on Saturday, and so did we. This is the whole of the news."
  ],
  "again": "“Again?” say two people at once.",
  "new_friend": [
   "{who}, who has never once said good morning to you, has moved a chair to your table.",
-  "{who} was in the café on Saturday. {who} would like to have been the first to say so, and sits down."
+  "{who} was in the café on Saturday. {who} would like to have been the first to say so, and sits down.",
+  "{who} has been telling people that you're old friends, and has come over to make it true.",
+  "{who} asks whether it's always this loud at your table, and sits down to find out.",
+  "“Not bad, Saturday,” says {who}. From {who} that's a speech. There's a chair free, and then there isn't."
  ],
  "consoled": [
   "{who} says that they were all standing in the wrong place.",
-  "{who} says Saturday's crowd once threw a roll at a singing teacher, and that you did better than the roll."
+  "{who} says Saturday's crowd once threw a roll at a singing teacher, and that you did better than the roll.",
+  "{who} says that the butcher once voted against the sea.",
+  "{who} has brought you a pastry, and doesn't mention Saturday, loudly."
  ],
  "ads": [
   [

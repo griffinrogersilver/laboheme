@@ -1757,6 +1757,7 @@ func test_history() -> void:
 	check(occupation.get("year", 0) == 1940 and occupation.get("text", "").contains("Paris"), "Stein lives to see the Germans enter Paris")
 	check(not H.triggered(occupation), "the occupation waits for the end of her story")
 	Game.plot_state["stein"]["done"] = true
+	Game.plot_state["stein_1929"] = {"step": 0, "base": {}, "base_day": 1, "done": true}   # day 248: Bilignin comes first
 	var due: Array = H.due()
 	var ids: Array = due.map(func(c): return c["id"])
 	check(ids.has("stein_1940") and ids.has("stein_1946"), "after her story ends the war years arrive (%d cards)" % due.size())
@@ -2123,6 +2124,7 @@ func test_valadon_baker() -> void:
 	Game.ui_lock = 0
 	check(Game.era_id == "1925" and Game.career_id == "bard", "Josephine Baker starts on stage in 1925")
 	Game.plot_state["baker"]["done"] = true
+	Game.plot_state["baker_1947"] = {"step": 0, "base": {}, "base_day": 1, "done": true}
 	ids = H.due().map(func(c): return c["id"])
 	check(ids.has("jb_1939") and ids.has("jb_2021"), "the Resistance and the Panthéon follow her story")
 	Game.scene_id = "seine"
@@ -2358,6 +2360,7 @@ func test_cezanne() -> void:
 	Game.scene_id = "seine"
 	var H = load("res://scripts/systems/history.gd")
 	Game.plot_state["cezanne"]["done"] = true
+	Game.plot_state["cezanne_1874"] = {"step": 0, "base": {}, "base_day": 1, "done": true}
 	var ids: Array = H.due().map(func(c): return c["id"])
 	check(ids.has("cz_1874") and ids.has("cz_1906"), "the 1874 show and his death in Aix follow his story")
 	Game.ui_lock = 0
@@ -2377,6 +2380,7 @@ func test_colette() -> void:
 	check(found and Plots.current_step("colette").get("id", "") == "alone", "the Monte Carlo reviews, then writing alone")
 	var H = load("res://scripts/systems/history.gd")
 	Game.plot_state["colette"]["done"] = true
+	Game.plot_state["colette_1947"] = {"step": 0, "base": {}, "base_day": 1, "done": true}
 	var ids: Array = H.due().map(func(c): return c["id"])
 	check(ids.has("co_1935") and ids.has("co_1954"), "marriage to Maurice and the Palais-Royal follow")
 	Game.ui_lock = 0
@@ -2520,6 +2524,7 @@ func test_kiki() -> void:
 	check(names.has("kiki"), "Kiki is still in 1929's people list for others to meet")
 	var H = load("res://scripts/systems/history.gd")
 	Game.plot_state["kiki"]["done"] = true
+	Game.plot_state["kiki_1947"] = {"step": 0, "base": {}, "base_day": 1, "done": true}
 	var ids: Array = H.due().map(func(c): return c["id"])
 	check(ids.has("kk_1953"), "Thiais follows her story")
 	Game.ui_lock = 0
@@ -3779,10 +3784,11 @@ func test_press() -> void:
 	Game.new_game("custom", {"name": "Lecteur", "career": "poet", "era": "1887"})
 	Game.ui_lock = 0
 	Game.day = 1
-	var a: String = PR.today()
-	Game.day = 2
-	check(a != "" and PR.today() != a and PR.morning() != "", "a different headline each morning")
+	var a: String = PR.morning()
+	check(a != "" and PR.today() == a, "the first headline on the first morning")
 	check(String(Game.log_lines.back()).contains("papers"), "and it goes in the log")
+	Game.day = 5
+	check(PR.morning() != a and PR.today() != a, "and the next one a few days later")
 	Game.day = 1
 	Game.ui_lock = 0
 

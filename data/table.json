@@ -199,9 +199,57 @@
  "alone": "You sit down with four empty chairs, and one that wobbles. The waiter wipes the table, twice.",
  "early": "It's too early. The chairs are still leaning on the table with their legs in the air.",
  "sit": [
-  "{list} {are} here. The conversation has started without you, and doesn't stop.",
-  "{list} {are} at the table. Somebody has already ordered for you.",
-  "{list} {are} here. You can hear them from the corner of the street."
+  "{list} are here. The conversation has started without you, and doesn't stop.",
+  "{list} are at the table. Somebody has already ordered for you.",
+  "{list} are here. You can hear them from the corner of the street.",
+  "{list} are here. There's a chair for you, once the cat has been spoken to.",
+  "{list} are here, and have all ordered the soup. Nobody can say why.",
+  "{list} are here. The waiter has stopped asking, and just brings things.",
+  "{list} are here. Somebody moves up. Somebody else moves back.",
+  "{list} are here, with their elbows where your glass goes.",
+  "{list} are here. They were talking about you. They go on, a little louder.",
+  "{list} are here, in their coats, saying that they can't stay."
+ ],
+ "sit_one": [
+  "{who} is at the table. Somebody has already ordered for you.",
+  "{who} has kept your chair, with a hat on it.",
+  "{who} is there, and has been talking to your chair.",
+  "There's only {who} this evening. Nobody has to wait for a turn.",
+  "{who} has saved you the end of a loaf, and nearly all of a story.",
+  "{who} is early. You're late. It comes to the same thing."
+ ],
+ "solo": [
+  "{who} has been thinking about it, and says so, and doesn't say what.",
+  "{who} asks how the work is going. You both look at the sugar.",
+  "You and {who} say nothing for quite a long time. It's one of the better evenings.",
+  "{who} tells you something in confidence. The next table leans in to hear it properly.",
+  "{who} would like your opinion, and gives it to you."
+ ],
+ "topics": [
+  "{a} says that a bad picture is worse than no picture. {b} says that depends on the wall.",
+  "{a} and {b} are arguing about whether anyone can be a genius before lunch.",
+  "{a} has lost the thread. {b} had it, and has tied a knot in it.",
+  "“In a hundred years nobody will remember any of us,” says {a}. “Speak for yourself,” says {b}. “I owe money.”",
+  "{a} asks {b} to be honest, and regrets it for the rest of the evening.",
+  "{a} is explaining something with the salt and the mustard. {b} eats part of the explanation.",
+  "{a} says that one should suffer for one's work. {b} says that one should get it in by Thursday.",
+  "“What's it about?” {a} asks {b}. It takes {b} forty minutes. “I see,” says {a}. “And then?”",
+  "{a} and {b} agree about something. Everybody stops to listen. It doesn't last.",
+  "{a} has an idea for a magazine. {b} has already resigned from it.",
+  "{b} is drawing on the tablecloth. {a} would like it framed. The waiter would like it washed.",
+  "{a} tells a story that {b} was in. {b} remembers it differently, and better, and in another town.",
+  "“I never repeat myself,” says {a}. “You said that on Tuesday,” says {b}.",
+  "{a} says that the light was extraordinary this morning. {b} wasn't up. It was extraordinary in there too.",
+  "{a} wants to know what the new thing is. {b} says that it was last week.",
+  "{a} and {b} are deciding which of them will be forgotten first. Both of them are being very generous.",
+  "“Nobody buys anything,” says {a}. “I'd buy a ham,” says {b}.",
+  "{a} has written to the papers. {b} has written to the papers about {a}.",
+  "{a} owes {b} two francs, and pays with three, so that now it's {b} who owes. It's been going on for years.",
+  "{a} says nothing all evening. “Exactly,” says {b}, at the end of it.",
+  "Somebody asks what art is. {a} looks at {b}. {b} asks for the bill.",
+  "{a} would like everyone to change places. Everyone does. It's no better, and {b} has lost a glove.",
+  "{a} is reading something out. {b} follows it very closely, with a fork.",
+  "“Who said that?” asks {a}. “You did,” says {b}. “It's good,” says {a}."
  ],
  "choices": {
   "rimbaud:charleville:letters": [

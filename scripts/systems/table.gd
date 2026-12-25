@@ -52,6 +52,23 @@ static func _here(id: String) -> bool:
 	return not n.is_empty() and (eras.has(Game.era_id) or eras.has("all")) and (n.get("character", "") == "" or n.get("character", "") != Game.character_id)
 
 
+## Day 248: some people won't sit down with you, whatever they think of the soup: the pairs of
+## not_together hold when you are one of them.
+static func wont(id: String) -> bool:
+	for p in cfg().get("not_together", []):
+		if (p[0] == id and p[1] == Game.character_id) or (p[1] == id and p[0] == Game.character_id):
+			return true
+	return id == "personne"      # nobody has ever seen Madame Personne sit down
+
+
+## Would somebody get up if they came?
+static func _in_the_way(id: String) -> bool:
+	for p in cfg().get("not_together", []):
+		if (p[0] == id and seated().has(p[1])) or (p[1] == id and seated().has(p[0])):
+			return true
+	return false
+
+
 # --- the chairs ----------------------------------------------------------------------------------------
 
 static func seated() -> Array:
@@ -100,7 +117,7 @@ static func away() -> Array:
 ## lines to say about it.
 static func seat(id: String) -> Array:
 	var list := seated()
-	if list.has(id) or not _here(id):
+	if list.has(id) or not _here(id) or wont(id):
 		return []
 	var lines: Array = []
 	for p in cfg().get("not_together", []):   # some people won't sit together
@@ -217,7 +234,7 @@ static func _drift() -> Array:
 	if seated().has(""):
 		var best := ""
 		for id in Game.relationships:
-			if _here(id) and not seated().has(id) and not is_away(id) and Game.relationship(id) >= 10 and standing(id) >= JOINS and (best == "" or standing(id) > standing(best)):
+			if _here(id) and not seated().has(id) and not is_away(id) and not wont(id) and not _in_the_way(id) and Game.relationship(id) >= 10 and standing(id) >= JOINS and (best == "" or standing(id) > standing(best)):
 				best = id
 		if best != "" and Game.day % 2 == 0:
 			var others := seat(best)
@@ -268,7 +285,7 @@ static func actions_at(loc_id: String) -> Array:
 static func _would_come() -> String:
 	var best := ""
 	for id in Game.relationships:
-		if _here(id) and not seated().has(id) and not is_away(id) and Game.relationship(id) >= 12 and (best == "" or standing(id) > standing(best)):
+		if _here(id) and not seated().has(id) and not is_away(id) and not wont(id) and Game.relationship(id) >= 12 and (best == "" or standing(id) > standing(best)):
 			best = id
 	return best
 
@@ -313,15 +330,26 @@ static func _sit() -> String:
 		Game.last_seen[id] = Game.day
 	var names: Array = here.map(name_of)
 	var list: String = names[0] if names.size() == 1 else ", ".join(PackedStringArray(names.slice(0, names.size() - 1))) + " and " + String(names[-1])
-	var l: Array = cfg().get("sit", ["{list} {are} here."])
-	var text := String(l[Game.day % l.size()]).replace("{list}", list).replace("{are}", "is" if names.size() == 1 else "are")
-	var who: String = here[(Game.day + Game.count("sat_at_table")) % here.size()]
+	var text := _next_line("sit" if names.size() > 1 else "sit_one").replace("{list}", list).replace("{who}", list)
+	var evening := Game.count("sat_at_table")
+	var who: String = here[evening % here.size()]
+	if evening % 2 == 0:      # day 248: every other evening, what they were talking about
+		var b := String(names[(evening / 2) % names.size()])
+		var a := String(names[(evening / 2 + 1) % names.size()])
+		return text + " " + (_next_line("topics").replace("{a}", a).replace("{b}", b) if names.size() > 1 else _next_line("solo").replace("{who}", list))
 	var says: Array = Data.npcs.get(who, {}).get("lines_by_era", {}).get(Game.era_id, Data.npcs.get(who, {}).get("lines", []))
 	if not says.is_empty():
-		var line := String(says[(Game.day * 7 + Game.count("sat_at_table")) % says.size()])
+		var line := String(says[Game.next_of("table_said:" + who) % says.size()])
 		text += " “%s” says %s." % [line, name_of(who)]
 		Notebook.hear(line, name_of(who), "said")
 	return text
+
+
+## The lines of a list in turn, each life starting somewhere else in it, so nothing comes round again
+## until all of it has been said.
+static func _next_line(key: String) -> String:
+	var l: Array = cfg().get(key, [""])
+	return String(l[(Game.next_of("table_line:" + key) + absi(hash(Game.character_id + key))) % l.size()])
 
 
 static func mend(id: String) -> String:

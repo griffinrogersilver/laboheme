@@ -1,102 +1,123 @@
 {
- "note": "Day 211: the morning papers. One headline a morning, in the game's own words, about something that really happened in or around that year. Shown as a toast and kept in the journal log.",
+ "note": "Day 211: the morning papers. In 'eras', in the order they happened, things that really happened in or around that year, in the game's own words: one every few days, each once. Day 248: 'page_four' is invented: [from, to, what it says], on the mornings in between.",
  "eras": {
   "1872": [
-   "Thiers's republic debates a new law on military service.",
-   "The courts martial of the Communards go on; more convoys sail for New Caledonia.",
-   "France pays another instalment of the German indemnity, early.",
-   "Gambetta tours the provinces and speaks of 'new social strata' rising.",
-   "Le Temps serialises a new Jules Verne: a wager to go round the world in eighty days.",
    "The ruins of the Tuileries still stand. Should they be rebuilt or cleared?",
+   "The courts martial of the Communards go on; more convoys sail for New Caledonia.",
+   "The Prussians still hold the eastern departments until the indemnity is paid.",
+   "Thiers's republic debates a new law on military service.",
+   "France pays another instalment of the German indemnity, early.",
    "Garnier's new opera house is still under scaffolding.",
-   "The Prussians still hold the eastern departments until the indemnity is paid."
+   "Gambetta tours the provinces and speaks of 'new social strata' rising.",
+   "Le Temps serialises a new Jules Verne: a wager to go round the world in eighty days."
   ],
   "1874": [
-   "A group of painters refused by the Salon opens its own exhibition at Nadar's old studio.",
-   "A critic mocks the painters at Nadar's as 'impressionists'. The name is catching on.",
+   "Disraeli is prime minister again in London.",
    "Victor Hugo publishes a new novel of the Revolution, Ninety-Three.",
    "Rochefort escapes from New Caledonia and turns up in Australia.",
+   "A group of painters refused by the Salon opens its own exhibition at Nadar's old studio.",
+   "A critic mocks the painters at Nadar's as 'impressionists'. The name is catching on.",
    "A new law limits the work of children in factories.",
    "Marshal MacMahon's government promises 'moral order'.",
-   "Twenty-two countries sign a treaty in Bern for a general postal union.",
-   "Disraeli is prime minister again in London."
+   "Twenty-two countries sign a treaty in Bern for a general postal union."
   ],
   "1887": [
    "Work begins on the Champ-de-Mars on Monsieur Eiffel's 300-metre tower.",
    "Writers and artists protest in Le Temps against the 'useless and monstrous' tower.",
    "A French police commissioner is arrested at the German border. General Boulanger calls for firmness.",
+   "Buffalo Bill's Wild West show is the sensation of London.",
    "Fire at the Opéra-Comique during Mignon: scores dead.",
-   "Scandal: the President's son-in-law has been selling decorations.",
-   "President Grévy resigns; Sadi Carnot is elected in his place.",
    "London celebrates Queen Victoria's Golden Jubilee.",
-   "Buffalo Bill's Wild West show is the sensation of London."
+   "Scandal: the President's son-in-law has been selling decorations.",
+   "President Grévy resigns; Sadi Carnot is elected in his place."
   ],
   "1925": [
-   "The International Exhibition of Decorative Arts opens between the Invalides and the Grand Palais.",
    "Painlevé forms a government; the war in the Rif goes badly.",
-   "Citroën's name lights up the Eiffel Tower in a quarter of a million bulbs.",
+   "The International Exhibition of Decorative Arts opens between the Invalides and the Grand Palais.",
    "Suzanne Lenglen wins Wimbledon again.",
-   "A Revue Nègre opens at the Théâtre des Champs-Élysées, with a dancer from St. Louis.",
+   "Citroën's name lights up the Eiffel Tower in a quarter of a million bulbs.",
    "The Charleston has reached the dance halls of Paris.",
    "The franc falls again against the dollar.",
-   "The cafés of Montparnasse are full of Americans, say the papers, and loud."
+   "The cafés of Montparnasse are full of Americans, say the papers, and loud.",
+   "A Revue Nègre opens at the Théâtre des Champs-Élysées, with a dancer from St. Louis."
   ],
   "1929": [
+   "A young Belgian reporter called Tintin sets off for the land of the Soviets, in a children's supplement.",
    "Marshal Foch is dead. Paris lines the streets.",
+   "A strange short film by two young Spaniards delights the Studio des Ursulines. It begins with a razor.",
    "Poincaré resigns for his health; Briand takes over, then Tardieu.",
    "The Graf Zeppelin flies round the world.",
    "Panic on Wall Street: American shares lose billions in days.",
-   "A strange short film by two Spaniards scandalises the Studio des Ursulines.",
    "Americans in Paris are sailing home as their money disappears.",
-   "The Chamber debates fortifications along the eastern frontier.",
-   "A young Belgian reporter called Tintin sets off for the land of the Soviets, in a children's supplement."
+   "The Chamber debates fortifications along the eastern frontier."
   ],
   "1947": [
-   "The bread ration is cut again: 200 grams a day.",
+   "A young couturier, Christian Dior, shows a 'New Look': long skirts, small waists.",
    "Ramadier dismisses the Communist ministers from his government.",
    "In America, General Marshall offers aid for the rebuilding of Europe.",
-   "A young couturier, Christian Dior, shows a 'New Look': long skirts, small waists.",
    "Albert Camus's The Plague is the book of the summer.",
    "The Exodus, full of refugees bound for Palestine, is turned back to Europe.",
    "India and Pakistan are independent.",
+   "The bread ration is cut again: 200 grams a day.",
    "Strikes spread from the mines to the railways; troops are called out."
   ],
   "1971": [
    "Coco Chanel is dead, at the Ritz, at eighty-seven.",
    "343 women sign a manifesto saying they have had abortions.",
-   "The old pavilions of Les Halles are coming down; the market has gone to Rungis.",
    "Stravinsky is dead in New York.",
+   "President Pompidou wants a great modern arts centre on the Plateau Beaubourg.",
    "Louis Armstrong is dead.",
    "Apollo 15: astronauts drive a car on the Moon.",
-   "President Nixon ends the dollar's link to gold.",
-   "President Pompidou wants a great modern arts centre on the Plateau Beaubourg."
+   "The old pavilions of Les Halles are coming down; the market has gone to Rungis.",
+   "President Nixon ends the dollar's link to gold."
   ]
  },
- "papers": {
-  "1872": "Le Figaro",
-  "1874": "Le Charivari",
-  "1887": "Gil Blas",
-  "1925": "Paris-Midi",
-  "1929": "Paris-Soir",
-  "1947": "Combat",
-  "1971": "Le Monde"
- },
- "about_you": [
-  [
-   20,
-   "A new name in the cafés: {name}."
-  ],
-  [
-   40,
-   "{paper}: {name} is the talk of the quarter."
-  ],
-  [
-   60,
-   "{paper} gives a whole column to {name}'s “{title}”."
-  ],
-  [
-   80,
-   "{paper} asks: is {name} the voice of a generation?"
-  ]
- ]
+ "page_four": [
+  [0, 9999, "A cow has been found on the second floor of a house in the rue des Martyrs. It went up by itself. It won't come down."],
+  [0, 9999, "A man who had bet that he could eat forty eggs has won. He would like to be left alone."],
+  [0, 9999, "Two brothers who hadn't spoken for thirty years met on Monday at the dentist's. They nodded."],
+  [0, 9999, "A swan has been seen in the courtyard of the Ministry of Finance. It has been asked to put its business in writing."],
+  [0, 9999, "A thief broke into a poet's room in the rue Saint-Jacques on Thursday, and left two francs."],
+  [0, 9999, "A bride of seventy-nine and a bridegroom of eighty-one were married at Belleville on Saturday. Her mother disapproves."],
+  [0, 9999, "The wind took a hat on the Pont-Neuf on Monday, and brought it back on Wednesday."],
+  [0, 9999, "A gentleman has complained that the statues in the Luxembourg look at him. The keepers say that he started it."],
+  [0, 9999, "It has been decided to renumber the rue de Vaugirard. The postman has asked for a chair."],
+  [0, 9999, "A parrot was put out of a notary's office at Passy on Friday, in the middle of a will."],
+  [0, 9999, "Somebody has been leaving soup on the steps of the Académie. The Académie doesn't know what's meant by it."],
+  [0, 9999, "A pianist at Auteuil has played for thirty hours without a stop. His neighbour asks us not to print the address."],
+  [0, 9999, "At the lost property office this week: a wooden leg, a tuba, and a wedding cake for a hundred, with one slice gone."],
+  [0, 9999, "A goat was stopped at the Gare de Lyon without a ticket. It had had a ticket. It had eaten it."],
+  [0, 9999, "A barge carrying four thousand umbrellas has gone aground at Bercy, in the rain."],
+  [0, 9999, "A marrow of thirty kilos has been grown on a balcony in the rue Lepic. An engineer is looking at the balcony."],
+  [0, 9999, "The Friends of Silence held their annual meeting on Tuesday. No report is available."],
+  [0, 9999, "The court has listened to the two identical violins, and has asked to hear them again."],
+  [0, 9999, "The bears at the Jardin des Plantes have been given a ball. They've given it back."],
+  [0, 9999, "A widow at Montrouge has found four thousand francs in a mattress. It wasn't her mattress. She'd been asked to mind it."],
+  [0, 9999, "A sign saying BEWARE OF THE DOG has been stolen in the rue de Charonne. So has the dog."],
+  [0, 9999, "Sunday will be fine, according to our correspondent at the Observatory, who has gone to Brittany."],
+  [0, 9999, "A regiment marched past the Panthéon on Friday in the wrong direction. It was much applauded."],
+  [0, 9999, "A false beard fell into the orchestra at the Châtelet on Thursday. Three gentlemen have claimed it."],
+  [0, 9999, "Nothing at all happened in the fourteenth arrondissement on Wednesday. We sent a man."],
+  [0, 9999, "A dog lost at Nice in the spring has found its way home to Levallois. Its owners have moved to Nice."],
+  [0, 9999, "A trombone was handed in at a police station in the Latin Quarter by a person in tears."],
+  [0, 9999, "There was fog on Tuesday. The statue of Henri IV was seen in it by four people, in four places."],
+  [0, 9999, "A baker in the rue de Buci has made a loaf two metres long. He can't get it out."],
+  [0, 9999, "The tallest man in Paris has married the shortest woman. They say that it was the bridge in the Buttes-Chaumont that did it."],
+  [1875, 9999, "A schoolmaster at Ivry has copied the whole of Homer on to a postcard. He can't find the postcard."],
+  [0, 1914, "The oldest cab horse in Paris retired on Saturday. There was a speech. It ate the speech."],
+  [0, 1914, "A duel at Neuilly was put off on Tuesday, because of the grass."],
+  [0, 1890, "A balloon from La Villette came down on Sunday in a wedding at Meaux. The passengers were given the fish."],
+  [1900, 1935, "A motorist has driven from Paris to Versailles and back, for no reason."],
+  [1900, 9999, "An American has asked the price of the Pont Alexandre III. He was told that it's closed on Mondays."],
+  [1925, 1950, "A wireless set in the rue de Sèvres receives only Portugal. Nobody in the house speaks Portuguese. They wouldn't miss it for anything."],
+  [1928, 9999, "The ladies' reading circle at Saint-Mandé has finished Proust. There will be a collection."],
+  [1920, 1935, "A gentleman has danced the tango for eleven hours at Magic City. He came with his wife, and is asked to collect her."],
+  [1945, 1950, "A queue formed on Thursday in the rue des Canettes. Two hundred people joined it. It wasn't for anything."],
+  [1945, 1950, "A ham was seen on Monday in the rue de Seine. The police are asking for witnesses."],
+  [1965, 1975, "A television set fell from a fourth floor at Vanves on Tuesday, during the news. The news went on."],
+  [1968, 1975, "Students have occupied a cheese shop in the rue Mouffetard. The cheese shop has asked them to stay."],
+  [1965, 1975, "A 2CV has been driven into the Seine at Alfortville, and out on the other side."]
+ ],
+ "papers": {"1872": "Le Figaro", "1874": "Le Charivari", "1887": "Gil Blas", "1925": "Paris-Midi", "1929": "Paris-Soir", "1947": "Combat", "1971": "Le Monde"},
+ "about_you": [[20, "A new name in the cafés: {name}."], [40, "{paper}: {name} is the talk of the quarter."], [60, "{paper} gives a whole column to {name}'s “{title}”."], [80, "{paper} asks: is {name} the voice of a generation?"]]
 }

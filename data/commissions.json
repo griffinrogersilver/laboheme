@@ -1,12 +1,57 @@
 {
+  "note": "Day 38; more to ask for since day 248. Invented, like the people's reasons for asking.",
   "max_open": 2,
   "daily_chance": 0.3,
   "days_to_deliver": [3, 6],
   "base_fee": {"painting": 22, "poem": 10, "song": 12, "story": 16},
   "requests": {
-    "painting": ["a portrait of their mother before she leaves for Lyon", "a small view of the Seine for their dining room", "a still life to hang over the counter", "a painting of the café at night"],
-    "poem": ["verses for a wedding toast", "a poem to slip into a love letter", "an epitaph for a much-loved dog", "a sonnet for a birthday"],
-    "song": ["a song for a farewell party", "a tune to open the cabaret's new season", "a lullaby for a new baby", "a drinking song for the regulars"],
-    "story": ["a short story for their little magazine", "a sketch of Paris life for a newspaper column", "a ghost story for a winter evening", "a story to read aloud at a salon"]
+    "painting": [
+      "a portrait of somebody's mother, before she leaves for Lyon",
+      "a small view of the Seine, for a dining room with no window",
+      "a still life to hang where the damp is",
+      "the café at night, with nobody in it who owes money",
+      "something blue, to go with a chair",
+      "the view from a window that has been bricked up",
+      "a portrait, from the left",
+      "a picture of a house, for somebody who used to live in it",
+      "a sunrise, by somebody who has seen one",
+      "a picture for a staircase. It'll mostly be looked at going down"
+    ],
+    "poem": [
+      "verses for a wedding toast. The bridegroom's name has no rhyme",
+      "a poem to slip into a love letter",
+      "an epitaph for a much-loved dog",
+      "a sonnet for a birthday, without mentioning which",
+      "four lines for the back of a photograph",
+      "a poem to read at a locksmith's retirement",
+      "an apology, in verse",
+      "a poem about the sea, for somebody who can't go",
+      "something to say when launching a very small boat",
+      "a poem for a child who can't say R"
+    ],
+    "song": [
+      "a song for a farewell party",
+      "a tune to open the cabaret's new season",
+      "a lullaby for a new baby. The baby has heard the others",
+      "a drinking song, with a chorus nobody can get wrong",
+      "a waltz for two people who can't",
+      "a march for a cycling club",
+      "something to play while people look for their coats",
+      "a song about a street, before it's pulled down",
+      "a serenade for a third floor",
+      "a tune for a music box that has lost its own"
+    ],
+    "story": [
+      "a short story for a little magazine that hasn't been printed yet",
+      "a sketch of Paris life for a newspaper column",
+      "a ghost story for a winter evening. The ghost should be reasonable",
+      "a story to read aloud at a salon, with nobody they know in it",
+      "a story for the train, as far as Dijon",
+      "the life of an uncle, as it ought to have been",
+      "a children's story in which nobody learns anything",
+      "a crime, for a sister-in-law",
+      "a story with a dog in it that doesn't die",
+      "the history of a house, told by the stairs"
+    ]
   }
 }

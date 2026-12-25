@@ -55,7 +55,7 @@
   "who": {
    "van_gogh": [
     "Paris, 1887. You are Vincent van Gogh.",
-    "You're thirty-four. Your brother sells other people's pictures for a living, and has never managed to sell one of yours. You have twenty francs. They're his."
+    "You'll be thirty-four on Friday. Your brother sells other people's pictures for a living, and has never managed to sell one of yours. You have twenty francs. They're his."
    ],
    "colette": [
     "Paris, 1925. You are Colette.",
@@ -63,7 +63,7 @@
    ],
    "baker": [
     "Paris, 1925. You are Josephine Baker.",
-    "You're nineteen, and a week off the boat. Nobody here knows your name. That's their problem, and it won't last."
+    "You're nineteen, and you got off the boat yesterday. Nobody here knows your name. That's their problem, and it won't last."
    ]
   },
   "begin": "Begin"

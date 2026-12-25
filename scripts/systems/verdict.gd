@@ -92,7 +92,9 @@ static func noun(w: Dictionary) -> String:
 
 static func quality(w: Dictionary) -> float:
 	if is_bought(w):   # a collector is judged on the eye, not the hand
-		return clampf(34.0 + Game.skill_level("commerce") * 3.0 + (float(w["value"]) / maxf(1.0, float(w["bought"])) - 1.0) * 22.0, 8.0, 96.0)
+		# Day 248: and not on the price. What's worth a great deal is as likely to be laughed at.
+		var odd := float(absi(hash("%s|%s" % [w["title"], w["artist"]])) % 37) - 18.0
+		return clampf(33.0 + Game.skill_level("commerce") * 2.0 + minf(12.0, (float(w["value"]) / maxf(1.0, float(w["bought"])) - 1.0) * 10.0) + odd, 8.0, 96.0)
 	return float(w.get("quality", 40))
 
 
@@ -228,11 +230,21 @@ static func _voice(p: Dictionary, j: Dictionary, base: float, risk: String, word
 	else:
 		var lines: Dictionary = cfg()["voices"][set_of]
 		var l: Array = lines.get(key, lines["yes" if up else "no"]) if key != "" else lines["yes" if up else "no"]
-		line = String(l[rng.randi() % l.size()]).replace("{friend}", String(p["name"]))
+		line = _not_said_lately(l, rng).replace("{friend}", String(p["name"]))
 	var v := p.duplicate()
 	v["yes"] = up
 	v["line"] = line
 	return v
+
+
+## Day 248: something nobody has said on the last few Saturdays, if there is anything.
+static func _not_said_lately(l: Array, rng: RandomNumberGenerator) -> String:
+	var said: Array = Game.nail.get("said", [])
+	var fresh: Array = l.filter(func(x): return not said.has(hash(x)))
+	var line := String((l if fresh.is_empty() else fresh)[rng.randi() % (l if fresh.is_empty() else fresh).size()])
+	said.append(hash(line))
+	Game.nail["said"] = said.slice(maxi(0, said.size() - 36))
+	return line
 
 
 static func _taste(theirs: String, yours: String) -> float:
@@ -277,7 +289,7 @@ static func _settle(w: Dictionary, out: Dictionary) -> void:
 ## A good Saturday brings somebody you barely know to your table. After a bad one, a friend moves closer.
 static func _at_the_table(n: int) -> void:
 	if n >= 4:
-		var fresh: Array = Data.npcs_in_era(Game.era_id).filter(func(d): return Table._here(d["id"]) and not d.get("scene_only", false) and not Table.seated().has(d["id"]) and Game.relationship(d["id"]) < 25 and not d.has("requires_flag"))
+		var fresh: Array = Data.npcs_in_era(Game.era_id).filter(func(d): return Table._here(d["id"]) and not Table.wont(d["id"]) and not d.get("scene_only", false) and not Table.seated().has(d["id"]) and Game.relationship(d["id"]) < 25 and not d.has("requires_flag"))
 		if not fresh.is_empty():
 			var who: Dictionary = fresh[(Game.day * 5) % fresh.size()]
 			Game.relationships[who["id"]] = clampi(Game.relationship(who["id"]) + 6, -100, 100)

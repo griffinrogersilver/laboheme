@@ -384,6 +384,12 @@ func count(key: String) -> int:
 	return int(counters.get(key, 0))
 
 
+## Counts one more and returns what it was before: 0, 1, 2… for taking things in turn (day 248).
+func next_of(key: String) -> int:
+	bump(key)
+	return count(key) - 1
+
+
 func set_flag(f: String) -> void:
 	flags[f] = true
 

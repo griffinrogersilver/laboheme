@@ -113,6 +113,9 @@ static func _shift_demand(work_type: String, delta: float) -> void:
 	Game.market[work_type] = clampf(demand(work_type) + delta, DEMAND_MIN, DEMAND_MAX)
 
 
+const PLURAL := {"story": "stories"}
+
+
 static func _market_day() -> void:
 	# Recovery toward normal.
 	for t in Game.market.keys():
@@ -130,7 +133,7 @@ static func _market_day() -> void:
 	if randf() < 0.15:
 		var lucky: String = ["painting", "poem", "song", "manuscript", "story"][randi() % 5]
 		_shift_demand(lucky, 0.15)
-		Events.toast.emit("Collectors are hungry for %ss this week." % lucky)
+		Events.toast.emit("Collectors are hungry for %s this week." % PLURAL.get(lucky, lucky + "s"))
 
 
 ## Creates a work of the given type using the player's skill, mood and inspiration. Day 240: a plan
@@ -177,11 +180,18 @@ static func _title_for(work_type: String) -> String:
 			break
 	if titles.is_empty():
 		return "Untitled"
+	# Day 248: a title nothing of yours has yet; and when they've all been used, the next number of one.
+	var used := {}
+	for w in Game.works + Game.legacy:
+		used[String(w.get("title", ""))] = true
+	var fresh: Array = titles.filter(func(x): return not used.has(x))
+	if not fresh.is_empty():
+		return String(fresh[randi() % fresh.size()])
 	var base: String = titles[randi() % titles.size()]
-	var n := Game.count("create:" + work_type)
-	if n >= titles.size():
-		base += " No. %d" % (n / titles.size() + 1)
-	return base
+	var n := 2
+	while used.has("%s No. %d" % [base, n]):
+		n += 1
+	return "%s No. %d" % [base, n]
 
 
 static func quality_word(q: int) -> String:

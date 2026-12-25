@@ -47,6 +47,9 @@ static func offer() -> Dictionary:
 	for n in Data.npcs_in_era(Game.era_id):
 		if n.get("character", "") == Game.character_id or _has_request_from(n["id"]):
 			continue
+		# Day 248: not somebody you've no way of having met, and not the woman who tidies things away.
+		if n["id"] == "personne" or n.get("scene_only", false) or (n.has("requires_flag") and not Game.has_flag(String(n["requires_flag"]))):
+			continue
 		people.append(n["id"])
 		if Game.relationship(n["id"]) >= 10:
 			known.append(n["id"])
