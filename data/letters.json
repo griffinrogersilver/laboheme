@@ -646,7 +646,7 @@
   "custom": [
    {
     "id": "own_mother",
-    "from": "Home",
+    "from": "Your mother",
     "text": "A letter from home, in your mother's careful hand: the weather, the neighbours, and a question she's too polite to ask outright. Are you eating?",
     "effects": {
      "needs": {

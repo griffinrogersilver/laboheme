@@ -182,7 +182,8 @@ static func _title_for(work_type: String) -> String:
 		return "Untitled"
 	# Day 248: a title nothing of yours has yet; and when they've all been used, the next number of one.
 	var used := {}
-	for w in Game.works + Game.legacy:
+	titles = titles.map(func(x): return String(x).replace("{name}", Game.display_name))
+	for w in Game.works + Game.legacy + Game.collection:
 		used[String(w.get("title", ""))] = true
 	var fresh: Array = titles.filter(func(x): return not used.has(x))
 	if not fresh.is_empty():

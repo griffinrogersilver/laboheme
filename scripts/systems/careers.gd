@@ -320,16 +320,17 @@ static func perform(a: Dictionary) -> void:
 			var artists: Array = Data.era(Game.era_id).get("struggling_artists", ["an unknown painter"])
 			var artist: String = artists[randi() % artists.size()]
 			var hidden := price * randf_range(0.6, 2.0) * (1.0 + Game.skill_level("commerce") * 0.1)
-			Game.collection.append({"title": "Canvas from the café", "artist": artist, "value": snappedf(hidden, 0.5), "bought": price})
+			var bought := Economy._title_for("collected")   # day 249: they were all called "Canvas from the café"
+			Game.collection.append({"title": bought, "artist": artist, "value": snappedf(hidden, 0.5), "bought": price})
 			Game.bump("collect")
-			message = "You buy a canvas from %s for %s ₣. Is it any good? Time will tell." % [artist, Economy.fmt(price)]
+			message = "You buy “%s” from %s for %s ₣. Is it any good? Time will tell." % [bought, artist, Economy.fmt(price)]
 		"commission":
 			var artists2: Array = Data.era(Game.era_id).get("struggling_artists", ["an unknown painter"])
 			var artist2: String = artists2[randi() % artists2.size()]
 			var val := cost * randf_range(0.9, 1.7) * (1.0 + Game.career_rank * 0.06)
-			Game.collection.append({"title": "A commissioned portrait", "artist": artist2, "value": snappedf(val, 0.5), "bought": cost})
+			Game.collection.append({"title": Economy._title_for("commissioned"), "artist": artist2, "value": snappedf(val, 0.5), "bought": cost})
 			Game.bump("commission")
-			message = "You commission a portrait from %s." % artist2
+			message = "You commission a portrait from %s: “%s”." % [artist2, Game.collection[-1]["title"]]
 		"host_salon":
 			for n in Data.npcs_in_era(Game.era_id):
 				if n.get("salon", false):

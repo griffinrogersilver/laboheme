@@ -190,5 +190,46 @@
    },
    "career_xp": 10
   }
- ]
+ ],
+ "titles": {
+  "collected": [
+   "Dog, Tuesday",
+   "Aunt in a Bad Light",
+   "The Soup at Five",
+   "Harbour, from Memory",
+   "Still Life with Rent",
+   "Three Chairs and a Draught",
+   "My Brother as a Bishop",
+   "Rain, Several Kinds",
+   "The Other Side of the Canal",
+   "Girl Not Looking",
+   "Night, Fifth Floor",
+   "Cabbages in Conversation",
+   "The Landlord's Hat",
+   "Somebody's Goat",
+   "Snow, Unfinished",
+   "A Window, and Another Window",
+   "The Model Has Gone Home",
+   "Sunday with Nobody",
+   "Blue, Mostly",
+   "Portrait of a Loaf",
+   "The Stairs at Night",
+   "Two Fish and an Opinion",
+   "Study for a Larger Regret",
+   "After the Omnibus",
+   "The Lamp, Twice",
+   "A Field I Was Asked to Leave",
+   "Mother, Disapproving",
+   "The Ham"
+  ],
+  "commissioned": [
+   "{name}, Seated",
+   "{name} in the Good Chair",
+   "{name}, Looking Elsewhere",
+   "{name} with Somebody's Cat",
+   "{name}, Nearly Smiling",
+   "{name}, from the Left",
+   "{name} and a Lamp"
+  ]
+ }
 }
