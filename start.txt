@@ -1,0 +1,17 @@
+A 5
+A 3
+A 3
+A 2
+A 2
+A 2
+A 2
+A 3
+A 3
+A 3
+A 3
+A 4
+A 8
+RIGHT 0.4
+RIGHT 0.4
+RIGHT 0.4
+RIGHT 2
