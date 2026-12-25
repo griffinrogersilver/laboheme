@@ -155,8 +155,9 @@ in `scripts/world/name_tag.gd`, and title-screen layout constants at the top of
    you forget either step.
 5. If it should show in the journal's Life tab, give it `journal_section()` and list it in
    `journal_sections.gd`.
-6. Add a `test_<name>()` to `tests/run_tests.gd` and call it from `_ready()` (the validator
-   refuses uncalled tests).
+6. Add a file to `tests/suites` with a `func run(t: Node)` that calls `t.check(cond, "what it means")`.
+   It's found by itself, and `tests/quick_runner.tscn` runs only these files, in under a minute.
+   (An older `test_<name>()` in `tests/run_tests.gd` has to be named in `TESTS`; the validator checks.)
 
 **…remove a system?** Undo those same lines; nothing else refers to it.
 

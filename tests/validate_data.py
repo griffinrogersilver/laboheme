@@ -917,9 +917,9 @@ for pid, pl in plots.items():
             for msg in _cond_ok(c, eras_):
                 errors.append(f"plot {pid} step {st.get('id')}: {msg}")
 
-# Every test_* function in run_tests.gd must be called from _ready (days 27-34 were missed until day 35).
+# Every test_* function in run_tests.gd must be named in its TESTS list (days 27-34 were missed until day 35).
 _src = open(os.path.join(ROOT, "..", "tests", "run_tests.gd"), encoding="utf-8").read()
-_uncalled = sorted(set(re.findall(r"^func (test_\w+)\(", _src, re.M)) - set(re.findall(r"^\t(test_\w+)\(\)", _src, re.M)))
+_uncalled = sorted(set(re.findall(r"^func (test_\w+)\(", _src, re.M)) - set(re.findall(r'"(test_\w+)"', _src.split("const TESTS := [")[1].split("]")[0])))
 for t in _uncalled:
     errors.append(f"run_tests.gd: {t} is never called")
 
