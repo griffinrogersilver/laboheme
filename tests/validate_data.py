@@ -1188,6 +1188,64 @@ for _era, _c in _sl.get("eras", {}).items():
             if not re.fullmatch(r"#[0-9a-fA-F]{6}", _hex):
                 errors.append(f"street_life {_era}: bad colour {_hex}")
 
+# Day 240: making art (idea 1)
+_mk = load("making.json") or {}
+_nb = load("notebook.json") or {}
+_tagw = set(_mk.get("tag_words", {}))
+for _m, _d in _mk.get("manners", {}).items():
+    for _k in ("name", "how", "suits"):
+        if not _d.get(_k):
+            errors.append(f"making: manner {_m} has no {_k}")
+    for _t in _d.get("suits", []):
+        if _t not in _tagw:
+            errors.append(f"making: manner {_m} suits unknown {_t}")
+for _p, _d in _mk.get("painters", {}).items():
+    if _p and _p not in characters:
+        errors.append(f"making: unknown painter {_p}")
+    for _m in [_d.get("own")] + _d.get("knows", []):
+        if _m not in _mk["manners"]:
+            errors.append(f"making: {_p} paints in unknown manner {_m}")
+    for _t in _d.get("loves", []):
+        if _t not in _tagw:
+            errors.append(f"making: {_p} loves unknown {_t}")
+for _n, _m in _mk.get("teachers", {}).items():
+    if _n not in npcs or _m not in _mk["manners"]:
+        errors.append(f"making: teacher {_n} / {_m}")
+for _l in _mk.get("look_and_learn", []):
+    if _l["era"] not in eras or _l["at"] not in locations or _l["manner"] not in _mk["manners"]:
+        errors.append(f"making: look_and_learn {_l['era']} {_l['at']}")
+for _r in ("safe", "own", "all"):
+    if _r not in _mk.get("risks", {}):
+        errors.append(f"making: no risk {_r}")
+for _t in _mk.get("titles", {}):
+    if _t not in _tagw | {"place", "write"}:
+        errors.append(f"making: titles for unknown {_t}")
+_themes = set(_nb.get("themes", {})) & set(_nb.get("theme_names", {}))
+def _note_lines(o):
+    if isinstance(o, list) and len(o) == 3 and all(isinstance(x, str) for x in o):
+        if o[2] not in _themes:
+            errors.append(f"notebook: '{o[0][:30]}' has unknown theme {o[2]}")
+        if not 9 <= len(o[0]) <= 96:
+            errors.append(f"notebook: '{o[0][:30]}' is {len(o[0])} characters")
+        if not o[1]:
+            errors.append(f"notebook: '{o[0][:30]}' has no title")
+    elif isinstance(o, list):
+        for x in o:
+            _note_lines(x)
+    elif isinstance(o, dict):
+        for x in o.values():
+            _note_lines(x)
+for _k in ("weather", "hour", "place", "season", "state"):
+    _note_lines(_nb.get(_k, {}))
+for _w in _nb.get("weather", {}):
+    if _w not in weather.get("types", {}):
+        errors.append(f"notebook: unknown weather {_w}")
+for _l in locations.values():
+    for _a in _l.get("actions", []):
+        _pt = _a.get("paints", "")
+        if _pt.startswith("sitter:") and _pt.split(":")[1] not in npcs:
+            errors.append(f"{_l['id']}/{_a['id']}: paints unknown {_pt}")
+
 if errors:
     print("DATA ERRORS:")
     for e in errors:

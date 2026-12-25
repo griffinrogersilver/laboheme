@@ -27,6 +27,7 @@ var open_tiles: Array = []  # walkable street tiles
 var trades: Array = []      # {node, prop: Sprite2D, kind, anim} street traders and buskers (day 209)
 var _car_clock := 0.0
 var _noted: Dictionary = {}   # trades already announced in this scene
+var _noted_at := ""           # which life, place, era and day they were announced in
 var sitters: Array = []     # {node} people at the café terraces (day 209)
 var lamplighter: Dictionary = {}   # {node, frames, stops: Array, path: Array} at dusk, gas-lamp eras
 var _lit_day := -1   # the lamps are lit once an evening
@@ -44,7 +45,10 @@ func _ready() -> void:
 ## Rebuilds everything for the current scene and era.
 func setup(w) -> void:
 	world = w
-	_noted.clear()
+	var here := "%s|%s|%s|%d" % [Game.character_id, w.scene.id if w.scene != null else "", Game.era_id, Game.day]
+	if here != _noted_at:   # day 240: starting a life rebuilds the street three times; say it once
+		_noted.clear()
+		_noted_at = here
 	for a in anglers:   # day 239: they used to stay behind and stand in the next town's sea
 		if is_instance_valid(a):
 			a.queue_free()

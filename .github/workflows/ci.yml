@@ -17,7 +17,7 @@ name: CI
 
 on:
   push:
-    branches: ["**", "!apk-builds"]   # apk-builds only holds the latest Android build
+    branches: ["**", "!apk-builds", "!try/**", "!try-results"]   # apk-builds only holds the latest Android build; try/** is for a quick look (try.yml)
     tags: ["v*"]
   pull_request:
   workflow_dispatch:

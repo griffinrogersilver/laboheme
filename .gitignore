@@ -13,3 +13,10 @@ screenshots/*.txt
 # Signing keys never go in the repository (it is public)
 *.keystore
 *.jks
+
+# Day 240: the quick test runner's result, and its list of suites
+quick_output.txt
+.test_only
+
+# Day 240: what try.yml should run (only ever committed to try/look)
+.try

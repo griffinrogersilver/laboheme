@@ -30,6 +30,8 @@ const Routines = preload("res://scripts/systems/routines.gd")
 const CafeJob = preload("res://scripts/systems/cafe_job.gd")
 
 const Demons = preload("res://scripts/systems/demons.gd")
+const Making = preload("res://scripts/systems/making.gd")
+const MakingScreen = preload("res://scripts/ui/making_screen.gd")
 const Press = preload("res://scripts/systems/press.gd")
 const Letters = preload("res://scripts/systems/letters.gd")
 const Keepsakes = preload("res://scripts/systems/keepsakes.gd")
@@ -52,6 +54,7 @@ var journal
 var era_menu
 var title
 var settings
+var making
 
 
 func _ready() -> void:
@@ -92,6 +95,15 @@ func _ready() -> void:
 	ui_root.add_child(settings)
 	card_table = CardTableScript.new()   # v3.1: the café card game
 	ui_root.add_child(card_table)
+	making = MakingScreen.new()   # day 240: painting what you see, writing what you heard
+	ui_root.add_child(making)
+	action_menu.making_requested.connect(func(a: Dictionary) -> void:
+		making.world = world
+		making.open_for(a))
+	making.finished.connect(func() -> void:
+		if action_menu.is_open:
+			action_menu.rebuild()
+			action_menu._focus_first())
 	story = StoryScript.new()
 	ui_root.add_child(story)
 
@@ -103,6 +115,7 @@ func _ready() -> void:
 	Events.location_opened.connect(func(id): Vignettes.on_location(id))   # day 209: scenes at the haunts
 	Events.location_opened.connect(func(id): Routines.on_location(id))   # day 210: each life's daily habit
 	Events.location_opened.connect(func(id): Regulars.on_location(id))   # day 222: becoming a regular
+	Events.location_opened.connect(func(id): Making.on_location(id))   # day 240: learning by looking
 	Events.minigame_requested.connect(_open_minigame)   # day 210: the café shift
 	Events.dialogue_requested.connect(func(id): dialogue.talk(id))
 	action_menu.travel_requested.connect(func(): era_menu.open_menu())

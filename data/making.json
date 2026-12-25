@@ -1,0 +1,546 @@
+{
+ "note": "Day 240: making art yourself (systems/making.gd). Manners are general techniques of their time, never a copy of one painter's picture. 'suits' are the things in a view a manner is good for. Titles are the game's own; none is the title of a real work.",
+ "manners": {
+  "smooth": {
+   "name": "The School's finish",
+   "how": "Thin glazes, no brushmarks, everything a little brown.",
+   "suits": [
+    "indoors",
+    "sitter",
+    "people"
+   ]
+  },
+  "broken": {
+   "name": "Broken colour",
+   "how": "Small separate touches, so the light seems to move.",
+   "suits": [
+    "water",
+    "flowers",
+    "fog",
+    "dawn",
+    "gold",
+    "trees"
+   ]
+  },
+  "rope": {
+   "name": "Thick paint, laid like rope",
+   "how": "Strokes that follow a current, loaded until they cast shadows.",
+   "suits": [
+    "fields",
+    "night",
+    "trees",
+    "flowers",
+    "sitter"
+   ]
+  },
+  "dots": {
+   "name": "Divided dots",
+   "how": "Pure colours side by side. The eye does the mixing.",
+   "suits": [
+    "water",
+    "noon",
+    "people",
+    "boats"
+   ]
+  },
+  "planes": {
+   "name": "Parallel patches",
+   "how": "Everything built like a wall, stroke beside stroke.",
+   "suits": [
+    "trees",
+    "fields",
+    "things",
+    "noon",
+    "street"
+   ]
+  },
+  "flat": {
+   "name": "Flat colour, dark line",
+   "how": "Few colours, hard edges, no shadows. It reads from across the street.",
+   "suits": [
+    "people",
+    "lamps",
+    "night",
+    "sitter",
+    "street"
+   ]
+  },
+  "facets": {
+   "name": "Facets",
+   "how": "The thing seen from several sides at once, in stone and ochre.",
+   "suits": [
+    "things",
+    "sitter",
+    "street"
+   ]
+  },
+  "dream": {
+   "name": "A dream, finely finished",
+   "how": "Everything exact, and nothing where it should be.",
+   "suits": [
+    "sea",
+    "gold",
+    "fields",
+    "indoors",
+    "dusk"
+   ]
+  },
+  "naive": {
+   "name": "As if nobody had taught you",
+   "how": "Plain bright shapes. Every leaf gets its turn.",
+   "suits": [
+    "people",
+    "street",
+    "trees",
+    "flowers"
+   ]
+  }
+ },
+ "painters": {
+  "monet": {
+   "own": "broken",
+   "knows": [
+    "broken",
+    "smooth"
+   ],
+   "loves": [
+    "water",
+    "fog",
+    "dawn",
+    "gold",
+    "snow"
+   ],
+   "series": true
+  },
+  "renoir": {
+   "own": "broken",
+   "knows": [
+    "broken",
+    "smooth"
+   ],
+   "loves": [
+    "people",
+    "sitter",
+    "gold",
+    "trees"
+   ]
+  },
+  "cezanne": {
+   "own": "planes",
+   "knows": [
+    "planes",
+    "smooth"
+   ],
+   "loves": [
+    "trees",
+    "things",
+    "noon",
+    "fields"
+   ]
+  },
+  "van_gogh": {
+   "own": "rope",
+   "knows": [
+    "rope",
+    "smooth"
+   ],
+   "loves": [
+    "fields",
+    "night",
+    "flowers",
+    "sitter"
+   ]
+  },
+  "lautrec": {
+   "own": "flat",
+   "knows": [
+    "flat",
+    "smooth"
+   ],
+   "loves": [
+    "lamps",
+    "people",
+    "night"
+   ]
+  },
+  "valadon": {
+   "own": "flat",
+   "knows": [
+    "flat"
+   ],
+   "loves": [
+    "sitter",
+    "trees",
+    "things"
+   ]
+  },
+  "picasso": {
+   "own": "facets",
+   "knows": [
+    "facets",
+    "flat",
+    "smooth"
+   ],
+   "loves": [
+    "sitter",
+    "things"
+   ]
+  },
+  "dali": {
+   "own": "dream",
+   "knows": [
+    "dream",
+    "facets",
+    "smooth"
+   ],
+   "loves": [
+    "sea",
+    "gold",
+    "fields"
+   ]
+  },
+  "": {
+   "own": "smooth",
+   "knows": [
+    "smooth"
+   ],
+   "loves": []
+  }
+ },
+ "teachers": {
+  "pissarro": "broken",
+  "monet": "broken",
+  "monet_old": "broken",
+  "renoir": "broken",
+  "morisot": "broken",
+  "blanche": "broken",
+  "cezanne": "planes",
+  "van_gogh": "rope",
+  "bernard": "flat",
+  "lautrec": "flat",
+  "valadon": "flat",
+  "cormon": "smooth",
+  "picasso": "facets",
+  "foujita": "flat",
+  "dali": "dream",
+  "agnes_s": "flat",
+  "kiki": "naive"
+ },
+ "look_and_learn": [
+  {
+   "era": "1872",
+   "at": "gallery",
+   "manner": "broken",
+   "text": "Durand-Ruel has taken in canvases nobody else will hang. Close to, they're nothing but dabs. Three steps back, the river moves."
+  },
+  {
+   "era": "1874",
+   "at": "gallery",
+   "manner": "broken",
+   "text": "You stand with your nose to the wall at Nadar's until you see how it's done: one touch, then another beside it, never rubbed together."
+  },
+  {
+   "era": "1887",
+   "at": "gallery",
+   "manner": "dots",
+   "text": "Two rooms of Seurat and Signac. You count the dots in one square inch, and go home to count your own."
+  },
+  {
+   "era": "1925",
+   "at": "gallery",
+   "manner": "facets",
+   "text": "At Rosenberg's the guitar on the wall has six sides, and you can see them all. You start doing it to your breakfast."
+  },
+  {
+   "era": "1929",
+   "at": "gallery",
+   "manner": "dream",
+   "text": "The Surrealists paint their nonsense with a miniaturist's brush. That's the trick: the wilder the thing, the finer the finish."
+  },
+  {
+   "era": "1947",
+   "at": "gallery",
+   "manner": "facets",
+   "text": "Forty years on, the Cubists hang in good frames. The joins still show, and that's what you came to learn."
+  },
+  {
+   "era": "1971",
+   "at": "gallery",
+   "manner": "flat",
+   "text": "Silkscreens, three colours and a black line, still smelling of May. You could do that on a kitchen table."
+  }
+ ],
+ "looks_needed": 3,
+ "risks": {
+  "safe": {
+   "name": "Smooth it for the Salon",
+   "writes": "Give them what they print",
+   "sings": "Give them a tune they know",
+   "line": "Few surprises. It sells, and juries like it. Easily forgotten.",
+   "spread": 4,
+   "bonus": 1,
+   "sale": 1.12,
+   "jury": 7,
+   "crowd": 3,
+   "last": -16
+  },
+  "own": {
+   "name": "In your own manner",
+   "writes": "In your own voice",
+   "sings": "In your own voice",
+   "line": "What you see, the way you see it.",
+   "spread": 8,
+   "bonus": 0,
+   "sale": 1.0,
+   "jury": 0,
+   "crowd": 0,
+   "last": 6
+  },
+  "all": {
+   "name": "Risk everything",
+   "writes": "Risk everything",
+   "sings": "Risk everything",
+   "line": "It may be a mess, or the best thing you've done. Hard to sell this year. Hard to forget.",
+   "spread": 21,
+   "bonus": 0,
+   "sale": 0.78,
+   "jury": -7,
+   "crowd": -2,
+   "last": 18
+  }
+ },
+ "tag_words": {
+  "water": "water",
+  "boats": "boats",
+  "fields": "open fields",
+  "trees": "trees",
+  "flowers": "flowers",
+  "street": "the street",
+  "people": "people",
+  "lamps": "lamplight",
+  "night": "the night",
+  "dawn": "early light",
+  "gold": "evening gold",
+  "dusk": "dusk",
+  "noon": "high sun",
+  "fog": "fog",
+  "rain": "rain",
+  "snow": "snow",
+  "sea": "the sea",
+  "indoors": "a room",
+  "sitter": "a face",
+  "self": "your own face",
+  "things": "things on a table",
+  "heat": "heat"
+ },
+ "titles": {
+  "water": [
+   "What the River Kept",
+   "The Water, Not the Boats",
+   "Ripples Under the Quay",
+   "Slow Water"
+  ],
+  "boats": [
+   "Barge with Washing",
+   "The Barge That Never Leaves",
+   "Somebody's Boat"
+  ],
+  "fields": [
+   "The Field Past the Last House",
+   "Wind, Seen from Behind",
+   "Nobody's Acre"
+  ],
+  "trees": [
+   "Three Trees Talking",
+   "The Plane Tree's Shadow",
+   "Leaves, Counted"
+  ],
+  "flowers": [
+   "Flowers for the Rent",
+   "A Jug, and What Was in Season",
+   "Petals on the Cloth"
+  ],
+  "street": [
+   "The Street Before Bread",
+   "House with One Blue Shutter",
+   "Between Two Doors",
+   "The Corner Where I Turn"
+  ],
+  "people": [
+   "Everyone but Me",
+   "People Waiting for Nothing",
+   "The Usual Crowd"
+  ],
+  "lamps": [
+   "Lit Too Early",
+   "The Lamp and the Man Who Lights It",
+   "Yellow, Then Dark"
+  ],
+  "night": [
+   "Late, with Windows",
+   "The Hour Nobody Paints",
+   "Dark Blue, Mostly"
+  ],
+  "dawn": [
+   "Before the Carts",
+   "First Light, Cold Hands",
+   "The City with Its Eyes Shut"
+  ],
+  "gold": [
+   "Ten Minutes of Gold",
+   "The Sun Goes Home by the River",
+   "Late Light on Zinc"
+  ],
+  "dusk": [
+   "Between Dog and Wolf",
+   "Violet, Five Minutes",
+   "When the Swifts Go In"
+  ],
+  "noon": [
+   "No Shadows Today",
+   "White Noon",
+   "Midday, Shutters Closed"
+  ],
+  "fog": [
+   "The Far Bank, Remembered",
+   "Fog, and Something in It",
+   "Half of a Bridge"
+  ],
+  "rain": [
+   "Wet Slate",
+   "The Umbrella Hour",
+   "Rain That Meant It"
+  ],
+  "snow": [
+   "The Quiet After Snow",
+   "White Roofs, Black Chimneys",
+   "Footprints, Mine"
+  ],
+  "sea": [
+   "Where the Boats Went",
+   "Salt",
+   "The Long Blue Line"
+  ],
+  "indoors": [
+   "The Room Without Them",
+   "Floorboards",
+   "After the Performance"
+  ],
+  "sitter": [
+   "{who}, Not Smiling",
+   "{who}, Before Supper",
+   "{who} at the Window",
+   "The Patience of {who}"
+  ],
+  "self": [
+   "The Cheapest Model",
+   "Me, Badly Slept",
+   "The Man in the Mirror Owes Rent",
+   "My Own Face, Again"
+  ],
+  "things": [
+   "Supper, Before",
+   "Three Things on a Cloth",
+   "The Bottle and Its Friends",
+   "Still Here, the Bread"
+  ],
+  "heat": [
+   "Too Hot to Finish",
+   "The Day the Tar Melted"
+  ],
+  "place": [
+   "{place}, {hour}",
+   "{place} in {weather}",
+   "Seen from {place}"
+  ],
+  "write": [
+   "{place}, {hour}",
+   "What {who} Said",
+   "Overheard at {place}",
+   "Lines for {place}"
+  ]
+ },
+ "hours": [
+  [
+   300,
+   "Before Dawn"
+  ],
+  [
+   420,
+   "at Daybreak"
+  ],
+  [
+   600,
+   "Morning"
+  ],
+  [
+   780,
+   "Noon"
+  ],
+  [
+   1020,
+   "Afternoon"
+  ],
+  [
+   1170,
+   "Evening"
+  ],
+  [
+   1290,
+   "Dusk"
+  ],
+  [
+   1440,
+   "Late"
+  ]
+ ],
+ "weather_words": {
+  "clear": "Clear Weather",
+  "cloudy": "Grey Weather",
+  "rain": "Rain",
+  "storm": "Thunder",
+  "fog": "Fog",
+  "snow": "Snow",
+  "heat": "the Heat"
+ },
+ "states": [
+  {
+   "id": "starved",
+   "when": {
+    "hunger_below": 25
+   },
+   "say": "You haven't eaten. Your hand shakes, and the good colours have run out.",
+   "label": "hungry"
+  },
+  {
+   "id": "worn",
+   "when": {
+    "energy_below": 22
+   },
+   "say": "You're too tired to see straight. The canvas won't get all of it.",
+   "label": "worn out"
+  },
+  {
+   "id": "low",
+   "when": {
+    "mood_below": 38
+   },
+   "say": "Nothing looks worth painting. You paint it anyway.",
+   "label": "low"
+  },
+  {
+   "id": "good",
+   "when": {
+    "mood_from": 66
+   },
+   "say": "Fed, rested, and somebody to tell about it. The brush does what you ask.",
+   "label": "in good heart"
+  },
+  {
+   "id": "plain",
+   "when": {},
+   "say": "An ordinary day. That will do.",
+   "label": "on an ordinary day"
+  }
+ ]
+}
