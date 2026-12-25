@@ -73,6 +73,7 @@ func begin(picture: Image, manner: String, opts: Dictionary = {}) -> void:
 		"facets": _begin_facets()
 		"dream": _jobs.append([_dream_row, h])
 		"naive": _begin_naive()
+		"pencil": _jobs.append([_pencil_row, h])   # a page of the sketchbook, not a manner
 		_: _jobs.append([_smooth_row, h])
 	_total = 0
 	for j in _jobs:
@@ -451,6 +452,23 @@ func _smooth_row(y: int) -> void:
 			clampf(((c.r - 0.47) * k + 0.44) * corner * 1.04 + 0.055, 0.0, 1.0),
 			clampf(((c.g - 0.47) * k + 0.44) * corner * 0.93 + 0.03, 0.0, 1.0),
 			clampf(((c.b - 0.47) * k + 0.44) * corner * 0.74, 0.0, 1.0)))
+
+
+# --- the sketchbook: soft pencil on cream paper ---------------------------------------------------------------
+
+func _pencil_row(y: int) -> void:
+	for x in w:
+		var i := y * w + x
+		var l := int(_grey[i])
+		var dark := 0.0
+		if x > 0 and y > 0 and x < w - 1 and y < h - 1:
+			dark = clampf(float(absi(_grey[i + 1] - _grey[i - 1]) + absi(_grey[i + w] - _grey[i - w]) - 14) / 70.0, 0.0, 1.0)
+		if l < 128 and (x + y) % 4 == 0:
+			dark = maxf(dark, 0.42)
+		if l < 78 and (x - y + 400) % 4 == 0:
+			dark = maxf(dark, 0.5)
+		dark *= rng.randf_range(0.72, 1.0)
+		canvas.set_pixel(x, y, Color(0.93, 0.89, 0.79).lerp(Color(0.27, 0.25, 0.27), dark * 0.85))
 
 
 # --- facets: the thing seen from several sides at once ----------------------------------------------------------

@@ -7,10 +7,12 @@ const Plots = preload("res://scripts/systems/plots.gd")
 const SkillGates = preload("res://scripts/systems/skill_gates.gd")
 const Effects = preload("res://scripts/ui/effects.gd")
 const EffectChips = preload("res://scripts/ui/effect_chips.gd")
+const MakingScreen = preload("res://scripts/ui/making_screen.gd")
 ## Width of the icon column in front of each action (day 97).
 const CHIPS_W := 80
 
 signal travel_requested
+signal making_requested(action: Dictionary)   # day 240: see making_screen.gd
 
 var loc_id := ""
 var _list: VBoxContainer
@@ -119,6 +121,9 @@ func _do(a: Dictionary) -> void:
 	if a.get("special", "") == "travel":
 		close_modal()
 		travel_requested.emit()
+		return
+	if MakingScreen.wanted(a):
+		making_requested.emit(a)
 		return
 	Game.do_action(a)
 	if is_open:

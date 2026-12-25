@@ -429,7 +429,8 @@
     },
     "xp": {
      "painting": 20
-    }
+    },
+    "paints": "studio"
    }
   ]
  },
@@ -3114,7 +3115,8 @@
     },
     "xp": {
      "painting": 14
-    }
+    },
+    "paints": "view"
    }
   ]
  },
@@ -3291,7 +3293,8 @@
     },
     "xp": {
      "painting": 12
-    }
+    },
+    "paints": "view"
    },
    {
     "id": "as_lunch",
@@ -3327,7 +3330,8 @@
     "xp": {
      "painting": 12
     },
-    "weather": "dry"
+    "weather": "dry",
+    "paints": "view"
    }
   ]
  },
@@ -3682,7 +3686,8 @@
     },
     "xp": {
      "painting": 14
-    }
+    },
+    "paints": "studio"
    },
    {
     "id": "sb_rest",
@@ -3735,7 +3740,8 @@
     "xp": {
      "painting": 12
     },
-    "weather": "dry"
+    "weather": "dry",
+    "paints": "view"
    }
   ],
   "outdoor": true
@@ -3770,7 +3776,8 @@
     },
     "xp": {
      "painting": 14
-    }
+    },
+    "paints": "sitter:adele"
    },
    {
     "id": "ml_rest",
@@ -4006,7 +4013,8 @@
     },
     "xp": {
      "painting": 16
-    }
+    },
+    "paints": "studio"
    },
    {
     "id": "dm_court",
@@ -4091,7 +4099,8 @@
     },
     "xp": {
      "painting": 16
-    }
+    },
+    "paints": "things"
    }
   ]
  },
@@ -4316,7 +4325,8 @@
     },
     "xp": {
      "painting": 14
-    }
+    },
+    "paints": "sitter:aline"
    },
    {
     "id": "es_rest",
@@ -4350,7 +4360,8 @@
     "xp": {
      "painting": 12
     },
-    "weather": "dry"
+    "weather": "dry",
+    "paints": "view"
    }
   ],
   "outdoor": true

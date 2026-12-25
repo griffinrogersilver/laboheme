@@ -3,6 +3,7 @@ extends Node
 ## stateless helpers that read and write this node.
 
 const SmallTalk = preload("res://scripts/systems/small_talk.gd")
+const Notebook = preload("res://scripts/systems/notebook.gd")
 const TimeSys = preload("res://scripts/systems/time_system.gd")
 const Needs = preload("res://scripts/systems/needs_system.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
@@ -55,6 +56,9 @@ var works: Array = []          # [{type,title,quality,value,era,day}]
 var collection: Array = []     # patron/vendor owned art [{title,artist,value,bought}]
 var stock := 0                 # vendor goods
 var chapters: Array = []       # writer chapter qualities in progress
+var chapter_lines: Array = []  # [title, opening line] of each, see Making (day 240)
+var notebook: Array = []       # lines a writer or singer has written down, see Notebook (day 240)
+var sketches: Array = []       # a painter's sketchbook, see Making (day 240)
 var relationships := {}
 var romance := {}              # npc id -> 0..100 (fictional adults only)
 var rivalry := {}              # npc id -> 0..100
@@ -66,6 +70,7 @@ var apprentice := {}            # {name, since, lessons, last_lesson}, see Appre
 var hints_seen := {}            # guide tip id -> true (per life), see Guide (day 39)
 var weather_fx_enabled := true  # from the settings menu (day 69); not part of a save
 var hints_enabled := true       # from the settings menu; not part of a save
+var making_screens := true      # choose how you paint and write (day 240); from the settings menu
 var last_hint_at := -1          # day*1440+minute of the last tip shown
 var commissions: Array = []    # open requests {id, npc, type, min_q, fee, due, what}, see Commissions (day 38)
 var exhibitions := {}          # exhibition id -> {work, judge_day, era}, see Exhibitions (day 37)
@@ -199,6 +204,9 @@ func reset_state() -> void:
 	collection = []
 	stock = 0
 	chapters = []
+	chapter_lines = []
+	notebook = []
+	sketches = []
 	relationships = {}
 	romance = {}
 	rivalry = {}
@@ -424,6 +432,7 @@ func talk_to(npc_id: String) -> String:
 			if has_flag(String(v.get("flag", ""))) and (not v.has("eras") or v["eras"].has(era_id)):
 				lines = v["lines"]
 		line = lines[randi() % lines.size()]
+		Notebook.hear(line, String(npc.get("name", npc_id)), "said")   # day 240
 		if gain > 1:   # day 220: the first talk of the day may start with the weather
 			var wr := SmallTalk.remark(npc_id)
 			if wr != "":

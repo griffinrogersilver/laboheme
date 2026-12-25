@@ -111,6 +111,7 @@ static func act(kind: String, id: String) -> String:
 			Game.relationships[id] = clampi(Game.relationship(id) + 2, -100, 100)
 			Game.last_seen[id] = Game.day
 			Game.bump("lesson")
+			load("res://scripts/systems/making.gd").on_lesson(id)   # day 240: a painter's manner comes with the lesson
 			line = String(t.get("how", "You learn something."))
 		"argue":
 			Game.advance_time(45)

@@ -3,6 +3,7 @@ extends RefCounted
 
 const Needs = preload("res://scripts/systems/needs_system.gd")
 const Relationships = preload("res://scripts/systems/relationships.gd")
+const Making = preload("res://scripts/systems/making.gd")
 const HOME_NAMES := ["No fixed abode", "Attic garret", "Two-room flat", "Studio apartment"]
 const HOME_RENT_FACTOR := [0.0, 1.0, 1.9, 3.4]
 const HOME_SLEEP_QUALITY := [0.55, 0.85, 1.0, 1.15]
@@ -126,24 +127,29 @@ static func _market_day() -> void:
 		Events.toast.emit("Collectors are hungry for %ss this week." % lucky)
 
 
-## Creates a work of the given type using the player's skill, mood and inspiration.
-static func create_work(work_type: String, skill: String, base_value: float, bonus: float = 0.0) -> Dictionary:
+## Creates a work of the given type using the player's skill, mood and inspiration. Day 240: a plan
+## (systems/making.gd) says how it was made: what was risked decides how far luck can carry it.
+static func create_work(work_type: String, skill: String, base_value: float, bonus: float = 0.0, plan: Dictionary = {}) -> Dictionary:
 	var lvl := Game.skill_level(skill)
+	var made: Dictionary = Making.effects(plan)
 	bonus += furniture_quality_bonus(skill)
 	bonus += Relationships.rivalry_bonus()
+	bonus += float(made["bonus"])
+	var luck := randf_range(-float(made["spread"]), float(made["spread"]))
 	var q := (12.0 + lvl * 7.5 + Game.career_rank * 1.5 + bonus) * Needs.work_multiplier()
-	q += randf_range(-8.0, 8.0)
+	q += luck
 	q = clampf(q, 1.0, 100.0)
 	var value := INCOME_SCALE * base_value * (q / 50.0) * (1.0 + (Game.career_rank - 1) * 0.18) \
-		* price_mult() * (1.0 + Game.reputation / 150.0)
+		* price_mult() * (1.0 + Game.reputation / 150.0) * float(made["sale"])
 	var w := {
 		"type": work_type,
-		"title": _title_for(work_type),
+		"title": String(plan["title"]) if plan.has("title") else _title_for(work_type),
 		"quality": int(q),
 		"value": snappedf(value, 0.5),
 		"era": Game.era_id,
 		"day": Game.day,
 	}
+	Making.remember(w, plan, luck)
 	Game.works.append(w)
 	Game.bump("create:" + work_type)
 	Game.bump("create_any")

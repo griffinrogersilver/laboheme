@@ -25,6 +25,7 @@ const Plots = preload("res://scripts/systems/plots.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
 const ActionProviders = preload("res://scripts/systems/action_providers.gd")
 const SkillGates = preload("res://scripts/systems/skill_gates.gd")
+const Making = preload("res://scripts/systems/making.gd")
 
 
 static func rank_threshold(career_id: String, rank: int) -> int:
@@ -265,6 +266,8 @@ static func perform(a: Dictionary) -> void:
 	var special: String = a.get("special", "")
 	var minutes := int(a.get("minutes", 0))
 	var message: String = a.get("text", "")
+	# Day 240: how the thing is to be made, if this action makes one (systems/making.gd).
+	var plan: Dictionary = a.get("plan", {}) if a.has("plan") else Making.plan_default(a)
 
 	# Actions owned by another system (exhibitions, commissions, apprentices…).
 	if ActionProviders.handles(a):
@@ -347,8 +350,10 @@ static func perform(a: Dictionary) -> void:
 		"write_chapter":
 			Game.advance_time(minutes)
 			minutes = 0
-			var cq := (12.0 + Game.skill_level("prose") * 8.0 + Game.career_rank * 1.5) * Needs.work_multiplier() + randf_range(-8.0, 8.0)
+			var fx: Dictionary = Making.effects(plan)
+			var cq := (12.0 + Game.skill_level("prose") * 8.0 + Game.career_rank * 1.5 + float(fx["bonus"])) * Needs.work_multiplier() + randf_range(-float(fx["spread"]), float(fx["spread"]))
 			Game.chapters.append(clampf(cq, 1.0, 100.0))
+			Making.remember_chapter(plan)
 			Game.bump("chapter")
 			message = "You finish a chapter (%d of 8)." % Game.chapters.size()
 		"finish_novel":
@@ -359,7 +364,7 @@ static func perform(a: Dictionary) -> void:
 				total += float(q)
 			var avg := total / maxi(1, Game.chapters.size())
 			Game.chapters.clear()
-			var w := Economy.create_work("manuscript", "prose", 150.0, avg - 40.0)
+			var w := Economy.create_work("manuscript", "prose", 150.0, avg - 40.0, Making.novel_plan(plan))
 			Game.bump("novel")
 			message = "You write THE END on “%s”. It is %s." % [w["title"], Economy.quality_word(w["quality"])]
 
@@ -374,7 +379,7 @@ static func perform(a: Dictionary) -> void:
 
 	if a.has("produce"):
 		var p: Dictionary = a["produce"]
-		var w2 := Economy.create_work(p["type"], p.get("skill", "painting"), float(p.get("base_value", 30.0)), _era_bonus(p))
+		var w2 := Economy.create_work(p["type"], p.get("skill", "painting"), float(p.get("base_value", 30.0)), _era_bonus(p), plan)
 		message = "You create “%s” — %s (quality %d)." % [w2["title"], Economy.quality_word(w2["quality"]), w2["quality"]]
 
 	if a.has("earn"):
