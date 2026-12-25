@@ -118,10 +118,13 @@ func _make(k: int) -> void:
 func _month(life: String) -> void:
 	seed(hash(life))
 	told.clear()
-	Game.new_game(life)
+	if life.begins_with("custom:"):   # day 249: a life of your own, "custom:poet:1887"
+		Game.new_game("custom", {"name": "Dominique Vidal", "career": life.get_slice(":", 1), "era": life.get_slice(":", 2)})
+	else:
+		Game.new_game(life)
 	_tidy()
 	var people: Array = Data.npcs_in_era(Game.era_id).filter(func(n): return not n.get("scene_only", false) and n.get("character", "") != life and n["id"] != "personne").map(func(n): return n["id"])
-	var mine: Array = Game.plot_state.keys().filter(func(p): return Data.plots[p].get("character", "") == life)
+	var mine: Array = Game.plot_state.keys().filter(func(p): return Data.plots[p].get("character", "") == life.get_slice(":", 0))
 	for d in DAYS:
 		_today = Game.day
 		_slept = false
@@ -208,6 +211,6 @@ func _write(life: String) -> void:
 		if counts[m] > 2:
 			head.append("   x%d  %s" % [counts[m], String(m).left(150)])
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://screenshots"))
-	var f := FileAccess.open("res://screenshots/month_%s.txt" % life, FileAccess.WRITE)
+	var f := FileAccess.open("res://screenshots/month_%s.txt" % life.replace(":", "_"), FileAccess.WRITE)
 	f.store_string("\n".join(PackedStringArray(head + [""] + out)) + "\n")
 	f.close()

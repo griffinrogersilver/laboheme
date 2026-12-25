@@ -43,6 +43,8 @@ static func morning() -> bool:
 	for f in mine():
 		if f.has("after") and Game.count("step_done:" + String(f["after"])) <= 0:   # day 249: nobody asks before you've met
 			continue
+		if Game.character_id == "custom" and Game.count("talk:" + String(f.get("npc", ""))) <= 0:   # you came to Paris knowing nobody
+			continue
 		if not Game.has_flag("favour_asked:" + String(f["id"])) and not load("res://scripts/systems/table.gd").is_cross(String(f.get("npc", ""))):   # day 249: not while they're not speaking to you
 			Game.set_flag("favour_asked:" + String(f["id"]))
 			Game.bump("favour_last_day", Game.day - Game.count("favour_last_day"))
