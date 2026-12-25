@@ -106,6 +106,7 @@ class Life:
         self.earned = 0.0
         self.credit = self.kind = 0   # day 242: suppers on the slate, works eaten
         self.missed = 0
+        self.nailed, self.hands, self.made = 0, [], []   # day 244
         self.market = {}  # day-32 demand per work type (1.0 = normal)
         self.commissions, self.entries = [], {}   # day 38 / day 37
         self.comms_done = self.medals = self.accepted = self.refused = 0
@@ -311,6 +312,7 @@ class Life:
         q = max(1, min(100, q))
         v = INCOME_SCALE * p.get("base_value", 30) * (q / 50) * (1 + (self.rank - 1) * 0.18) * self.pm * (1 + self.rep / 150)
         self.works.append({"type": p["type"], "q": q, "value": v})
+        self.made.append(q)
 
     def held(self):
         """Works a sensible player keeps back: the best of each type an open exhibition takes,
@@ -478,9 +480,36 @@ class Life:
         loc, aid = self.rng.choice([("park", "stroll"), ("park", "people_watch"), ("quay", "river"), ("cafe", "regulars")])
         self.do(self.generic(loc, aid))
 
+    # --- day 244: the nail at the café (mirrors scripts/systems/verdict.gd) -----------
+    def saturday(self):
+        """Hangs the best work not yet shown; five voices; the hat goes round."""
+        fresh = [w for w in self.works if not w.get("nail")]
+        if self.day % 7 != 6 or self.minute < 16 * 60 or self.nailed == self.day or not fresh:
+            return False
+        self.nailed = self.day
+        w = max(fresh, key=lambda w: w["q"])
+        margin = w["q"] - (8 + statistics.mean(self.made[-6:]) * 0.87 + self.rep * 0.04)
+        hands = 0
+        for lean in (2, 0, 8 if BOT != "keen" else 0, None, 0):     # painter, butcher, a friend, the back, the judge
+            lean = (7 if hands >= 2 else -7) if lean is None else lean
+            hands += margin + lean + self.rng.uniform(-8, 8) > 0
+        w["nail"] = True
+        w["value"] *= (0.92, 1.0, 1.05, 1.15, 1.3, 1.6)[hands]
+        self.rep = max(0.0, min(100.0, self.rep + (-1.0, 0.0, 1.0, 2.0, 3.5, 6.0)[hands]))
+        self.need("inspiration", (-6, -2, 2, 6, 10, 16)[hands])
+        self.need("social", 14)
+        hat = hands * 1.2 * self.pm
+        self.money += hat
+        self.earned += hat
+        self.hands.append(hands)
+        self.advance(90)
+        return True
+
     def live_day(self):
         loafs, spends = BOTS[BOT]
         while 7 * 60 <= self.minute < 23 * 60:
+            if self.saturday():
+                continue
             if self.needs["hunger"] < 45:
                 if BOT != "keen" and self.money < self.era["rent"] * RENT_X * 0.5 and self.supper_in_kind():
                     continue
@@ -543,7 +572,7 @@ def main():
     runs = int(sys.argv[3]) if len(sys.argv) > 3 else 20
     print(f"era {era}, {days} days, {runs} runs (₣ shown in era prices; rent {ERAS[era]['rent']}/week)")
     print(f"{BOT} players")
-    print(f"{'career':8} {'money':>9} {'weeks':>6} {'earned/day':>10} {'rank':>5} {'skill':>5} {'evicted%':>9} {'missed':>7} {'eaten':>6} {'comms':>6} {'shows':>6} {'medals':>6}")
+    print(f"{'career':8} {'money':>9} {'weeks':>6} {'earned/day':>10} {'rank':>5} {'skill':>5} {'evicted%':>9} {'missed':>7} {'eaten':>6} {'comms':>6} {'shows':>6} {'medals':>6} {'hands':>6}")
     rows = {}
     for cid in CAREERS:
         lives = [simulate(cid, era, days, s) for s in range(runs)]
@@ -560,7 +589,8 @@ def main():
         cash = statistics.mean(l.money for l in lives)
         ms = statistics.mean(l.missed for l in lives)
         kd = statistics.mean(l.kind for l in lives)
-        print(f"{cid:8} {m:9.0f} {cash / due:6.1f} {e:10.1f} {r:5.1f} {sk:5.1f} {ev*100:8.0f}% {ms:7.1f} {kd:6.1f} {cm:6.1f} {ac:6.1f} {md:6.2f}")
+        hn = statistics.mean([h for l in lives for h in l.hands] or [0])
+        print(f"{cid:8} {m:9.0f} {cash / due:6.1f} {e:10.1f} {r:5.1f} {sk:5.1f} {ev*100:8.0f}% {ms:7.1f} {kd:6.1f} {cm:6.1f} {ac:6.1f} {md:6.2f} {hn:6.1f}")
     return rows
 
 

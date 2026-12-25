@@ -172,3 +172,23 @@ Thirty days, 60 lives each, 1887 (weeks = weeks of rent in hand on day 30):
 
 The other eras come out much the same. Patrons live on an allowance, and don't feel it. An eviction now
 also costs one unsold work.
+
+## Day 248 — the Saturday nail in the simulator
+
+The nail at the café (day 244) passes a hat, and moves a name and a price. The simulator now hangs the
+best work not yet shown every Saturday and counts the hands. It comes to 2–2.6 hands a week for keen and
+ordinary players, 3 for careless ones, who bring fewer works and so are judged against less. Thirty days,
+60 lives each, 1887:
+
+| | keen: weeks | evicted | ordinary: weeks | evicted | careless: weeks | evicted |
+|---|---|---|---|---|---|---|
+| painter | 3.9 | 2% | 6.2 | 0% | 2.7 | 63% |
+| poet | 4.9 | 0% | 4.4 | 0% | 2.1 | 50% |
+| bard | 8.0 | 0% | 7.8 | 0% | 4.0 | 13% |
+| writer | 9.6 | 0% | 9.1 | 0% | 4.1 | 58% |
+| vendor | 2.5 | 0% | 1.5 | 0% | 0.4 | 100% |
+| patron | 3.3 | 0% | 3.6 | 0% | 3.5 | 0% |
+
+About a third of a week's rent a month more than on day 242: a round of drinks, as intended. Rent still
+bites a careless life. The other eras come out the same (ordinary painter 7.8, 5.5 and 7.2 weeks in 1872,
+1925 and 1971). No numbers changed.
