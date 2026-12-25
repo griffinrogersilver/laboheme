@@ -1146,11 +1146,11 @@ func _note_once(key: String, line: String) -> void:
 
 
 ## Day 248: the street says a thing once a season. The anglers and the postman had the same line every
-## morning of a life. Kept with the life: Game.counters["said:<era>:<what>"] = the day it was said.
+## morning of a life, and in every Paris. Kept with the life: Game.counters["said:<what>"] = the day.
 const AGAIN_AFTER := 14
 
 static func _worth_saying(what: String) -> bool:
-	var k := "said:%s:%s" % [Game.era_id, what]
+	var k := "said:" + what
 	if Game.counters.has(k) and Game.day - int(Game.counters[k]) < AGAIN_AFTER:
 		return false
 	Game.counters[k] = Game.day

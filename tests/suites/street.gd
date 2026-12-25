@@ -25,7 +25,7 @@ func _says_it_once() -> void:
 	Game.day += 1
 	t.check(not Street._worth_saying("anglers"), "and not again the next morning")
 	Game.era_id = "1887"
-	t.check(Street._worth_saying("anglers"), "another Paris is worth another look")
+	t.check(not Street._worth_saying("anglers"), "nor in the next Paris: they're the same anglers")
 	Game.era_id = "1874"
 	Game.day += Street.AGAIN_AFTER
 	t.check(Street._worth_saying("anglers"), "and so is another season")
