@@ -980,7 +980,7 @@ Added on day 236:
   ration did fall to 200 grams a day in September 1947, below its wartime level. Gold paper crowns
   as early as 1925 are an assumption.
 
-**Your own dead (day 236).** On All Saints' morning, sixteen of the lives remember someone they had
+**Your own dead (day 236).** On All Saints' morning, seventeen of the lives remember someone they had
 lost by that year. The people, dates and places are real, and lives with nobody we are sure of have
 no card. What each of them does on the day, and most of what they think, is invented. The story of
 the crowd shouting "Down with Guillaume" under Apollinaire's window is a famous one, told by friends.
