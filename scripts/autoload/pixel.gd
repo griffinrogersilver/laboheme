@@ -261,8 +261,11 @@ func _outline(img: Image) -> void:
 
 ## Tiles ------------------------------------------------------------------------------
 
+var _tile_images := {}   # the same keys as _cache, kept so ground() needn't read them back
+
+
 func tile(kind: String, pal: Dictionary, variant: int = 0) -> ImageTexture:
-	var key := "tile:%s:%d:%s" % [kind, variant, JSON.stringify(pal)]
+	var key := _tile_key(kind, pal, variant)
 	if _cache.has(key):
 		return _cache[key]
 	var img := Image.create(TILE, TILE, false, Image.FORMAT_RGBA8)
@@ -346,11 +349,30 @@ func tile(kind: String, pal: Dictionary, variant: int = 0) -> ImageTexture:
 				img.set_pixel(rng.randi_range(1, 14), rng.randi_range(1, 14), Color.from_hsv(rng.randf(), 0.55, 0.95))
 		_:
 			img.fill(Color(1, 0, 1))
+			img.fill(Color(1, 0, 1))
 	var tex := ImageTexture.create_from_image(img)
 	_cache[key] = tex
+	_tile_images[key] = img
 	return tex
 
 
+## Day 235: a whole scene's ground as one picture. Drawing it tile by tile took 1,152 draws a
+## frame, which a phone feels. "tile_at" gives [kind, variant] for a tile.
+func ground(width: int, height: int, pal: Dictionary, tile_at: Callable) -> ImageTexture:
+	var out := Image.create(width * TILE, height * TILE, false, Image.FORMAT_RGBA8)
+	var seen := {}   # working out the cache key means printing the palette, so once per kind
+	for y in height:
+		for x in width:
+			var t: Array = tile_at.call(x, y)
+			if not seen.has(t):
+				tile(t[0], pal, t[1])
+				seen[t] = _tile_images[_tile_key(t[0], pal, t[1])]
+			out.blit_rect(seen[t], Rect2i(0, 0, TILE, TILE), Vector2i(x, y) * TILE)
+	return ImageTexture.create_from_image(out)
+
+
+func _tile_key(kind: String, pal: Dictionary, variant: int) -> String:
+	return "tile:%s:%d:%s" % [kind, variant, JSON.stringify(pal)]
 func _speckle(img: Image, base: Color, rng: RandomNumberGenerator, amount: float) -> void:
 	for y in TILE:
 		for x in TILE:

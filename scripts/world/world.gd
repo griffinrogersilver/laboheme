@@ -12,7 +12,11 @@ const NpcScript = preload("res://scripts/world/npc.gd")
 const Schedules = preload("res://scripts/systems/schedules.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
 
-var palette: Dictionary = {}
+var palette: Dictionary = {}:
+	set(v):
+		palette = v
+		_ground = null
+var _ground: ImageTexture = null   # day 235: the scene's tiles in one picture, painted when needed
 var _lit := 0.0   # day 210: the share of windows lit, from Facades.window_share()
 const Facades := preload("res://scripts/art/facades.gd")
 const Props := preload("res://scripts/art/props.gd")
@@ -43,7 +47,10 @@ var season_layer: Node2D   # day 209: leaves, snow on the roofs, blossom
 var street_life: Node2D   # day 209: passers-by, traffic, pigeons
 var night_lights: NightLights
 var fairy_lights: FairyLights
-var scene: RefCounted          # SceneMap for the current scene
+var scene: RefCounted:         # SceneMap for the current scene
+	set(v):
+		scene = v
+		_ground = null
 var spots := {}           # loc_id -> Vector2i tile
 var npc_nodes: Array = []
 var player: Node2D
@@ -161,10 +168,9 @@ func _on_day_started(_d: int) -> void:
 
 
 func _draw() -> void:
-	for y in scene.height():
-		for x in scene.width():
-			var t: Array = scene.tile_at(x, y)
-			draw_texture(Pixel.tile(t[0], palette, t[1]), Vector2(x * T, y * T))
+	if _ground == null:
+		_ground = Pixel.ground(scene.width(), scene.height(), palette, scene.tile_at)
+	draw_texture(_ground, Vector2.ZERO)
 	for b in scene.buildings:
 		if b.has("eras") and not b["eras"].has(Game.era_id):
 			continue

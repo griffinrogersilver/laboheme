@@ -190,6 +190,7 @@ func _ready() -> void:
 	test_terrace_drinks()
 	test_pets()
 	test_android_input()
+	test_ground_picture()
 	test_resume_file()
 	test_any_screen_shape()
 	test_touch_buttons()
@@ -5211,3 +5212,26 @@ func test_touch_buttons() -> void:
 	add_child(root)
 	check(UK.first_button(root) == first, "a pad starts on the first choice in a menu, not on Back")
 	root.queue_free()
+
+
+## Day 235: the one-picture ground is the same, pixel for pixel, as the tiles it replaces.
+func test_ground_picture() -> void:
+	var SM = load("res://scripts/world/scene_map.gd")
+	var pal: Dictionary = Data.era("1887").get("palette", {})
+	for id in ["seine", "giverny", "backstage"]:
+		var sc = SM.load_scene(id)
+		var img: Image = Pixel.ground(sc.width(), sc.height(), pal, sc.tile_at).get_image()
+		check(img != null and img.get_size() == Vector2i(sc.width(), sc.height()) * 16, "%s: the ground covers the scene" % id)
+		var wrong := 0
+		for y in sc.height():
+			for x in sc.width():
+				var t: Array = sc.tile_at(x, y)
+				var one: Image = Pixel._tile_images[Pixel._tile_key(t[0], pal, t[1])]
+				if img.get_region(Rect2i(x * 16, y * 16, 16, 16)).get_data() != one.get_data():
+					wrong += 1
+		check(wrong == 0, "%s: every tile is where it was (%d wrong)" % [id, wrong])
+	var w = load("res://scripts/world/world.gd").new()
+	w._ground = Pixel.ground(1, 1, pal, func(_x, _y): return ["grass", 0])
+	w.palette = pal
+	check(w._ground == null, "a new season's palette repaints the ground")
+	w.free()
