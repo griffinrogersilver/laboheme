@@ -50,6 +50,20 @@ jobs:
       - name: Run what .try asks for
         run: |
           mkdir -p out screenshots
+          # A script that doesn't parse leaves Godot waiting for ever: stop a run a few seconds after
+          # its log first says so, and any run after five minutes.
+          watch() {   # watch LOG COMMAND...
+            log="$1"; shift
+            "$@" > "$log" 2>&1 &
+            pid=$!; bad=0
+            for s in $(seq 1 150); do
+              sleep 2
+              kill -0 $pid 2>/dev/null || { wait $pid; echo "exit $?" >> "$log"; return; }
+              if grep -q "Parse Error\|Compile Error\|Failed to load script" "$log"; then bad=$((bad + 1)); fi
+              [ $bad -ge 4 ] && break
+            done
+            echo "stopped after $((s * 2)) s" >> "$log"; pkill -P $pid 2>/dev/null; kill $pid 2>/dev/null; pkill godot; sleep 1
+          }
           python3 tests/validate_data.py > out/validate.txt 2>&1 || true
           ~/godot/godot --headless --path . --import > out/import.txt 2>&1 || true
           n=0
@@ -57,9 +71,9 @@ jobs:
             [ -z "$line" ] && continue
             n=$((n + 1)); scene="${line#gl }"; name=$(basename "$scene" .tscn)
             if [ "$line" != "$scene" ]; then
-              timeout 600 xvfb-run -a -s "-screen 0 1280x720x24" ~/godot/godot --path . --rendering-driver opengl3 --audio-driver Dummy --resolution 1280x720 "$scene" > "out/${n}_${name}.log" 2>&1 || echo "exit $?" >> "out/${n}_${name}.log"
+              watch "out/${n}_${name}.log" xvfb-run -a -s "-screen 0 1280x720x24" ~/godot/godot --path . --rendering-driver opengl3 --audio-driver Dummy --resolution 1280x720 "$scene"
             else
-              timeout 900 ~/godot/godot --headless --path . "$scene" > "out/${n}_${name}.log" 2>&1 || echo "exit $?" >> "out/${n}_${name}.log"
+              watch "out/${n}_${name}.log" ~/godot/godot --headless --path . "$scene"
             fi
           done < .try
           cp quick_output.txt test_output.txt out/ 2>/dev/null || true
