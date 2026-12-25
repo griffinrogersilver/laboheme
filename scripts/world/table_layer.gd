@@ -13,14 +13,16 @@ const TOP := Rect2i(-2, 1, 4, 1)     # the tiles the table stands on, from your 
 
 var world: Node = null
 var _place := Vector2i(-1, -1)
+static var _textures := {}    # painted once for each year and colour
 var _top: Node2D = null       # drawn over whoever sits behind it
 
 
 func setup(w: Node) -> void:
 	world = w
 	z_index = 1
-	for c in get_children():
-		c.queue_free()
+	for c in get_children():   # at once: this runs several times a day, and a skipped week is one frame
+		remove_child(c)
+		c.free()
 	_top = null
 	_place = w.spots.get(Table.PLACE, Vector2i(-1, -1))
 	if _place.x < 0:
@@ -101,6 +103,19 @@ func _chairs() -> void:
 
 
 func _chair_texture(end: bool) -> ImageTexture:
+	var key := "chair %s %s %s" % [Game.era_id, end, world.palette.get("accent", "")]
+	if not _textures.has(key):
+		_textures[key] = _paint_chair(end)
+	return _textures[key]
+
+
+func _table_texture() -> ImageTexture:
+	if not _textures.has("table"):
+		_textures["table"] = _paint_table()
+	return _textures["table"]
+
+
+func _paint_chair(end: bool) -> ImageTexture:
 	var w := _wood()
 	var img := Image.create(12, 16, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
@@ -126,7 +141,7 @@ func _chair_texture(end: bool) -> ImageTexture:
 	return ImageTexture.create_from_image(img)
 
 
-func _table_texture() -> ImageTexture:
+func _paint_table() -> ImageTexture:
 	var w := TOP.size.x * T
 	var img := Image.create(w, 24, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
