@@ -1,0 +1,13 @@
+ok: it installs over the last version
+ok: a life begun in the last version goes on in this one
+ok: a controller starts a life
+ok: going to the background keeps your place
+ok: Continue brings the life back
+ok: a tap on Continue starts the life
+ok: the on-screen d-pad walks the player
+ok: still running after the touch run
+ok: the exhibition opens
+ok: the on-screen d-pad walks along the wall
+ok: the poster is in Downloads, and it's a picture
+ok: the picture fills the screen
+Android smoke: 0 failed

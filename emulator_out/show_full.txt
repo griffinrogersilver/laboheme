@@ -1,0 +1,1482 @@
+--------- beginning of main
+12-25 11:30:37.777   493  1136 D WifiNl80211Manager: Scan result ready event
+12-25 11:30:37.777   493  1136 D WifiNative: Scan result ready event
+--------- beginning of system
+12-25 11:30:37.851   493  1136 I ActivityManager: Force stopping com.griffinrogersilver.bohemianparis appid=10168 user=0: from pid 7329
+12-25 11:30:37.851   493  1136 I ActivityManager: Killing 7190:com.griffinrogersilver.bohemianparis/u0a168 (adj 700): stop com.griffinrogersilver.bohemianparis due to from pid 7329
+12-25 11:30:37.852   493  1136 W ActivityTaskManager: Force removing ActivityRecord{20813e2 u0 com.griffinrogersilver.bohemianparis/com.godot.game.GodotAppLauncher t15 f}}: app died, no saved state
+12-25 11:30:37.859  1032  1032 D CarrierSvcBindHelper: No carrier app for: 0
+12-25 11:30:37.859  7329  7331 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-25 11:30:37.877   493   528 W ActivityManager: setHasOverlayUi called on unknown pid: 7190
+12-25 11:30:37.878   285   285 I Zygote  : Process 7190 exited due to signal 9 (Killed)
+12-25 11:30:37.887   493   536 I libprocessgroup: Successfully killed process cgroup uid 10168 pid 7190 in 35ms
+12-25 11:30:39.467  1492  1547 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-25 11:30:39.467  1492  1547 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-25 11:30:39.947  7343  7343 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 11:30:39.948  7343  7343 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-25 11:30:39.948  7343  7343 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-25 11:30:39.948  7343  7343 I AndroidRuntime: Using default boot image
+12-25 11:30:39.948  7343  7343 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-25 11:30:39.948  7343  7343 I AndroidRuntime: Leaving lock profiling enabled
+12-25 11:30:39.948  7343  7343 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-25 11:30:39.949  7343  7343 I app_process: Core platform API reporting enabled, enforcing=false
+12-25 11:30:39.944  7343  7343 W app_process: type=1400 audit(0.0:127): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8429 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-25 11:30:39.944  7343  7343 I chatty  : uid=2000(shell) app_process identical 2 lines
+12-25 11:30:39.944  7343  7343 W app_process: type=1400 audit(0.0:130): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8429 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-25 11:30:39.983  7343  7343 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-25 11:30:39.983  7343  7343 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-25 11:30:39.986  7343  7343 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-25 11:30:39.986  7343  7343 I app_process: The ClassLoaderContext is a special shared library.
+12-25 11:30:39.993  7343  7343 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-25 11:30:39.995  7343  7343 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-25 11:30:39.995  7343  7343 W Monkey  : args: [-p, com.griffinrogersilver.bohemianparis, -c, android.intent.category.LAUNCHER, 1]
+12-25 11:30:39.995  7343  7343 W Monkey  :  arg: "-p"
+12-25 11:30:39.996  7343  7343 W Monkey  :  arg: "com.griffinrogersilver.bohemianparis"
+12-25 11:30:39.996  7343  7343 W Monkey  :  arg: "-c"
+12-25 11:30:39.996  7343  7343 W Monkey  :  arg: "android.intent.category.LAUNCHER"
+12-25 11:30:39.996  7343  7343 W Monkey  :  arg: "1"
+12-25 11:30:39.996  7343  7343 W Monkey  : data="com.griffinrogersilver.bohemianparis"
+12-25 11:30:39.996  7343  7343 W Monkey  : data="android.intent.category.LAUNCHER"
+12-25 11:30:40.004   493   534 W BroadcastQueue: Skipping deliver [background] BroadcastRecord{bf88cb5 u-1 android.net.conn.CONNECTIVITY_CHANGE} to ReceiverList{cb13f4a 7343 (unknown name)/2000/u-1 remote:422379f}: process gone or crashing
+12-25 11:30:40.007   493  1930 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.griffinrogersilver.bohemianparis/com.godot.game.GodotAppLauncher} from uid 2000
+12-25 11:30:40.007   493   528 D EventSequenceValidator: inc AccIntentStartedEvents to 2
+12-25 11:30:40.008   415   415 I perfetto: ing_service_impl.cc:758 Configured tracing session 12, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-25 11:30:40.008   414   414 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=12)
+12-25 11:30:40.010  7343  7343 I Monkey  : Events injected: 1
+12-25 11:30:40.013   493   528 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10168; state: DISABLED
+12-25 11:30:40.013   493   535 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10168; state: ENABLED
+12-25 11:30:40.014  7343  7343 I Monkey  : ## Network stats: elapsed time=6ms (0ms mobile, 0ms wifi, 6ms not connected)
+12-25 11:30:40.039   414   414 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+--------- beginning of kernel
+12-25 11:30:40.264     0     0 W perfetto: enabled ftrace
+12-25 11:30:40.054  7343  7343 I app_process: System.exit called, status: 0
+12-25 11:30:40.054  7343  7343 I AndroidRuntime: VM exiting with result code 0.
+12-25 11:30:40.081   285   285 D Zygote  : Forked child process 7362
+12-25 11:30:40.110   493   535 W ActivityManager: Slow operation: 98ms so far, now at startProcess: returned from zygote!
+12-25 11:30:40.111   493   535 W ActivityManager: Slow operation: 98ms so far, now at startProcess: done updating battery stats
+12-25 11:30:40.111   493   535 W ActivityManager: Slow operation: 98ms so far, now at startProcess: building log message
+12-25 11:30:40.111   493   535 I ActivityManager: Start proc 7362:com.griffinrogersilver.bohemianparis/u0a168 for pre-top-activity {com.griffinrogersilver.bohemianparis/com.godot.game.GodotAppLauncher}
+12-25 11:30:40.111   493   535 W ActivityManager: Slow operation: 98ms so far, now at startProcess: starting to update pids map
+12-25 11:30:40.111   493   535 W ActivityManager: Slow operation: 98ms so far, now at startProcess: done updating pids map
+12-25 11:30:40.165  7362  7362 I r.bohemianpari: Late-enabling -Xcheck:jni
+12-25 11:30:40.178  7362  7362 I r.bohemianpari: Unquickening 12 vdex files!
+12-25 11:30:40.179  7362  7362 W r.bohemianpari: Unexpected CPU variant for X86 using defaults: x86_64
+12-25 11:30:40.219   390   404 I adbd    : jdwp connection from 7362
+12-25 11:30:40.458     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7371 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:30:40.310   493   528 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw392dp w392dp h750dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2280) mAppBounds=Rect(0, 0 - 1080, 2148) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.589} unchanged for IME proc com.google.android.inputmethod.latin
+12-25 11:30:40.310   493   528 I ActivityTaskManager: Config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w781dp h362dp 440dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2280, 1080) mAppBounds=Rect(0, 0 - 2148, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.624}
+12-25 11:30:40.313   493   528 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw392dp w392dp h750dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2280) mAppBounds=Rect(0, 0 - 1080, 2148) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.589} unchanged for IME proc com.google.android.inputmethod.latin
+12-25 11:30:40.313   493   528 I WindowManager: Override config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w781dp h362dp 440dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2280, 1080) mAppBounds=Rect(0, 0 - 2148, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.624} for displayId=0
+12-25 11:30:40.314   493   528 V ActivityTaskManager: Sending to IME proc com.google.android.inputmethod.latin new config {1.0 310mcc260mnc [en_US] ldltr sw392dp w781dp h362dp 440dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2280, 1080) mAppBounds=Rect(0, 0 - 2148, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.624}
+12-25 11:30:40.314   493   528 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw392dp w781dp h362dp 440dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2280, 1080) mAppBounds=Rect(0, 0 - 2148, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.624} unchanged for IME proc com.google.android.inputmethod.latin
+12-25 11:30:40.315   493   528 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{800503a u0 com.android.systemui.ImageWallpaper}, surfaceController Surface(name=com.android.systemui.ImageWallpaper)/@0x8436ea1
+12-25 11:30:40.324  1492  1492 W GoogleInputMethodService: GoogleInputMethodService.onConfigurationChanged():1401 onConfigurationChanged() : NewConfig = {1.0 310mcc260mnc [en_US] ldltr sw392dp w781dp h362dp 440dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2280, 1080) mAppBounds=Rect(0, 0 - 2148, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.1 s.643}
+12-25 11:30:40.324  1492  1492 W KeyboardModeManager: KeyboardModeManager.reloadOrientationAwareData():457 reloadOrientationAwareData() : orientation = 2
+12-25 11:30:40.348   493   528 I InputManager-JNI: Viewport [0] to add: local:8141241408256768, isActive: true
+12-25 11:30:40.351   493   588 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO | 
+12-25 11:30:40.351   493   588 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-25 11:30:40.351   493   588 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-25 11:30:40.351   493   588 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-25 11:30:40.351   493   588 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-25 11:30:40.351   493   588 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-25 11:30:40.351   493   588 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-25 11:30:40.351   493   588 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-25 11:30:40.351   493   588 I InputReader: Device reconfigured: id=4, name='virtio_input_multi_touch_1', size 1080x2280, orientation 1, mode 1, display id 0
+12-25 11:30:40.351   493   588 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-25 11:30:40.351   493   588 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-25 11:30:40.351   493   588 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-25 11:30:40.445  1492  1492 W KeyboardModeManager: KeyboardModeManager.setInputView():302 setInputView() : inputView = null
+12-25 11:30:40.446  1492  1492 I GoogleInputMethodService: GoogleInputMethodService.initializeKeyboardTheme():1171 Apply keyboard theme: theme_border_stylesheet_googleblue_materiallight_assets:theme_package_metadata_google_blue_light.binarypb_land
+12-25 11:30:40.446  1492  1492 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:392
+12-25 11:30:40.447  1492  1492 I chatty  : uid=10132(com.google.android.inputmethod.latin) identical 4 lines
+12-25 11:30:40.447  1492  1492 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:392
+12-25 11:30:40.448  1492  1492 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():128 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-25 11:30:40.451  1492  1492 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-25 11:30:40.452  1492  1492 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:392
+12-25 11:30:40.452  1492  1492 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:392
+12-25 11:30:40.455   697   842 D EglHelper: createEglContext start
+12-25 11:30:40.464   697   697 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-25 11:30:40.557   697   842 D EGL_emulation: eglCreateContext: 0x7595a4cf8140: maj 3 min 0 rcv 3
+12-25 11:30:40.557   697   842 D EglHelper: createEglContext done
+12-25 11:30:40.557   697   842 D EglHelper: createEglSurface start
+12-25 11:30:40.591   697   842 D EglHelper: createEglSurface done
+12-25 11:30:40.623  7362  7362 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-25 11:30:40.624  7362  7362 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-25 11:30:40.631   697  1609 D HostConnection: HostConnection::get() New Host Connection established 0x7595b4cb9050, tid 1609
+12-25 11:30:40.638   697  1609 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-25 11:30:40.650  7362  7387 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-25 11:30:40.651  7362  7387 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-25 11:30:40.656   697  1609 D EGL_emulation: eglCreateContext: 0x7595a4cf1600: maj 3 min 0 rcv 3
+12-25 11:30:40.658   697  1609 D EGL_emulation: eglMakeCurrent: 0x7595a4cf1600: ver 3 0 (tinfo 0x759544d14980) (first time)
+12-25 11:30:40.663  7362  7387 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-25 11:30:40.673  7362  7362 D GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-25 11:30:40.673  7362  7362 D GodotActivity: Launch intent Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.griffinrogersilver.bohemianparis/com.godot.game.GodotAppLauncher } with parameters []
+12-25 11:30:40.683  7362  7362 V GodotActivity: Creating new Godot fragment instance.
+12-25 11:30:40.712  7362  7362 V Godot   : Initializing Godot plugin registry
+12-25 11:30:40.741  7362  7362 I GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+12-25 11:30:40.742  7362  7362 V Godot   : InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-25 11:30:40.753  7362  7362 V Godot   : Godot native layer initialization completed: true
+12-25 11:30:40.753  7362  7362 V Godot   : Setting up native layer with params: [--xr-mode, off, --fullscreen]
+12-25 11:30:40.781  7362  7362 V Godot   : Godot native layer setup completed
+12-25 11:30:40.781  7362  7362 V Godot   : OnInitRenderView: GodotFragment{b782bea} (e1d7a3f3-d26a-4a7f-979e-abb670a6a1e0 id=0x7f07002c)
+12-25 11:30:40.795  7362  7362 D Godot   : Render view should be transparent: false
+12-25 11:30:40.796  7362  7362 D Godot   : renderingDevice: opengl3 (ProjectSettings)
+12-25 11:30:40.796  7362  7362 D Godot   : 			renderer: gl_compatibility (ProjectSettings)
+12-25 11:30:40.804   697   697 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-25 11:30:40.816   697   697 I OpaEnabledReceiver: Dispatching OPA eligble = false; AGSA = true; OPA enabled = false
+12-25 11:30:40.816   697   697 I OpaLayout: Setting opa enabled to false
+12-25 11:30:40.816   697   697 I OpaLayout: Setting opa enabled to false
+12-25 11:30:40.886  7362  7362 V Godot   : OnStart: GodotFragment{b782bea} (e1d7a3f3-d26a-4a7f-979e-abb670a6a1e0 id=0x7f07002c)
+12-25 11:30:40.888  7362  7362 V Godot   : OnResume: GodotFragment{b782bea} (e1d7a3f3-d26a-4a7f-979e-abb670a6a1e0 id=0x7f07002c)
+12-25 11:30:40.905   493  1930 V WindowManager: nav_input_consumer created.
+12-25 11:30:40.908  7362  7385 D HostConnection: HostConnection::get() New Host Connection established 0x7595b4ca4110, tid 7385
+12-25 11:30:41.058  7362  7385 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-25 11:30:41.059   493   529 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+12-25 11:30:41.082   164   164 I hwservicemanager: getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device manifest.
+12-25 11:30:41.085  7362  7391 D HostConnection: HostConnection::get() New Host Connection established 0x7595b4cc0b50, tid 7391
+12-25 11:30:41.088  7362  7391 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-25 11:30:41.088  7362  7391 W RegularContextFactory: creating OpenGL ES 3.0 context :
+12-25 11:30:41.089  7362  7391 D EGL_emulation: eglCreateContext: 0x7595a4d48790: maj 3 min 0 rcv 3
+12-25 11:30:41.098   164   164 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-25 11:30:41.099  7362  7385 D EGL_emulation: eglCreateContext: 0x7595a4cef2f0: maj 3 min 0 rcv 3
+12-25 11:30:41.131  7362  7385 D EGL_emulation: eglMakeCurrent: 0x7595a4cef2f0: ver 3 0 (tinfo 0x759544cee370) (first time)
+12-25 11:30:41.148  7362  7391 I Gralloc4: mapper 4.x is not supported
+12-25 11:30:41.156  7362  7391 D HostConnection: createUnique: call
+12-25 11:30:41.156  7362  7391 D HostConnection: HostConnection::get() New Host Connection established 0x7595b4cc0c10, tid 7391
+12-25 11:30:41.240  7362  7385 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-25 11:30:41.255   697  1189 I OpenGLRenderer: Davey! duration=711ms; Flags=1, IntendedVsync=349967198803, Vsync=350300532123, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=350301436340, AnimationStart=350301436831, PerformTraversalsStart=350301442792, DrawStart=350548610753, SyncQueued=350548648163, SyncStart=350601896336, IssueDrawCommandsStart=350601934718, SwapBuffers=350675692605, FrameCompleted=350731860909, DequeueBufferDuration=20249277, QueueBufferDuration=112771, GpuCompleted=0, 
+12-25 11:30:41.273  7362  7391 D EGL_emulation: eglMakeCurrent: 0x7595a4d48790: ver 3 0 (tinfo 0x759544d0bb30) (first time)
+12-25 11:30:41.292  7362  7391 I godot   : Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+12-25 11:30:41.667     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7397 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:30:41.479  2053  2406 I PBSessionCacheImpl: Deleted sessionId[9030987685221360] from persistence.
+12-25 11:30:41.510  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:30:41.601  7362  7391 I godot   : 1: 
+12-25 11:30:41.601  7362  7391 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-25 11:30:41.601  7362  7391 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-25 11:30:41.601  7362  7391 E godot   : 
+12-25 11:30:41.601  7362  7391 E godot   :    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:275)
+12-25 11:30:41.601  7362  7391 E godot   : ERROR: Method/function failed.
+12-25 11:30:41.601  7362  7391 E godot   :    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:477)
+12-25 11:30:41.602  7362  7391 E godot   : WARNING: shader failed to compile, unable to bind shader.
+12-25 11:30:41.602  7362  7391 E godot   :    at: _version_bind_shader (./drivers/gles3/shader_gles3.h:217)
+12-25 11:30:41.605  7362  7391 I godot   : OpenGL API OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) - Compatibility - Using Device: Google (Google Inc.) - Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-25 11:30:41.606   493  1934 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-25 11:30:41.606   493  1934 I chatty  : uid=1000(system) Binder:493_17 identical 2 lines
+12-25 11:30:41.607   493  1934 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-25 11:30:41.607  7362  7391 D r.bohemianpari: PlayerBase::PlayerBase()
+12-25 11:30:41.607  7362  7391 D r.bohemianpari: TrackPlayerBase::TrackPlayerBase()
+12-25 11:30:41.607  7362  7391 I libOpenSLES: Emulating old channel mask behavior (ignoring positional mask 0x3, using default mask 0x3 based on channel count of 2)
+12-25 11:30:41.608   377  4090 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000104) and output flags (00000002)
+12-25 11:30:41.608   377  4090 D AudioFlinger: Client defaulted notificationFrames to 882 for frameCount 1956
+12-25 11:30:41.609   377  4090 D AF::TrackHandle: OpPlayAudio: track:63 usage:1 not muted
+12-25 11:30:41.609  7362  7391 D AudioTrack: createTrack_l(0): AUDIO_OUTPUT_FLAG_FAST denied by server; frameCount 0 -> 1956
+12-25 11:30:41.610   377  4090 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-25 11:30:41.610   377  4090 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-25 11:30:41.610   493   989 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-25 11:30:41.611  7362  7391 I godot   : 
+12-25 11:30:41.700   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(34)
+12-25 11:30:41.775   493   533 D ArtManagerInternalImpl: /data/misc/iorapd/com.griffinrogersilver.bohemianparis/5/com.godot.game.GodotAppLauncher/compiled_traces/compiled_trace.pb doesn't exist
+12-25 11:30:41.776   493   528 D EventSequenceValidator: dec AccIntentStartedEvents to 1
+12-25 11:30:41.777   493   533 I ActivityTaskManager: Displayed com.griffinrogersilver.bohemianparis/com.godot.game.GodotAppLauncher: +1s767ms
+12-25 11:30:41.990   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(73)
+12-25 11:30:42.780     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7403 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:30:42.982  7362  7391 V Godot   : OnGodotSetupCompleted
+12-25 11:30:43.019  7362  7391 I godot   : BP: pad replay with 3 presses
+12-25 11:30:43.056  7362  7391 V Godot   : OnGodotMainLoopStarted
+12-25 11:30:43.063   493   533 I ActivityTaskManager: Fully drawn com.griffinrogersilver.bohemianparis/com.godot.game.GodotAppLauncher: +3s56ms
+12-25 11:30:43.083   493   989 V WindowManager: nav_input_consumer dismissed.
+12-25 11:30:43.799     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7406 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:30:43.863  7362  7391 I godot   : BP: title button at (380.0, 155.0): Continue your life
+12-25 11:30:44.615   493  1136 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-25 11:30:45.013     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7409 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:30:44.827   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(24)
+12-25 11:30:45.241     0     0 W perfetto: disabled ftrace
+12-25 11:30:45.008   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(19)
+12-25 11:30:45.011   414   414 I perfetto: probes_producer.cc:329  Producer stop (id=12)
+12-25 11:30:45.015   415   415 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-25 11:30:45.015   415   415 I perfetto: ng_service_impl.cc:1948 Tracing session 12 ended, total sessions:0
+12-25 11:30:45.015   414   414 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-25 11:30:45.044   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(19)
+12-25 11:30:45.266   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(35)
+12-25 11:30:45.554   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(38)
+12-25 11:30:46.124     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7412 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:30:46.336   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(55)
+12-25 11:30:46.665   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(1)
+12-25 11:30:46.698  7362  7391 I godot   : BP: pad A focus=Continue your life running=false ui_lock=0
+12-25 11:30:46.770  7362  7391 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-25 11:30:47.147     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7415 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:30:46.923  1492  1547 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-25 11:30:46.923  1492  1547 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-25 11:30:48.189     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7418 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:30:48.470   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(90)
+12-25 11:30:49.219     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7421 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:30:49.069   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(1)
+12-25 11:30:49.209   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(22)
+12-25 11:30:49.444   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(45)
+12-25 11:30:49.681  1370  7425 I Vision  : Requesting optional module download of ocr.
+12-25 11:30:49.681  1370  7425 I Vision  : Checking for download completion for 369158 -- ocr
+12-25 11:30:49.742   493  1929 D WifiNl80211Manager: Scan result ready event
+12-25 11:30:49.742   493  1929 D WifiNative: Scan result ready event
+12-25 11:30:49.875  6262  6580 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-25 11:30:49.877  6262  6580 E libc    : Access denied finding property "service.adb.tls.port"
+12-25 11:30:49.895  7362  7391 I godot   : BP: fps=10 running=true ui_lock=0 cpu_ms=97.4 physics_ms=0.0 draws=108 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 11:30:49.784  6262  6262 W Binder:6262_5: type=1400 audit(0.0:131): avc: denied { read } for name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=8520 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-25 11:30:49.872  6262  6262 W Binder:6262_5: type=1400 audit(0.0:132): avc: denied { read } for name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=8380 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-25 11:30:49.975   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(18)
+12-25 11:30:50.013  1126  2239 W GLSUser : [AppCertManager] Failed to get security token.
+12-25 11:30:50.013  1126  2239 W GLSUser : java.io.IOException: Invalid scope
+12-25 11:30:50.013  1126  2239 W GLSUser : 	at adac.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):23)
+12-25 11:30:50.013  1126  2239 W GLSUser : 	at adac.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):18)
+12-25 11:30:50.013  1126  2239 W GLSUser : 	at adac.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):11)
+12-25 11:30:50.013  1126  2239 W GLSUser : 	at huk.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):16)
+12-25 11:30:50.013  1126  2239 W GLSUser : 	at hui.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):41)
+12-25 11:30:50.013  1126  2239 W GLSUser : 	at hud.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-25 11:30:50.013  1126  2239 W GLSUser : 	at hug.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-25 11:30:50.013  1126  2239 W GLSUser : 	at fzn.call(:com.google.android.gms@201817023@20.18.17 (040800-311416286):5)
+12-25 11:30:50.013  1126  2239 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-25 11:30:50.013  1126  2239 W GLSUser : 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-25 11:30:50.013  1126  2239 W GLSUser : 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):7)
+12-25 11:30:50.013  1126  2239 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-25 11:30:50.013  1126  2239 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-25 11:30:50.013  1126  2239 W GLSUser : 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-25 11:30:50.013  1126  2239 W GLSUser : 	at java.lang.Thread.run(Thread.java:923)
+12-25 11:30:50.281     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7430 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:30:50.200  1126  2239 W GLSUser : [AppCertManager] IOException while requesting key: 
+12-25 11:30:50.200  1126  2239 W GLSUser : java.io.IOException: Invalid device key response.
+12-25 11:30:50.200  1126  2239 W GLSUser : 	at huk.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):46)
+12-25 11:30:50.200  1126  2239 W GLSUser : 	at hui.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):41)
+12-25 11:30:50.200  1126  2239 W GLSUser : 	at hud.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-25 11:30:50.200  1126  2239 W GLSUser : 	at hug.a(:com.google.android.gms@201817023@20.18.17 (040800-311416286):10)
+12-25 11:30:50.200  1126  2239 W GLSUser : 	at fzn.call(:com.google.android.gms@201817023@20.18.17 (040800-311416286):5)
+12-25 11:30:50.200  1126  2239 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-25 11:30:50.200  1126  2239 W GLSUser : 	at sji.b(:com.google.android.gms@201817023@20.18.17 (040800-311416286):12)
+12-25 11:30:50.200  1126  2239 W GLSUser : 	at sji.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):7)
+12-25 11:30:50.200  1126  2239 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-25 11:30:50.200  1126  2239 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-25 11:30:50.200  1126  2239 W GLSUser : 	at spj.run(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-25 11:30:50.200  1126  2239 W GLSUser : 	at java.lang.Thread.run(Thread.java:923)
+12-25 11:30:50.352   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(32)
+12-25 11:30:50.573   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(48)
+12-25 11:30:51.334     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7433 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:30:51.131   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(23)
+12-25 11:30:51.482   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(34)
+12-25 11:30:51.856   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(14)
+12-25 11:30:52.375     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7436 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:30:52.166   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(90)
+12-25 11:30:52.476   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(53)
+12-25 11:30:52.764   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(37)
+12-25 11:30:53.428     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7439 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:30:53.229   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(31)
+12-25 11:30:53.505   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(33)
+12-25 11:30:53.571   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(37)
+12-25 11:30:53.781   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(23)
+12-25 11:30:53.837   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(23)
+12-25 11:30:54.147   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(33)
+12-25 11:30:54.461     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7442 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:30:54.506   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(4)
+12-25 11:30:54.868   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(32)
+12-25 11:30:54.986  7362  7391 I godot   : BP: fps=10 running=true ui_lock=0 cpu_ms=92.0 physics_ms=0.0 draws=105 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 11:30:55.153   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(107)
+12-25 11:30:55.233   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(45)
+12-25 11:30:55.509     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7445 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:30:55.546   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(53)
+12-25 11:30:55.767   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(13)
+12-25 11:30:56.567     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7448 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:30:56.439   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(35)
+12-25 11:30:56.510   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(36)
+12-25 11:30:56.948   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(59)
+12-25 11:30:57.261   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(33)
+12-25 11:30:57.653     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7451 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:30:57.789   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(2)
+12-25 11:30:58.051   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(22)
+12-25 11:30:58.138   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(6)
+12-25 11:30:58.370   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(110)
+12-25 11:30:58.704     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7454 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:30:58.488   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(42)
+12-25 11:30:59.395   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(56)
+12-25 11:30:59.756     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7457 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:30:59.704  1370  7461 I Vision  : Requesting optional module download of ocr.
+12-25 11:30:59.704  1370  7461 I Vision  : Checking for download completion for 379180 -- ocr
+12-25 11:30:59.753   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(24)
+12-25 11:30:59.948   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(24)
+12-25 11:31:00.002   697   697 D KeyguardClockSwitch: Updating clock: 1131
+12-25 11:31:00.022  7362  7391 I godot   : BP: fps=10 running=true ui_lock=0 cpu_ms=93.6 physics_ms=0.9 draws=105 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 11:31:00.802     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7462 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:01.837     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7465 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:01.816  7362  7391 I godot   : BP: exhibition open=true me=60 of 2156
+12-25 11:31:02.875     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7468 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:04.142     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=300000 cc=10 chg=a
+12-25 11:31:03.214  7362  7391 I chatty  : uid=10168(com.griffinrogersilver.bohemianparis) GLThread 491 identical 1 line
+12-25 11:31:04.599  7362  7391 I godot   : BP: exhibition open=true me=60 of 2156
+12-25 11:31:04.760   164   164 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-25 11:31:04.761  7473  7473 I Gralloc4: mapper 4.x is not supported
+12-25 11:31:04.768  7473  7473 D HostConnection: createUnique: call
+12-25 11:31:04.771  7473  7473 D HostConnection: HostConnection::get() New Host Connection established 0x7818985d5190, tid 7473
+12-25 11:31:04.795  7473  7473 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-25 11:31:05.243  7475  7475 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 11:31:05.246  7475  7475 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-25 11:31:05.246  7475  7475 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-25 11:31:05.246  7475  7475 I AndroidRuntime: Using default boot image
+12-25 11:31:05.246  7475  7475 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-25 11:31:05.246  7475  7475 I AndroidRuntime: Leaving lock profiling enabled
+12-25 11:31:05.247  7475  7475 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-25 11:31:05.249  7475  7475 I app_process: Core platform API reporting enabled, enforcing=false
+12-25 11:31:05.306  7475  7475 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-25 11:31:05.306  7475  7475 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-25 11:31:05.310  7475  7475 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-25 11:31:05.311  7475  7475 I app_process: The ClassLoaderContext is a special shared library.
+12-25 11:31:05.244  7475  7475 W app_process: type=1400 audit(0.0:133): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8429 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-25 11:31:05.334  7475  7475 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-25 11:31:05.337  7475  7475 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 11:31:05.342  7475  7475 D AndroidRuntime: Shutting down VM
+12-25 11:31:05.244  7475  7475 W app_process: type=1400 audit(0.0:134): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8429 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-25 11:31:05.244  7475  7475 I chatty  : uid=2000(shell) app_process identical 1 line
+12-25 11:31:05.244  7475  7475 W app_process: type=1400 audit(0.0:136): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8429 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-25 11:31:05.426  7362  7391 I godot   : BP: input Screen touched at ((380.0, 20.0)) with 0 touch points
+12-25 11:31:06.174  7362  7391 I godot   : BP: exhibition open=true me=60 of 2156
+12-25 11:31:06.823  7487  7487 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 11:31:06.846  7487  7487 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-25 11:31:06.846  7487  7487 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-25 11:31:06.846  7487  7487 I AndroidRuntime: Using default boot image
+12-25 11:31:06.847  7487  7487 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-25 11:31:06.847  7487  7487 I AndroidRuntime: Leaving lock profiling enabled
+12-25 11:31:06.847  7487  7487 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-25 11:31:06.848  7487  7487 I app_process: Core platform API reporting enabled, enforcing=false
+12-25 11:31:06.875   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(4)
+12-25 11:31:06.820  7487  7487 W app_process: type=1400 audit(0.0:137): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8429 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-25 11:31:06.907  7487  7487 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-25 11:31:06.913  7487  7487 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-25 11:31:06.918  7487  7487 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-25 11:31:06.918  7487  7487 I app_process: The ClassLoaderContext is a special shared library.
+12-25 11:31:06.924  7487  7487 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-25 11:31:06.927  7487  7487 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 11:31:06.844  7487  7487 W app_process: type=1400 audit(0.0:138): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8429 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-25 11:31:06.844  7487  7487 I chatty  : uid=2000(shell) app_process identical 1 line
+12-25 11:31:06.844  7487  7487 W app_process: type=1400 audit(0.0:140): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8429 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-25 11:31:07.073  7362  7391 I godot   : BP: input Screen touched at ((99.66667, 294.0)) with 0 touch points
+12-25 11:31:07.253  7362  7391 I godot   : BP: fps=6 running=true ui_lock=1 cpu_ms=181.2 physics_ms=0.0 draws=164 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 11:31:07.424  7362  7391 I godot   : BP: input Screen touched at ((99.66667, 294.0)) with 0 touch points
+12-25 11:31:07.639  7362  7391 I godot   : BP: exhibition open=true me=109 of 2156
+12-25 11:31:09.063  7362  7391 I godot   : BP: exhibition open=true me=212 of 2156
+12-25 11:31:09.716  1370  7501 I Vision  : Requesting optional module download of ocr.
+12-25 11:31:09.716  1370  7501 I Vision  : Checking for download completion for 389193 -- ocr
+12-25 11:31:09.930   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(52)
+12-25 11:31:10.572  7362  7391 I godot   : BP: exhibition open=true me=316 of 2156
+12-25 11:31:12.106  7362  7391 I godot   : BP: exhibition open=true me=418 of 2156
+12-25 11:31:13.618  7362  7391 I godot   : BP: exhibition open=true me=519 of 2156
+12-25 11:31:13.933  7487  7487 D AndroidRuntime: Shutting down VM
+12-25 11:31:13.935   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(26)
+12-25 11:31:14.413  7362  7391 I godot   : BP: fps=5 running=true ui_lock=1 cpu_ms=195.3 physics_ms=0.0 draws=174 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 11:31:15.275  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:15.460   164   164 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-25 11:31:15.460  7504  7504 I Gralloc4: mapper 4.x is not supported
+12-25 11:31:15.465  7504  7504 D HostConnection: createUnique: call
+12-25 11:31:15.465  7504  7504 D HostConnection: HostConnection::get() New Host Connection established 0x7d5bc1968150, tid 7504
+12-25 11:31:15.489  7504  7504 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-25 11:31:16.069     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7506 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:17.097     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7509 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:16.974  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:18.145     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7512 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:19.185     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7515 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:18.557  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:19.726  1370  7519 I Vision  : Requesting optional module download of ocr.
+12-25 11:31:19.726  1370  7519 I Vision  : Checking for download completion for 399202 -- ocr
+12-25 11:31:20.213     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7520 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:20.192  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:21.250     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7523 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:22.286     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7526 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:21.791  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:22.165  7362  7391 I godot   : BP: fps=5 running=true ui_lock=1 cpu_ms=195.7 physics_ms=0.0 draws=176 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 11:31:22.810   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(1)
+12-25 11:31:23.325     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7529 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:23.396  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:24.358     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7532 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:24.800  2053  2053 I BgTaskExecutorImpl: Starting EXCLUSIVE background task SEND_GSA_HOME_REQUEST.
+12-25 11:31:24.811  5103  5150 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+12-25 11:31:24.812  5103  5103 I Dialer  : RetryPolicy - Retry limit for com.android.voicemail.impl.ActivationTask@c065924 reached
+12-25 11:31:24.812  5103  5103 I Dialer  : RetryPolicy - committing deferred status: configuration_state=4
+12-25 11:31:24.829  5749  6524 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+12-25 11:31:24.830  5103  5103 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+12-25 11:31:24.854  2053  5987 E ApplicationPropertiesBu: Date 2021-12-06T00:00:00Z is out of expected range.
+12-25 11:31:24.857  2053  5987 E ApplicationPropertiesBu: Date 2022-02-15T00:00:00Z is out of expected range.
+12-25 11:31:24.857  2053  5987 E ApplicationPropertiesBu: Date 2022-02-22T00:00:00Z is out of expected range.
+12-25 11:31:24.859  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:24.957  1126  2239 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-25 11:31:24.963  1126  2239 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-25 11:31:24.963  1126  2239 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-25 11:31:24.980  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:25.409     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7538 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:25.462  1126  2239 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-25 11:31:25.463  1126  2239 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-25 11:31:25.463  1126  2239 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-25 11:31:25.900  1492  1492 I PhenotypeModule: PhenotypeModule.receiveBroadcast():356 onReceive() urgent = false
+12-25 11:31:25.900  1492  1492 I PhenotypeModule: PhenotypeModule.maybeFetchAndUpdate():167 maybeFetchAndUpdate: forceRefresh=false
+12-25 11:31:25.911  1126  2226 I SQLiteConnection: /data/user/0/com.google.android.gms/databases/phenotype.db-wal 1437912 bytes: Bigger than 1048576; truncating
+12-25 11:31:25.939  1492  7543 I PhenotypeModule: PhenotypeModule.handlePhenotypeConfigurationUpdates():332 Latency of updating configurations from phenotype (experiment v4): 0
+12-25 11:31:25.939  1492  7543 I PhenotypeModule: PhenotypeModule.handlePhenotypeConfigurationUpdates():257 Latency of updating configurations from phenotype (ExperimentV4): 0
+12-25 11:31:25.939  1492  7543 I PhenotypeModule: PhenotypeModule.lambda$fetchAndUpdate$3():215 fetchAndUpdate() : Success, hasFlags=true, flagCount=447, lastFetchStatus=December 25, 11:31 AM {reason=2, isFullFetch=false, success=true, isEmpty=false, isDelta=false, updatedFlagsCount=0, deletedFlagsCount=0, totalTime=38}
+12-25 11:31:25.985  2053  2053 W n       : Received update for unknown package com.google.android.googlequicksearchbox
+12-25 11:31:25.985  2053  2053 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
+12-25 11:31:26.020   493  1930 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10145; state: DISABLED
+12-25 11:31:26.020   493   535 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10145; state: DISABLED
+12-25 11:31:26.025   286   286 D Zygote  : Forked child process 7553
+12-25 11:31:26.026   493   535 I ActivityManager: Start proc 7553:com.google.android.apps.messaging/u0a145 for broadcast {com.google.android.apps.messaging/com.google.android.apps.messaging.shared.experiments.receiver.BuglePhenotypeBroadcastReceiver}
+12-25 11:31:26.027  1126  7548 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-25 11:31:26.027  1126  7548 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-25 11:31:26.027  1126  7548 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-25 11:31:26.031  7553  7553 W .apps.messagin: Unexpected CPU variant for X86 using defaults: x86_64
+12-25 11:31:26.033   390   404 I adbd    : jdwp connection from 7553
+12-25 11:31:26.055  7553  7553 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-25 11:31:26.055  1126  2239 I anhw    : Scheduling Phenotype for a PhenotypeSyncImmediately(15, com.google.android.googlequicksearchbox) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-25 11:31:26.056  7553  7553 I .apps.messagin: The ClassLoaderContext is a special shared library.
+12-25 11:31:26.058  7553  7553 I .apps.messagin: The ClassLoaderContext is a special shared library.
+12-25 11:31:26.058  7553  7553 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/app/PrebuiltBugle/lib/x86:/product/app/PrebuiltBugle/PrebuiltBugle.apk!/lib/x86:/product/lib:/system/product/lib
+12-25 11:31:26.071  7553  7553 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-25 11:31:26.071  7553  7553 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-25 11:31:26.082  7553  7553 I MultiDex: VM with version 2.1.0 has multidex support
+12-25 11:31:26.082  7553  7553 I MultiDex: install
+12-25 11:31:26.082  7553  7553 I MultiDex: VM has multidex support, MultiDex support library is disabled.
+12-25 11:31:26.082  7553  7553 I MultiDex: install
+12-25 11:31:26.082  7553  7553 I MultiDex: VM has multidex support, MultiDex support library is disabled.
+12-25 11:31:26.084  1126  7550 I anjv    : updateFromConfigurations using legacy put method [CONTEXT service_id=204 ]
+12-25 11:31:26.123  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-25 11:31:26.123  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-25 11:31:26.123  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-25 11:31:26.123  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-25 11:31:26.123  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-25 11:31:26.123  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-25 11:31:26.123  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-25 11:31:26.123  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-25 11:31:26.128  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-25 11:31:26.128  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-25 11:31:26.128  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-25 11:31:26.128  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-25 11:31:26.128  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-25 11:31:26.128  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-25 11:31:26.128  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-25 11:31:26.128  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-25 11:31:26.128  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-25 11:31:26.128  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-25 11:31:26.128  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-25 11:31:26.128  2053  7536 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-25 11:31:26.128  2053  7536 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__bloblobber_blob to integer.
+12-25 11:31:26.128  2053  7536 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__velour_jar to integer.
+12-25 11:31:26.147  7553  7553 I FirebaseInitProvider: FirebaseApp initialization successful
+12-25 11:31:26.150  7553  7577 I DynamiteModule: Considering local module com.google.android.gms.measurement.dynamite:13 and remote module com.google.android.gms.measurement.dynamite:0
+12-25 11:31:26.150  7553  7577 I DynamiteModule: Selected local version of com.google.android.gms.measurement.dynamite
+12-25 11:31:26.165  7553  7583 I TetheringManager: registerTetheringEventCallback:com.google.android.apps.messaging
+12-25 11:31:26.186  7553  7587 W LibraryVersion: Failed to get app version for libraryName: firebase-iid
+12-25 11:31:26.229  7553  7553 I adjo    : SslGuard completed installation.
+12-25 11:31:26.235  7553  7553 W .apps.messagin: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (greylist-max-o, reflection, denied)
+12-25 11:31:26.235  7553  7553 W .apps.messagin: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (greylist-max-o, reflection, denied)
+12-25 11:31:26.236  7553  7553 W .apps.messagin: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (greylist-max-o, reflection, denied)
+12-25 11:31:26.244  7553  7571 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-25 11:31:26.248  7553  7553 I Bugle   : BugleApplicationBase: Bugle version: 6.0.117 (xorn_rc10_alldpi.x86.phone)
+12-25 11:31:26.476     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7590 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:26.256  7553  7600 I Bugle   : GServicesValues:
+12-25 11:31:26.256  7553  7600 I Bugle   : bugle_enable_primes_battery_metrics: true
+12-25 11:31:26.256  7553  7600 I Bugle   : bugle_enable_primes_crash_metrics: true
+12-25 11:31:26.256  7553  7600 I Bugle   : bugle_enable_primes_latency_metrics: true
+12-25 11:31:26.256  7553  7600 I Bugle   : bugle_enable_primes_memory_metrics: true
+12-25 11:31:26.256  7553  7600 I Bugle   : bugle_enable_primes_network_metrics: true
+12-25 11:31:26.256  7553  7600 I Bugle   : bugle_enable_primes_package_metrics: true
+12-25 11:31:26.256  7553  7600 I Bugle   : bugle_max_telemetry_upload_retries: 10
+12-25 11:31:26.256  7553  7600 I Bugle   : bugle_sticker_set_list_version: 3
+12-25 11:31:26.269  7553  7595 I PrimesApiImpl: background initialization
+12-25 11:31:26.278  7553  7593 I CarrierServices: [105] wdp.b: Reinitialize CSLib Flags: com.google.android.ims.library
+12-25 11:31:26.293  7553  7553 D AppCompatDelegate: setDefaultNightMode. New:-1, Current:-100
+12-25 11:31:26.322  7553  7596 D CompatibilityChangeReporter: Compat change id reported: 147600208; UID 10145; state: ENABLED
+12-25 11:31:26.338  7553  7596 I BuglePhenotype: onReceive for bugle package [CONTEXT package_name="com.google.android.apps.messaging" ]
+12-25 11:31:26.344  1126  7550 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-25 11:31:26.344  1126  7550 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-25 11:31:26.344  1126  7550 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-25 11:31:26.351  7553  7600 W Bugle   : BuglePhoneNumberUtils: canonicalizeMccMnc: invalid mccmnc. mcc: null, mnc: null
+12-25 11:31:26.361  7553  7600 W Bugle   : Obsolete carrier config resource: smsToMmsTextThreshold res: 12, sys: -1
+12-25 11:31:26.366  7553  7593 I Bugle   : Initializing EmojiCompat
+12-25 11:31:26.369  1126  1144 I .gms.persisten: Background young concurrent copying GC freed 57376(2838KB) AllocSpace objects, 16(1188KB) LOS objects, 10% free, 19MB/22MB, paused 24us total 168.687ms
+12-25 11:31:26.397  1370  2703 I FontsContentProvider: Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts
+12-25 11:31:26.397  1370  2703 I FontsContentProvider: Query [Noto Color Emoji Compat] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false}
+12-25 11:31:26.408  7553  7553 W ConfigurationUpdatedRec: Received update for unknown package com.google.android.apps.messaging
+12-25 11:31:26.409  1370  2703 I FontsContentProvider: Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null}
+12-25 11:31:26.421  7553  7593 I BugleRcsEngine: [105] vwt.a: Initializing Carrier Services Library.
+12-25 11:31:26.421  7553  7593 I BugleRcsEngine: [105] wdp.b: Reinitialize CSLib Flags: com.google.android.ims.library
+12-25 11:31:26.426  7553  7598 I BugleRcsEngine: [109] xgu.<init>: Initializing SimStateTracker with multi-sim support
+12-25 11:31:26.426  7553  7598 I BugleRcsEngine: [109] xhb.<init>: Initializing SimStateTracker for single-sim device
+12-25 11:31:26.431  1370  3126 I FontsContentProvider: Pulling font file for id = 5, cache size = 5
+12-25 11:31:26.523  2053  7536 I BlobLobber: Canceling downloads: []
+12-25 11:31:26.529  2053  2053 I BgTaskExecutorImpl: Starting EXCLUSIVE background task BLOBLOBBER_SYNC.
+12-25 11:31:26.531  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:26.531  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:26.535  1370  3126 I FontsContentProvider: Pulling font file for id = 5, cache size = 5
+12-25 11:31:26.547  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-25 11:31:26.547  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-25 11:31:26.547  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-25 11:31:26.547  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-25 11:31:26.547  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-25 11:31:26.547  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-25 11:31:26.547  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-25 11:31:26.571  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-25 11:31:26.571  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-25 11:31:26.571  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-25 11:31:26.571  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-25 11:31:26.571  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-25 11:31:26.571  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-25 11:31:26.571  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-25 11:31:26.571  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-25 11:31:26.571  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-25 11:31:26.571  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-25 11:31:26.571  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-25 11:31:26.571  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-25 11:31:26.571  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-25 11:31:26.571  2053  2297 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__bloblobber_blob to integer.
+12-25 11:31:26.571  2053  2297 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__velour_jar to integer.
+12-25 11:31:26.630  2053  2329 I ModelDownloadListener: Schdedule model download
+12-25 11:31:26.632  2053  2330 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 11:31:26.632  2053  2330 I FedAssExpListener: Successfully processed experiments changed.
+12-25 11:31:26.663  7553  7570 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-25 11:31:26.672  7553  7614 W BugleRcsEngine: [122] xgu.a: Unexpected action: android.intent.action.ACTION_DEFAULT_VOICE_SUBSCRIPTION_CHANGED
+12-25 11:31:26.673  7553  7610 I BugleRcsEngine: [120] xgy.a: do not delay first event
+12-25 11:31:26.674  7553  7598 I BugleRcsEngine: [109] wdp.b: Reinitialize CSLib Flags: com.google.android.ims.library
+12-25 11:31:26.678  1126  1144 I .gms.persisten: Background concurrent copying GC freed 310001(12MB) AllocSpace objects, 34(2140KB) LOS objects, 49% free, 10MB/20MB, paused 48.875ms total 277.022ms
+12-25 11:31:26.682  2053  2053 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPDATE_HOTWORD_MODELS.
+12-25 11:31:26.695  2053  2053 I BgTaskExecutorImpl: Starting EXCLUSIVE background task ON_EXPERIMENTS_UPDATED.
+12-25 11:31:26.706  2053  7618 I ModelDownloadController: requestHotwordModelUpdate modelType-2 modelLocale-en-US
+12-25 11:31:26.707  2053  7618 I ModelDownloadController: shouldDownloadModel: modelLocale is en-US
+12-25 11:31:26.707  2053  7618 I ModelDownloadController: We already downloaded model from given location.
+12-25 11:31:26.707  2053  7618 I ModelDownloadController: Model download not requested.
+12-25 11:31:26.721  2053  2329 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-25 11:31:26.722  2053  2293 I SNBWorker: Updating bootstrap data
+12-25 11:31:26.735  2053  2293 I MonetActivityIntentUtil: Initialization data file not found
+12-25 11:31:26.736  2053  2293 W b       : Root proto not found when parsing Uri agsa:/data?type=searchnow.TYPE_SEARCHNOW
+12-25 11:31:26.736  2053  2293 W b       : Root proto not found in extras.
+12-25 11:31:26.742  2053  2053 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPDATE_LAUNCHER_SHORTCUT.
+12-25 11:31:26.747  7553  7600 I BugleRcsEngine: [111] xgy.a: SIM state event delay enabled: attempts 0, maxAttempts 3, delaySeconds 90 MSIM delayseconds 90, effective delay seconds 90
+12-25 11:31:26.749  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:26.749  2053  2293 I chatty  : uid=10123(com.google.android.googlequicksearchbox) EventBus0 identical 10 lines
+12-25 11:31:26.749  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:26.757  7553  7613 W BugleRcsEngine: [121] xgu.a: Unexpected action: android.intent.action.ACTION_DEFAULT_DATA_SUBSCRIPTION_CHANGED
+12-25 11:31:26.757  7553  7600 I BugleRcsEngine: [111] xgy.a: posted simEventProcessTask to handler with delay 90
+12-25 11:31:26.759  7553  7600 I BugleRcsEngine: [111] xgu.a: delay SIM event: android.intent.action.SIM_STATE_CHANGED, LOADED
+12-25 11:31:26.764  7553  7610 I BugleRcsEngine: [120] xgu.e: Processing an intent
+12-25 11:31:26.764  7553  7610 I BugleRcsEngine: [120] xgu.a: SIM state LOADED
+12-25 11:31:26.779  7553  7610 I BugleRcsEngine: [120] xgu.a: SIM changed: false. current id: hashed-pii:sim_id[[vTVCMUGjVI_F7R4Oo1UZaQU2sZg71SHGs3-sAfk2lb4]]; stored id: hashed-pii:sim_id[[vTVCMUGjVI_F7R4Oo1UZaQU2sZg71SHGs3-sAfk2lb4]]; isFiDevice: false; subId: 1; slotIndex: 0
+12-25 11:31:26.782  7553  7593 I BugleRcsEngine: [105] vwt.b: Initializing Carrier Services Logging.
+12-25 11:31:26.806  7553  7625 I BugleNetwork: DittoFcmTickleHandler: Handling firebase new token
+12-25 11:31:26.840  1370  5242 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32 [CONTEXT service_id=21 ]
+12-25 11:31:26.843  1370  2629 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33 [CONTEXT service_id=21 ]
+12-25 11:31:26.847  2053  2329 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-25 11:31:26.847  2053  2329 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-25 11:31:26.847  2053  2329 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-25 11:31:26.847  2053  2329 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-25 11:31:26.847  2053  2329 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-25 11:31:26.847  2053  2329 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-25 11:31:26.847  2053  2329 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-25 11:31:26.847  2053  2329 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.a(SourceFile:25)
+12-25 11:31:26.847  2053  2329 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(SourceFile:1)
+12-25 11:31:26.847  2053  2329 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.i.run(Unknown Source:2)
+12-25 11:31:26.847  2053  2329 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.l.a.l.call(Unknown Source:2)
+12-25 11:31:26.847  2053  2329 W CorpusConfigHelper: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-25 11:31:26.847  2053  2329 W CorpusConfigHelper: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
+12-25 11:31:26.847  2053  2329 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-25 11:31:26.847  2053  2329 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-25 11:31:26.847  2053  2329 W CorpusConfigHelper: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
+12-25 11:31:26.847  2053  2329 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:923)
+12-25 11:31:26.848  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:26.848  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:26.850  2053  2292 I EngineIdGenerator: Refusing EXCLUSIVE task 24, it is already pending. Try again in 359 seconds.
+12-25 11:31:26.850  3020  5068 I CarrierServices: [104] eav.a: Received Provisioning Event: [Bugle information (100)]
+12-25 11:31:26.850  3020  5068 I CarrierServices: [104] eav.a: JibeService is running, passing event to provisioning engine.
+12-25 11:31:26.852  3020  5068 I CarrierServices: [104] dqc.a: Handling Provisioning Event: [Bugle information (100)]
+12-25 11:31:26.853  3020  5068 I CarrierServices: [104] dsd.a: RcsAvailabilityManager: Calculating Rcs Availability
+12-25 11:31:26.853  2053  2330 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 11:31:26.868  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:26.871  2053  2297 I BlobLobber: Canceling downloads: []
+12-25 11:31:26.872  2053  2292 I ModelDownloadListener: Schdedule model download
+12-25 11:31:26.872  2053  2330 I FedAssExpListener: Successfully processed experiments changed.
+12-25 11:31:26.883  2053  2053 I BgTaskExecutorImpl: Starting EXCLUSIVE background task BLOBLOBBER_SYNC.
+12-25 11:31:26.885  7553  7593 I LogSaver: LogSaver new instance with filename: carrier_services
+12-25 11:31:26.915  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:26.915  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:26.919  2053  2053 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPDATE_HOTWORD_MODELS.
+12-25 11:31:26.921  2053  2292 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-25 11:31:26.922  1370  6424 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-25 11:31:26.923  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:26.924  2053  2293 I chatty  : uid=10123(com.google.android.googlequicksearchbox) EventBus0 identical 1 line
+12-25 11:31:26.924  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:26.951  2053  2292 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-25 11:31:26.951  2053  2292 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-25 11:31:26.951  2053  2292 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-25 11:31:26.951  2053  2292 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-25 11:31:26.951  2053  2292 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-25 11:31:26.951  2053  2292 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-25 11:31:26.951  2053  2292 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-25 11:31:26.951  2053  2292 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.a(SourceFile:25)
+12-25 11:31:26.951  2053  2292 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(SourceFile:1)
+12-25 11:31:26.951  2053  2292 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.i.run(Unknown Source:2)
+12-25 11:31:26.951  2053  2292 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.l.a.l.call(Unknown Source:2)
+12-25 11:31:26.951  2053  2292 W CorpusConfigHelper: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-25 11:31:26.951  2053  2292 W CorpusConfigHelper: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
+12-25 11:31:26.951  2053  2292 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-25 11:31:26.951  2053  2292 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-25 11:31:26.951  2053  2292 W CorpusConfigHelper: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
+12-25 11:31:26.951  2053  2292 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:923)
+12-25 11:31:26.962  7553  7598 W Bugle   : BuglePhoneNumberUtils: canonicalizeMccMnc: invalid mccmnc. mcc: null, mnc: null
+12-25 11:31:26.962  2053  7621 I ModelDownloadController: requestHotwordModelUpdate modelType-2 modelLocale-en-US
+12-25 11:31:26.962  2053  7621 I ModelDownloadController: shouldDownloadModel: modelLocale is en-US
+12-25 11:31:26.962  2053  7621 I ModelDownloadController: We already downloaded model from given location.
+12-25 11:31:26.962  2053  7621 I ModelDownloadController: Model download not requested.
+12-25 11:31:26.963  3020  5068 I CarrierServices: [104] dtf.b: Bugle has minimum required RCS permissions: true
+12-25 11:31:26.963  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:26.963  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:26.967  7553  7598 W Bugle   : Obsolete carrier config resource: smsToMmsTextThreshold res: 12, sys: -1
+12-25 11:31:26.983  1370  2629 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32 [CONTEXT service_id=21 ]
+12-25 11:31:26.987  1370  5242 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33 [CONTEXT service_id=21 ]
+12-25 11:31:26.987  7553  7610 I BugleRcsEngine: [120] xgu.k: Skipping writing to Msisdn because this is main bugle process.
+12-25 11:31:26.987  7553  7610 I BugleRcsEngine: [120] xgu.a: Skipping writing subId because this is main bugle process.
+12-25 11:31:26.988  7553  7610 I BugleRcsEngine: [120] xgu.a: Updated SIM info: currentSimId: hashed-pii:sim_id[[vTVCMUGjVI_F7R4Oo1UZaQU2sZg71SHGs3-sAfk2lb4]]; imsi: hashed-pii:imsi[[ZfXj8KzSbt55WH7s4LmgwzBiyEXIYMVn19h0l4CpF0w]]; rawMsisdn: hashed-pii:phone_number[[NznxYcOqbUZ1r_XM6fgpwAdR6_xLBxCmVup7U1g0DEc]]; formattedMsisdn: hashed-pii:phone_number[]; mccmnc: hashed-pii:sim_operator[[QqB0Wj3OJp92ZCYtGisKLEqmD5B93v6pH1L_t98ozKo]] isFiDevice: false; subId: 1; slotIndex: 0
+12-25 11:31:26.990  1370  2583 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30 [CONTEXT service_id=21 ]
+12-25 11:31:26.991  3020  5068 I CarrierServices: [104] dtf.a: Rcs is enabled from user settings: true
+12-25 11:31:26.994  3020  5068 I CarrierServices: [104] dtf.c: Bugle is default SMS app: true
+12-25 11:31:26.994  3020  5068 W CarrierServices: [104] dvk.a: No config URL. RCS will be disabled!
+12-25 11:31:27.012  7553  7610 I BugleRcsEngine: [120] xgu.a: Broadcasting Intent { act=com.google.android.ims.SIM_LOADED (has extras) }
+12-25 11:31:27.012  7553  7553 I Bugle   : SimChangeReceiver: action: com.google.android.ims.SIM_LOADED
+12-25 11:31:27.016  3020  5068 I CarrierServices: [104] ekb.b: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: false
+12-25 11:31:27.019  3020  5068 I CarrierServices: [104] chn.h: BindingManager: binding and reset P/H Flag stay same
+12-25 11:31:27.019  3020  5068 I CarrierServices: [104] dsd.a: RcsAvailabilityManager: Rcs Availability still DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)
+12-25 11:31:27.020  1370  6424 I Icing   : Usage reports ok 1, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-25 11:31:27.046  1370  6424 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-25 11:31:27.070  1370  6424 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-25 11:31:27.088  1370  6424 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-25 11:31:27.098  1370  6424 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-25 11:31:27.106  1370  6424 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-25 11:31:27.111  7553  7596 I BugleNetwork: RegistrationProvider: Refresh Tachyon Registration Now
+12-25 11:31:27.163  7553  7593 I BugleBackup: Registering preference change listener for "bugle".
+12-25 11:31:27.172  7553  7598 I BugleRcsEngine: [109] aeec.connect: Connecting SignupService
+12-25 11:31:27.173  7553  7598 I BugleRcsEngine: [109] aeec.connect: shouldUseCarrierServicesJibeService: true, CarrierServices rcs service found: true
+12-25 11:31:27.173  7553  7598 I BugleRcsEngine: [109] aeec.connect: Binding to JibeService in CarrierServices.
+12-25 11:31:27.177  1370  6424 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-25 11:31:27.198  7553  7553 I RcsClientLib: Service com.google.android.rcs.client.signup.SignupService connected. Will notify listeners: true
+12-25 11:31:27.200  3020  3405 I CarrierServices: [99] dsd.a: RcsAvailabilityManager: Calculating Rcs Availability
+12-25 11:31:27.202  3020  3405 I CarrierServices: [99] dtf.b: Bugle has minimum required RCS permissions: true
+12-25 11:31:27.205  1370  6424 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-25 11:31:27.209  3020  3405 I CarrierServices: [99] dtf.a: Rcs is enabled from user settings: true
+12-25 11:31:27.214  1370  6424 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-25 11:31:27.220  3020  3405 I CarrierServices: [99] dtf.c: Bugle is default SMS app: true
+12-25 11:31:27.223  3020  3405 W CarrierServices: [99] dvk.a: No config URL. RCS will be disabled!
+12-25 11:31:27.224  3020  3405 I CarrierServices: [99] ekb.b: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: false
+12-25 11:31:27.224  3020  3405 I CarrierServices: [99] chn.h: BindingManager: binding and reset P/H Flag stay same
+12-25 11:31:27.224  3020  3405 I CarrierServices: [99] dsd.a: RcsAvailabilityManager: Rcs Availability still DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)
+12-25 11:31:27.237  7553  7595 I BugleRcs: RcsAvailabilityUtilForProvisioningEngineV2: Get Updated RcsAvailability, RcsAvailability: DISABLED_VIA_GSERVICES, SimId: Redacted-20
+12-25 11:31:27.238  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting ChatSessionService
+12-25 11:31:27.238  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.chatsession.IChatSession: Service not registered: aeed@d51957b
+12-25 11:31:27.238  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@d51957b
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at koc.b(PG:36)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.238  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting EventService
+12-25 11:31:27.238  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.events.IEvent: Service not registered: aeed@8882bd6
+12-25 11:31:27.238  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@8882bd6
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at com.google.android.rcs.client.events.EventService.disconnect(PG:7)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at koc.b(PG:37)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.238  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting ContactsService
+12-25 11:31:27.238  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.contacts.IContactsManagement: Service not registered: aeed@780cd44
+12-25 11:31:27.238  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@780cd44
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at koc.b(PG:38)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.238  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting FileTransferService
+12-25 11:31:27.238  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.filetransfer.IFileTransfer: Service not registered: aeed@332f62
+12-25 11:31:27.238  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@332f62
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at koc.b(PG:39)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.238  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.238  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting LocationSharingService
+12-25 11:31:27.239  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.locationsharing.ILocationSharing: Service not registered: aeed@35f79b0
+12-25 11:31:27.239  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@35f79b0
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at koc.b(PG:40)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.239  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting ImsConnectionTrackerService
+12-25 11:31:27.239  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.ims.IImsConnectionTracker: Service not registered: aeed@698dfae
+12-25 11:31:27.239  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@698dfae
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at koc.b(PG:41)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.239  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting RcsProfileService
+12-25 11:31:27.239  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.profile.IRcsProfile: Service not registered: aeed@73a80dc
+12-25 11:31:27.239  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@73a80dc
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at koc.b(PG:42)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.239  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting BusinessInfoService
+12-25 11:31:27.239  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.businessinfo.IBusinessInfo: Service not registered: aeed@f9748ba
+12-25 11:31:27.239  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@f9748ba
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at koc.b(PG:43)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.239  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting RcsMessagingService
+12-25 11:31:27.239  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.rcs.client.messaging.IMessaging: Service not registered: aeed@45ccec8
+12-25 11:31:27.239  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@45ccec8
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at koc.b(PG:44)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.239  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting TransportControlService
+12-25 11:31:27.239  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.transportcontrol.ITransportControl: Service not registered: aeed@ce13686
+12-25 11:31:27.239  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@ce13686
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at koc.b(PG:45)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.239  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.239  7553  7553 W BugleRcs: disconnecting from all Rcs Services
+12-25 11:31:27.241  7553  7595 I BugleRcsEngine: [107] aeec.disconnect: Disconnecting SignupService
+12-25 11:31:27.253  7553  7593 I BugleRcs: RcsAvailabilityUtilForProvisioningEngineV2: success updating RCS availability async
+12-25 11:31:27.277  7553  7553 I BugleRcsEngine: [2] wdp.b: Reinitialize CSLib Flags: com.google.android.ims.library
+12-25 11:31:27.283  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:27.286  7553  7585 I FA      : App measurement initialized, version: 25018
+12-25 11:31:27.286  7553  7585 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-25 11:31:27.286  7553  7585 I FA      : To enable faster debug mode event logging run:
+12-25 11:31:27.286  7553  7585 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.messaging
+12-25 11:31:27.290  2053  7626 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
+12-25 11:31:27.304  3020  5068 I CarrierServices: [104] eav.a: Received Provisioning Event: [Bugle information (100)]
+12-25 11:31:27.304  3020  5068 I CarrierServices: [104] eav.a: JibeService is running, passing event to provisioning engine.
+12-25 11:31:27.304  3020  5068 I CarrierServices: [104] dqc.a: Handling Provisioning Event: [Bugle information (100)]
+12-25 11:31:27.304  3020  5068 I CarrierServices: [104] dsd.a: RcsAvailabilityManager: Calculating Rcs Availability
+12-25 11:31:27.306  3020  5068 I CarrierServices: [104] dtf.b: Bugle has minimum required RCS permissions: true
+12-25 11:31:27.319  3020  5068 I CarrierServices: [104] dtf.a: Rcs is enabled from user settings: true
+12-25 11:31:27.322  3020  5068 I CarrierServices: [104] dtf.c: Bugle is default SMS app: true
+12-25 11:31:27.323  3020  5068 W CarrierServices: [104] dvk.a: No config URL. RCS will be disabled!
+12-25 11:31:27.324  3020  5068 I CarrierServices: [104] ekb.b: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: false
+12-25 11:31:27.324  3020  5068 I CarrierServices: [104] chn.h: BindingManager: binding and reset P/H Flag stay same
+12-25 11:31:27.324  3020  5068 I CarrierServices: [104] dsd.a: RcsAvailabilityManager: Rcs Availability still DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)
+12-25 11:31:27.561     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7632 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:27.396  7553  7605 I BugleNetwork: RegistrationProvider: Tachyon registration token is null, ignore immediate refresh
+12-25 11:31:27.396  7553  7605 I BugleNetwork: DittoFcmTickleHandler: Successfully handled firebase new token.
+12-25 11:31:27.640  7553  7596 I BugleRcsEngine: [108] aeec.connect: Connecting SignupService
+12-25 11:31:27.641  7553  7596 I BugleRcsEngine: [108] aeec.connect: shouldUseCarrierServicesJibeService: true, CarrierServices rcs service found: true
+12-25 11:31:27.641  7553  7596 I BugleRcsEngine: [108] aeec.connect: Binding to JibeService in CarrierServices.
+12-25 11:31:27.664  1126  1144 I .gms.persisten: Background young concurrent copying GC freed 99226(5175KB) AllocSpace objects, 77(3912KB) LOS objects, 29% free, 14MB/20MB, paused 25us total 180.901ms
+12-25 11:31:27.666  7553  7553 I RcsClientLib: Service com.google.android.rcs.client.signup.SignupService connected. Will notify listeners: true
+12-25 11:31:27.667  3020  3087 I CarrierServices: [62] dsd.a: RcsAvailabilityManager: Calculating Rcs Availability
+12-25 11:31:27.672  3020  3087 I CarrierServices: [62] dtf.b: Bugle has minimum required RCS permissions: true
+12-25 11:31:27.678  3020  3087 I CarrierServices: [62] dtf.a: Rcs is enabled from user settings: true
+12-25 11:31:27.681  3020  3087 I CarrierServices: [62] dtf.c: Bugle is default SMS app: true
+12-25 11:31:27.682  3020  3087 W CarrierServices: [62] dvk.a: No config URL. RCS will be disabled!
+12-25 11:31:27.683  3020  3087 I CarrierServices: [62] ekb.b: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: false
+12-25 11:31:27.684  3020  3087 I CarrierServices: [62] chn.h: BindingManager: binding and reset P/H Flag stay same
+12-25 11:31:27.684  3020  3087 I CarrierServices: [62] dsd.a: RcsAvailabilityManager: Rcs Availability still DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)
+12-25 11:31:27.685  7553  7598 I BugleRcs: RcsAvailabilityUtilForProvisioningEngineV2: Get Updated RcsAvailability, RcsAvailability: DISABLED_VIA_GSERVICES, SimId: Redacted-20
+12-25 11:31:27.685  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting ChatSessionService
+12-25 11:31:27.685  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.chatsession.IChatSession: Service not registered: aeed@d51957b
+12-25 11:31:27.685  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@d51957b
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at koc.b(PG:36)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.685  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting EventService
+12-25 11:31:27.685  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.events.IEvent: Service not registered: aeed@8882bd6
+12-25 11:31:27.685  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@8882bd6
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at com.google.android.rcs.client.events.EventService.disconnect(PG:7)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at koc.b(PG:37)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.685  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting ContactsService
+12-25 11:31:27.685  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.contacts.IContactsManagement: Service not registered: aeed@780cd44
+12-25 11:31:27.685  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@780cd44
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at koc.b(PG:38)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.685  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.685  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting FileTransferService
+12-25 11:31:27.685  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.filetransfer.IFileTransfer: Service not registered: aeed@332f62
+12-25 11:31:27.686  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@332f62
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at koc.b(PG:39)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.686  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting LocationSharingService
+12-25 11:31:27.686  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.locationsharing.ILocationSharing: Service not registered: aeed@35f79b0
+12-25 11:31:27.686  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@35f79b0
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at koc.b(PG:40)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.686  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting ImsConnectionTrackerService
+12-25 11:31:27.686  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.ims.IImsConnectionTracker: Service not registered: aeed@698dfae
+12-25 11:31:27.686  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@698dfae
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at koc.b(PG:41)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.686  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting RcsProfileService
+12-25 11:31:27.686  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.profile.IRcsProfile: Service not registered: aeed@73a80dc
+12-25 11:31:27.686  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@73a80dc
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at koc.b(PG:42)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.686  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting BusinessInfoService
+12-25 11:31:27.686  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.businessinfo.IBusinessInfo: Service not registered: aeed@f9748ba
+12-25 11:31:27.686  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@f9748ba
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at koc.b(PG:43)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.686  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting RcsMessagingService
+12-25 11:31:27.686  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.rcs.client.messaging.IMessaging: Service not registered: aeed@45ccec8
+12-25 11:31:27.686  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@45ccec8
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at koc.b(PG:44)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.686  7553  7553 I BugleRcsEngine: [2] aeec.disconnect: Disconnecting TransportControlService
+12-25 11:31:27.686  7553  7553 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.transportcontrol.ITransportControl: Service not registered: aeed@ce13686
+12-25 11:31:27.686  7553  7553 W RcsClientLib: java.lang.IllegalArgumentException: Service not registered: aeed@ce13686
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at aeec.b(PG:43)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at aeec.disconnect(PG:41)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at koc.b(PG:45)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at kof.a(PG:38)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at riw.a(PG:43)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at rif.run(Unknown Source:1)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at afou.run(PG:3)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:27.686  7553  7553 W RcsClientLib: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:27.686  7553  7553 W BugleRcs: disconnecting from all Rcs Services
+12-25 11:31:27.688  7553  7598 I BugleRcsEngine: [109] aeec.disconnect: Disconnecting SignupService
+12-25 11:31:27.689  7553  7598 I BugleRcs: RcsAvailabilityUtilForProvisioningEngineV2: success updating RCS availability async
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__bloblobber_blob to integer.
+12-25 11:31:27.701  2053  2330 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__velour_jar to integer.
+12-25 11:31:27.727  3020  5068 I CarrierServices: [104] eav.a: Received Provisioning Event: [Bugle information (100)]
+12-25 11:31:27.727  3020  5068 I CarrierServices: [104] eav.a: JibeService is running, passing event to provisioning engine.
+12-25 11:31:27.727  3020  5068 I CarrierServices: [104] dqc.a: Handling Provisioning Event: [Bugle information (100)]
+12-25 11:31:27.727  3020  5068 I CarrierServices: [104] dsd.a: RcsAvailabilityManager: Calculating Rcs Availability
+12-25 11:31:27.728  3020  5068 I CarrierServices: [104] dtf.b: Bugle has minimum required RCS permissions: true
+12-25 11:31:27.732  3020  5068 I CarrierServices: [104] dtf.a: Rcs is enabled from user settings: true
+12-25 11:31:27.735  3020  5068 I CarrierServices: [104] dtf.c: Bugle is default SMS app: true
+12-25 11:31:27.742  3020  5068 W CarrierServices: [104] dvk.a: No config URL. RCS will be disabled!
+12-25 11:31:27.742  3020  5068 I CarrierServices: [104] ekb.b: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: false
+12-25 11:31:27.751  3020  5068 I CarrierServices: [104] chn.h: BindingManager: binding and reset P/H Flag stay same
+12-25 11:31:27.751  3020  5068 I CarrierServices: [104] dsd.a: RcsAvailabilityManager: Rcs Availability still DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)
+12-25 11:31:27.761  2053  2329 I EngineIdGenerator: Refusing EXCLUSIVE task 24, it is already pending. Try again in 358 seconds.
+12-25 11:31:27.772  2053  2329 I ModelDownloadListener: Schdedule model download
+12-25 11:31:27.776  2053  2297 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 11:31:27.776  2053  2297 I FedAssExpListener: Successfully processed experiments changed.
+12-25 11:31:27.777  2053  2053 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPDATE_HOTWORD_MODELS.
+12-25 11:31:27.779  2053  2329 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-25 11:31:27.784  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:27.784  2053  2293 I chatty  : uid=10123(com.google.android.googlequicksearchbox) EventBus0 identical 1 line
+12-25 11:31:27.784  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:27.786  2053  7626 I ModelDownloadController: requestHotwordModelUpdate modelType-2 modelLocale-en-US
+12-25 11:31:27.790  2053  7626 I ModelDownloadController: shouldDownloadModel: modelLocale is en-US
+12-25 11:31:27.790  2053  7626 I ModelDownloadController: We already downloaded model from given location.
+12-25 11:31:27.790  2053  7626 I ModelDownloadController: Model download not requested.
+12-25 11:31:27.791  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:27.791  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:27.797  2053  2329 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-25 11:31:27.797  2053  2329 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-25 11:31:27.797  2053  2329 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-25 11:31:27.797  2053  2329 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-25 11:31:27.797  2053  2329 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-25 11:31:27.797  2053  2329 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-25 11:31:27.797  2053  2329 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-25 11:31:27.797  2053  2329 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.a(SourceFile:25)
+12-25 11:31:27.797  2053  2329 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(SourceFile:1)
+12-25 11:31:27.797  2053  2329 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.i.run(Unknown Source:2)
+12-25 11:31:27.797  2053  2329 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.l.a.l.call(Unknown Source:2)
+12-25 11:31:27.797  2053  2329 W CorpusConfigHelper: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-25 11:31:27.797  2053  2329 W CorpusConfigHelper: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
+12-25 11:31:27.797  2053  2329 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-25 11:31:27.797  2053  2329 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-25 11:31:27.797  2053  2329 W CorpusConfigHelper: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
+12-25 11:31:27.797  2053  2329 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:923)
+12-25 11:31:27.805  1370  2629 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32 [CONTEXT service_id=21 ]
+12-25 11:31:27.806  1370  5242 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33 [CONTEXT service_id=21 ]
+12-25 11:31:27.814  1370  6424 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-25 11:31:27.824  1370  6424 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-25 11:31:27.825  1370  6424 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-25 11:31:27.833  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:27.835  1370  6424 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-25 11:31:28.691     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7637 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:28.604  1126  7607 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-25 11:31:28.604  1126  7607 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-25 11:31:28.604  1126  7607 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-25 11:31:28.725  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:29.107  1126  7607 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-25 11:31:29.107  1126  7607 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@201817023@20.18.17 (040800-311416286):2)
+12-25 11:31:29.107  1126  7607 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@201817023@20.18.17 (040800-311416286):0)
+12-25 11:31:29.446  1492  1492 I PhenotypeModule: PhenotypeModule.receiveBroadcast():356 onReceive() urgent = false
+12-25 11:31:29.446  1492  1492 I PhenotypeModule: PhenotypeModule.maybeFetchAndUpdate():167 maybeFetchAndUpdate: forceRefresh=false
+12-25 11:31:29.451  1126  7607 I anhw    : Scheduling adaptive one off task with window [14400, 604800] in seconds [CONTEXT service_id=51 ]
+12-25 11:31:29.459  1492  7542 I PhenotypeModule: PhenotypeModule.handlePhenotypeConfigurationUpdates():332 Latency of updating configurations from phenotype (experiment v4): 0
+12-25 11:31:29.459  1492  7542 I PhenotypeModule: PhenotypeModule.handlePhenotypeConfigurationUpdates():257 Latency of updating configurations from phenotype (ExperimentV4): 0
+12-25 11:31:29.461  1492  7542 I PhenotypeModule: PhenotypeModule.lambda$fetchAndUpdate$3():215 fetchAndUpdate() : Success, hasFlags=true, flagCount=447, lastFetchStatus=December 25, 11:31 AM {reason=2, isFullFetch=false, success=true, isEmpty=false, isDelta=false, updatedFlagsCount=0, deletedFlagsCount=0, totalTime=12}
+12-25 11:31:29.477  2053  2053 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
+12-25 11:31:29.492  1126  7550 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-25 11:31:29.492  1126  7550 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-25 11:31:29.493  1126  7550 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-25 11:31:29.503  7553  7596 I BuglePhenotype: onReceive for bugle package [CONTEXT package_name="com.google.android.apps.messaging" ]
+12-25 11:31:29.512  7553  7553 W ConfigurationUpdatedRec: Received update for unknown package com.google.android.apps.messaging
+12-25 11:31:29.525  1126  7549 I anjv    : updateFromConfigurations using legacy put method [CONTEXT service_id=204 ]
+12-25 11:31:29.771     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7643 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:29.623  1126  7549 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-25 11:31:29.623  1126  7549 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-25 11:31:29.625  1126  7549 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-25 11:31:29.698  3020  5068 I CarrierServices: [104] eav.a: Received Provisioning Event: [Bugle information (100)]
+12-25 11:31:29.698  3020  5068 I CarrierServices: [104] eav.a: JibeService is running, passing event to provisioning engine.
+12-25 11:31:29.699  3020  5068 I CarrierServices: [104] dqc.a: Handling Provisioning Event: [Bugle information (100)]
+12-25 11:31:29.699  3020  5068 I CarrierServices: [104] dsd.a: RcsAvailabilityManager: Calculating Rcs Availability
+12-25 11:31:29.701  3020  5068 I CarrierServices: [104] dtf.b: Bugle has minimum required RCS permissions: true
+12-25 11:31:29.706  3020  5068 I CarrierServices: [104] dtf.a: Rcs is enabled from user settings: true
+12-25 11:31:29.712  3020  5068 I CarrierServices: [104] dtf.c: Bugle is default SMS app: true
+12-25 11:31:29.714  3020  5068 W CarrierServices: [104] dvk.a: No config URL. RCS will be disabled!
+12-25 11:31:29.717  3020  5068 I CarrierServices: [104] ekb.b: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: false
+12-25 11:31:29.717  3020  5068 I CarrierServices: [104] chn.h: BindingManager: binding and reset P/H Flag stay same
+12-25 11:31:29.717  3020  5068 I CarrierServices: [104] dsd.a: RcsAvailabilityManager: Rcs Availability still DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)
+12-25 11:31:29.727  1370  7519 I Vision  : Requesting optional module download of ocr.
+12-25 11:31:29.728  1370  7519 I Vision  : Checking for download completion for 409204 -- ocr
+12-25 11:31:29.756  1370  7649 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-25 11:31:29.756   493   989 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-25 11:31:29.758  1370  7519 I MdiSyncModule: flag handling is skipping irrelevant intent.
+12-25 11:31:29.760  1370  7649 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-25 11:31:29.761   493  1930 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@a4aef49
+12-25 11:31:29.761  1370  2215 E GmsClient: unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+12-25 11:31:29.764  1126  7549 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Updating password complexity components state.
+12-25 11:31:29.764  1126  7549 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-25 11:31:29.768  1126  7548 I PTCommittedOperation: Receive new configuration for com.google.android.gms.clearcut.public
+12-25 11:31:29.771  1126  7549 I Auth    : [AuthManaged,PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__bloblobber_blob to integer.
+12-25 11:31:29.830  2053  2297 W PhenotypeToGsaConfigs: Can't format flag bindle_flags__velour_jar to integer.
+12-25 11:31:29.867  5103  5103 I Dialer  : VvmTaskExecutor - Stopping service
+12-25 11:31:29.867  5103  5103 I Dialer  : VvmTaskExecutor - finishing Job
+12-25 11:31:29.867  5103  5103 I Dialer  : TaskSchedulerJobService - finishing job
+12-25 11:31:29.873  5103  5103 I Dialer  : JobFinishedPoller.run - Job finished
+12-25 11:31:29.873  5103  5103 I Dialer  : VvmTaskExecutor - terminated
+12-25 11:31:29.874  2053  2329 I EngineIdGenerator: Refusing EXCLUSIVE task 24, it is already pending. Try again in 356 seconds.
+12-25 11:31:29.875  2053  2329 I ModelDownloadListener: Schdedule model download
+12-25 11:31:29.878  2053  2330 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-25 11:31:29.880  2053  2330 I FedAssExpListener: Successfully processed experiments changed.
+12-25 11:31:29.883  2053  2329 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-25 11:31:29.883  2053  2053 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPDATE_HOTWORD_MODELS.
+12-25 11:31:29.889  2053  6990 I ModelDownloadController: requestHotwordModelUpdate modelType-2 modelLocale-en-US
+12-25 11:31:29.889  2053  6990 I ModelDownloadController: shouldDownloadModel: modelLocale is en-US
+12-25 11:31:29.889  2053  6990 I ModelDownloadController: We already downloaded model from given location.
+12-25 11:31:29.889  2053  6990 I ModelDownloadController: Model download not requested.
+12-25 11:31:29.896  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:29.896  2053  2293 I chatty  : uid=10123(com.google.android.googlequicksearchbox) EventBus0 identical 3 lines
+12-25 11:31:29.896  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:29.900  2053  2329 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-25 11:31:29.900  2053  2329 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-25 11:31:29.900  2053  2329 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-25 11:31:29.900  2053  2329 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-25 11:31:29.900  2053  2329 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-25 11:31:29.900  2053  2329 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-25 11:31:29.900  2053  2329 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-25 11:31:29.900  2053  2329 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.a(SourceFile:25)
+12-25 11:31:29.900  2053  2329 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(SourceFile:1)
+12-25 11:31:29.900  2053  2329 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.i.run(Unknown Source:2)
+12-25 11:31:29.900  2053  2329 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.l.a.l.call(Unknown Source:2)
+12-25 11:31:29.900  2053  2329 W CorpusConfigHelper: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-25 11:31:29.900  2053  2329 W CorpusConfigHelper: 	at com.google.apps.tiktok.concurrent.aq.run(SourceFile:1)
+12-25 11:31:29.900  2053  2329 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-25 11:31:29.900  2053  2329 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-25 11:31:29.900  2053  2329 W CorpusConfigHelper: 	at com.google.apps.tiktok.concurrent.f.run(Unknown Source:3)
+12-25 11:31:29.900  2053  2329 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:923)
+12-25 11:31:29.933  1370  2629 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32 [CONTEXT service_id=21 ]
+12-25 11:31:29.934  1370  5242 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33 [CONTEXT service_id=21 ]
+12-25 11:31:29.939  1370  6424 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-25 11:31:29.976  2053  2293 W SearchServiceCore: Abort, client detached.
+12-25 11:31:30.013  1370  6424 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-25 11:31:30.015  1370  6424 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-25 11:31:30.026  1370  6424 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-25 11:31:30.443  7362  7391 I godot   : BP: fps=4 running=true ui_lock=1 cpu_ms=236.1 physics_ms=0.0 draws=176 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 11:31:30.474  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:30.834     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7671 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:31.100  7553  7572 I .apps.messagin: Waiting for a blocking GC ProfileSaver
+12-25 11:31:31.115  7553  7572 I .apps.messagin: WaitForGcToComplete blocked ProfileSaver on ClassLinker for 14.524ms
+12-25 11:31:31.296  7553  7595 V AssistantIntegClient: #getAssistantConfig()
+12-25 11:31:31.306  7553  7596 I BugleJobs: Scheduling IcingMonitoringJobService [CONTEXT class_name="IcingMonitoringUtils" ]
+12-25 11:31:31.314  7553  7595 I BugleNetwork: Startup: registering tachyon.
+12-25 11:31:31.315  7553  7595 I BugleNetwork: Startup: registering tachyon for phone.
+12-25 11:31:31.315  7553  7595 I BugleNetwork: Profile service is not connected at startup task.
+12-25 11:31:31.327  7553  7630 I GnpSdk  : [PhenotypeManagerImpl] Phenotype registration SUCCESS
+12-25 11:31:31.338  7553  7615 W AssistantConfig: appIntegrationDataInBase64 is null
+12-25 11:31:31.339  7553  7553 D CompatibilityChangeReporter: Compat change id reported: 119147584; UID 10145; state: DISABLED
+12-25 11:31:31.357  7553  7631 D MDD WorkManagerTaskScheduler: Scheduling periodic tasks for MDD lib MDD.CHARGING.PERIODIC.TASK 21600
+12-25 11:31:31.361  7553  7596 I Bugle   : VerifiedSmsStartupTask: Checking if Verified SMS tasks should be enqueued. feature enabled: false, eligible: false, C11N: false
+12-25 11:31:31.361  7553  7596 I Bugle   : VerifiedSmsStartupTask: Not enqueuing Verified SMS periodic task, Verified SMS is disabled.
+12-25 11:31:31.361  7553  7605 I Bugle   : VerifiedSmsStartupTask: Not calling C11N to get phone numbers.
+12-25 11:31:31.362  7553  7631 D MDD WorkManagerTaskScheduler: Scheduling periodic tasks for MDD lib MDD.MAINTENANCE.PERIODIC.GCM.TASK 86400
+12-25 11:31:31.364  7553  7631 D MDD WorkManagerTaskScheduler: Scheduling periodic tasks for MDD lib MDD.CELLULAR.CHARGING.PERIODIC.TASK 21600
+12-25 11:31:31.370  7553  7631 D MDD WorkManagerTaskScheduler: Scheduling periodic tasks for MDD lib MDD.WIFI.CHARGING.PERIODIC.TASK 21600
+12-25 11:31:31.370  7553  7631 I BugleMDD: MddBackgroundStartupTask: Scheduled MDD periodic tasks.
+12-25 11:31:31.385  7553  7596 D MDD WorkManagerTaskScheduler: Successfully updated periodic tasks for MDD lib MDD.WIFI.CHARGING.PERIODIC.TASK 21600
+12-25 11:31:31.385  7553  7596 D MDD WorkManagerTaskScheduler: Successfully updated periodic tasks for MDD lib MDD.CELLULAR.CHARGING.PERIODIC.TASK 21600
+12-25 11:31:31.385  7553  7596 D MDD WorkManagerTaskScheduler: Successfully updated periodic tasks for MDD lib MDD.MAINTENANCE.PERIODIC.GCM.TASK 86400
+12-25 11:31:31.385  7553  7596 D MDD WorkManagerTaskScheduler: Successfully updated periodic tasks for MDD lib MDD.CHARGING.PERIODIC.TASK 21600
+12-25 11:31:31.389  7553  7593 I DynamiteModule: Considering local module com.google.android.gms.cronet_dynamite:0 and remote module com.google.android.gms.cronet_dynamite:1311
+12-25 11:31:31.389  7553  7593 I DynamiteModule: Selected remote version of com.google.android.gms.cronet_dynamite, version >= 1311
+12-25 11:31:31.389  7553  7593 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils
+12-25 11:31:31.464  7553  7595 I .apps.messagin: IncrementDisableThreadFlip blocked for 19.769ms
+12-25 11:31:31.465  7553  7593 I DynamiteLoaderV2: [70] Cronetdynamite
+12-25 11:31:31.466  7553  7593 W .apps.messagin: Unsupported class loader
+12-25 11:31:31.481  7553  7593 W .apps.messagin: Unsupported class loader
+12-25 11:31:31.481  7553  7593 I .apps.messagin: Waiting for a blocking GC ClassLinker
+12-25 11:31:31.481   493  1929 E system_server: Invalid class loader spec: =UnsupportedClassLoaderContext=
+12-25 11:31:31.481   493  1929 E PackageDexUsage: Unsupported context?
+12-25 11:31:31.483  6262  6314 I DynamiteModule: Considering local module com.google.android.gms.googlecertificates:4 and remote module com.google.android.gms.googlecertificates:4
+12-25 11:31:31.483  6262  6314 I DynamiteModule: Selected local version of com.google.android.gms.googlecertificates
+12-25 11:31:31.496  7553  7593 I .apps.messagin: Waiting for a blocking GC ClassLinker
+12-25 11:31:31.605  6262  6314 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-25 11:31:31.605  6262  6314 E libc    : Access denied finding property "service.adb.tls.port"
+12-25 11:31:31.564  6262  6262 W Binder:6262_4: type=1400 audit(0.0:141): avc: denied { read } for name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=8520 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-25 11:31:31.662  7553  7593 I .apps.messagin: WaitForGcToComplete blocked ClassLinker on RunEmptyCheckpoint for 181.232ms
+12-25 11:31:31.681  3020  5068 I CarrierServices: [104] eav.a: Received Provisioning Event: [Bugle information (100)]
+12-25 11:31:31.681  3020  5068 I CarrierServices: [104] eav.a: JibeService is running, passing event to provisioning engine.
+12-25 11:31:31.681  3020  5068 I CarrierServices: [104] dqc.a: Handling Provisioning Event: [Bugle information (100)]
+12-25 11:31:31.681  3020  5068 I CarrierServices: [104] dsd.a: RcsAvailabilityManager: Calculating Rcs Availability
+12-25 11:31:31.683  3020  5068 I CarrierServices: [104] dtf.b: Bugle has minimum required RCS permissions: true
+12-25 11:31:31.687   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(32)
+12-25 11:31:31.694  3020  5068 I CarrierServices: [104] dtf.a: Rcs is enabled from user settings: true
+12-25 11:31:31.920     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7688 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:31.702  3020  5068 I CarrierServices: [104] dtf.c: Bugle is default SMS app: true
+12-25 11:31:31.600  6262  6262 W Binder:6262_4: type=1400 audit(0.0:142): avc: denied { read } for name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=8380 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-25 11:31:31.717  3020  5068 W CarrierServices: [104] dvk.a: No config URL. RCS will be disabled!
+12-25 11:31:31.717  3020  5068 I CarrierServices: [104] ekb.b: Checking if using CarrierServices.apk is possible. Enabled: true, isAtLeastM: true, runningInsideBugle: false
+12-25 11:31:31.718  3020  5068 I CarrierServices: [104] chn.h: BindingManager: binding and reset P/H Flag stay same
+12-25 11:31:31.718  3020  5068 I CarrierServices: [104] dsd.a: RcsAvailabilityManager: Rcs Availability still DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)
+12-25 11:31:31.730   493  1539 D ConnectivityService: requestNetwork for uid/pid:10145/7553 NetworkRequest [ TRACK_DEFAULT id=40, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10145 AdministratorUids: [] RequestorUid: 10145 RequestorPackageName: com.google.android.apps.messaging] ]
+12-25 11:31:31.731   493   640 D ConnectivityService: NetReassign [40 : null → 101]
+12-25 11:31:31.731   493   636 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=40, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10145 AdministratorUids: [] RequestorUid: 10145 RequestorPackageName: com.google.android.apps.messaging] ] with score 60 and providerId 3
+12-25 11:31:31.731   493   636 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=40, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10145 AdministratorUids: [] RequestorUid: 10145 RequestorPackageName: com.google.android.apps.messaging] ] with score 60 and providerId 3
+12-25 11:31:31.732  1032  1032 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=40, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10145 AdministratorUids: [] RequestorUid: 10145 RequestorPackageName: com.google.android.apps.messaging] ] with score 60 and providerId 3
+12-25 11:31:31.735   493   640 D ConnectivityService: NetReassign [no changes]
+12-25 11:31:31.736   697   697 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-25 11:31:31.737  1032  1032 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-25 11:31:31.737  1032  1032 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-25 11:31:31.737   697   697 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=T-Mobile nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@26182dc mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-25 11:31:31.771  7553  7593 I cr_CronetLibraryLoader: Cronet version: 81.0.4044.96, arch: i686
+12-25 11:31:32.148  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:32.283   493  1539 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=7553 uid=10145 pkg=com.google.android.apps.messaging startFg?=false
+12-25 11:31:32.284  7553  7553 W BugleDataModel: ActionExecutorImpl: Action started execution, but we can't guarantee it will complete, the app may be killed. Action: class com.google.android.apps.messaging.shared.datamodel.action.FixupMessageStatusOnStartupAction-FixupMessageStatusOnStartupAction:395718001
+12-25 11:31:32.284  7553  7553 W BugleDataModel: java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService }: app is in background uid UidRecord{1cf594b u0a145 SVC  idle change:uncached procs:1 seq(0,0,0)}
+12-25 11:31:32.284  7553  7553 W BugleDataModel: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:1715)
+12-25 11:31:32.284  7553  7553 W BugleDataModel: 	at android.app.ContextImpl.startService(ContextImpl.java:1670)
+12-25 11:31:32.284  7553  7553 W BugleDataModel: 	at android.content.ContextWrapper.startService(ContextWrapper.java:720)
+12-25 11:31:32.284  7553  7553 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:98)
+12-25 11:31:32.284  7553  7553 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:93)
+12-25 11:31:32.284  7553  7553 W BugleDataModel: 	at gjl.c(PG:119)
+12-25 11:31:32.284  7553  7553 W BugleDataModel: 	at gji.run(Unknown Source:1)
+12-25 11:31:32.284  7553  7553 W BugleDataModel: 	at afou.run(PG:3)
+12-25 11:31:32.284  7553  7553 W BugleDataModel: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:32.284  7553  7553 W BugleDataModel: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:32.284  7553  7553 W BugleDataModel: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:32.284  7553  7553 W BugleDataModel: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:32.284  7553  7553 W BugleDataModel: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:32.284  7553  7553 W BugleDataModel: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:32.284  7553  7553 W BugleDataModel: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:32.287  7553  7553 W BugleDataModel: ActionExecutorImpl: Action started execution, but we can't guarantee it will complete, the app may be killed. Action: class com.google.android.apps.messaging.shared.datamodel.action.ProcessPendingMessagesAction-ProcessPendingMessagesAction:395718002
+12-25 11:31:32.287  7553  7553 W BugleDataModel: java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService }: app is in background uid UidRecord{1cf594b u0a145 SVC  idle change:uncached procs:1 seq(0,0,0)}
+12-25 11:31:32.287  7553  7553 W BugleDataModel: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:1715)
+12-25 11:31:32.287  7553  7553 W BugleDataModel: 	at android.app.ContextImpl.startService(ContextImpl.java:1670)
+12-25 11:31:32.287  7553  7553 W BugleDataModel: 	at android.content.ContextWrapper.startService(ContextWrapper.java:720)
+12-25 11:31:32.287  7553  7553 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:98)
+12-25 11:31:32.287  7553  7553 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:93)
+12-25 11:31:32.287  7553  7553 W BugleDataModel: 	at gjl.c(PG:119)
+12-25 11:31:32.287  7553  7553 W BugleDataModel: 	at gji.run(Unknown Source:1)
+12-25 11:31:32.287  7553  7553 W BugleDataModel: 	at afou.run(PG:3)
+12-25 11:31:32.287  7553  7553 W BugleDataModel: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:32.287  7553  7553 W BugleDataModel: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:32.287  7553  7553 W BugleDataModel: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:32.287  7553  7553 W BugleDataModel: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:32.287  7553  7553 W BugleDataModel: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:32.287  7553  7553 W BugleDataModel: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:32.287  7553  7553 W BugleDataModel: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:32.298  7553  7631 I BugleDataModel: FixupMessageStatusOnStartupAction: sendFailedCnt: 0, downloadFailedCnt: 0, partsProcessingFailedCnt: 0
+12-25 11:31:32.305  7553  7631 I BugleDataModel: PendingMessagesProcessor: process from FixupMessageStatusOnStartupAction due to connectivity changed with queues:
+12-25 11:31:32.309  7553  7631 I BugleDataModel: ProcessPendingMessagesTimers: cleared next retry time for channel sms_send 
+12-25 11:31:32.309  7553  7631 I BugleDataModel: ProcessPendingMessagesTimers: cleared next retry time for channel mms_send 
+12-25 11:31:32.309  7553  7631 I BugleDataModel: ProcessPendingMessagesTimers: cleared next retry time for channel mms_download 
+12-25 11:31:32.309  7553  7631 I BugleDataModel: ProcessPendingMessagesTimers: cleared next retry time for channel rcs_send 
+12-25 11:31:32.309  7553  7631 I BugleDataModel: ProcessPendingMessagesTimers: cleared next retry time for channel rcs_ft_upload 
+12-25 11:31:32.309  7553  7631 I BugleDataModel: ProcessPendingMessagesTimers: cleared next retry time for channel rcs_ft_download 
+12-25 11:31:32.309  7553  7631 I BugleDataModel: ProcessPendingMessagesTimers: cleared next retry time for channel cloud_sync_send 
+12-25 11:31:32.309  7553  7631 I BugleDataModel: ProcessPendingMessagesTimers: cleared next retry time for channel cloud_sync_attachment_download 
+12-25 11:31:32.314  7553  7631 I BugleDataModel: PendingMessagesProcessor: process from ProcessPendingMessagesAction due to scheduled processing with queues:
+12-25 11:31:32.315   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(56)
+12-25 11:31:32.514   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(55)
+12-25 11:31:33.022     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7700 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:33.804  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:34.089     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7703 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:35.144     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7706 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:36.191     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7709 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:37.271     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7712 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:35.412  7362  7391 I chatty  : uid=10168(com.griffinrogersilver.bohemianparis) GLThread 491 identical 1 line
+12-25 11:31:37.026  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:37.661  7553  7636 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10145; state: DISABLED
+12-25 11:31:37.693   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(2)
+12-25 11:31:37.829  7553  7553 W BugleDataModel: ActionExecutorImpl: Action started execution, but we can't guarantee it will complete, the app may be killed. Action: class com.google.android.apps.messaging.shared.datamodel.action.GenericWorkerQueueAction-GenericWorkerQueueAction:395718007
+12-25 11:31:37.829  7553  7553 W BugleDataModel: java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService }: app is in background uid UidRecord{1cf594b u0a145 LAST idle change:cached procs:1 seq(0,0,0)}
+12-25 11:31:37.829  7553  7553 W BugleDataModel: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:1715)
+12-25 11:31:37.829  7553  7553 W BugleDataModel: 	at android.app.ContextImpl.startService(ContextImpl.java:1670)
+12-25 11:31:37.829  7553  7553 W BugleDataModel: 	at android.content.ContextWrapper.startService(ContextWrapper.java:720)
+12-25 11:31:37.829  7553  7553 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:98)
+12-25 11:31:37.829  7553  7553 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(PG:93)
+12-25 11:31:37.829  7553  7553 W BugleDataModel: 	at gjl.c(PG:119)
+12-25 11:31:37.829  7553  7553 W BugleDataModel: 	at gji.run(Unknown Source:1)
+12-25 11:31:37.829  7553  7553 W BugleDataModel: 	at afou.run(PG:3)
+12-25 11:31:37.829  7553  7553 W BugleDataModel: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-25 11:31:37.829  7553  7553 W BugleDataModel: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 11:31:37.829  7553  7553 W BugleDataModel: 	at android.os.Looper.loop(Looper.java:223)
+12-25 11:31:37.829  7553  7553 W BugleDataModel: 	at android.app.ActivityThread.main(ActivityThread.java:7656)
+12-25 11:31:37.829  7553  7553 W BugleDataModel: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 11:31:37.829  7553  7553 W BugleDataModel: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-25 11:31:37.829  7553  7553 W BugleDataModel: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:947)
+12-25 11:31:37.835  7553  7630 I BugleJobs: GenericWorkerQueueAction: Work found
+12-25 11:31:37.842  7553  7631 I BugleJobs: GenericWorkerQueueAction: Rescheduling immediately
+12-25 11:31:32.287   493  1539 I chatty  : uid=1000(system) Binder:493_11 identical 1 line
+12-25 11:31:37.823   493  1539 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=7553 uid=10145 pkg=com.google.android.apps.messaging startFg?=false
+12-25 11:31:37.849   493  1934 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=7553 uid=10145 pkg=com.google.android.apps.messaging startFg?=false
+12-25 11:31:37.876  7553  7631 I BugleJobs: GenericWorkerQueueAction: Bailing early, no work found, no failed work found
+12-25 11:31:38.366     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7718 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:38.233  7362  7391 I godot   : BP: fps=5 running=true ui_lock=1 cpu_ms=199.7 physics_ms=0.1 draws=174 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 11:31:38.656  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:39.426     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7721 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:39.758  1370  7725 I Vision  : Requesting optional module download of ocr.
+12-25 11:31:39.787  5338  5362 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10134; state: ENABLED
+12-25 11:31:39.787  6507  6664 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10142; state: DISABLED
+12-25 11:31:40.496     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7727 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:40.276  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:41.560     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7730 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:42.620     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7733 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:41.904  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:42.849   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(1)
+12-25 11:31:43.039  7362  7391 W GodotIO : Shared storage access is limited on Android 10 and higher.
+12-25 11:31:43.145   493  1934 D CompatibilityChangeReporter: Compat change id reported: 149924527; UID 10168; state: ENABLED
+12-25 11:31:43.145   493  1934 D CompatibilityChangeReporter: Compat change id reported: 132649864; UID 10168; state: DISABLED
+12-25 11:31:43.165  7362  7391 I godot   : BP: poster The poster is in your Downloads folder: Bohemian Paris - Vincent van Gogh 1971.png
+12-25 11:31:43.669     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7736 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:44.112   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(2)
+12-25 11:31:44.744     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7739 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:45.827     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7742 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:46.874     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7745 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:47.087  7362  7391 I godot   : BP: fps=4 running=true ui_lock=1 cpu_ms=257.4 physics_ms=0.0 draws=176 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 11:31:47.929     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7748 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:49.006     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7751 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:50.063     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7754 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:51.121     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7757 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:51.689  7362  7391 I godot   : BP: pad replay done running=true day=1 scene=seine
+12-25 11:31:52.187     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7760 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-25 11:31:52.566   377   453 D AudioFlinger: mixer(0x7028ff0e0040) throttle end: throttle time(2)
+12-25 11:31:53.193   493   539 E libprocessgroup: AddTidToCgroup failed to write '7763'; fd=67: Invalid argument
+12-25 11:31:53.193   493   539 E libprocessgroup: Failed to add task into cgroup
+12-25 11:31:53.193   493   539 W libprocessgroup: ExecuteForTask failed for aggregate profile: Invalid argument
+12-25 11:31:53.205  6469  6469 I ProvidersCache: Updating roots due to change on user 0at content://com.android.providers.media.documents/root
+12-25 11:31:53.236   493   989 W UriGrantsManagerService: No permission grants found for com.google.android.apps.photos
+12-25 11:31:53.250  6469  6543 I ProvidersCache: Provider returned no roots. Possibly naughty: com.google.android.apps.docs.storage
+12-25 11:31:54.242     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7766 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns

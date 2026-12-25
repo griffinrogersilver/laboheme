@@ -1,0 +1,42 @@
+12-25 11:30:43.019  7362  7391 I godot   : BP: pad replay with 3 presses
+12-25 11:30:43.863  7362  7391 I godot   : BP: title button at (380.0, 155.0): Continue your life
+12-25 11:30:46.698  7362  7391 I godot   : BP: pad A focus=Continue your life running=false ui_lock=0
+12-25 11:30:46.770  7362  7391 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-25 11:30:49.895  7362  7391 I godot   : BP: fps=10 running=true ui_lock=0 cpu_ms=97.4 physics_ms=0.0 draws=108 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 11:30:54.986  7362  7391 I godot   : BP: fps=10 running=true ui_lock=0 cpu_ms=92.0 physics_ms=0.0 draws=105 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 11:31:00.022  7362  7391 I godot   : BP: fps=10 running=true ui_lock=0 cpu_ms=93.6 physics_ms=0.9 draws=105 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 11:31:01.816  7362  7391 I godot   : BP: exhibition open=true me=60 of 2156
+12-25 11:31:04.599  7362  7391 I godot   : BP: exhibition open=true me=60 of 2156
+12-25 11:31:05.426  7362  7391 I godot   : BP: input Screen touched at ((380.0, 20.0)) with 0 touch points
+12-25 11:31:06.174  7362  7391 I godot   : BP: exhibition open=true me=60 of 2156
+12-25 11:31:07.073  7362  7391 I godot   : BP: input Screen touched at ((99.66667, 294.0)) with 0 touch points
+12-25 11:31:07.253  7362  7391 I godot   : BP: fps=6 running=true ui_lock=1 cpu_ms=181.2 physics_ms=0.0 draws=164 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 11:31:07.424  7362  7391 I godot   : BP: input Screen touched at ((99.66667, 294.0)) with 0 touch points
+12-25 11:31:07.639  7362  7391 I godot   : BP: exhibition open=true me=109 of 2156
+12-25 11:31:09.063  7362  7391 I godot   : BP: exhibition open=true me=212 of 2156
+12-25 11:31:10.572  7362  7391 I godot   : BP: exhibition open=true me=316 of 2156
+12-25 11:31:12.106  7362  7391 I godot   : BP: exhibition open=true me=418 of 2156
+12-25 11:31:13.618  7362  7391 I godot   : BP: exhibition open=true me=519 of 2156
+12-25 11:31:14.413  7362  7391 I godot   : BP: fps=5 running=true ui_lock=1 cpu_ms=195.3 physics_ms=0.0 draws=174 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 11:31:15.275  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:16.974  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:18.557  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:20.192  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:21.791  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:22.165  7362  7391 I godot   : BP: fps=5 running=true ui_lock=1 cpu_ms=195.7 physics_ms=0.0 draws=176 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 11:31:23.396  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:24.980  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:26.868  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:28.725  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:30.443  7362  7391 I godot   : BP: fps=4 running=true ui_lock=1 cpu_ms=236.1 physics_ms=0.0 draws=176 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 11:31:30.474  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:32.148  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:33.804  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:37.026  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:38.233  7362  7391 I godot   : BP: fps=5 running=true ui_lock=1 cpu_ms=199.7 physics_ms=0.1 draws=174 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 11:31:38.656  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:40.276  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:41.904  7362  7391 I godot   : BP: exhibition open=true me=533 of 2156
+12-25 11:31:43.165  7362  7391 I godot   : BP: poster The poster is in your Downloads folder: Bohemian Paris - Vincent van Gogh 1971.png
+12-25 11:31:47.087  7362  7391 I godot   : BP: fps=4 running=true ui_lock=1 cpu_ms=257.4 physics_ms=0.0 draws=176 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 11:31:51.689  7362  7391 I godot   : BP: pad replay done running=true day=1 scene=seine
