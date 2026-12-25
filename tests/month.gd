@@ -120,11 +120,14 @@ func _month(life: String) -> void:
 	told.clear()
 	if life.begins_with("custom:"):   # day 249: a life of your own, "custom:poet:1887"
 		Game.new_game("custom", {"name": "Dominique Vidal", "career": life.get_slice(":", 1), "era": life.get_slice(":", 2)})
+	elif life.begins_with("save:"):   # day 249: a life begun in an earlier version, "save:0.3.0/van_gogh"
+		_open(life.substr(5))
 	else:
 		Game.new_game(life)
 	_tidy()
-	var people: Array = Data.npcs_in_era(Game.era_id).filter(func(n): return not n.get("scene_only", false) and n.get("character", "") != life and n["id"] != "personne").map(func(n): return n["id"])
-	var mine: Array = Game.plot_state.keys().filter(func(p): return Data.plots[p].get("character", "") == life.get_slice(":", 0))
+	var who: String = Game.character_id
+	var people: Array = Data.npcs_in_era(Game.era_id).filter(func(n): return not n.get("scene_only", false) and n.get("character", "") != who and n["id"] != "personne").map(func(n): return n["id"])
+	var mine: Array = Game.plot_state.keys().filter(func(p): return Data.plots[p].get("character", "") == who)
 	for d in DAYS:
 		_today = Game.day
 		_slept = false
@@ -196,6 +199,14 @@ func _month(life: String) -> void:
 	_write(life)
 
 
+func _open(which: String) -> void:
+	var f := FileAccess.open(SaveLoad.path(1), FileAccess.WRITE)
+	f.store_string(FileAccess.get_file_as_string("res://tests/saves/%s.json" % which))
+	f.close()
+	SaveLoad.clear_resume(1)
+	SaveLoad.continue_game(1)
+
+
 func _write(life: String) -> void:
 	var out: Array = []
 	var counts := {}
@@ -211,6 +222,6 @@ func _write(life: String) -> void:
 		if counts[m] > 2:
 			head.append("   x%d  %s" % [counts[m], String(m).left(150)])
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://screenshots"))
-	var f := FileAccess.open("res://screenshots/month_%s.txt" % life.replace(":", "_"), FileAccess.WRITE)
+	var f := FileAccess.open("res://screenshots/month_%s.txt" % life.replace(":", "_").replace("/", "_"), FileAccess.WRITE)
 	f.store_string("\n".join(PackedStringArray(head + [""] + out)) + "\n")
 	f.close()

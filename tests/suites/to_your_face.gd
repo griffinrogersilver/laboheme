@@ -22,6 +22,7 @@ func run(tests: Node) -> void:
 	_names()
 	_letters_from_home()
 	_birthdays()
+	_your_own()
 	_places()
 	_suppers()
 	_quarrels()
@@ -65,6 +66,25 @@ func _years_later() -> void:
 	t.check(not " ".join(PackedStringArray(ToYou.lines_of("hemingway", true))).contains("Hadley's the best"), "Hemingway has a new wife by 1929")
 	Game.era_id = "1925"
 	t.check(ToYou.lines_of("nobody_at_all").is_empty(), "somebody who isn't there says nothing")
+
+
+## You're told once when it's your birthday, and not that it's somebody else's who happens to be you.
+func _your_own() -> void:
+	var twice: Array = []
+	var told := 0
+	for life in Data.characters:
+		if life == "custom":
+			continue
+		Game.new_game(life)
+		for era in Data.eras:
+			Game.era_id = era
+			for d in 56:
+				Game.day = d + 1
+				for id in Birthdays.friends_today():
+					told += 1
+					if Data.npcs[id]["name"] == Game.display_name:
+						twice.append("%s %s %s" % [life, era, id])
+	t.check(told > 500 and twice.is_empty(), "nobody is told it's their own birthday as if it were a friend's: %s" % str(twice.slice(0, 5)))
 
 
 func _names() -> void:

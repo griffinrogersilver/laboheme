@@ -1,5 +1,8 @@
 #!/bin/bash
-# Installs the APK on the running emulator and plays it four ways, checking each:
+# Installs the APK on the running emulator and plays it, checking each of these:
+#   0. The update (day 249): a life is begun in the last version that was handed out (the branch
+#      apk-released), this one is installed over it, and the life has to be there. Nobody can give
+#      a phone's owner a lost life back.
 #   1. A controller run from the title into a new life. The emulator has no gamepad, so the app
 #      replays real pad events through Godot's input (scripts/systems/pad_replay.gd).
 #   2. The Home button mid-life: the game must write its resume file, and nothing else.
@@ -8,9 +11,9 @@
 #   5. The exhibition of 1971 (day 248): the on-screen d-pad walks along the wall, and the poster
 #      is saved as a picture.
 # It also checks that the picture fills the whole screen, and the log for script errors.
-# Usage: tools/android_smoke.sh <apk> <out dir>
+# Usage: tools/android_smoke.sh <apk> <out dir> [<dir with the last version: BohemianParis.apk, start.txt>]
 set -u
-APK="$1"; OUT="$2"; PKG="com.griffinrogersilver.bohemianparis"
+APK="$1"; OUT="$2"; OLD="${3:-}"; PKG="com.griffinrogersilver.bohemianparis"
 mkdir -p "$OUT"; FAILS=0
 fail() { echo "FAIL: $1" | tee -a "$OUT/result.txt"; FAILS=$((FAILS + 1)); }
 ok() { echo "ok: $1" | tee -a "$OUT/result.txt"; }
@@ -28,8 +31,26 @@ wait_for() {   # wait_for <text> <seconds>: until the log says so
   for _ in $(seq 1 "$2"); do adb logcat -d | grep -q "BP:.*$1" && return 0; sleep 1; done; return 1
 }
 
-adb install -r "$APK" | tee "$OUT/install.txt"
 adb shell settings put secure immersive_mode_confirmations confirmed
+
+if [ -n "$OLD" ] && [ -s "$OLD/BohemianParis.apk" ]; then
+  echo "== 0. the update"
+  kept() { adb exec-out run-as "$PKG" cat files/save_1_resume.json > "$OUT/$1.json"; }
+  adb install -r "$OLD/BohemianParis.apk" | tee "$OUT/install_old.txt"
+  launch; sleep 8; stop
+  pads "$(tr '\n' '|' < "$OLD/start.txt" | sed 's/|/\\n/g')"      # the presses that begin a life in that version
+  launch; wait_for "pad replay done" 200; sleep 6; shot 0a_before; log before
+  adb shell input keyevent KEYCODE_HOME; sleep 6; kept before; stop
+  adb install -r "$APK" | tee "$OUT/install_over.txt"
+  grep -q Success "$OUT/install_over.txt" && ok "it installs over the last version" || fail "it doesn't install over the last version"
+  pads 'A 12\n'
+  launch; wait_for "pad replay done" 120; sleep 6; shot 0b_after; log after
+  adb shell input keyevent KEYCODE_HOME; sleep 6; kept after; stop
+  python3 tools/android_kept.py "$OUT/before.json" "$OUT/after.json" && ok "a life begun in the last version goes on in this one" || fail "the update lost a life"
+  adb uninstall "$PKG" > /dev/null      # and the rest begins from nothing
+fi
+
+adb install -r "$APK" | tee "$OUT/install.txt"
 
 echo "== 1. controller"
 launch; sleep 8; stop

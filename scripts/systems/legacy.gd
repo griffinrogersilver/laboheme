@@ -207,7 +207,9 @@ static func final() -> Array:
 		e["left"] = {"way": "kept", "day": Game.day, "era": Game.era_id, "loc": "home", "who": "", "rep": int(Game.reputation)}
 		if not e.has("luck"):
 			e["luck"] = _luck_of(e)
-		out.append(_ending(e))
+		var x := _ending(e)
+		x["of"] = w      # day 249: `work` is a copy; this is the one in your room
+		out.append(x)
 	return out
 
 

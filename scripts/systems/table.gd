@@ -209,8 +209,17 @@ static func on_choice(pid: String, step_id: String, choice_id: String) -> void:
 
 
 ## Anything else that makes somebody think better or worse of you (the Saturday verdict, a quarrel).
-static func word_gets_round(who: String, by: int, line: String) -> void:
-	_state()["news"].append({"day": Game.day + 1, "who": who, "by": by, "line": line})
+## `if_came` is what's said instead when you sat with them the evening before it comes out.
+static func word_gets_round(who: String, by: int, line: String, if_came: String = "") -> void:
+	var n := {"day": Game.day + 1, "who": who, "by": by, "line": line}
+	if if_came != "":
+		n["if_came"] = if_came
+	_state()["news"].append(n)
+
+
+## Did you sit with them last night?
+static func sat_with(who: String) -> bool:
+	return Game.has_flag("sat:%d" % (Game.day - 1)) and int(Game.last_seen.get(who, -1)) >= Game.day - 1
 
 
 ## You sold a picture of somebody you know. They'll have an opinion about the price.
@@ -253,7 +262,7 @@ static func _react(n: Dictionary) -> Array:
 	var s := _state()
 	var was := seated().has(who)
 	s["mood"][who] = clampi(int(s["mood"].get(who, 0)) + by, -40, 60)
-	var lines: Array = [String(n["line"])]
+	var lines: Array = [String(n["if_came"] if n.has("if_came") and sat_with(who) else n["line"])]
 	s["met"][who] = Game.day
 	if by >= COMES:
 		s["mood"][who] = maxi(int(s["mood"][who]), JOINS - Game.relationship(who))
