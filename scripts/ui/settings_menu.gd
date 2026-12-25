@@ -6,6 +6,7 @@ const Lives = preload("res://scripts/systems/lives.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const Keybinds = preload("res://scripts/systems/keybinds.gd")
 const Help = preload("res://scripts/systems/help.gd")
+const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 const PATH := "user://settings.cfg"
 const BUSES := ["Music", "SFX", "Ambience"]
 
@@ -70,6 +71,8 @@ func open_menu() -> void:
 	open_modal()
 	UiKit.clear(body)
 	body.add_child(UiKit.label("Settings", 12, UiKit.GOLD))
+	if Game.running and FirstSteps.on():   # day 248
+		body.add_child(UiKit.button(String(FirstSteps.cfg()["skip"]), _skip_first_steps, 9))
 	for b in BUSES:
 		var row := HBoxContainer.new()
 		row.add_child(UiKit.label("%s volume" % b, 8))
@@ -112,6 +115,15 @@ func open_menu() -> void:
 	body.add_child(row2)
 	body.add_child(UiKit.button("Resume", close_modal))
 	_focus_first()
+
+
+signal steps_skipped
+
+
+func _skip_first_steps() -> void:
+	FirstSteps.finish(true)
+	close_modal()
+	steps_skipped.emit()
 
 
 ## Day 234: leaving on a phone keeps your place, like switching apps does.

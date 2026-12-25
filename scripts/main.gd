@@ -45,6 +45,9 @@ const ExhibitionScreen = preload("res://scripts/ui/exhibition_screen.gd")
 const EveningScreen = preload("res://scripts/ui/evening_screen.gd")
 const NailScreen = preload("res://scripts/ui/nail_screen.gd")
 const PaperScreen = preload("res://scripts/ui/paper_screen.gd")
+const FirstSteps = preload("res://scripts/systems/first_steps.gd")
+const Prologue = preload("res://scripts/ui/prologue.gd")
+const WayMarker = preload("res://scripts/world/way_marker.gd")
 const Press = preload("res://scripts/systems/press.gd")
 const Letters = preload("res://scripts/systems/letters.gd")
 const Keepsakes = preload("res://scripts/systems/keepsakes.gd")
@@ -75,6 +78,7 @@ var paper
 var bargain
 var exhibition
 var evenings
+var prologue
 
 
 func _ready() -> void:
@@ -112,6 +116,7 @@ func _ready() -> void:
 	ui_root.add_child(title)
 	settings = SettingsScript.new()
 	settings.large_text_changed.connect(_on_large_text)
+	settings.steps_skipped.connect(_on_steps_skipped)
 	ui_root.add_child(settings)
 	card_table = CardTableScript.new()   # v3.1: the café card game
 	ui_root.add_child(card_table)
@@ -160,9 +165,17 @@ func _ready() -> void:
 		making.world = world
 		making.open_for(a))
 	making.finished.connect(func() -> void:
+		_check_first_steps()   # day 248: what was in the frame
 		if action_menu.is_open:
 			action_menu.rebuild()
 			action_menu._focus_first())
+	prologue = Prologue.new()   # day 248: how it begins, and an hour into the first life
+	ui_root.add_child(prologue)
+	title.prologue_wanted.connect(func() -> void:
+		title.visible = false
+		prologue.begin())
+	prologue.chosen.connect(_on_prologue_chosen)
+	prologue.closed.connect(func() -> void: hud.refresh())
 	story = StoryScript.new()
 	ui_root.add_child(story)
 
@@ -203,6 +216,40 @@ func _ready() -> void:
 	Events.plot_advanced.connect(func(_p, _s): Legacy.rename())
 	Events.game_started.connect(Legacy.rename)
 	Events.minigame_requested.connect(_open_demon)
+
+
+## Day 248: whose it was. "" is somebody else's: the whole list.
+func _on_prologue_chosen(life: String) -> void:
+	if life == "":
+		title.visible = true
+		title.show_characters()
+		return
+	FirstSteps.wanted = true
+	Game.new_game(life)
+
+
+## Day 248: in a first life, has the thing to do been done?
+func _check_first_steps() -> void:
+	var did := FirstSteps.check()
+	if did == "":
+		return
+	hud.refresh()
+	match did:
+		"make":
+			var w := FirstSteps.in_the_frame()
+			if not w.is_empty():
+				action_menu.close_modal()
+				prologue.reveal(w)
+		"eat":
+			Plots.announce_current()   # what people want of you
+			story.release()
+
+
+## "I know all this", from the settings menu.
+func _on_steps_skipped() -> void:
+	hud.refresh()
+	Plots.announce_current()
+	story.release()
 
 
 ## Day 242: supper, or the rent, for one of your works.
@@ -260,6 +307,9 @@ func _on_game_started() -> void:
 		world.player = player
 		world.add_child(player)
 		player.setup_camera_limits(world.size_px())
+		var way := WayMarker.new()   # day 248: an arrow, for a first life
+		way.world = world
+		world.add_child(way)
 	world.load_scene(Game.scene_id)
 	player.setup_camera_limits(world.size_px())
 	world.rebuild()
@@ -317,6 +367,8 @@ func _process(_delta: float) -> void:
 	if paper.pending:
 		paper.open_paper(Game.nail.get("last", {}))
 		return
+	if FirstSteps.on():   # day 248
+		_check_first_steps()
 	var note: String = world.note_near(player.position)
 	hud.show_note(note)
 	if note != "":

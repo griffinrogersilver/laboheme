@@ -42,6 +42,8 @@ static func _worth(x: Dictionary) -> float:
 		s += absf(float(w["nail"][0]) - 2.0) * 3.0
 	if w.has("by"):
 		s += 40.0
+	if w.get("first", false):
+		s += 200.0      # day 248: it's how all this began
 	if w.get("left", {}).get("way", "") in ["gift", "supper", "plate", "burnt", "painted_over"]:
 		s += 8.0
 	return s
@@ -75,7 +77,7 @@ static func _item(x: Dictionary) -> Dictionary:
 		"title": String(w.get("title", "")), "year": String(w.get("era", "")), "kind": kind, "alive": bool(x["alive"]),
 		"medium": String(c["mediums"].get(kind, "")), "how": how, "way": String(x["way"]), "story": String(x["t"]), "lent": String(x["lent"]),
 		"by": String(w.get("by", "")), "seed": absi(hash(String(w.get("title", "")))), "left": String(w.get("left", {}).get("way", "")), "last_year": int(String(w.get("left", {}).get("era", w.get("era", "1887")))),
-		"night": bool(w.get("how", {}).get("night", false))}
+		"night": bool(w.get("how", {}).get("night", false)), "first": bool(w.get("first", false))}
 	if x["alive"]:
 		if kind == "painting":
 			if not w.has("pic"):
@@ -97,7 +99,9 @@ static func label(it: Dictionary, name: String) -> Array:
 	if it["how"] != "":
 		out.append([it["how"], "dim"])
 	out.append(["%s %s" % [it["way"], it["story"]], "plain"])
-	if it["alive"] and it["lent"] != "":
+	if it["alive"] and it.get("first", false):
+		out.append([c["first"], "dim"])
+	elif it["alive"] and it["lent"] != "":
 		out.append([it["lent"], "dim"])
 	return out
 

@@ -1390,6 +1390,30 @@ for _c in characters:
     if _c != "custom" and _c not in _seated:
         errors.append(f"evenings: {_c} has no evening")
 
+# Day 248: the first ten minutes (idea 4): every calling is told what to do and where, with an action
+# that's there, and each thing out of the back of the frame is a life that says who it is.
+_fs = load("first_steps.json") or {}
+_steps = _fs.get("steps", [])
+if [_s.get("id") for _s in _steps] != ["make", "eat", "story", "table"]:
+    errors.append("first_steps: make, eat, story, table, in that order")
+for _s in _steps:
+    _said = set(_s.get("text", {}))
+    if "any" not in _said and _said != set(careers):
+        errors.append(f"first_steps: {_s['id']}: a calling isn't told anything: {sorted(set(careers) ^ _said)}")
+    for _c, _at in _s.get("at", {}).items():
+        if _at not in locations:
+            errors.append(f"first_steps: {_s['id']}: where is {_at}?")
+    for _c, _a in _s.get("only", {}).items():
+        if _a not in action_ids:
+            errors.append(f"first_steps: {_s['id']}: {_c} can't {_a}")
+_pr = load("prologue.json") or {}
+_who = _pr.get("clock", {}).get("who", {})
+if len(_pr.get("three", {}).get("items", [])) != 3:
+    errors.append("prologue: three things fall out")
+for _i in _pr.get("three", {}).get("items", []):
+    if _i.get("life") not in characters or len(_who.get(_i.get("life"), [])) != 2:
+        errors.append(f"prologue: whose is the {_i.get('thing')}?")
+
 if errors:
     print("DATA ERRORS:")
     for e in errors:

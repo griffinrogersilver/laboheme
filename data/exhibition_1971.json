@@ -15,6 +15,7 @@
   "story": "Story, typed"
  },
  "lost": "Lost. An empty frame.",
+ "first": "It was found at the flea market at Saint-Ouen, under a tray of radishes.",
  "others_some": "There were {n} other things. {m} of them are still somewhere: in a cupboard, in a school, on the wrong wall.",
  "others_none": "There were {n} other things. Nobody has found them. Nobody has stopped looking, because nobody had started.",
  "nothing_yet": "Ondine has the ladder out, but nothing to hang. “Five things, at least,” she says. “Otherwise it's just my wall.”",

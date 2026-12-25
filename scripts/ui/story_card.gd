@@ -4,6 +4,7 @@ extends "res://scripts/ui/modal.gd"
 const SkillGates = preload("res://scripts/systems/skill_gates.gd")
 
 const Plots = preload("res://scripts/systems/plots.gd")
+const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 const History = preload("res://scripts/systems/history.gd")
 
 var _queue: Array = []
@@ -36,19 +37,23 @@ func _ready() -> void:
 
 func push(title: String, text: String) -> void:
 	_queue.append([title, text])
-	if not is_open:
-		_show_next()
+	release()
 
 
 func push_choice(plot_id: String, step_id: String) -> void:
 	_queue.append(["__choice__", plot_id, step_id])
-	if not is_open:
-		_show_next()
+	release()
 
 
 func push_history(card_id: String) -> void:
 	_queue.append(["__history__", card_id])
-	if not is_open:
+	release()
+
+
+## Shows what's waiting. Day 248: in a first life the stories wait until something has been made and
+## something eaten (systems/first_steps.gd); main.gd calls this when it's their turn.
+func release() -> void:
+	if not is_open and not _queue.is_empty() and not FirstSteps.hides("stories"):
 		_show_next()
 
 

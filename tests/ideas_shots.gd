@@ -2,7 +2,7 @@ extends Node
 ## Days 240 on: the screens of the ten ideas as a player sees them. Needs a window (or "gl " in .try).
 ## Saves to res://screenshots/ui_*.png. A file named .shots with section names, one a line, narrows it.
 
-const SECTIONS := ["making", "legacy", "hunger", "table", "verdict", "bargain", "exhibition", "evenings"]
+const SECTIONS := ["making", "legacy", "hunger", "table", "verdict", "bargain", "exhibition", "evenings", "first"]
 const MainScene = preload("res://scenes/main.tscn")
 const Notebook = preload("res://scripts/systems/notebook.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
@@ -402,3 +402,134 @@ func _evenings() -> void:
 	await _frames(40)
 	await _shot("ui_eve_truth")
 	main.evenings.leave()
+
+
+## Idea 4: the title for somebody new, the flea market, and a first life up to its first supper.
+func _first() -> void:
+	const SL = preload("res://scripts/systems/save_load.gd")
+	const LV = preload("res://scripts/systems/lives.gd")
+	SL.unlock_path = "user://unlocks_first.json"
+	SL.prefix = "user://first_shots_save"
+	LV.path = "user://first_shots_lives.json"
+	for p in [SL.unlock_path, LV.path]:
+		if FileAccess.file_exists(p):
+			DirAccess.remove_absolute(p)
+	Game.running = false
+	main.title.visible = true
+	main.title.show_main()
+	await _frames(4)
+	await _shot("ui_first_title")
+	var pro = main.prologue
+	main.title.prologue_wanted.emit()
+	await _frames(30)
+	await _shot("ui_first_market")
+	_press(pro)
+	await _frames(10)
+	await _shot("ui_first_taken")
+	_press(pro)
+	await _frames(10)
+	await _shot("ui_first_dirty")
+	_press(pro)
+	await _frames(12)
+	await _shot("ui_first_wipe")
+	for i in 3:
+		await _frames(35)
+		_press(pro)
+	await _frames(40)
+	await _shot("ui_first_wiped")
+	_press(pro)
+	await _frames(20)
+	await _shot("ui_first_cafe")
+	_press(pro)
+	await _frames(20)
+	await _shot("ui_first_shaken")
+	_press(pro)
+	await _frames(6)
+	for i in 3:
+		pro._look_at(i)
+		await _frames(6)
+		await _shot("ui_first_three_%d" % i)
+	pro._choose("van_gogh")
+	await _frames(20)
+	await _shot("ui_first_clock")
+	_press(pro)
+	await _frames(200)
+	await _shot("ui_first_who")
+	_press(pro)
+	await _frames(40)
+	await _shot("ui_first_street")
+	main._place_player_at("quay")
+	await _frames(30)
+	await _shot("ui_first_quay")
+	main.action_menu.open_location("quay")
+	await _frames(4)
+	await _shot("ui_first_menu")
+	for a in Careers.actions_at("quay"):
+		if a["id"] == "plein_air":
+			main.action_menu._do(a)
+	await _frames(4)
+	await _shot("ui_first_making")
+	main.making._begin("own")
+	main.making._finish_painting()
+	main.making._finish("Slow Water")
+	main.making._close()
+	await _frames(20)
+	await _shot("ui_first_reveal")
+	_press(pro)
+	await _frames(45)
+	await _shot("ui_first_half")
+	await _frames(120)
+	await _shot("ui_first_clean")
+	_press(pro)
+	await _frames(6)
+	await _shot("ui_first_closing")
+	_press(pro)
+	await _frames(20)
+	await _shot("ui_first_eat")
+	main.action_menu.open_location("cafe")
+	await _frames(4)
+	await _shot("ui_first_supper")
+	for a in Careers.actions_at("cafe"):
+		if float(a.get("needs", {}).get("hunger", 0.0)) > 0.0 and Careers.action_blocker(a) == "":
+			Game.do_action(a)
+			break
+	main.action_menu.close_modal()
+	await _frames(10)
+	await _shot("ui_first_story")
+	main.story.close_modal()
+	main.story._queue.clear()
+	Game.ui_lock = 0
+	await _frames(10)
+	await _shot("ui_first_journal_line")
+	for life in ["colette", "baker"]:
+		pro.begin()
+		pro._go("cafe")
+		pro._choose(life)
+		_press(pro)
+		await _frames(100)
+		await _shot("ui_first_who_" + life)
+		_press(pro)
+		main._place_player_at("cafe")
+		main.action_menu.open_location("cafe")
+		await _frames(4)
+		await _shot("ui_first_menu_" + life)
+		for a in Careers.actions_at("cafe"):
+			if a["id"] in ["write_chapter", "compose"]:
+				main.action_menu._do(a)
+		await _frames(4)
+		await _shot("ui_first_making_" + life)
+		main.making._begin("own")
+		main.making._finish(["The Cat's Chapter", "Pink, Probably"][0 if life == "colette" else 1])
+		main.making._close()
+		_press(pro)
+		await _frames(150)
+		await _shot("ui_first_clean_" + life)
+		pro._back()
+
+
+## Presses the button the prologue has just put up.
+func _press(pro) -> void:
+	for c in pro._body.get_children():
+		if c is Button:
+			(c as Button).pressed.emit()
+			return

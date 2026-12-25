@@ -65,6 +65,7 @@ var finds: Array = []          # things of yours that have turned up in this era
 var bargain: Dictionary = {}   # what your demon has offered, and a good stretch, see Bargain (day 245)
 var nail: Dictionary = {}      # the Saturday verdict, see Verdict (day 244)
 var table: Dictionary = {}     # who sits at your table, see Table (day 243)
+var first_steps: Dictionary = {}   # a first life learns the screen a piece at a time, see FirstSteps (day 248)
 var traces: Array = []         # a tree, initials, letters: what you've left behind, see Traces
 var relationships := {}
 var romance := {}              # npc id -> 0..100 (fictional adults only)
@@ -220,6 +221,7 @@ func reset_state() -> void:
 	table = {}
 	nail = {}
 	bargain = {}
+	first_steps = {}
 	relationships = {}
 	romance = {}
 	rivalry = {}
@@ -245,6 +247,7 @@ func reset_state() -> void:
 func new_game(char_id: String, custom: Dictionary = {}) -> void:
 	reset_state()
 	SaveLoad.slot = SaveLoad.free_slot()   # day 78: a new life gets its own save slot
+	first_steps = load("res://scripts/systems/first_steps.gd").fresh()   # day 248: on for a first life
 	var c: Dictionary = Data.characters.get(char_id, {})
 	character_id = char_id
 	display_name = custom.get("name", c.get("name", "Anonyme"))
@@ -278,7 +281,8 @@ func new_game(char_id: String, custom: Dictionary = {}) -> void:
 	Events.game_started.emit()
 	Events.era_changed.emit(era_id)
 	Events.stats_changed.emit()
-	Plots.announce_current()
+	if not load("res://scripts/systems/first_steps.gd").hides("stories"):   # day 248: those wait their turn
+		Plots.announce_current()
 
 
 # --- time --------------------------------------------------------------------------

@@ -7,7 +7,7 @@ static var unlock_path := UNLOCK_PATH   # tests point this elsewhere (day 206)
 const FIELDS := [
 	"character_id", "display_name", "career_id", "era_id", "native_era", "look",
 	"day", "minute", "speed", "money", "needs", "skills_xp", "career_xp", "career_rank",
-	"reputation", "home_level", "furniture", "weather", "scene_id", "market", "rent_arrears", "works", "collection", "stock", "chapters", "chapter_lines", "notebook", "sketches", "legacy", "finds", "traces", "table", "nail", "bargain",
+	"reputation", "home_level", "furniture", "weather", "scene_id", "market", "rent_arrears", "works", "collection", "stock", "chapters", "chapter_lines", "notebook", "sketches", "legacy", "finds", "traces", "table", "nail", "bargain", "first_steps",
 	"relationships", "romance", "rivalry", "partner", "last_seen", "memoirs", "exhibitions", "commissions", "hints_seen", "apprentice", "critic_favor", "season_base", "rival_fame", "talked_today", "counters", "flags", "plot_state", "log_lines",
 ]
 ## Game variables that are deliberately NOT saved (runtime only). Every other `var` in game.gd
@@ -225,7 +225,7 @@ static func unlocks() -> Array:
 	return parsed if parsed is Array else []
 
 
-static func add_unlock(id: String, shown: String = "") -> void:
+static func add_unlock(id: String, shown: String = "", quiet: bool = false) -> void:
 	var u := unlocks()
 	if u.has(id):
 		return
@@ -234,4 +234,5 @@ static func add_unlock(id: String, shown: String = "") -> void:
 	if f != null:
 		f.store_string(JSON.stringify(u))
 		f.close()
-	Events.toast.emit(shown if shown != "" else "Unlocked: %s" % id)
+	if not quiet:
+		Events.toast.emit(shown if shown != "" else "Unlocked: %s" % id)
