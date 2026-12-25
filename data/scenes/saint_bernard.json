@@ -28,129 +28,40 @@
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
  ],
- "legend": {
-  "g": {
-   "tile": "grass",
-   "vary": "checker2"
-  },
-  ".": {
-   "tile": "path"
-  },
-  "q": {
-   "tile": "quay",
-   "vary": "checker2"
-  },
-  "w": {
-   "tile": "water",
-   "vary": "water3",
-   "solid": true
-  },
-  "r": {
-   "tile": "roof",
-   "solid": true
-  },
-  "#": {
-   "tile": "wall",
-   "vary": "wall",
-   "solid": true
-  },
-  "s": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "t": {
-   "tile": "tree",
-   "solid": true
-  },
-  "v": {
-   "tile": "poppies"
-  }
- },
- "slots": {
-  "H": "chateau_st_bernard",
-  "V": "st_bernard_inn",
-  "B": "saone_bank",
-  "Z": "st_bernard_stop"
- },
- "slot_tiles": {
-  "H": {
-   "tile": "path"
-  },
-  "V": {
-   "tile": "path"
-  },
-  "B": {
-   "tile": "path"
-  },
-  "Z": {
-   "tile": "path"
-  }
- },
+ "legend": {"g": {"tile": "grass", "vary": "checker2"}, ".": {"tile": "path"}, "q": {"tile": "quay", "vary": "checker2"}, "w": {"tile": "water", "vary": "water3", "solid": true}, "r": {"tile": "roof", "solid": true}, "#": {"tile": "wall", "vary": "wall", "solid": true}, "s": {"tile": "street", "vary": "street3"}, "t": {"tile": "tree", "solid": true}, "v": {"tile": "poppies"}},
+ "slots": {"H": "chateau_st_bernard", "V": "st_bernard_inn", "B": "saone_bank", "Z": "st_bernard_stop"},
+ "slot_tiles": {"H": {"tile": "path"}, "V": {"tile": "path"}, "B": {"tile": "path"}, "Z": {"tile": "path"}},
  "solid_slots": [],
  "buildings": [
-  {
-   "x": 4,
-   "y": 2,
-   "w": 14,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 141,
-   "wall": "#e8dcc4"
-  },
-  {
-   "x": 30,
-   "y": 3,
-   "w": 8,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 142,
-   "wall": "#e0d0b0"
-  }
+  {"x": 4, "y": 2, "w": 14, "h": 5, "style": "stone", "shop": "", "seed": 141, "wall": "#cdbf9f", "shutter": "#6a7a6a", "door": 7},
+  {"x": 30, "y": 3, "w": 8, "h": 5, "style": "timber", "shop": "auberge", "seed": 142, "wall": "#e0d0b0", "door": 4}
  ],
  "garlands": [],
  "exits": {},
  "props": [
-  {
-   "kind": "cart",
-   "x": 40,
-   "y": 14,
-   "solid": true,
-   "note": "A hay cart on the river road. The Saône is wide and slow here, and floods in winter."
-  }
+  {"kind": "cart", "x": 40, "y": 14, "solid": true, "note": "A hay cart on the river road. The Saône is wide and slow here, and floods in winter."},
+  {"kind": "round_tower", "x": 17, "y": 0, "solid": true, "note": "The round tower. Utter bought the whole château with the price of a few of Maurice's streets."},
+  {"kind": "cow", "x": 14, "y": 11, "solid": true},
+  {"kind": "cow", "x": 20, "y": 12, "solid": true, "note": "Charolais, more or less. Suzanne feeds the best veal to her cats."},
+  {"kind": "cow", "x": 8, "y": 12, "solid": true},
+  {"kind": "laundry_line", "x": 26, "y": 9, "solid": true, "note": "Sheets from the inn, bleaching on the riverbank."},
+  {"kind": "terrace", "x": 31, "y": 9},
+  {"kind": "poplar_line", "x": 1, "y": 10, "solid": true},
+  {"kind": "poplar_line", "x": 44, "y": 10, "solid": true},
+  {"kind": "poplar_line", "x": 38, "y": 10, "solid": true},
+  {"kind": "easel", "x": 23, "y": 12, "solid": true, "note": "Suzanne's easel. She paints the tower, the cats, the tablecloth, and won't come in for lunch."},
+  {"kind": "peniche", "x": 10, "y": 18},
+  {"kind": "rowboat", "x": 20, "y": 17, "solid": true, "note": "The inn's boat. Maurice isn't allowed in it."},
+  {"kind": "rowboat", "x": 29, "y": 17, "solid": true, "variant": 1},
+  {"kind": "nets", "x": 31, "y": 16},
+  {"kind": "haystack", "x": 41, "y": 5, "solid": true},
+  {"kind": "haystack", "x": 44, "y": 6, "solid": true},
+  {"kind": "hens", "x": 22, "y": 9},
+  {"kind": "veg_rows", "x": 20, "y": 1, "solid": true},
+  {"kind": "veg_rows", "x": 25, "y": 1, "solid": true},
+  {"kind": "well", "x": 14, "y": 8, "solid": true},
+  {"kind": "sailboat", "x": 36, "y": 19}
  ],
- "residents": [
-  {
-   "npc": "utter",
-   "at": "chateau_st_bernard",
-   "eras": [
-    "1925"
-   ],
-   "home": "chateau_st_bernard"
-  },
-  {
-   "npc": "utrillo",
-   "at": "st_bernard_inn",
-   "eras": [
-    "1925"
-   ],
-   "home": "chateau_st_bernard"
-  }
- ],
- "reach": {
-  "label": "Take the train to Saint-Bernard",
-  "from": "station",
-  "return_at": "st_bernard_stop",
-  "back_label": "Take the train back to Paris",
-  "eras": [
-   "1925"
-  ],
-  "fare": 0,
-  "minutes": 360,
-  "lives": [
-   "valadon"
-  ],
-  "hint": "A château with a tower, the Saône, and the summer away from Montmartre."
- }
+ "residents": [{"npc": "utter", "at": "chateau_st_bernard", "eras": ["1925"], "home": "chateau_st_bernard"}, {"npc": "utrillo", "at": "st_bernard_inn", "eras": ["1925"], "home": "chateau_st_bernard"}],
+ "reach": {"label": "Take the train to Saint-Bernard", "from": "station", "return_at": "st_bernard_stop", "back_label": "Take the train back to Paris", "eras": ["1925"], "fare": 0, "minutes": 360, "lives": ["valadon"], "hint": "A château with a tower, the Saône, and the summer away from Montmartre."}
 }

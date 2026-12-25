@@ -28,6 +28,9 @@ const STYLE_WALLS := {
 	"deco": ["#e6dccb", "#d7d0c2", "#c9c3b5"],
 	"cafe": ["#cfc1a2", "#d9b98c"],
 	"cottage": ["#9a9890", "#8e8c86", "#a4a098"],
+	"brick": ["#8f4c3c", "#7e6a50"],   # day 239: London and Chicago
+	"whitewash": ["#f4efe4", "#efe8d8"],   # day 239: the south: Cadaqués, Pamplona, the Riviera
+	"stone": ["#e2d6b8", "#cdbf9f"],   # day 239: the châteaux
 }
 const SHUTTERS := ["#4f6b4a", "#3f5f7a", "#7a4a3a", "#56704f"]
 const SHOPS := {
@@ -67,7 +70,14 @@ static func building(spec: Dictionary, pal: Dictionary, lit) -> ImageTexture:
 	if spec.has("shutter"):
 		shutter = Color(spec["shutter"])
 	var roof_h := 22 if style != "deco" else 12
+	if style == "brick":
+		roof_h = 9
+	elif style == "whitewash":
+		roof_h = 10
+	# A house with no shop has windows down to the street, in the styles that aren't Parisian.
+	var plain: bool = style == "cottage" or (["brick", "whitewash", "stone"].has(style) and String(spec.get("shop", "")) == "")
 	var shop_h := 22
+	var foot := h - (4 if plain else shop_h)
 	_fill(img, 0, roof_h, w, h - roof_h, wall, rng, 0.05)
 	match style:
 		"haussmann":
@@ -94,11 +104,26 @@ static func building(spec: Dictionary, pal: Dictionary, lit) -> ImageTexture:
 			_slate_roof(img, w, roof_h, rng)
 			_granite(img, 0, roof_h, w, h - roof_h, wall, rng)
 			_floors(img, w, roof_h + 6, h - 4, wall, rng, share, 26, 8, 18, false, shutter, false)   # one row of shuttered windows
+		"brick":   # day 239: a flat roof behind a parapet, sash windows, pale sills, chimneys
+			_bricks(img, 0, roof_h, w, h - roof_h, wall)
+			_rect(img, 0, 3, w, 6, wall.darkened(0.35))
+			_rect(img, 0, 3, w, 2, Color(0.78, 0.74, 0.66))
+			for cx in range(12, w - 10, 48):
+				_rect(img, cx, 0, 8, 4, wall.darkened(0.45))
+			_floors(img, w, roof_h, foot, wall, rng, share, 13, 7, 14, false, Color(0, 0, 0, 0), false)
+			_sills(img, w, roof_h, foot, 13, 7, 14)
+		"whitewash":   # day 239: a low tiled roof and shutters
+			_tile_roof(img, w, roof_h, rng)
+			_floors(img, w, roof_h, foot, wall, rng, share, 18, 7, 17, false, shutter, false)
+		"stone":   # day 239: dressed stone under slate, tall windows
+			_slate_roof(img, w, roof_h, rng)
+			_floors(img, w, roof_h, foot, wall, rng, share, 18, 8, 20, false, shutter, false)
+			_cornice(img, w, roof_h, wall)
 		"cafe":
 			_mansard(img, w, roof_h, rng)
 			_floors(img, w, roof_h, h - shop_h, wall, rng, share, 11, 7, 12, true, Color(), false)
 			_cornice(img, w, roof_h, wall)
-	if style != "cottage":   # a cottage has no shop row
+	if not plain:   # a cottage has no shop row
 		_shopfront(img, w, h, shop_h, spec, style, wall, rng, share)
 	if spec.has("door"):
 		_door(img, int(spec["door"]) * T, h, wall, rng)
@@ -185,6 +210,17 @@ static func _floors(img: Image, w: int, y0: int, y1: int, wall: Color, rng: Rand
 				_rect(img, x - 1, wy + wh, win_w + 2, 1, RAIL)
 				for bx in range(x - 1, x + win_w + 1, 2):
 					img.set_pixel(clampi(bx, 0, w - 1), wy + wh + 1, RAIL)
+			x += pitch
+		y += floor_h
+
+
+## Day 239: a pale stone sill under each sash window (the same spacing as _floors).
+static func _sills(img: Image, w: int, y0: int, y1: int, pitch: int, win_w: int, floor_h: int) -> void:
+	var y := y0 + 3
+	while y + floor_h - 2 <= y1:
+		var x := (w % pitch) / 2 + (pitch - win_w) / 2
+		while x + win_w <= w - 1:
+			_rect(img, x - 1, y + floor_h - 5, win_w + 2, 1, Color(0.8, 0.76, 0.68))
 			x += pitch
 		y += floor_h
 

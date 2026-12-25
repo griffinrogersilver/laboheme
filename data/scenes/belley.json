@@ -28,126 +28,40 @@
   "gggggggggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggg"
  ],
- "legend": {
-  "g": {
-   "tile": "grass",
-   "vary": "checker2"
-  },
-  ".": {
-   "tile": "path"
-  },
-  "q": {
-   "tile": "quay",
-   "vary": "checker2"
-  },
-  "w": {
-   "tile": "water",
-   "vary": "water3",
-   "solid": true
-  },
-  "r": {
-   "tile": "roof",
-   "solid": true
-  },
-  "#": {
-   "tile": "wall",
-   "vary": "wall",
-   "solid": true
-  },
-  "s": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "t": {
-   "tile": "tree",
-   "solid": true
-  },
-  "v": {
-   "tile": "poppies"
-  }
- },
- "slots": {
-  "H": "hotel_pernollet",
-  "M": "belley_market",
-  "K": "bugey_hills",
-  "Z": "belley_stop"
- },
- "slot_tiles": {
-  "H": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "M": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "K": {
-   "tile": "grass",
-   "vary": "checker2"
-  },
-  "Z": {
-   "tile": "street",
-   "vary": "street3"
-  }
- },
+ "legend": {"g": {"tile": "grass", "vary": "checker2"}, ".": {"tile": "path"}, "q": {"tile": "quay", "vary": "checker2"}, "w": {"tile": "water", "vary": "water3", "solid": true}, "r": {"tile": "roof", "solid": true}, "#": {"tile": "wall", "vary": "wall", "solid": true}, "s": {"tile": "street", "vary": "street3"}, "t": {"tile": "tree", "solid": true}, "v": {"tile": "poppies"}},
+ "slots": {"H": "hotel_pernollet", "M": "belley_market", "K": "bugey_hills", "Z": "belley_stop"},
+ "slot_tiles": {"H": {"tile": "street", "vary": "street3"}, "M": {"tile": "street", "vary": "street3"}, "K": {"tile": "grass", "vary": "checker2"}, "Z": {"tile": "street", "vary": "street3"}},
  "solid_slots": [],
  "buildings": [
-  {
-   "x": 4,
-   "y": 2,
-   "w": 16,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 161,
-   "wall": "#e4d8c0"
-  },
-  {
-   "x": 28,
-   "y": 2,
-   "w": 14,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 162,
-   "wall": "#dccca8"
-  }
+  {"x": 4, "y": 2, "w": 16, "h": 5, "style": "plaster", "shop": "hotel", "seed": 161, "wall": "#e0cfa8", "door": 8},
+  {"x": 28, "y": 2, "w": 14, "h": 5, "style": "plaster", "shop": "", "seed": 162, "wall": "#cdb48c", "door": 7}
  ],
  "garlands": [],
  "exits": {},
  "props": [
-  {
-   "kind": "motorcar",
-   "x": 22,
-   "y": 9,
-   "solid": true,
-   "note": "Your Ford, parked outside the hotel. Alice says you drive the way you write."
-  }
+  {"kind": "motorcar", "x": 22, "y": 9, "solid": true, "note": "Your Ford, parked outside the hotel. Alice says you drive the way you write."},
+  {"kind": "church", "x": 22, "y": 1, "solid": true, "note": "The bell rings the hours twice in Belley, in case you weren't listening."},
+  {"kind": "market_stall", "x": 29, "y": 8, "solid": true, "note": "Cheese, crayfish and the first peaches. Alice prods everything and buys half of it."},
+  {"kind": "market_stall", "x": 38, "y": 8, "solid": true, "variant": 1},
+  {"kind": "hens", "x": 33, "y": 9, "note": "Poultry from the Bresse next door: white feathers, blue feet, and a price Alice calls an opinion."},
+  {"kind": "barrels", "x": 41, "y": 10, "solid": true},
+  {"kind": "terrace", "x": 8, "y": 8},
+  {"kind": "terrace", "x": 14, "y": 8},
+  {"kind": "street_lamp", "x": 25, "y": 8, "solid": true},
+  {"kind": "well", "x": 12, "y": 11, "solid": true},
+  {"kind": "folding_stool", "x": 31, "y": 17, "note": "Your folding stool. You write looking at the cow. If the cow is wrong, Alice moves her."},
+  {"kind": "cow", "x": 34, "y": 17, "solid": true, "note": "A cow, waiting to be looked at."},
+  {"kind": "cow", "x": 38, "y": 19, "solid": true},
+  {"kind": "cow", "x": 27, "y": 21, "solid": true},
+  {"kind": "cow", "x": 10, "y": 18, "solid": true},
+  {"kind": "haystack", "x": 20, "y": 16, "solid": true},
+  {"kind": "haystack", "x": 22, "y": 19, "solid": true},
+  {"kind": "vine_row", "x": 2, "y": 21, "solid": true},
+  {"kind": "vine_row", "x": 2, "y": 22, "solid": true},
+  {"kind": "vine_row", "x": 8, "y": 21, "solid": true},
+  {"kind": "vine_row", "x": 8, "y": 22, "solid": true},
+  {"kind": "poplar_line", "x": 43, "y": 18, "solid": true}
  ],
- "residents": [
-  {
-   "npc": "toklas",
-   "at": "hotel_pernollet",
-   "eras": [
-    "1925",
-    "1929"
-   ]
-  }
- ],
- "reach": {
-  "label": "Drive south to Belley",
-  "from": "home",
-  "return_at": "belley_stop",
-  "back_label": "Drive back to Paris",
-  "eras": [
-   "1925",
-   "1929"
-  ],
-  "fare": 0,
-  "minutes": 600,
-  "lives": [
-   "stein"
-  ],
-  "hint": "The Hôtel Pernollet, its kitchen, the market, and the hills where you write in the open air."
- }
+ "residents": [{"npc": "toklas", "at": "hotel_pernollet", "eras": ["1925", "1929"]}],
+ "reach": {"label": "Drive south to Belley", "from": "home", "return_at": "belley_stop", "back_label": "Drive back to Paris", "eras": ["1925", "1929"], "fare": 0, "minutes": 600, "lives": ["stein"], "hint": "The Hôtel Pernollet, its kitchen, the market, and the hills where you write in the open air."}
 }

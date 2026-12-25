@@ -28,106 +28,41 @@
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
  ],
- "legend": {
-  "g": {
-   "tile": "path"
-  },
-  ".": {
-   "tile": "path"
-  },
-  "q": {
-   "tile": "sand",
-   "vary": "checker2"
-  },
-  "w": {
-   "tile": "water",
-   "vary": "water3",
-   "solid": true
-  },
-  "r": {
-   "tile": "roof",
-   "solid": true
-  },
-  "#": {
-   "tile": "wall",
-   "vary": "wall",
-   "solid": true
-  },
-  "k": {
-   "tile": "sand",
-   "vary": "checker2"
-  }
- },
- "slots": {
-  "Y": "dali_house",
-  "T": "llane_beach",
-  "N": "cap_de_creus",
-  "Z": "cadaques_stop"
- },
- "slot_tiles": {
-  "Y": {
-   "tile": "path"
-  },
-  "T": {
-   "tile": "sand",
-   "vary": "checker2"
-  },
-  "N": {
-   "tile": "sand",
-   "vary": "checker2"
-  },
-  "Z": {
-   "tile": "path"
-  }
- },
+ "legend": {"g": {"tile": "path"}, ".": {"tile": "path"}, "q": {"tile": "sand", "vary": "checker2"}, "w": {"tile": "water", "vary": "water3", "solid": true}, "r": {"tile": "roof", "solid": true}, "#": {"tile": "wall", "vary": "wall", "solid": true}, "k": {"tile": "sand", "vary": "checker2"}},
+ "slots": {"Y": "dali_house", "T": "llane_beach", "N": "cap_de_creus", "Z": "cadaques_stop"},
+ "slot_tiles": {"Y": {"tile": "path"}, "T": {"tile": "sand", "vary": "checker2"}, "N": {"tile": "sand", "vary": "checker2"}, "Z": {"tile": "path"}},
  "solid_slots": [],
  "buildings": [
-  {
-   "x": 4,
-   "y": 3,
-   "w": 9,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "wall": "#f2efe6",
-   "seed": 71
-  },
-  {
-   "x": 30,
-   "y": 2,
-   "w": 11,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "wall": "#efe8d8",
-   "seed": 72
-  }
+  {"x": 4, "y": 3, "w": 9, "h": 5, "style": "whitewash", "shop": "", "wall": "#f4efe4", "seed": 71, "shutter": "#3f6f9a", "door": 4},
+  {"x": 30, "y": 2, "w": 11, "h": 5, "style": "whitewash", "shop": "", "wall": "#efe8d8", "seed": 72, "shutter": "#3a7a74"}
  ],
  "garlands": [],
  "exits": {},
  "props": [
-  {
-   "kind": "crates",
-   "x": 24,
-   "y": 12,
-   "solid": true,
-   "note": "Crates of the morning's catch and lemons from the hills, waiting for the cart to Figueres."
-  }
+  {"kind": "crates", "x": 24, "y": 12, "solid": true, "note": "Crates of the morning's catch and lemons from the hills, waiting for the cart to Figueres."},
+  {"kind": "white_church", "x": 19, "y": 1, "solid": true, "note": "Santa Maria, white above the white town. Every boat steers home by it."},
+  {"kind": "catalan_boat", "x": 3, "y": 13, "solid": true, "note": "A Catalan fishing boat, drawn up on the shingle with its lateen yard lowered."},
+  {"kind": "catalan_boat", "x": 9, "y": 12, "solid": true},
+  {"kind": "catalan_boat", "x": 27, "y": 13, "solid": true},
+  {"kind": "nets", "x": 13, "y": 13, "solid": true, "note": "The nets are mended by the women, in the shade, without looking."},
+  {"kind": "lobster_pots", "x": 7, "y": 12, "solid": true},
+  {"kind": "sea_rocks", "x": 35, "y": 16, "solid": true, "note": "Cap de Creus. This one is a camel, then a lion, then your own face asleep, depending where you stand."},
+  {"kind": "sea_rocks", "x": 39, "y": 17, "solid": true},
+  {"kind": "sea_rocks", "x": 44, "y": 17, "solid": true},
+  {"kind": "sea_rocks", "x": 45, "y": 13, "solid": true},
+  {"kind": "sea_rocks", "x": 40, "y": 14, "solid": true},
+  {"kind": "olive_tree", "x": 15, "y": 4, "solid": true, "note": "Olives, silver when the tramontana blows."},
+  {"kind": "olive_tree", "x": 26, "y": 2, "solid": true},
+  {"kind": "olive_tree", "x": 25, "y": 6, "solid": true},
+  {"kind": "olive_tree", "x": 44, "y": 4, "solid": true},
+  {"kind": "olive_tree", "x": 1, "y": 5, "solid": true},
+  {"kind": "cypress", "x": 14, "y": 6, "solid": true},
+  {"kind": "cypress", "x": 28, "y": 4, "solid": true},
+  {"kind": "cypress", "x": 42, "y": 3, "solid": true},
+  {"kind": "gulls", "x": 20, "y": 14},
+  {"kind": "sailboat", "x": 12, "y": 18},
+  {"kind": "sailboat", "x": 24, "y": 20, "variant": 1}
  ],
  "residents": [],
- "reach": {
-  "label": "Take the train south to Cadaqués",
-  "from": "station",
-  "return_at": "cadaques_stop",
-  "back_label": "Take the train back to Paris",
-  "eras": [
-   "1929"
-  ],
-  "fare": 0,
-  "minutes": 600,
-  "lives": [
-   "dali"
-  ],
-  "hint": "Home: the white house above the beach at Es Llané, the bay, and the twisted rocks of Cap de Creus."
- }
+ "reach": {"label": "Take the train south to Cadaqués", "from": "station", "return_at": "cadaques_stop", "back_label": "Take the train back to Paris", "eras": ["1929"], "fare": 0, "minutes": 600, "lives": ["dali"], "hint": "Home: the white house above the beach at Es Llané, the bay, and the twisted rocks of Cap de Creus."}
 }

@@ -572,6 +572,14 @@ café can play it.
   brother, 1867–68; Sido, 25 September 1912, and the funeral Colette missed (*Livres Hebdo*); Valadon's
   mother, 1915 (Encyclopedia.com). The others are from general knowledge and not looked up one by one.
 
+## Day 239: the places you travel to
+
+- The giants of Pamplona: eight figures, four pairs of kings and queens, by Tadeo Amorena, 1860
+  (Ayuntamiento de Pamplona).
+- London pillar boxes: green as standard from 1859; the first red ones in July 1874, and about ten years to
+  repaint them all (Wikipedia, "Pillar box" and "Post box").
+- The El's cars were brown and orange from about 1939 into the 1950s (chicago-l.org, "Liveries").
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.

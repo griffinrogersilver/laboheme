@@ -28,120 +28,45 @@
   "........................J.......................",
   "................................................"
  ],
- "legend": {
-  ".": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "r": {
-   "tile": "roof",
-   "solid": true
-  },
-  "#": {
-   "tile": "wall",
-   "vary": "wall",
-   "solid": true
-  },
-  "s": {
-   "tile": "path"
-  }
- },
- "slots": {
-  "I": "cafe_iruna",
-  "Q": "hotel_quintana",
-  "A": "bullring",
-  "N": "encierro",
-  "J": "pamplona_stop"
- },
- "slot_tiles": {
-  "I": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "Q": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "A": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "N": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "J": {
-   "tile": "street",
-   "vary": "street3"
-  }
- },
+ "legend": {".": {"tile": "street", "vary": "street3"}, "r": {"tile": "roof", "solid": true}, "#": {"tile": "wall", "vary": "wall", "solid": true}, "s": {"tile": "path"}},
+ "slots": {"I": "cafe_iruna", "Q": "hotel_quintana", "A": "bullring", "N": "encierro", "J": "pamplona_stop"},
+ "slot_tiles": {"I": {"tile": "street", "vary": "street3"}, "Q": {"tile": "street", "vary": "street3"}, "A": {"tile": "street", "vary": "street3"}, "N": {"tile": "street", "vary": "street3"}, "J": {"tile": "street", "vary": "street3"}},
  "solid_slots": [],
  "buildings": [
-  {
-   "x": 1,
-   "y": 1,
-   "w": 14,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 81
-  },
-  {
-   "x": 18,
-   "y": 1,
-   "w": 13,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 82
-  },
-  {
-   "x": 1,
-   "y": 14,
-   "w": 14,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 83
-  }
+  {"x": 1, "y": 1, "w": 14, "h": 5, "style": "whitewash", "shop": "cafe", "seed": 81, "wall": "#e4cfa0", "shutter": "#4a6a4a", "door": 7},
+  {"x": 18, "y": 1, "w": 13, "h": 5, "style": "whitewash", "shop": "hotel", "seed": 82, "wall": "#dcc090", "shutter": "#8a3a2a", "door": 6},
+  {"x": 1, "y": 14, "w": 14, "h": 5, "style": "whitewash", "shop": "", "seed": 83, "wall": "#e8d8b4", "shutter": "#3f5f7a", "door": 7}
  ],
- "garlands": [
-  {
-   "from": [
-    1.0,
-    12.0
-   ],
-   "to": [
-    30.0,
-    12.0
-   ],
-   "sag": 0.4
-  }
- ],
+ "garlands": [{"from": [1.0, 12.0], "to": [30.0, 12.0], "sag": 0.4}],
  "exits": {},
+ "keep_clear": [33, 1, 14, 11],
  "props": [
-  {
-   "kind": "poster_wall",
-   "x": 18,
-   "y": 13,
-   "note": "Posters for the fiesta of San Fermín: six days of bulls, from the seventh of July."
-  }
+  {"kind": "poster_wall", "x": 18, "y": 13, "note": "Posters for the fiesta of San Fermín: six days of bulls, from the seventh of July."},
+  {"kind": "bull", "x": 39, "y": 5, "note": "A Miura bull. The real aficionados have stopped talking."},
+  {"kind": "matador", "x": 35, "y": 5},
+  {"kind": "bull_fence", "x": 16, "y": 18, "solid": true, "note": "The fence for the running: double planks, with a gap a man can get through and a bull can't."},
+  {"kind": "bull_fence", "x": 20, "y": 18, "solid": true},
+  {"kind": "bull_fence", "x": 24, "y": 18, "solid": true},
+  {"kind": "bull_fence", "x": 2, "y": 21, "solid": true},
+  {"kind": "bull_fence", "x": 6, "y": 21, "solid": true},
+  {"kind": "bull_fence", "x": 10, "y": 21, "solid": true},
+  {"kind": "bull_fence", "x": 14, "y": 21, "solid": true},
+  {"kind": "giant", "x": 22, "y": 10, "solid": true, "note": "The giants of Pamplona, kings and queens of four continents, made in 1860. They dance; children cry; everyone is delighted."},
+  {"kind": "giant_queen", "x": 24, "y": 10, "solid": true},
+  {"kind": "terrace", "x": 3, "y": 7},
+  {"kind": "terrace", "x": 10, "y": 7},
+  {"kind": "barrels", "x": 16, "y": 7, "solid": true, "note": "Wine by the skin. You're meant to hold it at arm's length and not miss."},
+  {"kind": "barrow", "x": 27, "y": 8, "solid": true},
+  {"kind": "market_stall", "x": 28, "y": 13, "solid": true},
+  {"kind": "market_stall", "x": 34, "y": 13, "solid": true, "note": "Garlic in ropes, red kerchiefs, and wineskins still smelling of the goat."},
+  {"kind": "street_lamp", "x": 16, "y": 10, "solid": true},
+  {"kind": "street_lamp", "x": 31, "y": 8, "solid": true},
+  {"kind": "street_lamp", "x": 45, "y": 12, "solid": true},
+  {"kind": "horse", "x": 40, "y": 14, "solid": true},
+  {"kind": "cart", "x": 42, "y": 15, "solid": true},
+  {"kind": "poplar_line", "x": 35, "y": 18, "solid": true},
+  {"kind": "poplar_line", "x": 41, "y": 19, "solid": true}
  ],
  "residents": [],
- "reach": {
-  "label": "Take the train to Pamplona for the fiesta",
-  "from": "station",
-  "return_at": "pamplona_stop",
-  "back_label": "Take the train back to Paris",
-  "eras": [
-   "1925",
-   "1929"
-  ],
-  "fare": 0,
-  "minutes": 720,
-  "lives": [
-   "hemingway"
-  ],
-  "hint": "San Fermín: the Café Iruña on the square, the bullfighters' hotel, the running of the bulls and the ring."
- }
+ "reach": {"label": "Take the train to Pamplona for the fiesta", "from": "station", "return_at": "pamplona_stop", "back_label": "Take the train back to Paris", "eras": ["1925", "1929"], "fare": 0, "minutes": 720, "lives": ["hemingway"], "hint": "San Fermín: the Café Iruña on the square, the bullfighters' hotel, the running of the bulls and the ring."}
 }

@@ -7,6 +7,7 @@ extends RefCounted
 
 const T := 16
 const StreetProps := preload("res://scripts/art/street_props.gd")
+const TravelProps := preload("res://scripts/art/travel_props.gd")   # day 239: the places you travel to
 const SIZES := {   # kind -> size in tiles
 	"bouquiniste": Vector2i(2, 1),
 	"bouquiniste_shut": Vector2i(2, 1),
@@ -41,6 +42,8 @@ static var _cache := {}
 static func size_of(kind: String) -> Vector2i:
 	if StreetProps.has(kind):
 		return StreetProps.SIZES[kind]
+	if TravelProps.has(kind):
+		return TravelProps.size_of(kind)
 	return SIZES.get(kind, Vector2i(1, 1))
 
 
@@ -76,8 +79,11 @@ static func texture(kind: String, pal: Dictionary, variant: int = 0) -> ImageTex
 		"scaffold": _scaffold(img)
 		"church": _church(img)
 		"easel": _easel(img, Color(pal.get("water", "#3a5a80")), rng)
-		_: StreetProps.paint(kind, img, rng, variant)   # day 122: street furniture
-		_: img.fill(Color(1, 0, 1))
+		_:
+			if TravelProps.has(kind):
+				TravelProps.paint(kind, img)
+			else:
+				StreetProps.paint(kind, img, rng, variant)   # day 122: street furniture
 	var tex := ImageTexture.create_from_image(img)
 	_cache[key] = tex
 	return tex
