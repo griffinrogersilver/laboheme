@@ -38,6 +38,8 @@ const WorkPicker = preload("res://scripts/ui/work_picker.gd")
 const PayInKind = preload("res://scripts/systems/pay_in_kind.gd")
 const Table = preload("res://scripts/systems/table.gd")
 const Verdict = preload("res://scripts/systems/verdict.gd")
+const Bargain = preload("res://scripts/systems/bargain.gd")
+const BargainScreen = preload("res://scripts/ui/bargain_screen.gd")
 const NailScreen = preload("res://scripts/ui/nail_screen.gd")
 const PaperScreen = preload("res://scripts/ui/paper_screen.gd")
 const Press = preload("res://scripts/systems/press.gd")
@@ -67,6 +69,7 @@ var find_card
 var picker
 var nail
 var paper
+var bargain
 
 
 func _ready() -> void:
@@ -119,6 +122,10 @@ func _ready() -> void:
 	paper = PaperScreen.new()   # and Sunday
 	ui_root.add_child(paper)
 	Events.paper_out.connect(func() -> void: paper.pending = true)
+	bargain = BargainScreen.new()   # day 245: late, at home
+	ui_root.add_child(bargain)
+	Events.bargain_offered.connect(func() -> void: bargain.open_offer.call_deferred(Bargain.offer()))
+	bargain.finished.connect(func() -> void: action_menu.close_modal())
 	nail.finished.connect(func() -> void:
 		if action_menu.is_open:
 			action_menu.rebuild()
@@ -144,6 +151,7 @@ func _ready() -> void:
 	Events.location_opened.connect(func(id): Routines.on_location(id))   # day 210: each life's daily habit
 	Events.location_opened.connect(func(id): Regulars.on_location(id))   # day 222: becoming a regular
 	Events.location_opened.connect(func(id): Making.on_location(id))   # day 240: learning by looking
+	Events.location_opened.connect(func(id): Bargain.on_location(id))   # day 245: somebody's waiting up for you
 	Events.minigame_requested.connect(_open_minigame)   # day 210: the café shift
 	Events.dialogue_requested.connect(func(id): dialogue.talk(id))
 	action_menu.travel_requested.connect(func(): era_menu.open_menu())
@@ -167,6 +175,7 @@ func _ready() -> void:
 	Events.day_started.connect(func(_d): Legacy.morning())   # day 241: Madame Personne
 	Events.day_started.connect(func(_d): Table.morning())   # day 243: who comes to your table, and who doesn't
 	Events.day_started.connect(func(_d): Verdict.morning())   # day 244: the nail, and Sunday's paper
+	Events.day_started.connect(func(_d): Bargain.morning())   # day 245: a good stretch, or a week that's owed
 	Events.plot_advanced.connect(func(_p, _s): Legacy.rename())
 	Events.game_started.connect(Legacy.rename)
 	Events.minigame_requested.connect(_open_demon)

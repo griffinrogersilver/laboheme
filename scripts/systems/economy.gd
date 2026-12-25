@@ -141,6 +141,7 @@ static func create_work(work_type: String, skill: String, base_value: float, bon
 	bonus += furniture_quality_bonus(skill)
 	bonus += Relationships.rivalry_bonus()
 	bonus += float(made["bonus"])
+	bonus += load("res://scripts/systems/bargain.gd").stretch_bonus()   # day 245: sleep, supper and company
 	var luck := randf_range(-float(made["spread"]), float(made["spread"]))
 	var q := (12.0 + lvl * 7.5 + Game.career_rank * 1.5 + bonus) * Needs.work_multiplier()
 	q += luck

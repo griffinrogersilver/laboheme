@@ -278,6 +278,8 @@ static func blocker(a: Dictionary) -> String:
 		"sit_table":
 			if Game.has_flag("sat:%d" % Game.day):
 				return "You've had your evening"
+			if Game.has_flag("stay_in:%d" % Game.day):   # day 245
+				return "You said that you were busy"
 			if not open_now():
 				return "They come at six"
 		"mend":

@@ -1335,6 +1335,19 @@ for _n in "012345":
     if len(_vd.get("heads", {}).get(_n, [])) < 3:
         errors.append(f"verdict: headlines for {_n} hands")
 
+# Day 245: the demon that bargains (idea 10): every lie has its offers, its answers and its daylight.
+_bg = load("bargain.json") or {}
+for _l in ("night", "that_one", "they_said"):
+    _d = _bg.get("lies", {}).get(_l, {})
+    for _k in ("say", "options", "yes", "no", "friend", "day_yes", "day_no", "day_friend"):
+        if not _d.get(_k):
+            errors.append(f"bargain: {_l} has no {_k}")
+if "988" not in _bg.get("help", "") or "findahelpline.com" not in _bg.get("help", ""):
+    errors.append("bargain: the help line is missing")
+for _life, _who in list(_bg.get("not_tonight", {}).items()) + [(k, [v]) for k, v in _bg.get("instead", {}).items()]:
+    if _life not in characters or any(w not in npcs for w in _who):
+        errors.append(f"bargain: unknown {_life} / {_who}")
+
 if errors:
     print("DATA ERRORS:")
     for e in errors:

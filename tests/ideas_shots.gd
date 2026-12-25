@@ -2,7 +2,7 @@ extends Node
 ## Days 240 on: the screens of the ten ideas as a player sees them. Needs a window (or "gl " in .try).
 ## Saves to res://screenshots/ui_*.png. A file named .shots with section names, one a line, narrows it.
 
-const SECTIONS := ["making", "legacy", "hunger", "table", "verdict"]
+const SECTIONS := ["making", "legacy", "hunger", "table", "verdict", "bargain"]
 const MainScene = preload("res://scenes/main.tscn")
 const Notebook = preload("res://scripts/systems/notebook.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
@@ -269,3 +269,48 @@ func _verdict() -> void:
 	main.paper.open_paper(Game.nail["last"])
 	await _shot("ui_paper_poem")
 	main.paper.close_modal()
+
+
+## Idea 10: the offer, the night, and the morning after.
+func _bargain() -> void:
+	const Bar = preload("res://scripts/systems/bargain.gd")
+	const Eco = preload("res://scripts/systems/economy.gd")
+	await _start("van_gogh", "home", 22 * 60 + 30)
+	Game.day = 9
+	for k in 4:
+		Eco.create_work("painting", "painting", 40.0, 12.0 - k * 3.0, {"risk": "own", "manner": "rope", "at": ["quay", "park", "bridge", "cafe"][k], "tags": [], "subject": "view", "minute": 600 + k * 120, "title": ["Slow Water", "Leaves, Counted", "Half of a Bridge", "The Usual Crowd"][k]})
+	Events.location_opened.emit("home")
+	Events.bargain_offered.emit()
+	await _frames(30)
+	await _shot("ui_bargain_offer")
+	main.bargain._answer("yes")
+	await _frames(40)
+	await _shot("ui_bargain_night")
+	main.bargain._morning()
+	await _frames(60)
+	await _shot("ui_bargain_day")
+	main.bargain._leave()
+	main.story._queue.clear()
+	main.story.close_modal()
+	Game.minute = 22 * 60
+	Game.bargain["visits"] = 1
+	main.bargain.open_offer(Bar.offer())
+	await _frames(30)
+	await _shot("ui_bargain_that_one")
+	main.bargain._answer("friend")
+	await _frames(60)
+	await _shot("ui_bargain_friend")
+	main.bargain._morning()
+	main.bargain._leave()
+	Game.minute = 22 * 60
+	Game.bargain["seen"] = 3
+	Eco.create_work("painting", "painting", 40.0, 9.0, {"risk": "own", "manner": "rope", "at": "park", "tags": [], "subject": "view", "minute": 600, "title": "One More"})
+	main.bargain.open_offer(Bar.offer())
+	main.bargain._answer("list")
+	await _frames(60)
+	await _shot("ui_bargain_list")
+	main.bargain._morning()
+	main.bargain._leave()
+	await _shot("ui_bargain_truth")
+	main.story._queue.clear()
+	main.story.close_modal()
