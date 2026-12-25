@@ -53,6 +53,7 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 219–223](days-219-223.md) | 219-223 | Dresses by era, suppers with friends, parasols, washing, sweepers, weather talk, buses, lamps by era, couples, anglers, chimney smoke, regulars, the grape harvest | 3 |
 | [Days 224–228](days-224-228.md) | 224-228 | Moths, café slates, the postman, the diary by day, what's playing, your places, gifts, snowballs, errands on the HUD, the barrel organ | 3 |
 | [Days 229–233](days-229-233.md) | 229-233 | River mist; the CI script-error guard fixed; a soak test; bookstalls shut at night; a year since you met; sandwich-men; the réveillon; the queue fix; the Android MVP | 3 |
+| [Days 234–238](days-234-238.md) | 234-238 | Android 0.2: full screen, wide screens, your place kept; the ground as one picture; All Saints', Saint Catherine's and Epiphany; shared pictures; later chapters no longer spoiled | 1 |
 
 ## Long-lived branches
 
