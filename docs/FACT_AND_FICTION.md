@@ -969,6 +969,17 @@ custom grew in the early 1900s), and Mi-Carême with the washhouse queens (1925 
 street is dressed for them: tricolour bunting and fireworks, confetti, sprigs of muguet, candles
 in the windows. The dates on the game's calendar are approximate.
 
+Added on day 236:
+- **All Saints'.** Chrysanthemums were known on graves in the 19th century, and became the national
+  custom from the first Armistice Day, 11 November 1919. So the early eras carry candles and
+  immortelles, with a first few chrysanthemums in 1887.
+- **Saint Catherine's Day.** The dressmakers' festival, with green and yellow hats for unmarried
+  women of twenty-five, was at its height in the 1920s and lasted past 1971. The groups you meet
+  are invented, and the holiday is left out of the early eras.
+- **Epiphany.** Porcelain beans date from about 1875, so only the 1887 card mentions them. The bread
+  ration did fall to 200 grams a day in September 1947, below its wartime level. Gold paper crowns
+  as early as 1925 are an assumption.
+
 ## Keepsakes (day 211)
 
 `data/keepsakes.json`: two objects per life, handed over when a story step is done.

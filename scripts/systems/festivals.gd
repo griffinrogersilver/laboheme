@@ -39,6 +39,6 @@ static func morning() -> bool:
 	if f.is_empty():
 		return false
 	Events.story_card.emit(String(f["name"]), String(f["eras"][Game.era_id]))
-	Game.change_need("social", 6.0)
+	Game.change_need("social", float(f.get("social", 6.0)))   # day 236: nothing festive about All Saints'
 	Game.log_event(String(f["name"]) + ".")
 	return true

@@ -100,6 +100,31 @@ func _draw() -> void:
 					var p := Vector2((int(b["x"]) + r2.randi_range(1, maxi(1, int(b["w"]) - 2))) * T + 7, (int(b["y"]) + 2) * T + 8)
 					draw_rect(Rect2(p, Vector2(1, 2)), Color(1.0, 0.85, 0.45))
 					draw_rect(Rect2(p + Vector2(0, -1), Vector2(1, 1)), Color(1.0, 0.6, 0.2))
+		"toussaint":
+			# Day 236: flowers for the dead at the doors: pots of chrysanthemums once they became
+			# the custom (1919), wreaths of immortelles before that.
+			for b in world.scene.buildings:
+				if r2.randf() < 0.5:
+					var p := Vector2((int(b["x"]) + r2.randi_range(0, maxi(0, int(b["w"]) - 1))) * T + 3, (int(b["y"]) + int(b["h"])) * T + 1)
+					if int(Game.era_id) >= 1919:
+						for k in 3:
+							var q := p + Vector2(k * 6, r2.randi_range(0, 1))
+							var c: Color = [Color(0.95, 0.8, 0.25), Color(0.97, 0.96, 0.9), Color(0.72, 0.32, 0.2)][r2.randi() % 3]
+							draw_rect(Rect2(q + Vector2(1, 3), Vector2(3, 2)), Color(0.55, 0.3, 0.2))
+							draw_rect(Rect2(q, Vector2(5, 3)), c)
+							draw_rect(Rect2(q + Vector2(1, 2), Vector2(1, 1)), Color(0.25, 0.4, 0.2))
+					else:
+						draw_arc(p + Vector2(4, 1), 3.0, 0.0, TAU, 12, Color(0.88, 0.72, 0.25), 1.5)
+		"galette":
+			# Day 236: a galette in the window, with a gold paper crown standing on it.
+			for b in world.scene.buildings:
+				if r2.randf() < 0.4:
+					var p := Vector2((int(b["x"]) + r2.randi_range(0, maxi(0, int(b["w"]) - 1))) * T + 3, (int(b["y"]) + int(b["h"])) * T - 6)
+					draw_rect(Rect2(p, Vector2(9, 2)), Color(0.8, 0.55, 0.25))
+					draw_rect(Rect2(p + Vector2(1, -1), Vector2(7, 1)), Color(0.92, 0.72, 0.38))
+					for k in 3:
+						draw_rect(Rect2(p + Vector2(2 + k * 2, -4), Vector2(1, 2)), Color(1.0, 0.85, 0.3))
+					draw_rect(Rect2(p + Vector2(2, -2), Vector2(5, 1)), Color(1.0, 0.85, 0.3))
 	for r in _rockets:
 		var c: Color = r["color"]
 		if float(r["burst"]) < 0.0:

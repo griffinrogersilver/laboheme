@@ -557,6 +557,16 @@ café can play it.
 - Stein's Bilignin lease and her poodle Basket, 1929 (National Portrait Gallery, Smithsonian).
 - Púbol: deed dated 1 June 1970; work there from 1969 (Fundació Gala-Salvador Dalí).
 
+## Day 236: All Saints', Saint Catherine's Day, Epiphany
+
+- Chrysanthemums on graves: from the mid-19th century, general after 11 November 1919 (Ville de
+  Paris; Guichet du savoir, Lyon, quoting *Le Monde illustré*, 1919).
+- Catherinettes in the 1920s: Anne Monjaret, "La fête de la Sainte-Catherine à Paris dans les
+  Années folles", *Ethnologia Europaea* 25, 1995; champagne and dancing in the showrooms of the rue
+  de la Paix (*Evening Post*, 26 January 1924); a Carven group on the Champs-Élysées, 1959.
+- Porcelain beans from 1875 (Fondation Napoléon). Bread ration cut from 250 to 200 grams on
+  1 September 1947, against 350–375 under the Occupation (*Press*, 23 and 29 August 1947).
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.

@@ -81,6 +81,52 @@
     "1947": "The Fête des Vendanges on the Butte: the little vineyard on rue des Saules is picked, there's a parade, and the wine is terrible and sold for charity.",
     "1971": "The Montmartre grape harvest: a brass band, the Free Commune of Montmartre in costume, and the year's few hundred bottles auctioned for the old people of the Butte."
    }
+  },
+  {
+   "id": "toussaint",
+   "season": "Autumn",
+   "day": 9,
+   "name": "All Saints' Day",
+   "decor": "toussaint",
+   "social": 0,
+   "eras": {
+    "1872": "All Saints': all Paris climbs to Père-Lachaise and Montmartre with candles and wreaths of immortelles. There are a great many new graves since the siege and the Commune.",
+    "1874": "All Saints': the cemeteries are crowded, and people carry candles and wreaths of immortelles to their dead.",
+    "1887": "All Saints': black coats on every road to the cemeteries, with wreaths of immortelles, and here and there a pot of the new autumn chrysanthemums.",
+    "1925": "All Saints': pots of chrysanthemums on every pavement. They became the flower of the dead at the first Armistice Day, in 1919, and there is hardly a family without a grave to visit.",
+    "1929": "All Saints': chrysanthemums in front of every florist, and full trams out to the cemeteries.",
+    "1947": "All Saints': chrysanthemums on the pavements, and flowers under the plaques to those shot in the streets in August 1944.",
+    "1971": "All Saints': the florists' pavements are yellow and white with chrysanthemums, and nobody would dream of giving one to a hostess."
+   }
+  },
+  {
+   "id": "sainte_catherine",
+   "season": "Autumn",
+   "day": 12,
+   "name": "Sainte-Catherine",
+   "decor": "hats",
+   "eras": {
+    "1925": "Saint Catherine's Day: the dressmakers' girls who are twenty-five and unmarried put on extravagant hats in green and yellow, and the workshops of the rue de la Paix stop for champagne and dancing.",
+    "1929": "Saint Catherine's Day: the midinettes are out arm in arm in green and yellow hats, and the fashion houses have pushed the tables back for dancing.",
+    "1947": "Saint Catherine's Day: green and yellow hats all over the couture quarter, and in the year of the New Look the houses mean to outdo each other.",
+    "1971": "Saint Catherine's Day: a few green and yellow hats still, near the fashion houses. The girls laugh about it, and wear them anyway."
+   }
+  },
+  {
+   "id": "epiphany",
+   "season": "Winter",
+   "day": 5,
+   "name": "Epiphany",
+   "decor": "galette",
+   "eras": {
+    "1872": "Epiphany: the bakers' windows are full of galettes. Whoever finds the bean in their slice is king for the evening, and the youngest sits under the table to say who gets which piece.",
+    "1874": "Epiphany: a galette in every baker's window, with a bean baked inside to choose the king.",
+    "1887": "Epiphany: galettes in every baker's window. The bean is often a little porcelain figure these days, and the dentists are said to be pleased.",
+    "1925": "Epiphany: galettes and gold paper crowns in the bakers' windows. The youngest goes under the table to say whose slice is whose.",
+    "1929": "Epiphany: galettes in the bakers' windows, and a gold paper crown for whoever bites on the bean.",
+    "1947": "Epiphany: a galette if the baker can find the butter. The bread ration is smaller than it was under the Occupation, but there's still a bean inside.",
+    "1971": "Epiphany: galettes in every bakery, with a gold paper crown, and offices all over Paris drawing the king at five o'clock."
+   }
   }
  ]
 }
