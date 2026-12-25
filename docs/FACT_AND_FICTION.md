@@ -980,6 +980,12 @@ Added on day 236:
   ration did fall to 200 grams a day in September 1947, below its wartime level. Gold paper crowns
   as early as 1925 are an assumption.
 
+**Your own dead (day 236).** On All Saints' morning, sixteen of the lives remember someone they had
+lost by that year. The people, dates and places are real, and lives with nobody we are sure of have
+no card. What each of them does on the day, and most of what they think, is invented. The story of
+the crowd shouting "Down with Guillaume" under Apollinaire's window is a famous one, told by friends.
+Satie died in July 1925, so his card that autumn is one he never lived to see.
+
 ## Keepsakes (day 211)
 
 `data/keepsakes.json`: two objects per life, handed over when a story step is done.
@@ -1151,8 +1157,9 @@ guide wrongly said that each one had been checked. On day 234 the doubtful ones 
   (Metropolitan Museum).
 - **Picasso.** Corrected: he modelled three pieces at Madoura in July 1946, and the real work
   began in the summer of 1947 (Museu Picasso, Barcelona).
-- **Valadon, 1894.** "First woman admitted" is often repeated, but it wasn't looked up, so the
-  line now says only that she showed there.
+- **Valadon, 1894.** The Centre Pompidou's chronology calls her the first woman admitted. We
+  haven't checked that against the exhibition's own records, so the line says only that she showed
+  there.
 - **Colette.** Confirmed: elected in 1945, the second woman after Judith Gautier (1910), and
   president from 1949.
 - **Stein.** Confirmed by the Smithsonian's chronology: Basket and Bilignin, both 1929. Another

@@ -4865,6 +4865,12 @@ func test_autumn_festivals() -> void:
 	Game.needs["social"] = 50.0
 	FE.morning()
 	check(is_equal_approx(float(Game.needs["social"]), 50.0), "All Saints' is no party")
+	check(FE.remembered() == "", "your own bohemian has no one in the books to remember")
+	Game.character_id = "colette"
+	check(FE.remembered().contains("Sido"), "Colette remembers Sido")
+	Game.day = 1
+	check(FE.remembered() == "", "only on the day")
+	Game.character_id = "custom"
 	Game.day = 2 * per + 12 + 1
 	Game.minute = 14 * 60
 	Game.weather = "clear"

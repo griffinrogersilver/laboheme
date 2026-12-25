@@ -1106,6 +1106,12 @@ for _f in (load("festivals.json") or {}).get("festivals", []):
             errors.append(f"festival {_f.get('id')}: unknown era {_e}")
     if _f.get("id") == "bastille" and any(int(_e) < 1880 for _e in _f.get("eras", {})):
         errors.append("festival bastille: the Fourteenth of July became the national holiday in 1880")
+for _c, _by in (load("festivals.json") or {}).get("remember", {}).items():
+    if _c not in {_x["id"] for _x in load("characters.json")}:
+        errors.append(f"festivals remember: unknown life {_c}")
+    for _e in _by:
+        if _e not in eras:
+            errors.append(f"festivals remember {_c}: unknown era {_e}")
 # Day 236: two festivals never share a day in one era, or the second would never be seen.
 _days = {}
 for _f in (load("festivals.json") or {}).get("festivals", []):

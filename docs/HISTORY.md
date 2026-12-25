@@ -567,6 +567,11 @@ café can play it.
 - Porcelain beans from 1875 (Fondation Napoléon). Bread ration cut from 250 to 200 grams on
   1 September 1947, against 350–375 under the Occupation (*Press*, 23 and 29 August 1947).
 
+- Whom each life remembers. Looked up: Zaza Lacoin, 25 November 1929 (Penguin; t-online), and the
+  attempts to write her story (*Literary Review*); Satie, Debussy and the *Élégie* of 1920; Lautrec's
+  brother, 1867–68; Sido, 25 September 1912, and the funeral Colette missed (*Livres Hebdo*); Valadon's
+  mother, 1915 (Encyclopedia.com). The others are from general knowledge and not looked up one by one.
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.
