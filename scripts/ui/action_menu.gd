@@ -10,6 +10,7 @@ const EffectChips = preload("res://scripts/ui/effect_chips.gd")
 const MakingScreen = preload("res://scripts/ui/making_screen.gd")
 const PayInKind = preload("res://scripts/systems/pay_in_kind.gd")
 const Thumbs = preload("res://scripts/ui/work_thumb.gd")
+const ChairsStrip = preload("res://scripts/ui/chairs_strip.gd")
 ## Width of the icon column in front of each action (day 97).
 const CHIPS_W := 80
 
@@ -46,6 +47,10 @@ func rebuild() -> void:
 		_add_room_strip()
 	if loc_id == "cafe":
 		_add_cafe_wall()
+	if loc_id == "your_table":   # day 243: who's there
+		var chairs := ChairsStrip.new()
+		chairs.setup()
+		body.add_child(chairs)
 	var buys: Dictionary = loc.get("buys", {})
 	if not buys.is_empty():
 		var parts := []

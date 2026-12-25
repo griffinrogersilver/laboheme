@@ -1,0 +1,2312 @@
+{
+ "note": "Day 243: your table at the café (systems/table.gd). Five chairs, and who sits in them follows from what you do. Everything said here is the game's own: nobody's real opinion of anyone. 'choices' has a reaction for every option of every story decision: [who, how much (up: closer; down: they get up), what you see at the table].",
+ "regulars": {
+  "rimbaud": [
+   "verlaine"
+  ],
+  "verlaine": [
+   "mathilde"
+  ],
+  "cezanne": [
+   "pissarro"
+  ],
+  "monet": [
+   "camille",
+   "renoir"
+  ],
+  "renoir": [
+   "monet"
+  ],
+  "van_gogh": [
+   "theo"
+  ],
+  "lautrec": [
+   "bernard"
+  ],
+  "valadon": [
+   "tanguy"
+  ],
+  "satie": [
+   "salis"
+  ],
+  "stein": [
+   "toklas"
+  ],
+  "hemingway": [
+   "hadley"
+  ],
+  "fitzgerald": [
+   "zelda"
+  ],
+  "colette": [
+   "sylvia"
+  ],
+  "baker": [
+   "margot"
+  ],
+  "picasso": [
+   "olga"
+  ],
+  "kiki": [
+   "man_ray"
+  ],
+  "dali": [
+   "miro"
+  ],
+  "beauvoir": [
+   "sartre"
+  ],
+  "sartre": [
+   "beauvoir"
+  ],
+  "morrison": [
+   "pamela"
+  ],
+  "kerlan": [
+   "yann"
+  ],
+  "monet_1925": [
+   "blanche"
+  ],
+  "satie_1925": [
+   "jacques"
+  ],
+  "fitzgerald_1929": [
+   "zelda"
+  ],
+  "colette_1947": [
+   "goudeket"
+  ],
+  "picasso_1947": [
+   "francoise"
+  ],
+  "kiki_1947": [
+   "emile_select"
+  ],
+  "beauvoir_1971": [
+   "sartre"
+  ],
+  "sartre_1971": [
+   "beauvoir"
+  ],
+  "verlaine_1887": [
+   "vanier"
+  ],
+  "rimbaud_1874": [
+   "nouveau"
+  ],
+  "cezanne_1874": [
+   "pissarro"
+  ],
+  "renoir_1887": [
+   "aline"
+  ],
+  "valadon_1925": [
+   "utter",
+   "utrillo"
+  ],
+  "stein_1929": [
+   "toklas"
+  ],
+  "baker_1947": [
+   "bouillon"
+  ],
+  "dali_1971": [
+   "agnes_s"
+  ],
+  "hemingway_1929": [
+   "pauline"
+  ]
+ },
+ "waiters": {
+  "1872": "rose",
+  "1874": "firmin",
+  "1887": "firmin",
+  "1925": "jacques",
+  "1929": "marcel",
+  "1947": "gaston",
+  "1971": "agnes_s"
+ },
+ "not_together": [
+  [
+   "hemingway",
+   "zelda",
+   "{gone} sees {came} in the next chair, and remembers a tap left running."
+  ],
+  [
+   "hemingway",
+   "toklas",
+   "{gone} looks at {came}, and at the clock, and at the door."
+  ],
+  [
+   "breton",
+   "cocteau",
+   "{gone} gets up as {came} sits down. Neither of them seems to have noticed."
+  ],
+  [
+   "rimbaud",
+   "carjat",
+   "{gone} takes one look at {came}, picks up a hat and leaves by the kitchen."
+  ],
+  [
+   "rimbaud",
+   "mathilde",
+   "{gone} won't sit at a table with {came}. You could have thought of that."
+  ],
+  [
+   "gala",
+   "eluard",
+   "{gone} pays, very exactly, and says good evening to everyone but {came}."
+  ],
+  [
+   "olga",
+   "francoise",
+   "{gone} and {came} have never met, and don't tonight."
+  ]
+ ],
+ "comes": [
+  "{who} has started coming to your table.",
+  "There's a glove on the empty chair, and then {who} behind it.",
+  "{who} asks whether that chair is taken. It is now."
+ ],
+ "drifts": [
+  "{who}'s chair has been empty all week. Nobody asked {who} to stay away. Nobody asked {who} anything.",
+  "The waiter has given {who}'s chair to the people by the window."
+ ],
+ "joined": "({who} has taken a chair.)",
+ "left": "({who} won't be back for a while. You could go and say something.)",
+ "mend": [
+  "You say you were wrong. {who} looks at you for some time, and moves up.",
+  "You stand there with two glasses until {who} takes one of them.",
+  "“Well, sit down,” says {who}. “You're in the light.”"
+ ],
+ "mend_hard": [
+  "{who} lets you talk. That's all {who} lets you do. It's a start.",
+  "{who} hears you out, standing up. “Come back when you've thought about it,” says {who}."
+ ],
+ "asked": [
+  "You ask {who} over. {who} brings a chair, and an opinion.",
+  "“I thought you'd never ask,” says {who}, who has been watching the empty chair for a week."
+ ],
+ "sold_proud": [
+  "{who} has heard that “{title}” went for {price} francs, and has told the whole table which part of it is worth the most.",
+  "{who} has been to look at {who}'s own face in a stranger's window. {price} francs. {who} went twice."
+ ],
+ "sold_hurt": [
+  "{who} has heard that “{title}” went for {price} francs. {who} had expected to cost more.",
+  "“{price} francs,” says {who}. “With the hat?” {who} finds another table."
+ ],
+ "alone": "You sit down with four empty chairs, and one that wobbles. The waiter wipes the table, twice.",
+ "early": "It's too early. The chairs are still leaning on the table with their legs in the air.",
+ "sit": [
+  "{list} {are} here. The conversation has started without you, and doesn't stop.",
+  "{list} {are} at the table. Somebody has already ordered for you.",
+  "{list} {are} here. You can hear them from the corner of the street."
+ ],
+ "choices": {
+  "rimbaud:charleville:letters": [
+   [
+    "verlaine",
+    8,
+    "Verlaine reads your letters aloud at the table, leaving out the insults, which leaves very little."
+   ]
+  ],
+  "rimbaud:charleville:poems": [
+   [
+    "banville",
+    8,
+    "Banville has seen the little songs. He sits down in your chair to finish them."
+   ]
+  ],
+  "rimbaud:charleville:both": [
+   [
+    "verlaine",
+    6,
+    "Verlaine keeps your letters in one pocket and the poems in the other, and mixes them up."
+   ],
+   [
+    "nina",
+    6,
+    "Nina has heard there are new poems, and has come to be read to."
+   ]
+  ],
+  "rimbaud:leave:go": [
+   [
+    "mathilde",
+    -14,
+    "Mathilde Mauté asks at three cafés where her husband is. Yours is the second."
+   ],
+   [
+    "verlaine",
+    8,
+    "Verlaine turns up with a bag packed and nothing useful in it."
+   ]
+  ],
+  "rimbaud:leave:mathilde": [
+   [
+    "verlaine",
+    -9,
+    "Verlaine doesn't come. His chair has a hat on it, and it isn't his."
+   ],
+   [
+    "mathilde",
+    8,
+    "Mathilde nods to you across the room. It costs her something."
+   ]
+  ],
+  "verlaine:lodging:garret": [
+   [
+    "mathilde",
+    -10,
+    "Mathilde has seen the bill for the garret. She stays at home with the lamp turned down."
+   ],
+   [
+    "rimbaud",
+    8,
+    "Rimbaud puts his boots on your table, to show that he's grateful."
+   ]
+  ],
+  "verlaine:lodging:friends": [
+   [
+    "carjat",
+    -10,
+    "Carjat won't sit down while that boy is sleeping on people's floors."
+   ],
+   [
+    "rimbaud",
+    4,
+    "Rimbaud arrives with somebody else's blanket."
+   ]
+  ],
+  "verlaine:lodging:banville": [
+   [
+    "banville",
+    -10,
+    "Banville would rather not discuss the furniture. He takes his coffee elsewhere this week."
+   ],
+   [
+    "rimbaud",
+    3,
+    "Rimbaud thinks the whole thing went very well."
+   ]
+  ],
+  "monet:offer:sell_cheap": [
+   [
+    "camille",
+    8,
+    "Camille comes in with you, and orders pudding, and looks at it for a while before she starts."
+   ]
+  ],
+  "monet:offer:hold_out": [
+   [
+    "camille",
+    -8,
+    "Camille stays at home. There's the boy, she says. There's always the boy."
+   ],
+   [
+    "morisot",
+    7,
+    "Berthe Morisot sits down beside you. “Quite right,” she says. She has never had to sell one."
+   ]
+  ],
+  "monet:offer:haggle": [
+   [
+    "renoir",
+    7,
+    "Renoir wants to know exactly what you said, in what order, and with what face."
+   ]
+  ],
+  "monet:debts:manet": [
+   [
+    "morisot",
+    6,
+    "Berthe Morisot has heard, from Manet, that you're a nuisance and a great painter. She gives you both messages."
+   ]
+  ],
+  "monet:debts:credit": [
+   [
+    "mere_lucas",
+    -8,
+    "Mère Lucas has crossed the room to avoid your table. She has a list, and you're on both sides of it."
+   ]
+  ],
+  "van_gogh:agostina:fetch": [
+   [
+    "agostina",
+    -15,
+    "Agostina tells the whole room what she thinks of you, in Italian, and takes her chair with her."
+   ],
+   [
+    "theo",
+    5,
+    "Theo carried four of them up the stairs himself. He's still out of breath."
+   ]
+  ],
+  "van_gogh:agostina:leave": [
+   [
+    "agostina",
+    8,
+    "Agostina brings the wine herself, and doesn't write it down."
+   ],
+   [
+    "theo",
+    -6,
+    "Theo has done the sum. He says he has a cold."
+   ]
+  ],
+  "van_gogh:agostina:talk": [
+   [
+    "agostina",
+    5,
+    "Agostina has moved your flowers nearer the stove, where people look."
+   ],
+   [
+    "bernard",
+    5,
+    "Émile Bernard has been to see them on her wall. Twice, he says; he went back for his umbrella."
+   ]
+  ],
+  "van_gogh:theo_plea:stay": [
+   [
+    "theo",
+    9,
+    "Theo has bought a second good chair for the flat, and says it was cheap."
+   ],
+   [
+    "lautrec",
+    5,
+    "Lautrec bangs his cane on the floor. “He's staying! Then you can pay for this round.”"
+   ]
+  ],
+  "van_gogh:theo_plea:go": [
+   [
+    "theo",
+    -7,
+    "Theo says of course, and of course, and goes home early."
+   ],
+   [
+    "bernard",
+    7,
+    "Bernard has bought a map of the south. He has drawn a sun on it, in case."
+   ]
+  ],
+  "van_gogh:theo_plea:promise": [
+   [
+    "theo",
+    7,
+    "Theo has given you a box of envelopes. He has already written the address."
+   ]
+  ],
+  "stein:rivals:picasso": [
+   [
+    "picasso",
+    10,
+    "Picasso takes the chair with its back to the wall, so as to see who comes in."
+   ],
+   [
+    "toklas",
+    4,
+    "Alice reports that Matisse's friends have found somewhere else to be on Saturdays."
+   ]
+  ],
+  "stein:rivals:both": [
+   [
+    "picasso",
+    -6,
+    "Picasso looks at the Matisse, and at you, and remembers an appointment."
+   ],
+   [
+    "sylvia",
+    6,
+    "Sylvia Beach has come for the argument, and brought her knitting."
+   ]
+  ],
+  "stein:rivals:dinner": [
+   [
+    "fitzgerald",
+    7,
+    "Fitzgerald wants to hear about the dinner again, from the soup."
+   ]
+  ],
+  "stein:falling_out:forgive": [
+   [
+    "hemingway",
+    9,
+    "Hemingway comes in shadow-boxing, sees Alice, and stops."
+   ],
+   [
+    "toklas",
+    -6,
+    "Alice doesn't say anything. She says it all evening."
+   ]
+  ],
+  "stein:falling_out:cut": [
+   [
+    "hemingway",
+    -15,
+    "Hemingway's chair is empty. People have begun putting coats on it."
+   ],
+   [
+    "toklas",
+    8,
+    "Alice has made the little cakes. She hasn't made them since the spring."
+   ]
+  ],
+  "hemingway:star:keep_job": [
+   [
+    "hadley",
+    7,
+    "Hadley has paid the butcher. She tells you as if it were a poem."
+   ]
+  ],
+  "hemingway:star:quit": [
+   [
+    "sylvia",
+    8,
+    "Sylvia Beach lends you four books and doesn't write down which."
+   ],
+   [
+    "hadley",
+    -4,
+    "Hadley says it's wonderful. She stays in, to save the fare."
+   ]
+  ],
+  "hemingway:star:stories": [
+   [
+    "fitzgerald",
+    7,
+    "Scott has read the story in the little magazine, and wants to fix the ending."
+   ]
+  ],
+  "hemingway:star:gertrude": [
+   [
+    "stein",
+    8,
+    "Miss Stein lowers herself into a chair. “Begin over again,” she says, to the menu."
+   ]
+  ],
+  "hemingway:after_suitcase:comfort": [
+   [
+    "hadley",
+    9,
+    "Hadley comes down with you, and holds the notebook while you talk."
+   ]
+  ],
+  "hemingway:after_suitcase:hurt": [
+   [
+    "hadley",
+    -10,
+    "Hadley sits in the flat with the lamp off. She says she's resting her eyes."
+   ],
+   [
+    "sylvia",
+    6,
+    "Sylvia has sent over a ream of paper. She hasn't put a note in. She didn't need to."
+   ]
+  ],
+  "fitzgerald:riviera:go": [
+   [
+    "zelda",
+    8,
+    "Zelda has brought sand back in everything. She empties a shoe on the table to prove it."
+   ]
+  ],
+  "fitzgerald:riviera:stay": [
+   [
+    "zelda",
+    -9,
+    "Zelda has sent a postcard of a beach, with an arrow. The arrow points at nobody."
+   ],
+   [
+    "hemingway",
+    7,
+    "Hemingway approves of anyone who stays in to work. He has come to stop you."
+   ]
+  ],
+  "fitzgerald:egorova:encourage": [
+   [
+    "zelda",
+    9,
+    "Zelda sits down as if somebody had counted her in."
+   ]
+  ],
+  "fitzgerald:egorova:doubt": [
+   [
+    "zelda",
+    -14,
+    "Zelda doesn't come. She's at the barre, the waiter says. He's been to look."
+   ],
+   [
+    "hemingway",
+    3,
+    "Hemingway says you were right, and you wish he hadn't."
+   ]
+  ],
+  "fitzgerald:egorova:lesson": [
+   [
+    "zelda",
+    7,
+    "Zelda does her exercises with one hand on the back of your chair."
+   ],
+   [
+    "sylvia",
+    4,
+    "Sylvia has found a book on the ballet, with the good pages turned down."
+   ]
+  ],
+  "morrison_guest:poems:honest": [
+   [
+    "morrison",
+    9,
+    "The bearded American takes the chair by the wall and slides a page across. Two lines are already crossed out."
+   ]
+  ],
+  "morrison_guest:poems:kind": [
+   [
+    "morrison",
+    -6,
+    "The American's chair is empty. He told the waiter you were very polite."
+   ]
+  ],
+  "morrison_guest:poems:aloud": [
+   [
+    "morrison",
+    7,
+    "The American is reading at your table again, slower. The next table has stopped talking."
+   ]
+  ],
+  "morrison:la_woman:stay": [
+   [
+    "pamela",
+    7,
+    "Pamela has unpacked the last suitcase. She tells you as if you might argue."
+   ]
+  ],
+  "morrison:la_woman:listen": [
+   [
+    "whitman",
+    6,
+    "George Whitman heard it through the floor. He says it needs more books in it."
+   ]
+  ],
+  "morrison:la_woman:poems": [
+   [
+    "whitman",
+    9,
+    "George Whitman has cleared a shelf, and a stool, and most of a Tuesday."
+   ]
+  ],
+  "morrison:spring:south": [
+   [
+    "pamela",
+    7,
+    "Pamela has a scarf from Tangier, and wears it like a map."
+   ]
+  ],
+  "morrison:spring:corsica": [
+   [
+    "pamela",
+    7,
+    "Pamela has caught the sun on one side only. It rained the rest."
+   ]
+  ],
+  "morrison:spring:stay": [
+   [
+    "agnes_s",
+    7,
+    "Agnès has kept your chair, and drawn you in it while it was empty."
+   ],
+   [
+    "pamela",
+    -4,
+    "Pamela is out. She left the time she'd be back, and it was yesterday."
+   ]
+  ],
+  "beauvoir:america:go": [
+   [
+    "greco",
+    6,
+    "Gréco wants to know about the clubs. Only the clubs."
+   ],
+   [
+    "camus",
+    5,
+    "Camus asks about New York as if you'd been to see a relative of his."
+   ]
+  ],
+  "beauvoir:america:stay": [
+   [
+    "sartre",
+    7,
+    "Sartre has ordered for you. He gets it right, and is insufferable about it."
+   ]
+  ],
+  "beauvoir:tabou:dance": [
+   [
+    "vian",
+    8,
+    "Vian salutes you with the trumpet. The whole Flore turns round."
+   ],
+   [
+    "camus",
+    5,
+    "Camus dances better than he argues, and knows it."
+   ]
+  ],
+  "beauvoir:tabou:work": [
+   [
+    "vian",
+    -6,
+    "Vian's chair is empty. He left you a paper crown."
+   ],
+   [
+    "gaston",
+    5,
+    "Gaston has kept the table by the stove for you, and a clean ashtray."
+   ]
+  ],
+  "beauvoir:tabou:court": [
+   [
+    "greco",
+    8,
+    "Gréco sits down without a word. It's the best conversation you've had all week."
+   ]
+  ],
+  "sartre:pope:talk": [
+   [
+    "camus",
+    -7,
+    "Camus has read the interview. He's having his coffee across the road."
+   ],
+   [
+    "vian",
+    6,
+    "Vian has brought the cuttings, with the lies underlined in green."
+   ]
+  ],
+  "sartre:pope:refuse": [
+   [
+    "beauvoir",
+    7,
+    "Beauvoir moves her papers up to make room for yours."
+   ]
+  ],
+  "sartre:pope:lecture": [
+   [
+    "vian",
+    8,
+    "Vian is making a list of everyone who fainted. He says he'll use it."
+   ]
+  ],
+  "sartre:radio:attack": [
+   [
+    "camus",
+    6,
+    "Camus says you went too far, and pulls his chair in to hear how far."
+   ],
+   [
+    "gaston",
+    -5,
+    "Gaston serves you last tonight. He was in the General's army."
+   ]
+  ],
+  "sartre:radio:literature": [
+   [
+    "beauvoir",
+    -5,
+    "Beauvoir is working at another table. She said it was a very calm half hour."
+   ],
+   [
+    "gaston",
+    5,
+    "Gaston had it on behind the bar. He turned it up, once."
+   ]
+  ],
+  "sartre:party:join": [
+   [
+    "beauvoir",
+    6,
+    "Beauvoir has read the manifesto. She has corrected it."
+   ],
+   [
+    "camus",
+    -6,
+    "Camus wishes you luck. He's wishing it from the bar."
+   ]
+  ],
+  "sartre:party:apart": [
+   [
+    "giacometti",
+    7,
+    "Giacometti sits down. “Good,” he says. “Now nobody will come and we can talk about noses.”"
+   ]
+  ],
+  "sartre:party:camus": [
+   [
+    "camus",
+    8,
+    "Camus is thinking about it. He's thinking about it in your best chair."
+   ]
+  ],
+  "picasso:surrealists:lend": [
+   [
+    "jacques",
+    6,
+    "Jacques has been to see the show. He'd like to know which way up it goes."
+   ]
+  ],
+  "picasso:surrealists:apart": [
+   [
+    "stein",
+    7,
+    "Gertrude Stein is glad. A movement, she says, is what one has instead of moving."
+   ]
+  ],
+  "picasso:doucet:sell": [
+   [
+    "olga",
+    7,
+    "Olga has worn the good coat to the café. She'd like it noticed."
+   ]
+  ],
+  "picasso:doucet:hold": [
+   [
+    "stein",
+    6,
+    "Stein tells everyone it's the most important picture in Paris. She was there, she says, when it was ugly."
+   ]
+  ],
+  "picasso:doucet:terms": [
+   [
+    "jacques",
+    5,
+    "Jacques has worked out what it comes to in coffees. He looks at you differently."
+   ]
+  ],
+  "dali:gala:gala": [
+   [
+    "gala",
+    10,
+    "Gala takes the chair beside yours. Nobody else has sat in it since."
+   ],
+   [
+    "eluard",
+    -12,
+    "Éluard drinks his coffee standing up, at the bar, with his back to you."
+   ]
+  ],
+  "dali:gala:paint": [
+   [
+    "miro",
+    6,
+    "Miró sits down and says nothing, in Catalan. It's restful."
+   ]
+  ],
+  "dali:noailles:outrageous": [
+   [
+    "breton",
+    7,
+    "Breton has heard about the soup. He's trying not to look jealous of a soup."
+   ]
+  ],
+  "dali:noailles:shy": [
+   [
+    "miro",
+    7,
+    "Miró pats your sleeve. “I hid in the garden,” he says. “Two hours.”"
+   ]
+  ],
+  "dali:noailles:charm": [
+   [
+    "man_ray",
+    7,
+    "Man Ray wants a photograph of the man who made the Noailles laugh. He's brought the lights."
+   ]
+  ],
+  "dali:father:refuse": [
+   [
+    "bunuel",
+    8,
+    "Buñuel looks at your shaved head, nods, and orders two."
+   ],
+   [
+    "gala",
+    6,
+    "Gala has thrown the letter in the stove, so that you needn't."
+   ]
+  ],
+  "dali:father:apologise": [
+   [
+    "bunuel",
+    -8,
+    "Buñuel doesn't come. He said something about sheep."
+   ],
+   [
+    "gala",
+    5,
+    "Gala has read what you wrote. She folds it back along your folds."
+   ]
+  ],
+  "valadon:suzanne:show": [
+   [
+    "lautrec",
+    9,
+    "Lautrec calls “Suzanne!” across the café, and three heads turn, and he's delighted."
+   ]
+  ],
+  "valadon:suzanne:hide": [
+   [
+    "lautrec",
+    -7,
+    "Lautrec knows you've hidden something. He's sulking at the Mirliton."
+   ]
+  ],
+  "valadon:suzanne:trade": [
+   [
+    "lautrec",
+    7,
+    "Lautrec has pinned your drawing inside his hat."
+   ],
+   [
+    "bernard",
+    5,
+    "Bernard would like to trade too. He has brought eleven to choose from."
+   ]
+  ],
+  "valadon:maurice:name": [
+   [
+    "lautrec",
+    5,
+    "Lautrec has started a book on it. He's offering three to one on himself."
+   ]
+  ],
+  "valadon:maurice:silent": [
+   [
+    "tanguy",
+    7,
+    "Père Tanguy sits down with you. He's asked nobody anything since 1871, he says, and he's never regretted it."
+   ]
+  ],
+  "baker:opening:dance": [
+   [
+    "margot",
+    8,
+    "Margot from the chorus has saved you a chair, and half her sandwich."
+   ],
+   [
+    "jacques",
+    5,
+    "Jacques the waiter has your photograph over the till, and one hand over his eyes."
+   ]
+  ],
+  "baker:opening:refuse": [
+   [
+    "jacques",
+    6,
+    "Jacques the waiter has learnt the Charleston from watching you. He's lost four glasses."
+   ]
+  ],
+  "baker:simenon:keep": [
+   [
+    "simenon",
+    9,
+    "Simenon has answered your letters, booked your fittings, and written a novel since lunch."
+   ]
+  ],
+  "baker:simenon:send": [
+   [
+    "simenon",
+    -8,
+    "Simenon's chair is empty. He's sent a book round. It's still warm."
+   ],
+   [
+    "margot",
+    6,
+    "Margot says you did right, and moves into his chair."
+   ]
+  ],
+  "baker:folies:sign": [
+   [
+    "margot",
+    7,
+    "Margot would like to know if the Folies needs another pair of legs."
+   ]
+  ],
+  "baker:folies:tour": [
+   [
+    "jacques",
+    -5,
+    "Jacques has taken your cup off the hook. “Berlin,” he says, as if it were an illness."
+   ]
+  ],
+  "baker:folies:terms": [
+   [
+    "colette",
+    7,
+    "Colette sits down to ask how you did it. She takes notes, on the bill."
+   ]
+  ],
+  "lautrec:mother:truth": [
+   [
+    "adele",
+    -6,
+    "The countess your mother has put off her visit. She's sent the money, and a pot of jam."
+   ],
+   [
+    "valadon",
+    6,
+    "Valadon wants to know which dancers you told her about. Every one? She moves her chair in."
+   ]
+  ],
+  "lautrec:mother:selective": [
+   [
+    "adele",
+    6,
+    "The countess has come up to see the museums with you. You'd better find out where they are."
+   ]
+  ],
+  "lautrec:brussels:send": [
+   [
+    "tanguy",
+    6,
+    "Père Tanguy wrapped them himself, in four newspapers, all of them on the left."
+   ]
+  ],
+  "lautrec:brussels:stay": [
+   [
+    "bernard",
+    -5,
+    "Bernard thinks you've lost your nerve. He's saying so at another table."
+   ]
+  ],
+  "lautrec:brussels:centre": [
+   [
+    "lucien",
+    6,
+    "Lucien has told the whole street that you made the Belgians move a wall."
+   ]
+  ],
+  "lautrec:brussels:defend": [
+   [
+    "van_gogh",
+    10,
+    "Vincent sits down opposite and shakes your hand for some time."
+   ],
+   [
+    "theo",
+    7,
+    "Theo has come to thank you, and stays to ask whether you can shoot."
+   ]
+  ],
+  "satie:title:gymno": [
+   [
+    "salis",
+    7,
+    "Salis bows to the gymnopédiste, lower than he need, and pulls out a chair."
+   ]
+  ],
+  "satie:title:plain": [
+   [
+    "firmin",
+    5,
+    "Firmin is glad there's a pianist. He's never been sure about the other thing."
+   ]
+  ],
+  "satie:salis:quarrel": [
+   [
+    "salis",
+    -15,
+    "Salis has had your chair chopped up, he says. It was his chair, he says."
+   ],
+   [
+    "lucien",
+    7,
+    "Lucien saw the hat go by, and followed it."
+   ]
+  ],
+  "satie:salis:stay": [
+   [
+    "salis",
+    5,
+    "Salis buys you a drink, and writes it down."
+   ]
+  ],
+  "satie:salis:pay": [
+   [
+    "salis",
+    -6,
+    "Salis is sulking. He has paid you in coins, and they're sticky."
+   ],
+   [
+    "vanier",
+    6,
+    "Vanier the publisher has never met a composer who got money out of Salis. He'd like to."
+   ]
+  ],
+  "lost_generation:money:cable": [
+   [
+    "ruth",
+    -6,
+    "Ruth's chair is empty. She's walking about with a ticket in her pocket."
+   ]
+  ],
+  "lost_generation:money:tribune": [
+   [
+    "ruth",
+    7,
+    "Ruth comes straight from the paper, with ink on her chin and somebody else's comma behind her ear."
+   ]
+  ],
+  "lost_generation:money:sell": [
+   [
+    "ruth",
+    8,
+    "Ruth buys the coffees. She puts the money down one coin at a time."
+   ]
+  ],
+  "lost_generation:verdict:honest": [
+   [
+    "ruth",
+    -8,
+    "Ruth isn't here. She's fixing the first half, or she's in Ohio."
+   ],
+   [
+    "sylvia",
+    6,
+    "Sylvia Beach has heard what you told Ruth. “Somebody had to,” she says, and sits."
+   ]
+  ],
+  "lost_generation:verdict:kind": [
+   [
+    "ruth",
+    7,
+    "Ruth is telling the next table about her book. You study the sugar."
+   ]
+  ],
+  "lost_generation:verdict:sylvia": [
+   [
+    "sylvia",
+    7,
+    "Sylvia has taken a chair, and Ruth, under her wing."
+   ],
+   [
+    "ruth",
+    6,
+    "Ruth hasn't stopped looking at the door of the shop."
+   ]
+  ],
+  "contact_sheets:magazine:honest": [
+   [
+    "odile",
+    8,
+    "Odile puts the two pictures on the table. Nobody wants to set a glass near them."
+   ]
+  ],
+  "contact_sheets:magazine:pose": [
+   [
+    "odile",
+    -6,
+    "Odile is out spending the money. She says she'll come when it's gone."
+   ],
+   [
+    "lili",
+    5,
+    "Lili has seen herself in the magazine. She's brought it, and a friend."
+   ]
+  ],
+  "contact_sheets:magazine:both": [
+   [
+    "odile",
+    7,
+    "Odile has caught the habit. She's waiting at your table for the right thing to happen to it."
+   ]
+  ],
+  "contact_sheets:choice:halles": [
+   [
+    "gaston",
+    7,
+    "Gaston wants to buy the porters. His father's the one with the spoon."
+   ]
+  ],
+  "contact_sheets:choice:students": [
+   [
+    "odile",
+    6,
+    "Odile has brought the students the print. Now there are nine people round five chairs."
+   ]
+  ],
+  "contact_sheets:choice:cellar": [
+   [
+    "vian",
+    7,
+    "Vian has found himself in the corner of it, out of focus. It's his best side."
+   ]
+  ],
+  "cezanne:letter:hide": [
+   [
+    "pissarro",
+    5,
+    "Pissarro passes you the bread, and doesn't ask. He has three of his own."
+   ]
+  ],
+  "cezanne:letter:tell": [
+   [
+    "zola",
+    6,
+    "Zola sits down with both elbows on the table. “All of it?” he says. “You told him all of it?”"
+   ]
+  ],
+  "cezanne:letter:zola_loan": [
+   [
+    "zola",
+    7,
+    "Zola won't hear a word about the money. He hums whenever you start."
+   ]
+  ],
+  "cezanne:zola:confide": [
+   [
+    "zola",
+    9,
+    "Zola has bought a silver cup for the boy, and hidden it in his hat."
+   ]
+  ],
+  "cezanne:zola:silent": [
+   [
+    "zola",
+    -7,
+    "Zola knows there's something. He's waiting for you to say it, at home."
+   ]
+  ],
+  "cezanne:zola:verse": [
+   [
+    "zola",
+    7,
+    "Zola answers everything you say tonight in alexandrines. People are moving their chairs away."
+   ]
+  ],
+  "colette:rozven:rozven": [
+   [
+    "goudeket",
+    5,
+    "Maurice Goudeket asks what the sea was like. He seems to want to know."
+   ]
+  ],
+  "colette:rozven:paris": [
+   [
+    "margot",
+    6,
+    "Margot has seen you play Léa four times. She does you, for the table, with a napkin."
+   ]
+  ],
+  "colette:rozven:book": [
+   [
+    "sylvia",
+    7,
+    "Sylvia Beach wants the first copy, and a sprig of whatever that is you've pressed in it."
+   ]
+  ],
+  "colette:maurice:slow": [
+   [
+    "goudeket",
+    6,
+    "Goudeket has taken the chair one along from yours. He'll wait for the other."
+   ]
+  ],
+  "colette:maurice:leap": [
+   [
+    "goudeket",
+    9,
+    "Goudeket has moved the chair next to yours a little nearer. You'd already moved it."
+   ]
+  ],
+  "colette:maurice:story": [
+   [
+    "goudeket",
+    7,
+    "Goudeket has read the story, and has one question, about the cat."
+   ]
+  ],
+  "iron_tower:strike:join": [
+   [
+    "theo_barrault",
+    8,
+    "Théo comes in with five riveters, and they put the tables together without asking."
+   ]
+  ],
+  "iron_tower:strike:work": [
+   [
+    "theo_barrault",
+    -7,
+    "Théo sits by himself, near the door. The other riveters are two tables off."
+   ],
+   [
+    "firmin",
+    3,
+    "Firmin says the lad's a good worker. He says it very quietly."
+   ]
+  ],
+  "iron_tower:strike:talk": [
+   [
+    "theo_barrault",
+    7,
+    "Théo has learnt your letter by heart. He does the voices."
+   ],
+   [
+    "tanguy",
+    6,
+    "Père Tanguy has read it too. He'd have been ruder. He pulls up a chair."
+   ]
+  ],
+  "iron_tower:plan:eiffel": [
+   [
+    "theo_barrault",
+    7,
+    "Théo has a rule in his pocket and measures the table. “Out of true,” he says, kindly."
+   ]
+  ],
+  "iron_tower:plan:keep": [
+   [
+    "theo_barrault",
+    6,
+    "Théo keeps his cap on indoors now, with the drawing in it."
+   ]
+  ],
+  "iron_tower:plan:sell": [
+   [
+    "lucien",
+    6,
+    "Lucien has the cartoon pinned to his coat. Théo has signed it."
+   ]
+  ],
+  "after_the_fire:petition:sign": [
+   [
+    "jeanne_fabre",
+    9,
+    "Jeanne takes the chair beside you and gives you the pen back. You'd forgotten she had it."
+   ]
+  ],
+  "after_the_fire:petition:wait": [
+   [
+    "jeanne_fabre",
+    -10,
+    "Jeanne has gone round with the petition tonight. She went past your table."
+   ]
+  ],
+  "after_the_fire:petition:speak": [
+   [
+    "jeanne_fabre",
+    8,
+    "Jeanne has a letter from Gabriel, and reads you the part with your name in it."
+   ],
+   [
+    "nina",
+    5,
+    "Nina de Villard knew the deputy's secretary all along. She'd like to have been asked."
+   ]
+  ],
+  "after_the_fire:library:buy": [
+   [
+    "jeanne_fabre",
+    6,
+    "Jeanne has kept one, and reads out the notes, and argues with them."
+   ]
+  ],
+  "after_the_fire:library:refuse": [
+   [
+    "jeanne_fabre",
+    -6,
+    "Jeanne is at the pulper's yard, trying to buy back what she can."
+   ]
+  ],
+  "after_the_fire:library:family": [
+   [
+    "jeanne_fabre",
+    8,
+    "Jeanne has brought the dead man's brother. He's quiet. He holds his cup with both hands."
+   ]
+  ],
+  "biguine:contract:biguine": [
+   [
+    "leon_dorval",
+    8,
+    "Léon sits down with his cornet in his lap, and half the band sits down with him."
+   ]
+  ],
+  "biguine:contract:jazz": [
+   [
+    "leon_dorval",
+    -5,
+    "Léon plays till four now. His chair's still warm from somebody else."
+   ]
+  ],
+  "biguine:contract:both": [
+   [
+    "leon_dorval",
+    7,
+    "Léon beats out the new chorus on your table. The glasses know it by now."
+   ],
+   [
+    "calder",
+    6,
+    "Calder has bent a trumpeter out of wire, and stood him in the sugar."
+   ]
+  ],
+  "biguine:session:words": [
+   [
+    "leon_dorval",
+    7,
+    "Léon sings your verse with the Creole put right, and winks at the line you got wrong."
+   ]
+  ],
+  "biguine:session:sleeve": [
+   [
+    "kiki",
+    6,
+    "Kiki wants to be on the next one. She shows you the pose. It's a small café."
+   ]
+  ],
+  "biguine:session:pay": [
+   [
+    "leon_dorval",
+    9,
+    "Léon has brought the first record, still warm, and nothing to play it on."
+   ]
+  ],
+  "the_hanging:master:stand": [
+   [
+    "jules_frame",
+    8,
+    "Jules sits down with one red ear and orders like a man."
+   ]
+  ],
+  "the_hanging:master:obey": [
+   [
+    "jules_frame",
+    -6,
+    "Jules isn't here. He's minding the shop, and his manners."
+   ],
+   [
+    "nadar",
+    4,
+    "Nadar says he's never seen a boy look at a picture so hard while pretending not to."
+   ]
+  ],
+  "the_hanging:master:cash": [
+   [
+    "jules_frame",
+    6,
+    "Jules has brought his master, who counts the chairs, and then the money."
+   ]
+  ],
+  "kiki:man_ray:scene": [
+   [
+    "man_ray",
+    -15,
+    "Man Ray has taken a table by the other wall, behind a pillar, with his hat on."
+   ],
+   [
+    "broca",
+    6,
+    "Broca picks up the glasses that are left, and sits in the chair that isn't broken."
+   ]
+  ],
+  "kiki:man_ray:grace": [
+   [
+    "man_ray",
+    7,
+    "Man Ray still comes. He sits one chair further along, and you both get used to it."
+   ]
+  ],
+  "kiki:man_ray:portrait": [
+   [
+    "man_ray",
+    8,
+    "Man Ray lays the print face down on the table and lets you turn it over."
+   ]
+  ],
+  "kiki:broca:trust": [
+   [
+    "broca",
+    9,
+    "Broca has filled your table with proofs, gloves, invitations and a goose."
+   ]
+  ],
+  "kiki:broca:own": [
+   [
+    "broca",
+    -7,
+    "Broca is sulking at the Sélect. He's sent three notes across to say so."
+   ],
+   [
+    "foujita",
+    6,
+    "Foujita sits down in his place. He keeps his own accounts, he says, in a sock."
+   ]
+  ],
+  "kiki:broca:split": [
+   [
+    "broca",
+    5,
+    "Broca has brought the takings in an envelope. He watches you count."
+   ]
+  ],
+  "renoir:show:sell": [
+   [
+    "camille",
+    4,
+    "Camille Monet has heard you can pay the rent. She's so pleased that you buy her a coffee with it."
+   ]
+  ],
+  "renoir:show:keep": [
+   [
+    "monet",
+    7,
+    "Monet thinks you're a fool, and that he'd have done the same. He sits."
+   ]
+  ],
+  "renoir:show:price": [
+   [
+    "nadar",
+    7,
+    "Nadar does old Martin being asked for seventy-five francs more. He does it standing on the chair."
+   ]
+  ],
+  "renoir:bal:carry": [
+   [
+    "rose",
+    7,
+    "Rose helped with one corner of the canvas. She has a bruise, and shows it like a medal."
+   ]
+  ],
+  "renoir:bal:studio": [
+   [
+    "monet",
+    -6,
+    "Monet can smell studio on you. He says so, and has gone to sit by the window."
+   ]
+  ],
+  "renoir:bal:models": [
+   [
+    "celeste",
+    8,
+    "Céleste has brought the girls from the dance. There are eight of them, and one cake."
+   ]
+  ],
+  "cezanne_1874:answer:auvers": [
+   [
+    "pissarro",
+    7,
+    "Pissarro has kept you a chair, and a turnip, and doesn't mention the newspapers."
+   ]
+  ],
+  "cezanne_1874:answer:letter": [
+   [
+    "nadar",
+    6,
+    "Nadar has read a copy of the letter. He'd like to print it, and be sued."
+   ]
+  ],
+  "cezanne_1874:answer:pontoise": [
+   [
+    "pissarro",
+    9,
+    "Pissarro sits on your side of the table, so that you're both looking at the same thing."
+   ]
+  ],
+  "cezanne_1874:doria:accept": [
+   [
+    "renoir",
+    5,
+    "Renoir wants to touch the man who sold one."
+   ]
+  ],
+  "cezanne_1874:doria:more": [
+   [
+    "durand_ruel",
+    6,
+    "Durand-Ruel has come to see who it was that asked a count for more."
+   ]
+  ],
+  "cezanne_1874:doria:seen": [
+   [
+    "morisot",
+    6,
+    "Berthe Morisot has seen it, in the count's salon. She says the Corots looked nervous."
+   ]
+  ],
+  "monet_1925:studio:destroy": [
+   [
+    "blanche",
+    -9,
+    "Blanche is in the garden, standing in front of the shed door with her arms folded."
+   ],
+   [
+    "clemenceau",
+    -5,
+    "Clemenceau has telephoned. You held the thing away from your ear."
+   ]
+  ],
+  "monet_1925:studio:keep": [
+   [
+    "blanche",
+    6,
+    "Blanche sets the table, and turns the panel's chair a little, so it can hear."
+   ]
+  ],
+  "monet_1925:studio:rework": [
+   [
+    "gaspard",
+    6,
+    "Gaspard has brought more white. He's stopped asking what for."
+   ]
+  ],
+  "monet_1925:studio:clemenceau": [
+   [
+    "clemenceau",
+    9,
+    "Clemenceau has stayed to lunch, to make sure. He has stayed to supper."
+   ]
+  ],
+  "monet_1925:lenses:repaint": [
+   [
+    "clemenceau",
+    6,
+    "Clemenceau says he told you so. He told you several things, but he means that one."
+   ]
+  ],
+  "monet_1925:lenses:scrape": [
+   [
+    "blanche",
+    -7,
+    "Blanche has gone up early. There's paint on the kitchen knife, and she's seen it."
+   ]
+  ],
+  "monet_1925:lenses:keep": [
+   [
+    "blanche",
+    7,
+    "Blanche sits with you till it's dark, looking at the red one."
+   ]
+  ],
+  "valadon_1925:maurice:lock": [
+   [
+    "utrillo",
+    -10,
+    "Maurice's chair is empty. You can hear him from here, if you listen, and you listen."
+   ],
+   [
+    "utter",
+    5,
+    "André pats his pocket. The key's in it."
+   ]
+  ],
+  "valadon_1925:maurice:free": [
+   [
+    "utrillo",
+    8,
+    "Maurice sits down, with a coffee, in somebody else's shoes."
+   ],
+   [
+    "utter",
+    -6,
+    "André has gone out to look for the shoes."
+   ]
+  ],
+  "valadon_1925:money:andre": [
+   [
+    "utter",
+    7,
+    "André arrives in the car, for a journey of two hundred yards."
+   ]
+  ],
+  "valadon_1925:money:books": [
+   [
+    "utter",
+    -9,
+    "André is sulking, at a distance, in the car."
+   ],
+   [
+    "jacques",
+    4,
+    "Jacques calls you Madame now. So does the bank."
+   ]
+  ],
+  "valadon_1925:money:maurice": [
+   [
+    "utrillo",
+    6,
+    "Maurice has worked out what you've done. He's painted you the bank, with bars on it."
+   ]
+  ],
+  "colette_1947:raft:memories": [
+   [
+    "cocteau",
+    7,
+    "Cocteau has read the pages upside down, over your shoulder. He'd like more about himself."
+   ]
+  ],
+  "colette_1947:raft:gigi": [
+   [
+    "goudeket",
+    6,
+    "Maurice has moved your couch nearer the window, on the strength of the cinema."
+   ]
+  ],
+  "colette_1947:raft:letters": [
+   [
+    "lili",
+    6,
+    "Lili had one of your letters. She's come to see the hand it came out of."
+   ]
+  ],
+  "colette_1947:vote:favourite": [
+   [
+    "cocteau",
+    4,
+    "Cocteau says it's just what he'd have done. You try not to mind."
+   ]
+  ],
+  "colette_1947:vote:unknown": [
+   [
+    "gallimard",
+    7,
+    "Gaston Gallimard has asked, very casually, for the young man's address."
+   ]
+  ],
+  "colette_1947:vote:abstain": [
+   [
+    "camus",
+    6,
+    "Camus has cut out your paragraph. He'd have taken out one adjective."
+   ]
+  ],
+  "picasso_1947:gift:give": [
+   [
+    "francoise",
+    7,
+    "Françoise has counted the walls. You can see them now, she says."
+   ]
+  ],
+  "picasso_1947:gift:keep": [
+   [
+    "cocteau",
+    -4,
+    "Cocteau had already told everyone you'd given them. He's at home, telephoning."
+   ]
+  ],
+  "picasso_1947:gift:sell": [
+   [
+    "gaston",
+    -5,
+    "Gaston puts your coffee down harder than he used to. New York, he says."
+   ]
+  ],
+  "picasso_1947:clay:plates": [
+   [
+    "suzanne_ramie",
+    7,
+    "Suzanne Ramié has come up to Paris with one plate, in a hatbox, on her knees."
+   ]
+  ],
+  "picasso_1947:clay:figures": [
+   [
+    "francoise",
+    7,
+    "Françoise has put the owl on the table. The waiter won't come near it."
+   ]
+  ],
+  "picasso_1947:clay:watch": [
+   [
+    "suzanne_ramie",
+    8,
+    "Suzanne Ramié tells people that you swept the floor. She's still surprised."
+   ]
+  ],
+  "renoir_1887:buyer:blanche": [
+   [
+    "lautrec",
+    5,
+    "Lautrec has been to look at it at young Blanche's. He went to laugh, and stayed to dinner."
+   ]
+  ],
+  "renoir_1887:buyer:keep": [
+   [
+    "aline",
+    6,
+    "Aline has turned it round to dust it, and left it facing out."
+   ]
+  ],
+  "renoir_1887:buyer:durand": [
+   [
+    "durand_ruel",
+    6,
+    "Durand-Ruel sits down, sighs, and tells you about the twelve he hasn't sold."
+   ]
+  ],
+  "renoir_1887:dealers:old": [
+   [
+    "durand_ruel",
+    8,
+    "Durand-Ruel orders for the whole table. He hasn't done that since the crash."
+   ],
+   [
+    "aline",
+    -4,
+    "Aline says it's very pretty, in the voice she keeps for hats."
+   ]
+  ],
+  "renoir_1887:dealers:hard": [
+   [
+    "durand_ruel",
+    -7,
+    "Durand-Ruel has sent his regards, and nothing else."
+   ],
+   [
+    "aline",
+    6,
+    "Aline likes the new ones. She'd like them near the stove, she says; they look cold."
+   ]
+  ],
+  "renoir_1887:dealers:between": [
+   [
+    "aline",
+    7,
+    "Aline has sat for it all week, and falls asleep at the table with her mouth open."
+   ]
+  ],
+  "verlaine_1887:advance:absinthe": [
+   [
+    "lucien",
+    7,
+    "Lucien and four young poets have kept your chair for you. They've also kept you the bill."
+   ],
+   [
+    "vanier",
+    -6,
+    "Vanier has heard about Tuesday. He's walking round the block till you've gone."
+   ]
+  ],
+  "verlaine_1887:advance:doctor": [
+   [
+    "vanier",
+    5,
+    "Vanier notices that you came down the stairs on your own."
+   ]
+  ],
+  "verlaine_1887:advance:weekly": [
+   [
+    "vanier",
+    7,
+    "Vanier brings Monday's money in person, so as to be cursed in person."
+   ]
+  ],
+  "verlaine_1887:ward:write": [
+   [
+    "vanier",
+    7,
+    "Vanier has been to the ward. He says the nurses are asking for the next one."
+   ]
+  ],
+  "verlaine_1887:ward:sit": [
+   [
+    "firmin",
+    5,
+    "Firmin has the nightcap drawing up behind the bar. Everyone says it's you, except you."
+   ]
+  ],
+  "verlaine_1887:ward:leave": [
+   [
+    "lucien",
+    6,
+    "Lucien helped you in, and has gone back for your slippers."
+   ]
+  ],
+  "beauvoir_1971:insults:answer": [
+   [
+    "agnes_s",
+    7,
+    "Agnès has printed your reply at four times the size. It's drying on three chairs."
+   ]
+  ],
+  "beauvoir_1971:insults:work": [
+   [
+    "sartre",
+    5,
+    "Sartre reads you the worst of them aloud, for the grammar."
+   ]
+  ],
+  "beauvoir_1971:insults:sartre": [
+   [
+    "sartre",
+    7,
+    "Sartre has brought the front page, folded to his own name, and then to yours."
+   ]
+  ],
+  "beauvoir_1971:presidency:accept": [
+   [
+    "colette_g",
+    7,
+    "Colette, from the bookshop, has signed the list, and stays to stuff envelopes."
+   ]
+  ],
+  "beauvoir_1971:presidency:name": [
+   [
+    "agnes_s",
+    7,
+    "Agnès brings you things to sign, with her thumb over the one she isn't sure about."
+   ]
+  ],
+  "beauvoir_1971:presidency:write": [
+   [
+    "whitman",
+    6,
+    "George Whitman has pinned your article to the door of the shop, over the sign that says OPEN."
+   ]
+  ],
+  "sartre_1971:priority:flaubert": [
+   [
+    "beauvoir",
+    7,
+    "Beauvoir has read the ten pages. She has eleven pages of notes."
+   ],
+   [
+    "marc_etudiant",
+    -7,
+    "The students have stopped keeping you a chair. Flaubert, they say, can stand him a coffee."
+   ]
+  ],
+  "sartre_1971:priority:militants": [
+   [
+    "marc_etudiant",
+    8,
+    "Marc and six others sit down round your table, all talking, none of them to you."
+   ],
+   [
+    "beauvoir",
+    -5,
+    "Beauvoir can't hear herself think. She's taken her coffee upstairs."
+   ]
+  ],
+  "sartre_1971:priority:volume": [
+   [
+    "beauvoir",
+    8,
+    "Beauvoir comes at one, moves the ashtray off your eyes, and makes you eat."
+   ]
+  ],
+  "sartre_1971:seized:sell": [
+   [
+    "marc_etudiant",
+    8,
+    "Marc sold more papers standing next to you than he had all spring."
+   ]
+  ],
+  "sartre_1971:seized:sign": [
+   [
+    "agnes_s",
+    6,
+    "Agnès has set your name on the masthead a size larger than you asked."
+   ]
+  ],
+  "sartre_1971:seized:write": [
+   [
+    "marc_etudiant",
+    -5,
+    "Marc read it. It's a very good article, he says, and goes back out to the boulevard."
+   ]
+  ],
+  "kerlan:letter_home:go": [
+   [
+    "yann",
+    7,
+    "Yann has learnt the four new songs through the wall."
+   ]
+  ],
+  "kerlan:letter_home:money": [
+   [
+    "yann",
+    -6,
+    "Yann's mother has told him what your mother said. He's gone for a walk."
+   ]
+  ],
+  "kerlan:letter_home:yann": [
+   [
+    "yann",
+    8,
+    "Yann is back, with the news, and the table smells of mackerel till Thursday."
+   ]
+  ],
+  "kerlan:label:english": [
+   [
+    "yann",
+    -13,
+    "Yann has taken his guitar off the back of the chair, and then himself."
+   ],
+   [
+    "pamela",
+    5,
+    "Pamela says the strings are pretty. She says it in English."
+   ]
+  ],
+  "kerlan:label:own": [
+   [
+    "yann",
+    8,
+    "Yann has five hundred sleeves to fold, and has put everybody at the table to work."
+   ]
+  ],
+  "kerlan:label:both": [
+   [
+    "colette_g",
+    7,
+    "Colette plays it in the shop when it rains. It has been a good week for it."
+   ]
+  ],
+  "kerlan:label:yann": [
+   [
+    "yann",
+    9,
+    "Yann has brought straw in on his boots. He's leaving it there, on principle."
+   ]
+  ],
+  "satie_1925:room:key": [
+   [
+    "sylvia",
+    5,
+    "Sylvia Beach has heard that somebody has seen inside your room. She doesn't ask. She fills your cup, and waits."
+   ]
+  ],
+  "satie_1925:room:closed": [
+   [
+    "jacques",
+    6,
+    "Jacques the waiter has your new collars behind the bar. He counted them. Twelve."
+   ]
+  ],
+  "satie_1925:pupils:bless": [
+   [
+    "bourdelle",
+    4,
+    "Bourdelle says you're going soft. He says it approvingly, and he works in bronze."
+   ]
+  ],
+  "satie_1925:pupils:warn": [
+   [
+    "picasso",
+    7,
+    "Picasso has heard what you told the boy. He'd like it in writing, for his own."
+   ]
+  ],
+  "satie_1925:pupils:joke": [
+   [
+    "picasso",
+    5,
+    "Picasso still doesn't understand the joke, and has come to be told it slowly."
+   ]
+  ],
+  "rimbaud_1874:nouveau_leaves:alone": [
+   [
+    "nouveau",
+    -5,
+    "Nouveau has gone. He's left you a scarf, and the end of a loaf, and the rent book."
+   ]
+  ],
+  "rimbaud_1874:nouveau_leaves:quarrel": [
+   [
+    "nouveau",
+    -15,
+    "Nouveau went without his hat. You could send it on. You look at it."
+   ]
+  ],
+  "rimbaud_1874:nouveau_leaves:publisher": [
+   [
+    "nouveau",
+    7,
+    "Nouveau has been to eleven publishers for you, and does all eleven faces."
+   ]
+  ],
+  "rimbaud_1874:family:show": [
+   [
+    "concierge",
+    5,
+    "Your landlady asks after the little sister who wrote everything down. She'd like to know what was said about the stairs."
+   ]
+  ],
+  "rimbaud_1874:family:money": [
+   [
+    "nouveau",
+    5,
+    "Nouveau, when he hears what your mother gave you, takes his hat off to her. It was a long lecture."
+   ]
+  ],
+  "rimbaud_1874:family:work": [
+   [
+    "concierge",
+    -4,
+    "Nobody at the table asks how the looking went. It's kind of them, and you notice it."
+   ]
+  ],
+  "hemingway_1929:cable:blame": [
+   [
+    "fitzgerald",
+    -14,
+    "Scott's chair is empty. He has sent round four different apologies, by four different waiters."
+   ],
+   [
+    "callaghan",
+    4,
+    "Callaghan says he should have pulled it. He's turning his hat round and round."
+   ]
+  ],
+  "hemingway_1929:cable:laugh": [
+   [
+    "callaghan",
+    7,
+    "Callaghan sits down, very carefully, on your left. You laugh, and then he does."
+   ]
+  ],
+  "hemingway_1929:cable:letter": [
+   [
+    "fitzgerald",
+    9,
+    "Scott has your letter in his breast pocket. He takes it out, reads a bit, and puts it back."
+   ]
+  ],
+  "hemingway_1929:dashes:accept": [
+   [
+    "fitzgerald",
+    5,
+    "Scott reads the dashes aloud, with expression. The next table has asked to be moved."
+   ]
+  ],
+  "hemingway_1929:dashes:fight": [
+   [
+    "callaghan",
+    6,
+    "Callaghan wants to know which words you saved. You tell him. He writes them down."
+   ]
+  ],
+  "hemingway_1929:dashes:spain": [
+   [
+    "pauline",
+    7,
+    "Pauline has bought two hats and a wineskin. She says she's ready when the bulls are."
+   ]
+  ],
+  "fitzgerald_1929:dancing:encourage": [
+   [
+    "zelda",
+    6,
+    "Zelda has come, straight from the class, and doesn't take her coat off."
+   ]
+  ],
+  "fitzgerald_1929:dancing:slow": [
+   [
+    "zelda",
+    -13,
+    "Zelda's chair is empty, and her shoes aren't in the hall."
+   ]
+  ],
+  "fitzgerald_1929:dancing:watch": [
+   [
+    "zelda",
+    8,
+    "Zelda sits down next to you and puts her head on your shoulder, and is asleep at once."
+   ]
+  ],
+  "fitzgerald_1929:novel_or_post:story": [
+   [
+    "hemingway",
+    -7,
+    "Ernest has read the story. He's telling somebody at the bar what he thinks of the Post."
+   ]
+  ],
+  "fitzgerald_1929:novel_or_post:novel": [
+   [
+    "callaghan",
+    6,
+    "Callaghan asks how it's going, and means the good one."
+   ]
+  ],
+  "fitzgerald_1929:novel_or_post:ober": [
+   [
+    "hemingway",
+    4,
+    "Ernest lends you his pencil, and says it isn't an advance."
+   ]
+  ],
+  "stein_1929:portrait:pablo": [
+   [
+    "picasso",
+    8,
+    "Picasso has had himself read aloud to him twice. He's asked for the part about himself."
+   ]
+  ],
+  "stein_1929:portrait:alice": [
+   [
+    "toklas",
+    9,
+    "Alice has put on the earrings. Nobody is to mention it."
+   ]
+  ],
+  "stein_1929:portrait:autobiography": [
+   [
+    "toklas",
+    5,
+    "Alice has found the page in the drawer. She's corrected the recipe."
+   ]
+  ],
+  "stein_1929:saturdays:open": [
+   [
+    "dali",
+    7,
+    "The young Catalan with the moustache has been let in, and has sat down on Basket's cushion."
+   ],
+   [
+    "toklas",
+    -5,
+    "Alice has shut herself in the kitchen with eleven coats."
+   ]
+  ],
+  "stein_1929:saturdays:few": [
+   [
+    "toklas",
+    7,
+    "Alice is at the door with a list. She's enjoying the list."
+   ]
+  ],
+  "stein_1929:saturdays:summer": [
+   [
+    "toklas",
+    6,
+    "Alice has already packed the seed catalogues."
+   ]
+  ],
+  "baker_1947:plan:village": [
+   [
+    "lili",
+    6,
+    "Lili would like to work in the hotel, or the farm, or the village. She's brought a suitcase."
+   ]
+  ],
+  "baker_1947:plan:home": [
+   [
+    "bouillon",
+    7,
+    "Jo Bouillon has found the crack that the cold comes in by. He's very proud of it."
+   ]
+  ],
+  "baker_1947:plan:business": [
+   [
+    "bouillon",
+    -6,
+    "Jo Bouillon has met the manager. He's having his supper at another table, with the manager's figures."
+   ]
+  ],
+  "baker_1947:stage:folies": [
+   [
+    "cocteau",
+    7,
+    "Cocteau was in the second row. He cried, he says, on the correct beat."
+   ]
+  ],
+  "baker_1947:stage:america": [
+   [
+    "vian",
+    8,
+    "Vian wants to know the name of every theatre that said no. He's writing them down, to be rude to."
+   ]
+  ],
+  "baker_1947:stage:local": [
+   [
+    "bouillon",
+    6,
+    "Jo Bouillon conducted the fire brigade band. He'd do it again."
+   ]
+  ],
+  "kiki_1947:letter:write": [
+   [
+    "odile",
+    5,
+    "Odile lends you the stamp. She doesn't ask who's in Hollywood."
+   ]
+  ],
+  "kiki_1947:letter:no": [
+   [
+    "emile_select",
+    6,
+    "Émile from the Sélect sees you put the address back in your bag. He brings you one on the house."
+   ]
+  ],
+  "kiki_1947:letter:photo": [
+   [
+    "odile",
+    8,
+    "Odile has seen what came back from Hollywood. She'd like to know how he did the light."
+   ]
+  ],
+  "kiki_1947:cellars:go": [
+   [
+    "greco",
+    8,
+    "Juliette Gréco has crossed the river to sit with you. She's brought her silence, and a bottle."
+   ]
+  ],
+  "kiki_1947:cellars:stay": [
+   [
+    "emile_select",
+    7,
+    "Émile has polished your chair. It's the only one here that remembers."
+   ]
+  ],
+  "kiki_1947:cellars:both": [
+   [
+    "vian",
+    6,
+    "Vian has come to Montparnasse to ask for one more night. He's brought the band, in case."
+   ]
+  ],
+  "dali_1971:ohio:fly": [
+   [
+    "agnes_s",
+    -4,
+    "Agnès has made a poster of you cutting the ribbon. It isn't a kind poster."
+   ]
+  ],
+  "dali_1971:ohio:telegram": [
+   [
+    "whitman",
+    6,
+    "George Whitman has framed your telegram. He thinks it may be about books."
+   ]
+  ],
+  "dali_1971:ohio:figueres": [
+   [
+    "helene_halles",
+    5,
+    "Hélène, whose stall they've pulled down, would like to know who gets a whole museum. You tell her. She sits."
+   ]
+  ],
+  "dali_1971:pubol:ask": [
+   [
+    "concierge",
+    5,
+    "The concierge brought the envelope up herself. She'd have liked to be asked to a castle."
+   ]
+  ],
+  "dali_1971:pubol:stay": [
+   [
+    "colette_g",
+    5,
+    "Colette has looked at the picture for some time. “You've only ever seen her leaving,” she says."
+   ]
+  ],
+  "dali_1971:pubol:gift": [
+   [
+    "pierre_archi",
+    5,
+    "Pierre, who's studying to be an architect, wants to know how thick the walls are. You don't know. You've only been to the door."
+   ]
+  ]
+ }
+}

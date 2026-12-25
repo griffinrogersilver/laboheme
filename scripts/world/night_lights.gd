@@ -38,6 +38,9 @@ func setup(scene: RefCounted) -> void:
 		for x in scene.width():
 			if scene.char_at(Vector2i(x, y)) == "L":
 				_add(Vector2(x * T + 8, y * T + 3), [lamp_colour(Game.era_id), LAMP[1], LAMP[2]])
+	var yours: Vector2i = scene.spots().get("your_table", Vector2i(-1, -1))   # day 243: a candle on your table
+	if yours.x >= 0:
+		_add(Vector2(yours * T) + Vector2(0, 20), [Color(1.0, 0.82, 0.5), 60.0, 0.55])
 	for b in scene.buildings:
 		if String(b.get("shop", "")) != "":
 			_add(Vector2((int(b["x"]) + int(b["w"]) * 0.5) * T, (int(b["y"]) + int(b["h"])) * T - 6), SHOPFRONT)

@@ -62,6 +62,7 @@ var notebook: Array = []       # lines a writer or singer has written down, see 
 var sketches: Array = []       # a painter's sketchbook, see Making (day 240)
 var legacy: Array = []         # works that have left your hands, see Legacy (day 241)
 var finds: Array = []          # things of yours that have turned up in this era, see Legacy
+var table: Dictionary = {}     # who sits at your table, see Table (day 243)
 var traces: Array = []         # a tree, initials, letters: what you've left behind, see Traces
 var relationships := {}
 var romance := {}              # npc id -> 0..100 (fictional adults only)
@@ -214,6 +215,7 @@ func reset_state() -> void:
 	legacy = []
 	finds = []
 	traces = []
+	table = {}
 	relationships = {}
 	romance = {}
 	rivalry = {}

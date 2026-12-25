@@ -36,6 +36,7 @@ const Legacy = preload("res://scripts/systems/legacy.gd")
 const FindCard = preload("res://scripts/ui/find_card.gd")
 const WorkPicker = preload("res://scripts/ui/work_picker.gd")
 const PayInKind = preload("res://scripts/systems/pay_in_kind.gd")
+const Table = preload("res://scripts/systems/table.gd")
 const Press = preload("res://scripts/systems/press.gd")
 const Letters = preload("res://scripts/systems/letters.gd")
 const Keepsakes = preload("res://scripts/systems/keepsakes.gd")
@@ -150,6 +151,7 @@ func _ready() -> void:
 	Events.day_started.connect(func(_d): Invitations.morning())   # day 219: suppers
 	Events.day_started.connect(func(_d): Festivals.morning())   # day 211: the year's festivals
 	Events.day_started.connect(func(_d): Legacy.morning())   # day 241: Madame Personne
+	Events.day_started.connect(func(_d): Table.morning())   # day 243: who comes to your table, and who doesn't
 	Events.plot_advanced.connect(func(_p, _s): Legacy.rename())
 	Events.game_started.connect(Legacy.rename)
 	Events.minigame_requested.connect(_open_demon)
@@ -265,6 +267,9 @@ func _process(_delta: float) -> void:
 	hud.show_note(note)
 	if note != "":
 		StreetNotes.read(note)
+	if world.at_your_table(player.position):   # day 243
+		hud.prompt.text = "%s — %s" % [InputMode.interact_key(), Data.location_name("your_table", Game.era_id)]
+		return
 	var npc = world.npc_near(player.position)
 	if npc != null:
 		hud.prompt.text = "%s — talk to %s" % [InputMode.interact_key(), Data.npcs.get(npc.npc_id, {}).get("name", "")]

@@ -2,7 +2,7 @@ extends Node
 ## Days 240 on: the screens of the ten ideas as a player sees them. Needs a window (or "gl " in .try).
 ## Saves to res://screenshots/ui_*.png. A file named .shots with section names, one a line, narrows it.
 
-const SECTIONS := ["making", "legacy", "hunger"]
+const SECTIONS := ["making", "legacy", "hunger", "table"]
 const MainScene = preload("res://scenes/main.tscn")
 const Notebook = preload("res://scripts/systems/notebook.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
@@ -183,3 +183,45 @@ func _hunger() -> void:
 	main.picker._choose()
 	await _shot("ui_supper_wall")
 	main.action_menu.close_modal()
+
+
+## Idea 7: the table in the evening, an empty one by day, its menu, and the morning after.
+func _table() -> void:
+	const Tab = preload("res://scripts/systems/table.gd")
+	await _start("van_gogh", "your_table", 13 * 60)
+	await _shot("ui_table_day")
+	for id in ["lautrec", "bernard", "agostina", "tanguy"]:
+		Game.relationships[id] = 30
+		Tab.seat(id)
+	Game.minute = 20 * 60
+	Events.time_changed.emit()
+	await _frames(30)
+	main.player.sit(main.world.table_layer.your_position())
+	await _frames(20)
+	await _shot("ui_table_evening")
+	Tab.leave("agostina", 9, -15)
+	Tab.leave("bernard", 9, -6)
+	Events.location_opened.emit("your_table")
+	await _frames(6)
+	await _shot("ui_table_menu")
+	main.action_menu.close_modal()
+	Tab.on_choice("van_gogh", "agostina", "fetch")
+	Game.day += 1
+	Tab.morning()
+	await _frames(6)
+	await _shot("ui_table_card")
+	main.story._queue.clear()
+	main.story.close_modal()
+	Game.new_game("fitzgerald")
+	main.story._queue.clear()
+	main.story.close_modal()
+	for id in ["hemingway", "sylvia", "stein", "picasso"]:
+		Game.relationships[id] = 30
+		Tab.seat(id)
+	Game.weather = "clear"
+	Game.minute = 21 * 60
+	Events.time_changed.emit()
+	main.player.position = main.world.table_layer.your_position() + Vector2(0, -22)
+	main.player.camera.reset_smoothing()
+	await _frames(40)
+	await _shot("ui_table_1925")

@@ -290,6 +290,7 @@ static func choose(pid: String, step_id: String, choice_id: String) -> String:
 			Game.bump("choice")
 			Game.log_event("%s: chose “%s”." % [Data.plots[pid]["title"], c.get("label", choice_id)])
 			var outcome: String = c.get("text", "")
+			load("res://scripts/systems/table.gd").on_choice(pid, step_id, choice_id)   # day 243: they'll hear of it
 			check()
 			Events.stats_changed.emit()
 			return outcome

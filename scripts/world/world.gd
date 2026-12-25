@@ -29,6 +29,8 @@ const FestivalLayer := preload("res://scripts/world/festival_layer.gd")
 const PosterLayer := preload("res://scripts/world/poster_layer.gd")
 const OverheardLayer := preload("res://scripts/world/overheard_layer.gd")
 const TracesLayer := preload("res://scripts/world/traces_layer.gd")
+const TableLayer := preload("res://scripts/world/table_layer.gd")
+const Table := preload("res://scripts/systems/table.gd")
 const PetScript := preload("res://scripts/world/pet.gd")
 const GreetLayer := preload("res://scripts/world/greet_layer.gd")
 const Footprints := preload("res://scripts/world/footprints.gd")
@@ -39,6 +41,7 @@ var festival_layer: Node2D   # day 211: bunting, fireworks, confetti on festival
 var poster_layer: Node2D     # day 211: bills on the walls
 var overheard_layer: Node2D  # day 212: snatches of talk
 var traces_layer: Node2D     # day 241: what you left here in another year
+var table_layer: Node2D      # day 243: your table outside the café
 var pet: Node2D = null       # day 214: the life's own animal
 var greet_layer: Node2D      # day 216: friends say hello
 var footprints: Node2D       # day 216: prints in the snow
@@ -89,6 +92,9 @@ func _ready() -> void:
 	traces_layer = TracesLayer.new()
 	add_child(traces_layer)
 	Events.street_changed.connect(func() -> void: traces_layer.setup(self))
+	table_layer = TableLayer.new()
+	add_child(table_layer)
+	Events.table_changed.connect(_on_table_changed)
 	greet_layer = GreetLayer.new()
 	add_child(greet_layer)
 	street_life = StreetLife.new()
@@ -158,6 +164,7 @@ func rebuild() -> void:
 	poster_layer.setup(self)
 	overheard_layer.setup(self)
 	traces_layer.setup(self)
+	table_layer.setup(self)
 	greet_layer.setup(self)
 	_place_pet()
 	queue_redraw()
@@ -209,23 +216,55 @@ func _spawn_npcs() -> void:
 	for n in npc_nodes:
 		n.queue_free()
 	npc_nodes.clear()
+	table_layer.setup(self)   # day 243: the chairs first, then who sits in them
 	var hour := Game.minute / 60
 	for data in people_here():
-		if data.get("character", "") == Game.character_id and Game.character_id != "":
-			continue  # don't meet yourself
-		if data.has("requires_flag") and not Game.has_flag(data["requires_flag"]):
-			continue
-		var npc = NpcScript.new()
-		npc.npc_id = data["id"]
-		npc.world = self
-		var loc := want_for(data, hour)
-		npc.loc_id = loc
-		var haunt: String = data.get("haunt", "cafe")
-		add_child(npc)
-		npc.place_at(spot_for(data["id"], haunt if loc == "off" else loc), loc != "off")
-		npc_nodes.append(npc)
+		_spawn_one(data, hour)
 	_last_hour = hour
 	_last_total = Game.day * 1440 + Game.minute
+
+
+func _spawn_one(data: Dictionary, hour: int) -> void:
+	if data.get("character", "") == Game.character_id and Game.character_id != "":
+		return  # don't meet yourself
+	if data.has("requires_flag") and not Game.has_flag(data["requires_flag"]):
+		return
+	var npc = NpcScript.new()
+	npc.npc_id = data["id"]
+	npc.world = self
+	var loc := want_for(data, hour)
+	npc.loc_id = loc
+	var haunt: String = data.get("haunt", "cafe")
+	add_child(npc)
+	npc.place_at(spot_for(data["id"], haunt if loc == "off" else loc), loc != "off")
+	npc_nodes.append(npc)
+	take_seat(npc)
+
+
+## Day 243: somebody at your table sits down in their own chair.
+func take_seat(npc: Node2D) -> void:
+	if npc.loc_id != Table.PLACE or not table_layer.here():
+		return
+	var i := Table.seated().find(npc.npc_id)
+	if i >= 0:
+		npc.sit(table_layer.seat_position(i), table_layer.faces_left(i))
+
+
+## Somebody has joined the table or left it: they come, or go, now.
+func _on_table_changed() -> void:
+	if scene == null or not table_layer.here():
+		return
+	table_layer.setup(self)
+	for data in people_here():
+		if not npc_nodes.any(func(n): return n.npc_id == data["id"]):
+			_spawn_one(data, Game.minute / 60)
+	_last_hour = -1
+	_update_routines()
+
+
+## Day 243: are you standing at your own place?
+func at_your_table(p: Vector2) -> bool:
+	return spots.has(Table.PLACE) and tile_of(p) == spots[Table.PLACE]
 
 
 ## v3.2: who is in this scene in this era. A scene with "residents" shows only them
@@ -240,8 +279,8 @@ func _people_here() -> Array:
 	# a place that lists none (backstage, the printer's…) has nobody unless the story brings them.
 	if scene.residents.is_empty() and not Data.scenes.get(scene.id, {}).has("residents"):
 		for data in Data.npcs_in_era(Game.era_id):
-			if not data.get("scene_only", false):
-				out.append(data)
+			if not data.get("scene_only", false) or (table_layer != null and table_layer.here() and Table.seated().has(data["id"])):
+				out.append(data)   # day 243: people from elsewhere come in for the evening
 		return out
 	for r in scene.residents:
 		if r.get("eras", []).has(Game.era_id) and Data.npcs.has(r["npc"]):
@@ -252,6 +291,11 @@ func _people_here() -> Array:
 ## Where someone wants to be at this hour: their routine in Paris; in a scene with residents,
 ## their place there while they're up ("off" at night all the same).
 func want_for(data: Dictionary, hour: int) -> String:
+	if table_layer != null and table_layer.here():   # day 243: the evening at your table comes first
+		if Table.chair_for(String(data.get("id", "")), Game.minute) >= 0:
+			return Table.PLACE
+		if data.get("scene_only", false) and scene.residents.is_empty():
+			return "off"
 	var want := Schedules.location_at(data, hour)
 	if want == "off":
 		return "off"
@@ -264,11 +308,20 @@ func want_for(data: Dictionary, hour: int) -> String:
 ## The tile where an NPC stands when "at" a location: just outside its door, spread out a
 ## little so several people at the same place don't stack on one tile.
 func spot_for(npc_id: String, loc_id: String) -> Vector2i:
+	if loc_id == Table.PLACE and table_layer != null and table_layer.here():
+		var chair := Table.seated().find(npc_id)
+		return table_layer.seat_tile(chair) if chair >= 0 else spots[loc_id]
 	var base: Vector2i = spots.get(loc_id, Vector2i(20, 6))
 	if not Data.is_outdoor(loc_id):
 		base += Vector2i(0, 1)
 	var spread := int(absi(hash(npc_id)) % 5) - 2
-	return _nearest_walkable(base + Vector2i(spread, int(absi(hash(npc_id + "y")) % 2)))
+	var t := _nearest_walkable(base + Vector2i(spread, int(absi(hash(npc_id + "y")) % 2)))
+	return _nearest_walkable(t - Vector2i(0, 1)) if is_reserved(t) else t   # not in somebody's chair
+
+
+## Day 243: the chairs at your table are kept for the people who sit in them.
+func is_reserved(t: Vector2i) -> bool:
+	return table_layer != null and table_layer.is_reserved(t)
 
 
 ## Re-routes NPCs whenever the hour changes. After a long jump in time (sleep, hospital)
@@ -280,6 +333,8 @@ func _update_routines() -> void:
 	_last_total = total
 	if hour == _last_hour and not jumped:
 		return
+	if hour != _last_hour and (hour == Table.FROM / 60 or hour == Table.UNTIL / 60 or hour == Table.FROM / 60 - 1 or jumped):
+		table_layer.setup(self)   # day 243: glasses out, chairs up
 	_last_hour = hour
 	for n in npc_nodes:
 		var data: Dictionary = Data.npcs.get(n.npc_id, {})
@@ -297,6 +352,8 @@ func _update_routines() -> void:
 				n.place_at(home_spot(n.npc_id), true)
 			n.walk_route(find_path(tile_of(n.position), dest), false)
 		n.loc_id = want
+		if n.path.is_empty():
+			take_seat(n)
 
 
 ## v3: where an NPC goes at night — their own door if it's on this street, otherwise the

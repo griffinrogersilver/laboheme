@@ -118,6 +118,8 @@ static func missed_by() -> int:
 	for id in Game.relationships:
 		if int(Game.relationships[id]) >= 50:
 			n += 1
+	if Game.table.has("seats"):   # day 243: or simply notice that you weren't at the table
+		n = maxi(n, (Game.table["seats"].get(Game.era_id, []) as Array).filter(func(x): return x != "").size())
 	return n
 
 

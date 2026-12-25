@@ -1069,6 +1069,15 @@
   "map_label": false
  },
  {
+  "id": "your_table",
+  "name": "Your table",
+  "description": "Five chairs, and yours. The one that wobbles is anybody's.",
+  "outdoor": true,
+  "map_label": false,
+  "buys": {},
+  "actions": []
+ },
+ {
   "id": "bridge",
   "name": "On the bridge",
   "outdoor": true,

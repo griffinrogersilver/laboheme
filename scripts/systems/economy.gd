@@ -230,6 +230,7 @@ static func sell_work(index: int, loc_id: String) -> void:
 	var price := sell_price(w, loc_id)
 	Game.works.remove_at(index)
 	Legacy.leave(w, Legacy.way_of_sale(loc_id, w), {"loc": loc_id})   # day 241
+	load("res://scripts/systems/table.gd").on_sale(w, price)   # day 243: people like to know what they fetched
 	_shift_demand(w["type"], -SALE_HIT)
 	Game.add_money(price, "for “%s”" % w["title"])
 	Game.reputation = minf(100.0, Game.reputation + 0.5 + w["quality"] / 40.0)

@@ -1246,6 +1246,61 @@ for _l in locations.values():
         if _pt.startswith("sitter:") and _pt.split(":")[1] not in npcs:
             errors.append(f"{_l['id']}/{_a['id']}: paints unknown {_pt}")
 
+# Days 241-243: what survives, the traces, and the table at the café (ideas 2, 6 and 7)
+_lg = load("legacy.json") or {}
+for _part in ("alive", "lost", "finds"):
+    for _fam in ("painting", "paper", "song", "manuscript"):
+        _rows = _lg.get(_part, {}).get(_fam, [])
+        if len(_rows) < 3:
+            errors.append(f"legacy: only {len(_rows)} of {_part}/{_fam}")
+        for _r in _rows:
+            if not _r.get("t"):
+                errors.append(f"legacy: {_part}/{_fam} has an entry without text")
+            if _part == "finds" and (_r.get("era") not in eras or _r.get("at") not in locations):
+                errors.append(f"legacy: a find at unknown {_r.get('era')} {_r.get('at')}")
+for _e in _lg.get("buy_back", {}):
+    if _e not in eras:
+        errors.append(f"legacy: buy_back for unknown {_e}")
+_tb = load("table.json") or {}
+def _alive_there(nid, era):
+    n = npcs.get(nid, {})
+    return era in n.get("eras", []) or "all" in n.get("eras", [])
+_options = {}
+for _pid, _pl in plots.items():
+    _m = re.search(r"_(\d{4})$", _pid)
+    _era = _m.group(1) if _m else _pl.get("era") or characters.get(_pl.get("character"), {}).get("era")
+    for _st in (_pl or {}).get("steps", []):
+        for _c in _st.get("choices", []):
+            _options[f"{_pid}:{_st['id']}:{_c['id']}"] = _era
+for _k in sorted(set(_options) - set(_tb.get("choices", {}))):
+    errors.append(f"table: nobody minds about {_k}")
+for _k, _rs in _tb.get("choices", {}).items():
+    if _k not in _options:
+        errors.append(f"table: a reaction to {_k}, which isn't a decision")
+        continue
+    for _r in _rs:
+        if len(_r) != 3 or not isinstance(_r[1], int) or _r[1] == 0 or len(_r[2]) > 150:
+            errors.append(f"table: {_k} is [who, how much, line up to 150 characters]")
+        elif _options[_k] and not _alive_there(_r[0], _options[_k]):
+            errors.append(f"table: {_r[0]} isn't around in {_options[_k]} to mind about {_k}")
+for _k, _who in _tb.get("regulars", {}).items():
+    _m = re.search(r"^(.*)_(\d{4})$", _k)
+    _life, _era = (_m.group(1), _m.group(2)) if _m else (_k, characters.get(_k, {}).get("era"))
+    if _life not in characters:
+        errors.append(f"table: regulars for unknown {_k}")
+    for _n in _who:
+        if not _alive_there(_n, _era):
+            errors.append(f"table: {_n} isn't around in {_era} for {_k}")
+for _c in characters:
+    if _c != "custom" and _c not in _tb.get("regulars", {}):
+        errors.append(f"table: {_c} starts with an empty table")
+for _e in eras:
+    if not _alive_there(_tb.get("waiters", {}).get(_e, ""), _e):
+        errors.append(f"table: no waiter for {_e}")
+for _p in _tb.get("not_together", []):
+    if len(_p) != 3 or any(x not in npcs for x in _p[:2]) or "{gone}" not in _p[2]:
+        errors.append(f"table: not_together {_p[:2]}")
+
 if errors:
     print("DATA ERRORS:")
     for e in errors:
