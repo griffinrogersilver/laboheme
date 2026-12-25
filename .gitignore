@@ -20,3 +20,4 @@ quick_output.txt
 
 # Day 240: what try.yml should run (only ever committed to try/look)
 .try
+.shots

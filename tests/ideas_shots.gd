@@ -1,7 +1,8 @@
 extends Node
-## Day 240: the making screen as a player sees it, phase by phase. Needs a window (or "gl " in .try).
-## Saves to res://screenshots/ui_*.png.
+## Days 240 on: the screens of the ten ideas as a player sees them. Needs a window (or "gl " in .try).
+## Saves to res://screenshots/ui_*.png. A file named .shots with section names, one a line, narrows it.
 
+const SECTIONS := ["making", "legacy"]
 const MainScene = preload("res://scenes/main.tscn")
 const Notebook = preload("res://scripts/systems/notebook.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
@@ -13,6 +14,18 @@ func _ready() -> void:
 	main = MainScene.instantiate()
 	add_child(main)
 	await _frames(6)
+	var want: Array = SECTIONS
+	if FileAccess.file_exists("res://.shots"):
+		want = Array(FileAccess.get_file_as_string("res://.shots").strip_edges().split("\n"))
+	for s in want:
+		await call("_" + String(s).strip_edges())
+	var f := FileAccess.open("res://screenshots/ui_log.txt", FileAccess.WRITE)
+	f.store_string("DONE\n")
+	f.close()
+	get_tree().quit()
+
+
+func _making() -> void:
 	await _start("van_gogh", "quay", 17 * 60)
 	await _open("quay", "plein_air")
 	await _shot("ui_paint_choose")
@@ -62,10 +75,59 @@ func _ready() -> void:
 	main.journal.open_journal()
 	await _shot("ui_wall")
 	main.journal.close_modal()
-	var f := FileAccess.open("res://screenshots/ui_log.txt", FileAccess.WRITE)
-	f.store_string("DONE\n")
-	f.close()
-	get_tree().quit()
+
+
+## Ideas 2 and 6: the ledger, a find, your tree, giving something away.
+func _legacy() -> void:
+	const Eco = preload("res://scripts/systems/economy.gd")
+	const Leg = preload("res://scripts/systems/legacy.gd")
+	const Tra = preload("res://scripts/systems/traces.gd")
+	await _start("monet", "quay", 11 * 60)
+	Game.set_flag("clock_unlocked")
+	Game.set_flag("met_ondine")
+	for k in 6:
+		Eco.create_work("painting", "painting", 40.0, 20.0, {"risk": ["safe", "own", "all"][k % 3], "manner": ["broken", "smooth", "broken", "broken", "smooth", "broken"][k], "at": ["quay", "park", "bridge", "easel", "terrace", "cafe"][k], "tags": [], "subject": "view", "minute": 480 + k * 120, "title": ["Slow Water", "Leaves, Counted", "Half of a Bridge", "Late, with Windows", "The Usual Crowd", "Everyone but Me"][k]})
+	for k in 5:
+		Leg.leave(Game.works[k], ["gallery", "market", "supper", "gift", "show"][k], {"loc": ["gallery", "market", "cafe", "", "gallery"][k], "who": "renoir"})
+	Game.works = Game.works.slice(5)
+	Game.legacy[1]["luck"] = 0.01
+	Tra.leave("tree")
+	main.journal._tab = "works"
+	main.journal.open_journal()
+	await _frames(2)
+	for c in main.journal.body.get_children():
+		if c.has_method("enter"):
+			c.enter("world")
+	await _shot("ui_legacy_wall")
+	main.journal.close_modal()
+	Game.relationships["renoir"] = 40
+	main.dialogue.talk("renoir")
+	await _shot("ui_give_button")
+	main._give_work("renoir")
+	await _shot("ui_give_picker")
+	main.picker.close_modal()
+	main.dialogue.close_modal()
+	Game.travel_to_era("1971")
+	main.story._queue.clear()
+	main.story.close_modal()
+	await _frames(4)
+	var f: Dictionary = Game.finds[0]
+	var tile: Vector2i = main.world._nearest_walkable(main.world.spots.get(f["at"], Vector2i(20, 6)) + Vector2i(1, 1))
+	main.player.position = Vector2(tile * 16) + Vector2(8, 10)
+	main.player.camera.reset_smoothing()
+	await _frames(20)
+	await _shot("ui_find_street")
+	main.find_card.open_at(String(f["at"]))
+	await _shot("ui_find_card")
+	main.find_card.close_modal()
+	main.player.position = Vector2((main.world.spots["horloge"] + Vector2i(4, 2)) * 16) + Vector2(8, 10)
+	main.player.camera.reset_smoothing()
+	await _frames(20)
+	await _shot("ui_tree_1971")
+	Events.story_card.emit("Ondine's ledger", Leg.ledger())
+	await _shot("ui_ledger")
+	main.story._queue.clear()
+	main.story.close_modal()
 
 
 func _start(life: String, at: String, minute: int, fresh: bool = true) -> void:
