@@ -8,6 +8,7 @@ extends RefCounted
 
 const Legacy = preload("res://scripts/systems/legacy.gd")
 const Making = preload("res://scripts/systems/making.gd")
+const Notebook = preload("res://scripts/systems/notebook.gd")
 const Traces = preload("res://scripts/systems/traces.gd")
 const Table = preload("res://scripts/systems/table.gd")
 const PATH := "res://data/exhibition_1971.json"
@@ -70,6 +71,7 @@ static func items() -> Array:
 
 static func _item(x: Dictionary) -> Dictionary:
 	var w: Dictionary = x["work"]
+	var own: Dictionary = x.get("of", w)   # what's found out here about a thing in your room is kept on the thing
 	var c := cfg()
 	var kind := String(w.get("type", "painting"))
 	var how := Making.caption(w)
@@ -80,14 +82,16 @@ static func _item(x: Dictionary) -> Dictionary:
 		"night": bool(w.get("how", {}).get("night", false)), "first": bool(w.get("first", false))}
 	if x["alive"]:
 		if kind == "painting":
-			if not w.has("pic"):
-				w["pic"] = Making.made_up(w)
-			it["pic"] = String(w["pic"])
-		elif w.has("text"):
-			it["text"] = (w["text"] as Array).slice(0, 8)
-		if kind == "song" and w.get("how", {}).has("lines"):
-			it["lines"] = w["how"]["lines"]
-			it["risk"] = String(w["how"].get("risk", "own"))
+			if not own.has("pic"):
+				own["pic"] = Making.made_up(own)
+			it["pic"] = String(own["pic"])
+		else:
+			if not own.has("text"):   # day 249: from before there was a notebook
+				Notebook.give_words(own)
+			it["text"] = (own["text"] as Array).slice(0, 8)
+		if kind == "song":
+			it["lines"] = own.get("how", {}).get("lines", own.get("made_up", []))
+			it["risk"] = String(w.get("how", {}).get("risk", "own"))
 	return it
 
 

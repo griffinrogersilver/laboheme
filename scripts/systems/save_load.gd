@@ -138,14 +138,52 @@ static func _rename(d: Dictionary) -> void:
 			if d.get(f) is Dictionary and d[f].has(was):
 				d[f][RENAMED[was]] = d[f][was]
 				d[f].erase(was)
-		if d.get("counters") is Dictionary and d["counters"].has("talk:" + was):
-			d["counters"]["talk:" + RENAMED[was]] = d["counters"]["talk:" + was]
-			d["counters"].erase("talk:" + was)
+		var counts: Array = [d.get("counters")]
+		if d.get("plot_state") is Dictionary:   # and what a step of a story started counting from
+			for pid in d["plot_state"]:
+				counts.append(d["plot_state"][pid].get("base"))
+		for c in counts:
+			if c is Dictionary and c.has("talk:" + was):
+				c["talk:" + RENAMED[was]] = c["talk:" + was]
+				c.erase("talk:" + was)
+	# Day 249: the pictures a collector really owned are marked now (they stay on the wall). Stein had sold
+	# her Matisse ten years before the game begins; what hung there was a Juan Gris.
+	var hers: Array = Data.characters.get(String(d.get("character_id", "")), {}).get("collection", [])
+	if d.get("collection") is Array and not hers.is_empty():
+		for c in d["collection"]:
+			if c.get("title", "") == "Woman with a Hat":
+				c["title"] = "Flowers"
+				c["artist"] = "Juan Gris"
+			if hers.any(func(h): return h["title"] == c.get("title", "") and h["artist"] == c.get("artist", "") and h.get("real", false)):
+				c["real"] = true
+
+
+## Day 249: until day 248 four of your songs could have the same title, and nobody minded. Now each thing has a
+## history of its own and a label in 1971, so in a save from before that the second and third get numbers.
+static func _number_titles(d: Dictionary) -> void:
+	if d.has("legacy") or not d.get("works") is Array:
+		return
+	var taken := {}
+	for w in d["works"]:
+		taken[String(w.get("title", ""))] = true
+	var seen := {}
+	for w in d["works"]:
+		var title := String(w.get("title", ""))
+		if seen.has(title):
+			var base := title.get_slice(" No. ", 0)
+			var n := 2
+			while taken.has("%s No. %d" % [base, n]):
+				n += 1
+			title = "%s No. %d" % [base, n]
+			w["title"] = title
+			taken[title] = true
+		seen[title] = true
 
 
 static func from_dict(d: Dictionary) -> void:
 	Game.reset_state()
 	_rename(d)
+	_number_titles(d)
 	for f in FIELDS:
 		if d.has(f):
 			var v = d[f]

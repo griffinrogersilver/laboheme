@@ -136,6 +136,16 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      # Day 249: the version the owner has on their phone, to check that a life survives the update.
+      - name: The last version handed out
+        run: |
+          mkdir -p old
+          if git fetch -q --depth 1 origin apk-released; then
+            git show FETCH_HEAD:BohemianParis.apk > old/BohemianParis.apk
+            git show FETCH_HEAD:start.txt > old/start.txt
+          else echo "there isn't one"; fi
+          ls -la old
+
       - name: Run it on an emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -145,7 +155,7 @@ jobs:
           profile: pixel_4
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
-          script: bash tools/android_smoke.sh export/android/BohemianParis-debug.apk emulator_out
+          script: bash tools/android_smoke.sh export/android/BohemianParis-debug.apk emulator_out old
 
       - name: Keep the emulator results
         if: always()

@@ -135,6 +135,10 @@
   "You said that you'd be there. {who} waited until ten, and then stopped looking at the door.",
   "{who} has eaten your supper as well. “It was going cold,” says {who}, coldly."
  ],
+ "stood_up_there": [
+  "You were at the table last night, and you weren't there. {who} asked you the same thing three times, and then asked somebody else.",
+  "{who} talked to you for an hour last night. You said “yes” four times. None of them was an answer."
+ ],
  "stretch": "You've slept, and eaten, and seen people: %d days running. It shows.",
  "stretch_short": "A good stretch: %d days.",
  "help": "If a voice like this one is real for you, you don't have to argue with it alone. In the US, call or text 988. Elsewhere, findahelpline.com lists free, confidential lines."

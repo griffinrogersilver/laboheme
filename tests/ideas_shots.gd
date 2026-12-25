@@ -2,7 +2,7 @@ extends Node
 ## Days 240 on: the screens of the ten ideas as a player sees them. Needs a window (or "gl " in .try).
 ## Saves to res://screenshots/ui_*.png. A file named .shots with section names, one a line, narrows it.
 
-const SECTIONS := ["making", "legacy", "hunger", "table", "verdict", "bargain", "exhibition", "evenings", "first"]
+const SECTIONS := ["making", "legacy", "hunger", "table", "verdict", "bargain", "exhibition", "evenings", "first", "old"]
 const MainScene = preload("res://scenes/main.tscn")
 const Notebook = preload("res://scripts/systems/notebook.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
@@ -556,3 +556,39 @@ func _press(pro) -> void:
 		if c is Button:
 			(c as Button).pressed.emit()
 			return
+
+
+## Day 249: lives begun in 0.3.0, opened in this version: the street, the journal, and what 1971 makes of them.
+func _old() -> void:
+	const SL = preload("res://scripts/systems/save_load.gd")
+	const Ex = preload("res://scripts/systems/exhibition_1971.gd")
+	SL.prefix = "user://old_shots"
+	for life in ["verlaine", "monet", "satie", "stein"]:
+		var f := FileAccess.open(SL.path(1), FileAccess.WRITE)
+		f.store_string(FileAccess.get_file_as_string("res://tests/saves/0.3.0/%s.json" % life))
+		f.close()
+		SL.clear_resume(1)
+		main.title.visible = false
+		SL.continue_game(1)
+		await _frames(30)
+		main.story._queue.clear()
+		if main.story.is_open:
+			main.story.close_modal()
+		await _frames(20)
+		await _shot("ui_old_%s_street" % life)
+		var show: Dictionary = Ex.show()
+		if (show["items"] as Array).size() < 4:
+			continue
+		main.exhibition.open_show(show)
+		for k in 2:
+			main.exhibition.me = main.exhibition._frame_x([1, 6][k])
+			main.exhibition._cam = main.exhibition.me - 320.0
+			await _frames(30)
+			await _shot("ui_old_%s_wall_%d" % [life, k])
+		for i in main.exhibition.data["items"].size():
+			if main.exhibition.data["items"][i]["alive"]:
+				main.exhibition._look_closer(i)
+				await _shot("ui_old_%s_close" % life)
+				main.exhibition._drop_close()
+				break
+		main.exhibition.leave()

@@ -357,8 +357,9 @@ static func morning() -> void:
 				Events.toast.emit(String(cfg().get("week", "")))
 				if not Table.company().is_empty():
 					var who: String = Table.company()[Game.day % Table.company().size()]
-					var l: Array = cfg()["stood_up"]
-					Table.word_gets_round(who, -6, Table.named(String(l[Game.day % l.size()]), "{who}", who))
+					var say := func(key: String) -> String:
+						return Table.named(String(cfg()[key][Game.day % cfg()[key].size()]), "{who}", who)
+					Table.word_gets_round(who, -6, say.call("stood_up"), say.call("stood_up_there"))   # day 249: nobody waits for somebody who came
 			Game.change_need("energy", -14.0)
 			Game.change_need("inspiration", -8.0)
 			b["stretch"] = 0

@@ -85,8 +85,8 @@ static func friends_today() -> Array:
 	var out := []
 	var fr: Dictionary = cfg().get("friends", {})
 	for id in fr:
-		if id == Game.character_id or not is_on(String(fr[id])):
-			continue
+		if String(Data.npcs.get(id, {}).get("character", id)) == Game.character_id or not is_on(String(fr[id])):
+			continue   # day 249: nor you as you were, or will be ("monet_old")
 		var eras: Array = Data.npcs.get(id, {}).get("eras", [])
 		if eras.has(Game.era_id) and int(String(fr[id]).substr(0, 4)) < int(Game.era_id):
 			out.append(id)

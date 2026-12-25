@@ -481,7 +481,8 @@ static func made_up(w: Dictionary) -> String:
 	var view: Image = null
 	var horizon := 0
 	var focus := Rect2i()
-	var manner := String(how.get("manner", ["smooth", "broken", "planes", "flat", "naive", "dots"][salt % 6]))
+	var usual: String = ["smooth", "broken", "planes", "flat", "naive", "dots"][salt % 6] if w.has("artist") else own_manner()   # day 249: your own are in your own manner
+	var manner := String(how.get("manner", usual))
 	if String(w.get("title", "")).to_lower().contains("portrait") or String(how.get("subject", "")) == "sitter":
 		var coats := ["#3a4a6a", "#2f5a40", "#5a2a5a", "#6a4a30", "#2a2a3a"]
 		view = Sitters.portrait({"coat": coats[salt % 5], "hair": ["#3a2418", "#8a5a30", "#1a1414", "#a0522d"][salt / 5 % 4], "dress": salt / 20 % 2 == 0, "beard": salt / 20 % 4 == 1}, Color("#5c7882"), salt, salt % 3 - 1)

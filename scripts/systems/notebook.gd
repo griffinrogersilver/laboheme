@@ -181,6 +181,31 @@ static func title_for(line: String) -> String:
 	return first.substr(0, 1).to_upper() + first.substr(1)
 
 
+## Day 249: words for a piece that has none, because it was made before there was a notebook. They're kept on
+## the piece, so they never change, and no two pieces share a line while there are lines left.
+## (Making.made_up does the same for pictures.)
+static func give_words(w: Dictionary) -> void:
+	var all: Array = []
+	for group in ["place", "weather", "season", "state"]:
+		for k in cfg().get(group, {}):
+			all.append_array(cfg()[group][k])
+	for span in cfg().get("hour", []):
+		all.append_array(span[2])
+	var used := {}
+	for x in Game.works + Game.legacy:
+		for l in x.get("how", {}).get("lines", []) + x.get("made_up", []):
+			used[String(l[0])] = true
+	var fresh: Array = all.filter(func(e): return not used.has(String(e[0])))
+	var from: Array = fresh if fresh.size() >= 3 else all
+	var salt := absi(hash("%s|%s" % [w.get("title", ""), str(int(w.get("day", 0)))]))
+	var lines: Array = []
+	for i in mini(3, from.size()):
+		var e: Array = from.pop_at((salt / (i + 1)) % from.size())
+		lines.append([String(e[0]), "", String(e[2]), "seen", int(w.get("day", 0))])
+	w["made_up"] = lines
+	w["text"] = set_out(lines, ["own", "safe", "all"][salt % 3])
+
+
 ## The three lines set out as the thing they've become. `form` is safe, own or all.
 static func set_out(lines: Array, form: String) -> Array:
 	var t: Array = lines.map(func(l): return String(l[0]))
