@@ -35,7 +35,7 @@ weather = load("weather.json") or {}
 LOC_SLOTS = {"home", "cafe", "studio", "salon", "gallery", "bookshop", "market", "cabaret", "horloge", "park", "quay"}
 NEEDS = {"hunger", "energy", "social", "inspiration", "health"}
 SPECIALS = {"", "sleep", "nap", "sleep_rough", "upgrade_home", "buy_stock", "run_stall", "buy_cheap_art", "vernissage",
-            "commission", "host_salon", "fund_artist", "write_chapter", "finish_novel", "travel"}
+            "commission", "host_salon", "fund_artist", "write_chapter", "finish_novel", "travel", "brass_plate"}
 COND_TYPES = {"counter", "total", "skill", "rank", "money", "rep", "rel", "era", "best", "flag", "days", "home", "collection", "any", "all", "need_below"}
 WORK_TYPES = {"painting", "poem", "song", "manuscript", "story"}
 
@@ -917,9 +917,9 @@ for pid, pl in plots.items():
             for msg in _cond_ok(c, eras_):
                 errors.append(f"plot {pid} step {st.get('id')}: {msg}")
 
-# Every test_* function in run_tests.gd must be called from _ready (days 27-34 were missed until day 35).
+# Every test_* function in run_tests.gd must be named in its TESTS list (days 27-34 were missed until day 35).
 _src = open(os.path.join(ROOT, "..", "tests", "run_tests.gd"), encoding="utf-8").read()
-_uncalled = sorted(set(re.findall(r"^func (test_\w+)\(", _src, re.M)) - set(re.findall(r"^\t(test_\w+)\(\)", _src, re.M)))
+_uncalled = sorted(set(re.findall(r"^func (test_\w+)\(", _src, re.M)) - set(re.findall(r'"(test_\w+)"', _src.split("const TESTS := [")[1].split("]")[0])))
 for t in _uncalled:
     errors.append(f"run_tests.gd: {t} is never called")
 
@@ -1187,6 +1187,232 @@ for _era, _c in _sl.get("eras", {}).items():
         for _hex in _c.get(_k, []):
             if not re.fullmatch(r"#[0-9a-fA-F]{6}", _hex):
                 errors.append(f"street_life {_era}: bad colour {_hex}")
+
+# Day 240: making art (idea 1)
+_mk = load("making.json") or {}
+_nb = load("notebook.json") or {}
+_tagw = set(_mk.get("tag_words", {}))
+for _m, _d in _mk.get("manners", {}).items():
+    for _k in ("name", "how", "suits"):
+        if not _d.get(_k):
+            errors.append(f"making: manner {_m} has no {_k}")
+    for _t in _d.get("suits", []):
+        if _t not in _tagw:
+            errors.append(f"making: manner {_m} suits unknown {_t}")
+for _p, _d in _mk.get("painters", {}).items():
+    if _p and _p not in characters:
+        errors.append(f"making: unknown painter {_p}")
+    for _m in [_d.get("own")] + _d.get("knows", []):
+        if _m not in _mk["manners"]:
+            errors.append(f"making: {_p} paints in unknown manner {_m}")
+    for _t in _d.get("loves", []):
+        if _t not in _tagw:
+            errors.append(f"making: {_p} loves unknown {_t}")
+for _n, _m in _mk.get("teachers", {}).items():
+    if _n not in npcs or _m not in _mk["manners"]:
+        errors.append(f"making: teacher {_n} / {_m}")
+for _l in _mk.get("look_and_learn", []):
+    if _l["era"] not in eras or _l["at"] not in locations or _l["manner"] not in _mk["manners"]:
+        errors.append(f"making: look_and_learn {_l['era']} {_l['at']}")
+for _r in ("safe", "own", "all"):
+    if _r not in _mk.get("risks", {}):
+        errors.append(f"making: no risk {_r}")
+for _t in _mk.get("titles", {}):
+    if _t not in _tagw | {"place", "write"}:
+        errors.append(f"making: titles for unknown {_t}")
+_themes = set(_nb.get("themes", {})) & set(_nb.get("theme_names", {}))
+def _note_lines(o):
+    if isinstance(o, list) and len(o) == 3 and all(isinstance(x, str) for x in o):
+        if o[2] not in _themes:
+            errors.append(f"notebook: '{o[0][:30]}' has unknown theme {o[2]}")
+        if not 9 <= len(o[0]) <= 96:
+            errors.append(f"notebook: '{o[0][:30]}' is {len(o[0])} characters")
+        if not o[1]:
+            errors.append(f"notebook: '{o[0][:30]}' has no title")
+    elif isinstance(o, list):
+        for x in o:
+            _note_lines(x)
+    elif isinstance(o, dict):
+        for x in o.values():
+            _note_lines(x)
+for _k in ("weather", "hour", "place", "season", "state"):
+    _note_lines(_nb.get(_k, {}))
+for _w in _nb.get("weather", {}):
+    if _w not in weather.get("types", {}):
+        errors.append(f"notebook: unknown weather {_w}")
+for _l in locations.values():
+    for _a in _l.get("actions", []):
+        _pt = _a.get("paints", "")
+        if _pt.startswith("sitter:") and _pt.split(":")[1] not in npcs:
+            errors.append(f"{_l['id']}/{_a['id']}: paints unknown {_pt}")
+
+# Days 241-243: what survives, the traces, and the table at the café (ideas 2, 6 and 7)
+_lg = load("legacy.json") or {}
+for _part in ("alive", "lost", "finds"):
+    for _fam in ("painting", "paper", "song", "manuscript"):
+        _rows = _lg.get(_part, {}).get(_fam, [])
+        if len(_rows) < 3:
+            errors.append(f"legacy: only {len(_rows)} of {_part}/{_fam}")
+        for _r in _rows:
+            if not _r.get("t"):
+                errors.append(f"legacy: {_part}/{_fam} has an entry without text")
+            if _part == "finds" and (_r.get("era") not in eras or _r.get("at") not in locations):
+                errors.append(f"legacy: a find at unknown {_r.get('era')} {_r.get('at')}")
+for _e in _lg.get("buy_back", {}):
+    if _e not in eras:
+        errors.append(f"legacy: buy_back for unknown {_e}")
+_tb = load("table.json") or {}
+def _alive_there(nid, era):
+    n = npcs.get(nid, {})
+    return era in n.get("eras", []) or "all" in n.get("eras", [])
+_options = {}
+for _pid, _pl in plots.items():
+    _m = re.search(r"_(\d{4})$", _pid)
+    _era = _m.group(1) if _m else _pl.get("era") or characters.get(_pl.get("character"), {}).get("era")
+    for _st in (_pl or {}).get("steps", []):
+        for _c in _st.get("choices", []):
+            _options[f"{_pid}:{_st['id']}:{_c['id']}"] = _era
+for _k in sorted(set(_options) - set(_tb.get("choices", {}))):
+    errors.append(f"table: nobody minds about {_k}")
+for _k, _rs in _tb.get("choices", {}).items():
+    if _k not in _options:
+        errors.append(f"table: a reaction to {_k}, which isn't a decision")
+        continue
+    for _r in _rs:
+        if len(_r) != 3 or not isinstance(_r[1], int) or _r[1] == 0 or len(_r[2]) > 150:
+            errors.append(f"table: {_k} is [who, how much, line up to 150 characters]")
+        elif _options[_k] and not _alive_there(_r[0], _options[_k]):
+            errors.append(f"table: {_r[0]} isn't around in {_options[_k]} to mind about {_k}")
+for _k, _who in _tb.get("regulars", {}).items():
+    _m = re.search(r"^(.*)_(\d{4})$", _k)
+    _life, _era = (_m.group(1), _m.group(2)) if _m else (_k, characters.get(_k, {}).get("era"))
+    if _life not in characters:
+        errors.append(f"table: regulars for unknown {_k}")
+    for _n in _who:
+        if not _alive_there(_n, _era):
+            errors.append(f"table: {_n} isn't around in {_era} for {_k}")
+for _c in characters:
+    if _c != "custom" and _c not in _tb.get("regulars", {}):
+        errors.append(f"table: {_c} starts with an empty table")
+for _e in eras:
+    if not _alive_there(_tb.get("waiters", {}).get(_e, ""), _e):
+        errors.append(f"table: no waiter for {_e}")
+for _p in _tb.get("not_together", []):
+    if len(_p) != 3 or any(x not in npcs for x in _p[:2]) or "{gone}" not in _p[2]:
+        errors.append(f"table: not_together {_p[:2]}")
+
+# Day 244: the Saturday verdict (idea 9)
+_vd = load("verdict.json") or {}
+_wk = {}
+for _j in _vd.get("judges", []):
+    _wk.setdefault(_j.get("era"), []).append(_j["id"])
+    for _k in ("name", "short", "who", "announce", "match", "yes", "look"):
+        if not _j.get(_k):
+            errors.append(f"verdict: judge {_j['id']} has no {_k}")
+    if _j.get("want") not in _vd.get("wants", {}):
+        errors.append(f"verdict: judge {_j['id']} wants unknown {_j.get('want')}")
+    if _j.get("likes") not in _vd["words"] or _j.get("hates") not in _vd["words"] or _j["likes"] == _j["hates"]:
+        errors.append(f"verdict: judge {_j['id']} likes and hates")
+    if _j.get("risk") not in ("safe", "own", "all") or len(_j.get("no", [])) != 2:
+        errors.append(f"verdict: judge {_j['id']} risk or no lines")
+    if len(_j.get("announce", "")) > 270:
+        errors.append(f"verdict: judge {_j['id']}: the notice won't fit the page ({len(_j['announce'])})")
+for _e in eras:
+    if len(_wk.get(_e, [])) != 3:
+        errors.append(f"verdict: {_e} needs three judges")
+    if _e not in _vd.get("paper", {}).get("price", {}):
+        errors.append(f"verdict: Le Clou has no price in {_e}")
+    if len([a for a in _vd.get("ads", []) if a[0] <= int(_e) <= a[1]]) < 8:
+        errors.append(f"verdict: too few small ads for {_e}")
+for _w, _d in _vd.get("wants", {}).items():
+    for _t in _d.get("tags", []):
+        if _t not in _tagw:
+            errors.append(f"verdict: {_w} looks for unknown tag {_t}")
+    for _t in _d.get("themes", []):
+        if _t not in _themes:
+            errors.append(f"verdict: {_w} looks for unknown theme {_t}")
+for _n in "012345":
+    if len(_vd.get("heads", {}).get(_n, [])) < 3:
+        errors.append(f"verdict: headlines for {_n} hands")
+
+# Day 245: the demon that bargains (idea 10): every lie has its offers, its answers and its daylight.
+_bg = load("bargain.json") or {}
+for _l in ("night", "that_one", "they_said"):
+    _d = _bg.get("lies", {}).get(_l, {})
+    for _k in ("say", "options", "yes", "no", "friend", "day_yes", "day_no", "day_friend"):
+        if not _d.get(_k):
+            errors.append(f"bargain: {_l} has no {_k}")
+if "988" not in _bg.get("help", "") or "findahelpline.com" not in _bg.get("help", ""):
+    errors.append("bargain: the help line is missing")
+for _life, _who in list(_bg.get("not_tonight", {}).items()) + [(k, [v]) for k, v in _bg.get("instead", {}).items()]:
+    if _life not in characters or any(w not in npcs for w in _who):
+        errors.append(f"bargain: unknown {_life} / {_who}")
+
+# Day 246: the exhibition of 1971 (idea 5)
+_ex = load("exhibition_1971.json") or {}
+for _k in ("poster", "arrive", "mediums", "lost", "others_some", "others_none", "guests", "book", "counts", "counts_one", "counts_none", "closing", "truth", "truth_custom"):
+    if not _ex.get(_k):
+        errors.append(f"exhibition: no {_k}")
+for _g in _ex.get("guests", []):
+    if not _g.get("look") or not _g.get("lines"):
+        errors.append(f"exhibition: guest {_g.get('id')} has no face or nothing to say")
+if len([b for b in _ex.get("book", []) if b[0] == "any"]) < 4:
+    errors.append("exhibition: the visitors' book needs four entries that fit any life")
+for _c, _d in characters.items():
+    if _c != "custom" and not _d.get("coda"):
+        errors.append(f"exhibition: {_c} has no coda, so nothing says what really happened")
+
+# Day 247: the evenings (idea 8): every life is in one, every chair sees every moment, and there's a
+# card that says what really happened.
+_ev = load("evenings.json") or {}
+_seated = set()
+for _e in _ev.get("evenings", []):
+    _chairs = set(_e.get("chairs", []))
+    _seated |= _chairs
+    for _k in ("title", "date", "place", "set", "truth", "invented", "both"):
+        if not _e.get(_k):
+            errors.append(f"evenings: {_e['id']} has no {_k}")
+    if len(_e.get("truth", "")) > 560:
+        errors.append(f"evenings: {_e['id']}: what really happened won't fit ({len(_e['truth'])})")
+    for _c in _chairs:
+        if _c not in characters and _c not in _e.get("extra", {}):
+            errors.append(f"evenings: {_e['id']}: who is {_c}?")
+    for _i, _b in enumerate(_e.get("beats", [])):
+        if "see" in _b and set(_b["see"]) != _chairs:
+            errors.append(f"evenings: {_e['id']} beat {_i}: not every chair sees it")
+        if "do" in _b:
+            if len(_b.get("options", [])) != 3:
+                errors.append(f"evenings: {_e['id']} beat {_i}: three ways, please")
+            for _o in _b.get("options", []):
+                if set(_o.get("seen", {})) != _chairs - {_b["do"]}:
+                    errors.append(f"evenings: {_e['id']} beat {_i} {_o.get('id')}: seen from the wrong chairs")
+for _c in characters:
+    if _c != "custom" and _c not in _seated:
+        errors.append(f"evenings: {_c} has no evening")
+
+# Day 248: the first ten minutes (idea 4): every calling is told what to do and where, with an action
+# that's there, and each thing out of the back of the frame is a life that says who it is.
+_fs = load("first_steps.json") or {}
+_steps = _fs.get("steps", [])
+if [_s.get("id") for _s in _steps] != ["make", "eat", "story", "table"]:
+    errors.append("first_steps: make, eat, story, table, in that order")
+for _s in _steps:
+    _said = set(_s.get("text", {}))
+    if "any" not in _said and _said != set(careers):
+        errors.append(f"first_steps: {_s['id']}: a calling isn't told anything: {sorted(set(careers) ^ _said)}")
+    for _c, _at in _s.get("at", {}).items():
+        if _at not in locations:
+            errors.append(f"first_steps: {_s['id']}: where is {_at}?")
+    for _c, _a in _s.get("only", {}).items():
+        if _a not in action_ids:
+            errors.append(f"first_steps: {_s['id']}: {_c} can't {_a}")
+_pr = load("prologue.json") or {}
+_who = _pr.get("clock", {}).get("who", {})
+if len(_pr.get("three", {}).get("items", [])) != 3:
+    errors.append("prologue: three things fall out")
+for _i in _pr.get("three", {}).get("items", []):
+    if _i.get("life") not in characters or len(_who.get(_i.get("life"), [])) != 2:
+        errors.append(f"prologue: whose is the {_i.get('thing')}?")
 
 if errors:
     print("DATA ERRORS:")

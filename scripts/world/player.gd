@@ -44,6 +44,7 @@ func _process(delta: float) -> void:
 	if dir == Vector2.ZERO:
 		_sprite.texture = _frames[0]
 		return
+	_sprite.scale.y = 1.0
 	var step := dir * SPEED * delta
 	# Slide along walls: try each axis independently.
 	if not _blocked(position + Vector2(step.x, 0)):
@@ -54,6 +55,12 @@ func _process(delta: float) -> void:
 		_sprite.flip_h = dir.x < 0.0
 	_anim += delta * 8.0
 	_sprite.texture = _frames[int(_anim) % 2]
+
+
+## Day 243: down in your chair until you move.
+func sit(at: Vector2) -> void:
+	position = at
+	_sprite.scale.y = 0.88
 
 
 func _blocked(p: Vector2) -> bool:
@@ -67,6 +74,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Game.ui_lock > 0 or not Game.running:
 		return
 	if event.is_action_pressed("interact"):
+		if world.at_your_table(position):   # day 243: your own chair comes before the neighbours
+			sit(world.table_layer.your_position())
+			Events.location_opened.emit("your_table")
+			get_viewport().set_input_as_handled()
+			return
 		var npc = world.npc_near(position)
 		if npc != null:
 			npc.face(position)

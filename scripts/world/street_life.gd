@@ -27,6 +27,7 @@ var open_tiles: Array = []  # walkable street tiles
 var trades: Array = []      # {node, prop: Sprite2D, kind, anim} street traders and buskers (day 209)
 var _car_clock := 0.0
 var _noted: Dictionary = {}   # trades already announced in this scene
+var _noted_at := ""           # which life, place, era and day they were announced in
 var sitters: Array = []     # {node} people at the café terraces (day 209)
 var lamplighter: Dictionary = {}   # {node, frames, stops: Array, path: Array} at dusk, gas-lamp eras
 var _lit_day := -1   # the lamps are lit once an evening
@@ -44,7 +45,10 @@ func _ready() -> void:
 ## Rebuilds everything for the current scene and era.
 func setup(w) -> void:
 	world = w
-	_noted.clear()
+	var here := "%s|%s|%s|%d" % [Game.character_id, w.scene.id if w.scene != null else "", Game.era_id, Game.day]
+	if here != _noted_at:   # day 240: starting a life rebuilds the street three times; say it once
+		_noted.clear()
+		_noted_at = here
 	for a in anglers:   # day 239: they used to stay behind and stand in the next town's sea
 		if is_instance_valid(a):
 			a.queue_free()
@@ -921,9 +925,10 @@ func _step_trades(delta: float) -> void:
 				(tr["node"] as Sprite2D).flip_h = int(a / 2.0) % 2 == 0   # turning to call out
 		var kind := String(tr["kind"])
 		if not _noted.has(kind) and (tr["node"] as Sprite2D).position.distance_to(player_pos) < 40.0:
+			var fresh := _worth_saying(kind)
 			_noted[kind] = true
 			var line := note_for(kind)
-			if line != "":
+			if line != "" and fresh:
 				Events.toast.emit(line)
 			if kind == "organ_grinder" and get_node_or_null("/root/Audio") != null:
 				get_node("/root/Audio").play_sfx("barrel_organ")   # day 228: he turns the handle as you pass
@@ -1136,7 +1141,20 @@ func _note_once(key: String, line: String) -> void:
 	if _noted.has("night:" + key):
 		return
 	_noted["night:" + key] = true
-	Events.toast.emit(line)
+	if _worth_saying(key):
+		Events.toast.emit(line)
+
+
+## Day 248: the street says a thing once a season. The anglers and the postman had the same line every
+## morning of a life, and in every Paris. Kept with the life: Game.counters["said:<what>"] = the day.
+const AGAIN_AFTER := 14
+
+static func _worth_saying(what: String) -> bool:
+	var k := "said:" + what
+	if Game.counters.has(k) and Game.day - int(Game.counters[k]) < AGAIN_AFTER:
+		return false
+	Game.counters[k] = Game.day
+	return true
 
 
 func _step_walkers(delta: float) -> void:

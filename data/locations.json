@@ -27,7 +27,7 @@
     "id": "cook",
     "label": "Cook bread and soup",
     "minutes": 45,
-    "cost": 1.5,
+    "cost": 2,
     "needs": {
      "hunger": 40
     },
@@ -240,7 +240,7 @@
     "id": "meal",
     "label": "Plat du jour",
     "minutes": 45,
-    "cost": 2.5,
+    "cost": 3.5,
     "needs": {
      "hunger": 50,
      "health": 2
@@ -429,7 +429,8 @@
     },
     "xp": {
      "painting": 20
-    }
+    },
+    "paints": "studio"
    }
   ]
  },
@@ -667,7 +668,7 @@
     "id": "street_food",
     "label": "Eat at a market stall",
     "minutes": 25,
-    "cost": 1,
+    "cost": 1.5,
     "needs": {
      "hunger": 35
     }
@@ -1066,6 +1067,15 @@
    }
   ],
   "map_label": false
+ },
+ {
+  "id": "your_table",
+  "name": "Your table",
+  "description": "Five chairs, and yours. The one that wobbles is anybody's.",
+  "outdoor": true,
+  "map_label": false,
+  "buys": {},
+  "actions": []
  },
  {
   "id": "bridge",
@@ -3114,7 +3124,8 @@
     },
     "xp": {
      "painting": 14
-    }
+    },
+    "paints": "view"
    }
   ]
  },
@@ -3291,7 +3302,8 @@
     },
     "xp": {
      "painting": 12
-    }
+    },
+    "paints": "view"
    },
    {
     "id": "as_lunch",
@@ -3327,7 +3339,8 @@
     "xp": {
      "painting": 12
     },
-    "weather": "dry"
+    "weather": "dry",
+    "paints": "view"
    }
   ]
  },
@@ -3682,7 +3695,8 @@
     },
     "xp": {
      "painting": 14
-    }
+    },
+    "paints": "studio"
    },
    {
     "id": "sb_rest",
@@ -3735,7 +3749,8 @@
     "xp": {
      "painting": 12
     },
-    "weather": "dry"
+    "weather": "dry",
+    "paints": "view"
    }
   ],
   "outdoor": true
@@ -3770,7 +3785,8 @@
     },
     "xp": {
      "painting": 14
-    }
+    },
+    "paints": "sitter:adele"
    },
    {
     "id": "ml_rest",
@@ -4006,7 +4022,8 @@
     },
     "xp": {
      "painting": 16
-    }
+    },
+    "paints": "studio"
    },
    {
     "id": "dm_court",
@@ -4091,7 +4108,8 @@
     },
     "xp": {
      "painting": 16
-    }
+    },
+    "paints": "things"
    }
   ]
  },
@@ -4316,7 +4334,8 @@
     },
     "xp": {
      "painting": 14
-    }
+    },
+    "paints": "sitter:aline"
    },
    {
     "id": "es_rest",
@@ -4350,7 +4369,8 @@
     "xp": {
      "painting": 12
     },
-    "weather": "dry"
+    "weather": "dry",
+    "paints": "view"
    }
   ],
   "outdoor": true

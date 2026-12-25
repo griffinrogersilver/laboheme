@@ -42,13 +42,18 @@ static func is_today() -> bool:
 	return gd[0] == Weather.season() and int(gd[1]) == Festivals.day_in_season()
 
 
-## Age that year (the era's year).
+## Age that year (the era's year). Day 248: the game's year begins in March, so a birthday in January or
+## February is already next year's; so is one that had gone by when the story begins ("late": Baker landed
+## in September). And a second winter in the same Paris makes one a year older.
 static func age() -> int:
 	var b := mine()
 	if b.is_empty():
 		return 0
 	var parts := String(b["born"]).split("-")
-	return int(Game.era_id) - int(parts[0])
+	var before := 0
+	for f in Game.flags:
+		before += 1 if String(f).begins_with("birthday:%s:" % Game.era_id) else 0
+	return int(Game.era_id) - int(parts[0]) + (1 if int(parts[1]) < 3 or b.get("late", false) else 0) + maxi(0, before - 1)
 
 
 static func morning() -> bool:

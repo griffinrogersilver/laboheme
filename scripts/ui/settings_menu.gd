@@ -6,6 +6,7 @@ const Lives = preload("res://scripts/systems/lives.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const Keybinds = preload("res://scripts/systems/keybinds.gd")
 const Help = preload("res://scripts/systems/help.gd")
+const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 const PATH := "user://settings.cfg"
 const BUSES := ["Music", "SFX", "Ambience"]
 
@@ -15,7 +16,7 @@ var _capturing_pad := ""        # action waiting for its new gamepad button (day
 
 signal large_text_changed(on: bool)
 
-var values := {"Music": 0.8, "SFX": 0.8, "Ambience": 0.7, "speed": 1, "large_text": false, "fullscreen": false, "hints": true, "weather_fx": true, "keys": {}, "pad": {}}
+var values := {"Music": 0.8, "SFX": 0.8, "Ambience": 0.7, "speed": 1, "large_text": false, "fullscreen": false, "hints": true, "weather_fx": true, "making": true, "keys": {}, "pad": {}}
 
 
 func _panel_size() -> Vector2:
@@ -53,6 +54,7 @@ func apply_all() -> void:
 	large_text_changed.emit(bool(values["large_text"]))
 	Game.hints_enabled = bool(values["hints"])
 	Game.weather_fx_enabled = bool(values["weather_fx"])
+	Game.making_screens = bool(values["making"])
 	if values["keys"] is Dictionary:
 		Keybinds.from_dict(values["keys"])
 	if values["pad"] is Dictionary:
@@ -96,6 +98,7 @@ func open_menu() -> void:
 		body.add_child(_toggle("Fullscreen", "fullscreen"))
 	body.add_child(_toggle("Hints for new players", "hints"))
 	body.add_child(_toggle("Weather effects (rain, snow, fog)", "weather_fx"))
+	body.add_child(_toggle("Choose how you paint and write (off: it's done for you)", "making"))
 	var extra := HBoxContainer.new()
 	extra.add_theme_constant_override("separation", 6)
 	extra.add_child(UiKit.button("Controls…", open_controls, 9))
@@ -108,8 +111,19 @@ func open_menu() -> void:
 	row2.add_child(UiKit.button("Load game", _load, 8))
 	row2.add_child(UiKit.button("Quit", _quit, 8))
 	body.add_child(row2)
+	if Game.running and FirstSteps.on():   # day 248: down here, so nobody presses it by accident
+		body.add_child(UiKit.button(String(FirstSteps.cfg()["skip"]), _skip_first_steps, 8))
 	body.add_child(UiKit.button("Resume", close_modal))
 	_focus_first()
+
+
+signal steps_skipped
+
+
+func _skip_first_steps() -> void:
+	FirstSteps.finish(true)
+	close_modal()
+	steps_skipped.emit()
 
 
 ## Day 234: leaving on a phone keeps your place, like switching apps does.

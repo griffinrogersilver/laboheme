@@ -1,0 +1,1401 @@
+{
+ "note": "Day 247: the same night from the other chair (systems/evenings.gd). Short evenings, each told from two or three lives. What people say and do is the same whichever chair you're in; what they notice isn't. What you choose in one chair is what the others see when you play theirs. The dates, places and people are real except where the card says so; the words are invented. 'truth' is what really happened, with sources in docs/HISTORY.md.",
+ "button": "Evenings",
+ "head": "The same night, from the other chair",
+ "blurb": "Finish a life, and an evening from it opens. Play it from your own chair, and then from somebody else's: everything that's said is the same, and nothing else is.",
+ "locked": "Opens when you finish the life of {names}.",
+ "opened": "An evening has opened: “{title}”, {date}. You'll find it under Evenings on the title screen, and at Ondine's café.",
+ "sit": "Sit in {name}'s chair",
+ "again": "Sit in {name}'s chair again",
+ "truth": "What really happened",
+ "both_word": "From every chair",
+ "at_ondines": "Sit in on another evening",
+ "evenings": [
+  {
+   "id": "brussels",
+   "year": 1873,
+   "title": "The Room in Brussels",
+   "date": "10 July 1873",
+   "place": "Hôtel À la Ville de Courtrai, Brussels. Two in the afternoon, and very hot.",
+   "set": "hotel",
+   "chairs": [
+    "rimbaud",
+    "verlaine",
+    "mother"
+   ],
+   "extra": {
+    "mother": {
+     "name": "Élisa Verlaine",
+     "who": "Paul's mother, in the next room",
+     "look": {
+      "skin": "#e0b8a0",
+      "hair": "#c8c4bc",
+      "coat": "#3a3440",
+      "shirt": "#e8e0d0",
+      "dress": true
+     }
+    }
+   },
+   "beats": [
+    {
+     "see": {
+      "rimbaud": "The room smells of varnish and other people's luggage. Your bag is packed. It took four minutes. You've had practice.",
+      "verlaine": "You were out walking by six this morning, and you haven't been sober since about eight. He has packed. He packs the way other people slam doors.",
+      "mother": "The wall between the two rooms is thin. You've sat beside a good many walls lately, with your sewing, listening to your son be unhappy in other towns."
+     }
+    },
+    {
+     "say": [
+      "verlaine",
+      "There isn't a train."
+     ]
+    },
+    {
+     "say": [
+      "rimbaud",
+      "There's always a train. That's what trains are for."
+     ]
+    },
+    {
+     "do": "rimbaud",
+     "options": [
+      {
+       "id": "fare",
+       "label": "Ask him for the fare",
+       "out": "“Twenty francs,” says Rimbaud. “That's all I need.”",
+       "seen": {
+        "verlaine": "Twenty francs. You'd thought that there might be something before the twenty francs.",
+        "mother": "Twenty francs. You've had twenty francs folded in your glove since breakfast."
+       }
+      },
+      {
+       "id": "why",
+       "label": "Tell him why",
+       "out": "“I can't write here,” says Rimbaud. “I can't write where you are.”",
+       "seen": {
+        "verlaine": "It's the worst thing that one poet can say to another, and he says it to the trunk.",
+        "mother": "The boy's voice goes up at the end. He's tired. Nobody in there has said that they're tired."
+       }
+      },
+      {
+       "id": "strap",
+       "label": "Say nothing, and do up the strap",
+       "out": "Rimbaud does up the strap of his bag, one hole at a time.",
+       "seen": {
+        "verlaine": "You'd give a whole book of poems for him to say something rude.",
+        "mother": "A buckle. Then nothing. You'd rather have the shouting. You know where you are with shouting."
+       }
+      }
+     ]
+    },
+    {
+     "see": {
+      "rimbaud": "He has put his chair in front of the door, and he's sitting on it as if it had always been there. He's smiling. You don't like it when he smiles.",
+      "verlaine": "You've put your chair against the door. It's only a chair. If he'd laugh at it, you'd move it.",
+      "mother": "You hear a chair being dragged across a floor. It stops where the door is."
+     }
+    },
+    {
+     "do": "verlaine",
+     "options": [
+      {
+       "id": "sunday",
+       "label": "Ask him to stay a little longer",
+       "out": "“Stay until Sunday,” says Verlaine. “Nobody can decide anything before a Sunday.”",
+       "seen": {
+        "rimbaud": "Sunday. It was Sunday last time.",
+        "mother": "Sunday. He said Sunday when he was six."
+       }
+      },
+      {
+       "id": "go",
+       "label": "Tell him to go, then",
+       "out": "“Go, then,” says Verlaine. “Go home to your mother.”",
+       "seen": {
+        "rimbaud": "He says go. The chair doesn't move.",
+        "mother": "He doesn't mean it. He has never once meant it. You'd like to open the door and say so."
+       }
+      },
+      {
+       "id": "money",
+       "label": "Offer to pay him to stay",
+       "out": "“How much, to stay?” says Verlaine. “I've still got some of my mother's.”",
+       "seen": {
+        "rimbaud": "He'd pay you to stay. He'd pay you to go. It all comes out of the same purse, and it's hers.",
+        "mother": "It's yours, what he's offering. It usually is."
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "rimbaud",
+      "You left me on a quay in London without a sou."
+     ]
+    },
+    {
+     "say": [
+      "verlaine",
+      "I wrote to you from the boat."
+     ]
+    },
+    {
+     "see": {
+      "rimbaud": "He did write. It was a good letter. That's the trouble with him.",
+      "verlaine": "You did. You've never written anything so fast, or so true, and now he's going to hold it against you.",
+      "mother": "You've read that letter. He'd left it in his coat, and you were mending the coat."
+     }
+    },
+    {
+     "do": "mother",
+     "options": [
+      {
+       "id": "sew",
+       "label": "Go on sewing",
+       "out": "In the next room, somebody puts down a pair of scissors.",
+       "seen": {
+        "rimbaud": "She's in there. She's been in there all the time.",
+        "verlaine": "She hears everything. She'll say that she was asleep."
+       }
+      },
+      {
+       "id": "knock",
+       "label": "Knock on the wall",
+       "out": "There's a knock on the wall. “Paul? Are you two hungry?”",
+       "seen": {
+        "rimbaud": "Hungry. It's the only sensible question that anybody's asked all week.",
+        "verlaine": "“Not now, Mother,” you say. You say it in the voice you had at twelve."
+       }
+      },
+      {
+       "id": "slip",
+       "label": "Push twenty francs under the door",
+       "out": "Something slides under the door. It's a folded banknote.",
+       "seen": {
+        "rimbaud": "There's your ticket, on the floor. Neither of you picks it up.",
+        "verlaine": "Your own mother has bought him his ticket."
+       }
+      }
+     ]
+    },
+    {
+     "see": {
+      "rimbaud": "It's so hot. He gets up. For a moment you think that he's going to open the door.",
+      "verlaine": "You get up. For a moment you don't know what you're going to do. It's the last moment like that you'll have.",
+      "mother": "A chair falls over."
+     }
+    }
+   ],
+   "truth": "There was a revolver. Verlaine had bought it that morning. He was drunk, he fired twice, and one bullet hit Rimbaud in the left wrist. Verlaine's mother bandaged it, and gave Rimbaud twenty francs for the journey. On the way to the station Rimbaud was afraid that it would happen again, and called a policeman. Nine days later he withdrew his complaint. Verlaine was sentenced to two years in prison all the same, and served a year and a half. Rimbaud was eighteen. That summer he finished A Season in Hell.",
+   "invented": "What's said in this room is invented. What happened in it isn't.",
+   "both": "Each of them thought that the other one was holding the door shut."
+  },
+  {
+   "id": "nadar",
+   "year": 1874,
+   "title": "The Night Before the Opening",
+   "date": "14 April 1874",
+   "place": "Nadar's old studio, boulevard des Capucines. Red walls, one ladder.",
+   "set": "gallery",
+   "chairs": [
+    "monet",
+    "renoir",
+    "cezanne"
+   ],
+   "beats": [
+    {
+     "see": {
+      "monet": "It opens tomorrow. There are a hundred and sixty-five works, thirty artists and one hammer, and Renoir has the hammer.",
+      "renoir": "You're the hanging committee. There were several more of you this afternoon. They've gone to supper, and they've been gone for five hours.",
+      "cezanne": "You've brought your three. You've stood them against the wall with their faces to it, as one does with wet umbrellas."
+     }
+    },
+    {
+     "say": [
+      "renoir",
+      "My brother wants a title for the harbour, Claude. It's for the catalogue."
+     ]
+    },
+    {
+     "do": "monet",
+     "options": [
+      {
+       "id": "put",
+       "label": "Give him a title",
+       "out": "“It won't really pass for Le Havre,” says Monet. “Put: Impression.”",
+       "seen": {
+        "renoir": "He says it the way one says: put salt.",
+        "cezanne": "An impression. You've been looking at the same hill for two years, and you aren't sure yet that you've had one."
+       }
+      },
+      {
+       "id": "ask",
+       "label": "Ask what he's called the others",
+       "out": "“What has he called the others?” “Village, Going In. Village, Coming Out.” “Put: Impression,” says Monet.",
+       "seen": {
+        "renoir": "Edmond will be pleased. He said that if he had to print one more village he'd move to one.",
+        "cezanne": "They make jokes while they work. You've never found out how that's done."
+       }
+      },
+      {
+       "id": "hungry",
+       "label": "Say that you're hungry",
+       "out": "“I'm hungry,” says Monet. “Put: Impression. Is there any bread?”",
+       "seen": {
+        "renoir": "There's bread. It's holding up a Pissarro.",
+        "cezanne": "He names a picture and asks for bread in one breath. You'd need a week for either."
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "cezanne",
+      "And where do I go?"
+     ]
+    },
+    {
+     "see": {
+      "monet": "Some of them didn't want him in it at all. You spoke up for him. You don't know whether anybody has told him.",
+      "renoir": "Everybody has an opinion about where to hang Cézanne. The commonest one is: outside.",
+      "cezanne": "They're suddenly very busy with the string. You know what that means. You've been refused by experts."
+     }
+    },
+    {
+     "do": "renoir",
+     "options": [
+      {
+       "id": "light",
+       "label": "Hang him in the good light",
+       "out": "“By the window,” says Renoir. “If they're going to shout, let them see what they're shouting at.”",
+       "seen": {
+        "monet": "Good. You'd have said the same, if you hadn't had your mouth full.",
+        "cezanne": "By the window. He has either understood it or he's making fun of you. You look at his face for some time."
+       }
+      },
+      {
+       "id": "stairs",
+       "label": "Hang him at the top of the stairs",
+       "out": "“Top of the stairs,” says Renoir. “They'll be out of breath.”",
+       "seen": {
+        "monet": "It's a joke. You see it miss.",
+        "cezanne": "The stairs. You nod. You'd nodded before he finished."
+       }
+      },
+      {
+       "id": "ask",
+       "label": "Ask him where he'd like to go",
+       "out": "“Where would you like it?” says Renoir.",
+       "seen": {
+        "monet": "It hadn't occurred to you that one could ask.",
+        "cezanne": "Nobody has ever asked you that. You haven't prepared an answer."
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "cezanne",
+      "They'll laugh."
+     ]
+    },
+    {
+     "say": [
+      "monet",
+      "They'll have paid a franc to."
+     ]
+    },
+    {
+     "do": "cezanne",
+     "options": [
+      {
+       "id": "home",
+       "label": "Pick the pictures up again",
+       "out": "Cézanne picks up all three, gets as far as the door with them, and puts them down again.",
+       "seen": {
+        "monet": "You don't say anything. You move the ladder, so that it's in his way.",
+        "renoir": "He's got as far as the door. You go on hammering. It's a nail that doesn't need it."
+       }
+      },
+      {
+       "id": "nail",
+       "label": "Take the hammer and hang one yourself",
+       "out": "Cézanne takes the hammer out of Renoir's hand and knocks in the nail himself, crooked.",
+       "seen": {
+        "monet": "It's crooked. You'll leave it crooked.",
+        "renoir": "He's given you back the hammer. It's the first time that he's touched anything of yours."
+       }
+      },
+      {
+       "id": "thanks",
+       "label": "Say thank you",
+       "out": "“Thank you,” says Cézanne, so angrily that it takes them a moment.",
+       "seen": {
+        "monet": "“What did he say?” you ask Renoir, later. “Thank you.” “Good God,” you say.",
+        "renoir": "You find that you've got something in your eye. It's plaster."
+       }
+      }
+     ]
+    },
+    {
+     "see": {
+      "monet": "It's one in the morning. The walls are full. You step back, and it looks like what it is: thirty people's rent.",
+      "renoir": "It's one in the morning. You're holding up the last one with your knee. You think that it looks wonderful. You usually do.",
+      "cezanne": "It's one in the morning. Yours look like something that has walked in from the country. You go down the stairs quickly, before anybody can be kind."
+     }
+    }
+   ],
+   "truth": "The exhibition opened on 15 April 1874: thirty artists, about a hundred and sixty-five works, one franc at the door. About 3,500 people came in a month. Ten days in, Louis Leroy made fun of Monet's title in Le Charivari, and “Impressionist” began as his joke. Some members of the group hadn't wanted Cézanne, and Monet was among those who stood up for him. The public laughed loudest at his Modern Olympia. His House of the Hanged Man was bought by a count.",
+   "invented": "Renoir did much of the hanging, and his brother Edmond edited the catalogue. What they say to each other here is invented.",
+   "both": "Nobody told him that he'd been argued over. Nobody told them that he knew."
+  },
+  {
+   "id": "corner",
+   "year": 1887,
+   "title": "A Canvas in the Corner",
+   "date": "One evening in the winter of 1887",
+   "place": "Lautrec's studio, rue Caulaincourt. Fourteen people, and ice for nine.",
+   "set": "studio",
+   "chairs": [
+    "van_gogh",
+    "lautrec",
+    "valadon"
+   ],
+   "beats": [
+    {
+     "see": {
+      "van_gogh": "You've carried it up the hill in the wind, and it's still wet. You stand it in the corner, where the lamp reaches, and sit down across from it, so as to see them see it.",
+      "lautrec": "You're telling the one about the bishop. When you're telling a story, nobody looks at your legs.",
+      "valadon": "You're on the divan with your shoes off. You can see everything from here: who's in love, who's in debt, who's waiting."
+     }
+    },
+    {
+     "say": [
+      "lautrec",
+      "And the bishop says: Madame, that is my hat!"
+     ]
+    },
+    {
+     "see": {
+      "van_gogh": "They're all laughing. It's a good story. They'll look when it's over.",
+      "lautrec": "The Dutchman has come in. He's put something in the corner. You'll look at it in a minute. You've got the whole room in your hand.",
+      "valadon": "The Dutchman has put a canvas in the light and sat down opposite, like somebody who's brought a child to a party."
+     }
+    },
+    {
+     "do": "van_gogh",
+     "options": [
+      {
+       "id": "say",
+       "label": "Say something about it",
+       "out": "“It's the view from—” says Vincent. Somebody asks him to pass the water.",
+       "seen": {
+        "lautrec": "Vincent said something. You'll ask him what, later.",
+        "valadon": "He started a sentence. You heard it fall."
+       }
+      },
+      {
+       "id": "wait",
+       "label": "Wait",
+       "out": "Vincent says nothing. He looks from face to face, as one looks at lit windows from the street.",
+       "seen": {
+        "lautrec": "He's quiet tonight. You take it for contentment.",
+        "valadon": "He's watching their eyes. He's watching yours. You look away first."
+       }
+      },
+      {
+       "id": "move",
+       "label": "Move it nearer the lamp",
+       "out": "Vincent gets up, moves the canvas one foot to the left, and sits down again.",
+       "seen": {
+        "lautrec": "Something moved in the corner of your eye. It was yellow.",
+        "valadon": "One foot to the left. You'd have done the same, and hated anybody who saw."
+       }
+      }
+     ]
+    },
+    {
+     "do": "lautrec",
+     "options": [
+      {
+       "id": "parrot",
+       "label": "Tell another one",
+       "out": "“That's nothing,” says Lautrec. “There was a widow in Albi with a parrot…”",
+       "seen": {
+        "van_gogh": "Another one. It'll be a short one. They can look after the parrot.",
+        "valadon": "If he stopped talking they'd have to look at something else. You see him know it."
+       }
+      },
+      {
+       "id": "glass",
+       "label": "Fill Vincent's glass",
+       "out": "Lautrec limps across the room and fills Vincent's glass to the very top.",
+       "seen": {
+        "van_gogh": "He's come right across the room, and on those legs. He stood with his back to it.",
+        "valadon": "He was two feet from it. He went all that way to be kind, and missed."
+       }
+      },
+      {
+       "id": "glance",
+       "label": "Look round at the corner",
+       "out": "Lautrec looks round. “That's a devil of a yellow, Vincent,” he says, and somebody shouts for ice.",
+       "seen": {
+        "van_gogh": "A devil of a yellow. You hold on to it with both hands. You wait for the next word.",
+        "valadon": "One sentence. It's more than anybody else gave him. You watch him eat it."
+       }
+      }
+     ]
+    },
+    {
+     "do": "valadon",
+     "options": [
+      {
+       "id": "stay",
+       "label": "Stay where you are",
+       "out": "Suzanne pulls the blanket up over her feet.",
+       "seen": {
+        "van_gogh": "The girl on the divan has seen it. You're almost sure. She has turned her face away.",
+        "lautrec": "Suzanne's quiet too. It's going to be one of those evenings when one has to do everything oneself."
+       }
+      },
+      {
+       "id": "look",
+       "label": "Go and look at it",
+       "out": "Suzanne crosses the room in her stockings, and stands in front of it, and doesn't say anything.",
+       "seen": {
+        "van_gogh": "Somebody's looking. You've forgotten how to breathe. She doesn't say anything, and you find that you'd been wrong about what you wanted.",
+        "lautrec": "Suzanne's got up in the middle of the parrot. Nobody's ever got up in the middle of the parrot."
+       }
+      },
+      {
+       "id": "smile",
+       "label": "Catch his eye",
+       "out": "Suzanne looks across at Vincent, and lifts her glass an inch.",
+       "seen": {
+        "van_gogh": "She lifted her glass. At you, or at the canvas. You'll think about which, all the way home.",
+        "lautrec": "She's lifted her glass to the story. You bow."
+       }
+      }
+     ]
+    },
+    {
+     "see": {
+      "van_gogh": "At midnight you put it back under your arm. You say good night, and two of them say it back. Next week you'll bring another.",
+      "lautrec": "He's gone. You didn't hear the door. The corner looks darker than it did.",
+      "valadon": "He's gone, with that great thing under his arm. You'll tell somebody about this forty years from now, and you won't be able to say what was in the picture."
+     }
+    }
+   ],
+   "truth": "In 1928 Suzanne Valadon told a writer what she remembered of those evenings. Van Gogh would come in with a heavy canvas under his arm, put it in a corner in a good light, and wait for somebody to notice it. Nobody did. He'd sit across from it, watching their eyes. After a while he'd be tired, and go home with it, and the next week he'd come back with another. Lautrec was fond of him. He drew his portrait in 1887, and once offered to fight a duel for him.",
+   "invented": "The bishop, the parrot and what everybody thought are invented.",
+   "both": "Three people went home from one party a little ashamed, each of them certain of being the only one."
+  },
+  {
+   "id": "three_am",
+   "year": 1893,
+   "title": "Three in the Morning",
+   "date": "14 January 1893",
+   "place": "The Auberge du Clou, avenue Trudaine. Snow outside, smoke inside.",
+   "set": "tavern",
+   "chairs": [
+    "satie",
+    "valadon"
+   ],
+   "extra": {
+    "banker": {
+     "name": "Paul",
+     "who": "a banker",
+     "look": {
+      "skin": "#e8b090",
+      "hair": "#4a3a2a",
+      "coat": "#2a2a34",
+      "shirt": "#f0ece0",
+      "hat": "#1a1a20"
+     }
+    }
+   },
+   "beats": [
+    {
+     "see": {
+      "satie": "You're the second pianist here. The first one has gone home. She's at the corner table, with a man who looks like the front of a bank.",
+      "valadon": "You're with Paul, who is in banking, and is explaining it. The man at the piano wears a top hat, and plays as if somebody were asleep next door."
+     }
+    },
+    {
+     "do": "satie",
+     "options": [
+      {
+       "id": "go",
+       "label": "Go over to her table",
+       "out": "The pianist comes over, bows to the banker, and sits down on the wrong side of the table.",
+       "seen": {
+        "valadon": "He hasn't asked. He smells of rain and old books. Paul goes on about bonds."
+       }
+      },
+      {
+       "id": "play",
+       "label": "Play the slow one",
+       "out": "The pianist plays something slow. It doesn't seem to have a beginning. After a time it doesn't seem to have an end either.",
+       "seen": {
+        "valadon": "You've stopped hearing about bonds. You couldn't say when."
+       }
+      },
+      {
+       "id": "note",
+       "label": "Send her a note",
+       "out": "A waiter brings a note, folded very small. It says: “Madame, you have understood the pause.”",
+       "seen": {
+        "valadon": "You had. You hadn't known that anybody could see it from there."
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "satie",
+      "There isn't very much of me, Madame. A good deal of it is umbrella."
+     ]
+    },
+    {
+     "do": "valadon",
+     "options": [
+      {
+       "id": "laugh",
+       "label": "Laugh",
+       "out": "She laughs, and all the glasses hear it.",
+       "seen": {
+        "satie": "She laughed. You'll spend some time trying to write that down. It doesn't go on five lines."
+       }
+      },
+      {
+       "id": "draw",
+       "label": "Draw him on the back of the bill",
+       "out": "She takes out a pencil and draws him on the back of the bill, in eleven lines.",
+       "seen": {
+        "satie": "She looked at you eleven times. You counted. Nobody has looked at you eleven times on purpose."
+       }
+      },
+      {
+       "id": "faster",
+       "label": "Ask him to play it faster",
+       "out": "“Again,” she says. “Faster.” “It doesn't go any faster,” says Satie. “It isn't that kind of animal.”",
+       "seen": {
+        "satie": "She'd like it faster. For a moment you consider altering your entire life."
+       }
+      }
+     ]
+    },
+    {
+     "see": {
+      "satie": "It's three in the morning. The chairs are on the tables. You've never been so sure of anything, music included.",
+      "valadon": "It's three in the morning. The banker has gone home in a cab. This one is walking beside you through the snow with his hat in his hand, as if it were a church."
+     }
+    },
+    {
+     "say": [
+      "satie",
+      "Marry me."
+     ]
+    },
+    {
+     "do": "valadon",
+     "options": [
+      {
+       "id": "now",
+       "label": "“Now?”",
+       "out": "“Now?” she says. “It's three in the morning. Who'd do it?” Satie considers. “I know a lamplighter,” he says.",
+       "seen": {
+        "satie": "She said: now? You go over it afterwards from every side. It wasn't a no."
+       }
+      },
+      {
+       "id": "kiss",
+       "label": "Kiss him",
+       "out": "She kisses him, to stop him explaining. It doesn't stop him.",
+       "seen": {
+        "satie": "She kissed you. You were in the middle of a sentence. You've never found the end of it."
+       }
+      },
+      {
+       "id": "breakfast",
+       "label": "“Ask me at breakfast”",
+       "out": "“Ask me at breakfast,” she says.",
+       "seen": {
+        "satie": "At breakfast she's talking to the cat, and you're looking at the butter. It seems the wrong moment to bring it up."
+       }
+      }
+     ]
+    },
+    {
+     "see": {
+      "satie": "You mean to ask again. But she's got so many things on her mind, and there's always somebody in the room. After that night it was always too late.",
+      "valadon": "He never asked again. You thought that he'd been joking. You'd have liked to be asked in daylight, to see."
+     }
+    }
+   ],
+   "truth": "Satie always gave the date: 14 January 1893. He proposed the same night, at three in the morning, when there was nobody to marry them, and said later that after that it was always too late. She took the room next to his in the rue Cortot, and painted his portrait. In June she left. It's the only love affair of his that anybody knows about. When he died in 1925 his friends went into the room where he had let nobody in for twenty-seven years, and found letters to her that he had never sent.",
+   "invented": "The conversation is invented. The lamplighter, too. (Clou, by the way, is the French for a nail.)",
+   "both": "He thought that she had answered. She thought that he had been joking."
+  },
+  {
+   "id": "flame",
+   "year": 1929,
+   "title": "A Question of Flames",
+   "date": "Late November 1929",
+   "place": "27 rue de Fleurus. Pictures to the ceiling, and a very small dish of cakes.",
+   "set": "salon",
+   "chairs": [
+    "stein",
+    "fitzgerald",
+    "hemingway"
+   ],
+   "beats": [
+    {
+     "see": {
+      "stein": "You asked Hemingway to bring Fitzgerald, and he has. They've come in like two men carrying a wardrobe.",
+      "fitzgerald": "You promised yourself that you'd have nothing to drink. You've had two. Two is a compromise. She's sitting under the biggest picture, like a judge who is also the courthouse.",
+      "hemingway": "She sent for him and you've delivered him. He's pale, and he's being charming, which is how you can tell."
+     }
+    },
+    {
+     "say": [
+      "stein",
+      "You are the one with the most talent, Fitzgerald. I was just telling Hemingway."
+     ]
+    },
+    {
+     "see": {
+      "stein": "It's perfectly simple, and you've said it perfectly simply. They both look as if you'd stepped on a cat.",
+      "fitzgerald": "She says it to you, and she's looking at Ernest. People say kind things to you now in the voice they keep for hospitals.",
+      "hemingway": "She was telling you. She told you for twenty minutes. You're nearly sure that you didn't mind."
+     }
+    },
+    {
+     "do": "stein",
+     "options": [
+      {
+       "id": "same",
+       "label": "Be fair to both of them",
+       "out": "“Your flames,” says Miss Stein, to be fair to everybody, “are not the same.”",
+       "seen": {
+        "fitzgerald": "Not the same. Not the same as what? You put it in your pocket, to look at later.",
+        "hemingway": "She said that to spare you. You'd rather have been hit."
+       }
+      },
+      {
+       "id": "bright",
+       "label": "Go further",
+       "out": "“His flame is brighter,” says Miss Stein. “It is a question of flames.”",
+       "seen": {
+        "fitzgerald": "Brighter. They say that about light bulbs, just before.",
+        "hemingway": "Fine. It's brighter. You look at Madame Cézanne, up on the wall. She looks as if somebody had told her the same thing."
+       }
+      },
+      {
+       "id": "cakes",
+       "label": "Offer them a cake",
+       "out": "“Alice has made the little cakes,” says Miss Stein. “There are three.”",
+       "seen": {
+        "fitzgerald": "She's changed the subject. So there was one.",
+        "hemingway": "Three cakes. You take the smallest one, so that everybody can see you do it."
+       }
+      }
+     ]
+    },
+    {
+     "do": "fitzgerald",
+     "options": [
+      {
+       "id": "joke",
+       "label": "Make a joke of it",
+       "out": "“Bright flames burn the house down,” says Fitzgerald. Nobody laughs, and he laughs.",
+       "seen": {
+        "stein": "He's made a joke. You weren't making one. You wait for him to come back from it.",
+        "hemingway": "There he goes. He'd rather set fire to the thing than be handed it."
+       }
+      },
+      {
+       "id": "thanks",
+       "label": "Say thank you",
+       "out": "“Thank you,” says Fitzgerald, as one says it to a policeman.",
+       "seen": {
+        "stein": "He says thank you. You're pleased. It hasn't gone in.",
+        "hemingway": "He's thanked her. That's worse. He'll be up all night with that."
+       }
+      },
+      {
+       "id": "which",
+       "label": "Ask her what she means",
+       "out": "“And which of us,” says Fitzgerald, “is the candle?”",
+       "seen": {
+        "stein": "It isn't an intelligent question, and he's an intelligent man, so he must be frightened. You hadn't thought of that.",
+        "hemingway": "Leave it alone, Scott. For once in your life, take the money and leave the counter."
+       }
+      }
+     ]
+    },
+    {
+     "do": "hemingway",
+     "options": [
+      {
+       "id": "meant",
+       "label": "Tell him that she means it",
+       "out": "“She means it, Scott,” says Hemingway. “Take it.”",
+       "seen": {
+        "stein": "Hemingway has translated you. It didn't need translating. All the same, it was well done.",
+        "fitzgerald": "Ernest is being generous. He's being generous in front of people."
+       }
+      },
+      {
+       "id": "spain",
+       "label": "Talk about Spain",
+       "out": "“In Spain,” says Hemingway, “they'd have eaten by now.”",
+       "seen": {
+        "stein": "He always goes to Spain when he's hurt. He's there a good deal lately.",
+        "fitzgerald": "He's changed the subject for your sake. So he thinks that you need it."
+       }
+      },
+      {
+       "id": "wall",
+       "label": "Look at the wall",
+       "out": "Hemingway goes and stands with his back to them, in front of Madame Cézanne.",
+       "seen": {
+        "stein": "He's looking at the Cézanne. He learnt something from it once. You watch his shoulders.",
+        "fitzgerald": "You've lost him. He's over there with Madame Cézanne. Everybody prefers Madame Cézanne."
+       }
+      }
+     ]
+    },
+    {
+     "see": {
+      "stein": "They've gone. “That went very well,” you say. Alice doesn't say anything, and goes on not saying it.",
+      "fitzgerald": "On the stairs you've got it word for word. By the corner you've found out what was wrong with it.",
+      "hemingway": "He's brooding before you get to the street. Somebody has told him that he's the best of the lot of you, and he's going through it for the insult."
+     }
+    }
+   ],
+   "truth": "Late in November 1929 Gertrude Stein asked Hemingway to bring Fitzgerald to see her. She told Fitzgerald that he had more talent than any of them, and said that his flame and Hemingway's were not the same. Fitzgerald went home certain that he had been slighted, and wrote Hemingway a note about it. Hemingway answered next morning, with a hangover: it had been a sincere compliment, she had never said anything about him that wasn't, and there was no sense in comparing people's flames.",
+   "invented": "The cakes and the thoughts are invented. The portrait of Madame Cézanne did hang there.",
+   "both": "Three people went home from a compliment, and each of them was a little hurt."
+  },
+  {
+   "id": "stones",
+   "year": 1929,
+   "title": "Stones in His Pockets",
+   "date": "6 June 1929",
+   "place": "The Studio des Ursulines, by invitation only. One seat is empty.",
+   "set": "cinema",
+   "chairs": [
+    "picasso",
+    "dali",
+    "bunuel"
+   ],
+   "extra": {
+    "bunuel": {
+     "name": "Luis Buñuel",
+     "who": "behind the screen",
+     "look": {
+      "skin": "#d8a880",
+      "hair": "#1a1210",
+      "coat": "#3a3a40",
+      "shirt": "#e8e8e8"
+     }
+    }
+   },
+   "beats": [
+    {
+     "see": {
+      "picasso": "Everybody has come to have an opinion. The seat next to yours has a card on it: MONSIEUR DALÍ. There's nobody in it.",
+      "dali": "You aren't there. You're at home in Figueres, nine hundred kilometres away, at your father's table. In Paris they're putting out the lights.",
+      "bunuel": "You're behind the screen with a gramophone, two records, and your pockets full of stones. If they come for you, you'll sell your life for about eleven stones."
+     }
+    },
+    {
+     "act": "Behind the screen, somebody puts on a tango."
+    },
+    {
+     "see": {
+      "picasso": "A man on the screen sharpens a razor, and looks at the moon. You've seen a great many bulls die. You put up your programme all the same.",
+      "dali": "By now it'll be the razor. You look at your boiled egg. “What's the matter with it?” says your father.",
+      "bunuel": "The razor. Somebody in the stalls has made a noise. You put one hand in your pocket."
+     }
+    },
+    {
+     "do": "picasso",
+     "options": [
+      {
+       "id": "laugh",
+       "label": "Laugh out loud",
+       "out": "Somebody in the third row laughs, by himself, on purpose.",
+       "seen": {
+        "bunuel": "One laugh. It might be a friendly one. You keep hold of the stone.",
+        "dali": "Nothing of this reaches Figueres. In Figueres a dog barks, twice."
+       }
+      },
+      {
+       "id": "hat",
+       "label": "Put your hat on the empty seat",
+       "out": "Picasso puts his hat on the empty seat, so that nobody will take it.",
+       "seen": {
+        "bunuel": "From behind the screen you can see their faces through the cloth, back to front. One of them is a hat.",
+        "dali": "You feel, for no reason, that you've got something on your head."
+       }
+      },
+      {
+       "id": "round",
+       "label": "Turn round and watch the others",
+       "out": "Picasso turns round in his seat and watches the audience instead.",
+       "seen": {
+        "bunuel": "One of them has turned his back. It's either an insult or a Spaniard.",
+        "dali": "You wonder who's got your seat. You hope that he's suffering."
+       }
+      }
+     ]
+    },
+    {
+     "do": "bunuel",
+     "options": [
+      {
+       "id": "tristan",
+       "label": "Put on the Wagner",
+       "out": "The tango stops. Tristan and Isolde begin to die, very loudly.",
+       "seen": {
+        "picasso": "Now it's Wagner. You can hear somebody back there breathing.",
+        "dali": "It'll be the Wagner now. You hum it. Your father puts down his spoon."
+       }
+      },
+      {
+       "id": "tango",
+       "label": "Put the tango on again",
+       "out": "The tango begins again, from the middle.",
+       "seen": {
+        "picasso": "The same tango. Two rows in front, a countess's foot has started without her.",
+        "dali": "He'll have gone back to the tango. He always goes back to the tango when he's nervous. You told him so."
+       }
+      },
+      {
+       "id": "peep",
+       "label": "Look round the edge of the screen",
+       "out": "At the edge of the screen there's an eye. It's a real one.",
+       "seen": {
+        "picasso": "You see the eye. You wink at it. It goes away.",
+        "dali": "You're quite certain that he's looking round the side. He never could wait."
+       }
+      }
+     ]
+    },
+    {
+     "do": "dali",
+     "options": [
+      {
+       "id": "father",
+       "label": "Tell your father about it",
+       "out": "In Figueres somebody says: “Tonight they're showing my film in Paris.” “Eat your egg,” says his father.",
+       "seen": {
+        "picasso": "The seat beside you is still empty. It has rather a superior air.",
+        "bunuel": "You wish that he were here. He'd be frightened too, and he'd do it better."
+       }
+      },
+      {
+       "id": "telephone",
+       "label": "Telephone to Paris",
+       "out": "In Figueres a telephone is picked up, and put down again. The exchange is shut until morning.",
+       "seen": {
+        "picasso": "Somewhere behind the wall a telephone rings once, and thinks better of it.",
+        "bunuel": "A telephone. It'll be the police. You take out a second stone."
+       }
+      },
+      {
+       "id": "ant",
+       "label": "Go upstairs and paint",
+       "out": "In Figueres somebody goes upstairs, and paints one ant, very carefully, by lamplight.",
+       "seen": {
+        "picasso": "There are ants on the screen, coming out of a hand. You look at your own hand. You're sorry that you did.",
+        "bunuel": "The ants. Those were his. The razor was yours. You've never known whose the rest was."
+       }
+      }
+     ]
+    },
+    {
+     "see": {
+      "picasso": "They're clapping. They're all clapping. You've known these people for years, and they've never agreed about anything but lunch.",
+      "dali": "Nobody lets you know for six days. Then there's a telegram. It says that it was a success. You're furious.",
+      "bunuel": "They're applauding. You take the stones out of your pockets, one at a time, and leave them in a neat row behind the screen. It's a terrible disappointment."
+     }
+    }
+   ],
+   "truth": "Un Chien Andalou was first shown to an invited audience at the Studio des Ursulines on 6 June 1929, with a film by Man Ray. Buñuel said that he stood behind the screen, changing the records from tangos to Tristan and Isolde, with stones in his pockets in case he had to defend himself. The audience loved it. Dalí, who had written it with him, was at home in Figueres. That autumn the two of them announced in print that its success filled them with indignation.",
+   "invented": "The empty seat, the egg, the hat and the telegram are invented.",
+   "both": "The best seat of the evening was empty, and the man it belonged to knew exactly what was on."
+  },
+  {
+   "id": "coat",
+   "year": 1946,
+   "title": "Without a Coat",
+   "date": "12 December 1946",
+   "place": "Boris and Michelle Vian's flat, rue du Faubourg-Poissonnière. Eleven at night.",
+   "set": "party",
+   "chairs": [
+    "sartre",
+    "beauvoir",
+    "camus"
+   ],
+   "extra": {
+    "camus": {
+     "name": "Albert Camus",
+     "who": "late, and in a temper",
+     "look": {
+      "skin": "#d8a880",
+      "hair": "#2a1c14",
+      "coat": "#5a5040",
+      "shirt": "#e8e4dc"
+     }
+    }
+   },
+   "beats": [
+    {
+     "see": {
+      "sartre": "The Vians have made several hundred sandwiches. You've found the ones with sardines. Merleau-Ponty is at the window, being reasonable.",
+      "beauvoir": "Somebody has got the trumpet out of its case. You're very happy. You've noticed it, which is generally how it ends.",
+      "camus": "You've come late, and you haven't come to dance. There's an article in your pocket. You didn't write it."
+     }
+    },
+    {
+     "say": [
+      "camus",
+      "Merleau. I've read your article."
+     ]
+    },
+    {
+     "do": "camus",
+     "options": [
+      {
+       "id": "loud",
+       "label": "Say it in front of everybody",
+       "out": "“You're making excuses for the trials,” says Camus. In the next room the trumpet stops.",
+       "seen": {
+        "sartre": "The trumpet has stopped. There's nothing so quiet as a trumpet that's stopped.",
+        "beauvoir": "Everybody has heard. Everybody has begun looking at the sandwiches."
+       }
+      },
+      {
+       "id": "low",
+       "label": "Keep your voice down",
+       "out": "Camus says it quite softly. It takes the room a moment to stop talking and listen.",
+       "seen": {
+        "sartre": "He's lowered his voice. You've known him for three years. It would be better if he shouted.",
+        "beauvoir": "He's speaking softly, with his hands in his pockets. Oh dear, you think."
+       }
+      },
+      {
+       "id": "page",
+       "label": "Take out the page and read it aloud",
+       "out": "Camus takes a folded page out of his pocket and reads four lines of it, without any expression at all.",
+       "seen": {
+        "sartre": "You printed that. It sounded different in the office.",
+        "beauvoir": "Four lines. You corrected the proofs of those four lines. You'd worried about a comma."
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "sartre",
+      "That isn't what he wrote, Albert."
+     ]
+    },
+    {
+     "see": {
+      "sartre": "You've taken Merleau's side. You did it before you'd thought about it. You could give him the reasons now. You've got nine.",
+      "beauvoir": "He's going to give him the reasons. If he'd only say: sit down, I've missed you.",
+      "camus": "It isn't what he wrote. No. And now he's going to tell you what you've read."
+     }
+    },
+    {
+     "do": "sartre",
+     "options": [
+      {
+       "id": "nine",
+       "label": "Give him the reasons",
+       "out": "“In the first place,” says Sartre.",
+       "seen": {
+        "beauvoir": "In the first place. You shut your eyes.",
+        "camus": "In the first place. You came here to have a row with a friend, and you've been given a lecture."
+       }
+      },
+      {
+       "id": "sardine",
+       "label": "Hold out the sandwiches",
+       "out": "Sartre holds out the plate. “There's sardine,” he says.",
+       "seen": {
+        "beauvoir": "It's the best argument he's made all evening. He doesn't know it.",
+        "camus": "He's offering you a sandwich. Another night you'd have laughed. You see him hoping that you will."
+       }
+      },
+      {
+       "id": "arm",
+       "label": "Take him by the arm",
+       "out": "Sartre takes him by the arm. “Come outside a minute,” he says.",
+       "seen": {
+        "beauvoir": "He's put his hand on his arm. You stop breathing. Camus is looking at the hand.",
+        "camus": "You look at his hand. It's small, and there's ink on it. If he'd done that a minute ago."
+       }
+      }
+     ]
+    },
+    {
+     "do": "beauvoir",
+     "options": [
+      {
+       "id": "drink",
+       "label": "Tell Camus to have a drink first",
+       "out": "“Albert,” says Beauvoir, “have a drink, and be angry afterwards.”",
+       "seen": {
+        "sartre": "The Beaver's trying. He's looking at her as if she'd spoken from the shore.",
+        "camus": "She's right. That's the trouble with that table. Somebody at it is always right."
+       }
+      },
+      {
+       "id": "play",
+       "label": "Ask Boris to play something",
+       "out": "“Boris,” says Beauvoir, “play!” Boris plays. It turns out to be a sad one.",
+       "seen": {
+        "sartre": "Vian's playing. You wish he'd picked something with a drum in it.",
+        "camus": "Now there's music for it."
+       }
+      },
+      {
+       "id": "watch",
+       "label": "Say nothing",
+       "out": "Beauvoir doesn't say anything. She puts her glass down on the piano very quietly.",
+       "seen": {
+        "sartre": "The Beaver hasn't said a word. You've got time to notice that, and no time to do anything about it.",
+        "camus": "She's put her glass down. She's going to remember all this. You can see her doing it."
+       }
+      }
+     ]
+    },
+    {
+     "act": "A door slams. All the glasses on the piano speak at once."
+    },
+    {
+     "see": {
+      "sartre": "You've gone down after him. He won't come back up. You haven't got a coat on. He's noticed, and so have you, and neither of you can mention it.",
+      "beauvoir": "You're at the window. There are two men under a street lamp, and one of them hasn't got a coat on. From up here it looks like affection. It was.",
+      "camus": "He's come down without his coat. It's December. If he'd stopped to fetch it, you'd have been round the corner by now, and it would all have been much easier."
+     }
+    }
+   ],
+   "truth": "On 12 December 1946, at the Vians' flat, Camus accused Maurice Merleau-Ponty of justifying the Moscow trials in his article “The Yogi and the Proletarian”. Sartre took Merleau-Ponty's side. Camus walked out and slammed the door; Sartre ran after him into the street, and he wouldn't come back. They made it up after some months. In 1952 they quarrelled again, in print, and that time it was for good. When Camus was killed in a car in 1960, Sartre wrote that he had never stopped wondering, over a book or a newspaper, what Camus would say about it.",
+   "invented": "The sandwiches are real; the Vians called it a tartine-partie. The coat is invented.",
+   "both": "From the window it looked like affection. Nobody upstairs told either of them."
+  },
+  {
+   "id": "fontaine",
+   "year": 1926,
+   "title": "Four in the Morning, Rue Fontaine",
+   "date": "A night in the winter of 1926",
+   "place": "Chez Joséphine, rue Fontaine, Montmartre. The last table.",
+   "set": "cabaret",
+   "chairs": [
+    "baker",
+    "colette",
+    "kiki"
+   ],
+   "beats": [
+    {
+     "see": {
+      "baker": "It's your own name over the door. It's four in the morning. You've danced, you've pulled eleven beards, and your feet have gone home without you.",
+      "colette": "You're fifty-three. You've come to look at a young animal in perfect health, which is the best thing there is to look at. You've ordered onion soup, to look at as well.",
+      "kiki": "You've come over the river to see what she's got. At the Jockey you've got a shawl and two notes. Here they've got a ceiling."
+     }
+    },
+    {
+     "say": [
+      "kiki",
+      "How they stare at you!"
+     ]
+    },
+    {
+     "say": [
+      "baker",
+      "They stare at the feathers. I'm just what holds the feathers up."
+     ]
+    },
+    {
+     "see": {
+      "baker": "You've said that one before, and it got a laugh. The older one didn't laugh. She's looking at your knee.",
+      "colette": "She favours the left leg. She's in pain, and she's being funny about it. You did six years of that, in tights, in provincial theatres.",
+      "kiki": "You know that joke. You've got one just like it, about being painted."
+     }
+    },
+    {
+     "do": "colette",
+     "options": [
+      {
+       "id": "knee",
+       "label": "Say what you see",
+       "out": "“It's the left knee,” says Colette. “Put it up on the chair. Nobody important is here.”",
+       "seen": {
+        "baker": "Nobody's noticed that knee. Pepito hasn't noticed that knee.",
+        "kiki": "She's got eyes like a cook at a market. You tuck your shoes in under your chair."
+       }
+      },
+      {
+       "id": "soup",
+       "label": "Order two more soups",
+       "out": "“Two more soups,” says Colette, “and don't let anybody charming near this table.”",
+       "seen": {
+        "baker": "Soup. You've sold champagne until four, and somebody has bought you soup.",
+        "kiki": "She didn't ask whether you were hungry. You're always hungry. It must show."
+       }
+      },
+      {
+       "id": "fifty",
+       "label": "Ask what she'll do at fifty",
+       "out": "“And what will you do at fifty?” says Colette. “At fifty?” says Josephine, as one says: in China?",
+       "seen": {
+        "baker": "Fifty! You look at her. She's fifty. She's got gravy on her chin, and she looks extremely well.",
+        "kiki": "Fifty. You've never met anybody who planned on it. You'd like to hear the answer. There isn't one."
+       }
+      }
+     ]
+    },
+    {
+     "do": "kiki",
+     "options": [
+      {
+       "id": "sing",
+       "label": "Sing something, sitting down",
+       "out": "Kiki sings, without getting up. It's not a song for before four in the morning.",
+       "seen": {
+        "baker": "She's got two notes, and she uses them like a pair of fists. The waiters have stopped stacking chairs.",
+        "colette": "No voice at all, and the whole room has turned round. That can't be taught. You've seen it taught."
+       }
+      },
+      {
+       "id": "draw",
+       "label": "Draw all three of them on the tablecloth",
+       "out": "Kiki draws the three of them on the tablecloth. She's given everybody the same nose.",
+       "seen": {
+        "baker": "It isn't flattering. It's the first picture of you all year without a banana in it.",
+        "colette": "She draws like a child who has seen everything. You'll cut that piece out of the cloth when she isn't looking."
+       }
+      },
+      {
+       "id": "who",
+       "label": "Ask who she is when it's off",
+       "out": "“And when you take it off?” says Kiki. “The feathers. Who's that?”",
+       "seen": {
+        "baker": "You open your mouth to be funny. Nothing comes. It's very restful.",
+        "colette": "The girl from Montparnasse has asked the only question. You'd been going round it with a spoon."
+       }
+      }
+     ]
+    },
+    {
+     "do": "baker",
+     "options": [
+      {
+       "id": "shoes",
+       "label": "Take your shoes off",
+       "out": "Josephine takes off her shoes and puts both feet on a chair that cost four hundred francs.",
+       "seen": {
+        "colette": "There. Now she's a person. Poor feet: twenty years old, and a hundred.",
+        "kiki": "She's got a hole in her stocking. You could kiss her."
+       }
+      },
+      {
+       "id": "dance",
+       "label": "Dance once more, for nothing",
+       "out": "Josephine gets up and dances, once, for the waiters. There isn't any music.",
+       "seen": {
+        "colette": "Nobody's paying for it. You see what they've been paying for, and haven't been getting.",
+        "kiki": "Oh, you think. So that's what it is. The rest was only upholstery."
+       }
+      },
+      {
+       "id": "home",
+       "label": "Tell them about St. Louis",
+       "out": "“Where I come from,” says Josephine, “it got so cold that we danced to keep warm.” She says it quite cheerfully.",
+       "seen": {
+        "colette": "She's told that in every interview. She's never told it with her eyes shut.",
+        "kiki": "You were hungry in Burgundy, and she was cold in St. Louis. You move your chair over."
+       }
+      }
+     ]
+    },
+    {
+     "see": {
+      "baker": "It's getting light. The two of them have fallen asleep on either side of you, like luggage. You're not tired any more. You wonder if that's what fifty is.",
+      "colette": "It's getting light. You've written nothing down. You notice that you don't mean to.",
+      "kiki": "It's getting light. All night long, three women who get looked at for a living, and nobody was looking. You must remember not to tell anybody."
+     }
+    }
+   ],
+   "truth": "Josephine Baker was twenty when she opened her own cabaret in the rue Fontaine in 1926. Kiki sang at the Jockey in Montparnasse, and the next year her exhibition of paintings sold out. Colette, who had toured the music halls herself, was in her fifties and writing some of her best books. Baker went back on the Paris stage at sixty-eight, and died in April 1975, a few days after the opening night, with her good reviews on the bed.",
+   "invented": "This night is invented. Nobody has recorded these three women at one table.",
+   "both": "Each of them thought that the other two weren't tired."
+  },
+  {
+   "id": "bench",
+   "year": 1971,
+   "title": "Half a Sandwich",
+   "date": "An evening in June 1971",
+   "place": "A bench in the place des Vosges. The fountain, a dog, a guitar.",
+   "set": "square",
+   "chairs": [
+    "morrison",
+    "kerlan"
+   ],
+   "beats": [
+    {
+     "see": {
+      "morrison": "The good thing about this square is that nobody in it has ever heard of you. There's a girl with a guitar at the other end of the bench. She hasn't looked up. It's wonderful.",
+      "kerlan": "There's a large American at the other end of your bench, with a beard and a plastic bag. You wonder whether he's eaten."
+     }
+    },
+    {
+     "act": "Annie Kerlan plays something, not loudly. It isn't in French."
+    },
+    {
+     "do": "morrison",
+     "options": [
+      {
+       "id": "ask",
+       "label": "Ask her what it's about",
+       "out": "“What's it about?” says the American.",
+       "seen": {
+        "kerlan": "People don't ask that. They ask where the toilets are."
+       }
+      },
+      {
+       "id": "listen",
+       "label": "Shut your eyes and listen",
+       "out": "The American has shut his eyes. He might be listening. He might be asleep.",
+       "seen": {
+        "kerlan": "He's gone to sleep. You play it to the end for him all the same. It's a good song to be asleep in."
+       }
+      },
+      {
+       "id": "write",
+       "label": "Write something down",
+       "out": "The American takes a notebook out of the plastic bag, writes half a line, and stops.",
+       "seen": {
+        "kerlan": "He's writing. He holds the pen as if it might go off. You play more quietly, not to frighten it."
+       }
+      }
+     ]
+    },
+    {
+     "say": [
+      "kerlan",
+      "It's about a sailor. He doesn't come back. In Breton they don't."
+     ]
+    },
+    {
+     "see": {
+      "morrison": "It's a real song. You can tell, because she isn't selling it. You try to remember when you last sang something and nobody screamed.",
+      "kerlan": "Nobody's going to put a sailor who doesn't come back on the radio. The man at the record company told you so. He was very nice about it."
+     }
+    },
+    {
+     "do": "kerlan",
+     "options": [
+      {
+       "id": "half",
+       "label": "Offer him half your sandwich",
+       "out": "The singer breaks her sandwich in two, and holds out the bigger half.",
+       "seen": {
+        "morrison": "She's given you the bigger half. You look at it for a while. It's ham."
+       }
+      },
+      {
+       "id": "what",
+       "label": "Ask him what he does",
+       "out": "“And you?” says the singer. “What do you do?”",
+       "seen": {
+        "morrison": "She doesn't know. She really doesn't know. You could be anybody. You could be a dentist."
+       }
+      },
+      {
+       "id": "again",
+       "label": "Play him another",
+       "out": "The singer plays another. This one is about a horse. It doesn't come back either.",
+       "seen": {
+        "morrison": "She's playing it to you, and she isn't watching you to see whether it's working. You'd forgotten that there was another way of doing it."
+       }
+      }
+     ]
+    },
+    {
+     "do": "morrison",
+     "options": [
+      {
+       "id": "poems",
+       "label": "“I write poems”",
+       "out": "“I write poems,” says the American.",
+       "seen": {
+        "kerlan": "You look at the plastic bag. It explains the plastic bag."
+       }
+      },
+      {
+       "id": "used",
+       "label": "“I used to sing”",
+       "out": "“I used to sing,” says the American.",
+       "seen": {
+        "kerlan": "Everybody used to sing. You tell him that it comes back, if you try smaller rooms."
+       }
+      },
+      {
+       "id": "james",
+       "label": "“My name's James”",
+       "out": "“My name's James,” says the American. “I'm not in anything.”",
+       "seen": {
+        "kerlan": "Nor are you, you tell him. You shake hands on it."
+       }
+      }
+     ]
+    },
+    {
+     "do": "kerlan",
+     "options": [
+      {
+       "id": "name",
+       "label": "Give him one of your records",
+       "out": "The singer takes a record out of her guitar case. The sleeve has been printed crooked. “I've got four hundred of them,” she says.",
+       "seen": {
+        "morrison": "She's got four hundred left, and she's given you one. You've sold millions, and you've never carried one home under your arm."
+       }
+      },
+      {
+       "id": "line",
+       "label": "Ask him to read you one",
+       "out": "“Read me one,” says the singer. The American reads two lines, and stops, and goes red above the beard.",
+       "seen": {
+        "morrison": "You've stood up in front of half a million people in a field. Your ears are burning. There's one of her, and a dog."
+       }
+      },
+      {
+       "id": "night",
+       "label": "Say good night, and see you tomorrow",
+       "out": "“I'm here on Thursdays,” says the singer. “If it isn't raining.”",
+       "seen": {
+        "morrison": "Thursdays. You write it down. You haven't had a Thursday for years."
+       }
+      }
+     ]
+    },
+    {
+     "see": {
+      "morrison": "She's gone for her bus. You've got half a page. It isn't bad. You leave it alone, for once, before you can improve it.",
+      "kerlan": "In July there's a face on the front of a newspaper: no beard, and ten years younger. You look at it for some time. You're nearly sure. You'd know the bag anywhere."
+     }
+    }
+   ],
+   "truth": "Jim Morrison came to Paris in March 1971. He wanted to be known for his poems, a book of which had come out the year before, and he lived in the Marais, not far from the place des Vosges. He died on 3 July, at twenty-seven. A tape is often said to be his last recording, made in Paris with two street musicians; there's good reason to think that it wasn't made in Paris at all.",
+   "invented": "Annie Kerlan is invented, and so is this evening. In these years a good many young Bretons did begin to sing in Breton again.",
+   "both": "She thought that he was lonely. He thought that she was happy. They were both nearly right."
+  }
+ ]
+}

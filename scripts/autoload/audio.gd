@@ -188,6 +188,32 @@ func play_sfx(name: String) -> void:
 	p.play()
 
 
+## Day 240: a song the player wrote, from its three lines (systems/tunes.gd). The era's music
+## steps back while it plays.
+var _tune_player: AudioStreamPlayer = null
+
+
+func play_tune(lines: Array, form: String, era_id: String) -> void:
+	if _tune_player == null:
+		_tune_player = AudioStreamPlayer.new()
+		_tune_player.bus = "Music"
+		_tune_player.volume_db = -7.0
+		add_child(_tune_player)
+		_tune_player.finished.connect(func() -> void: music_player.volume_db = _target_music_db())
+	var tune: PackedFloat32Array = load("res://scripts/systems/tunes.gd").compose(lines, form, era_id)
+	if _fade != null and _fade.is_valid():
+		_fade.kill()
+	music_player.volume_db = -40.0
+	_tune_player.stream = to_wav(tune, false)
+	_tune_player.play()
+
+
+func stop_tune() -> void:
+	if _tune_player != null and _tune_player.playing:
+		_tune_player.stop()
+		music_player.volume_db = _target_music_db()
+
+
 ## Day 218: the bells. The angelus rings at noon every day, and the bells ring for Mass at ten
 ## on Sunday mornings.
 static func bell_due(minute: int, day: int) -> String:

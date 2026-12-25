@@ -54,6 +54,8 @@ Each report covers five planned development days: what was done, the decisions m
 | [Days 224–228](days-224-228.md) | 224-228 | Moths, café slates, the postman, the diary by day, what's playing, your places, gifts, snowballs, errands on the HUD, the barrel organ | 3 |
 | [Days 229–233](days-229-233.md) | 229-233 | River mist; the CI script-error guard fixed; a soak test; bookstalls shut at night; a year since you met; sandwich-men; the réveillon; the queue fix; the Android MVP | 3 |
 | [Days 234–238](days-234-238.md) | 234-238 | Android 0.2: full screen, wide screens, your place kept; the ground as one picture; All Saints', Saint Catherine's and Epiphany; shared pictures; later chapters no longer spoiled | 1 |
+| [Days 239–243](days-239-243.md) | 239-243 | The travel places furnished; the ten design ideas begin: make the art yourself, what survives, time answers back, supper for a picture, your table at the café | 2 |
+| [Days 244–248](days-244-248.md) | 244-248 | The ten ideas finished: the Saturday nail, a demon that bargains, the exhibition of 1971, the evenings from every chair, the first ten minutes | 1 |
 
 ## Long-lived branches
 

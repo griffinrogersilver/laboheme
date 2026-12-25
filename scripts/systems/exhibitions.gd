@@ -7,6 +7,7 @@ extends RefCounted
 const Economy = preload("res://scripts/systems/economy.gd")
 const Relationships = preload("res://scripts/systems/relationships.gd")
 const Critics = preload("res://scripts/systems/critics.gd")
+const Making = preload("res://scripts/systems/making.gd")
 
 ## Action provider (see action_providers.gd).
 const HANDLES := ["enter_exhibition", "lend_exhibition", "opening_stall"]
@@ -211,7 +212,9 @@ static func fame_bonus(id: String) -> float:
 
 
 static func score(w: Dictionary) -> float:
-	return float(w["quality"]) + Game.reputation * 0.2 + Relationships.rivalry_bonus() + Critics.favor() * 2.0 + randf_range(-8.0, 8.0)
+	# Day 243: people at your table speak up for you. Day 240: a jury likes a safe picture.
+	var friends: int = load("res://scripts/systems/table.gd").company().size()
+	return float(w["quality"]) + Game.reputation * 0.2 + Relationships.rivalry_bonus() + Critics.favor() * 2.0 + friends + float(Making.risk({"risk": w.get("how", {}).get("risk", "own")}).get("jury", 0.0)) + randf_range(-8.0, 8.0)
 
 
 static func _judge(id: String, entry: Dictionary) -> void:
@@ -250,6 +253,7 @@ static func _judge(id: String, entry: Dictionary) -> void:
 		if randf() < 0.6:
 			var price := float(w.get("value", 10.0)) * 1.5
 			Game.add_money(price, "“%s”, sold at the exhibition" % w["title"])
+			load("res://scripts/systems/legacy.gd").leave(w, "show" if w["type"] == "painting" else "print_review", {"loc": e["location"], "bonus": 10.0 if medal else 0.0})   # day 241
 			Game.bump("sell_any")
 			Game.bump("earned", int(price))
 			body += "\n\nA visitor buys “%s” for %s ₣." % [w["title"], Economy.fmt(price)]

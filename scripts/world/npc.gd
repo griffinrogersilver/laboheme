@@ -26,6 +26,8 @@ var activity := ""             # day 209: what they're doing while they stand ab
 var _activity: Sprite2D
 var _smoke: Sprite2D
 var _smoke_t := 0.0
+var seated := false            # day 243: in a chair at your table
+const SEATED := 0.88           # as the terraces draw their customers
 
 
 func _ready() -> void:
@@ -67,6 +69,7 @@ func is_present() -> bool:
 
 ## Start walking a route; `hide_at_end` makes the NPC go indoors (asleep) on arrival.
 func walk_route(route: Array, hide_at_end: bool) -> void:
+	stand()
 	path = route.duplicate()
 	_hide_on_arrival = hide_at_end
 	_wait = 0.0
@@ -74,7 +77,31 @@ func walk_route(route: Array, hide_at_end: bool) -> void:
 
 
 ## Jump straight to a spot (used after long time skips such as sleeping).
+## Day 243: sits down at `at` and stays there until the next walk.
+func sit(at: Vector2, left: bool) -> void:
+	path.clear()
+	seated = true
+	visible = true
+	position = at
+	_target = at
+	_sprite.texture = _frames[0]
+	_sprite.scale.y = SEATED
+	_sprite.flip_h = left
+	if _activity != null:
+		_activity.visible = false
+	if _smoke != null:
+		_smoke.visible = false
+
+
+func stand() -> void:
+	if seated:
+		seated = false
+		_sprite.scale.y = 1.0
+		_sprite.position.y = 0.0
+
+
 func place_at(t: Vector2i, present: bool) -> void:
+	stand()
 	path.clear()
 	home = t
 	position = tile_center(t)
@@ -85,8 +112,12 @@ func place_at(t: Vector2i, present: bool) -> void:
 func _process(delta: float) -> void:
 	# Name tags appear only when the player is close, so crowded doorways stay readable.
 	if world.player != null:
-		_name_label.visible = world.player.position.distance_to(position) < 40.0
+		_name_label.visible = world.player.position.distance_to(position) < 40.0 and (not seated or world.npc_near(world.player.position) == self)
 	if Game.ui_lock > 0 or not Game.running or not visible:
+		return
+	if seated:   # leaning in to say something, now and then
+		_act_t += delta
+		_sprite.position.y = -1.0 if fmod(_act_t + hash(npc_id) % 7, 5.0) < 0.35 else 0.0
 		return
 	_show_activity(delta)
 	if _talk_pause > 0.0:
@@ -185,6 +216,8 @@ func _follow_path(delta: float) -> void:
 			_wait = randf_range(1.0, 3.0)
 			if _hide_on_arrival:
 				visible = false
+			else:
+				world.take_seat(self)
 		return
 	_step_to(position + to / dist * move, to, delta)
 
@@ -199,7 +232,7 @@ func _step_to(next: Vector2, dir: Vector2, delta: float) -> void:
 func _pick_target() -> void:
 	for i in 8:
 		var t := home + Vector2i(randi_range(-3, 3), randi_range(-1, 1))
-		if not world.is_solid_tile(t):
+		if not world.is_solid_tile(t) and not world.is_reserved(t):
 			_target = tile_center(t)
 			return
 	_target = position
@@ -207,5 +240,7 @@ func _pick_target() -> void:
 
 func face(p: Vector2) -> void:
 	_sprite.flip_h = p.x < position.x
+	if seated:
+		return
 	_wait = 3.0
 	_talk_pause = 3.0

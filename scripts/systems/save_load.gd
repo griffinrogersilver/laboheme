@@ -7,12 +7,12 @@ static var unlock_path := UNLOCK_PATH   # tests point this elsewhere (day 206)
 const FIELDS := [
 	"character_id", "display_name", "career_id", "era_id", "native_era", "look",
 	"day", "minute", "speed", "money", "needs", "skills_xp", "career_xp", "career_rank",
-	"reputation", "home_level", "furniture", "weather", "scene_id", "market", "rent_arrears", "works", "collection", "stock", "chapters",
+	"reputation", "home_level", "furniture", "weather", "scene_id", "market", "rent_arrears", "works", "collection", "stock", "chapters", "chapter_lines", "notebook", "sketches", "legacy", "finds", "traces", "table", "nail", "bargain", "first_steps",
 	"relationships", "romance", "rivalry", "partner", "last_seen", "memoirs", "exhibitions", "commissions", "hints_seen", "apprentice", "critic_favor", "season_base", "rival_fame", "talked_today", "counters", "flags", "plot_state", "log_lines",
 ]
 ## Game variables that are deliberately NOT saved (runtime only). Every other `var` in game.gd
 ## must be listed in FIELDS; a test fails otherwise, so new state can't be forgotten by saving.
-const RUNTIME_ONLY := ["running", "ui_lock", "sleep_quality", "_minute_accum", "weather_fx_enabled", "hints_enabled", "last_hint_at"]
+const RUNTIME_ONLY := ["running", "ui_lock", "sleep_quality", "_minute_accum", "weather_fx_enabled", "hints_enabled", "last_hint_at", "making_screens"]
 const INT_FIELDS := ["day", "minute", "speed", "career_xp", "career_rank", "home_level", "rent_arrears", "stock"]
 
 
@@ -128,8 +128,24 @@ static func to_dict() -> Dictionary:
 	return d
 
 
+## Day 241: people whose id has changed, so older saves still know them.
+const RENAMED := {"tictac": "personne"}
+
+
+static func _rename(d: Dictionary) -> void:
+	for was in RENAMED:
+		for f in ["relationships", "romance", "rivalry", "last_seen", "talked_today"]:
+			if d.get(f) is Dictionary and d[f].has(was):
+				d[f][RENAMED[was]] = d[f][was]
+				d[f].erase(was)
+		if d.get("counters") is Dictionary and d["counters"].has("talk:" + was):
+			d["counters"]["talk:" + RENAMED[was]] = d["counters"]["talk:" + was]
+			d["counters"].erase("talk:" + was)
+
+
 static func from_dict(d: Dictionary) -> void:
 	Game.reset_state()
+	_rename(d)
 	for f in FIELDS:
 		if d.has(f):
 			var v = d[f]
@@ -209,7 +225,7 @@ static func unlocks() -> Array:
 	return parsed if parsed is Array else []
 
 
-static func add_unlock(id: String, shown: String = "") -> void:
+static func add_unlock(id: String, shown: String = "", quiet: bool = false) -> void:
 	var u := unlocks()
 	if u.has(id):
 		return
@@ -218,4 +234,5 @@ static func add_unlock(id: String, shown: String = "") -> void:
 	if f != null:
 		f.store_string(JSON.stringify(u))
 		f.close()
-	Events.toast.emit(shown if shown != "" else "Unlocked: %s" % id)
+	if not quiet:
+		Events.toast.emit(shown if shown != "" else "Unlocked: %s" % id)

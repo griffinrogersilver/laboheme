@@ -2,10 +2,12 @@ extends Control
 ## Title screen, character selection and the "your own bohemian" creator.
 
 const Lives = preload("res://scripts/systems/lives.gd")
+const Evenings = preload("res://scripts/systems/evenings.gd")
 const Help = preload("res://scripts/systems/help.gd")
 const UiKit = preload("res://scripts/ui/ui_kit.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const Gallery = preload("res://scripts/systems/gallery.gd")
+const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 
 const LOOK_PRESETS := [
 	{"name": "Dark coat, top hat", "look": {"skin": "#e8b896", "hair": "#3a2418", "coat": "#2a2a3a", "hat": "#1a1a22"}},
@@ -20,6 +22,9 @@ const LOOK_PRESETS := [
 ## and every scrolling page (characters, past lives, How to play) uses the same height.
 const SKYLINE_TOP := 296
 const SKYLINE_COLS := 70
+signal prologue_wanted                       # day 248: see prologue.gd
+signal evenings_wanted                       # day 247: see evening_screen.gd
+signal exhibition_wanted(show: Dictionary)   # day 246: a past life's, see exhibition_screen.gd
 const PAGE_HEIGHT := 214
 var _content: VBoxContainer
 var _name_edit: LineEdit
@@ -79,9 +84,10 @@ func show_main() -> void:
 	var title := UiKit.label("BOHEMIAN PARIS", 28, UiKit.GOLD)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_content.add_child(title)
-	var sub := UiKit.label("a life among poets, painters and dreamers · 1872 – 1971", 9, UiKit.DIM)
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_content.add_child(sub)
+	for l in [["You can't change history. Only what it keeps.", 11, UiKit.INK], ["a life among poets, painters and dreamers · 1872 – 1971", 8, UiKit.DIM]]:
+		var sub := UiKit.label(l[0], l[1], l[2])
+		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_content.add_child(sub)
 	_content.add_child(Control.new())
 	if SaveLoad.has_save():
 		_content.add_child(_big_button("Continue your life", func(): SaveLoad.continue_game(SaveLoad.latest_slot())))
@@ -90,20 +96,49 @@ func show_main() -> void:
 			saved += 1 if SaveLoad.in_use(s) else 0
 		if saved > 1:
 			_content.add_child(_big_button("Load another life…", show_slots))
-	_content.add_child(_big_button("Begin a new life", show_characters))
+	# Day 248: somebody new gets the beginning; anybody else can have it again.
+	var fresh := FirstSteps.is_new() and not SaveLoad.has_save() and Lives.all().is_empty()
+	if fresh:
+		_content.add_child(_big_button("Begin", func(): prologue_wanted.emit()))
+	else:
+		_content.add_child(_big_button("Begin a new life", show_characters))
+	var more := GridContainer.new()   # the rest, two by two
+	more.columns = 2
+	more.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	more.add_theme_constant_override("h_separation", 6)
+	more.add_theme_constant_override("v_separation", 5)
+	_content.add_child(more)
+	if fresh:
+		more.add_child(_small_button("Choose whose life", show_characters))
 	if not Lives.all().is_empty():
-		_content.add_child(_big_button("Past lives", show_past_lives))
+		more.add_child(_small_button("Past lives", show_past_lives))
+	if Evenings.any_open():
+		more.add_child(_small_button("Evenings", func(): evenings_wanted.emit()))
 	if Gallery.any_unlocked():
-		_content.add_child(_big_button("Gallery", show_gallery))
+		more.add_child(_small_button("Gallery", show_gallery))
 	elif not Gallery.works().is_empty():
-		var g := _big_button("Gallery · finish a life to open", func(): pass)
+		var g := _small_button("Gallery · finish a life", func(): pass)
 		g.disabled = true   # day 206: shown so players know it's there
-		_content.add_child(g)
-	_content.add_child(_big_button("How to play", show_help))
-	_content.add_child(_big_button("Quit", func(): get_tree().quit()))
+		more.add_child(g)
+	if not fresh:
+		more.add_child(_small_button("How it begins", func(): prologue_wanted.emit()))
+	more.add_child(_small_button("How to play", show_help))
+	more.add_child(_small_button("Quit", func(): get_tree().quit()))
 	_focus_first.call_deferred()
+	if OS.has_feature("android"):
+		_say_where.call_deferred()
 	if not Data.load_errors.is_empty():
 		_content.add_child(UiKit.wrap_label("Data errors:\n" + "\n".join(PackedStringArray(Data.load_errors)), 7, 400))
+
+
+## Day 248: where the first button is, for the emulator test's finger (tools/android_smoke.sh).
+func _say_where() -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	for b in _content.get_children():
+		if b is Button and (b as Button).is_visible_in_tree():
+			print("BP: title button at %s: %s" % [str((b as Button).get_global_rect().get_center().round()), (b as Button).text])
+			return
 
 
 ## Day 46: the lives you've ended, newest first; `epilogue` shows one just ended.
@@ -194,7 +229,15 @@ func show_past_lives(epilogue: Dictionary = {}) -> void:
 		parts.append(Lives.summary(e))
 	if parts.is_empty():
 		parts.append("[i]No past lives match.[/i]")
-	_content.add_child(UiKit.scroll_text("\n\n".join(parts), Vector2(600, PAGE_HEIGHT)))
+	var shows: Array = ([epilogue] if not epilogue.is_empty() else Lives.filtered(_filter_career, _filter_era)).filter(func(e): return not e.get("show", {}).is_empty())
+	_content.add_child(UiKit.scroll_text("\n\n".join(parts), Vector2(600, PAGE_HEIGHT - (26 if not shows.is_empty() else 0))))
+	if not shows.is_empty():   # day 246: their exhibitions are still open
+		var doors := HBoxContainer.new()
+		doors.add_theme_constant_override("separation", 5)
+		for e in shows.slice(0, 5):
+			var show: Dictionary = e["show"]
+			doors.add_child(UiKit.button(("Visit the exhibition" if shows.size() == 1 else "%s, 1971" % e["name"]), func(): exhibition_wanted.emit(show), 8))
+		_content.add_child(doors)
 	_content.add_child(_back_button(show_main))
 	_focus_first.call_deferred()
 
@@ -227,6 +270,14 @@ func _big_button(text: String, cb: Callable) -> Button:
 	var b := UiKit.button(text, cb, 12)
 	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	b.custom_minimum_size = Vector2(220, 22)
+	return b
+
+
+## Day 248: the ones that aren't about starting to play.
+func _small_button(text: String, cb: Callable) -> Button:
+	var b := UiKit.button(text, cb, 9)
+	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.custom_minimum_size = Vector2(132, 19)
 	return b
 
 
@@ -340,6 +391,7 @@ func _start_custom() -> void:
 
 
 func _start(id: String, custom: Dictionary) -> void:
+	FirstSteps.wanted = FirstSteps.is_new() or FirstSteps.frame   # day 248: a first life learns the screen a piece at a time
 	Game.new_game(id, custom)
 
 

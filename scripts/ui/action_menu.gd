@@ -7,10 +7,17 @@ const Plots = preload("res://scripts/systems/plots.gd")
 const SkillGates = preload("res://scripts/systems/skill_gates.gd")
 const Effects = preload("res://scripts/ui/effects.gd")
 const EffectChips = preload("res://scripts/ui/effect_chips.gd")
+const MakingScreen = preload("res://scripts/ui/making_screen.gd")
+const PayInKind = preload("res://scripts/systems/pay_in_kind.gd")
+const Thumbs = preload("res://scripts/ui/work_thumb.gd")
+const ChairsStrip = preload("res://scripts/ui/chairs_strip.gd")
+const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 ## Width of the icon column in front of each action (day 97).
 const CHIPS_W := 80
 
 signal travel_requested
+signal making_requested(action: Dictionary)   # day 240: see making_screen.gd
+signal picking_requested(action: Dictionary)   # day 242: an action that needs one of your works
 
 var loc_id := ""
 var _list: VBoxContainer
@@ -39,8 +46,19 @@ func rebuild() -> void:
 	body.add_child(UiKit.wrap_label(blurb, 7, 398))
 	if loc_id == "home" and Game.home_level > 0:
 		_add_room_strip()
+	if loc_id == "cafe":
+		_add_cafe_wall()
+	if loc_id == "your_table":   # day 243: who's there
+		var chairs := ChairsStrip.new()
+		chairs.setup()
+		body.add_child(chairs)
+	var all: Array = Careers.actions_at(loc_id)
+	var few: Array = FirstSteps.only(all)   # day 248: in a first life, one thing at a time
+	if few.all(func(a): return Careers.action_blocker(a) != ""):
+		few = all
+	var brief := few.size() < all.size()
 	var buys: Dictionary = loc.get("buys", {})
-	if not buys.is_empty():
+	if not buys.is_empty() and not brief:
 		var parts := []
 		for t in buys:
 			parts.append("%ss %s" % [t, Economy.demand_word(t)])
@@ -53,11 +71,13 @@ func rebuild() -> void:
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(_list)
 
-	for a in Careers.actions_at(loc_id):
+	for a in few:
 		_add_action(a)
+	if brief:
+		_list.add_child(UiKit.label(String(FirstSteps.cfg()["rest"]), 8, UiKit.DIM))
 
 	# Selling your own works here.
-	var sellable := Economy.sellable_here(loc_id)
+	var sellable: Array = Economy.sellable_here(loc_id) if not brief else []
 	if not sellable.is_empty():
 		_list.add_child(UiKit.label("— Sell your work —", 8, UiKit.GOLD))
 		for i in sellable:
@@ -67,7 +87,7 @@ func rebuild() -> void:
 			_list.add_child(UiKit.button("Sell “%s” (%s, q%d) — %s ₣" % [w["title"], w["type"], w["quality"], Economy.fmt(price)],
 				func(): _sell(idx)))
 	# Selling from a collection (patrons and dealers) at galleries.
-	if loc.get("buys_collection", false) and not Game.collection.is_empty():
+	if loc.get("buys_collection", false) and not Game.collection.is_empty() and not brief:
 		_list.add_child(UiKit.label("— Your collection —", 8, UiKit.GOLD))
 		for j in Game.collection.size():
 			var c: Dictionary = Game.collection[j]
@@ -120,6 +140,12 @@ func _do(a: Dictionary) -> void:
 		close_modal()
 		travel_requested.emit()
 		return
+	if a.has("picks"):
+		picking_requested.emit(a)
+		return
+	if MakingScreen.wanted(a):
+		making_requested.emit(a)
+		return
 	Game.do_action(a)
 	if is_open:
 		rebuild()
@@ -151,4 +177,21 @@ func _add_room_strip() -> void:
 		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		icon.tooltip_text = Data.furniture.get(fid, {}).get("name", fid)
 		row.add_child(icon)
+	body.add_child(row)
+
+
+## Day 242: what you've paid for supper with hangs on the café's wall.
+func _add_cafe_wall() -> void:
+	var up: Array = PayInKind.on_the_wall()
+	if up.is_empty():
+		return
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	row.add_child(UiKit.label("On the wall:", 7, UiKit.GOLD))
+	for w in up.slice(maxi(0, up.size() - 6)):
+		var th := Thumbs.new()
+		th.setup(w)
+		th.custom_minimum_size = Vector2(50, 38)
+		th.focus_mode = Control.FOCUS_NONE
+		row.add_child(th)
 	body.add_child(row)

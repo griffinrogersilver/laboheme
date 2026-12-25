@@ -217,6 +217,7 @@ static func _complete_step(pid: String, step: Dictionary) -> void:
 		st["done"] = true
 		Game.bump("plot_done:" + pid)
 		Gallery.on_plot_done(pid)   # day 206: a finished life opens its art
+		load("res://scripts/systems/evenings.gd").on_plot_done(pid)   # day 247: and an evening from it
 		Events.story_card.emit(plot["title"] + " — " + step.get("title", ""), body + "\n\n— " + plot.get("ending_title", "The End") + " —")
 		_announce_later_chapters(pid)
 	else:
@@ -290,6 +291,7 @@ static func choose(pid: String, step_id: String, choice_id: String) -> String:
 			Game.bump("choice")
 			Game.log_event("%s: chose “%s”." % [Data.plots[pid]["title"], c.get("label", choice_id)])
 			var outcome: String = c.get("text", "")
+			load("res://scripts/systems/table.gd").on_choice(pid, step_id, choice_id)   # day 243: they'll hear of it
 			check()
 			Events.stats_changed.emit()
 			return outcome

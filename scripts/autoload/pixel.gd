@@ -365,6 +365,10 @@ func tile(kind: String, pal: Dictionary, variant: int = 0) -> ImageTexture:
 ## Day 235: a whole scene's ground as one picture. Drawing it tile by tile took 1,152 draws a
 ## frame, which a phone feels. "tile_at" gives [kind, variant] for a tile.
 func ground(width: int, height: int, pal: Dictionary, tile_at: Callable) -> ImageTexture:
+	return ImageTexture.create_from_image(ground_image(width, height, pal, tile_at))
+
+
+func ground_image(width: int, height: int, pal: Dictionary, tile_at: Callable) -> Image:
 	var out := Image.create(width * TILE, height * TILE, false, Image.FORMAT_RGBA8)
 	var seen := {}   # working out the cache key means printing the palette, so once per kind
 	for y in height:
@@ -374,7 +378,7 @@ func ground(width: int, height: int, pal: Dictionary, tile_at: Callable) -> Imag
 				tile(t[0], pal, t[1])
 				seen[t] = _tile_images[_tile_key(t[0], pal, t[1])]
 			out.blit_rect(seen[t], Rect2i(0, 0, TILE, TILE), Vector2i(x, y) * TILE)
-	return ImageTexture.create_from_image(out)
+	return out
 
 
 func _tile_key(kind: String, pal: Dictionary, variant: int) -> String:

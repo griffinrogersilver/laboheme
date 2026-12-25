@@ -3,6 +3,8 @@ extends Node
 ## stateless helpers that read and write this node.
 
 const SmallTalk = preload("res://scripts/systems/small_talk.gd")
+const Notebook = preload("res://scripts/systems/notebook.gd")
+const Legacy = preload("res://scripts/systems/legacy.gd")
 const TimeSys = preload("res://scripts/systems/time_system.gd")
 const Needs = preload("res://scripts/systems/needs_system.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
@@ -55,6 +57,16 @@ var works: Array = []          # [{type,title,quality,value,era,day}]
 var collection: Array = []     # patron/vendor owned art [{title,artist,value,bought}]
 var stock := 0                 # vendor goods
 var chapters: Array = []       # writer chapter qualities in progress
+var chapter_lines: Array = []  # [title, opening line] of each, see Making (day 240)
+var notebook: Array = []       # lines a writer or singer has written down, see Notebook (day 240)
+var sketches: Array = []       # a painter's sketchbook, see Making (day 240)
+var legacy: Array = []         # works that have left your hands, see Legacy (day 241)
+var finds: Array = []          # things of yours that have turned up in this era, see Legacy
+var bargain: Dictionary = {}   # what your demon has offered, and a good stretch, see Bargain (day 245)
+var nail: Dictionary = {}      # the Saturday verdict, see Verdict (day 244)
+var table: Dictionary = {}     # who sits at your table, see Table (day 243)
+var first_steps: Dictionary = {}   # a first life learns the screen a piece at a time, see FirstSteps (day 248)
+var traces: Array = []         # a tree, initials, letters: what you've left behind, see Traces
 var relationships := {}
 var romance := {}              # npc id -> 0..100 (fictional adults only)
 var rivalry := {}              # npc id -> 0..100
@@ -66,6 +78,7 @@ var apprentice := {}            # {name, since, lessons, last_lesson}, see Appre
 var hints_seen := {}            # guide tip id -> true (per life), see Guide (day 39)
 var weather_fx_enabled := true  # from the settings menu (day 69); not part of a save
 var hints_enabled := true       # from the settings menu; not part of a save
+var making_screens := true      # choose how you paint and write (day 240); from the settings menu
 var last_hint_at := -1          # day*1440+minute of the last tip shown
 var commissions: Array = []    # open requests {id, npc, type, min_q, fee, due, what}, see Commissions (day 38)
 var exhibitions := {}          # exhibition id -> {work, judge_day, era}, see Exhibitions (day 37)
@@ -199,6 +212,16 @@ func reset_state() -> void:
 	collection = []
 	stock = 0
 	chapters = []
+	chapter_lines = []
+	notebook = []
+	sketches = []
+	legacy = []
+	finds = []
+	traces = []
+	table = {}
+	nail = {}
+	bargain = {}
+	first_steps = {}
 	relationships = {}
 	romance = {}
 	rivalry = {}
@@ -224,6 +247,7 @@ func reset_state() -> void:
 func new_game(char_id: String, custom: Dictionary = {}) -> void:
 	reset_state()
 	SaveLoad.slot = SaveLoad.free_slot()   # day 78: a new life gets its own save slot
+	first_steps = load("res://scripts/systems/first_steps.gd").fresh()   # day 248: on for a first life
 	var c: Dictionary = Data.characters.get(char_id, {})
 	character_id = char_id
 	display_name = custom.get("name", c.get("name", "Anonyme"))
@@ -257,7 +281,8 @@ func new_game(char_id: String, custom: Dictionary = {}) -> void:
 	Events.game_started.emit()
 	Events.era_changed.emit(era_id)
 	Events.stats_changed.emit()
-	Plots.announce_current()
+	if not load("res://scripts/systems/first_steps.gd").hides("stories"):   # day 248: those wait their turn
+		Plots.announce_current()
 
 
 # --- time --------------------------------------------------------------------------
@@ -359,6 +384,12 @@ func count(key: String) -> int:
 	return int(counters.get(key, 0))
 
 
+## Counts one more and returns what it was before: 0, 1, 2… for taking things in turn (day 248).
+func next_of(key: String) -> int:
+	bump(key)
+	return count(key) - 1
+
+
 func set_flag(f: String) -> void:
 	flags[f] = true
 
@@ -424,6 +455,7 @@ func talk_to(npc_id: String) -> String:
 			if has_flag(String(v.get("flag", ""))) and (not v.has("eras") or v["eras"].has(era_id)):
 				lines = v["lines"]
 		line = lines[randi() % lines.size()]
+		Notebook.hear(line, String(npc.get("name", npc_id)), "said")   # day 240
 		if gain > 1:   # day 220: the first talk of the day may start with the weather
 			var wr := SmallTalk.remark(npc_id)
 			if wr != "":
@@ -442,6 +474,7 @@ func travel_to_era(new_era: String) -> void:
 	bump("visit_era:" + new_era)
 	log_event("Stepped through the clock into %s." % Data.era(new_era).get("name", new_era))
 	advance_time(60)
+	Legacy.on_arrival(era_id)   # day 241: what of yours has turned up here
 	Events.era_changed.emit(era_id)
 	Events.toast.emit("You arrive in %s." % Data.era(new_era).get("name", new_era))
 	check_progress()

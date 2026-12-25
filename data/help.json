@@ -8,6 +8,14 @@
   "text": "Each career makes or sells something: paintings, poems, songs, stories, goods, or other people's art. Work at the right place, sell where buyers pay best (the journal's Works tab says where), and climb ten ranks. Selling the same thing too often lowers its price for a while."
  },
  {
+  "title": "Making things",
+  "text": "Whatever you make, you make yourself. A painter turns until the view is right, picks a manner and decides how much to risk; a poet, a singer or a novelist picks three lines out of a notebook that fills up with what people say near you. Playing safe sells and is soon forgotten; risking everything may be a mess, or the best thing you've done. Fed and rested, you'll finish the canvas. Hungry, bare cloth shows. If you'd rather not choose, Settings can do it for you."
+ },
+ {
+  "title": "What survives",
+  "text": "You can't change history, only what it keeps. Every work that leaves your hands is followed to 1971, and most things don't get that far. A friend keeps a thing better than a stall does, a dealer better than a market, and people remember what surprised them. Now and then the clock will show you something of yours in another year: buy it back, or tell somebody whose it is. The café takes a picture for supper, and the concierge one against the rent, and what you've eaten hangs on the wall."
+ },
+ {
   "title": "Skills",
   "text": "Six skills, from 1 to 10: Painting, Poetry, Music, Prose, Commerce and Charm. Your work raises your craft; talking raises Charm; and at home you can always practise any of them (the mirror for Charm, a sketchbook for Painting…). Stories wait for the right skill: the journal shows each one with your level beside it, and the Skills page of the stats hub puts the skills your story needs first. Some decisions have an extra option locked behind a skill: you can see it, and what it needs, before you can take it. Higher levels also open new things to do, as in the Sims: free suppers once you have the Charm for it, a drawing class to teach, verses written to order, a column for a little paper, the long poem. Each skill opens something at levels 3, 5 and 7; the level-up message says what, and the Skills page shows the next one. How you feel matters: you learn a quarter faster while inspired, and slower when exhausted or hungry (the Skills page says when). Some choices open with friendship instead: ask Zola for a loan only once he's a real friend. Promotions need skills too: your craft about one level below the rank, and from rank 4 a second skill (usually Charm). With the experience but not the skill, the promotion waits, and comes through the moment the skill does. The journal's Skills tab (J) gathers it all in one place: levels, what each skill has opened and what's still locked, and what your story and your next promotion are waiting on. Some people will teach you, once you're friends (30): Pissarro and Cormon in painting, Banville and Verlaine in poetry, Zola and Stein in prose, and others. A two-hour lesson is worth a good morning's work, once a day per teacher, and nobody can take you past their own level."
  },
@@ -24,12 +32,24 @@
   "text": "Friendship, romance and rivalry grow by talking, helping and arguing. People ask for commissions; from rank 7 you can teach an apprentice. A rival sharpens your work, but can take your medal."
  },
  {
+  "title": "Your table",
+  "text": "The table outside the café is yours. From six in the evening your friends come and sit at it, five at most, and you can ask somebody to join. They hear what you do. Some decisions please one chair and empty another, and an empty chair can be mended if you go and talk. A full table is good for your spirits, and friends speak up for you where it counts."
+ },
+ {
+  "title": "Saturday, and the nail",
+  "text": "There's a nail in the café wall. On Saturdays from four o'clock one of your works can hang on it, and five people say what they think: a painter, a butcher, a friend, the back of the room, and that week's judge. Say something first, or say nothing. On Sunday a paper of one sheet, Le Clou, prints the verdict and tells you who's judging next, and what they like."
+ },
+ {
   "title": "Paris through the clock",
-  "text": "Once the café clock is open to you, it leads to other Parises: 1872, 1874, 1887, 1925 and 1971. Your work and money come along; prices, climate and company change."
+  "text": "Once the café clock is open to you, it leads to other Parises: 1872, 1874, 1887, 1925, 1929, 1947 and 1971. Your work and money come along; prices, climate and company change. Leave something in one year and look for it in another: a tree outside the café, your initials under a table, a letter in a bookstall."
  },
  {
   "title": "Endings",
-  "text": "Your memoirs fill up as you live, and open with your life so far. When you're ready, Retire in Settings closes the life with an epilogue, and the title screen keeps it among your past lives."
+  "text": "Your memoirs fill up as you live, and open with your life so far. Once the café clock is open and you've made a few things, Ondine will hang what's left of them in the back room, in 1971: walk round it, look closely, read the visitors' book, keep the poster. Then go back and change it, or end the life there. Settings has Retire as well. The title screen keeps your past lives, and their exhibitions."
+ },
+ {
+  "title": "Evenings",
+  "text": "Finish a life's story and an evening opens, on the title screen and at Ondine's: a night that two or three of these people shared, from any chair at the table. What you choose in one chair is what the others see when you sit in theirs. A card at the end says what really happened."
  },
  {
   "title": "Settings",
@@ -45,6 +65,6 @@
  },
  {
   "title": "Hard nights",
-  "text": "Every life in this game has an inner demon: despair, doubt, the bottle, loneliness. It comes at a turning point of the story and again on bad nights, and waits at home until you face it. Dodge what it whispers and answer with what that person really had: their work, their friends. Losing never ends a life: you collapse, someone comes, and the night is lost. If you're struggling yourself, talk to someone: in the US you can call or text 988; elsewhere, findahelpline.com lists free, confidential lines."
+  "text": "Every life in this game has an inner demon: despair, doubt, the bottle, loneliness. It comes at a turning point of the story and again on bad nights, and waits at home until you face it. Dodge what it whispers and answer with what that person really had: their work, their friends. Losing never ends a life: you collapse, someone comes, and the night is lost. Late at night it may offer you a bargain instead: the work of your life in exchange for your sleep. It's lying, and you can catch it out. If you're struggling yourself, talk to someone: in the US you can call or text 988; elsewhere, findahelpline.com lists free, confidential lines."
  }
 ]

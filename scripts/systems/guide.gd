@@ -9,8 +9,8 @@ const GAP_MINUTES := 120
 
 
 static func check() -> void:
-	if not Game.hints_enabled or not Game.running:
-		return
+	if not Game.hints_enabled or not Game.running or Game.first_steps.get("on", false):
+		return   # day 248: the first steps say one thing at a time, and it isn't this
 	var now := Game.day * 1440 + Game.minute
 	if Game.last_hint_at >= 0 and now - Game.last_hint_at < GAP_MINUTES:
 		return

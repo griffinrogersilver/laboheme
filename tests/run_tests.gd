@@ -28,6 +28,51 @@ const Keybinds = preload("res://scripts/systems/keybinds.gd")
 const WeatherFxScript = preload("res://scripts/world/weather_fx.gd")
 const Help = preload("res://scripts/systems/help.gd")
 
+## In the order they run. A new test function goes in here, or better, in a file of its own in
+## tests/suites, which is found by itself.
+const TESTS := [
+	"test_data_loaded", "test_leveling_curve", "test_every_character_starts", "test_needs_and_time",
+	"test_every_career_action", "test_economy_sell_and_rent", "test_plot_engine", "test_lost_hours_complete",
+	"test_travel_and_bard_evolution", "test_save_roundtrip", "test_schedules_and_routes", "test_audio",
+	"test_balance", "test_furniture", "test_weather", "test_relationships", "test_custom_story",
+	"test_engine_balance", "test_market", "test_story_choices", "test_settings_and_input", "test_memoirs",
+	"test_exhibitions", "test_commissions", "test_guide", "test_critics", "test_biography", "test_apprentice",
+	"test_past_lives", "test_critic_memory", "test_loans", "test_season_review", "test_opening_stall",
+	"test_lives_filter", "test_rival_entries", "test_vernissage", "test_works_advice", "test_collection_market",
+	"test_rival_fame", "test_calendar", "test_codas", "test_keybinds", "test_fx_toggle", "test_pad_rebind",
+	"test_life_numbers", "test_lives_numbers", "test_help", "test_save_slots", "test_action_providers",
+	"test_journal_sections", "test_ui_components", "test_state_fields", "test_scene_data", "test_history",
+	"test_homes", "test_era_1947", "test_picasso", "test_dali", "test_card_game", "test_history_in_eras",
+	"test_hard_times", "test_scene_travel", "test_giverny", "test_montmartre", "test_auvers",
+	"test_valadon_baker", "test_lautrec", "test_satie", "test_street_detail", "test_montparnasse",
+	"test_les_halles", "test_latin_quarter", "test_village_detail", "test_left_bank_story", "test_prop_glow",
+	"test_contact_sheets", "test_cezanne", "test_colette", "test_iron_tower", "test_after_the_fire",
+	"test_guest_objectives", "test_biguine", "test_the_hanging", "test_montparnasse_1971", "test_marais",
+	"test_flaneur", "test_kiki", "test_renoir", "test_life_threads", "test_later_chapters",
+	"test_later_chapters_2", "test_later_chapters_3", "test_lasting_choices", "test_lasting_choices_2",
+	"test_lasting_choices_3", "test_lasting_choices_4", "test_chapter_choices", "test_deeper_1", "test_deeper_2",
+	"test_deeper_3", "test_deeper_4", "test_deeper_5", "test_deeper_6", "test_deeper_7", "test_kerlan",
+	"test_montmartre_1925_map", "test_satie_1925", "test_life_places", "test_life_places_3", "test_life_places_4",
+	"test_life_places_5", "test_skill_gates", "test_skill_unlocks", "test_learning_mood", "test_friendship_gates",
+	"test_promotion_skills", "test_skill_book", "test_mentors", "test_later_chapters_day194", "test_kiki_1947",
+	"test_dali_1971", "test_life_places_6", "test_life_places_7", "test_gallery", "test_street_life",
+	"test_vignettes", "test_own_scenes", "test_own_life_depth", "test_routines", "test_cafe_job",
+	"test_close_lines", "test_lines_by_era", "test_shadows", "test_keepsakes", "test_posters", "test_birthdays",
+	"test_overheard", "test_winter_scarves", "test_favours", "test_night_shutters", "test_sunday_closing",
+	"test_rain_hurry", "test_halles_dawn", "test_gossip_about_you", "test_children", "test_timelines",
+	"test_terrace_drinks", "test_pets", "test_android_input", "test_ground_picture", "test_textures_are_shared",
+	"test_day_238_fixes", "test_travel_places", "test_resume_file", "test_any_screen_shape", "test_touch_buttons",
+	"test_sandwich_men", "test_reveillon", "test_bouquinistes_shut", "test_met_anniversaries", "test_world_soak",
+	"test_river_mist", "test_barrel_organ", "test_errands_on_hud", "test_gift_likes", "test_gifts",
+	"test_places_known", "test_postman", "test_diary_by_day", "test_lamp_moths", "test_vendanges",
+	"test_autumn_festivals", "test_regulars", "test_chimney_smoke", "test_sunday_promenade", "test_first_met",
+	"test_anglers", "test_lamp_colours", "test_evening_couples", "test_autobus", "test_weather_talk",
+	"test_morning_sweepers", "test_parasols", "test_washing", "test_invitations", "test_era_fashion",
+	"test_church_bells", "test_summer_boaters", "test_papers_about_you", "test_dreams", "test_season_light",
+	"test_friend_greetings", "test_footprints", "test_activity_anim", "test_press", "test_seasonal_market",
+	"test_letters", "test_era_looks", "test_festivals", "test_demons", "test_playthroughs",
+]
+
 var passed := 0
 var failed := 0
 var failures: Array = []
@@ -41,208 +86,26 @@ func _ready() -> void:
 	for p in [SaveLoad.unlock_path, "user://gallery_test.json"]:
 		if FileAccess.file_exists(p):
 			DirAccess.remove_absolute(p)
-	test_data_loaded()
-	test_leveling_curve()
-	test_every_character_starts()
-	test_needs_and_time()
-	test_every_career_action()
-	test_economy_sell_and_rent()
-	test_plot_engine()
-	test_lost_hours_complete()
-	test_travel_and_bard_evolution()
-	test_save_roundtrip()
-	test_schedules_and_routes()
-	test_audio()
-	test_balance()
-	test_furniture()
-	test_weather()
-	test_relationships()
-	test_custom_story()
-	test_engine_balance()
-	test_market()
-	test_story_choices()
-	test_settings_and_input()
-	test_memoirs()
-	test_exhibitions()
-	test_commissions()
-	test_guide()
-	test_critics()
-	test_biography()
-	test_apprentice()
-	test_past_lives()
-	test_critic_memory()
-	test_loans()
-	test_season_review()
-	test_opening_stall()
-	test_lives_filter()
-	test_rival_entries()
-	test_vernissage()
-	test_works_advice()
-	test_collection_market()
-	test_rival_fame()
-	test_calendar()
-	test_codas()
-	test_keybinds()
-	test_fx_toggle()
-	test_pad_rebind()
-	test_life_numbers()
-	test_lives_numbers()
-	test_help()
-	test_save_slots()
-	test_action_providers()
-	test_journal_sections()
-	test_ui_components()
-	test_state_fields()
-	test_scene_data()
-	test_history()
-	test_homes()
-	test_era_1947()
-	test_picasso()
-	test_dali()
-	test_card_game()
-	test_history_in_eras()
-	test_hard_times()
-	test_scene_travel()
-	test_giverny()
-	test_montmartre()
-	test_auvers()
-	test_valadon_baker()
-	test_lautrec()
-	test_satie()
-	test_street_detail()
-	test_montparnasse()
-	test_les_halles()
-	test_latin_quarter()
-	test_village_detail()
-	test_left_bank_story()
-	test_prop_glow()
-	test_contact_sheets()
-	test_cezanne()
-	test_colette()
-	test_iron_tower()
-	test_after_the_fire()
-	test_guest_objectives()
-	test_biguine()
-	test_the_hanging()
-	test_montparnasse_1971()
-	test_marais()
-	test_flaneur()
-	test_kiki()
-	test_renoir()
-	test_life_threads()
-	test_later_chapters()
-	test_later_chapters_2()
-	test_later_chapters_3()
-	test_lasting_choices()
-	test_lasting_choices_2()
-	test_lasting_choices_3()
-	test_lasting_choices_4()
-	test_chapter_choices()
-	test_deeper_1()
-	test_deeper_2()
-	test_deeper_3()
-	test_deeper_4()
-	test_deeper_5()
-	test_deeper_6()
-	test_deeper_7()
-	test_kerlan()
-	test_montmartre_1925_map()
-	test_satie_1925()
-	test_life_places()
-	test_life_places_3()
-	test_life_places_4()
-	test_life_places_5()
-	test_skill_gates()
-	test_skill_unlocks()
-	test_learning_mood()
-	test_friendship_gates()
-	test_promotion_skills()
-	test_skill_book()
-	test_mentors()
-	test_later_chapters_day194()
-	test_kiki_1947()
-	test_dali_1971()
-	test_life_places_6()
-	test_life_places_7()
-	test_gallery()
-	test_street_life()
-	test_vignettes()
-	test_own_scenes()
-	test_own_life_depth()
-	test_routines()
-	test_cafe_job()
-	test_close_lines()
-	test_lines_by_era()
-	test_shadows()
-	test_keepsakes()
-	test_posters()
-	test_birthdays()
-	test_overheard()
-	test_winter_scarves()
-	test_favours()
-	test_night_shutters()
-	test_sunday_closing()
-	test_rain_hurry()
-	test_halles_dawn()
-	test_gossip_about_you()
-	test_children()
-	test_timelines()
-	test_terrace_drinks()
-	test_pets()
-	test_android_input()
-	test_ground_picture()
-	test_textures_are_shared()
-	test_day_238_fixes()
-	test_travel_places()
-	test_resume_file()
-	test_any_screen_shape()
-	test_touch_buttons()
-	test_sandwich_men()
-	test_reveillon()
-	test_bouquinistes_shut()
-	test_met_anniversaries()
-	test_world_soak()
-	test_river_mist()
-	test_barrel_organ()
-	test_errands_on_hud()
-	test_gift_likes()
-	test_gifts()
-	test_places_known()
-	test_postman()
-	test_diary_by_day()
-	test_lamp_moths()
-	test_vendanges()
-	test_autumn_festivals()
-	test_regulars()
-	test_chimney_smoke()
-	test_sunday_promenade()
-	test_first_met()
-	test_anglers()
-	test_lamp_colours()
-	test_evening_couples()
-	test_autobus()
-	test_weather_talk()
-	test_morning_sweepers()
-	test_parasols()
-	test_washing()
-	test_invitations()
-	test_era_fashion()
-	test_church_bells()
-	test_summer_boaters()
-	test_papers_about_you()
-	test_dreams()
-	test_season_light()
-	test_friend_greetings()
-	test_footprints()
-	test_activity_anim()
-	test_press()
-	test_seasonal_market()
-	test_letters()
-	test_era_looks()
-
-	test_festivals()
-	test_demons()
-	test_playthroughs()
+	# Day 248: one at a time, with a frame in between, so that what a test closed is really gone. Before,
+	# every screen and map of the whole run stayed connected to the events until the very end, and
+	# each new day was announced to all of them: twenty minutes for what takes a few.
+	Game.set_process(false)   # and no time passes in between
+	var took: Array = []
+	for t in TESTS:
+		var from := Time.get_ticks_msec()
+		call(t)
+		took.append([Time.get_ticks_msec() - from, t])
+		for left in get_children():   # and what it forgot to close: two maps cost two and a half minutes
+			left.queue_free()
+		await get_tree().process_frame
+		await get_tree().process_frame
+	Game.set_process(true)
+	for s in load("res://tests/quick_runner.gd").suites():   # day 240: the newer suites, a file each
+		var from := Time.get_ticks_msec()
+		await load("res://tests/suites/%s.gd" % s).new().run(self)
+		took.append([Time.get_ticks_msec() - from, "suite " + s])
+	took.sort_custom(func(x, y): return x[0] > y[0])
+	print("SLOWEST " + ", ".join(PackedStringArray(took.slice(0, 12).map(func(x): return "%s %.1fs" % [x[1], x[0] / 1000.0]))))
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
@@ -1894,6 +1757,7 @@ func test_history() -> void:
 	check(occupation.get("year", 0) == 1940 and occupation.get("text", "").contains("Paris"), "Stein lives to see the Germans enter Paris")
 	check(not H.triggered(occupation), "the occupation waits for the end of her story")
 	Game.plot_state["stein"]["done"] = true
+	Game.plot_state["stein_1929"] = {"step": 0, "base": {}, "base_day": 1, "done": true}   # day 248: Bilignin comes first
 	var due: Array = H.due()
 	var ids: Array = due.map(func(c): return c["id"])
 	check(ids.has("stein_1940") and ids.has("stein_1946"), "after her story ends the war years arrive (%d cards)" % due.size())
@@ -2260,6 +2124,7 @@ func test_valadon_baker() -> void:
 	Game.ui_lock = 0
 	check(Game.era_id == "1925" and Game.career_id == "bard", "Josephine Baker starts on stage in 1925")
 	Game.plot_state["baker"]["done"] = true
+	Game.plot_state["baker_1947"] = {"step": 0, "base": {}, "base_day": 1, "done": true}
 	ids = H.due().map(func(c): return c["id"])
 	check(ids.has("jb_1939") and ids.has("jb_2021"), "the Resistance and the Panthéon follow her story")
 	Game.scene_id = "seine"
@@ -2495,6 +2360,7 @@ func test_cezanne() -> void:
 	Game.scene_id = "seine"
 	var H = load("res://scripts/systems/history.gd")
 	Game.plot_state["cezanne"]["done"] = true
+	Game.plot_state["cezanne_1874"] = {"step": 0, "base": {}, "base_day": 1, "done": true}
 	var ids: Array = H.due().map(func(c): return c["id"])
 	check(ids.has("cz_1874") and ids.has("cz_1906"), "the 1874 show and his death in Aix follow his story")
 	Game.ui_lock = 0
@@ -2514,6 +2380,7 @@ func test_colette() -> void:
 	check(found and Plots.current_step("colette").get("id", "") == "alone", "the Monte Carlo reviews, then writing alone")
 	var H = load("res://scripts/systems/history.gd")
 	Game.plot_state["colette"]["done"] = true
+	Game.plot_state["colette_1947"] = {"step": 0, "base": {}, "base_day": 1, "done": true}
 	var ids: Array = H.due().map(func(c): return c["id"])
 	check(ids.has("co_1935") and ids.has("co_1954"), "marriage to Maurice and the Palais-Royal follow")
 	Game.ui_lock = 0
@@ -2657,6 +2524,7 @@ func test_kiki() -> void:
 	check(names.has("kiki"), "Kiki is still in 1929's people list for others to meet")
 	var H = load("res://scripts/systems/history.gd")
 	Game.plot_state["kiki"]["done"] = true
+	Game.plot_state["kiki_1947"] = {"step": 0, "base": {}, "base_day": 1, "done": true}
 	var ids: Array = H.due().map(func(c): return c["id"])
 	check(ids.has("kk_1953"), "Thiais follows her story")
 	Game.ui_lock = 0
@@ -3916,10 +3784,11 @@ func test_press() -> void:
 	Game.new_game("custom", {"name": "Lecteur", "career": "poet", "era": "1887"})
 	Game.ui_lock = 0
 	Game.day = 1
-	var a: String = PR.today()
-	Game.day = 2
-	check(a != "" and PR.today() != a and PR.morning() != "", "a different headline each morning")
+	var a: String = PR.morning()
+	check(a != "" and PR.today() == a, "the first headline on the first morning")
 	check(String(Game.log_lines.back()).contains("papers"), "and it goes in the log")
+	Game.day = 5
+	check(PR.morning() != a and PR.today() != a, "and the next one a few days later")
 	Game.day = 1
 	Game.ui_lock = 0
 

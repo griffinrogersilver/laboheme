@@ -6,7 +6,7 @@
   "tagline": "Verse and rebellion after the Commune",
   "description": "A year after the Commune was crushed, Paris is rebuilding. Poets meet in back rooms and fight about the future of verse.",
   "price_mult": 1.0,
-  "rent": 18,
+  "rent": 32,
   "palette": {
    "street": "#6b6560",
    "quay": "#8f8574",
@@ -54,7 +54,7 @@
   "tagline": "Light, rejection and the first independent show",
   "description": "The official Salon keeps rejecting the young painters of light. They plan an exhibition of their own.",
   "price_mult": 1.05,
-  "rent": 20,
+  "rent": 36,
   "palette": {
    "street": "#77706a",
    "quay": "#a09682",
@@ -104,7 +104,7 @@
   "tagline": "Windmills, cabarets and colour",
   "description": "Montmartre is still half village: windmills, vineyards, cheap rooms and the cabarets of the boulevard de Clichy.",
   "price_mult": 1.1,
-  "rent": 22,
+  "rent": 40,
   "palette": {
    "street": "#7a7068",
    "quay": "#a89a80",
@@ -153,7 +153,7 @@
   "tagline": "Jazz, expatriates and the Lost Generation",
   "description": "The dollar is strong and Montparnasse is full of Americans. Jazz plays until dawn.",
   "price_mult": 2.4,
-  "rent": 50,
+  "rent": 90,
   "palette": {
    "street": "#5f5d5c",
    "quay": "#9a9080",
@@ -210,7 +210,7 @@
   "tagline": "La Coupole, the Surrealists, and the last good year before the crash",
   "description": "Montparnasse is the centre of the art world. La Coupole seats four hundred and is full every night; the Surrealists meet at the Café Cyrano and excommunicate one another; the first talking pictures arrive. In October, Wall Street falls.",
   "price_mult": 2.8,
-  "rent": 55,
+  "rent": 100,
   "palette": {
    "street": "#625e5a",
    "quay": "#9c9282",
@@ -258,7 +258,7 @@
   "tagline": "Existentialists, jazz cellars and the cold after the war",
   "description": "The war is over but bread is still rationed and the winter was the coldest in memory. In the cafés of Saint-Germain people argue about freedom; in the cellars they dance to bebop until dawn.",
   "price_mult": 4.0,
-  "rent": 80,
+  "rent": 145,
   "palette": {
    "street": "#5c5a5a",
    "quay": "#948c80",
@@ -305,7 +305,7 @@
   "tagline": "Long hair, protest posters and rock 'n' roll",
   "description": "Three years after May '68. The Marais is crumbling and cheap; rock clubs run all night on the Left Bank.",
   "price_mult": 6.0,
-  "rent": 110,
+  "rent": 200,
   "palette": {
    "street": "#5a5a5e",
    "quay": "#9a9488",

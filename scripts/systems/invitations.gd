@@ -33,6 +33,8 @@ static func closest() -> String:
 	var best := ""
 	for id in Game.relationships:
 		var n: Dictionary = Data.npcs.get(id, {})
+		if n.get("character", "") == Game.character_id and Game.character_id != "":
+			continue   # one doesn't ask oneself
 		if Game.relationship(id) >= REVEILLON_FRIEND and n.get("eras", []).has(Game.era_id) and String(n.get("haunt", "")) not in ["", "home"]:
 			if best == "" or Game.relationship(id) > Game.relationship(best):
 				best = id

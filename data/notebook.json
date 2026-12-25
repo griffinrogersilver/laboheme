@@ -1,0 +1,525 @@
+{
+ "note": "Day 240: a writer's or singer's notebook (systems/notebook.gd). Besides what's overheard and what people say, there is always the weather, the hour, the place and your own state to write down. Every line here is the game's own. Using overheard café talk as verse is a real practice: Apollinaire did it in 'Lundi rue Christine' (1913); see docs/HISTORY.md.",
+ "weather": {
+  "clear": [
+   [
+    "The sky has nothing to declare.",
+    "Nothing to Declare",
+    "light"
+   ],
+   [
+    "Clear enough to see who owes whom.",
+    "Clear Enough",
+    "money"
+   ],
+   [
+    "Blue all the way up, and nobody looking.",
+    "All the Way Up",
+    "light"
+   ]
+  ],
+  "cloudy": [
+   [
+    "The sky is a lid somebody forgot to lift.",
+    "The Lid",
+    "city"
+   ],
+   [
+    "Grey, like a letter before you open it.",
+    "Grey Letter",
+    "city"
+   ]
+  ],
+  "rain": [
+   [
+    "The rain reads every roof twice.",
+    "Rain, Read Twice",
+    "water"
+   ],
+   [
+    "Rain on the zinc, all night, looking for a way in.",
+    "A Way In",
+    "water"
+   ],
+   [
+    "The gutters are singing in a language they learned from drains.",
+    "Gutter Song",
+    "water"
+   ]
+  ],
+  "storm": [
+   [
+    "Thunder moves its furniture on the floor above.",
+    "The Floor Above",
+    "night"
+   ],
+   [
+    "Every window in the street blinks at once.",
+    "Every Window",
+    "night"
+   ]
+  ],
+  "fog": [
+   [
+    "The far bank has been cancelled.",
+    "Cancelled",
+    "water"
+   ],
+   [
+    "Fog, and a cough inside it.",
+    "A Cough in the Fog",
+    "city"
+   ],
+   [
+    "The lamps wear their fog like a scarf.",
+    "Lamp with Scarf",
+    "light"
+   ]
+  ],
+  "snow": [
+   [
+    "Snow has covered the names of the streets.",
+    "No Street Names",
+    "city"
+   ],
+   [
+    "Tonight the city whispers, and means it.",
+    "And Means It",
+    "night"
+   ]
+  ],
+  "heat": [
+   [
+    "Even the statues have sat down.",
+    "Sitting Statues",
+    "city"
+   ],
+   [
+    "The tar takes the print of every shoe.",
+    "Tar",
+    "city"
+   ]
+  ]
+ },
+ "hour": [
+  [
+   0,
+   300,
+   [
+    [
+     "Three o'clock. Only the bakers and the guilty.",
+     "Bakers and the Guilty",
+     "night"
+    ],
+    [
+     "The last cab has gone home to its horse.",
+     "The Last Cab",
+     "night"
+    ]
+   ]
+  ],
+  [
+   300,
+   480,
+   [
+    [
+     "The first carts, and a cabbage loose in the road.",
+     "Loose Cabbage",
+     "work"
+    ],
+    [
+     "Morning comes up the stairs without knocking.",
+     "Without Knocking",
+     "light"
+    ]
+   ]
+  ],
+  [
+   480,
+   720,
+   [
+    [
+     "Shutters go up all down the street, like eyelids.",
+     "Shutters",
+     "city"
+    ],
+    [
+     "Someone is beating a carpet as if it had lied.",
+     "The Carpet",
+     "work"
+    ]
+   ]
+  ],
+  [
+   720,
+   900,
+   [
+    [
+     "Noon drops its bells on everyone alike.",
+     "Bells for Everyone",
+     "city"
+    ],
+    [
+     "Soup on every landing, a floor apart.",
+     "Soup on Every Landing",
+     "hunger"
+    ]
+   ]
+  ],
+  [
+   900,
+   1080,
+   [
+    [
+     "Four o'clock is an hour for people with chairs.",
+     "People with Chairs",
+     "money"
+    ],
+    [
+     "The afternoon leans on the counter and orders nothing.",
+     "Orders Nothing",
+     "drink"
+    ]
+   ]
+  ],
+  [
+   1080,
+   1230,
+   [
+    [
+     "The light goes down the street, turning off the gold.",
+     "Turning Off the Gold",
+     "light"
+    ],
+    [
+     "Everybody is walking home except the people who aren't.",
+     "Except the People Who Aren't",
+     "love"
+    ]
+   ]
+  ],
+  [
+   1230,
+   1440,
+   [
+    [
+     "One lit window, five floors up. Not mine.",
+     "Not Mine",
+     "love"
+    ],
+    [
+     "The night has a pocket, and we are all in it.",
+     "The Night's Pocket",
+     "night"
+    ]
+   ]
+  ]
+ ],
+ "place": {
+  "home": [
+   [
+    "The bed is a boat with a leak in it.",
+    "Boat with a Leak",
+    "night"
+   ],
+   [
+    "My room has one chair, and I am not in it.",
+    "One Chair",
+    "hunger"
+   ],
+   [
+    "Six floors nearer to God, and he doesn't call either.",
+    "Six Floors Nearer",
+    "death"
+   ]
+  ],
+  "cafe": [
+   [
+    "A cup can last three hours, if you're polite to it.",
+    "Polite to a Cup",
+    "drink"
+   ],
+   [
+    "The waiter knows what I owe, and brings it with the coffee.",
+    "With the Coffee",
+    "money"
+   ],
+   [
+    "Every mirror in here has seen worse.",
+    "Every Mirror",
+    "drink"
+   ]
+  ],
+  "park": [
+   [
+    "The chairs in the park face each other, as if we'd quarrelled.",
+    "Chairs in the Park",
+    "love"
+   ],
+   [
+    "A child has sailed his hat to the middle of the pond.",
+    "The Hat",
+    "water"
+   ],
+   [
+    "Two old men are playing at not dying, and one is winning.",
+    "One Is Winning",
+    "death"
+   ]
+  ],
+  "quay": [
+   [
+    "The bookstalls are shut like oysters.",
+    "Like Oysters",
+    "water"
+   ],
+   [
+    "The river takes everybody's side in turn.",
+    "Everybody's Side",
+    "water"
+   ],
+   [
+    "Someone is fishing for something that isn't fish.",
+    "Not Fish",
+    "water"
+   ]
+  ],
+  "cabaret": [
+   [
+    "The piano has lost two teeth and all its shame.",
+    "Two Teeth",
+    "drink"
+   ]
+  ],
+  "bookshop": [
+   [
+    "All these spines, and none of them stands up for me.",
+    "Spines",
+    "work"
+   ]
+  ],
+  "salon": [
+   [
+    "Everyone here has read the book they're wearing.",
+    "The Book They're Wearing",
+    "money"
+   ]
+  ],
+  "": [
+   [
+    "I have written the name of this place on my cuff.",
+    "On My Cuff",
+    "city"
+   ],
+   [
+    "Nothing happened here, and I was there.",
+    "I Was There",
+    "city"
+   ]
+  ]
+ },
+ "season": {
+  "Spring": [
+   [
+    "The chestnuts have lit all their candles for nobody.",
+    "For Nobody",
+    "love"
+   ]
+  ],
+  "Summer": [
+   [
+    "The whole street sleeps with its mouth open.",
+    "With Its Mouth Open",
+    "night"
+   ]
+  ],
+  "Autumn": [
+   [
+    "The trees are paying what they owe.",
+    "What They Owe",
+    "money"
+   ]
+  ],
+  "Winter": [
+   [
+    "My breath goes out ahead of me, to see if it's safe.",
+    "Ahead of Me",
+    "death"
+   ]
+  ]
+ },
+ "state": {
+  "starved": [
+   [
+    "I read menus the way other men read love letters.",
+    "Menus",
+    "hunger"
+   ],
+   [
+    "I have had the smell of bread for supper.",
+    "The Smell of Bread",
+    "hunger"
+   ]
+  ],
+  "worn": [
+   [
+    "I have been awake so long that the clock looks away.",
+    "The Clock Looks Away",
+    "night"
+   ]
+  ],
+  "low": [
+   [
+    "Some days the door is too heavy, and it opens outward.",
+    "Opens Outward",
+    "death"
+   ]
+  ],
+  "good": [
+   [
+    "I owe nobody anything until Friday.",
+    "Until Friday",
+    "money"
+   ],
+   [
+    "Today even my shoes agree with me.",
+    "My Shoes Agree",
+    "love"
+   ]
+  ]
+ },
+ "themes": {
+  "money": [
+   "franc",
+   "sou",
+   "sous",
+   "rent",
+   "pay",
+   "paid",
+   "sell",
+   "sold",
+   "buy",
+   "bought",
+   "debt",
+   "owe",
+   "money",
+   "price",
+   "dealer",
+   "purse",
+   "cheap"
+  ],
+  "drink": [
+   "absinthe",
+   "wine",
+   "drink",
+   "glass",
+   "bottle",
+   "beer",
+   "bar",
+   "café",
+   "coffee",
+   "drunk",
+   "brandy"
+  ],
+  "love": [
+   "love",
+   "kiss",
+   "marry",
+   "wife",
+   "husband",
+   "heart",
+   "jealous",
+   "darling",
+   "letter"
+  ],
+  "night": [
+   "night",
+   "dark",
+   "sleep",
+   "dream",
+   "midnight",
+   "moon",
+   "lamp"
+  ],
+  "death": [
+   "dead",
+   "death",
+   "die",
+   "died",
+   "grave",
+   "war",
+   "funeral",
+   "hospital",
+   "ghost"
+  ],
+  "water": [
+   "river",
+   "rain",
+   "water",
+   "boat",
+   "seine",
+   "sea",
+   "bridge"
+  ],
+  "work": [
+   "paint",
+   "canvas",
+   "write",
+   "poem",
+   "verse",
+   "book",
+   "play",
+   "sing",
+   "song",
+   "music",
+   "rehearse",
+   "work",
+   "page",
+   "chapter",
+   "picture"
+  ],
+  "hunger": [
+   "eat",
+   "soup",
+   "bread",
+   "supper",
+   "dinner",
+   "hungry",
+   "meal",
+   "lunch",
+   "kitchen"
+  ],
+  "city": [
+   "paris",
+   "street",
+   "quarter",
+   "city",
+   "roof",
+   "boulevard",
+   "neighbour",
+   "concierge",
+   "police"
+  ],
+  "light": [
+   "light",
+   "sun",
+   "colour",
+   "blue",
+   "yellow",
+   "sky",
+   "white"
+  ]
+ },
+ "theme_names": {
+  "money": "money",
+  "drink": "drink",
+  "love": "love",
+  "night": "night",
+  "death": "the end of things",
+  "water": "water",
+  "work": "the work",
+  "hunger": "hunger",
+  "city": "the city",
+  "light": "light"
+ }
+}

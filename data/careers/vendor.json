@@ -90,7 +90,7 @@
    "label": "Buy ten crates wholesale",
    "location": "market",
    "minutes": 60,
-   "cost": 12,
+   "cost": 7,
    "special": "buy_stock",
    "xp": {
     "commerce": 4

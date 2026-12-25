@@ -15,10 +15,10 @@
    "dress": true
   },
   "lines": [
-   "Every café in Paris has a clock. Only mine remembers.",
-   "Inspiration is just time that someone noticed.",
+   "Heures perdues. It means spare time. It also means what it says.",
+   "Every café has a clock. Mine is the only one that's sorry.",
    "Sit. The tea is from a year that hasn't happened yet.",
-   "You look like someone who has misplaced an hour or two."
+   "People ask me to change things. I keep a ledger. It isn't the same trade."
   ],
   "schedule": "fixed",
   "home": {
@@ -27,9 +27,9 @@
   }
  },
  {
-  "id": "tictac",
-  "name": "Monsieur Tic-Tac",
-  "role": "A grey gentleman with a pocket watch",
+  "id": "personne",
+  "name": "Madame Personne",
+  "role": "A woman with a portfolio",
   "eras": [
    "all"
   ],
@@ -37,21 +37,36 @@
   "historical": false,
   "requires_flag": "clock_unlocked",
   "look": {
-   "skin": "#c8c8c8",
-   "hair": "#8a8a90",
-   "coat": "#5a5a62",
-   "hat": "#3a3a42",
-   "pants": "#4a4a52"
+   "skin": "#d9c6b8",
+   "hair": "#b8b4b0",
+   "coat": "#6f7a80",
+   "dress": true
   },
   "lines": [
-   "Paris was perfect once. I intend to keep it that way. Forever.",
-   "Every masterpiece is a moment someone failed to stop.",
-   "Your little poems leak time, you know. Terribly untidy.",
-   "Tick. Tock. I collect hours the way your friends collect debts."
+   "I had a good eye for grey. You'd be surprised how few people have.",
+   "Don't get up. People don't, as a rule.",
+   "They've built a bank on my studio. It's a very good bank.",
+   "You've paint on your cuff. Leave it. It's how I'd know you.",
+   "If you're throwing that away, may I?"
+  ],
+  "lines_close": [
+   "I had a show once. It was on a Tuesday, and there was a strike. You'd have liked it.",
+   "I can tell you what I do with them. I look at them. In order, one a day. Then I start again."
+  ],
+  "lines_if": [
+   {
+    "flag": "ending_named",
+    "lines": [
+     "A boy asked me the way this morning. He waited for the answer.",
+     "Vial, with a V. You did the V very well, considering.",
+     "I've put your things where it's dry.",
+     "I bought a tube of blue. I'd forgotten what a nuisance it is."
+    ]
+   }
   ],
   "schedule": "fixed",
   "home": {
-   "address": "Inside the café clock, they say",
+   "address": "She has never said",
    "door": "horloge"
   }
  },

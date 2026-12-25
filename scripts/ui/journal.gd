@@ -18,6 +18,7 @@ const Timelines = preload("res://scripts/systems/timelines.gd")
 const Overheard = preload("res://scripts/systems/overheard.gd")
 const Routines = preload("res://scripts/systems/routines.gd")
 const Demons = preload("res://scripts/systems/demons.gd")
+const WorksWall = preload("res://scripts/ui/works_wall.gd")
 
 var _text: RichTextLabel
 var _tab := "life"
@@ -28,6 +29,7 @@ func _panel_size() -> Vector2:
 
 
 func open_journal() -> void:
+	Game.bump("read_journal")
 	open_modal()
 	_build()
 
@@ -43,6 +45,12 @@ func _build() -> void:
 		tabs.add_child(b)
 	tabs.add_child(UiKit.button("Save (F5)", func(): Game.save_game()))
 	tabs.add_child(UiKit.button("Close", close_modal))
+	if _tab == "works":   # day 240: a wall, not a list
+		var wall := WorksWall.new()
+		body.add_child(wall)
+		wall.show_wall(work_advice)
+		body.add_child(UiKit.label("Sold so far: %d works · Earned %d ₣" % [Game.count("sell_any"), Game.count("earned")], 7, UiKit.DIM))
+		return
 	_text = RichTextLabel.new()
 	_text.bbcode_enabled = true
 	_text.custom_minimum_size = Vector2(548, 270)

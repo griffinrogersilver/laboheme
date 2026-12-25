@@ -3,6 +3,7 @@ extends Node2D
 ## 2.5 seconds, when you pass within earshot.
 
 const Overheard = preload("res://scripts/systems/overheard.gd")
+const Notebook = preload("res://scripts/systems/notebook.gd")
 const EARSHOT := 70.0
 const CLOSE := 56.0
 const LINE_TIME := 2.5
@@ -91,6 +92,7 @@ func _show() -> void:
 		add_child(_label)
 	var line := String(_lines[0])
 	var s := _speaker_for(line)
+	Notebook.hear(line, String(Data.npcs.get(s.npc_id, {}).get("name", "")) if s != null else "")   # day 240
 	_label.text = "“%s”" % line.get_slice(":", 1).strip_edges() if line.contains(":") else line
 	_label.position = (s.position if s != null else world.player.position) + Vector2(-80, -34)
 	_label.visible = true

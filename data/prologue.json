@@ -1,0 +1,89 @@
+{
+ "note": "Day 248: the first ten minutes (ui/prologue.gd, systems/first_steps.gd). A flea market in 1971, something in a frame that nobody can make out any more, and three ways to find out whose it was. All of it is invented. The first thing the player makes turns out to be what was in the frame.",
+ "market": {
+  "place": "Paris, 1971. The flea market at Saint-Ouen. It's raining on everything equally.",
+  "text": "You came for a saucepan. There's a tray of radishes on a corner of the stall, and something in a frame is holding the tray up.",
+  "go": "Pull it out",
+  "dealer": "“Five francs,” says the man. “Three, if you don't want to hear about it.”",
+  "pay": "Give him three"
+ },
+ "wipe": {
+  "go": "Wipe it with your sleeve",
+  "text": "It's in a frame, under glass, or what used to be glass. It might be a picture. It might be a page. Somebody once thought it was worth keeping.",
+  "found": [
+   "Soot.",
+   "Soup, quite possibly.",
+   "Some blue. Nobody puts blue there by accident.",
+   "That's as far as it goes. The rest is gone: a flood, or a fire, or a nephew with a van. There was a name in the corner once. There's half a letter left."
+  ],
+  "done": "Take it somewhere dry"
+ },
+ "cafe": {
+  "text": "On the lower boulevard there's a café that you'd swear wasn't there yesterday. The woman behind the counter holds out both hands for it, as one does for a cat.",
+  "give": "Give it to her",
+  "more": "“Somebody has looked after this,” she says. “Not well. Look, they've stuffed the back.” She gives the frame a shake, and three things fall out on the counter.",
+  "go": "Look at them"
+ },
+ "three": {
+  "text": "“People do that,” she says. “They put the thing they can't throw away behind the thing they can't throw away.” One of these will tell you whose it was.",
+  "items": [
+   {
+    "life": "van_gogh",
+    "thing": "bill",
+    "head": "A bill for paint",
+    "text": "Blue and yellow, a great many tubes. Père Tanguy, rue Clauzel, 1887. It hasn't been paid."
+   },
+   {
+    "life": "colette",
+    "thing": "page",
+    "head": "A blue page",
+    "text": "A woman's handwriting, 1925. Eleven words are crossed out, and a cat has walked across the rest."
+   },
+   {
+    "life": "baker",
+    "thing": "feather",
+    "head": "A pink feather",
+    "text": "From the Théâtre des Champs-Élysées, 1925. It won't lie flat. It never did."
+   }
+  ],
+  "other": "Somebody else's",
+  "other_text": "It could be somebody else's altogether. There were a great many people in Paris."
+ },
+ "clock": {
+  "text": "“So whose is it?” you ask. “I couldn't say,” says the woman, and looks up at the clock. It has thirteen numbers. “You could go and find out.”",
+  "go": "Go and find out",
+  "who": {
+   "van_gogh": [
+    "Paris, 1887. You are Vincent van Gogh.",
+    "You'll be thirty-four on Friday. Your brother sells other people's pictures for a living, and has never managed to sell one of yours. You have twenty francs. They're his."
+   ],
+   "colette": [
+    "Paris, 1925. You are Colette.",
+    "You're fifty-two, everybody has read you, and your second marriage is over. You have forty francs, a cat, and a chapter that won't start."
+   ],
+   "baker": [
+    "Paris, 1925. You are Josephine Baker.",
+    "You're nineteen, and you got off the boat yesterday. Nobody here knows your name. That's their problem, and it won't last."
+   ]
+  },
+  "begin": "Begin"
+ },
+ "reveal": {
+  "place": "Paris, 1971. The café.",
+  "place_1971": "Paris, 1971. The café, somewhat later.",
+  "painting": "The woman behind the counter has been at the glass with half a potato. It's an old trick. “There,” she says. “Now one can see it.”",
+  "paper": "The woman behind the counter has been at the glass with half a potato. It's an old trick. “There,” she says. “Now one can read it.”",
+  "song": "The woman behind the counter has been at the glass with half a potato. It's an old trick. “There,” she says, and hums a bit of it.",
+  "look": "Look",
+  "yours": "“{title}”, {year}. You know every inch of it. You finished it an hour ago.",
+  "yours_paper": "“{title}”, {year}. You know every word of it. You finished it an hour ago.",
+  "bought": "{artist}'s “{title}”, {year}. You know it at once. You bought it an hour ago.",
+  "on": "Go on",
+  "so_far": "It got as far as a tray of radishes. It might have got further: somebody might have kept it dry, or missed it, or known whose it was. That's up to you now.",
+  "closing": "You can't change history. Only what it keeps.",
+  "go": "Go back to {year}",
+  "go_1971": "Go back"
+ },
+ "skip": "Skip this",
+ "again": "How it begins"
+}

@@ -580,6 +580,61 @@ café can play it.
   repaint them all (Wikipedia, "Pillar box" and "Post box").
 - The El's cars were brown and orange from about 1939 into the 1950s (chicago-l.org, "Liveries").
 
+## Days 240–248: the ten ideas
+
+Everything the player makes, and everything that happens to it, is invented. These are the facts the ten
+ideas stand on, and where they were looked up (24 and 25 December 2026).
+
+**Paying in pictures (day 242).** Père Tanguy took canvases for paint (Musée Rodin's notice of Van Gogh's
+portrait of him). Agostina Segatori's Café du Tambourin showed Van Gogh's pictures, and he and Segatori
+quarrelled when it failed (vangoghletters.org, letter 571 and its notes). Monet destroyed at least fifteen
+canvases before his exhibition of 1909, in May 1908 (press reports of the day): the painted-over and burnt works
+of `legacy.json` lean on that habit.
+
+**The bargain (day 245).** "What really happened" is Van Gogh on his almond blossom: perhaps the best and
+most patient thing he had done, painted calmly; the next day he fell ill, and could hardly work for two
+months (vangoghletters.org, letters 857, 863 and 865, spring 1890). The game takes his side against the
+idea that misery makes the work.
+
+**The exhibition of 1971 (day 246).** Invented throughout. A visitors' book entry is signed only by
+invented people; nobody living then is quoted.
+
+**The evenings (day 247).** One card at the end of each says what's documented and what isn't.
+- *The Room in Brussels:* the police statements and the judgment in translation (mag4.net/Rimbaud, documents of
+  10–19 July 1873: the revolver, the wrist, twenty francs for the journey, the withdrawn complaint); the
+  hotel and its two rooms (La Libre Belgique, 5 February 2004; the plaque in the rue des Brasseurs). Verlaine
+  was let out on 16 January 1875. Rimbaud was eighteen by then and seventeen in the game's 1872; the two are
+  shown as poets who quarrel about money and leaving, and nothing else.
+- *The Night Before the Opening:* thirty artists, about 165 works, one franc, about 3,500 visitors (National
+  Gallery of Art, "1874: The Birth of Impressionism"; World History Encyclopedia; the First Impressionist
+  Exhibition on Wikipedia, also for Monet standing up for Cézanne). The hanging, Edmond Renoir's catalogue and
+  Count Doria's purchase of *The House of the Hanged Man* are from the standard account (Rewald), not looked up again.
+- *A Canvas in the Corner:* what Valadon told a writer in 1928 (Van Gogh Museum, *Contemporaries of Van
+  Gogh*, cat. 132, and the notes at artistsvangoghloved.com). Lautrec's offer of a duel was in Brussels in January 1890.
+- *Three in the Morning:* 14 January 1893, the proposal, the unsent letters (interlude.hk; Sartle; *The Common
+  Reader*, Washington University; Wikipedia, "Erik Satie"). The Auberge du Clou is where they knew each other from.
+- *A Question of Flames:* Hemingway's letters to Fitzgerald of about 24 and 28 November 1929 (Cambridge edition's
+  dates; texts and context in Bruccoli). By then Stein had parted with Cézanne's apples, so the picture over
+  the table is the portrait of Madame Cézanne.
+- *Stones in His Pockets:* the invited first showing on 6 June 1929 with Man Ray's film, Dalí in Figueres
+  (Johns Hopkins, Project MUSE 9780299284732), the stones (Centre Pompidou's focus on the film), the tangos and
+  *Tristan* (TCM), and the two makers' indignation at their success in *Mirador*, October 1929.
+- *Without a Coat:* the Vians' party of 12 December 1946 and the word "tartine-partie" (accounts after Beauvoir's
+  *La Force des choses* and Vian's biographers); Sartre's version from "Merleau-Ponty vivant". His tribute
+  to Camus is from *France-Observateur*, 7 January 1960, reworded.
+- *Four in the Morning, Rue Fontaine:* Chez Joséphine opened in 1926 (paris.fr). Kiki's exhibition was in
+  1927, and Baker's return at Bobino in April 1975.
+- *Half a Sandwich:* the "lost Paris tapes" are doubtful, and the card says so (Wikipedia, "The Lost Paris Tapes").
+
+**The first ten minutes (day 248).** The flea market and the café are invented. Tanguy's shop was in the
+rue Clauzel; *La Revue nègre* opened at the Théâtre des Champs-Élysées on 2 October 1925, about ten days
+after the company landed at Cherbourg; Colette was fifty-two and divorced from Henry de Jouvenel that April; Van
+Gogh turned thirty-four in March 1887 and lived with Theo, who sold pictures for Boussod, Valadon & Cie and
+couldn't sell his. The potato is an old way of cleaning a dirty picture. Don't: it does harm.
+
+**Names.** A search for a painter called Honorine Vial (the invented woman behind *What Survives*) found
+none. The judges, the paper *Le Clou* and its small ads are invented.
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.

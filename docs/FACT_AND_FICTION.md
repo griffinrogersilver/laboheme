@@ -23,7 +23,7 @@ These are the game's own rules. None of them happened.
 
 | What the game does | What's real |
 |---|---|
-| **The clock at the Café des Heures Perdues** lets you travel between eras, and Ondine, its keeper, runs her own storyline (*The Lost Hours*). | Fiction. The café, Ondine and time travel are invented. |
+| **The clock at the Café des Heures Perdues** lets you travel between eras, and Ondine, its keeper, runs her own storyline (*What Survives*). | Fiction. The café, Ondine and time travel are invented. |
 | **Each era is one street by the Seine.** In 1925, Le Dôme, Shakespeare and Company and 27 rue de Fleurus all sit on the same quay. | Interpretation. The places are real and correctly named for each era, but they were spread across Paris: Le Dôme in Montparnasse, Shakespeare and Company on rue de l'Odéon, Gertrude Stein near the Luxembourg Gardens. |
 | **The other quarters and villages** (Montparnasse, the Latin Quarter, Les Halles, Montmartre, Argenteuil, Auvers, Giverny) each fit on one screen. | Interpretation. The buildings and landmarks are real, but distances are squeezed and every façade faces you. Some neighbours are closer together than in life. |
 | **People from different eras can meet you**, because you can travel. | Fiction. Within one era, though, the people you meet really were in Paris at that time. |
@@ -33,7 +33,7 @@ These are the game's own rules. None of them happened.
 | **Life threads**: the bonds, allowances from home and debts that run beside each story. | The relationships, the money from home and the debts are real features of these lives. The sums are game numbers, and the cards they trigger paraphrase documented episodes. |
 | **Time is compressed.** Each life's story takes weeks or months of game time. | Interpretation. Some lives gather moments from neighbouring years into one era (see section 3). |
 | **The cards after a story ends** arrive together, as "the years pass". | The events on them are facts. Only their arrival together is a convenience. |
-| **The guest stories *After the Fire* (1872), *The Hanging* (1874), *The Iron Tower* (1887), *Left Bank* (1925), *Biguine* (1929), *Contact Sheets* (1947), *The Lost Hours* and the custom bohemian's life.** | Fiction. Their guides (Jeanne Fabre, Jules the framer's apprentice, Théo Barrault, Ruth Ames, Léon Dorval, Odile Marchal, Ondine) and plots are invented, set among real places and dated events. The artists' protest against the Eiffel Tower (*Le Temps*, February 1887) that Théo hears read aloud is real; so are the ruins of 1872, the deportations to New Caledonia (from May 1872) and the amnesty of 1880 in *After the Fire*; and La Coupole's basement dance hall with its Creole band (from December 1928) in *Biguine*; the 1874 exhibition at Nadar's old studio and Louis Leroy's mocking review in *Le Charivari* in *The Hanging*. |
+| **The guest stories *After the Fire* (1872), *The Hanging* (1874), *The Iron Tower* (1887), *Left Bank* (1925), *Biguine* (1929), *Contact Sheets* (1947), *What Survives* and the custom bohemian's life.** | Fiction. Their guides (Jeanne Fabre, Jules the framer's apprentice, Théo Barrault, Ruth Ames, Léon Dorval, Odile Marchal, Ondine) and plots are invented, set among real places and dated events. The artists' protest against the Eiffel Tower (*Le Temps*, February 1887) that Théo hears read aloud is real; so are the ruins of 1872, the deportations to New Caledonia (from May 1872) and the amnesty of 1880 in *After the Fire*; and La Coupole's basement dance hall with its Creole band (from December 1928) in *Biguine*; the 1874 exhibition at Nadar's old studio and Louis Leroy's mocking review in *Le Charivari* in *The Hanging*. |
 
 ---
 
@@ -462,6 +462,7 @@ unless the game says so.
 | Lucien | Cabaret singer and part-time poet | 1887 | Paris |
 | Léon Dorval | Trumpeter from Martinique | 1929 | Montparnasse |
 | Madame Bonnet | Concierge on the place des Vosges | 1872, 1874, 1887, 1925, 1929, 1947, 1971 | The Marais |
+| Madame Personne | A woman with a portfolio | all | Paris |
 | Madame Pipelet | The concierge | all | Paris |
 | Madame Rose | Owner of the café | 1872, 1874 | Paris |
 | Madame Simone | Greengrocer on rue Mouffetard | 1872, 1874, 1887, 1925, 1929, 1947, 1971 | The Latin Quarter |
@@ -469,7 +470,6 @@ unless the game says so.
 | Marc | Student | 1971 | The Latin Quarter |
 | Marcel | Waiter at La Coupole | 1929 | Paris |
 | Margot | Flapper and street photographer | 1925 | Paris |
-| Monsieur Tic-Tac | A grey gentleman with a pocket watch | all | Paris |
 | Mère Josette | Keeps the onion-soup bistro | 1872, 1874, 1887, 1925, 1929, 1947, 1971 | Les Halles |
 | Mère Lucas | Keeper of the riverside inn | 1872, 1874 | Argenteuil |
 | Odile Marchal | Young photographer | 1947 | Paris |
@@ -927,13 +927,17 @@ on the GI Bill Americans, Durand-Ruel back from New York (1886–87). The facts 
 
 ## The morning papers (day 211)
 
-Each morning a headline from the era comes up (data/headlines.json): the new military service law
+Every few mornings a headline from the era comes up (data/headlines.json): the new military service law
 and the Communard trials (1872), the painters at Nadar's and Hugo's *Ninety-Three* (1874), the
 first work on the Eiffel Tower, the Opéra-Comique fire and Grévy's resignation (1887), the
 Decorative Arts exhibition and Citroën's name on the Eiffel Tower (1925), Foch's death, the Graf
 Zeppelin and the Wall Street crash (1929), the 200-gram bread ration, the Marshall Plan and Dior's
 New Look (1947), Chanel's death, the manifesto of the 343 and the demolition of Les Halles (1971).
-All are real; the wording is the game's, and the order they come in is not the calendar's.
+All are real; the wording is the game's. Since day 248 they come in the order they happened, each once.
+
+**Page four is invented.** On some of the mornings in between, the game quotes an item from the bottom of page
+four: a cow on a second floor, a goat without a ticket, a loaf that won't come out of its oven. Small items like
+these filled the French papers of the time, but none of the game's is a real one.
 
 **The night streets (day 211).** After eleven, revellers weave home from the cabarets; once a
 night two policemen walk their round. Paris's sergents de ville were renamed gardiens de la paix
@@ -1259,3 +1263,41 @@ The Morris columns and poster walls carry a real production that was on in each 
 The bouquinistes (day 230): the booksellers' green boxes on the parapets are opened in the day and padlocked shut at night, as they still are.
 
 Sandwich-men (day 231): the homme-sandwich, who carried advertising boards front and back, was a familiar sight on the boulevards from the mid-19th century into the 1930s. The bill on his boards is one of that era's posters.
+
+## What you make, and what's kept (days 240–248)
+
+The one rule of all of this: **you can't change history, only what it keeps.** The real paintings, poems
+and songs are exactly where they always were. Only things that you make up are at stake.
+
+| In the game | What it is |
+|---|---|
+| Your pictures, poems, songs and novels, and everything that becomes of them by 1971 | Fiction. No collection, school, town hall or museum in these stories owns any such thing. |
+| The manners you paint in (broken colour, dots, thick paint laid like rope, facets…) | Fact, in a general way: they are the techniques of the time. No real picture is copied, and no title of yours is a real work's title. |
+| **What Survives**, the café's story: Madame Personne, who tidies away what nobody asked for, and Honorine Vial, the painter whom everybody forgot | Fiction. There were a great many real people like Honorine. That's the point of her. |
+| Paying for supper, paint or the rent with a picture | Fact: it was done, and Père Tanguy is remembered for it. The café's wall and the concierge's terms are invented. |
+| The tree outside the café, your initials under a table, letters left in a bookstall for fifty years | Fiction. |
+| **Your table at the café**: who comes, who leaves over what you've done, and what they say about it | Interpretation and fiction. The friendships and quarrels are drawn from real ones; what they think of *your* choices is invented. |
+| What friends talk about at the table, and what people want to order from you | Fiction, all of it. When a line is quoted from somebody it's one of the lines they have elsewhere in the game (see "Overheard" and "Confidences"); everything they do with the salt and the tablecloth is made up. |
+| **The nail**: a work of yours on the wall every Saturday, five opinions, a hat passed round | Fiction. |
+| The 21 Saturday judges (Madame Paulin of 1872 to nine people and a goat in 1971) | Fiction, every one. |
+| *Le Clou*, "One nail. Every Saturday.", with its verdicts and small ads | Fiction. "Elsewhere" on the page is a real headline of that year. (*Clou* is French for a nail. There was a real Auberge du Clou in Montmartre.) |
+| **The demon that bargains**: a night's work in exchange for your sleep | Fiction, and it's lying. What it's wrong about is real: see Van Gogh on his almond blossom in the card at the end. |
+| **The exhibition of 1971** at the Café des Heures Perdues, its visitors, their book, the poster | Fiction. The last card in it, about the real life, is fact. |
+| **The flea market**: something in a frame under a tray of radishes, and three things behind it | Fiction. Père Tanguy, the rue Clauzel and the Théâtre des Champs-Élysées are real. |
+
+### The evenings (day 247)
+
+Nine evenings, each told from every chair at the table. A card at the end of each says what happened. The
+words and the thoughts are invented; what you choose in one chair is what the others see in theirs.
+
+| Evening | Fact | Invented |
+|---|---|---|
+| The Room in Brussels, 10 July 1873 | A revolver, two shots, a wounded wrist, a policeman, a complaint withdrawn, two years' sentence | What's said in the room |
+| The Night Before the Opening, 14 April 1874 | The show, its numbers, the joke that named it, Monet standing up for Cézanne | The night itself |
+| A Canvas in the Corner, winter 1887 | Van Gogh bringing a picture to Lautrec's evenings and waiting for somebody to notice (Valadon's memory of it) | The bishop, the parrot, the thoughts |
+| Three in the Morning, 14 January 1893 | Satie proposing to Valadon at three, the portrait, the letters never sent | The conversation, the lamplighter |
+| A Question of Flames, late November 1929 | Stein's remark, Fitzgerald's hurt, Hemingway's letter next morning | The cakes, the thoughts |
+| Stones in His Pockets, 6 June 1929 | The first showing, the records, the stones, Dalí's absence | The empty seat, the egg, the hat, the telegram |
+| Without a Coat, 12 December 1946 | Camus's quarrel with Merleau-Ponty, the slammed door, Sartre in the street | The coat |
+| Four in the Morning, Rue Fontaine, winter 1926 | Baker's cabaret, and who the three women were | The night: nobody has recorded them at one table |
+| Half a Sandwich, June 1971 | Morrison in the Marais, and the doubtful tape | Annie Kerlan, and the evening |
