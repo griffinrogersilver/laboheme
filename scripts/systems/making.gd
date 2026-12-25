@@ -334,10 +334,10 @@ static func novel_plan(plan: Dictionary) -> Dictionary:
 
 # --- titles ---------------------------------------------------------------------------------------------------------------
 
-static func place_name(loc_id: String) -> String:
+static func place_name(loc_id: String, era_id: String = "") -> String:
 	if not Data.locations.has(loc_id):
 		return "Paris"
-	var n := Data.location_name(loc_id, Game.era_id)
+	var n := Data.location_name(loc_id, era_id if era_id != "" else Game.era_id)
 	if n.contains(","):
 		n = n.get_slice(",", 1 if loc_id == "quay" else 0).strip_edges()
 	return n.get_slice(" (", 0)
@@ -428,12 +428,13 @@ static func caption(w: Dictionary) -> String:
 	if h.is_empty():
 		return ""
 	var parts: Array = []
-	var where := place_name(String(h.get("at", "")))
+	var era := String(w.get("era", ""))
+	var where := place_name(String(h.get("at", "")), era)
 	match String(h.get("subject", "")):
 		"sitter": where = "%s sat for it" % h.get("who", "A friend")
 		"self": where = "Painted from the mirror"
 		"things": where = "Set up on a table"
-		"sketch": where = "Worked up from a sketch (%s)" % place_name(String(h.get("at", "")))
+		"sketch": where = "Worked up from a sketch (%s)" % where
 	var first := "%s, %s" % [where, clock(int(h.get("minute", 720)))]
 	var weather := String(h.get("weather", "clear"))
 	if ["view", "sketch"].has(String(h.get("subject", ""))) and weather != "clear":
@@ -508,4 +509,4 @@ static func keep_sketch(view: Image, plan: Dictionary) -> void:
 
 
 static func sketch_label(s: Dictionary) -> String:
-	return "%s, %s" % [place_name(String(s.get("at", ""))), hour_word(int(s.get("minute", 720))).to_lower()]
+	return "%s, %s" % [place_name(String(s.get("at", "")), String(s.get("era", ""))), hour_word(int(s.get("minute", 720))).to_lower()]

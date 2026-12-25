@@ -335,7 +335,12 @@ static func ledger() -> String:
 		var from := year(String(e["left"]["era"]))
 		if year(Game.era_id) > from:
 			var alive := alive_in(e, Game.era_id)
-			lines.append("“%s” (%s): %s" % [e["title"], e["era"], story(e, false, year(Game.era_id))["t"] if not alive else "still going, in %s. It %s." % [Game.era_id, word(e)]])
+			var now := "Still about, in %s. It %s." % [Game.era_id, word(e)]
+			if not alive:
+				now = String(story(e, false, year(Game.era_id))["t"])
+			elif Game.era_id == "1971":
+				now = String(story(e, true)["t"])
+			lines.append("“%s” (%s). %s" % [e["title"], e["era"], now])
 		else:
 			lines.append("“%s”: %s It %s." % [e["title"], did(e), word(e)])
 	if lines.is_empty():
