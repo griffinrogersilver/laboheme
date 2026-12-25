@@ -243,6 +243,8 @@ func _ready() -> void:
 	test_festivals()
 	test_demons()
 	test_playthroughs()
+	for s in load("res://tests/quick_runner.gd").suites():   # day 240: the newer suites, a file each
+		await load("res://tests/suites/%s.gd" % s).new().run(self)
 	var summary := "=== %d passed, %d failed ===" % [passed, failed]
 	print(summary)
 	# Also write a report file next to the project (gitignored) for tools that can't see the console.
