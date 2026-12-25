@@ -20,6 +20,7 @@ const LOOK_PRESETS := [
 ## and every scrolling page (characters, past lives, How to play) uses the same height.
 const SKYLINE_TOP := 296
 const SKYLINE_COLS := 70
+signal exhibition_wanted(show: Dictionary)   # day 246: a past life's, see exhibition_screen.gd
 const PAGE_HEIGHT := 214
 var _content: VBoxContainer
 var _name_edit: LineEdit
@@ -194,7 +195,15 @@ func show_past_lives(epilogue: Dictionary = {}) -> void:
 		parts.append(Lives.summary(e))
 	if parts.is_empty():
 		parts.append("[i]No past lives match.[/i]")
-	_content.add_child(UiKit.scroll_text("\n\n".join(parts), Vector2(600, PAGE_HEIGHT)))
+	var shows: Array = ([epilogue] if not epilogue.is_empty() else Lives.filtered(_filter_career, _filter_era)).filter(func(e): return not e.get("show", {}).is_empty())
+	_content.add_child(UiKit.scroll_text("\n\n".join(parts), Vector2(600, PAGE_HEIGHT - (26 if not shows.is_empty() else 0))))
+	if not shows.is_empty():   # day 246: their exhibitions are still open
+		var doors := HBoxContainer.new()
+		doors.add_theme_constant_override("separation", 5)
+		for e in shows.slice(0, 5):
+			var show: Dictionary = e["show"]
+			doors.add_child(UiKit.button(("Visit the exhibition" if shows.size() == 1 else "%s, 1971" % e["name"]), func(): exhibition_wanted.emit(show), 8))
+		_content.add_child(doors)
 	_content.add_child(_back_button(show_main))
 	_focus_first.call_deferred()
 

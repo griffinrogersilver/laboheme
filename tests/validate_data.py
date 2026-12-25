@@ -1348,6 +1348,20 @@ for _life, _who in list(_bg.get("not_tonight", {}).items()) + [(k, [v]) for k, v
     if _life not in characters or any(w not in npcs for w in _who):
         errors.append(f"bargain: unknown {_life} / {_who}")
 
+# Day 246: the exhibition of 1971 (idea 5)
+_ex = load("exhibition_1971.json") or {}
+for _k in ("poster", "arrive", "mediums", "lost", "others_some", "others_none", "guests", "book", "counts", "counts_one", "counts_none", "closing", "truth", "truth_custom"):
+    if not _ex.get(_k):
+        errors.append(f"exhibition: no {_k}")
+for _g in _ex.get("guests", []):
+    if not _g.get("look") or not _g.get("lines"):
+        errors.append(f"exhibition: guest {_g.get('id')} has no face or nothing to say")
+if len([b for b in _ex.get("book", []) if b[0] == "any"]) < 4:
+    errors.append("exhibition: the visitors' book needs four entries that fit any life")
+for _c, _d in characters.items():
+    if _c != "custom" and not _d.get("coda"):
+        errors.append(f"exhibition: {_c} has no coda, so nothing says what really happened")
+
 if errors:
     print("DATA ERRORS:")
     for e in errors:

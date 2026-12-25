@@ -2,7 +2,7 @@ extends Node
 ## Days 240 on: the screens of the ten ideas as a player sees them. Needs a window (or "gl " in .try).
 ## Saves to res://screenshots/ui_*.png. A file named .shots with section names, one a line, narrows it.
 
-const SECTIONS := ["making", "legacy", "hunger", "table", "verdict", "bargain"]
+const SECTIONS := ["making", "legacy", "hunger", "table", "verdict", "bargain", "exhibition"]
 const MainScene = preload("res://scenes/main.tscn")
 const Notebook = preload("res://scripts/systems/notebook.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
@@ -314,3 +314,55 @@ func _bargain() -> void:
 	await _shot("ui_bargain_truth")
 	main.story._queue.clear()
 	main.story.close_modal()
+
+
+## Idea 5: the exhibition of 1971, and its poster.
+func _exhibition() -> void:
+	const Eco = preload("res://scripts/systems/economy.gd")
+	const Leg = preload("res://scripts/systems/legacy.gd")
+	const Ex = preload("res://scripts/systems/exhibition_1971.gd")
+	const Post = preload("res://scripts/ui/exhibition_poster.gd")
+	await _start("van_gogh", "horloge", 18 * 60)
+	Game.set_flag("clock_unlocked")
+	Game.day = 40
+	var spots := ["quay", "park", "bridge", "cafe", "easel", "terrace", "gallery", "market"]
+	for k in 15:
+		Eco.create_work("painting", "painting", 40.0, 4.0 + (k * 7) % 30, {"risk": ["own", "all", "safe"][k % 3], "manner": ["rope", "broken", "dots", "flat"][k % 4], "at": spots[k % 8], "tags": [["water"], ["trees"], ["street"], ["night", "lamps"]][k % 4], "subject": ["view", "view", "things", "view", "self"][k % 5], "minute": 420 + k * 60, "title": ["Slow Water", "Leaves, Counted", "Three Things on a Cloth", "Late, with Windows", "Myself, Before Coffee", "Half of a Bridge", "The Usual Crowd", "Flowers for the Rent", "Everyone but Me", "Rain, and Who It Fell On", "No Shadows Today", "A Good Corner", "The Way to the Baker's", "Eleven Roofs", "Nobody Sat Down"][k]})
+	for k in 13:
+		var w: Dictionary = Game.works[k]
+		w["day"] = k + 1
+		w["luck"] = float((k * 7) % 10) / 10.0
+		if k % 4 == 1:
+			w["nail"] = [[5, 0, 3, 4][k / 4], 6 + k, "1887"]
+		Leg.leave(w, ["gallery", "gift", "supper", "market", "gallery", "painted_over", "gift", "evicted"][k % 8], {"loc": "gallery", "who": "theo"})
+	Game.works = Game.works.slice(13)
+	Game.traces.append({"kind": "letter", "id": "question", "era": "1887", "day": 3})
+	Game.traces.append({"kind": "tree", "id": "", "era": "1887", "day": 3})
+	Game.set_flag("ending_named")
+	main.exhibition.open_show(Ex.show())
+	await _frames(20)
+	await _shot("ui_show_door")
+	for i in 3:
+		main.exhibition.me = main.exhibition._frame_x([1, 4, 8][i])
+		main.exhibition._cam = main.exhibition.me - 320.0
+		await _frames(30)
+		await _shot("ui_show_wall_%d" % i)
+	for i in main.exhibition.data["items"].size():
+		if main.exhibition.data["items"][i]["alive"]:
+			main.exhibition._look_closer(i)
+			await _shot("ui_show_close")
+			main.exhibition._drop_close()
+			break
+	main.exhibition.me = main.exhibition._after() + 170.0
+	main.exhibition._cam = main.exhibition.me - 320.0
+	await _frames(30)
+	await _shot("ui_show_book")
+	main.exhibition.me = main.exhibition._after() + 380.0
+	await _frames(40)
+	await _shot("ui_show_truth")
+	main.exhibition._way_out()
+	await _shot("ui_show_out")
+	var img: Image = await Post.paint(main, main.exhibition.data)
+	if img != null:
+		img.save_png("res://screenshots/ui_show_poster.png")
+	main.exhibition.leave()

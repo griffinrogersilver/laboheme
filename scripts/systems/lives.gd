@@ -33,6 +33,9 @@ static func retire() -> Dictionary:
 		# Day 76: the lifetime totals, so past lives can be compared.
 		"numbers": JournalScript.numbers_line(),
 	}
+	var show: Dictionary = load("res://scripts/systems/exhibition_1971.gd").pack_for_life()   # day 246: its exhibition stays open
+	if not show.is_empty():
+		entry["show"] = show
 	var lives := all()
 	lives.push_front(entry)
 	if lives.size() > MAX_LIVES:

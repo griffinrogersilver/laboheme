@@ -40,6 +40,8 @@ const Table = preload("res://scripts/systems/table.gd")
 const Verdict = preload("res://scripts/systems/verdict.gd")
 const Bargain = preload("res://scripts/systems/bargain.gd")
 const BargainScreen = preload("res://scripts/ui/bargain_screen.gd")
+const Exhibition1971 = preload("res://scripts/systems/exhibition_1971.gd")
+const ExhibitionScreen = preload("res://scripts/ui/exhibition_screen.gd")
 const NailScreen = preload("res://scripts/ui/nail_screen.gd")
 const PaperScreen = preload("res://scripts/ui/paper_screen.gd")
 const Press = preload("res://scripts/systems/press.gd")
@@ -70,6 +72,7 @@ var picker
 var nail
 var paper
 var bargain
+var exhibition
 
 
 func _ready() -> void:
@@ -126,6 +129,16 @@ func _ready() -> void:
 	ui_root.add_child(bargain)
 	Events.bargain_offered.connect(func() -> void: bargain.open_offer.call_deferred(Bargain.offer()))
 	bargain.finished.connect(func() -> void: action_menu.close_modal())
+	exhibition = ExhibitionScreen.new()   # day 246: 1971
+	ui_root.add_child(exhibition)
+	Events.exhibition_opened.connect(func() -> void:
+		action_menu.close_modal()
+		exhibition.open_show.call_deferred(Exhibition1971.show()))
+	exhibition.life_ended.connect(func() -> void: Lives.retire())
+	title.exhibition_wanted.connect(func(show: Dictionary) -> void: exhibition.open_show(show, true))
+	exhibition.closed.connect(func() -> void:
+		if title.visible:
+			title._focus_first())
 	nail.finished.connect(func() -> void:
 		if action_menu.is_open:
 			action_menu.rebuild()

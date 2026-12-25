@@ -1,0 +1,308 @@
+{
+ "note": "Day 246: the exhibition of 1971 (systems/exhibition_1971.gd): what's left of a life in this game, hung in Ondine's back room, with empty frames for what was lost. The lenders, the visitors, the exhibition and every work in it are invented; what really became of the person is said on its own page at the end.",
+ "poster": {
+  "title": "What was kept",
+  "place": "Café des Heures Perdues, Paris",
+  "when": "April 1971",
+  "small": "From six. Free. Wine until it runs out."
+ },
+ "arrive": "Ondine has moved the tables out and borrowed a ladder. She has written the labels herself. “I've put up frames for the lost ones as well,” she says. “It didn't seem fair to pretend they hadn't come.”",
+ "mediums": {
+  "painting": "Oil on canvas",
+  "poem": "Ink on paper",
+  "song": "Song, for voice and whatever's there",
+  "manuscript": "Novel, one copy",
+  "story": "Story, typed"
+ },
+ "lost": "Lost. An empty frame.",
+ "others_some": "There were {n} other things. {m} of them are still somewhere: in a cupboard, in a school, on the wrong wall.",
+ "others_none": "There were {n} other things. Nobody has found them. Nobody has stopped looking, because nobody had started.",
+ "nothing_yet": "Ondine has the ladder out, but nothing to hang. “Five things, at least,” she says. “Otherwise it's just my wall.”",
+ "guests": [
+  {
+   "id": "ondine",
+   "look": {
+    "skin": "#e8b896",
+    "hair": "#c8c4bc",
+    "coat": "#3a4a5a",
+    "shirt": "#e8e0d0",
+    "dress": true
+   },
+   "who": "Ondine",
+   "lines": [
+    "“I was always fond of that one,” says Ondine. She's looking at an empty frame.",
+    "Ondine straightens a picture, steps back, and puts it how it was."
+   ]
+  },
+  {
+   "id": "vial",
+   "if": "named",
+   "look": {
+    "skin": "#e8c0a8",
+    "hair": "#a09890",
+    "coat": "#6a5a70",
+    "shirt": "#d8d0c0",
+    "dress": true
+   },
+   "who": "Honorine Vial",
+   "lines": [
+    "Honorine Vial is standing in front of the one with her name on it. Somebody asks her whether she knows the artist. “We've met,” she says."
+   ]
+  },
+  {
+   "id": "personne",
+   "if": "unnamed",
+   "look": {
+    "skin": "#e0c0b0",
+    "hair": "#a09890",
+    "coat": "#7a7a80",
+    "shirt": "#c8c4bc",
+    "dress": true
+   },
+   "who": "A woman with a portfolio",
+   "lines": [
+    "A woman with a portfolio goes along the wall, counting the empty frames. She has the look of somebody checking a shopping list."
+   ]
+  },
+  {
+   "id": "pradel",
+   "look": {
+    "skin": "#e8b896",
+    "hair": "#6a6058",
+    "coat": "#5a5a60",
+    "shirt": "#f0f0ec",
+    "marks": [
+     "glasses"
+    ]
+   },
+   "who": "Monsieur Pradel, from the Ministry",
+   "lines": [
+    "“This isn't the rue de Valois,” says Monsieur Pradel. He takes off his coat all the same.",
+    "Monsieur Pradel is writing down the titles, in triplicate."
+   ]
+  },
+  {
+   "id": "goat",
+   "look": {
+    "skin": "#e0b090",
+    "hair": "#8a5a30",
+    "coat": "#a86a40",
+    "shirt": "#d8b060",
+    "beard": true
+   },
+   "who": "The people with the goat",
+   "lines": [
+    "“She likes the green one,” say the people with the goat. The goat has been asked to wait outside. The goat didn't hear.",
+    "“It's a bit, like, on the wall,” say the people with the goat."
+   ]
+  },
+  {
+   "id": "boy",
+   "look": {
+    "skin": "#ecc4a4",
+    "hair": "#a06a38",
+    "coat": "#a83a3a",
+    "shirt": "#f0ece0"
+   },
+   "who": "A small boy",
+   "lines": [
+    "A small boy is counting the frames. He counts the empty ones too. He says they're the ones you can go into."
+   ]
+  },
+  {
+   "id": "students",
+   "look": {
+    "skin": "#d8a888",
+    "hair": "#3a2a20",
+    "coat": "#4a6a4a",
+    "shirt": "#d8b060",
+    "marks": [
+     "scarf"
+    ]
+   },
+   "who": "Two students",
+   "lines": [
+    "“Is it finished?” says one student. “The exhibition?” says the other. “The wine.”",
+    "“You can tell it was a Tuesday,” says one student. The other one nods for quite a long time."
+   ]
+  },
+  {
+   "id": "historian",
+   "look": {
+    "skin": "#e8c8b0",
+    "hair": "#8a8078",
+    "coat": "#4a3a30",
+    "shirt": "#f0ece0",
+    "marks": [
+     "glasses"
+    ]
+   },
+   "who": "An art historian",
+   "lines": [
+    "An art historian has found a mistake on a label. It's the happiest you've seen anybody all evening.",
+    "“Of course, nothing is known about it,” says an art historian, and goes on for ten minutes."
+   ]
+  },
+  {
+   "id": "lucie",
+   "if": "letter",
+   "look": {
+    "skin": "#e8b896",
+    "hair": "#b8a898",
+    "coat": "#8a4a5a",
+    "shirt": "#e8e0d0",
+    "dress": true
+   },
+   "who": "Lucie",
+   "lines": [
+    "“I was nine and a half,” says a woman in a red coat, to nobody, about a letter in a small frame."
+   ]
+  },
+  {
+   "id": "lender",
+   "if": "gift_kept",
+   "look": {
+    "skin": "#d8a080",
+    "hair": "#5a4a40",
+    "coat": "#3a4a6a",
+    "shirt": "#e8e0d0"
+   },
+   "who": "A lender",
+   "lines": [
+    "“My grandmother left it to me with a letter,” says a man by the door. “The letter says: don't you dare.”"
+   ]
+  }
+ ],
+ "book": [
+  [
+   "none",
+   "An honest exhibition. Nothing was hidden from us. Good wine.",
+   "Anonymous"
+  ],
+  [
+   "kept_most",
+   "So much of it! Either somebody loved {name}, or somebody had a very large attic.",
+   "A visitor from Lyon"
+  ],
+  [
+   "kept_few",
+   "I came for the pictures and stayed for the gaps.",
+   "M. Tessier, roofer"
+  ],
+  [
+   "gifts_last",
+   "Nearly everything that was given away is here, and nearly everything that was sold isn't. I thought about that all the way home.",
+   "Mme Arnaud"
+  ],
+  [
+   "painted_over",
+   "The view of Deauville in my dentist's waiting room has something under it. I've always said so. Now I know what.",
+   "J.-P. Morel"
+  ],
+  [
+   "burnt",
+   "One label says that it was put in a stove, one night, at home. It was the best thing in the room, says the label. I've had nights like that. I'm glad I had no stove.",
+   "No name, please"
+  ],
+  [
+   "nail_five",
+   "My grandfather was in the café that Saturday. He always said that he'd put up both hands.",
+   "Claude, Montreuil"
+  ],
+  [
+   "nail_zero",
+   "My grandfather was in the café that Saturday. He always said that they'd got it wrong. He never told us how he'd voted.",
+   "Claude, Montreuil"
+  ],
+  [
+   "suppers",
+   "One of these hung over my grandmother's stove. {name} ate a week of suppers for it. She said she'd been robbed, and never let anybody move it.",
+   "Paulette R."
+  ],
+  [
+   "evicted",
+   "My mother kept the one that was left on the landing. She told the owners that it was for the draught.",
+   "The concierge's son"
+  ],
+  [
+   "named",
+   "Thank you for the name.",
+   "H. V."
+  ],
+  [
+   "tree",
+   "Nobody here seems to know who planted the tree outside. It's the best thing in the show.",
+   "The man who sweeps round it"
+  ],
+  [
+   "letter",
+   "It did stop raining.",
+   "Lucie"
+  ],
+  [
+   "initials",
+   "We've got the same initials under our table at home. My mother has just gone very red.",
+   "T."
+  ],
+  [
+   "night",
+   "The one marked “made in one night” looks it. The one beside it was made after lunch. That's the one I'd have stolen.",
+   "A. (I didn't)"
+  ],
+  [
+   "table_full",
+   "My great-aunt wrote home about that table. Five chairs, she said, and never one to spare, and nobody let anybody finish a sentence.",
+   "Geneviève B."
+  ],
+  [
+   "bold",
+   "I don't understand any of it. I've been round four times.",
+   "Daniel, 12"
+  ],
+  [
+   "tame",
+   "Very nice. We had a calendar like that.",
+   "The Bouchards"
+  ],
+  [
+   "songs",
+   "My son played one of the songs on the piano here until he was asked to stop. He was asked very kindly.",
+   "A proud mother"
+  ],
+  [
+   "short",
+   "So short! One wants to ask what happened next.",
+   "A student"
+  ],
+  [
+   "any",
+   "I was looking for the toilets and now I'm crying.",
+   "R."
+  ],
+  [
+   "any",
+   "Label four is crooked. Everything else is as it should be.",
+   "A curator (retired)"
+  ],
+  [
+   "any",
+   "Is there a catalogue? There ought to be a catalogue.",
+   "M. Pradel, Ministry of Cultural Affairs"
+  ],
+  [
+   "any",
+   "The goat enjoyed itself.",
+   "Ardèche"
+  ]
+ ],
+ "book_title": "The visitors' book",
+ "counts": "Of the {n} things {name} made or let go of, {m} are still somewhere.",
+ "counts_one": "Of the {n} things {name} made or let go of, one is still somewhere.",
+ "counts_none": "Of the {n} things {name} made or let go of, none is left. There was a very good evening about it.",
+ "closing": "You can't change history. Only what it keeps.",
+ "truth": "What really happened",
+ "truth_custom": "Nobody called {name} lived in Paris then, as far as anybody knows. A great many people did whom nobody has written down.",
+ "saved": "The poster is in your Pictures folder: {file}",
+ "saved_inside": "The poster couldn't go into your Pictures folder, so it's kept with the game: {file}. A screenshot of it works too.",
+ "unsaved": "It couldn't be saved here. A screenshot works just as well."
+}
