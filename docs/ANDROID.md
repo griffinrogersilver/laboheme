@@ -68,8 +68,8 @@ story card is open. Menus and story cards are tapped directly. The phone's Back 
   - **Touch:** a tap starts the life and holding the d-pad moves the player.
   - The picture has the shape of the screen, there are no script errors, and the game is
     still running at the end.
-- The APK, the screenshots and the logs are pushed to the `apk-builds` branch, which only
-  ever holds the latest build.
+- The APK, the screenshots and the logs are pushed to `apk-builds` from `main`, and to
+  `apk-builds-dev` from any other branch. Each only ever holds the latest build.
 
 ## The signing key
 
