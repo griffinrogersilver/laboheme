@@ -11,7 +11,7 @@ const SHOTS := [
 	["toussaint_1925", "colette", "1925", "montparnasse", 2, 9, 11],
 	["catherine_1925", "picasso", "1925", "montparnasse", 2, 12, 14],
 	["catherine_1971", "beauvoir", "1971", "latin_quarter", 2, 12, 14],
-	["epiphany_1887", "lautrec", "1887", "montmartre", 3, 5, 15],
+	["epiphany_1925", "stein", "1925", "montparnasse", 3, 5, 15],
 ]
 
 
@@ -31,8 +31,10 @@ func _ready() -> void:
 		main.world.rebuild()
 		var mid := Vector2(main.world.size_px()) / 2.0
 		for b in main.world.scene.buildings:   # a shop front near the middle
+			if String(s[0]).begins_with("epiphany") and String(b.get("shop", "")) != "boulangerie":
+				continue
 			var foot := Vector2((int(b["x"]) + int(b["w"]) / 2.0) * 16.0, (int(b["y"]) + int(b["h"]) + 1) * 16.0)
-			if foot.distance_to(Vector2(main.world.size_px()) / 2.0) < 140.0:
+			if foot.distance_to(Vector2(main.world.size_px()) / 2.0) < (900.0 if String(s[0]).begins_with("epiphany") else 140.0):
 				mid = foot
 		var spots: Array = main.world.street_life.open_tiles.duplicate()
 		spots.sort_custom(func(a, b): return (Vector2(a) * 16.0).distance_to(mid) < (Vector2(b) * 16.0).distance_to(mid))

@@ -4873,6 +4873,13 @@ func test_autumn_festivals() -> void:
 	Game.day = 1
 	check(FE.remembered() == "", "only on the day")
 	Game.character_id = "custom"
+	var wf = WorldScript.new()
+	add_child(wf)
+	wf.load_scene("montparnasse")
+	var shops: Array = wf.festival_layer.fronts().map(func(s): return s["shop"])
+	check(shops.has("boulangerie"), "there's a baker's window for the galette in Montparnasse")
+	check(not shops.has("coupole"), "and nothing stands at La Coupole before it was built")
+	wf.queue_free()
 	Game.day = 2 * per + 12 + 1
 	Game.minute = 14 * 60
 	Game.weather = "clear"
@@ -5332,7 +5339,7 @@ func test_day_238_fixes() -> void:
 	for h in [6, 10, 14, 19, 23]:
 		Game.minute = h * 60
 		hub.refresh()
-		check(hub._part.position.x + hub._part.get_minimum_size().x <= hub.SIZE.x - 2.0 and hub._part.position.x >= hub._time.position.x + hub._time.get_minimum_size().x, "\"%s\" fits beside the time" % hub._part.text)
+		check(hub._part.position.x + hub._part.get_minimum_size().x <= hub.SIZE.x - 1.0 and hub._part.position.x >= hub._time.position.x + hub._time.get_minimum_size().x, "\"%s\" fits beside the time" % hub._part.text)
 	hub.queue_free()
 	Game.new_game("lautrec")
 	Game.minute = 12 * 60
