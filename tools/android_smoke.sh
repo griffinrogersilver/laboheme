@@ -80,9 +80,11 @@ grep -q "exhibition open=true" "$OUT/show.txt" && ok "the exhibition opens" || f
 N=$(grep "exhibition open=true" "$OUT/show.txt" | grep -o "me=[0-9]*" | sort -u | wc -l)
 [ "$N" -ge 3 ] && ok "the on-screen d-pad walks along the wall" || fail "the on-screen d-pad didn't move anybody in 1971"
 grep "BP: poster" "$OUT/show.txt" | tail -1
-adb shell "ls -l /sdcard/Pictures" | tr -d '\r' > "$OUT/pictures.txt"; cat "$OUT/pictures.txt"
-if grep -q "Bohemian Paris" "$OUT/pictures.txt"; then ok "the poster is in Pictures"; else
-  adb shell "run-as $PKG ls -l files" | grep -q "Bohemian Paris" && ok "the poster is in the game's own folder" || fail "the poster wasn't saved"; fi
+adb shell "ls -l /sdcard/Download" | tr -d '\r' > "$OUT/downloads.txt"; cat "$OUT/downloads.txt"
+if grep -q "Bohemian Paris.*png" "$OUT/downloads.txt"; then
+  adb pull "/sdcard/Download/$(grep -o "Bohemian Paris.*png" "$OUT/downloads.txt" | head -1)" "$OUT/5c_poster.png" > /dev/null
+  python3 -c "import sys; d = open(sys.argv[1], 'rb').read(); sys.exit(0 if d[:8] == b'\x89PNG\r\n\x1a\n' and len(d) > 20000 else 1)" "$OUT/5c_poster.png" && ok "the poster is in Downloads, and it's a picture" || fail "the poster in Downloads is broken"
+else fail "the poster isn't where a player could find it"; fi
 
 echo "== the picture"
 python3 tools/android_picture.py "$OUT/4b_touch_life.png" "$OUT/touch.txt" && ok "the picture fills the screen" || fail "the picture doesn't fill the screen"

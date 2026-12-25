@@ -95,6 +95,8 @@ func _ready() -> void:
 		var from := Time.get_ticks_msec()
 		call(t)
 		took.append([Time.get_ticks_msec() - from, t])
+		for left in get_children():   # and what it forgot to close: two maps cost two and a half minutes
+			left.queue_free()
 		await get_tree().process_frame
 		await get_tree().process_frame
 	Game.set_process(true)

@@ -1,7 +1,8 @@
 extends Control
 ## Day 246: the exhibition's poster, as a picture to keep or send to somebody: every frame on the wall,
 ## the empty ones too. Drawn once in a small viewport of its own and saved as a PNG in the Pictures
-## folder, or inside the game's own folder if the device won't allow that.
+## folder (on Android in Downloads: since Android 10 an app may only put files of its own there or in
+## Documents), or inside the game's own folder if the device won't allow that.
 
 const Show = preload("res://scripts/systems/exhibition_1971.gd")
 const Making = preload("res://scripts/systems/making.gd")
@@ -21,11 +22,13 @@ static func save(from: Node, d: Dictionary) -> String:
 	if img == null or img.is_empty():
 		return String(c["unsaved"])
 	var file := "Bohemian Paris - %s 1971.png" % _plain(String(d["name"]))
-	var dir := OS.get_system_dir(OS.SYSTEM_DIR_PICTURES)
+	var phone := OS.has_feature("android")
+	var dir := OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS if phone else OS.SYSTEM_DIR_PICTURES)
+	var folder := "Downloads" if phone else "Pictures"
 	if dir != "" and img.save_png(dir.path_join(file)) == OK:
-		return String(c["saved"]).replace("{file}", file)
+		return String(c["saved"]).replace("{folder}", folder).replace("{file}", file)
 	if img.save_png("user://" + file) == OK:
-		return String(c["saved_inside"]).replace("{file}", ProjectSettings.globalize_path("user://" + file))
+		return String(c["saved_inside"]).replace("{folder}", folder).replace("{file}", ProjectSettings.globalize_path("user://" + file))
 	return String(c["unsaved"])
 
 

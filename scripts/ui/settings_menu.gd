@@ -71,8 +71,6 @@ func open_menu() -> void:
 	open_modal()
 	UiKit.clear(body)
 	body.add_child(UiKit.label("Settings", 12, UiKit.GOLD))
-	if Game.running and FirstSteps.on():   # day 248
-		body.add_child(UiKit.button(String(FirstSteps.cfg()["skip"]), _skip_first_steps, 9))
 	for b in BUSES:
 		var row := HBoxContainer.new()
 		row.add_child(UiKit.label("%s volume" % b, 8))
@@ -113,6 +111,8 @@ func open_menu() -> void:
 	row2.add_child(UiKit.button("Load game", _load, 8))
 	row2.add_child(UiKit.button("Quit", _quit, 8))
 	body.add_child(row2)
+	if Game.running and FirstSteps.on():   # day 248: down here, so nobody presses it by accident
+		body.add_child(UiKit.button(String(FirstSteps.cfg()["skip"]), _skip_first_steps, 8))
 	body.add_child(UiKit.button("Resume", close_modal))
 	_focus_first()
 

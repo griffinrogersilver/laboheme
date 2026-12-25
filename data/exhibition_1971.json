@@ -303,7 +303,7 @@
  "closing": "You can't change history. Only what it keeps.",
  "truth": "What really happened",
  "truth_custom": "Nobody called {name} lived in Paris then, as far as anybody knows. A great many people did whom nobody has written down.",
- "saved": "The poster is in your Pictures folder: {file}",
- "saved_inside": "The poster couldn't go into your Pictures folder, so it's kept with the game: {file}. A screenshot of it works too.",
+ "saved": "The poster is in your {folder} folder: {file}",
+ "saved_inside": "The poster couldn't go into your {folder} folder, so it's kept with the game: {file}. A screenshot of it works too.",
  "unsaved": "It couldn't be saved here. A screenshot works just as well."
 }
