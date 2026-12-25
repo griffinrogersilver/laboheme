@@ -28,6 +28,7 @@ const PROVIDERS := [
 	preload("res://scripts/systems/table.gd"),   # day 243: your table
 	preload("res://scripts/systems/verdict.gd"),   # day 244: the Saturday verdict
 	preload("res://scripts/systems/exhibition_1971.gd"),   # day 246: what's left, on one wall
+	preload("res://scripts/systems/evenings.gd"),   # day 247: somebody else's chair
 ]
 
 

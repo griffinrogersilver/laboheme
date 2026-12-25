@@ -42,6 +42,7 @@ const Bargain = preload("res://scripts/systems/bargain.gd")
 const BargainScreen = preload("res://scripts/ui/bargain_screen.gd")
 const Exhibition1971 = preload("res://scripts/systems/exhibition_1971.gd")
 const ExhibitionScreen = preload("res://scripts/ui/exhibition_screen.gd")
+const EveningScreen = preload("res://scripts/ui/evening_screen.gd")
 const NailScreen = preload("res://scripts/ui/nail_screen.gd")
 const PaperScreen = preload("res://scripts/ui/paper_screen.gd")
 const Press = preload("res://scripts/systems/press.gd")
@@ -73,6 +74,7 @@ var nail
 var paper
 var bargain
 var exhibition
+var evenings
 
 
 func _ready() -> void:
@@ -136,6 +138,15 @@ func _ready() -> void:
 		exhibition.open_show.call_deferred(Exhibition1971.show()))
 	exhibition.life_ended.connect(func() -> void: Lives.retire())
 	title.exhibition_wanted.connect(func(show: Dictionary) -> void: exhibition.open_show(show, true))
+	evenings = EveningScreen.new()   # day 247: from the title, and at Ondine's
+	ui_root.add_child(evenings)
+	Events.evenings_opened.connect(func() -> void:
+		action_menu.close_modal()
+		evenings.open_list.call_deferred())
+	title.evenings_wanted.connect(func() -> void: evenings.open_list())
+	evenings.closed.connect(func() -> void:
+		if title.visible:
+			title._focus_first())
 	exhibition.closed.connect(func() -> void:
 		if title.visible:
 			title._focus_first())

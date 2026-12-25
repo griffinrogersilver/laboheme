@@ -2,7 +2,7 @@ extends Node
 ## Days 240 on: the screens of the ten ideas as a player sees them. Needs a window (or "gl " in .try).
 ## Saves to res://screenshots/ui_*.png. A file named .shots with section names, one a line, narrows it.
 
-const SECTIONS := ["making", "legacy", "hunger", "table", "verdict", "bargain", "exhibition"]
+const SECTIONS := ["making", "legacy", "hunger", "table", "verdict", "bargain", "exhibition", "evenings"]
 const MainScene = preload("res://scenes/main.tscn")
 const Notebook = preload("res://scripts/systems/notebook.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
@@ -366,3 +366,39 @@ func _exhibition() -> void:
 	if img != null:
 		img.save_png("res://screenshots/ui_show_poster.png")
 	main.exhibition.leave()
+
+
+## Idea 8: the nine evenings, a moment from each, and the list.
+func _evenings() -> void:
+	const Eve = preload("res://scripts/systems/evenings.gd")
+	const SL = preload("res://scripts/systems/save_load.gd")
+	SL.unlock_path = "user://unlocks_shots.json"
+	Eve.kept_path = "user://evenings_shots.json"
+	for id in ["rimbaud", "monet", "van_gogh", "satie", "stein", "dali", "sartre"]:
+		Eve.on_plot_done(id)
+	main.title.show_main()
+	await _shot("ui_eve_title")
+	main.evenings.open_list()
+	await _frames(4)
+	await _shot("ui_eve_list")
+	var i := 0
+	for e in Eve.all():
+		var chair: String = e["chairs"][i % (e["chairs"] as Array).size()]
+		main.evenings.begin(e["id"], chair)
+		for k in [2, 4, 5][i % 3]:
+			var m: Dictionary = main.evenings._moments[main.evenings._at] if main.evenings._at >= 0 else {}
+			if m.get("kind", "") == "choose" and not main.evenings._chosen.has(str(m["beat"])):
+				main.evenings._choose(String(m["options"][0]["id"]))
+			main.evenings._next()
+		await _frames(20)
+		await _shot("ui_eve_%s" % e["id"])
+		i += 1
+	main.evenings.begin("coat", "beauvoir")
+	while main.evenings.stage == "play":
+		var m: Dictionary = main.evenings._moments[main.evenings._at] if main.evenings._at >= 0 else {}
+		if m.get("kind", "") == "choose" and not main.evenings._chosen.has(str(m["beat"])):
+			main.evenings._choose(String(m["options"][0]["id"]))
+		main.evenings._next()
+	await _frames(40)
+	await _shot("ui_eve_truth")
+	main.evenings.leave()

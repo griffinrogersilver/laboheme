@@ -1362,6 +1362,34 @@ for _c, _d in characters.items():
     if _c != "custom" and not _d.get("coda"):
         errors.append(f"exhibition: {_c} has no coda, so nothing says what really happened")
 
+# Day 247: the evenings (idea 8): every life is in one, every chair sees every moment, and there's a
+# card that says what really happened.
+_ev = load("evenings.json") or {}
+_seated = set()
+for _e in _ev.get("evenings", []):
+    _chairs = set(_e.get("chairs", []))
+    _seated |= _chairs
+    for _k in ("title", "date", "place", "set", "truth", "invented", "both"):
+        if not _e.get(_k):
+            errors.append(f"evenings: {_e['id']} has no {_k}")
+    if len(_e.get("truth", "")) > 560:
+        errors.append(f"evenings: {_e['id']}: what really happened won't fit ({len(_e['truth'])})")
+    for _c in _chairs:
+        if _c not in characters and _c not in _e.get("extra", {}):
+            errors.append(f"evenings: {_e['id']}: who is {_c}?")
+    for _i, _b in enumerate(_e.get("beats", [])):
+        if "see" in _b and set(_b["see"]) != _chairs:
+            errors.append(f"evenings: {_e['id']} beat {_i}: not every chair sees it")
+        if "do" in _b:
+            if len(_b.get("options", [])) != 3:
+                errors.append(f"evenings: {_e['id']} beat {_i}: three ways, please")
+            for _o in _b.get("options", []):
+                if set(_o.get("seen", {})) != _chairs - {_b["do"]}:
+                    errors.append(f"evenings: {_e['id']} beat {_i} {_o.get('id')}: seen from the wrong chairs")
+for _c in characters:
+    if _c != "custom" and _c not in _seated:
+        errors.append(f"evenings: {_c} has no evening")
+
 if errors:
     print("DATA ERRORS:")
     for e in errors:

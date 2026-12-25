@@ -217,6 +217,7 @@ static func _complete_step(pid: String, step: Dictionary) -> void:
 		st["done"] = true
 		Game.bump("plot_done:" + pid)
 		Gallery.on_plot_done(pid)   # day 206: a finished life opens its art
+		load("res://scripts/systems/evenings.gd").on_plot_done(pid)   # day 247: and an evening from it
 		Events.story_card.emit(plot["title"] + " — " + step.get("title", ""), body + "\n\n— " + plot.get("ending_title", "The End") + " —")
 		_announce_later_chapters(pid)
 	else:

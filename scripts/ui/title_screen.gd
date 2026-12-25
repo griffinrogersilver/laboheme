@@ -2,6 +2,7 @@ extends Control
 ## Title screen, character selection and the "your own bohemian" creator.
 
 const Lives = preload("res://scripts/systems/lives.gd")
+const Evenings = preload("res://scripts/systems/evenings.gd")
 const Help = preload("res://scripts/systems/help.gd")
 const UiKit = preload("res://scripts/ui/ui_kit.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
@@ -20,6 +21,7 @@ const LOOK_PRESETS := [
 ## and every scrolling page (characters, past lives, How to play) uses the same height.
 const SKYLINE_TOP := 296
 const SKYLINE_COLS := 70
+signal evenings_wanted                       # day 247: see evening_screen.gd
 signal exhibition_wanted(show: Dictionary)   # day 246: a past life's, see exhibition_screen.gd
 const PAGE_HEIGHT := 214
 var _content: VBoxContainer
@@ -94,6 +96,8 @@ func show_main() -> void:
 	_content.add_child(_big_button("Begin a new life", show_characters))
 	if not Lives.all().is_empty():
 		_content.add_child(_big_button("Past lives", show_past_lives))
+	if Evenings.any_open():
+		_content.add_child(_big_button("Evenings", func(): evenings_wanted.emit()))
 	if Gallery.any_unlocked():
 		_content.add_child(_big_button("Gallery", show_gallery))
 	elif not Gallery.works().is_empty():
