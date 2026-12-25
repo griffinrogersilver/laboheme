@@ -17,13 +17,13 @@
     {
      "at": 85,
      "title": "He'd leave everything",
-     "text": "Verlaine says he'd leave his wife, his child, his job hunting, everything, for poetry and for you. You believe him, for now."
+     "text": "Verlaine says he'd leave the job hunting, the in-laws and the clean collars, everything, for poetry. You believe him, for now."
     }
    ],
    "strain": {
     "below": 15,
     "title": "Back to Mathilde",
-    "text": "Verlaine has gone back to Mathilde and the baby, for a while. Paris is dull without him, and you let everyone know it.",
+    "text": "Verlaine is staying at home with Mathilde and the baby, for a while. Nobody else in Paris can argue, and you let everyone know it.",
     "inspiration": 6
    },
    "when": [
@@ -89,14 +89,14 @@
     },
     {
      "at": 85,
-     "title": "Everyone knows",
-     "text": "Mathilde knows. Her parents know. Half the Latin Quarter knows. You can't stop."
+     "title": "Everybody has had a word",
+     "text": "Mathilde has asked you to come home earlier. Her father has asked you to find work. Rimbaud has asked you for a better line. You go and look for the line."
     }
    ],
    "strain": {
     "below": 15,
     "title": "Charleville",
-    "text": "Rimbaud has gone home to Charleville in a sulk, so you can patch things up with Mathilde. You write to him every other day.",
+    "text": "Rimbaud has gone home to Charleville in a sulk, so you can patch things up with Mathilde. Your new lines are very tidy, and you know why.",
     "inspiration": 6
    }
   },
@@ -480,8 +480,8 @@
    "beats": [
     {
      "at": 60,
-     "title": "The Dutchman",
-     "text": "At Cormon's the Dutchman argues about colour with everyone. You draw him in pastel at a café table."
+     "title": "The canvas in the corner",
+     "text": "Vincent comes to your evenings with a canvas under his arm, stands it in the corner where the light's good, and waits. Nobody goes over. The next week he's back with another."
     }
    ]
   },
@@ -496,8 +496,8 @@
    "beats": [
     {
      "at": 60,
-     "title": "Maria",
-     "text": "Your neighbour on the rue Tourlaque, the model the painters call Maria, draws like a master and shows almost nobody. You buy one of her drawings."
+     "title": "Whose are they?",
+     "text": "You pin two of your neighbour's drawings up in the studio, and ask everybody who comes in to guess whose they are. They say Degas. They say Steinlen. Nobody says the model downstairs."
     },
     {
      "at": 85,
@@ -715,12 +715,25 @@
     {
      "at": 55,
      "title": "The Dingo",
-     "text": "At the Dingo bar Scott praises your stories so much you don't know where to look. Then he asks whether you slept with your wife before you married her."
+     "text": "At the Dingo bar Scott praises your stories so much you don't know where to look. Then he asks whether you slept with your wife before you married her.",
+     "after": "hemingway:dingo"
     },
     {
      "at": 80,
      "title": "The manuscript",
-     "text": "Scott reads your novel in typescript and tells you to cut the first chapters. He's right, and you hate that he's right."
+     "text": "Scott reads your novel in typescript and tells you to cut the first chapters. He's right, and you hate that he's right.",
+     "eras": [
+      "1925"
+     ],
+     "after": "hemingway:pamplona"
+    },
+    {
+     "at": 80,
+     "eras": [
+      "1929"
+     ],
+     "title": "Nine pages",
+     "text": "Scott reads the war novel in typescript and sends you nine pages of advice. You write three rude words at the bottom, and take some of it."
     }
    ],
    "strain": {
@@ -776,7 +789,8 @@
     {
      "at": 60,
      "title": "The bout",
-     "text": "Morley Callaghan boxes with you at the American Club. He's better than you expected. Scott is keeping time."
+     "text": "Morley Callaghan boxes with you at the American Club. He's better than you expected. Scott is keeping time.",
+     "after": "hemingway_1929:callaghan"
     },
     {
      "at": 80,
@@ -825,7 +839,18 @@
     {
      "at": 85,
      "title": "The fountain",
-     "text": "Zelda dives into a fountain, dances on tables, and asks you why you write down everything she says. You don't have an answer."
+     "text": "Zelda dives into a fountain, dances on tables, and asks you why you write down everything she says. You don't have an answer.",
+     "eras": [
+      "1925"
+     ]
+    },
+    {
+     "at": 85,
+     "eras": [
+      "1929"
+     ],
+     "title": "The barre",
+     "text": "Zelda asks you to come and watch her practise. You watch for three hours. You don't write any of it down."
     }
    ],
    "eras": [
@@ -856,12 +881,26 @@
     {
      "at": 55,
      "title": "The real thing",
-     "text": "You read Hemingway's stories and know at once he's the real thing. You write to your editor about him that week."
+     "text": "You read Hemingway's stories and know at once he's the real thing. You write to your editor about him that week.",
+     "eras": [
+      "1925"
+     ]
     },
     {
      "at": 80,
      "title": "Advice",
-     "text": "You tell him to cut the start of his novel. He does. Then he tells everyone he'd decided to anyway."
+     "text": "You tell him to cut the start of his novel. He does. Then he tells everyone he'd decided to anyway.",
+     "eras": [
+      "1925"
+     ]
+    },
+    {
+     "at": 80,
+     "eras": [
+      "1929"
+     ],
+     "title": "Nine pages",
+     "text": "You read his war novel in typescript and send him nine pages of advice. He writes three rude words at the bottom, and takes some of it."
     }
    ],
    "strain": {
@@ -970,12 +1009,14 @@
     {
      "at": 60,
      "title": "The Madoura",
-     "text": "Suzanne Ramié gives you a corner of the pottery at Vallauris and her best potters, and watches what you do to her clay without a word."
+     "text": "Suzanne Ramié gives you a corner of the pottery at Vallauris and her best potters, and watches what you do to her clay without a word.",
+     "after": "picasso_1947:south"
     },
     {
      "at": 80,
      "title": "The kiln",
-     "text": "She opens the kiln and lifts out your owl-jug, still warm, and for once you're nervous."
+     "text": "She opens the kiln and lifts out your owl-jug, still warm, and for once you're nervous.",
+     "after": "picasso_1947:south"
     }
    ],
    "strain": {
@@ -999,12 +1040,14 @@
     {
      "at": 40,
      "title": "No longer afraid",
-     "text": "Gala laughs at your strangeness, and you stop being afraid of it."
+     "text": "Gala laughs at your strangeness, and you stop being afraid of it.",
+     "after": "dali:gala"
     },
     {
      "at": 70,
      "title": "Together",
-     "text": "She tells you she won't leave you. She doesn't."
+     "text": "She tells you she won't leave you. She doesn't.",
+     "after": "dali:gala"
     }
    ],
    "when": [
@@ -1190,12 +1233,14 @@
     {
      "at": 40,
      "title": "First reader",
-     "text": "Maurice reads your pages before anyone else does now."
+     "text": "Maurice reads your pages before anyone else does now.",
+     "after": "colette:maurice"
     },
     {
      "at": 70,
      "title": "Laughter",
-     "text": "He makes you laugh every day. At fifty-two, that's the luxury."
+     "text": "He makes you laugh every day. At fifty-two, that's the luxury.",
+     "after": "colette:maurice"
     }
    ],
    "eras": [
@@ -1269,7 +1314,7 @@
     {
      "at": 80,
      "title": "The violin",
-     "text": "Man Ray paints two black f-holes on a photograph of your back. Everyone in Montparnasse knows whose back it is."
+     "text": "You remember 1924: Man Ray drew two black f-holes on a photograph of your back. Everyone in Montparnasse still knows whose back it is."
     }
    ]
   },
@@ -1329,12 +1374,14 @@
     {
      "at": 60,
      "title": "The young photographer",
-     "text": "Odile photographs you in the cafés, the way Man Ray used to, and asks about everyone you knew."
+     "text": "Odile photographs you in the cafés, the way Man Ray used to, and asks about everyone you knew.",
+     "after": "kiki_1947:odile"
     },
     {
      "at": 80,
      "title": "Lessons",
-     "text": "You teach her how to hold a pose and how to hold a crowd. She's a quick study."
+     "text": "You teach her how to hold a pose and how to hold a crowd. She's a quick study.",
+     "after": "kiki_1947:odile"
     }
    ],
    "strain": {

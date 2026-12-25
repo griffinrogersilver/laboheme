@@ -39,24 +39,37 @@ static func unlocked_count() -> int:
 	return Game.memoirs.size()
 
 
-## Memoir ids in the order they happened ("before Paris" first).
+## Memoir ids in the order they happened (what was there on the first morning comes first).
 static func in_order() -> Array:
 	var ids: Array = Game.memoirs.keys()
 	ids.sort_custom(func(a, b): return int(Game.memoirs[a]["day"]) < int(Game.memoirs[b]["day"]))
 	return ids
 
 
+## Day 249: he, she, or they for a life of your own ("pronoun" in characters.json).
+const WORDS := {
+	"he": {"they": "he", "their": "his", "were": "was"},
+	"she": {"they": "she", "their": "her", "were": "was"},
+	"they": {"they": "they", "their": "their", "were": "were"},
+}
+
+
+static func _words() -> Dictionary:
+	return WORDS[String(Data.characters.get(Game.character_id, {}).get("pronoun", "they"))]
+
+
 ## "A life so far" (day 43): the memoirs read back as a short third-person biography,
 ## one sentence per stretch of life spent in the same era.
 static func biography() -> String:
 	var name: String = Game.display_name
-	var s := "%s, %s, came to %s." % [name, Careers.display_name().to_lower(), Data.era(Game.native_era).get("name", Game.native_era)]
+	var w := _words()
+	var s := "%s, %s, in the Paris of %s." % [name, Careers.display_name().to_lower(), Game.native_era]
 	var ids := in_order()
 	var before := []
 	var runs := []          # [[era, [clauses]], ...]
 	for id in ids:
 		var at: Dictionary = Game.memoirs[id]
-		var clause: String = Data.memoir(id).get("bio", "")
+		var clause: String = String(Data.memoir(id).get("bio", "")).format(w)
 		if clause == "":
 			continue
 		if int(at["day"]) == 0:
@@ -66,11 +79,14 @@ static func biography() -> String:
 		else:
 			runs[-1][1].append(clause)
 	if not before.is_empty():
-		s += " Before Paris, they had already %s." % _join(before)
+		s += " %s had already %s." % [String(w["they"]).capitalize(), _join(before)]
 	for i in runs.size():
-		var era_name: String = Data.era(runs[i][0]).get("name", runs[i][0])
-		var opener := "In %s" % era_name if i == 0 else ("Back in %s" % era_name if _seen_before(runs, i) else "Then, in %s" % era_name)
-		s += " %s, they %s." % [opener, _join(runs[i][1])]
+		var year := String(runs[i][0])
+		if i == 0 and year == String(Game.native_era):
+			s += " %s %s." % [String(w["they"]).capitalize(), _join(runs[i][1])]
+			continue
+		var opener := "In %s" % year if i == 0 else ("Back in %s" % year if _seen_before(runs, i) or year == String(Game.native_era) else "Then, in %s" % year)
+		s += " %s, %s %s." % [opener, w["they"], _join(runs[i][1])]
 	if runs.is_empty():
 		s += " The rest is still unwritten."
 	elif Game.day > 1:
@@ -107,7 +123,7 @@ static func journal_text() -> String:
 	for id in ids:
 		var m := Data.memoir(id)
 		var at: Dictionary = Game.memoirs[id]
-		var when := "before Paris" if int(at["day"]) == 0 else "day %d · %s" % [int(at["day"]), Data.era(at["era"]).get("name", at["era"])]
+		var when := "from before" if int(at["day"]) == 0 else "day %d · %s" % [int(at["day"]), Data.era(at["era"]).get("name", at["era"])]
 		s += "[b]%s[/b]  [color=#9a8a70]%s[/color]\n%s\n\n" % [m["title"], when, m["text"]]
 	var left := Data.memoirs.size() - Game.memoirs.size()
 	if left > 0:

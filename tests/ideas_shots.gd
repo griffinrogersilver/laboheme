@@ -183,6 +183,29 @@ func _hunger() -> void:
 	main.picker._choose()
 	await _shot("ui_supper_wall")
 	main.action_menu.close_modal()
+	# Day 249: rent day, with nothing to hang and three errands on the list
+	await _start("verlaine", "cafe", 9 * 60)
+	Game.day = 8
+	Game.money = 2.0
+	Game.works.clear()
+	Game.relationships["banville"] = 60
+	Game.set_flag("invite:8:banville")
+	Game.set_flag("favour_asked:" + String(load("res://scripts/systems/favours.gd").mine()[1]["id"]))
+	Eco._collect_rent()
+	Events.stats_changed.emit()
+	await _frames(20)
+	await _shot("ui_rent_day")
+	main.action_menu.open_location("home")
+	await _frames(6)
+	await _shot("ui_rent_by_hand")
+	for a in Careers.actions_at("home"):
+		if a.get("special", "") == "rent_by_hand":
+			main.action_menu._do(a)
+	main.action_menu.close_modal()
+	await _frames(30)
+	await _shot("ui_rent_card")
+	main.story._queue.clear()
+	main.story.close_modal()
 
 
 ## Idea 7: the table in the evening, an empty one by day, its menu, and the morning after.

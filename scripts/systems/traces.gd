@@ -44,7 +44,7 @@ static func leave(kind: String, id: String = "") -> String:
 			Game.log_event("Planted a tree outside the Café des Heures Perdues.")
 			return String(cfg()["tree"]["plant"])
 		"initials":
-			Game.log_event("Carved your initials under a table at %s." % Data.location_name("cafe", Game.era_id))
+			Game.log_event("Carved your initials under a table %s." % Data.at_place("cafe", Game.era_id))
 			return String(cfg()["initials"]["carve"])
 	Game.log_event("Hid a letter in a bookstall.")
 	return String(cfg()["letter"]["hide"])

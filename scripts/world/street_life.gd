@@ -1150,6 +1150,8 @@ func _note_once(key: String, line: String) -> void:
 const AGAIN_AFTER := 14
 
 static func _worth_saying(what: String) -> bool:
+	if Game.day <= 1:   # day 249: there's enough to read on the first day of a life
+		return false
 	var k := "said:" + what
 	if Game.counters.has(k) and Game.day - int(Game.counters[k]) < AGAIN_AFTER:
 		return false

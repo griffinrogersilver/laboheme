@@ -20,6 +20,8 @@ func run(tests: Node) -> void:
 ## The anglers, the postman and the rest are remarked on once a season, not every morning.
 func _says_it_once() -> void:
 	Game.new_game("monet")
+	t.check(not Street._worth_saying("anglers"), "day 249: nothing on the first day of a life, which has enough to read")
+	Game.day = 2
 	t.check(Street._worth_saying("anglers") and not Street._worth_saying("anglers"), "a thing is said once")
 	t.check(Street._worth_saying("postman"), "another thing is another thing")
 	Game.day += 1

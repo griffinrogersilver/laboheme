@@ -8,7 +8,7 @@
   {
    "id": "saturdays",
    "title": "Saturday evenings",
-   "intro": "For twenty years your studio at 27 rue de Fleurus has been one of the most famous rooms in Paris: Cézanne, Matisse and Picasso on the walls, and anyone with an introduction at the door on Saturday nights.",
+   "intro": "For twenty years your studio at 27 rue de Fleurus has been one of the most famous rooms in Paris: Cézanne and Matisse on the walls, and then Picasso, and then more Picasso, and anyone with an introduction at the door on Saturday nights.",
    "objective": "Host your salon twice.",
    "conditions": [
     {
@@ -189,7 +189,7 @@
   {
    "id": "rivals",
    "title": "Matisse or Picasso?",
-   "intro": "The two great painters on your walls have become rivals, and Paris expects you to take a side. Matisse's admirers say you have abandoned him for the young Spaniard.",
+   "intro": "The two great painters you bought before anybody else are rivals now, and Paris expects you to take a side. You sold the Woman with a Hat to your brother ten years ago, and Matisse's admirers have never let it drop.",
    "objective": "Choose whom you champion.",
    "conditions": [
     {
@@ -212,8 +212,8 @@
     },
     {
      "id": "both",
-     "label": "Refuse to choose — both belong on the wall",
-     "text": "You keep both on the wall and both camps at the table. The evenings get louder. Nobody is quite satisfied, which is perhaps the point of a salon.",
+     "label": "Refuse to choose, and hang them both",
+     "text": "You borrow a Matisse from your brother, hang it beside the Picassos, and keep both camps at the table. The evenings get louder. Nobody is quite satisfied, which is perhaps the point of a salon.",
      "rewards": {
       "xp": {
        "charm": 40

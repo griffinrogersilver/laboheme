@@ -19,6 +19,8 @@ static func roll_daily() -> void:
 			continue
 		if e.has("min_money") and Game.money < float(e["min_money"]):
 			continue
+		if words(e) == "":
+			continue
 		pool.append(e)
 		total += float(e.get("weight", 1.0))
 	if pool.is_empty():
@@ -30,6 +32,21 @@ static func roll_daily() -> void:
 			apply(e)
 			return
 	apply(pool[pool.size() - 1])
+
+
+## Day 249: what an event says to the life it happens to, or "" if it doesn't happen to them.
+##   "as":  {"baker": "…"}           the same thing, told for one life
+##   "who": {"rimbaud": {"text": "…", "eras": ["1872"]}}   only to these lives (and a life of your own gets "text")
+##   "not": ["monet:1925", "dali"]    never to these, in that Paris or in any
+static func words(e: Dictionary) -> String:
+	var me := Game.character_id
+	for n in e.get("not", []):
+		if n == me or n == "%s:%s" % [me, Game.era_id]:
+			return ""
+	if e.has("who") and me != "custom" and me != "":
+		var w: Dictionary = e["who"].get(me, {})
+		return String(w.get("text", "")) if w.get("eras", [Game.era_id]).has(Game.era_id) else ""
+	return String(e.get("as", {}).get(me, e.get("text", "")))
 
 
 static func apply(e: Dictionary) -> void:
@@ -49,4 +66,4 @@ static func apply(e: Dictionary) -> void:
 		Game.stock = maxi(0, Game.stock + int(fx["stock"]))
 	Game.bump("event:" + e.get("id", "?"))
 	Game.log_event(e.get("title", "Something happened."))
-	Events.story_card.emit(e.get("title", "News"), e.get("text", ""))
+	Events.story_card.emit(e.get("title", "News"), words(e))

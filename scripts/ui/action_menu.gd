@@ -71,6 +71,7 @@ func rebuild() -> void:
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(_list)
 
+	few = few.filter(func(a): return a.get("urgent", false)) + few.filter(func(a): return not a.get("urgent", false))   # day 249: the rent comes first
 	for a in few:
 		_add_action(a)
 	if brief:
@@ -87,10 +88,12 @@ func rebuild() -> void:
 			_list.add_child(UiKit.button("Sell “%s” (%s, q%d) — %s ₣" % [w["title"], w["type"], w["quality"], Economy.fmt(price)],
 				func(): _sell(idx)))
 	# Selling from a collection (patrons and dealers) at galleries.
-	if loc.get("buys_collection", false) and not Game.collection.is_empty() and not brief:
+	if loc.get("buys_collection", false) and Game.collection.any(func(c): return not c.get("real", false)) and not brief:
 		_list.add_child(UiKit.label("— Your collection —", 8, UiKit.GOLD))
 		for j in Game.collection.size():
 			var c: Dictionary = Game.collection[j]
+			if c.get("real", false):   # day 249: what was really hers isn't for sale
+				continue
 			var jdx: int = j
 			_list.add_child(UiKit.button("Sell %s's “%s” — %s ₣ (paid %s)" % [c["artist"], c["title"], Economy.fmt(c["value"]), Economy.fmt(c["bought"])],
 				func(): _sell_collection(jdx)))

@@ -916,3 +916,4 @@ Checkpoint 52 (days 205–208): the Gallery, 21 works with encores; the saved ve
 Checkpoints 53–60 (days 209–239): see docs/progress/.
 Checkpoint 61 (days 240–243): the ten ideas, 1, 2, 3, 6 and 7. The version before them is `snapshot/day-239-before-the-ten-ideas`.
 Checkpoint 62 (days 244–247): ideas 9, 10, 5 and 8. The full test run went from 20 minutes to 1.
+Day 249: a month of all twenty-one lives, read from end to end (`tests/month.gd`); 178 lines said to your face; the concierge's letters.

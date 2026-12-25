@@ -8,7 +8,7 @@
    "key": "create_any",
    "value": 1
   },
-  "bio": "made something of their own"
+  "bio": "made something of {their} own"
  },
  {
   "id": "first_sale",
@@ -30,7 +30,7 @@
    "key": "sell_any",
    "value": 10
   },
-  "bio": "sold their tenth"
+  "bio": "sold {their} tenth"
  },
  {
   "id": "masterwork",
@@ -52,7 +52,7 @@
    "key": "promotion",
    "value": 1
   },
-  "bio": "rose a rank in their trade"
+  "bio": "rose a rank in {their} trade"
  },
  {
   "id": "rank_5",
@@ -134,7 +134,7 @@
    "key": "evicted",
    "value": 1
   },
-  "bio": "were thrown out by the concierge"
+  "bio": "{were} thrown out by the concierge"
  },
  {
   "id": "slept_rough",
@@ -311,7 +311,7 @@
    "key": "exhibit_accepted",
    "value": 1
   },
-  "bio": "were accepted by a jury"
+  "bio": "{were} accepted by a jury"
  },
  {
   "id": "medal",
@@ -333,7 +333,7 @@
    "key": "exhibit_refused",
    "value": 1
   },
-  "bio": "were refused by a jury"
+  "bio": "{were} refused by a jury"
  },
  {
   "id": "commissioned",

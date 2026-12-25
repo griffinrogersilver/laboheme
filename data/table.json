@@ -167,7 +167,11 @@
  "comes": [
   "{who} has started coming to your table.",
   "There's a glove on the empty chair, and then {who} behind it.",
-  "{who} asks whether that chair is taken. It is now."
+  "{who} asks whether that chair is taken. It is now.",
+  "{who} has sat down in the empty chair, and is looking round for the salt.",
+  "The empty chair has a coat on it, and the coat is {who}'s.",
+  "{who} says that there's a draught at the other table.",
+  "{who} was only passing. {who} has now been only passing for two hours."
  ],
  "drifts": [
   "{who}'s chair has been empty all week. Nobody asked {who} to stay away. Nobody asked {who} anything.",
@@ -939,7 +943,7 @@
    [
     "margot",
     8,
-    "Margot from the chorus has saved you a chair, and half her sandwich."
+    "Margot got the whole finale on one roll. She has saved you a chair, and half her sandwich."
    ],
    [
     "jacques",
@@ -977,7 +981,7 @@
    [
     "margot",
     7,
-    "Margot would like to know if the Folies needs another pair of legs."
+    "Margot would like to know if the Folies needs somebody with a Leica."
    ]
   ],
   "baker:folies:tour": [
@@ -1234,9 +1238,9 @@
   ],
   "colette:rozven:rozven": [
    [
-    "goudeket",
+    "sylvia",
     5,
-    "Maurice Goudeket asks what the sea was like. He seems to want to know."
+    "Sylvia Beach asks what the sea was like. She has a customer who would like to borrow it."
    ]
   ],
   "colette:rozven:paris": [
@@ -2356,5 +2360,59 @@
     "Pierre, who's studying to be an architect, wants to know how thick the walls are. You don't know. You've only been to the door."
    ]
   ]
- }
+ },
+ "not_yet": {
+  "verlaine": {
+   "rimbaud": "verlaine:letters"
+  },
+  "colette": {
+   "goudeket": "colette:maurice"
+  },
+  "dali": {
+   "gala": "dali:gala",
+   "eluard": "dali:gala",
+   "breton": "dali:cyrano",
+   "man_ray": "dali:cyrano",
+   "goemans": "dali:cadaques"
+  },
+  "hemingway": {
+   "sylvia": "hemingway:sylvia",
+   "stein": "hemingway:fleurus",
+   "toklas": "hemingway:fleurus",
+   "fitzgerald": "hemingway:dingo",
+   "zelda": "hemingway:dingo"
+  },
+  "fitzgerald": {
+   "hemingway": "fitzgerald:dingo",
+   "hadley": "fitzgerald:dingo"
+  },
+  "stein": {
+   "hemingway": "stein:kansas",
+   "hadley": "stein:kansas"
+  },
+  "van_gogh": {
+   "bernard": "van_gogh:cormon",
+   "lautrec": "van_gogh:cormon",
+   "tanguy": "van_gogh:tanguy"
+  },
+  "lautrec": {
+   "van_gogh": "lautrec:cormon",
+   "valadon": "lautrec:suzanne"
+  },
+  "valadon": {
+   "lautrec": "valadon:upstairs"
+  },
+  "baker": {
+   "colin": "baker:poster",
+   "simenon": "baker:simenon"
+  },
+  "kiki": {
+   "broca": "kiki:broca",
+   "odile": "kiki_1947:odile"
+  },
+  "picasso": {
+   "suzanne_ramie": "picasso_1947:south"
+  }
+ },
+ "elsewhere": "{who} isn't here. {who} is {where}, looking at the door."
 }

@@ -358,7 +358,7 @@ static func morning() -> void:
 				if not Table.company().is_empty():
 					var who: String = Table.company()[Game.day % Table.company().size()]
 					var l: Array = cfg()["stood_up"]
-					Table.word_gets_round(who, -6, String(l[Game.day % l.size()]).replace("{who}", Table.name_of(who)))
+					Table.word_gets_round(who, -6, Table.named(String(l[Game.day % l.size()]), "{who}", who))
 			Game.change_need("energy", -14.0)
 			Game.change_need("inspiration", -8.0)
 			b["stretch"] = 0
