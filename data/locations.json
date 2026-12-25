@@ -27,7 +27,7 @@
     "id": "cook",
     "label": "Cook bread and soup",
     "minutes": 45,
-    "cost": 1.5,
+    "cost": 2,
     "needs": {
      "hunger": 40
     },
@@ -240,7 +240,7 @@
     "id": "meal",
     "label": "Plat du jour",
     "minutes": 45,
-    "cost": 2.5,
+    "cost": 3.5,
     "needs": {
      "hunger": 50,
      "health": 2
@@ -668,7 +668,7 @@
     "id": "street_food",
     "label": "Eat at a market stall",
     "minutes": 25,
-    "cost": 1,
+    "cost": 1.5,
     "needs": {
      "hunger": 35
     }

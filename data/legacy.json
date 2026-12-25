@@ -37,6 +37,10 @@
    "base": 34,
    "did": "Traded for paint"
   },
+  "rent": {
+   "base": 42,
+   "did": "Taken by the concierge against the rent"
+  },
   "kept": {
    "base": 30,
    "did": "Still in your room when you left it"
@@ -157,6 +161,13 @@
      "kept"
     ],
     "lent": "The concierge's granddaughter"
+   },
+   {
+    "t": "It hung in the lodge over the pigeonholes. Four concierges have been offered money for it, and four have said it wasn't theirs to sell.",
+    "ways": [
+     "rent"
+    ],
+    "lent": "The lodge of your old building"
    }
   ],
   "paper": [
@@ -336,6 +347,13 @@
      "kept"
     ],
     "year": 1950
+   },
+   {
+    "t": "They put in letterboxes, and took out the lodge.",
+    "ways": [
+     "rent"
+    ],
+    "year": 1962
    },
    {
     "t": "It was on the landing with your mattress. By morning so were a good many other people, and then it wasn't.",

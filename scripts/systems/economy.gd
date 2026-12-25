@@ -21,9 +21,14 @@ static func price_mult() -> float:
 	return float(Data.era(Game.era_id).get("price_mult", 1.0))
 
 
+## Day 242: the concierge reads the papers. Each rank after the first puts the rent up by this much,
+## so money still matters once you have a name (tuned with tools/balance_sim.py, docs/BALANCE.md).
+const RENT_PER_RANK := 0.18
+
+
 static func weekly_rent() -> float:
 	var base := float(Data.era(Game.era_id).get("rent", 20))
-	return base * HOME_RENT_FACTOR[Game.home_level]
+	return base * HOME_RENT_FACTOR[Game.home_level] * (1.0 + RENT_PER_RANK * (Game.career_rank - 1))
 
 
 static func home_name() -> String:
@@ -320,5 +325,5 @@ static func _collect_rent() -> void:
 			Game.log_event("Evicted by the concierge.")
 			Events.story_card.emit("Evicted!", "The concierge has had enough. Your few belongings are on the landing and the lock has been changed.\n\nYou can sleep rough on a park bench, or save up and rent a garret again at your old door.")
 		else:
-			Events.toast.emit("You cannot pay the rent (%s ₣). The concierge glares. Next time, eviction." % fmt(rent))
+			Events.toast.emit("You can't pay the rent (%s ₣). “Next week,” says the concierge, “or the landing.” She might take a picture against it." % fmt(rent) if Game.works.any(func(w): return w["type"] == "painting") else "You can't pay the rent (%s ₣). “Next week,” says the concierge, “or the landing.”" % fmt(rent))
 			Game.log_event("Missed the rent.")

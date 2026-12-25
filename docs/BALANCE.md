@@ -146,3 +146,29 @@ work of a similar level, at level 6: 6–8 ₣/hour for the level-3 and level-5 
 10–13 for level 7, against up to 18 for a rank-6 career job (music lessons). First draft had
 the Commerce level-7 private sale at 32/hour, which would have made every life a dealer. The
 balance simulator models career work only, so unlocks were checked by this hand table.
+
+## Day 242 — money matters again (idea 3)
+
+A design review found that money had stopped mattering: a month in, a painter held 21 weeks' rent and
+a writer 43, and nobody was ever evicted. The simulator now plays three ways of living (`BOT=keen`,
+`ordinary`, `careless`): *keen* works every waking hour, *ordinary* spends 45% of the day on walks and
+talk, *careless* 70%, and pays for it in the café. The last two pay for supper with a work when money
+is short, as players now can (`scripts/systems/pay_in_kind.gd`).
+
+Changes: rents ×1.8 (1872 18 → 32 ₣ a week, 1925 50 → 90, 1971 110 → 200); the rent rises 18% with each
+career rank (`Economy.RENT_PER_RANK`); a stall meal 1 → 1.5 ₣, soup at home 1.5 → 2, the plat du jour
+2.5 → 3.5; a vendor's ten crates 12 → 7 ₣, since stall margins couldn't carry the new rent.
+
+Thirty days, 60 lives each, 1887 (weeks = weeks of rent in hand on day 30):
+
+| | keen: weeks | evicted | ordinary: weeks | evicted | careless: weeks | evicted |
+|---|---|---|---|---|---|---|
+| painter | 3.6 | 8% | 5.8 | 5% | 2.4 | 65% |
+| poet | 4.8 | 0% | 4.2 | 0% | 1.6 | 63% |
+| bard | 7.6 | 0% | 7.4 | 0% | 3.5 | 28% |
+| writer | 9.9 | 0% | 8.7 | 0% | 3.5 | 53% |
+| vendor | 2.5 | 0% | 1.5 | 0% | 0.4 | 100% |
+| patron | 3.3 | 0% | 3.6 | 0% | 3.5 | 0% |
+
+The other eras come out much the same. Patrons live on an allowance, and don't feel it. An eviction now
+also costs one unsold work.

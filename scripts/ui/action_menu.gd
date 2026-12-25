@@ -8,11 +8,14 @@ const SkillGates = preload("res://scripts/systems/skill_gates.gd")
 const Effects = preload("res://scripts/ui/effects.gd")
 const EffectChips = preload("res://scripts/ui/effect_chips.gd")
 const MakingScreen = preload("res://scripts/ui/making_screen.gd")
+const PayInKind = preload("res://scripts/systems/pay_in_kind.gd")
+const Thumbs = preload("res://scripts/ui/work_thumb.gd")
 ## Width of the icon column in front of each action (day 97).
 const CHIPS_W := 80
 
 signal travel_requested
 signal making_requested(action: Dictionary)   # day 240: see making_screen.gd
+signal picking_requested(action: Dictionary)   # day 242: an action that needs one of your works
 
 var loc_id := ""
 var _list: VBoxContainer
@@ -41,6 +44,8 @@ func rebuild() -> void:
 	body.add_child(UiKit.wrap_label(blurb, 7, 398))
 	if loc_id == "home" and Game.home_level > 0:
 		_add_room_strip()
+	if loc_id == "cafe":
+		_add_cafe_wall()
 	var buys: Dictionary = loc.get("buys", {})
 	if not buys.is_empty():
 		var parts := []
@@ -122,6 +127,9 @@ func _do(a: Dictionary) -> void:
 		close_modal()
 		travel_requested.emit()
 		return
+	if a.has("picks"):
+		picking_requested.emit(a)
+		return
 	if MakingScreen.wanted(a):
 		making_requested.emit(a)
 		return
@@ -156,4 +164,21 @@ func _add_room_strip() -> void:
 		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		icon.tooltip_text = Data.furniture.get(fid, {}).get("name", fid)
 		row.add_child(icon)
+	body.add_child(row)
+
+
+## Day 242: what you've paid for supper with hangs on the café's wall.
+func _add_cafe_wall() -> void:
+	var up: Array = PayInKind.on_the_wall()
+	if up.is_empty():
+		return
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	row.add_child(UiKit.label("On the wall:", 7, UiKit.GOLD))
+	for w in up.slice(maxi(0, up.size() - 6)):
+		var th := Thumbs.new()
+		th.setup(w)
+		th.custom_minimum_size = Vector2(50, 38)
+		th.focus_mode = Control.FOCUS_NONE
+		row.add_child(th)
 	body.add_child(row)

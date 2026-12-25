@@ -23,6 +23,13 @@ SLEEP = {"hunger": -2.0, "energy": 12.0, "social": -0.5, "inspiration": 0.5}
 HOME_RENT = [0.0, 1.0, 1.9, 3.4]
 HOME_SLEEP = [0.55, 0.85, 1.0, 1.15]
 INCOME_SCALE = float(os.environ.get("INCOME_SCALE", "0.3"))  # mirrors Economy.INCOME_SCALE
+# Day 242: the rent goes up with your name (mirrors Economy.RENT_PER_RANK), and three ways of living.
+RENT_PER_RANK = float(os.environ.get("RENT_PER_RANK", "0.18"))
+RENT_X = float(os.environ.get("RENT_X", "1.0"))      # for experiments only
+FOOD_X = float(os.environ.get("FOOD_X", "1.0"))      # for experiments only
+# share of the waking day spent on anything but work and food, and whether it costs money
+BOTS = {"keen": (0.0, False), "ordinary": (0.45, False), "careless": (0.70, True)}
+BOT = os.environ.get("BOT", "keen")
 
 
 def xp_for(level):
@@ -97,6 +104,8 @@ class Life:
         self.works, self.collection, self.stock, self.chapters = [], [], 0, []
         self.minute, self.day, self.evictions, self.home, self.arrears = 9 * 60, 1, 0, 1, 0
         self.earned = 0.0
+        self.credit = self.kind = 0   # day 242: suppers on the slate, works eaten
+        self.missed = 0
         self.market = {}  # day-32 demand per work type (1.0 = normal)
         self.commissions, self.entries = [], {}   # day 38 / day 37
         self.comms_done = self.medals = self.accepted = self.refused = 0
@@ -154,12 +163,13 @@ class Life:
             if self.rng.random() < 0.25:
                 self.market[t] = max(0.5, self.market.get(t, 1.0) - 0.02)
         if self.day % 7 == 1 and self.home > 0:
-            rent = self.era["rent"] * HOME_RENT[self.home]
+            rent = self.era["rent"] * RENT_X * HOME_RENT[self.home] * (1 + RENT_PER_RANK * (self.rank - 1))
             if self.money >= rent:
                 self.money -= rent
                 self.arrears = 0
             else:
                 self.arrears += 1
+                self.missed += 1
                 if self.arrears >= 2:
                     self.home, self.arrears = 0, 0
                     self.evictions += 1
@@ -438,10 +448,44 @@ class Life:
         pool = makers if (inspired and makers) else (earners or acts)
         return max(pool, key=lambda a: a.get("career_xp", 0) + (a.get("earn", {}).get("base", 0)))
 
+    # Day 242: supper paid for with a work (mirrors scripts/systems/pay_in_kind.gd).
+    def supper_in_kind(self):
+        if self.credit > 0:
+            self.credit -= 1
+            self.advance(45)
+            self.need("hunger", 50)
+            self.need("social", 6)
+            return True
+        ok = [w for w in self.works if w["type"] in ("painting", "poem", "song")]
+        if not ok:
+            return False
+        w = min(ok, key=lambda w: w["value"])
+        self.works.remove(w)
+        self.credit = max(0, min(5, int(w["value"] * 0.6 / (3.5 * self.pm))))
+        self.kind += 1
+        self.advance(45)
+        self.need("hunger", 50)
+        self.need("social", 6)
+        return True
+
+    def idle(self, spends):
+        """Anything but work: a walk, a talk, a look round. The careless pay for it."""
+        if spends and self.rng.random() < 0.55:
+            loc, aid = self.rng.choice([("cafe", "wine"), ("cafe", "coffee"), ("cafe", "meal"), ("cabaret", "watch_show")])
+            a = self.generic(loc, aid)
+            if self.money >= a.get("cost", 0) * self.pm:
+                return self.do(a)
+        loc, aid = self.rng.choice([("park", "stroll"), ("park", "people_watch"), ("quay", "river"), ("cafe", "regulars")])
+        self.do(self.generic(loc, aid))
+
     def live_day(self):
+        loafs, spends = BOTS[BOT]
         while 7 * 60 <= self.minute < 23 * 60:
             if self.needs["hunger"] < 45:
-                a = self.generic("market", "street_food")
+                if BOT != "keen" and self.money < self.era["rent"] * RENT_X * 0.5 and self.supper_in_kind():
+                    continue
+                a = dict(self.generic("market", "street_food"))
+                a["cost"] *= FOOD_X
                 if self.money >= a["cost"] * self.pm:
                     self.do(a)
                     continue
@@ -455,10 +499,13 @@ class Life:
                 continue
             if self.needs["energy"] < 20:
                 break
+            if self.rng.random() < loafs:
+                self.idle(spends)
+                continue
             self.deliver_commissions()
             if self.minute < 10 * 60:
                 self.opening_day_once()
-            if self.works and self.rng.random() < 0.5:
+            if self.works and self.rng.random() < (0.5 if not spends else 0.2):
                 for loc in ("gallery", "bookshop", "cabaret", "cafe", "market"):
                     if self.sell_best(loc):
                         break
@@ -495,7 +542,8 @@ def main():
     days = int(sys.argv[2]) if len(sys.argv) > 2 else 30
     runs = int(sys.argv[3]) if len(sys.argv) > 3 else 20
     print(f"era {era}, {days} days, {runs} runs (₣ shown in era prices; rent {ERAS[era]['rent']}/week)")
-    print(f"{'career':8} {'money':>9} {'earned/day':>10} {'rank':>5} {'skill':>5} {'evicted%':>9} {'comms':>6} {'shows':>6} {'medals':>6}")
+    print(f"{BOT} players")
+    print(f"{'career':8} {'money':>9} {'weeks':>6} {'earned/day':>10} {'rank':>5} {'skill':>5} {'evicted%':>9} {'missed':>7} {'eaten':>6} {'comms':>6} {'shows':>6} {'medals':>6}")
     rows = {}
     for cid in CAREERS:
         lives = [simulate(cid, era, days, s) for s in range(runs)]
@@ -508,7 +556,11 @@ def main():
         md = statistics.mean(l.medals for l in lives)
         ac = statistics.mean(l.accepted for l in lives)
         rows[cid] = (m, e, r, sk, ev)
-        print(f"{cid:8} {m:9.0f} {e:10.1f} {r:5.1f} {sk:5.1f} {ev*100:8.0f}% {cm:6.1f} {ac:6.1f} {md:6.2f}")
+        due = statistics.mean(l.era["rent"] * RENT_X * max(1.0, HOME_RENT[l.home]) * (1 + RENT_PER_RANK * (l.rank - 1)) for l in lives)
+        cash = statistics.mean(l.money for l in lives)
+        ms = statistics.mean(l.missed for l in lives)
+        kd = statistics.mean(l.kind for l in lives)
+        print(f"{cid:8} {m:9.0f} {cash / due:6.1f} {e:10.1f} {r:5.1f} {sk:5.1f} {ev*100:8.0f}% {ms:7.1f} {kd:6.1f} {cm:6.1f} {ac:6.1f} {md:6.2f}")
     return rows
 
 

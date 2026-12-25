@@ -2,7 +2,7 @@ extends Node
 ## Days 240 on: the screens of the ten ideas as a player sees them. Needs a window (or "gl " in .try).
 ## Saves to res://screenshots/ui_*.png. A file named .shots with section names, one a line, narrows it.
 
-const SECTIONS := ["making", "legacy"]
+const SECTIONS := ["making", "legacy", "hunger"]
 const MainScene = preload("res://scenes/main.tscn")
 const Notebook = preload("res://scripts/systems/notebook.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
@@ -165,3 +165,21 @@ func _shot(shot_name: String) -> void:
 func _frames(n: int) -> void:
 	for i in n:
 		await get_tree().process_frame
+
+
+## Idea 3: supper for a picture, and the café's wall.
+func _hunger() -> void:
+	const Eco = preload("res://scripts/systems/economy.gd")
+	await _start("van_gogh", "cafe", 19 * 60)
+	Game.money = 1.0
+	Game.needs["hunger"] = 14.0
+	for k in 4:
+		Eco.create_work("painting", "painting", 54.0, 20.0, {"risk": ["safe", "own", "all"][k % 3], "manner": "rope", "at": ["quay", "park", "cafe", "bridge"][k], "tags": [], "subject": ["view", "things", "view", "things"][k], "minute": 600 + k * 120, "title": ["Slow Water", "Flowers for the Rent", "The Usual Crowd", "Three Things on a Cloth"][k]})
+	main.action_menu.open_location("cafe")
+	await _frames(4)
+	main._pay_in_kind(main.PayInKind.actions_at("cafe")[0])
+	main.picker._look(Game.works[1])
+	await _shot("ui_supper_picker")
+	main.picker._choose()
+	await _shot("ui_supper_wall")
+	main.action_menu.close_modal()

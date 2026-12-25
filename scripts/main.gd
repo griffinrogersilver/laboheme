@@ -35,6 +35,7 @@ const MakingScreen = preload("res://scripts/ui/making_screen.gd")
 const Legacy = preload("res://scripts/systems/legacy.gd")
 const FindCard = preload("res://scripts/ui/find_card.gd")
 const WorkPicker = preload("res://scripts/ui/work_picker.gd")
+const PayInKind = preload("res://scripts/systems/pay_in_kind.gd")
 const Press = preload("res://scripts/systems/press.gd")
 const Letters = preload("res://scripts/systems/letters.gd")
 const Keepsakes = preload("res://scripts/systems/keepsakes.gd")
@@ -108,6 +109,7 @@ func _ready() -> void:
 	picker = WorkPicker.new()   # day 241: choose one of your works
 	ui_root.add_child(picker)
 	dialogue.give_requested.connect(_give_work)
+	action_menu.picking_requested.connect(_pay_in_kind)
 	action_menu.making_requested.connect(func(a: Dictionary) -> void:
 		making.world = world
 		making.open_for(a))
@@ -151,6 +153,22 @@ func _ready() -> void:
 	Events.plot_advanced.connect(func(_p, _s): Legacy.rename())
 	Events.game_started.connect(Legacy.rename)
 	Events.minigame_requested.connect(_open_demon)
+
+
+## Day 242: supper, or the rent, for one of your works.
+func _pay_in_kind(a: Dictionary) -> void:
+	var rent: bool = a["picks"] == "rent"
+	picker.open_for("Against the rent" if rent else "For your supper",
+		"The concierge will take one, if it's good enough. You won't see it again." if rent else "The patron will take one. You won't see it again, unless you come in and eat under it.",
+		PayInKind.good_enough_for_rent() if rent else PayInKind.edible(),
+		func(w: Dictionary) -> void:
+			var with := a.duplicate(true)
+			with["work"] = w
+			Game.do_action(with)
+			if action_menu.is_open:
+				action_menu.rebuild()
+				action_menu._focus_first(),
+		func(w: Dictionary) -> String: return PayInKind.says(a, w), "Hand it over")
 
 
 ## Day 241: give a friend something you made.
