@@ -8,6 +8,7 @@ const UiKit = preload("res://scripts/ui/ui_kit.gd")
 const Making = preload("res://scripts/systems/making.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
 const Thumbs = preload("res://scripts/ui/work_thumb.gd")
+const Legacy = preload("res://scripts/systems/legacy.gd")
 
 const COLUMNS := 3
 const WALL := Vector2(290, 244)
@@ -25,6 +26,7 @@ func rooms() -> Array:
 	var out := [["with_you", "With you", Game.works, "Nothing yet. A bare wall is a kind of promise."]]
 	if not Game.collection.is_empty() or Game.career_id == "patron" or Game.career_id == "vendor":
 		out.append(["collection", "Collection", Game.collection, "You haven't bought anything yet."])
+	out.append(["world", "Out in the world", Game.legacy, "Nothing of yours has left your hands yet. It can't very well last in a drawer."])   # day 241
 	return out
 
 
@@ -111,7 +113,12 @@ func describe(w: Dictionary) -> void:
 		var how := Making.caption(w)
 		if how != "":
 			lines.append([how, 7, UiKit.DIM])
-		if advice.is_valid():
+		if room == "world":
+			lines.append([Legacy.did(w), 8, UiKit.INK])
+			if w.has("by"):
+				lines.append(["It carries another name: %s." % w["by"], 7, UiKit.DIM])
+			lines.append(["It %s (%d in 100 to reach 1971)." % [Legacy.word(w), Legacy.odds(w)], 8, _odds_colour(Legacy.odds(w))])
+		elif advice.is_valid():
 			lines.append([String(advice.call(w)), 7, Color(0.75, 0.68, 0.5)])
 	for l in lines:
 		var label := UiKit.wrap_label(String(l[0]), int(l[1]), NOTE - 4)
@@ -119,3 +126,7 @@ func describe(w: Dictionary) -> void:
 		_note.add_child(label)
 	if w.get("type", "") == "song" and w.get("how", {}).has("lines"):
 		_note.add_child(UiKit.button("Hear it", func(): Audio.play_tune(w["how"]["lines"], String(w["how"].get("risk", "own")), String(w.get("era", Game.era_id))), 8))
+
+
+static func _odds_colour(o: int) -> Color:
+	return Color(0.62, 0.8, 0.52) if o >= 50 else (Color(0.9, 0.75, 0.4) if o >= 30 else Color(0.88, 0.5, 0.42))

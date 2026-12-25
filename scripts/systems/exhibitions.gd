@@ -250,6 +250,7 @@ static func _judge(id: String, entry: Dictionary) -> void:
 		if randf() < 0.6:
 			var price := float(w.get("value", 10.0)) * 1.5
 			Game.add_money(price, "“%s”, sold at the exhibition" % w["title"])
+			load("res://scripts/systems/legacy.gd").leave(w, "show" if w["type"] == "painting" else "print_review", {"loc": e["location"], "bonus": 10.0 if medal else 0.0})   # day 241
 			Game.bump("sell_any")
 			Game.bump("earned", int(price))
 			body += "\n\nA visitor buys “%s” for %s ₣." % [w["title"], Economy.fmt(price)]

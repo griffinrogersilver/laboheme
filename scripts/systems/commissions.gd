@@ -121,6 +121,7 @@ static func deliver(id: String) -> String:
 	var idx := matching_work(c)
 	var w: Dictionary = Game.works[idx]
 	Game.works.remove_at(idx)
+	load("res://scripts/systems/legacy.gd").leave(w, "commission", {"who": c["npc"]})   # day 241
 	Game.commissions.erase(c)
 	Game.add_money(float(c["fee"]), "commission from %s" % _npc_name(c["npc"]))
 	Game.relationships[c["npc"]] = clampi(Game.relationship(c["npc"]) + 10, -100, 100)

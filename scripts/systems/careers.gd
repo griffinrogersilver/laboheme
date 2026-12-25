@@ -237,6 +237,7 @@ static func _consume_work(t: String) -> void:
 			low = int(w["quality"])
 			idx = i
 	if idx >= 0:
+		load("res://scripts/systems/legacy.gd").leave(Game.works[idx], "story")   # day 241
 		Game.works.remove_at(idx)
 
 

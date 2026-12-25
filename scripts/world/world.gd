@@ -28,6 +28,7 @@ const SeasonLayer := preload("res://scripts/world/season_layer.gd")
 const FestivalLayer := preload("res://scripts/world/festival_layer.gd")
 const PosterLayer := preload("res://scripts/world/poster_layer.gd")
 const OverheardLayer := preload("res://scripts/world/overheard_layer.gd")
+const TracesLayer := preload("res://scripts/world/traces_layer.gd")
 const PetScript := preload("res://scripts/world/pet.gd")
 const GreetLayer := preload("res://scripts/world/greet_layer.gd")
 const Footprints := preload("res://scripts/world/footprints.gd")
@@ -37,6 +38,7 @@ const RiverMist := preload("res://scripts/world/river_mist.gd")
 var festival_layer: Node2D   # day 211: bunting, fireworks, confetti on festival days
 var poster_layer: Node2D     # day 211: bills on the walls
 var overheard_layer: Node2D  # day 212: snatches of talk
+var traces_layer: Node2D     # day 241: what you left here in another year
 var pet: Node2D = null       # day 214: the life's own animal
 var greet_layer: Node2D      # day 216: friends say hello
 var footprints: Node2D       # day 216: prints in the snow
@@ -84,6 +86,9 @@ func _ready() -> void:
 	add_child(poster_layer)
 	overheard_layer = OverheardLayer.new()
 	add_child(overheard_layer)
+	traces_layer = TracesLayer.new()
+	add_child(traces_layer)
+	Events.street_changed.connect(func() -> void: traces_layer.setup(self))
 	greet_layer = GreetLayer.new()
 	add_child(greet_layer)
 	street_life = StreetLife.new()
@@ -152,6 +157,7 @@ func rebuild() -> void:
 	river_mist.setup(self)
 	poster_layer.setup(self)
 	overheard_layer.setup(self)
+	traces_layer.setup(self)
 	greet_layer.setup(self)
 	_place_pet()
 	queue_redraw()
@@ -380,7 +386,8 @@ func location_near(p: Vector2) -> String:
 
 ## Day 122: the historical caption of a street prop beside the player, or "".
 func note_near(p: Vector2) -> String:
-	return scene.note_near(Vector2i(floori(p.x / T), floori(p.y / T)), Game.era_id)
+	var yours: String = traces_layer.note_near(p)   # day 241
+	return yours if yours != "" else scene.note_near(Vector2i(floori(p.x / T), floori(p.y / T)), Game.era_id)
 
 
 func npc_near(p: Vector2) -> Node2D:

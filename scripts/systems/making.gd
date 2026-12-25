@@ -294,6 +294,7 @@ static func remember(w: Dictionary, plan: Dictionary, luck: float) -> void:
 		how["broke_through"] = true
 		Game.bump("broke_through")
 	w["how"] = how
+	w["luck"] = snappedf(randf(), 0.001)   # day 241: whether it lasts, decided now and never rolled again
 	if plan.has("manner"):
 		Game.bump("manner:" + String(plan["manner"]))
 	Game.bump("risk:" + String(how["risk"]))

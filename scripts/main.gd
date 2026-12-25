@@ -32,6 +32,9 @@ const CafeJob = preload("res://scripts/systems/cafe_job.gd")
 const Demons = preload("res://scripts/systems/demons.gd")
 const Making = preload("res://scripts/systems/making.gd")
 const MakingScreen = preload("res://scripts/ui/making_screen.gd")
+const Legacy = preload("res://scripts/systems/legacy.gd")
+const FindCard = preload("res://scripts/ui/find_card.gd")
+const WorkPicker = preload("res://scripts/ui/work_picker.gd")
 const Press = preload("res://scripts/systems/press.gd")
 const Letters = preload("res://scripts/systems/letters.gd")
 const Keepsakes = preload("res://scripts/systems/keepsakes.gd")
@@ -55,6 +58,8 @@ var era_menu
 var title
 var settings
 var making
+var find_card
+var picker
 
 
 func _ready() -> void:
@@ -97,6 +102,12 @@ func _ready() -> void:
 	ui_root.add_child(card_table)
 	making = MakingScreen.new()   # day 240: painting what you see, writing what you heard
 	ui_root.add_child(making)
+	find_card = FindCard.new()   # day 241: something of yours, in another year
+	ui_root.add_child(find_card)
+	Events.find_opened.connect(func(id: String) -> void: find_card.open_at.call_deferred(id))
+	picker = WorkPicker.new()   # day 241: choose one of your works
+	ui_root.add_child(picker)
+	dialogue.give_requested.connect(_give_work)
 	action_menu.making_requested.connect(func(a: Dictionary) -> void:
 		making.world = world
 		making.open_for(a))
@@ -136,7 +147,22 @@ func _ready() -> void:
 	Events.day_started.connect(func(_d): Favours.morning())   # day 212: favours
 	Events.day_started.connect(func(_d): Invitations.morning())   # day 219: suppers
 	Events.day_started.connect(func(_d): Festivals.morning())   # day 211: the year's festivals
+	Events.day_started.connect(func(_d): Legacy.morning())   # day 241: Madame Personne
+	Events.plot_advanced.connect(func(_p, _s): Legacy.rename())
+	Events.game_started.connect(Legacy.rename)
 	Events.minigame_requested.connect(_open_demon)
+
+
+## Day 241: give a friend something you made.
+func _give_work(npc_id: String) -> void:
+	var who := String(Data.npcs.get(npc_id, {}).get("name", npc_id))
+	picker.open_for("For %s" % who, "What you give away is looked after by somebody who'd miss it.", Game.works.duplicate(),
+		func(w: Dictionary) -> void:
+			dialogue.say(Legacy.give(npc_id, w)),
+		func(w: Dictionary) -> String:
+			var e := w.duplicate()
+			e["left"] = {"way": "gift", "era": Game.era_id, "who": npc_id, "rep": int(Game.reputation), "loc": "", "day": Game.day}
+			return "With %s, it %s." % [who, Legacy.word(e)], "Give this one")
 
 
 func _on_touch_layout(on: bool) -> void:

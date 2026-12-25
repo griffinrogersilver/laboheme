@@ -14,6 +14,8 @@ signal history_card(card_id: String)
 signal scene_changed(scene_id: String, arrive_at: String)   # v3.2: you took the train, see SceneTravel
 signal minigame_requested(kind: String)   # day 210: a short game inside a life, e.g. the café shift
 signal card_table_requested           # v3.1: sit down to Le Jeu des Bohèmes, see CardGame   # v3: a dated real-history card, see History
+signal street_changed                 # day 241: something you left, or found, changed the street
+signal find_opened(loc_id: String)    # day 241: something of yours has turned up here, see Legacy
 signal plot_advanced(plot_id: String, step_index: int)
 signal game_started
 signal game_over(reason: String)

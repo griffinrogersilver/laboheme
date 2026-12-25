@@ -4,6 +4,7 @@ extends Node
 
 const SmallTalk = preload("res://scripts/systems/small_talk.gd")
 const Notebook = preload("res://scripts/systems/notebook.gd")
+const Legacy = preload("res://scripts/systems/legacy.gd")
 const TimeSys = preload("res://scripts/systems/time_system.gd")
 const Needs = preload("res://scripts/systems/needs_system.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
@@ -59,6 +60,9 @@ var chapters: Array = []       # writer chapter qualities in progress
 var chapter_lines: Array = []  # [title, opening line] of each, see Making (day 240)
 var notebook: Array = []       # lines a writer or singer has written down, see Notebook (day 240)
 var sketches: Array = []       # a painter's sketchbook, see Making (day 240)
+var legacy: Array = []         # works that have left your hands, see Legacy (day 241)
+var finds: Array = []          # things of yours that have turned up in this era, see Legacy
+var traces: Array = []         # a tree, initials, letters: what you've left behind, see Traces
 var relationships := {}
 var romance := {}              # npc id -> 0..100 (fictional adults only)
 var rivalry := {}              # npc id -> 0..100
@@ -207,6 +211,9 @@ func reset_state() -> void:
 	chapter_lines = []
 	notebook = []
 	sketches = []
+	legacy = []
+	finds = []
+	traces = []
 	relationships = {}
 	romance = {}
 	rivalry = {}
@@ -451,6 +458,7 @@ func travel_to_era(new_era: String) -> void:
 	bump("visit_era:" + new_era)
 	log_event("Stepped through the clock into %s." % Data.era(new_era).get("name", new_era))
 	advance_time(60)
+	Legacy.on_arrival(era_id)   # day 241: what of yours has turned up here
 	Events.era_changed.emit(era_id)
 	Events.toast.emit("You arrive in %s." % Data.era(new_era).get("name", new_era))
 	check_progress()

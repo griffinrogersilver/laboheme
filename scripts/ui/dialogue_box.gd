@@ -2,6 +2,9 @@ extends "res://scripts/ui/modal.gd"
 ## Conversation with an NPC. Each "keep talking" spends 15 minutes and builds friendship.
 
 const Relationships = preload("res://scripts/systems/relationships.gd")
+const Legacy = preload("res://scripts/systems/legacy.gd")
+
+signal give_requested(npc_id: String)   # day 241: give them something you made (work_picker.gd)
 
 var npc_id := ""
 var _line: Label
@@ -79,6 +82,17 @@ func _refresh_status(word: String, r: int) -> void:
 		var b := UiKit.button(label, func(): _relate(kind), 8)
 		b.disabled = not o[2]
 		_rel_row.add_child(b)
+	if not Game.works.is_empty() and r >= Legacy.GIFT_AT:   # day 241
+		var why := Legacy.can_give(npc_id)
+		var give := UiKit.button("Give them something you made" + ("" if why == "" else " — " + why), func(): give_requested.emit(npc_id), 8)
+		give.disabled = why != ""
+		_rel_row.add_child(give)
+
+
+## What they say when you've given them something.
+func say(line: String) -> void:
+	_line.text = line
+	_refresh_status(_rel.text.get_slice(" (", 0), Game.relationship(npc_id))
 
 
 func _relate(kind: String) -> void:

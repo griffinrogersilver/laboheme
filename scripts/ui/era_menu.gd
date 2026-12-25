@@ -9,8 +9,8 @@ func _panel_size() -> Vector2:
 func open_menu() -> void:
 	open_modal()
 	UiKit.clear(body)
-	body.add_child(UiKit.label("The Clock of Lost Hours", 12, UiKit.GOLD))
-	body.add_child(UiKit.wrap_label("Ondine winds the great clock. Its hands spin backwards and forwards through the years. Where will you step out?", 8, 326))
+	body.add_child(UiKit.label("The great clock", 12, UiKit.GOLD))
+	body.add_child(UiKit.wrap_label("Ondine winds it with a key the size of a trout. You can't change what happened out there. You can go and see what became of your things. Where will you step out?", 8, 326))
 	for id in Data.era_order:
 		var e: Dictionary = Data.era(id)
 		var eid: String = id

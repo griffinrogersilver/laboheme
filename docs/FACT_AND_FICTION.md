@@ -462,6 +462,7 @@ unless the game says so.
 | Lucien | Cabaret singer and part-time poet | 1887 | Paris |
 | Léon Dorval | Trumpeter from Martinique | 1929 | Montparnasse |
 | Madame Bonnet | Concierge on the place des Vosges | 1872, 1874, 1887, 1925, 1929, 1947, 1971 | The Marais |
+| Madame Personne | A woman with a portfolio | all | Paris |
 | Madame Pipelet | The concierge | all | Paris |
 | Madame Rose | Owner of the café | 1872, 1874 | Paris |
 | Madame Simone | Greengrocer on rue Mouffetard | 1872, 1874, 1887, 1925, 1929, 1947, 1971 | The Latin Quarter |
@@ -469,7 +470,6 @@ unless the game says so.
 | Marc | Student | 1971 | The Latin Quarter |
 | Marcel | Waiter at La Coupole | 1929 | Paris |
 | Margot | Flapper and street photographer | 1925 | Paris |
-| Monsieur Tic-Tac | A grey gentleman with a pocket watch | all | Paris |
 | Mère Josette | Keeps the onion-soup bistro | 1872, 1874, 1887, 1925, 1929, 1947, 1971 | Les Halles |
 | Mère Lucas | Keeper of the riverside inn | 1872, 1874 | Argenteuil |
 | Odile Marchal | Young photographer | 1947 | Paris |

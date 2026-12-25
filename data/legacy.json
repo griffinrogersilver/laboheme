@@ -1,0 +1,687 @@
+{
+ "note": "Day 241: what survives (systems/legacy.gd). Every work that leaves your hands is followed to 1971. All of it is invented: nothing here is about a real work, and no real collection is said to own anything. 'base' is how likely an ordinary work is to last from that place (0-100). In the texts {who} is the person it went to and {place} where it happened. 'to' is the last era a text can apply to (a flood in 1910 can't take a picture made in 1925), 'from' the first.",
+ "ways": {
+  "gallery": {
+   "base": 46,
+   "did": "Sold at {place}"
+  },
+  "market": {
+   "base": 22,
+   "did": "Sold off a stall at {place}"
+  },
+  "cafe": {
+   "base": 30,
+   "did": "Sold at {place}"
+  },
+  "print": {
+   "base": 50,
+   "did": "Printed by {place}"
+  },
+  "show": {
+   "base": 52,
+   "did": "Bought out of an exhibition"
+  },
+  "commission": {
+   "base": 54,
+   "did": "Made for {who}"
+  },
+  "gift": {
+   "base": 44,
+   "did": "Given to {who}"
+  },
+  "supper": {
+   "base": 36,
+   "did": "Paid for a supper at {place}"
+  },
+  "story": {
+   "base": 34,
+   "did": "Traded for paint"
+  },
+  "kept": {
+   "base": 30,
+   "did": "Still in your room when you left it"
+  },
+  "evicted": {
+   "base": 4,
+   "did": "On the landing when the lock was changed"
+  },
+  "taken": {
+   "base": 2,
+   "did": "Nobody was looking after it"
+  },
+  "burnt": {
+   "base": 0,
+   "did": "Burnt in your own stove"
+  },
+  "painted_over": {
+   "base": 0,
+   "did": "Painted over in the night"
+  },
+  "plate": {
+   "base": 100,
+   "did": "Hung on Ondine's nail"
+  },
+  "found": {
+   "base": 78,
+   "did": "Found again, and told what it was"
+  },
+  "print_review": {
+   "base": 58,
+   "did": "Printed in a review"
+  }
+ },
+ "alive": {
+  "painting": [
+   {
+    "t": "A notary bought it for the frame and kept the picture out of politeness. It hung over three generations of soup tureens.",
+    "lent": "Private collection, Rouen"
+   },
+   {
+    "t": "It went to a town hall with four others, to hide a patch of damp. The damp went. The picture stayed.",
+    "lent": "A town hall in the Oise"
+   },
+   {
+    "t": "A schoolteacher bought it at an auction of chairs. Her pupils drew it every spring for thirty years.",
+    "lent": "A school in the Creuse"
+   },
+   {
+    "t": "It spent the Occupation behind a wardrobe in Montreuil, with a better picture and a wireless.",
+    "to": "1929",
+    "lent": "Private collection, Montreuil"
+   },
+   {
+    "t": "Somebody had written your name on the back in pencil, and spelt it right. That was all it took.",
+    "lent": "Private collection, Paris"
+   },
+   {
+    "t": "The dealer's widow wouldn't sell it. She said it was the only one that looked back.",
+    "ways": [
+     "gallery",
+     "show"
+    ],
+    "lent": "Estate of a dealer, rue de Seine"
+   },
+   {
+    "t": "It did a winter's duty as a fireguard. There's a scorch in one corner, and it suits it.",
+    "lent": "Private collection, Dijon"
+   },
+   {
+    "t": "It has never left the family that asked for it. They still aren't sure they like it.",
+    "ways": [
+     "commission"
+    ],
+    "lent": "The family it was made for"
+   },
+   {
+    "t": "The catalogue gave it one line. A student found the line, and then the picture, in that order.",
+    "ways": [
+     "show",
+     "gallery"
+    ],
+    "lent": "A provincial museum"
+   },
+   {
+    "t": "It held up a stall for years with its face to the crates. That's what saved the paint.",
+    "ways": [
+     "market",
+     "cafe"
+    ],
+    "lent": "A stallholder, Marché des Enfants Rouges"
+   },
+   {
+    "t": "The patron hung it by the till. Every owner since has sold the café with the picture in it.",
+    "ways": [
+     "supper",
+     "cafe"
+    ],
+    "lent": "Behind a bar in the ninth"
+   },
+   {
+    "t": "Given to {who}, and passed on twice, with the story attached. The story has improved.",
+    "ways": [
+     "gift"
+    ],
+    "lent": "A friend of a friend"
+   },
+   {
+    "t": "It moved house eleven times, wrapped in the same blanket.",
+    "ways": [
+     "gift",
+     "kept"
+    ],
+    "lent": "Private collection, Lyon"
+   },
+   {
+    "t": "Your concierge kept what was under the bed. She said somebody would ask.",
+    "ways": [
+     "kept"
+    ],
+    "lent": "The concierge's granddaughter"
+   }
+  ],
+  "paper": [
+   {
+    "t": "Cut out and kept in a cookery book, at the page for leeks.",
+    "lent": "A kitchen in Tours"
+   },
+   {
+    "t": "Set for dictation in a school at Niort. Forty people know it by heart, with the wrong title.",
+    "lent": "An exercise book, 1912",
+    "to": "1887"
+   },
+   {
+    "t": "A printer held on to the proof because he liked the way the letters sat.",
+    "lent": "A printer's archive"
+   },
+   {
+    "t": "It turned up in an anthology under Anonymous. Somebody has put that right in pencil.",
+    "lent": "A lending library"
+   },
+   {
+    "t": "Folded in the inside pocket of a coat that was sold twice.",
+    "lent": "The third owner of the coat"
+   },
+   {
+    "t": "Kept by {who} with the gas bills, which is where people put the things that matter.",
+    "ways": [
+     "gift"
+    ],
+    "lent": "A drawer"
+   },
+   {
+    "t": "Copied out by hand by somebody who must have loved it, to judge by the spelling.",
+    "lent": "Private collection, Nancy"
+   },
+   {
+    "t": "It's under the glass of a café table, with a ring on it.",
+    "ways": [
+     "supper",
+     "cafe"
+    ],
+    "lent": "A café table"
+   },
+   {
+    "t": "Your concierge kept what was in the drawer. She said somebody would ask.",
+    "ways": [
+     "kept"
+    ],
+    "lent": "The concierge's granddaughter"
+   }
+  ],
+  "song": [
+   {
+    "t": "Children skip to it. The words have gone wrong and the tune hasn't.",
+    "lent": "A schoolyard"
+   },
+   {
+    "t": "An accordionist had it from an accordionist. He'll tell you it comes from the Auvergne.",
+    "lent": "Two accordionists"
+   },
+   {
+    "t": "There's one recording. You can hear a dog.",
+    "lent": "A box of old records",
+    "from": "1925"
+   },
+   {
+    "t": "There's one wax cylinder. You can hear a dog.",
+    "lent": "A box of cylinders",
+    "to": "1887"
+   },
+   {
+    "t": "A mother hummed it over the washing, and that was enough.",
+    "lent": "Four generations of one family"
+   },
+   {
+    "t": "Printed on a sheet with a picture of a lady on the front, two sous. Nobody can say who the lady is.",
+    "lent": "A dealer in sheet music",
+    "to": "1929"
+   }
+  ],
+  "manuscript": [
+   {
+    "t": "Nine copies are known. One has a wine ring on the cover, and notes in the margin that are better than the book.",
+    "lent": "A reader"
+   },
+   {
+    "t": "Never reprinted, never quite forgotten. People who've read it find each other.",
+    "lent": "One of its readers"
+   },
+   {
+    "t": "A library in Nantes lent it eighty-one times. The card is still in the back.",
+    "lent": "A lending library, Nantes"
+   },
+   {
+    "t": "The manuscript was in a hatbox. The hat was no loss.",
+    "lent": "The owner of the hatbox"
+   }
+  ]
+ },
+ "lost": {
+  "painting": [
+   {
+    "t": "It went down with the furniture when the cellars flooded, in January 1910.",
+    "to": "1887",
+    "year": 1910
+   },
+   {
+    "t": "Somebody needed the canvas more than the picture. There's a view of Deauville on top of it now.",
+    "year": 1931
+   },
+   {
+    "t": "Burnt for heat in the winter of 1941. It gave twenty minutes.",
+    "to": "1929",
+    "year": 1941
+   },
+   {
+    "t": "The lease ran out, and the back room was cleared by the cartload.",
+    "ways": [
+     "gallery",
+     "show"
+    ],
+    "year": 1934
+   },
+   {
+    "t": "Cut down to fit a frame, then cut again to fit another. The last piece mended a shoe.",
+    "year": 1919,
+    "to": "1887"
+   },
+   {
+    "t": "Left on a train. The railway has an office for this, and they were very kind.",
+    "year": 1938,
+    "to": "1929"
+   },
+   {
+    "t": "There was a nephew, with a van.",
+    "year": 1957
+   },
+   {
+    "t": "The roof went in 1944, and it was under the roof.",
+    "to": "1929",
+    "year": 1944
+   },
+   {
+    "t": "Lent to a friend of a friend, and so on, as far as anyone can follow it.",
+    "year": 1949
+   },
+   {
+    "t": "Sold for the stretcher. Nobody can say who to, and nobody asked.",
+    "ways": [
+     "market",
+     "cafe",
+     "story"
+    ],
+    "year": 1927,
+    "to": "1887"
+   },
+   {
+    "t": "The café was done up in chrome. The pictures went out with the spittoons.",
+    "ways": [
+     "supper",
+     "cafe"
+    ],
+    "year": 1936,
+    "to": "1929"
+   },
+   {
+    "t": "The café was done up in orange. The pictures went out with the mirrors.",
+    "ways": [
+     "supper",
+     "cafe"
+    ],
+    "year": 1969
+   },
+   {
+    "t": "The room was wanted by the first of the month.",
+    "ways": [
+     "kept"
+    ],
+    "year": 1950
+   },
+   {
+    "t": "It was on the landing with your mattress. By morning so were a good many other people, and then it wasn't.",
+    "ways": [
+     "evicted"
+    ],
+    "year": 1900
+   },
+   {
+    "t": "Madame Personne has it, in the portfolio. She looks at it sometimes, which is more than anyone else did.",
+    "ways": [
+     "taken"
+    ],
+    "year": 1900
+   },
+   {
+    "t": "You burnt it yourself. It curled up from the corner with your name on.",
+    "ways": [
+     "burnt"
+    ],
+    "year": 1900
+   },
+   {
+    "t": "There's another picture on top of it. In a low light you can see the first one breathing.",
+    "ways": [
+     "painted_over"
+    ],
+    "year": 1900
+   }
+  ],
+  "paper": [
+   {
+    "t": "The review folded after two numbers. The printer kept the paper for wrapping.",
+    "ways": [
+     "print",
+     "print_review",
+     "show"
+    ],
+    "year": 1920
+   },
+   {
+    "t": "Used to light a stove by somebody who couldn't read French.",
+    "year": 1943,
+    "to": "1929"
+   },
+   {
+    "t": "Pulped in 1917, when paper was short.",
+    "to": "1887",
+    "year": 1917
+   },
+   {
+    "t": "It was in the second suitcase.",
+    "year": 1940,
+    "to": "1929"
+   },
+   {
+    "t": "The ink was cheap. There is a page, and there's nothing on it.",
+    "year": 1935
+   },
+   {
+    "t": "Somebody always meant to type it up.",
+    "year": 1958
+   },
+   {
+    "t": "It was the back of the page that people wanted, for the shopping.",
+    "year": 1930
+   },
+   {
+    "t": "It was on the landing with your mattress, and it rained.",
+    "ways": [
+     "evicted"
+    ],
+    "year": 1900
+   },
+   {
+    "t": "Madame Personne has it, in the portfolio. She knows it by heart.",
+    "ways": [
+     "taken"
+    ],
+    "year": 1900
+   },
+   {
+    "t": "You burnt it yourself. It went up faster than you expected.",
+    "ways": [
+     "burnt",
+     "painted_over"
+    ],
+    "year": 1900
+   }
+  ],
+  "song": [
+   {
+    "t": "The last person who knew it died in 1932. She was humming something. It may have been that.",
+    "to": "1929",
+    "year": 1932
+   },
+   {
+    "t": "A song has to be sung, and nobody did.",
+    "year": 1955
+   },
+   {
+    "t": "It was all the rage for a fortnight. That's the trouble with a fortnight.",
+    "year": 1930
+   },
+   {
+    "t": "The tune ran off with another song, which had a better agent.",
+    "year": 1951
+   },
+   {
+    "t": "You never wrote it down again.",
+    "ways": [
+     "burnt",
+     "painted_over",
+     "evicted"
+    ],
+    "year": 1900
+   },
+   {
+    "t": "Madame Personne hums it. She's always a little flat, and she knows it.",
+    "ways": [
+     "taken"
+    ],
+    "year": 1900
+   }
+  ],
+  "manuscript": [
+   {
+    "t": "First went the publisher's warehouse, then the publisher, then the publisher's brother.",
+    "year": 1933
+   },
+   {
+    "t": "Remaindered, then pulped, then made into egg boxes.",
+    "year": 1953
+   },
+   {
+    "t": "The only copy was left in a cab. They found the cab.",
+    "year": 1928,
+    "to": "1925"
+   },
+   {
+    "t": "It was on the landing with your mattress, and there was a stove two floors down.",
+    "ways": [
+     "evicted"
+    ],
+    "year": 1900
+   },
+   {
+    "t": "Madame Personne has it, in the portfolio. She's on her fourth reading.",
+    "ways": [
+     "taken"
+    ],
+    "year": 1900
+   },
+   {
+    "t": "You burnt it yourself. It took an hour, a chapter at a time.",
+    "ways": [
+     "burnt",
+     "painted_over"
+    ],
+    "year": 1900
+   }
+  ]
+ },
+ "finds": {
+  "painting": [
+   {
+    "era": "1874",
+    "at": "market",
+    "t": "There's a canvas you know, face down, under a tray of radishes."
+   },
+   {
+    "era": "1887",
+    "at": "market",
+    "t": "One corner of this stall is standing on a brick. The other is standing on a picture. You know the picture."
+   },
+   {
+    "era": "1887",
+    "at": "cafe",
+    "t": "Over the coat hooks, a little crooked, hangs something you painted."
+   },
+   {
+    "era": "1925",
+    "at": "market",
+    "t": "Something flat is wedged under the scales to keep them level. There's paint on it. It's your paint."
+   },
+   {
+    "era": "1925",
+    "at": "cafe",
+    "t": "The waiter says it came with the place. You could tell him who it came from."
+   },
+   {
+    "era": "1929",
+    "at": "cafe",
+    "t": "They've hung it between two mirrors, so there's a whole street of it, going away."
+   },
+   {
+    "era": "1929",
+    "at": "bookstalls",
+    "t": "In a box marked TWO FRANCS, between a calendar and a view of Vichy, there you are."
+   },
+   {
+    "era": "1947",
+    "at": "market",
+    "t": "It's nailed over a broken pane to keep out the draught. It's doing it very well."
+   },
+   {
+    "era": "1947",
+    "at": "bookstalls",
+    "t": "A bouquiniste is using it as a lid."
+   },
+   {
+    "era": "1971",
+    "at": "market",
+    "t": "There's a canvas propping up this stall, paint side in. You'd know the back of it anywhere: that's your handwriting."
+   },
+   {
+    "era": "1971",
+    "at": "bookstalls",
+    "t": "Behind the postcards there's a picture with a price on it, in biro. It isn't much of a price."
+   }
+  ],
+  "paper": [
+   {
+    "era": "1887",
+    "at": "bookstalls",
+    "t": "You open a box of old reviews to get out of the wind. There's your poem, on the inside of a cover."
+   },
+   {
+    "era": "1925",
+    "at": "bookstalls",
+    "t": "Somebody has bound it up with railway timetables. It has better company than most."
+   },
+   {
+    "era": "1929",
+    "at": "cafe",
+    "t": "There's a page under the glass of this table. You read the first line and don't need to read the second."
+   },
+   {
+    "era": "1947",
+    "at": "bookstalls",
+    "t": "It has been through a war as a bookmark. The book was dull. The bookmark has notes on it."
+   },
+   {
+    "era": "1971",
+    "at": "bookstalls",
+    "t": "A girl in an army coat is reading it aloud to somebody who isn't listening. She stops at your name and tries it twice."
+   },
+   {
+    "era": "1971",
+    "at": "cafe",
+    "t": "There's a page framed by the telephone. People have written numbers on it."
+   }
+  ],
+  "song": [
+   {
+    "era": "1887",
+    "at": "cabaret",
+    "t": "They're singing your song, with other words. The other words are filthy, and scan rather well."
+   },
+   {
+    "era": "1925",
+    "at": "cabaret",
+    "t": "The pianist drops four bars of something between two numbers. You're the only one who turns round."
+   },
+   {
+    "era": "1929",
+    "at": "quay",
+    "t": "A bargeman goes under the bridge whistling. It's yours. He has the third line better than you did."
+   },
+   {
+    "era": "1947",
+    "at": "cafe",
+    "t": "The dishwasher is singing it. You ask him where he had it from. “From my mother,” he says, as if you were simple."
+   },
+   {
+    "era": "1971",
+    "at": "quay",
+    "t": "Two students with one guitar are looking for a chord. You know which chord. You wrote it."
+   },
+   {
+    "era": "1971",
+    "at": "park",
+    "t": "Some children are skipping to it. You count along until they come to the bit you never got right. They've fixed it."
+   }
+  ],
+  "manuscript": [
+   {
+    "era": "1925",
+    "at": "bookstalls",
+    "t": "Your novel, two francs, “slightly foxed”. You know how it feels."
+   },
+   {
+    "era": "1929",
+    "at": "bookshop",
+    "t": "It's on the shelf for lending. Somebody has turned down the corner of page forty."
+   },
+   {
+    "era": "1947",
+    "at": "bookstalls",
+    "t": "Your novel, with somebody else's name written in the front, and a date in 1943."
+   },
+   {
+    "era": "1971",
+    "at": "bookshop",
+    "t": "There's a copy propping open the door. It's a good door."
+   }
+  ]
+ },
+ "buy_back": {
+  "1874": 4,
+  "1887": 5,
+  "1925": 14,
+  "1929": 16,
+  "1947": 40,
+  "1971": 90
+ },
+ "told": [
+  "You tell them what it is, and who did it. They turn it round and look at the front, perhaps for the first time.",
+  "You write your name on the back, clearly, with the date. It costs you a pencil.",
+  "You tell the story, and leave out the parts about the rent. They say they'll keep an eye on it. They look as if they might."
+ ],
+ "words": [
+  [
+   72,
+   "will last"
+  ],
+  [
+   50,
+   "has a good chance"
+  ],
+  [
+   30,
+   "could go either way"
+  ],
+  [
+   14,
+   "is in danger"
+  ],
+  [
+   0,
+   "is as good as lost"
+  ]
+ ],
+ "advice": {
+  "sell": "A dealer keeps what he sells better than a market does.",
+  "gift": "Given to a friend, it would be missed.",
+  "bold": "People remember what surprised them."
+ }
+}

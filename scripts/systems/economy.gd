@@ -4,6 +4,7 @@ extends RefCounted
 const Needs = preload("res://scripts/systems/needs_system.gd")
 const Relationships = preload("res://scripts/systems/relationships.gd")
 const Making = preload("res://scripts/systems/making.gd")
+const Legacy = preload("res://scripts/systems/legacy.gd")
 const HOME_NAMES := ["No fixed abode", "Attic garret", "Two-room flat", "Studio apartment"]
 const HOME_RENT_FACTOR := [0.0, 1.0, 1.9, 3.4]
 const HOME_SLEEP_QUALITY := [0.55, 0.85, 1.0, 1.15]
@@ -223,6 +224,7 @@ static func sell_work(index: int, loc_id: String) -> void:
 	var w: Dictionary = Game.works[index]
 	var price := sell_price(w, loc_id)
 	Game.works.remove_at(index)
+	Legacy.leave(w, Legacy.way_of_sale(loc_id, w), {"loc": loc_id})   # day 241
 	_shift_demand(w["type"], -SALE_HIT)
 	Game.add_money(price, "for “%s”" % w["title"])
 	Game.reputation = minf(100.0, Game.reputation + 0.5 + w["quality"] / 40.0)
@@ -259,6 +261,17 @@ static func sell_from_collection(index: int) -> void:
 	Game.bump("sell:collection")
 	Game.bump("earned", int(price))
 	Game.advance_time(30)
+
+
+## Day 241: an eviction puts everything on the landing. One work doesn't make it to the street.
+static func _lose_on_the_landing() -> void:
+	if Game.works.is_empty():
+		return
+	var i := randi() % Game.works.size()
+	var w: Dictionary = Game.works[i]
+	Game.works.remove_at(i)
+	Legacy.leave(w, "evicted", {"loc": "home"})
+	Events.toast.emit("“%s” was on the landing. It isn't now." % w["title"])
 
 
 ## Daily upkeep at midnight ---------------------------------------------------------------
@@ -303,6 +316,7 @@ static func _collect_rent() -> void:
 			Game.home_level = 0
 			Game.rent_arrears = 0
 			Game.bump("evicted")
+			_lose_on_the_landing()
 			Game.log_event("Evicted by the concierge.")
 			Events.story_card.emit("Evicted!", "The concierge has had enough. Your few belongings are on the landing and the lock has been changed.\n\nYou can sleep rough on a park bench, or save up and rent a garret again at your old door.")
 		else:
