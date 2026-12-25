@@ -28,110 +28,47 @@
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
  ],
- "legend": {
-  "g": {
-   "tile": "grass",
-   "vary": "checker2"
-  },
-  ".": {
-   "tile": "path"
-  },
-  "q": {
-   "tile": "quay",
-   "vary": "checker2"
-  },
-  "w": {
-   "tile": "water",
-   "vary": "water3",
-   "solid": true
-  },
-  "r": {
-   "tile": "roof",
-   "solid": true
-  },
-  "#": {
-   "tile": "wall",
-   "vary": "wall",
-   "solid": true
-  },
-  "s": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "t": {
-   "tile": "tree",
-   "solid": true
-  },
-  "n": {
-   "tile": "sand",
-   "vary": "checker2"
-  }
- },
- "slots": {
-  "H": "rozven_house",
-  "G": "rozven_garden",
-  "B": "rozven_beach",
-  "Z": "rozven_stop"
- },
- "slot_tiles": {
-  "H": {
-   "tile": "grass",
-   "vary": "checker2"
-  },
-  "G": {
-   "tile": "grass",
-   "vary": "checker2"
-  },
-  "B": {
-   "tile": "sand",
-   "vary": "checker2"
-  },
-  "Z": {
-   "tile": "grass",
-   "vary": "checker2"
-  }
- },
- "solid_slots": [
-  "H"
- ],
+ "legend": {"g": {"tile": "grass", "vary": "checker2"}, ".": {"tile": "path"}, "q": {"tile": "quay", "vary": "checker2"}, "w": {"tile": "water", "vary": "water3", "solid": true}, "r": {"tile": "roof", "solid": true}, "#": {"tile": "wall", "vary": "wall", "solid": true}, "s": {"tile": "street", "vary": "street3"}, "t": {"tile": "tree", "solid": true}, "n": {"tile": "sand", "vary": "checker2"}},
+ "slots": {"H": "rozven_house", "G": "rozven_garden", "B": "rozven_beach", "Z": "rozven_stop"},
+ "slot_tiles": {"H": {"tile": "grass", "vary": "checker2"}, "G": {"tile": "grass", "vary": "checker2"}, "B": {"tile": "sand", "vary": "checker2"}, "Z": {"tile": "grass", "vary": "checker2"}},
+ "solid_slots": ["H"],
  "buildings": [
-  {
-   "x": 10,
-   "y": 3,
-   "w": 8,
-   "h": 4,
-   "style": "cottage",
-   "shop": "",
-   "seed": 201,
-   "shutter": "#3f5f7a",
-   "door": 3
-  }
+  {"x": 10, "y": 3, "w": 8, "h": 4, "style": "cottage", "shop": "", "seed": 201, "shutter": "#3f6a9a", "door": 3}
  ],
  "garlands": [],
  "exits": {},
  "props": [
-  {
-   "kind": "cart",
-   "x": 40,
-   "y": 13,
-   "solid": true,
-   "note": "A cart of seaweed for the garden, the Breton way."
-  }
+  {"kind": "cart", "x": 40, "y": 13, "solid": true, "note": "A cart of seaweed for the garden, the Breton way."},
+  {"kind": "hydrangea", "x": 11, "y": 7, "solid": true, "note": "Hydrangeas, blue from the granite."},
+  {"kind": "hydrangea", "x": 15, "y": 7, "solid": true},
+  {"kind": "hydrangea", "x": 8, "y": 5, "solid": true},
+  {"kind": "hydrangea", "x": 18, "y": 5, "solid": true},
+  {"kind": "stone_wall", "x": 3, "y": 10, "solid": true},
+  {"kind": "stone_wall", "x": 7, "y": 10, "solid": true},
+  {"kind": "stone_wall", "x": 17, "y": 10, "solid": true, "note": "Dry stone, older than the house, and full of lizards."},
+  {"kind": "stone_wall", "x": 21, "y": 10, "solid": true},
+  {"kind": "veg_rows", "x": 22, "y": 7, "solid": true, "note": "You garden barefoot, before anyone is up."},
+  {"kind": "rose_arch", "x": 20, "y": 8},
+  {"kind": "flowerbed", "x": 31, "y": 9},
+  {"kind": "flowerbed", "x": 34, "y": 12},
+  {"kind": "rose_arch", "x": 36, "y": 10},
+  {"kind": "granite_rocks", "x": 3, "y": 15, "solid": true, "note": "Rock pools: shrimps, crabs the size of a button, and one furious blenny."},
+  {"kind": "granite_rocks", "x": 35, "y": 16, "solid": true},
+  {"kind": "granite_rocks", "x": 40, "y": 15, "solid": true},
+  {"kind": "granite_rocks", "x": 44, "y": 17, "solid": true},
+  {"kind": "granite_rocks", "x": 9, "y": 17, "solid": true},
+  {"kind": "shrimp_nets", "x": 25, "y": 13, "solid": true, "note": "Shrimping nets, and the bucket. Bertrand always forgets the bucket."},
+  {"kind": "beach_umbrella", "x": 28, "y": 14, "solid": true},
+  {"kind": "rowboat", "x": 18, "y": 16, "solid": true, "variant": 1},
+  {"kind": "sailboat", "x": 22, "y": 19},
+  {"kind": "sailboat", "x": 32, "y": 20, "variant": 1},
+  {"kind": "gulls", "x": 14, "y": 15},
+  {"kind": "gulls", "x": 31, "y": 16},
+  {"kind": "lobster_pots", "x": 16, "y": 14, "solid": true},
+  {"kind": "well", "x": 5, "y": 4, "solid": true},
+  {"kind": "umbrella_pine", "x": 39, "y": 2, "solid": true},
+  {"kind": "laundry_line", "x": 1, "y": 7, "solid": true}
  ],
  "residents": [],
- "reach": {
-  "label": "Take the train to Rozven",
-  "from": "station",
-  "return_at": "rozven_stop",
-  "back_label": "Take the train back to Paris",
-  "eras": [
-   "1925"
-  ],
-  "fare": 0,
-  "minutes": 540,
-  "lives": [
-   "colette"
-  ],
-  "hint": "Your house on the Breton coast: the garden, the beach, shrimping nets, and your daughter."
- }
+ "reach": {"label": "Take the train to Rozven", "from": "station", "return_at": "rozven_stop", "back_label": "Take the train back to Paris", "eras": ["1925"], "fare": 0, "minutes": 540, "lives": ["colette"], "hint": "Your house on the Breton coast: the garden, the beach, shrimping nets, and your daughter."}
 }

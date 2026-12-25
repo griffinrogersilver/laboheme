@@ -28,126 +28,37 @@
   "gggggggggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggg"
  ],
- "legend": {
-  "g": {
-   "tile": "grass",
-   "vary": "checker2"
-  },
-  ".": {
-   "tile": "path"
-  },
-  "q": {
-   "tile": "quay",
-   "vary": "checker2"
-  },
-  "w": {
-   "tile": "water",
-   "vary": "water3",
-   "solid": true
-  },
-  "r": {
-   "tile": "roof",
-   "solid": true
-  },
-  "#": {
-   "tile": "wall",
-   "vary": "wall",
-   "solid": true
-  },
-  "s": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "t": {
-   "tile": "tree",
-   "solid": true
-  },
-  "v": {
-   "tile": "poppies"
-  }
- },
- "slots": {
-  "R": "satie_room",
-  "C": "arcueil_cafe",
-  "A": "aqueduct",
-  "Z": "arcueil_stop"
- },
- "slot_tiles": {
-  "R": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "C": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "A": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "Z": {
-   "tile": "street",
-   "vary": "street3"
-  }
- },
+ "legend": {"g": {"tile": "grass", "vary": "checker2"}, ".": {"tile": "path"}, "q": {"tile": "quay", "vary": "checker2"}, "w": {"tile": "water", "vary": "water3", "solid": true}, "r": {"tile": "roof", "solid": true}, "#": {"tile": "wall", "vary": "wall", "solid": true}, "s": {"tile": "street", "vary": "street3"}, "t": {"tile": "tree", "solid": true}, "v": {"tile": "poppies"}},
+ "slots": {"R": "satie_room", "C": "arcueil_cafe", "A": "aqueduct", "Z": "arcueil_stop"},
+ "slot_tiles": {"R": {"tile": "street", "vary": "street3"}, "C": {"tile": "street", "vary": "street3"}, "A": {"tile": "street", "vary": "street3"}, "Z": {"tile": "street", "vary": "street3"}},
  "solid_slots": [],
  "buildings": [
-  {
-   "x": 3,
-   "y": 2,
-   "w": 10,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 131,
-   "wall": "#cfc2a8"
-  },
-  {
-   "x": 17,
-   "y": 2,
-   "w": 8,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 132,
-   "wall": "#d8ccb2"
-  },
-  {
-   "x": 32,
-   "y": 2,
-   "w": 12,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 133,
-   "wall": "#c8bca0"
-  }
+  {"x": 3, "y": 2, "w": 10, "h": 5, "style": "plaster", "shop": "", "seed": 131, "wall": "#c9b48e", "door": 4},
+  {"x": 17, "y": 2, "w": 8, "h": 5, "style": "cafe", "shop": "cafe", "seed": 132, "wall": "#d8ccb2", "door": 4},
+  {"x": 32, "y": 2, "w": 12, "h": 5, "style": "plaster", "shop": "", "seed": 133, "wall": "#bfae92"}
  ],
  "garlands": [],
  "exits": {},
  "props": [
-  {
-   "kind": "wallace_fountain",
-   "x": 27,
-   "y": 9,
-   "solid": true,
-   "note": "A pump in the square. People in Arcueil know Monsieur Satie by his bowler, his umbrella and his punctuality."
-  }
+  {"kind": "wallace_fountain", "x": 27, "y": 9, "solid": true, "note": "A pump in the square. People in Arcueil know Monsieur Satie by his bowler, his umbrella and his punctuality."},
+  {"kind": "aqueduct", "x": 14, "y": 15, "note": "The aqueduct: the lower arches carry the Medici water of the 1620s, and the small ones on top were added for the Vanne in the 1870s."},
+  {"kind": "aqueduct", "x": 25, "y": 15},
+  {"kind": "aqueduct", "x": 36, "y": 15},
+  {"kind": "terrace", "x": 22, "y": 8},
+  {"kind": "hopscotch", "x": 12, "y": 9, "note": "A hopscotch grid in chalk. The children here all know you: you used to take the poorer ones on outings on Thursdays."},
+  {"kind": "street_lamp", "x": 15, "y": 7, "solid": true},
+  {"kind": "street_lamp", "x": 29, "y": 7, "solid": true},
+  {"kind": "plane_tree", "x": 36, "y": 8, "solid": true},
+  {"kind": "cart", "x": 6, "y": 11, "solid": true, "note": "The coalman's cart. Nobody in the four-chimneys house has ever seen the inside of your room, the coalman included."},
+  {"kind": "veg_rows", "x": 3, "y": 20, "solid": true, "note": "Allotments, with beans and cabbages. The Bièvre valley still feeds half the street."},
+  {"kind": "veg_rows", "x": 8, "y": 21, "solid": true},
+  {"kind": "veg_rows", "x": 20, "y": 20, "solid": true},
+  {"kind": "veg_rows", "x": 25, "y": 20, "solid": true},
+  {"kind": "laundry_line", "x": 34, "y": 20, "solid": true},
+  {"kind": "hens", "x": 31, "y": 19},
+  {"kind": "poplar_line", "x": 40, "y": 18, "solid": true},
+  {"kind": "poplar_line", "x": 43, "y": 18, "solid": true}
  ],
  "residents": [],
- "reach": {
-  "label": "Walk home to Arcueil",
-  "from": "home",
-  "return_at": "arcueil_stop",
-  "back_label": "Walk back into Paris",
-  "eras": [
-   "1925"
-  ],
-  "fare": 0,
-  "minutes": 120,
-  "lives": [
-   "satie"
-  ],
-  "hint": "Ten kilometres there and back, every day, under the aqueduct, with a notebook."
- }
+ "reach": {"label": "Walk home to Arcueil", "from": "home", "return_at": "arcueil_stop", "back_label": "Walk back into Paris", "eras": ["1925"], "fare": 0, "minutes": 120, "lives": ["satie"], "hint": "Ten kilometres there and back, every day, under the aqueduct, with a notebook."}
 }

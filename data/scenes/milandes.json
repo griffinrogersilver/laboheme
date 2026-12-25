@@ -28,94 +28,41 @@
   "gggggggggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggg"
  ],
- "legend": {
-  "g": {
-   "tile": "grass",
-   "vary": "checker2"
-  },
-  ".": {
-   "tile": "path"
-  },
-  "r": {
-   "tile": "roof",
-   "solid": true
-  },
-  "#": {
-   "tile": "wall",
-   "vary": "wall",
-   "solid": true
-  },
-  "t": {
-   "tile": "tree",
-   "solid": true
-  }
- },
- "slots": {
-  "M": "milandes_chateau",
-  "F": "milandes_farm",
-  "V": "milandes_village",
-  "Z": "milandes_stop"
- },
- "slot_tiles": {
-  "M": {
-   "tile": "path"
-  },
-  "F": {
-   "tile": "path"
-  },
-  "V": {
-   "tile": "path"
-  },
-  "Z": {
-   "tile": "path"
-  }
- },
+ "legend": {"g": {"tile": "grass", "vary": "checker2"}, ".": {"tile": "path"}, "r": {"tile": "roof", "solid": true}, "#": {"tile": "wall", "vary": "wall", "solid": true}, "t": {"tile": "tree", "solid": true}},
+ "slots": {"M": "milandes_chateau", "F": "milandes_farm", "V": "milandes_village", "Z": "milandes_stop"},
+ "slot_tiles": {"M": {"tile": "path"}, "F": {"tile": "path"}, "V": {"tile": "path"}, "Z": {"tile": "path"}},
  "solid_slots": [],
  "buildings": [
-  {
-   "x": 12,
-   "y": 2,
-   "w": 23,
-   "h": 6,
-   "style": "plaster",
-   "shop": "",
-   "seed": 171,
-   "wall": "#e8dcc0"
-  }
+  {"x": 12, "y": 2, "w": 23, "h": 6, "style": "stone", "shop": "", "seed": 171, "wall": "#d9c39a", "shutter": "#7a6a5a", "door": 11}
  ],
  "garlands": [],
  "exits": {},
  "props": [
-  {
-   "kind": "cart",
-   "x": 30,
-   "y": 12,
-   "solid": true,
-   "note": "A farm cart, and the Dordogne valley below, gold in the evening."
-  }
+  {"kind": "cart", "x": 30, "y": 12, "solid": true, "note": "A farm cart, and the Dordogne valley below, gold in the evening."},
+  {"kind": "round_tower", "x": 10, "y": 1, "solid": true},
+  {"kind": "round_tower", "x": 34, "y": 1, "solid": true},
+  {"kind": "fountain_basin", "x": 22, "y": 9, "solid": true, "note": "You've had the fountain put right. It took a plumber from Sarlat and a song."},
+  {"kind": "topiary", "x": 19, "y": 9, "solid": true},
+  {"kind": "topiary", "x": 26, "y": 9, "solid": true},
+  {"kind": "flowerbed", "x": 15, "y": 9},
+  {"kind": "flowerbed", "x": 28, "y": 9},
+  {"kind": "church", "x": 40, "y": 3, "solid": true, "note": "The village church. The bell-ringer has all your records and denies it."},
+  {"kind": "tractor", "x": 12, "y": 14, "solid": true, "note": "A new tractor, red as a stage curtain. The farmers came to look at it, and stayed to look at you."},
+  {"kind": "cow", "x": 4, "y": 15, "solid": true},
+  {"kind": "cow", "x": 10, "y": 17, "solid": true},
+  {"kind": "cow", "x": 14, "y": 19, "solid": true},
+  {"kind": "cow", "x": 21, "y": 16, "solid": true},
+  {"kind": "hens", "x": 5, "y": 14, "note": "Hens, ducks, and a peacock on order."},
+  {"kind": "haystack", "x": 1, "y": 18, "solid": true},
+  {"kind": "haystack", "x": 3, "y": 20, "solid": true},
+  {"kind": "veg_rows", "x": 24, "y": 15, "solid": true},
+  {"kind": "veg_rows", "x": 24, "y": 18, "solid": true},
+  {"kind": "well", "x": 36, "y": 14, "solid": true},
+  {"kind": "terrace", "x": 40, "y": 14},
+  {"kind": "poplar_line", "x": 44, "y": 18, "solid": true},
+  {"kind": "poplar_line", "x": 31, "y": 17, "solid": true},
+  {"kind": "horse", "x": 33, "y": 14, "solid": true}
  ],
- "residents": [
-  {
-   "npc": "bouillon",
-   "at": "milandes_chateau",
-   "eras": [
-    "1947"
-   ]
-  }
- ],
- "reach": {
-  "label": "Take the train to Les Milandes",
-  "from": "station",
-  "return_at": "milandes_stop",
-  "back_label": "Take the train back to Paris",
-  "eras": [
-   "1947"
-  ],
-  "fare": 0,
-  "minutes": 600,
-  "lives": [
-   "baker"
-  ],
-  "hint": "Your château in the Dordogne: towers, a farm, a village, and room for a family."
- }
+ "residents": [{"npc": "bouillon", "at": "milandes_chateau", "eras": ["1947"]}],
+ "reach": {"label": "Take the train to Les Milandes", "from": "station", "return_at": "milandes_stop", "back_label": "Take the train back to Paris", "eras": ["1947"], "fare": 0, "minutes": 600, "lives": ["baker"], "hint": "Your château in the Dordogne: towers, a farm, a village, and room for a family."}
 }

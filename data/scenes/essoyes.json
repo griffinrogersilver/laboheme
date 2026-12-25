@@ -28,118 +28,47 @@
   "ggggggggggggggggggggggggggggggvvvvvvvvvvvvvvvvvg",
   "ggggggggggggggggggggggggggggggvvvvvvvvvvvvvvvvvg"
  ],
- "legend": {
-  "g": {
-   "tile": "grass",
-   "vary": "checker2"
-  },
-  ".": {
-   "tile": "path"
-  },
-  "w": {
-   "tile": "water",
-   "vary": "water3",
-   "solid": true
-  },
-  "q": {
-   "tile": "quay",
-   "vary": "checker2"
-  },
-  "r": {
-   "tile": "roof",
-   "solid": true
-  },
-  "#": {
-   "tile": "wall",
-   "vary": "wall",
-   "solid": true
-  },
-  "t": {
-   "tile": "tree",
-   "solid": true
-  },
-  "v": {
-   "tile": "poppies"
-  }
- },
- "slots": {
-  "A": "charigot_house",
-  "L": "ource_washhouse",
-  "V": "essoyes_vines",
-  "Z": "essoyes_stop"
- },
- "slot_tiles": {
-  "A": {
-   "tile": "path"
-  },
-  "L": {
-   "tile": "quay",
-   "vary": "checker2"
-  },
-  "V": {
-   "tile": "grass",
-   "vary": "checker2"
-  },
-  "Z": {
-   "tile": "path"
-  }
- },
+ "legend": {"g": {"tile": "grass", "vary": "checker2"}, ".": {"tile": "path"}, "w": {"tile": "water", "vary": "water3", "solid": true}, "q": {"tile": "quay", "vary": "checker2"}, "r": {"tile": "roof", "solid": true}, "#": {"tile": "wall", "vary": "wall", "solid": true}, "t": {"tile": "tree", "solid": true}, "v": {"tile": "poppies"}},
+ "slots": {"A": "charigot_house", "L": "ource_washhouse", "V": "essoyes_vines", "Z": "essoyes_stop"},
+ "slot_tiles": {"A": {"tile": "path"}, "L": {"tile": "quay", "vary": "checker2"}, "V": {"tile": "grass", "vary": "checker2"}, "Z": {"tile": "path"}},
  "solid_slots": [],
  "buildings": [
-  {
-   "x": 4,
-   "y": 2,
-   "w": 10,
-   "h": 5,
-   "style": "timber",
-   "shop": "",
-   "seed": 221,
-   "wall": "#e4d8bc"
-  },
-  {
-   "x": 30,
-   "y": 2,
-   "w": 12,
-   "h": 5,
-   "style": "timber",
-   "shop": "",
-   "seed": 222,
-   "wall": "#e0d2b4"
-  }
+  {"x": 4, "y": 2, "w": 10, "h": 5, "style": "timber", "shop": "", "seed": 221, "wall": "#e4d8bc"},
+  {"x": 30, "y": 2, "w": 12, "h": 5, "style": "timber", "shop": "", "seed": 222, "wall": "#e0d2b4"}
  ],
  "garlands": [],
  "exits": {},
  "props": [
-  {
-   "kind": "cart",
-   "x": 42,
-   "y": 9,
-   "solid": true,
-   "note": "A cart of barrels: Essoyes makes wine, and in September everyone picks."
-  }
+  {"kind": "cart", "x": 42, "y": 9, "solid": true, "note": "A cart of barrels: Essoyes makes wine, and in September everyone picks."},
+  {"kind": "washhouse", "x": 25, "y": 14, "solid": true, "note": "The washhouse: kneeling boards, beetles, and every secret in the village."},
+  {"kind": "vine_row", "x": 31, "y": 19, "note": "Aline's cousins pick here in September. The wine goes north to become champagne."},
+  {"kind": "vine_row", "x": 35, "y": 19},
+  {"kind": "vine_row", "x": 39, "y": 19},
+  {"kind": "vine_row", "x": 43, "y": 19},
+  {"kind": "vine_row", "x": 31, "y": 21},
+  {"kind": "vine_row", "x": 35, "y": 21},
+  {"kind": "vine_row", "x": 39, "y": 21},
+  {"kind": "vine_row", "x": 43, "y": 21},
+  {"kind": "vine_row", "x": 31, "y": 23},
+  {"kind": "vine_row", "x": 35, "y": 23},
+  {"kind": "vine_row", "x": 39, "y": 23},
+  {"kind": "vine_row", "x": 43, "y": 23},
+  {"kind": "well", "x": 15, "y": 7, "solid": true},
+  {"kind": "veg_rows", "x": 16, "y": 1, "solid": true, "note": "Aline's mother grows beans, roses, and more beans."},
+  {"kind": "rose_arch", "x": 11, "y": 8},
+  {"kind": "barrels", "x": 27, "y": 7, "solid": true},
+  {"kind": "haystack", "x": 3, "y": 18, "solid": true},
+  {"kind": "haystack", "x": 6, "y": 19, "solid": true},
+  {"kind": "hens", "x": 18, "y": 8, "note": "The hens belong to nobody and go everywhere."},
+  {"kind": "cow", "x": 10, "y": 19, "solid": true},
+  {"kind": "cow", "x": 14, "y": 21, "solid": true},
+  {"kind": "willow", "x": 1, "y": 12, "solid": true},
+  {"kind": "willow", "x": 36, "y": 12, "solid": true},
+  {"kind": "poplar_line", "x": 16, "y": 19, "solid": true},
+  {"kind": "easel", "x": 19, "y": 12, "solid": true, "note": "Your easel: washerwomen, if they would keep still, which they never will."},
+  {"kind": "rowboat", "x": 10, "y": 16, "solid": true},
+  {"kind": "laundry_line", "x": 21, "y": 11}
  ],
- "residents": [
-  {
-   "npc": "aline",
-   "at": "charigot_house",
-   "eras": [
-    "1887"
-   ]
-  }
- ],
- "reach": {
-  "label": "Take the train to Essoyes",
-  "from": "station",
-  "return_at": "essoyes_stop",
-  "back_label": "Take the train back to Paris",
-  "eras": [
-   "1887"
-  ],
-  "fare": 0,
-  "minutes": 300,
-  "lives": [
-   "renoir"
-  ],
-  "hint": "Aline's village: the river, the washerwomen, the vines, and a quiet you can paint in."
- }
+ "residents": [{"npc": "aline", "at": "charigot_house", "eras": ["1887"]}],
+ "reach": {"label": "Take the train to Essoyes", "from": "station", "return_at": "essoyes_stop", "back_label": "Take the train back to Paris", "eras": ["1887"], "fare": 0, "minutes": 300, "lives": ["renoir"], "hint": "Aline's village: the river, the washerwomen, the vines, and a quiet you can paint in."}
 }

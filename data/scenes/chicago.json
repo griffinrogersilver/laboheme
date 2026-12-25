@@ -28,123 +28,39 @@
   "ssZsssssssssssssssssssssssssssssssssssssssssssss",
   "ssssssssssssssssssssssssssssssssssssssssssssssss"
  ],
- "legend": {
-  "s": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "r": {
-   "tile": "roof",
-   "solid": true
-  },
-  "#": {
-   "tile": "wall",
-   "vary": "wall",
-   "solid": true
-  }
- },
- "slots": {
-  "A": "algren_flat",
-  "K": "polish_bar",
-  "L": "el_station",
-  "Z": "chicago_stop"
- },
- "slot_tiles": {
-  "A": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "K": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "L": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "Z": {
-   "tile": "street",
-   "vary": "street3"
-  }
- },
+ "legend": {"s": {"tile": "street", "vary": "street3"}, "r": {"tile": "roof", "solid": true}, "#": {"tile": "wall", "vary": "wall", "solid": true}},
+ "slots": {"A": "algren_flat", "K": "polish_bar", "L": "el_station", "Z": "chicago_stop"},
+ "slot_tiles": {"A": {"tile": "street", "vary": "street3"}, "K": {"tile": "street", "vary": "street3"}, "L": {"tile": "street", "vary": "street3"}, "Z": {"tile": "street", "vary": "street3"}},
  "solid_slots": [],
  "buildings": [
-  {
-   "x": 1,
-   "y": 1,
-   "w": 14,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 121,
-   "wall": "#8a5a48"
-  },
-  {
-   "x": 18,
-   "y": 1,
-   "w": 12,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 122,
-   "wall": "#7a5040"
-  },
-  {
-   "x": 33,
-   "y": 1,
-   "w": 14,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 123,
-   "wall": "#8a6250"
-  },
-  {
-   "x": 1,
-   "y": 14,
-   "w": 14,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 124,
-   "wall": "#7e5444"
-  },
-  {
-   "x": 33,
-   "y": 14,
-   "w": 14,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 125,
-   "wall": "#865a4a"
-  }
+  {"x": 1, "y": 1, "w": 14, "h": 5, "style": "brick", "shop": "", "seed": 121, "wall": "#8f4c3c", "door": 7},
+  {"x": 18, "y": 1, "w": 12, "h": 5, "style": "brick", "shop": "", "seed": 122, "wall": "#7a4438"},
+  {"x": 33, "y": 1, "w": 14, "h": 5, "style": "brick", "shop": "", "seed": 123, "wall": "#a0644a", "door": 7},
+  {"x": 1, "y": 14, "w": 14, "h": 5, "style": "brick", "shop": "", "seed": 124, "wall": "#8a5a48"},
+  {"x": 33, "y": 14, "w": 14, "h": 5, "style": "brick", "shop": "", "seed": 125, "wall": "#7e4a3e"},
+  {"x": 18, "y": 16, "w": 13, "h": 3, "style": "brick", "shop": "", "wall": "#94604a"}
  ],
  "garlands": [],
  "exits": {},
  "props": [
-  {
-   "kind": "poster_wall",
-   "x": 20,
-   "y": 13,
-   "note": "Fight posters, a bill for a burlesque house, and a notice that the El runs all night."
-  }
+  {"kind": "poster_wall", "x": 20, "y": 13, "solid": true, "note": "Fight posters, a bill for a burlesque house, and a notice that the El runs all night."},
+  {"kind": "el_track", "x": 33, "y": 19, "solid": true, "note": "The El. It shakes the glasses in the bar, and nobody looks up."},
+  {"kind": "water_tower", "x": 3, "y": 0},
+  {"kind": "water_tower", "x": 25, "y": 0},
+  {"kind": "water_tower", "x": 42, "y": 0},
+  {"kind": "water_tower", "x": 9, "y": 13},
+  {"kind": "bar_neon", "x": 20, "y": 4, "glow": [[24, 8, "#ff6a5a", 60, 0.9]]},
+  {"kind": "hydrant", "x": 17, "y": 7, "solid": true, "note": "A fire hydrant. In July the children open it with a wrench."},
+  {"kind": "hydrant", "x": 32, "y": 12, "solid": true},
+  {"kind": "street_lamp", "x": 16, "y": 9, "solid": true, "glow": [[8, 6, "#ffd890", 60, 0.8]]},
+  {"kind": "street_lamp", "x": 31, "y": 7, "solid": true, "glow": [[8, 6, "#ffd890", 60, 0.8]]},
+  {"kind": "street_lamp", "x": 16, "y": 19, "solid": true, "glow": [[8, 6, "#ffd890", 60, 0.8]]},
+  {"kind": "motorcar", "x": 10, "y": 8, "solid": true, "note": "A long black car with its engine running. Algren tells you not to stare at it.", "variant": 2},
+  {"kind": "motorcar", "x": 36, "y": 11, "solid": true, "variant": 2},
+  {"kind": "barrels", "x": 28, "y": 8, "solid": true},
+  {"kind": "crates", "x": 4, "y": 8, "solid": true},
+  {"kind": "laundry_line", "x": 5, "y": 20, "solid": true, "note": "Washing between the back porches, grey by evening from the stockyard smoke."}
  ],
  "residents": [],
- "reach": {
-  "label": "Fly to Chicago",
-  "from": "station",
-  "return_at": "chicago_stop",
-  "back_label": "Fly back to Paris",
-  "eras": [
-   "1947"
-  ],
-  "fare": 0,
-  "minutes": 1200,
-  "requires_flag": "beauvoir:go",
-  "lives": [
-   "beauvoir"
-  ],
-  "hint": "The El, the Polish bars, the burlesque houses, and a cold-water flat on Wabansia Avenue."
- }
+ "reach": {"label": "Fly to Chicago", "from": "station", "return_at": "chicago_stop", "back_label": "Fly back to Paris", "eras": ["1947"], "fare": 0, "minutes": 1200, "requires_flag": "beauvoir:go", "lives": ["beauvoir"], "hint": "The El, the Polish bars, the burlesque houses, and a cold-water flat on Wabansia Avenue."}
 }

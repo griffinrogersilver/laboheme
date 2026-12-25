@@ -28,129 +28,50 @@
   "gggggggggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggg"
  ],
- "legend": {
-  "g": {
-   "tile": "grass",
-   "vary": "checker2"
-  },
-  ".": {
-   "tile": "path"
-  },
-  "q": {
-   "tile": "quay",
-   "vary": "checker2"
-  },
-  "w": {
-   "tile": "water",
-   "vary": "water3",
-   "solid": true
-  },
-  "r": {
-   "tile": "roof",
-   "solid": true
-  },
-  "#": {
-   "tile": "wall",
-   "vary": "wall",
-   "solid": true
-  },
-  "s": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "t": {
-   "tile": "tree",
-   "solid": true
-  },
-  "n": {
-   "tile": "sand",
-   "vary": "checker2"
-  }
- },
- "slots": {
-  "M": "madoura",
-  "W": "fort_house",
-  "F": "vallauris_square",
-  "Z": "vallauris_stop"
- },
- "slot_tiles": {
-  "M": {
-   "tile": "path"
-  },
-  "W": {
-   "tile": "path"
-  },
-  "F": {
-   "tile": "grass",
-   "vary": "checker2"
-  },
-  "Z": {
-   "tile": "path"
-  }
- },
+ "legend": {"g": {"tile": "grass", "vary": "checker2"}, ".": {"tile": "path"}, "q": {"tile": "quay", "vary": "checker2"}, "w": {"tile": "water", "vary": "water3", "solid": true}, "r": {"tile": "roof", "solid": true}, "#": {"tile": "wall", "vary": "wall", "solid": true}, "s": {"tile": "street", "vary": "street3"}, "t": {"tile": "tree", "solid": true}, "n": {"tile": "sand", "vary": "checker2"}},
+ "slots": {"M": "madoura", "W": "fort_house", "F": "vallauris_square", "Z": "vallauris_stop"},
+ "slot_tiles": {"M": {"tile": "path"}, "W": {"tile": "path"}, "F": {"tile": "grass", "vary": "checker2"}, "Z": {"tile": "path"}},
  "solid_slots": [],
  "buildings": [
-  {
-   "x": 4,
-   "y": 2,
-   "w": 14,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 191,
-   "wall": "#efe2c8"
-  },
-  {
-   "x": 26,
-   "y": 2,
-   "w": 10,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 192,
-   "wall": "#f2e6cc"
-  }
+  {"x": 4, "y": 2, "w": 14, "h": 5, "style": "whitewash", "shop": "", "seed": 191, "wall": "#e6cfa4", "shutter": "#7a4a3a", "door": 7},
+  {"x": 26, "y": 2, "w": 10, "h": 5, "style": "whitewash", "shop": "", "seed": 192, "wall": "#e9d8b8", "shutter": "#5a7a6a", "door": 5}
  ],
  "garlands": [],
  "exits": {},
  "props": [
-  {
-   "kind": "crates",
-   "x": 19,
-   "y": 8,
-   "solid": true,
-   "note": "Stacks of unfired plates and jugs, waiting for the kiln."
-  }
+  {"kind": "crates", "x": 19, "y": 8, "solid": true, "note": "Stacks of unfired plates and jugs, waiting for the kiln."},
+  {"kind": "kiln", "x": 20, "y": 4, "solid": true, "note": "A wood-fired kiln. It takes a day and a night, and nobody knows what will come out."},
+  {"kind": "woodpile", "x": 23, "y": 6, "solid": true},
+  {"kind": "woodpile", "x": 18, "y": 6, "solid": true},
+  {"kind": "plate_rack", "x": 5, "y": 7, "solid": true, "note": "Your plates, drying: a face, a bull, a dove, another face."},
+  {"kind": "pots", "x": 8, "y": 8, "solid": true, "note": "The potters of Vallauris have made cooking pots since the Romans."},
+  {"kind": "pots", "x": 14, "y": 8, "solid": true},
+  {"kind": "plate_rack", "x": 16, "y": 7, "solid": true},
+  {"kind": "barrels", "x": 2, "y": 8, "solid": true},
+  {"kind": "plane_tree", "x": 12, "y": 14, "solid": true},
+  {"kind": "plane_tree", "x": 20, "y": 15, "solid": true},
+  {"kind": "plane_tree", "x": 28, "y": 14, "solid": true},
+  {"kind": "plane_tree", "x": 36, "y": 15, "solid": true},
+  {"kind": "boules", "x": 25, "y": 17, "note": "Boules under the planes. You're a better painter."},
+  {"kind": "boules", "x": 17, "y": 16},
+  {"kind": "terrace", "x": 32, "y": 8},
+  {"kind": "market_stall", "x": 38, "y": 8, "solid": true, "note": "Oranges, lemons and orange-flower water."},
+  {"kind": "olive_tree", "x": 3, "y": 15, "solid": true},
+  {"kind": "olive_tree", "x": 5, "y": 18, "solid": true},
+  {"kind": "olive_tree", "x": 4, "y": 21, "solid": true},
+  {"kind": "olive_tree", "x": 12, "y": 20, "solid": true},
+  {"kind": "olive_tree", "x": 40, "y": 20, "solid": true},
+  {"kind": "olive_tree", "x": 45, "y": 18, "solid": true},
+  {"kind": "olive_tree", "x": 34, "y": 21, "solid": true},
+  {"kind": "cypress", "x": 23, "y": 19, "solid": true},
+  {"kind": "cypress", "x": 38, "y": 2, "solid": true},
+  {"kind": "cypress", "x": 42, "y": 4, "solid": true},
+  {"kind": "street_lamp", "x": 24, "y": 9, "solid": true},
+  {"kind": "street_lamp", "x": 37, "y": 10, "solid": true},
+  {"kind": "stone_wall", "x": 26, "y": 21},
+  {"kind": "umbrella_pine", "x": 44, "y": 0, "solid": true},
+  {"kind": "crates", "x": 27, "y": 9, "solid": true}
  ],
- "residents": [
-  {
-   "npc": "suzanne_ramie",
-   "at": "madoura",
-   "eras": [
-    "1947"
-   ]
-  },
-  {
-   "npc": "francoise",
-   "at": "fort_house",
-   "eras": [
-    "1947"
-   ]
-  }
- ],
- "reach": {
-  "label": "Take the train south to Vallauris",
-  "from": "station",
-  "return_at": "vallauris_stop",
-  "back_label": "Take the train back to Paris",
-  "eras": [
-   "1947"
-  ],
-  "fare": 0,
-  "minutes": 900,
-  "lives": [
-   "picasso"
-  ],
-  "hint": "The Madoura pottery, a town of kilns and clay, and the sea below at Golfe-Juan."
- }
+ "residents": [{"npc": "suzanne_ramie", "at": "madoura", "eras": ["1947"]}, {"npc": "francoise", "at": "fort_house", "eras": ["1947"]}],
+ "reach": {"label": "Take the train south to Vallauris", "from": "station", "return_at": "vallauris_stop", "back_label": "Take the train back to Paris", "eras": ["1947"], "fare": 0, "minutes": 900, "lives": ["picasso"], "hint": "The Madoura pottery, a town of kilns and clay, and the sea below at Golfe-Juan."}
 }

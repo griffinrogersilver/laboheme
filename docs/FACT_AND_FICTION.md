@@ -986,6 +986,19 @@ no card. What each of them does on the day, and most of what they think, is inve
 the crowd shouting "Down with Guillaume" under Apollinaire's window is a famous one, told by friends.
 Satie died in July 1925, so his card that autumn is one he never lived to see.
 
+## The places you travel to (day 239)
+
+Fifteen places outside Paris were furnished from what is known of them. The layouts are invented and
+much compressed: one screen stands for a whole town.
+- **Real:** the double aqueduct at Arcueil (the Medici's below, the Vanne's above); the factories of
+  Clichy across the river from Asnières; the white church of Santa Maria at Cadaqués; Brest rebuilt after
+  1944; the giants of Pamplona, made in 1860; the round tower at Saint-Bernard; the wood-fired kilns
+  of Vallauris; green pillar boxes in London (red came in from 1874); the El in Chicago.
+- **Invented:** where each thing stands, the animals, the captions' jokes, the BAR sign, and the
+  second tower drawn at Malromé and Les Milandes.
+- Looked up: the giants, the pillar boxes and the El's brown and orange cars (docs/HISTORY.md). The rest
+  comes from general knowledge and wasn't looked up one by one.
+
 ## Keepsakes (day 211)
 
 `data/keepsakes.json`: two objects per life, handed over when a story step is done.

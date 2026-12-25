@@ -115,7 +115,9 @@ scene get `"scene_only": true` so they don't also walk the streets of Paris.
 when it's there; `solid: true` blocks its footprint in those eras only (the validator walks
 every era to check nothing gets cut off); the caption shows in the box above the needs when
 you stand beside it. New pictures go in `scripts/art/street_props.gd` (size in `SIZES`, one
-painter function); `props.gd` hands it any kind it doesn't know.
+painter function); `props.gd` hands it any kind it doesn't know. Or draw it as data, with no
+code: a list of steps in `data/travel_props.json` (day 239; the steps are explained at the top of
+`scripts/art/travel_props.gd`). `tests/travel_shots.tscn` photographs every travel place whole.
 
 **…have a place exist only in some eras** (a café that opened in 1927)? Give the location
 `"eras": [...]` in `data/locations.json`. Outside those eras it has no label and no door

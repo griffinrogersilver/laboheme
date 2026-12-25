@@ -365,6 +365,23 @@ for _pf in ("props.gd", "street_props.gd"):
     _src = open(os.path.join(ROOT, "..", "scripts", "art", _pf), encoding="utf-8").read()
     for _k, _w, _h in re.findall(r'"(\w+)": Vector2i\((\d+), (\d+)\)', _src.split("const SIZES")[1].split("}")[0]):
         _PROP_SIZES[_k] = (int(_w), int(_h))
+# Day 239: the travel places' pictures are data: known steps, whole pixels, real colours.
+_ARGS = {"r": 6, "d": 6, "l": 6, "t": 6, "s": 8, "x": 5}
+def _check_steps(_kind, _steps):
+    for _o in _steps:
+        if not _o or _ARGS.get(_o[0]) != len(_o):
+            errors.append(f"travel prop {_kind}: bad step {str(_o)[:60]}")
+        elif _o[0] == "x":
+            _check_steps(_kind, _o[4])
+        elif not re.fullmatch(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})", str(_o[5])):
+            errors.append(f"travel prop {_kind}: bad colour {_o[5]!r}")
+        elif any(not isinstance(_n, int) for _i, _n in enumerate(_o) if _i not in (0, 5)):
+            errors.append(f"travel prop {_kind}: positions must be whole numbers: {str(_o)[:60]}")
+for _k, _v in (load("travel_props.json") or {}).get("kinds", {}).items():
+    if _k in _PROP_SIZES:
+        errors.append(f"travel prop {_k}: another painter already draws that kind")
+    _PROP_SIZES[_k] = tuple(_v["size"])
+    _check_steps(_k, _v["steps"])
 
 _locs_by_id = {l['id']: l for l in (load('locations.json') or [])}
 # Day 122: places that only existed in some eras name real eras.
@@ -730,7 +747,9 @@ for sid, sc, where in _scene_variants:
                     break
         if "door" in b:
             ch = rows[y + h - 1][x + int(b["door"])]
-            if ch not in slots:
+            # Day 239: in the travel places you stand on the step in front of the door, one tile down.
+            _step = rows[y + h][x + int(b["door"])] if y + h < len(rows) else ""
+            if ch not in slots and _step not in slots:
                 errors.append(f"{bw}: door isn't on a door slot ({ch!r})")
 
 # v3: history cards — triggers point at real plot steps or eras, ids are unique, choices are complete.

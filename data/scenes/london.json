@@ -28,138 +28,39 @@
   "ssZsssssssssssssssssssssMsssssssssssssssssssssss",
   "ssssssssssssssssssssssssssssssssssssssssssssssss"
  ],
- "legend": {
-  "s": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "r": {
-   "tile": "roof",
-   "solid": true
-  },
-  "#": {
-   "tile": "wall",
-   "vary": "wall",
-   "solid": true
-  }
- },
- "slots": {
-  "H": "howland_street",
-  "M": "british_museum",
-  "O": "soho_exiles",
-  "P": "london_pub",
-  "Z": "london_stop"
- },
- "slot_tiles": {
-  "H": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "M": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "O": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "P": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "Z": {
-   "tile": "street",
-   "vary": "street3"
-  }
- },
+ "legend": {"s": {"tile": "street", "vary": "street3"}, "r": {"tile": "roof", "solid": true}, "#": {"tile": "wall", "vary": "wall", "solid": true}},
+ "slots": {"H": "howland_street", "M": "british_museum", "O": "soho_exiles", "P": "london_pub", "Z": "london_stop"},
+ "slot_tiles": {"H": {"tile": "street", "vary": "street3"}, "M": {"tile": "street", "vary": "street3"}, "O": {"tile": "street", "vary": "street3"}, "P": {"tile": "street", "vary": "street3"}, "Z": {"tile": "street", "vary": "street3"}},
  "solid_slots": [],
  "buildings": [
-  {
-   "x": 1,
-   "y": 1,
-   "w": 14,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 101,
-   "wall": "#6a5a52"
-  },
-  {
-   "x": 18,
-   "y": 1,
-   "w": 12,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 102,
-   "wall": "#5e5048"
-  },
-  {
-   "x": 33,
-   "y": 1,
-   "w": 14,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 103,
-   "wall": "#6e6058"
-  },
-  {
-   "x": 1,
-   "y": 14,
-   "w": 14,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 104,
-   "wall": "#5a4e48"
-  },
-  {
-   "x": 33,
-   "y": 14,
-   "w": 14,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 105,
-   "wall": "#665850"
-  }
+  {"x": 1, "y": 1, "w": 14, "h": 5, "style": "brick", "shop": "", "seed": 101, "wall": "#7e6a50", "door": 7},
+  {"x": 18, "y": 1, "w": 12, "h": 5, "style": "brick", "shop": "", "seed": 102, "wall": "#6e4a3c"},
+  {"x": 33, "y": 1, "w": 14, "h": 5, "style": "brick", "shop": "", "seed": 103, "wall": "#857054", "door": 7},
+  {"x": 1, "y": 14, "w": 14, "h": 5, "style": "brick", "shop": "", "seed": 104, "wall": "#74604a"},
+  {"x": 33, "y": 14, "w": 14, "h": 5, "style": "brick", "shop": "", "seed": 105, "wall": "#7a5444"}
  ],
  "garlands": [],
  "exits": {},
  "props": [
-  {
-   "kind": "pantheon",
-   "x": 21,
-   "y": 16,
-   "solid": true,
-   "note": "The British Museum, its reading room under the great dome. You can get a reader's ticket if someone vouches for you."
-  }
+  {"kind": "museum_front", "x": 18, "y": 16, "note": "The British Museum. You can get a reader's ticket if someone vouches for you, and the reading room is heated."},
+  {"kind": "hansom", "x": 9, "y": 8, "solid": true, "note": "A hansom cab: the driver sits up behind, and talks to you through a trapdoor in the roof."},
+  {"kind": "hansom", "x": 36, "y": 10, "solid": true},
+  {"kind": "pillar_box", "x": 16, "y": 7, "solid": true, "note": "A pillar box, bottle green. The red ones haven't come in yet."},
+  {"kind": "pillar_box", "x": 32, "y": 13, "solid": true},
+  {"kind": "barrow", "x": 29, "y": 8, "solid": true, "note": "A costermonger's barrow: oranges, a farthing's worth of shouting."},
+  {"kind": "barrow", "x": 15, "y": 12, "solid": true},
+  {"kind": "barrels", "x": 20, "y": 7, "solid": true},
+  {"kind": "poster_wall", "x": 20, "y": 11, "solid": true, "note": "Bills for the music halls, and one in French: a meeting of the exiles of the Commune, upstairs, Saturday."},
+  {"kind": "street_lamp", "x": 5, "y": 7, "solid": true, "glow": [[8, 6, "#ffd890", 70, 0.9]]},
+  {"kind": "street_lamp", "x": 17, "y": 9, "solid": true, "glow": [[8, 6, "#ffd890", 70, 0.9]]},
+  {"kind": "street_lamp", "x": 31, "y": 7, "solid": true, "glow": [[8, 6, "#ffd890", 70, 0.9]]},
+  {"kind": "street_lamp", "x": 45, "y": 7, "solid": true, "glow": [[8, 6, "#ffd890", 70, 0.9]]},
+  {"kind": "street_lamp", "x": 16, "y": 20, "solid": true, "glow": [[8, 6, "#ffd890", 70, 0.9]]},
+  {"kind": "street_lamp", "x": 32, "y": 20, "solid": true, "glow": [[8, 6, "#ffd890", 70, 0.9]]},
+  {"kind": "street_lamp", "x": 6, "y": 20, "solid": true, "glow": [[8, 6, "#ffd890", 70, 0.9]]},
+  {"kind": "street_lamp", "x": 42, "y": 20, "solid": true, "glow": [[8, 6, "#ffd890", 70, 0.9]]},
+  {"kind": "cart", "x": 40, "y": 20, "solid": true, "note": "A coal cart. London burns so much of it that noon can look like evening."}
  ],
- "residents": [
-  {
-   "npc": "nouveau",
-   "at": "howland_street",
-   "eras": [
-    "1874"
-   ]
-  }
- ],
- "reach": {
-  "label": "Take the boat train to London",
-  "from": "station",
-  "return_at": "london_stop",
-  "back_label": "Take the boat train back to Paris",
-  "eras": [
-   "1872",
-   "1874"
-  ],
-  "fare": 0,
-  "minutes": 720,
-  "lives": [
-   "verlaine",
-   "rimbaud"
-  ],
-  "hint": "Fog, gin, the docks, the French exiles in Soho, and a room on Howland Street."
- }
+ "residents": [{"npc": "nouveau", "at": "howland_street", "eras": ["1874"]}],
+ "reach": {"label": "Take the boat train to London", "from": "station", "return_at": "london_stop", "back_label": "Take the boat train back to Paris", "eras": ["1872", "1874"], "fare": 0, "minutes": 720, "lives": ["verlaine", "rimbaud"], "hint": "Fog, gin, the docks, the French exiles in Soho, and a room on Howland Street."}
 }

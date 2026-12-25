@@ -28,128 +28,40 @@
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
  ],
- "legend": {
-  "g": {
-   "tile": "grass",
-   "vary": "checker2"
-  },
-  ".": {
-   "tile": "path"
-  },
-  "q": {
-   "tile": "quay",
-   "vary": "checker2"
-  },
-  "w": {
-   "tile": "water",
-   "vary": "water3",
-   "solid": true
-  },
-  "r": {
-   "tile": "roof",
-   "solid": true
-  },
-  "#": {
-   "tile": "wall",
-   "vary": "wall",
-   "solid": true
-  },
-  "s": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "t": {
-   "tile": "tree",
-   "solid": true
-  },
-  "n": {
-   "tile": "sand",
-   "vary": "checker2"
-  }
- },
- "slots": {
-  "S": "kerlan_shop",
-  "P": "recouvrance_bar",
-  "H": "brest_harbour",
-  "Z": "brest_stop"
- },
- "slot_tiles": {
-  "S": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "P": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "H": {
-   "tile": "quay",
-   "vary": "checker2"
-  },
-  "Z": {
-   "tile": "street",
-   "vary": "street3"
-  }
- },
+ "legend": {"g": {"tile": "grass", "vary": "checker2"}, ".": {"tile": "path"}, "q": {"tile": "quay", "vary": "checker2"}, "w": {"tile": "water", "vary": "water3", "solid": true}, "r": {"tile": "roof", "solid": true}, "#": {"tile": "wall", "vary": "wall", "solid": true}, "s": {"tile": "street", "vary": "street3"}, "t": {"tile": "tree", "solid": true}, "n": {"tile": "sand", "vary": "checker2"}},
+ "slots": {"S": "kerlan_shop", "P": "recouvrance_bar", "H": "brest_harbour", "Z": "brest_stop"},
+ "slot_tiles": {"S": {"tile": "street", "vary": "street3"}, "P": {"tile": "street", "vary": "street3"}, "H": {"tile": "quay", "vary": "checker2"}, "Z": {"tile": "street", "vary": "street3"}},
  "solid_slots": [],
  "buildings": [
-  {
-   "x": 3,
-   "y": 2,
-   "w": 14,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 211,
-   "wall": "#c8c4bc"
-  },
-  {
-   "x": 22,
-   "y": 2,
-   "w": 10,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 212,
-   "wall": "#d0c8bc"
-  },
-  {
-   "x": 36,
-   "y": 2,
-   "w": 10,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 213,
-   "wall": "#c4c0b8"
-  }
+  {"x": 3, "y": 2, "w": 14, "h": 5, "style": "deco", "shop": "", "seed": 211, "wall": "#cfcdc6", "door": 6},
+  {"x": 22, "y": 2, "w": 10, "h": 5, "style": "deco", "shop": "bistro", "seed": 212, "wall": "#c4c6c6", "door": 4},
+  {"x": 36, "y": 2, "w": 10, "h": 5, "style": "deco", "shop": "", "seed": 213, "wall": "#d2cbbd"}
  ],
  "garlands": [],
  "exits": {},
  "props": [
-  {
-   "kind": "crates",
-   "x": 18,
-   "y": 14,
-   "solid": true,
-   "note": "Fish boxes stacked on the quay, smelling of the morning's catch."
-  }
+  {"kind": "crates", "x": 18, "y": 14, "solid": true, "note": "Fish boxes stacked on the quay, smelling of the morning's catch."},
+  {"kind": "warship", "x": 33, "y": 18, "solid": true},
+  {"kind": "trawler", "x": 3, "y": 17, "solid": true, "note": "A trawler back from the Iroise Sea, selling off the deck."},
+  {"kind": "trawler", "x": 22, "y": 19, "solid": true},
+  {"kind": "trawler", "x": 11, "y": 20, "solid": true},
+  {"kind": "harbour_crane", "x": 19, "y": 12, "solid": true, "note": "The dockyard cranes. Barely a wall of the old centre was left standing in 1944; all of this is new."},
+  {"kind": "harbour_crane", "x": 42, "y": 12, "solid": true},
+  {"kind": "nets", "x": 8, "y": 16, "solid": true, "note": "Nets drying, stiff with salt."},
+  {"kind": "lobster_pots", "x": 12, "y": 14, "solid": true},
+  {"kind": "lobster_pots", "x": 14, "y": 14, "solid": true},
+  {"kind": "bollard", "x": 10, "y": 16, "solid": true},
+  {"kind": "bollard", "x": 25, "y": 16, "solid": true},
+  {"kind": "bollard", "x": 34, "y": 16, "solid": true, "note": "Beyond the quay, a grey escort ship of the Atlantic fleet. Half the street works for the Arsenal, and the other half sells it drinks."},
+  {"kind": "gulls", "x": 27, "y": 14},
+  {"kind": "gulls", "x": 5, "y": 15},
+  {"kind": "oilskins", "x": 12, "y": 7, "solid": true, "note": "Oilskins, boots and rope from your parents' shop. The yellow ones sell; the green ones are for tourists."},
+  {"kind": "street_lamp", "x": 18, "y": 8, "solid": true},
+  {"kind": "street_lamp", "x": 33, "y": 8, "solid": true},
+  {"kind": "street_lamp", "x": 46, "y": 8, "solid": true},
+  {"kind": "motorcar", "x": 37, "y": 9, "solid": true, "variant": 3},
+  {"kind": "barrels", "x": 30, "y": 8, "solid": true}
  ],
  "residents": [],
- "reach": {
-  "label": "Take the train home to Brest",
-  "from": "station",
-  "return_at": "brest_stop",
-  "back_label": "Take the train back to Paris",
-  "eras": [
-   "1971"
-  ],
-  "fare": 0,
-  "minutes": 360,
-  "lives": [
-   "kerlan"
-  ],
-  "requires_flag": "kerlan:go",
-  "hint": "The family shop in Recouvrance, the bar where you first sang, and the harbour."
- }
+ "reach": {"label": "Take the train home to Brest", "from": "station", "return_at": "brest_stop", "back_label": "Take the train back to Paris", "eras": ["1971"], "fare": 0, "minutes": 360, "lives": ["kerlan"], "requires_flag": "kerlan:go", "hint": "The family shop in Recouvrance, the bar where you first sang, and the harbour."}
 }
