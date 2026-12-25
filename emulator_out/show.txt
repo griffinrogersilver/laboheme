@@ -1,0 +1,39 @@
+12-25 20:45:54.179  7482  7512 I godot   : BP: pad replay with 3 presses
+12-25 20:45:54.870  7482  7512 I godot   : BP: title button at (380.0, 155.0): Continue your life
+12-25 20:45:57.638  7482  7512 I godot   : BP: pad A focus=Continue your life running=false ui_lock=0
+12-25 20:45:57.695  7482  7512 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-25 20:46:00.630  7482  7512 I godot   : BP: fps=14 running=true ui_lock=0 cpu_ms=78.1 physics_ms=0.1 draws=105 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 20:46:05.662  7482  7512 I godot   : BP: fps=13 running=true ui_lock=0 cpu_ms=78.5 physics_ms=0.0 draws=98 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 20:46:10.702  7482  7512 I godot   : BP: fps=14 running=true ui_lock=0 cpu_ms=69.9 physics_ms=0.0 draws=99 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 20:46:12.004  7482  7512 I godot   : BP: exhibition open=true me=60 of 2156
+12-25 20:46:14.091  7482  7512 I godot   : BP: exhibition open=true me=60 of 2156
+12-25 20:46:15.207  7482  7512 I godot   : BP: exhibition open=true me=60 of 2156
+12-25 20:46:15.633  7482  7512 I godot   : BP: input Screen touched at ((380.0, 20.0)) with 0 touch points
+12-25 20:46:16.148  7482  7512 I godot   : BP: fps=7 running=true ui_lock=1 cpu_ms=156.7 physics_ms=0.0 draws=158 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 20:46:16.314  7482  7512 I godot   : BP: exhibition open=true me=60 of 2156
+12-25 20:46:17.375  7482  7512 I godot   : BP: input Screen touched at ((99.66667, 294.0)) with 0 touch points
+12-25 20:46:17.406  7482  7512 I godot   : BP: exhibition open=true me=72 of 2156
+12-25 20:46:17.776  7482  7512 I godot   : BP: input Screen touched at ((99.66667, 294.0)) with 0 touch points
+12-25 20:46:18.501  7482  7512 I godot   : BP: exhibition open=true me=172 of 2156
+12-25 20:46:19.585  7482  7512 I godot   : BP: exhibition open=true me=276 of 2156
+12-25 20:46:20.697  7482  7512 I godot   : BP: exhibition open=true me=377 of 2156
+12-25 20:46:21.330  7482  7512 I godot   : BP: fps=8 running=true ui_lock=1 cpu_ms=136.5 physics_ms=0.8 draws=157 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 20:46:21.780  7482  7512 I godot   : BP: exhibition open=true me=479 of 2156
+12-25 20:46:22.941  7482  7512 I godot   : BP: exhibition open=true me=583 of 2156
+12-25 20:46:24.068  7482  7512 I godot   : BP: exhibition open=true me=685 of 2156
+12-25 20:46:25.239  7482  7512 I godot   : BP: exhibition open=true me=711 of 2156
+12-25 20:46:26.504  7482  7512 I godot   : BP: exhibition open=true me=711 of 2156
+12-25 20:46:26.905  7482  7512 I godot   : BP: fps=6 running=true ui_lock=1 cpu_ms=197.5 physics_ms=0.1 draws=167 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 20:46:27.669  7482  7512 I godot   : BP: exhibition open=true me=711 of 2156
+12-25 20:46:28.836  7482  7512 I godot   : BP: exhibition open=true me=711 of 2156
+12-25 20:46:29.996  7482  7512 I godot   : BP: exhibition open=true me=711 of 2156
+12-25 20:46:32.335  7482  7512 I godot   : BP: exhibition open=true me=711 of 2156
+12-25 20:46:32.450  7482  7512 I godot   : BP: fps=7 running=true ui_lock=1 cpu_ms=142.3 physics_ms=0.1 draws=167 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 20:46:33.521  7482  7512 I godot   : BP: exhibition open=true me=711 of 2156
+12-25 20:46:37.081  7482  7512 I godot   : BP: exhibition open=true me=711 of 2156
+12-25 20:46:38.068  7482  7512 I godot   : BP: fps=7 running=true ui_lock=1 cpu_ms=138.1 physics_ms=0.1 draws=169 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 20:46:38.248  7482  7512 I godot   : BP: exhibition open=true me=711 of 2156
+12-25 20:46:40.614  7482  7512 I godot   : BP: exhibition open=true me=711 of 2156
+12-25 20:46:41.538  7482  7512 I godot   : BP: poster The poster is in your Downloads folder: Bohemian Paris - Vincent van Gogh 1971.png
+12-25 20:46:44.489  7482  7512 I godot   : BP: fps=6 running=true ui_lock=1 cpu_ms=162.1 physics_ms=0.1 draws=167 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 20:46:48.030  7482  7512 I godot   : BP: pad replay done running=true day=1 scene=seine

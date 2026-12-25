@@ -1,0 +1,10 @@
+12-25 20:45:08.974  7310  7340 I godot   : BP: title button at (380.0, 155.0): Continue your life
+12-25 20:45:13.738  7310  7340 I godot   : BP: fps=17 running=false ui_lock=0 cpu_ms=60.8 physics_ms=0.1 draws=167 view=(760.0, 360.0) player=-
+12-25 20:45:18.761  7310  7340 I godot   : BP: fps=17 running=false ui_lock=0 cpu_ms=59.6 physics_ms=0.1 draws=167 view=(760.0, 360.0) player=-
+12-25 20:45:22.647  7310  7340 I godot   : BP: input Screen touched at ((380.0, 155.0)) with 0 touch points
+12-25 20:45:24.770  7310  7340 I godot   : BP: fps=3 running=true ui_lock=0 cpu_ms=74.2 physics_ms=0.1 draws=116 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 20:45:29.833  7310  7340 I godot   : BP: fps=14 running=true ui_lock=0 cpu_ms=68.3 physics_ms=0.2 draws=114 view=(760.0, 360.0) player=(56.0, 90.0)
+12-25 20:45:33.832  7310  7340 I godot   : BP: input Screen touched at ((99.66667, 294.0)) with 0 touch points
+12-25 20:45:34.212  7310  7340 I godot   : BP: input Screen touched at ((99.66667, 294.0)) with 0 touch points
+12-25 20:45:34.881  7310  7340 I godot   : BP: fps=11 running=true ui_lock=0 cpu_ms=97.8 physics_ms=0.3 draws=109 view=(760.0, 360.0) player=(126.0, 90.0)
+12-25 20:45:39.891  7310  7340 I godot   : BP: fps=13 running=true ui_lock=0 cpu_ms=82.4 physics_ms=0.1 draws=109 view=(760.0, 360.0) player=(140.0, 90.0)
