@@ -361,7 +361,7 @@ func _add_catherinettes() -> void:
 				x.free()
 		var hat := Sprite2D.new()
 		hat.name = "hat"
-		hat.texture = _catherine_hat(i)
+		hat.texture = _share("catherine:%d" % i, _catherine_hat.bind(i))
 		hat.position = Vector2(0, -16)
 		s.add_child(hat)
 		w["speed"] = 18.0
@@ -1223,7 +1223,22 @@ func _step_cars(delta: float) -> void:
 
 # --- little pictures -----------------------------------------------------------------
 
+## Day 237: one picture for all the pigeons of a colour, all the umbrellas of a pattern and so on.
+## Painting a copy each made the phone draw them one by one, and re-paint them all in every scene.
+static var _shared := {}
+
+
+func _share(key: String, paint: Callable) -> ImageTexture:
+	if not _shared.has(key):
+		_shared[key] = paint.call()
+	return _shared[key]
+
+
 func _trade_texture(kind: String) -> ImageTexture:
+	return _share("trade:%s:%s" % [kind, Game.era_id], _paint_trade.bind(kind))
+
+
+func _paint_trade(kind: String) -> ImageTexture:
 	var img := Image.create(12, 12, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 	var put := func(x: int, y: int, w: int, h: int, c: Color) -> void:
@@ -1378,6 +1393,10 @@ func _parasol_texture(variant: int) -> ImageTexture:
 
 
 func _umbrella_texture(variant: int) -> ImageTexture:
+	return _share("umbrella:%d" % variant, _paint_umbrella.bind(variant))
+
+
+func _paint_umbrella(variant: int) -> ImageTexture:
 	var img := Image.create(16, 10, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 	var c: Color = [Color(0.1, 0.1, 0.12), Color(0.15, 0.2, 0.35), Color(0.45, 0.12, 0.15), Color(0.2, 0.3, 0.2)][variant]
@@ -1394,9 +1413,14 @@ func _umbrella_texture(variant: int) -> ImageTexture:
 
 
 func _bird_texture() -> ImageTexture:
+	var pale := rng.randf() < 0.7
+	return _share("bird:%s" % pale, _paint_bird.bind(pale))
+
+
+func _paint_bird(pale: bool) -> ImageTexture:
 	var img := Image.create(7, 5, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
-	var grey := Color(0.55, 0.56, 0.6) if rng.randf() < 0.7 else Color(0.35, 0.35, 0.4)
+	var grey := Color(0.55, 0.56, 0.6) if pale else Color(0.35, 0.35, 0.4)
 	for p in [Vector2i(1, 1), Vector2i(2, 1), Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2), Vector2i(4, 2), Vector2i(2, 3), Vector2i(3, 3), Vector2i(4, 3), Vector2i(5, 3)]:
 		img.set_pixelv(p, grey)
 	img.set_pixel(1, 1, grey.darkened(0.3))
@@ -1407,6 +1431,10 @@ func _bird_texture() -> ImageTexture:
 
 
 func _animal_texture(kind: String, variant: int) -> ImageTexture:
+	return _share("%s:%d" % [kind, variant], _paint_animal.bind(kind, variant))
+
+
+func _paint_animal(kind: String, variant: int) -> ImageTexture:
 	var img := Image.create(12, 8, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 	var coat: Color = [Color(0.55, 0.38, 0.22), Color(0.2, 0.18, 0.16), Color(0.8, 0.75, 0.65)][variant]

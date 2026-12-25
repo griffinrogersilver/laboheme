@@ -191,6 +191,7 @@ func _ready() -> void:
 	test_pets()
 	test_android_input()
 	test_ground_picture()
+	test_textures_are_shared()
 	test_resume_file()
 	test_any_screen_shape()
 	test_touch_buttons()
@@ -5286,3 +5287,25 @@ func test_ground_picture() -> void:
 	w.palette = pal
 	check(w._ground == null, "a new season's palette repaints the ground")
 	w.free()
+
+
+## Day 237: a long session mustn't fill the phone's memory with copies of the same pictures.
+func test_textures_are_shared() -> void:
+	Game.new_game("custom", {"name": "Pigeon", "career": "poet", "era": "1887"})
+	var sl = load("res://scripts/world/street_life.gd").new()
+	add_child(sl)
+	check(sl._umbrella_texture(1) == sl._umbrella_texture(1) and sl._umbrella_texture(1) != sl._umbrella_texture(2), "umbrellas of a pattern share one picture")
+	check(sl._animal_texture("dog", 0) == sl._animal_texture("dog", 0) and sl._animal_texture("dog", 0) != sl._animal_texture("cat", 0), "so do dogs, but not with cats")
+	var birds := {}
+	for i in 40:
+		birds[sl._bird_texture()] = true
+	check(birds.size() <= 2, "forty pigeons, two pictures at most")
+	check(sl._trade_texture("glazier") == sl._trade_texture("glazier"), "and the street traders")
+	var mine: Array = Pixel.character_frames({"coat": "#123456"})
+	for i in Pixel.PEOPLE_KEPT + 50:
+		Pixel.character_frames({"coat": "#%06x" % (i * 97 + 1)})
+	check(Pixel._people.size() <= Pixel.PEOPLE_KEPT, "the crowd's pictures are kept to a limit (%d)" % Pixel._people.size())
+	check(mine[0].get_width() > 0 and Pixel.character_frames({"coat": "#123456"})[0].get_image().get_data() == mine[0].get_image().get_data(), "and anyone painted again looks the same")
+	sl.queue_free()
+	Game.ui_lock = 0
+	Game.running = false

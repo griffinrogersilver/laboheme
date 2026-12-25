@@ -34,6 +34,8 @@ const LEGS_STEP := [
 ]
 
 var _cache := {}
+var _people := {}   # look -> [standing, stepping]
+const PEOPLE_KEPT := 400
 
 
 ## Day 211: a soft oval shadow under people and animals, so they stand on the street rather
@@ -85,9 +87,13 @@ func character_frames(look_in: Dictionary) -> Array:
 		if not marks.has("scarf"):
 			marks.append("scarf")
 		look["marks"] = marks
-	var key := "char:" + JSON.stringify(look)
-	if _cache.has(key):
-		return _cache[key]
+	var key := JSON.stringify(look)
+	if _people.has(key):
+		return _people[key]
+	# Day 237: passers-by are made up at random, so this would grow for as long as you play. Past
+	# the limit it starts afresh; anyone still on screen keeps their own pictures.
+	if _people.size() >= PEOPLE_KEPT:
+		_people.clear()
 	var a := _paint_body(BODY, look)
 	var step: Array = BODY.duplicate()
 	step[13] = LEGS_STEP[0]
@@ -95,7 +101,7 @@ func character_frames(look_in: Dictionary) -> Array:
 	step[15] = LEGS_STEP[2]
 	var b := _paint_body(step, look)
 	var frames := [a, b]
-	_cache[key] = frames
+	_people[key] = frames
 	return frames
 
 
