@@ -48,6 +48,63 @@ Sent to the owner in full on 22 December 2026 (they asked to read the options fi
 - **Settled 22 December 2026: A + B.** The raft decision stays, and the Goncourt vote is built as a
   second decision after the Goncourt lunch (step `vote`).
 
+Night of 24–25 December 2026, while building the ten ideas (`docs/design/TEN_IDEAS.md`). Each is built and
+playable as **A**; the others are what it could have been.
+
+### 16. The villain of the café's own story (What Survives)
+- **A (built): Madame Personne**, who tidies away what nobody asked for. She was a painter, everybody has
+  forgotten her, and she can't bear anybody else to be remembered. You can win by asking her name.
+- B: Tic-Tac, as before: a thief of hours. Clear, but it has nothing to do with making anything.
+- C: nobody at all: the enemy is damp, moth and removal vans. Truest, and hard to argue with.
+- D: a collector who buys up everything and shows it to nobody.
+Swap: `data/plots/lost_hours.json` and her entry in `data/npcs.json`; two or three hours.
+
+### 17. How a work of yours lasts
+- **A (built): one roll, kept secret.** Whether a thing lasts is settled when it's made and by where it
+  goes (a friend keeps better than a stall; a risk is remembered longer than a safe one). You see chances
+  in words ("will last", "is in danger"), never numbers, and only 1971 tells.
+- B: show the odds as percentages. Fairer, and less like life.
+- C: no luck: good enough work lasts. Then nothing you do with it matters.
+Swap: `Legacy.word()` for B; `Legacy.odds()` for C. Under an hour.
+
+### 18. The Saturday judges
+- **A (built): 21 invented judges**, three to an era, each wanting one thing and hating one thing (a
+  colonel, four compositors, the cabmen, nine people and a goat).
+- B: real critics of the day (Leroy, Fénéon, Vauxcelles…). Tempting, but it would put words in their mouths every week.
+- C: the friends at your table judge, and nobody else. Smaller and kinder.
+Swap: `data/verdict.json`.
+
+### 19. What the demon wants
+- **A (built): your night.** It offers three hours of work for your sleep; the work is always a little worse by
+  daylight, and you can catch it out.
+- B: your friends: it asks you to skip the table.
+- C: your body: drink. Left out on purpose; the drink demon already exists, and this one shouldn't sell anything.
+Swap: `data/bargain.json`, and the three small rules in `systems/bargain.gd`.
+
+### 20. The evenings: which nine
+- **A (built):** the room in Brussels; the night before the first Impressionist show; Van Gogh's canvas in the
+  corner; Satie at three in the morning; the flames; Un Chien Andalou; the Vians' party; Chez Joséphine
+  (invented); a bench in 1971 (invented).
+- Others that would work: the banquet for the Douanier Rousseau in 1908 (Picasso, Stein); the shadow theatre at
+  the Chat Noir (Satie, Lautrec); Colette's kiss at the Moulin Rouge in 1907; Beauvoir and Sartre in the
+  crowd on 26 August 1944; Kiki and Hemingway, who wrote the introduction to her memoirs.
+Swap: each evening is one entry in `data/evenings.json` and one set in `art/evening_sets.gd`; about an hour.
+
+### 21. The ending
+- **A (built): an exhibition in the café's back room** in 1971, with empty frames for what's lost.
+- B: a museum: grander, and it would have to be a real one.
+- C: an auction: everything you made, in lots, with what it goes for. Funny, and it makes money the measure.
+Swap: `ui/exhibition_screen.gd` is one wall; C would be half a day.
+
+### 22. The first ten minutes
+- **A (built): the flea market.** 1971, a tray of radishes, something in a frame, and three things behind it (a bill
+  for paint, a blue page, a feather). An hour into the life you see what it was.
+- B: begin in the life itself, and find the frame at the end. Quicker; then the first hour has no question in it.
+- C: begin at the exhibition, on an empty wall with your name over it.
+- The three offered lives are Van Gogh, Colette and Baker (a picture, a page, a song). Rimbaud, Satie or
+  Valadon could stand in for any of them.
+Swap: `data/prologue.json`; the three things are drawn in `art/prologue_sets.gd`.
+
 ## Settled
 
 Answered by the owner at 12:30 on 21 December 2026: the built version kept for **every** choice,

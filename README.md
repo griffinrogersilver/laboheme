@@ -4,13 +4,34 @@
 
 ![The quai at night, with fairy lights over the café terrace](docs/screenshots/11_night_1971.png)
 
+**You can't change history. Only what it keeps.** It's 1971, it's raining on the flea market at Saint-Ouen,
+and something in a frame is holding up a tray of radishes. Nobody can make out what it is. Whose was it?
+There are twenty-one lives to find out in, and in each of them you make things: what's in front of you, in
+your own hand, as boldly as you dare. Some of what you make reaches 1971, and most of it doesn't.
+
 You live as a poet, painter, bard (who becomes a musician), writer, vendor or patron of the arts.
 You eat, sleep, pay rent, make friends, create works of art, sell them, rise through ten career
 ranks and step through a mysterious café clock between seven eras of Paris. Play as **Arthur
 Rimbaud, Paul Verlaine, Claude Monet, Vincent van Gogh, Gertrude Stein, Ernest Hemingway or
 F. Scott Fitzgerald, Pablo Picasso, Salvador Dalí, Simone de Beauvoir or Jean-Paul Sartre**, each with a storyline drawn from their documented lives. You can also play
 **your own invented bohemian**. **Jim Morrison** appears as a guest in 1971 and becomes playable
-once you befriend him. The game also has its own non-historical main plot, **The Lost Hours**.
+once you befriend him. The game also has its own non-historical main plot, **What Survives**.
+
+**New (days 240–248): ten ideas from a design review**, all built ([docs/design/TEN_IDEAS.md](docs/design/TEN_IDEAS.md)):
+
+- **Make the art yourself.** Turn until the view is right, pick a manner, decide what to risk. Poems, songs and
+  chapters come out of a notebook of things people said near you.
+- **What survives.** Every work that leaves your hands is followed to 1971. Friends keep things better than stalls.
+- **Pay for supper with a picture**, when you must. Rent bites again.
+- **Your table at the café.** Friends sit down at six, and have an opinion about what you've done.
+- **The nail.** On Saturday one of your works hangs on it. On Sunday it's in the paper.
+- **A demon that bargains**, and lies, and can be caught out.
+- **Time answers back:** plant a tree in 1872 and sit under it in 1971.
+- **The exhibition of 1971:** what's left of everything you made, on one wall, with a poster to keep.
+- **The evenings:** nine nights, each from every chair at the table.
+- **The first ten minutes:** a flea market, a clock with thirteen numbers, and one thing to do at a time.
+
+There's also an Android build ([docs/ANDROID.md](docs/ANDROID.md)), for a touchscreen or a controller.
 
 **Coming in v3.2 (on `main`):** take the train from the Seine to **Argenteuil**, Monet's village of
 poppy fields and regattas (1872, 1874), or to **Giverny**, his water-lily garden (1925, 1929), or take the omnibus up to **Montmartre**'s
@@ -148,7 +169,7 @@ Each era changes the palette, names, prices (×1 → ×6), inhabitants and event
 ### Stories
 | Story | Who | Steps |
 |---|---|---|
-| **The Lost Hours** *(original, non-historical)* | everyone | 8 — Ondine, the café that exists in every era, and Monsieur Tic-Tac who steals the hours art is made of. Ends in a choice. |
+| **What Survives** *(original, non-historical)* | everyone | Ondine, the café that exists in every era, and Madame Personne, who tidies away what nobody asked for. Ends in a choice. |
 | A Season in Paris | Rimbaud | 6 — Verlaine's invitation, *Le Bateau ivre*, the Zutistes, the Carjat incident, *Voyelles* |
 | Songs Without Words | Verlaine | 5 — including a real choice: Mathilde or Rimbaud |
 | Impression, Sunrise | Monet | 5 — Nadar's studio, Leroy's review, debts in Argenteuil |
