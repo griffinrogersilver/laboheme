@@ -53,6 +53,15 @@ func _ready() -> void:
 	await _open("cafe", "compose")
 	await _shot("ui_song_choose")
 	main.making._close()
+	await _start("van_gogh", "quay", 15 * 60)
+	for k in 7:
+		load("res://scripts/systems/economy.gd").create_work("painting", "painting", 40.0, 10.0, {"risk": ["safe", "own", "all"][k % 3], "manner": ["rope", "smooth", "dots", "flat", "broken", "planes", "facets"][k], "at": ["quay", "park", "cafe", "bridge", "gallery", "easel", "terrace"][k], "tags": [], "subject": "view", "minute": 480 + k * 120, "title": ["Slow Water", "Leaves, Counted", "Everyone but Me", "Half of a Bridge", "Late, with Windows", "No Shadows Today", "The Usual Crowd"][k]})
+	for i in 2:
+		load("res://scripts/systems/economy.gd").create_work(["poem", "song"][i], "poetry", 40.0, 10.0, {"risk": "own", "at": "cafe", "title": ["Menus", "Bells for Everyone"][i], "lines": [["I read menus the way other men read love letters.", "", "hunger", "seen", 1], ["Noon drops its bells on everyone alike.", "", "city", "seen", 1], ["Every mirror in here has seen worse.", "", "drink", "seen", 1]]})
+	main.journal._tab = "works"
+	main.journal.open_journal()
+	await _shot("ui_wall")
+	main.journal.close_modal()
 	var f := FileAccess.open("res://screenshots/ui_log.txt", FileAccess.WRITE)
 	f.store_string("DONE\n")
 	f.close()

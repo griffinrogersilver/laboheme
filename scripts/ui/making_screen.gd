@@ -171,7 +171,7 @@ func _focus_choice() -> void:
 
 func _begin_picture() -> void:
 	var gilt := PanelContainer.new()
-	gilt.add_theme_stylebox_override("panel", _gilt())
+	gilt.add_theme_stylebox_override("panel", _gilt() if kind != "sketch" else _bound())
 	gilt.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var hold := CenterContainer.new()
 	hold.custom_minimum_size = FRAME
@@ -191,7 +191,7 @@ func _begin_picture() -> void:
 	_cams = _look_round()
 	_manners = Making.known_manners()
 	_manner = 0
-	_lights = [[Game.minute, "The light as it is (%s)" % Game.clock_text()]]
+	_lights = [[Game.minute, "The light as it is (%02d:%02d)" % [Game.minute / 60, Game.minute % 60]]]
 	var later := Making.next_light(Game.minute)
 	if not later.is_empty() and (_subjects[0]["id"] == "view" or kind == "sketch"):
 		_lights.append([later[0], "Wait for %s (%02d:%02d)" % [Making.words([later[1]]), int(later[0]) / 60, int(later[0]) % 60]])
@@ -227,6 +227,19 @@ static func _gilt() -> StyleBoxFlat:
 	s.border_color = Color(0.74, 0.57, 0.28)
 	s.set_border_width_all(4)
 	s.set_content_margin_all(7)
+	return s
+
+
+## The edge of a sketchbook page.
+static func _bound() -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = Color(0.93, 0.89, 0.79)
+	s.border_color = Color(0.32, 0.25, 0.2)
+	s.border_width_left = 6
+	s.border_width_top = 1
+	s.border_width_right = 1
+	s.border_width_bottom = 1
+	s.set_content_margin_all(9)
 	return s
 
 
@@ -485,6 +498,7 @@ func _finish(title: String) -> void:
 	if phase != "title":
 		return
 	plan["title"] = title
+	var why: Array = Making.effects(plan)["why"]   # before the new work counts against itself
 	var a := action.duplicate(true)
 	a["plan"] = plan
 	var chapters := Game.chapters.size()
@@ -503,7 +517,7 @@ func _finish(title: String) -> void:
 		_side.add_child(_text("It is %s (quality %d)." % [Economy.quality_word(int(w["quality"])), int(w["quality"])], 9))
 		if w.get("how", {}).get("broke_through", false):
 			_side.add_child(_text("Something happened on this one. You couldn't say what, and you couldn't do it again.", 8, UiKit.GOLD))
-	for y in Making.effects(plan)["why"]:
+	for y in why:
 		_side.add_child(_text(String(y), 8, UiKit.DIM))
 	if kind == "painting" and _painter != null and _painter.vigour < Making.POORLY:
 		_side.add_child(_text("Bare canvas shows where you ran out of strength.", 8, UiKit.DIM))

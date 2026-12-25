@@ -54,7 +54,7 @@ func begin(picture: Image, manner: String, opts: Dictionary = {}) -> void:
 	_soft2 = _soft(2)
 	_soft3 = _soft(3)
 	_soft6 = _soft(6)
-	var g: Image = _soft3.duplicate()
+	var g: Image = _soft3.duplicate() if manner != "pencil" else _soft2.duplicate()
 	g.convert(Image.FORMAT_L8)
 	_grey = g.get_data()
 	_jobs.clear()
@@ -180,6 +180,9 @@ func _focus_stroke(_k: int, bw: int) -> void:
 	var y := rng.randi_range(focus.position.y, focus.end.y - 1)
 	if x < 0 or y < 0 or x >= w or y >= h:
 		return
+	var c := Vector2(focus.get_center())
+	if pow((x - c.x) / (focus.size.x / 2.0), 2.0) + pow((y - c.y) / (focus.size.y / 2.0), 2.0) > rng.randf_range(0.75, 1.0):
+		return   # an oval, with no hard edge to it
 	_dab(x, y, _along(x, y, 0.2, 20), 2.5, bw, _touch(view.get_pixel(x, y), 0.012, 0.7 + 0.45 * vigour, 0.86 + 0.18 * vigour, 0.04, 0.04))
 
 
@@ -189,7 +192,7 @@ func _begin_broken() -> void:
 	_jobs.append([_broken_stroke.bind(_soft6, 11.0, 4), _count(900)])
 	_jobs.append([_broken_stroke.bind(_soft3, 7.0, 2), _count(2100)])
 	_jobs.append([_broken_stroke.bind(view, 4.0, 2), _count(2300)])
-	_add_focus(620, 1)
+	_add_focus(760, 1)
 
 
 func _broken_stroke(_k: int, src: Image, length: float, bw: int) -> void:
@@ -462,7 +465,7 @@ func _pencil_row(y: int) -> void:
 		var l := int(_grey[i])
 		var dark := 0.0
 		if x > 0 and y > 0 and x < w - 1 and y < h - 1:
-			dark = clampf(float(absi(_grey[i + 1] - _grey[i - 1]) + absi(_grey[i + w] - _grey[i - w]) - 14) / 70.0, 0.0, 1.0)
+			dark = clampf(float(absi(_grey[i + 1] - _grey[i - 1]) + absi(_grey[i + w] - _grey[i - w]) - 12) / 52.0, 0.0, 1.0)
 		if l < 128 and (x + y) % 4 == 0:
 			dark = maxf(dark, 0.42)
 		if l < 78 and (x - y + 400) % 4 == 0:

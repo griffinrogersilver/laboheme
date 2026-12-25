@@ -14,6 +14,9 @@ const Weather = preload("res://scripts/systems/weather.gd")
 const Needs = preload("res://scripts/systems/needs_system.gd")
 const Daylight = preload("res://scripts/world/daylight.gd")
 const Painter = preload("res://scripts/art/canvas_painter.gd")
+const Composer = preload("res://scripts/art/view_composer.gd")
+const Sitters = preload("res://scripts/art/sitters.gd")
+const SceneMap = preload("res://scripts/world/scene_map.gd")
 const PATH := "res://data/making.json"
 
 const SKETCHES := 6          # pages in the sketchbook
@@ -238,7 +241,7 @@ static func effects(plan: Dictionary) -> Dictionary:
 		elif fit.size() == 1:
 			bonus += SUIT_ONE
 		if not fit.is_empty():
-			why.append("%s is good at %s." % [manner_name(String(plan["manner"])), words(fit)])
+			why.append("The manner suited it: %s." % words(fit))
 		var love := loved(tags)
 		if not love.is_empty():
 			bonus += LOVED
@@ -461,6 +464,36 @@ static func unpack(s: String) -> Image:
 	if img.load_webp_from_buffer(Marshalls.base64_to_raw(s)) != OK:
 		return null
 	return img
+
+
+## A picture for a work that has none: one made without the screen, or a canvas bought from somebody
+## else. Always the same for the same work.
+static func made_up(w: Dictionary) -> String:
+	var how: Dictionary = w.get("how", {})
+	var salt := absi(hash("%s|%s|%s" % [w.get("title", ""), w.get("artist", ""), w.get("day", w.get("bought", 0))]))
+	var view: Image = null
+	var horizon := 0
+	var focus := Rect2i()
+	var manner := String(how.get("manner", ["smooth", "broken", "planes", "flat", "naive", "dots"][salt % 6]))
+	if String(w.get("title", "")).to_lower().contains("portrait") or String(how.get("subject", "")) == "sitter":
+		var coats := ["#3a4a6a", "#2f5a40", "#5a2a5a", "#6a4a30", "#2a2a3a"]
+		view = Sitters.portrait({"coat": coats[salt % 5], "hair": ["#3a2418", "#8a5a30", "#1a1414", "#a0522d"][salt / 5 % 4], "dress": salt / 20 % 2 == 0, "beard": salt / 20 % 4 == 1}, Color("#5c7882"), salt, salt % 3 - 1)
+		focus = Sitters.FACE
+	elif String(how.get("subject", "")) == "things" or salt % 4 == 0 and how.is_empty():
+		view = Sitters.still_life(salt, String(how.get("season", "Summer")))
+	else:
+		var sc = SceneMap.load_scene("seine")
+		var spots: Dictionary = sc.spots()
+		var ids: Array = spots.keys()
+		var at: Vector2i = spots.get(String(how.get("at", "")), spots[ids[salt % ids.size()]])
+		var cams: Array = Composer.cameras(sc, at + Vector2i(0, 1))
+		var v: Dictionary = Composer.compose(sc, Weather.seasonal_palette(Data.era(Game.era_id).get("palette", {})), cams[salt % cams.size()], {"minute": int(how.get("minute", 480 + salt % 600)), "weather": String(how.get("weather", "clear"))})
+		view = v["image"]
+		horizon = int(v["horizon"])
+	var p := Painter.new()
+	p.begin(view, manner, {"seed": salt, "vigour": {"starved": 0.1, "worn": 0.15, "low": 0.45}.get(String(how.get("state", "")), 0.9), "horizon": horizon, "focus": focus})
+	p.work()
+	return pack(p.canvas)
 
 
 # --- the sketchbook --------------------------------------------------------------------------------------------------------------

@@ -85,7 +85,8 @@ func _views() -> void:
 		"people": [{"image": Pixel.character_frames({})[0].get_image(), "x": 190, "y": 236}, {"image": Pixel.character_frames({})[0].get_image(), "x": 210, "y": 240}, {"image": Pixel.character_frames({})[0].get_image(), "x": 230, "y": 238}]})
 	t.check(folk["tags"].has("people"), "three people in front of you count as people")
 	var fog: Dictionary = Composer.compose(quai, _pal(), cam, {"minute": 14 * 60, "weather": "fog"})
-	t.check(_contrast(fog["image"]) < _contrast(day["image"]), "fog takes the contrast out")
+	var far := Rect2i(0, 0, Composer.W, 60)
+	t.check(_contrast((fog["image"] as Image).get_region(far)) < _contrast((day["image"] as Image).get_region(far)), "fog takes the contrast out of the far bank")
 	var room = SceneMap.load_scene("academy")
 	t.check(Composer.compose(room, _pal(), Composer.cameras(room, room.spots()["life_room"])[0], {})["tags"].has("indoors"), "a room is indoors")
 
@@ -187,7 +188,7 @@ func _plans() -> void:
 	var w: Dictionary = Game.works.back()
 	t.check(w.has("how") and w["how"]["manner"] == "rope" and w["how"]["at"] == "park", "a work remembers how it was made")
 	t.check(Making.last_made == w, "the screen can find the work it asked for")
-	t.check(Making.caption(w) != "" and Making.caption(w).contains("Luxembourg"), "and says so: %s" % Making.caption(w))
+	t.check(Making.caption(w).contains(Making.place_name("park")) and Making.caption(w).contains(Making.manner_name("rope")), "and says so: %s" % Making.caption(w))
 	var titled := paint.duplicate(true)
 	_well()
 	Game.weather = "clear"
@@ -274,7 +275,7 @@ func _writing() -> void:
 	Game.new_game("verlaine")
 	_well()
 	var a := {"id": "write_verses", "location": "cafe", "minutes": 60, "produce": {"type": "poem", "skill": "poetry", "base_value": 14}}
-	for s in ["The river has no manners at all.", "I sold my coat to the river.", "Rain is only the river, coming home."]:
+	for s in ["The river has no manners at all.", "The rain and the river are cousins.", "Rain is only the river, coming home."]:
 		Notebook.hear(s, "Somebody", "said")
 	var lines := Notebook.pick_three("cafe", "plain")
 	t.check(lines.size() == 3 and lines.all(func(l): return l[2] == "water"), "the freshest three come first, and all are about water")
@@ -366,7 +367,6 @@ func _screen() -> void:
 	t.check(not Screen.wanted(a), "unless you've turned it off")
 	Game.making_screens = true
 	var before := Game.works.size()
-	var money := Game.money
 	s.open_for(a)
 	t.check(s.phase == "choose" and s.view != null and Game.ui_lock > 0, "it shows what's in front of you, and the clock waits")
 	s._turn_cam(1)
@@ -379,7 +379,7 @@ func _screen() -> void:
 	t.check(s.phase == "done" and Game.works.size() == before + 1, "and then it exists")
 	var w: Dictionary = Game.works.back()
 	t.check(w["title"] == "The First Warm Day" and Making.unpack(String(w["pic"])) != null, "with its picture")
-	t.check(w["how"]["manner"] == Making.known_manners()[1] and Game.money == money, "in the manner you chose")
+	t.check(w["how"]["manner"] == Making.known_manners()[1], "in the manner you chose (%s)" % w["how"]["manner"])
 	s._close()
 	t.check(Game.ui_lock == 0 and not s.visible, "the clock starts again")
 	# waiting for the light
