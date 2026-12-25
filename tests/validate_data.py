@@ -1301,6 +1301,40 @@ for _p in _tb.get("not_together", []):
     if len(_p) != 3 or any(x not in npcs for x in _p[:2]) or "{gone}" not in _p[2]:
         errors.append(f"table: not_together {_p[:2]}")
 
+# Day 244: the Saturday verdict (idea 9)
+_vd = load("verdict.json") or {}
+_wk = {}
+for _j in _vd.get("judges", []):
+    _wk.setdefault(_j.get("era"), []).append(_j["id"])
+    for _k in ("name", "short", "who", "announce", "match", "yes", "look"):
+        if not _j.get(_k):
+            errors.append(f"verdict: judge {_j['id']} has no {_k}")
+    if _j.get("want") not in _vd.get("wants", {}):
+        errors.append(f"verdict: judge {_j['id']} wants unknown {_j.get('want')}")
+    if _j.get("likes") not in _vd["words"] or _j.get("hates") not in _vd["words"] or _j["likes"] == _j["hates"]:
+        errors.append(f"verdict: judge {_j['id']} likes and hates")
+    if _j.get("risk") not in ("safe", "own", "all") or len(_j.get("no", [])) != 2:
+        errors.append(f"verdict: judge {_j['id']} risk or no lines")
+    if len(_j.get("announce", "")) > 270:
+        errors.append(f"verdict: judge {_j['id']}: the notice won't fit the page ({len(_j['announce'])})")
+for _e in eras:
+    if len(_wk.get(_e, [])) != 3:
+        errors.append(f"verdict: {_e} needs three judges")
+    if _e not in _vd.get("paper", {}).get("price", {}):
+        errors.append(f"verdict: Le Clou has no price in {_e}")
+    if len([a for a in _vd.get("ads", []) if a[0] <= int(_e) <= a[1]]) < 8:
+        errors.append(f"verdict: too few small ads for {_e}")
+for _w, _d in _vd.get("wants", {}).items():
+    for _t in _d.get("tags", []):
+        if _t not in _tagw:
+            errors.append(f"verdict: {_w} looks for unknown tag {_t}")
+    for _t in _d.get("themes", []):
+        if _t not in _themes:
+            errors.append(f"verdict: {_w} looks for unknown theme {_t}")
+for _n in "012345":
+    if len(_vd.get("heads", {}).get(_n, [])) < 3:
+        errors.append(f"verdict: headlines for {_n} hands")
+
 if errors:
     print("DATA ERRORS:")
     for e in errors:

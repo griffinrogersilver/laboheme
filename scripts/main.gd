@@ -37,6 +37,9 @@ const FindCard = preload("res://scripts/ui/find_card.gd")
 const WorkPicker = preload("res://scripts/ui/work_picker.gd")
 const PayInKind = preload("res://scripts/systems/pay_in_kind.gd")
 const Table = preload("res://scripts/systems/table.gd")
+const Verdict = preload("res://scripts/systems/verdict.gd")
+const NailScreen = preload("res://scripts/ui/nail_screen.gd")
+const PaperScreen = preload("res://scripts/ui/paper_screen.gd")
 const Press = preload("res://scripts/systems/press.gd")
 const Letters = preload("res://scripts/systems/letters.gd")
 const Keepsakes = preload("res://scripts/systems/keepsakes.gd")
@@ -62,6 +65,8 @@ var settings
 var making
 var find_card
 var picker
+var nail
+var paper
 
 
 func _ready() -> void:
@@ -109,6 +114,15 @@ func _ready() -> void:
 	Events.find_opened.connect(func(id: String) -> void: find_card.open_at.call_deferred(id))
 	picker = WorkPicker.new()   # day 241: choose one of your works
 	ui_root.add_child(picker)
+	nail = NailScreen.new()   # day 244: Saturday
+	ui_root.add_child(nail)
+	paper = PaperScreen.new()   # and Sunday
+	ui_root.add_child(paper)
+	Events.paper_out.connect(func() -> void: paper.pending = true)
+	nail.finished.connect(func() -> void:
+		if action_menu.is_open:
+			action_menu.rebuild()
+			action_menu._focus_first())
 	dialogue.give_requested.connect(_give_work)
 	action_menu.picking_requested.connect(_pay_in_kind)
 	action_menu.making_requested.connect(func(a: Dictionary) -> void:
@@ -152,6 +166,7 @@ func _ready() -> void:
 	Events.day_started.connect(func(_d): Festivals.morning())   # day 211: the year's festivals
 	Events.day_started.connect(func(_d): Legacy.morning())   # day 241: Madame Personne
 	Events.day_started.connect(func(_d): Table.morning())   # day 243: who comes to your table, and who doesn't
+	Events.day_started.connect(func(_d): Verdict.morning())   # day 244: the nail, and Sunday's paper
 	Events.plot_advanced.connect(func(_p, _s): Legacy.rename())
 	Events.game_started.connect(Legacy.rename)
 	Events.minigame_requested.connect(_open_demon)
@@ -159,6 +174,9 @@ func _ready() -> void:
 
 ## Day 242: supper, or the rent, for one of your works.
 func _pay_in_kind(a: Dictionary) -> void:
+	if a["picks"] == "nail":   # day 244
+		picker.open_for("For the nail", String(a.get("hint", "")), Verdict.can_hang(), func(w: Dictionary) -> void: nail.open_for(a, w), Verdict.note, "Hang this one")
+		return
 	var rent: bool = a["picks"] == "rent"
 	picker.open_for("Against the rent" if rent else "For your supper",
 		"The concierge will take one, if it's good enough. You won't see it again." if rent else "The patron will take one. You won't see it again, unless you come in and eat under it.",
@@ -262,6 +280,9 @@ func _process(_delta: float) -> void:
 	if Game.ui_lock > 0:
 		hud.prompt.text = ""
 		hud.show_note("")
+		return
+	if paper.pending:
+		paper.open_paper(Game.nail.get("last", {}))
 		return
 	var note: String = world.note_near(player.position)
 	hud.show_note(note)

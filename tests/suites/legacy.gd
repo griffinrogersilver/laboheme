@@ -112,7 +112,9 @@ func _ways() -> void:
 	Economy._lose_on_the_landing()
 	t.check(Game.works.is_empty() and Game.legacy[3]["left"]["way"] == "evicted", "an eviction costs you one")
 	for i in Legacy.KEPT + 5:
-		Legacy.leave(_work(), "market")
+		var w := _work()
+		w["luck"] = float(i % 20) / 20.0   # some lucky, some not, every time the test runs
+		Legacy.leave(w, "market")
 	t.check(Game.legacy.size() == Legacy.KEPT, "the ledger is only so long")
 	var ends := Legacy.final()
 	t.check(ends.size() == Game.legacy.size() and ends.any(func(x): return x["alive"]) and ends.any(func(x): return not x["alive"]), "in the end some last and some don't")

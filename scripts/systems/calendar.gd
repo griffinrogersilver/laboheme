@@ -5,6 +5,7 @@ extends RefCounted
 
 const Exhibitions = preload("res://scripts/systems/exhibitions.gd")
 const Apprentice = preload("res://scripts/systems/apprentice.gd")
+const Verdict = preload("res://scripts/systems/verdict.gd")
 
 
 ## [[day, text], ...] sorted by day, at most `limit` entries, nothing in the past.
@@ -37,6 +38,9 @@ static func upcoming(limit: int = 8) -> Array:
 		var v := Game.count("vernissage_day") + 7
 		if v > Game.day:
 			out.append([v, "you can host another vernissage"])
+	var nail: Array = Verdict.upcoming()   # day 244
+	if not nail.is_empty():
+		out.append(nail)
 	out = out.filter(func(x): return int(x[0]) >= Game.day)
 	out.sort_custom(func(a, b): return int(a[0]) < int(b[0]))
 	return out.slice(0, limit)

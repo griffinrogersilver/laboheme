@@ -450,6 +450,8 @@ static func caption(w: Dictionary) -> String:
 	parts.append({"safe": "Made to please.", "all": "Everything risked."}.get(String(h.get("risk", "own")), ""))
 	if h.get("broke_through", false):
 		parts.append("It came off.")
+	if w.has("nail"):   # day 244
+		parts.append(["Nobody", "One hand", "Two hands", "Three hands", "Four hands", "All five hands"][int(w["nail"][0])] + " for it on the café's nail.")
 	return " ".join(PackedStringArray(parts.filter(func(p): return p != "")))
 
 

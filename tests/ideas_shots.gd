@@ -2,7 +2,7 @@ extends Node
 ## Days 240 on: the screens of the ten ideas as a player sees them. Needs a window (or "gl " in .try).
 ## Saves to res://screenshots/ui_*.png. A file named .shots with section names, one a line, narrows it.
 
-const SECTIONS := ["making", "legacy", "hunger", "table"]
+const SECTIONS := ["making", "legacy", "hunger", "table", "verdict"]
 const MainScene = preload("res://scenes/main.tscn")
 const Notebook = preload("res://scripts/systems/notebook.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
@@ -225,3 +225,47 @@ func _table() -> void:
 	main.player.camera.reset_smoothing()
 	await _frames(40)
 	await _shot("ui_table_1925")
+
+
+## Idea 9: Saturday at the nail, and Sunday's paper.
+func _verdict() -> void:
+	const Ver = preload("res://scripts/systems/verdict.gd")
+	const Eco = preload("res://scripts/systems/economy.gd")
+	const Tab = preload("res://scripts/systems/table.gd")
+	await _start("van_gogh", "cafe", 18 * 60)
+	Game.day = 6
+	Game.set_flag("nail_up")
+	Eco.create_work("painting", "painting", 40.0, 24.0, {"risk": "own", "manner": "rope", "at": "park", "tags": ["trees", "fields"], "subject": "view", "minute": 1100, "title": "Leaves, Counted"})
+	Eco.create_work("painting", "painting", 40.0, 10.0, {"risk": "safe", "manner": "smooth", "at": "quay", "tags": ["water"], "subject": "view", "minute": 700, "title": "Slow Water"})
+	var a: Dictionary = Ver.actions_at("cafe")[0]
+	main._pay_in_kind(a)
+	await _shot("ui_nail_picker")
+	main.picker._choose()
+	await _shot("ui_nail_words")
+	main.nail._speak("silence")
+	await _frames(50)
+	await _shot("ui_nail_voices")
+	for k in 8:
+		if main.nail._next >= 0:
+			main.nail._one_more()
+	await _shot("ui_nail_total")
+	main.nail._leave()
+	Game.day = 7
+	main.paper.open_paper(Game.nail["last"])
+	await _shot("ui_paper_painting")
+	main.paper.close_modal()
+	await _start("verlaine", "cafe", 18 * 60)
+	Game.day = 20
+	Game.set_flag("nail_up")
+	Eco.create_work("poem", "poetry", 40.0, 10.0, {"risk": "all", "at": "cafe", "title": "Menus", "lines": [["I read menus the way other men read love letters.", "", "hunger", "seen", 1], ["Noon drops its bells on everyone alike.", "", "city", "seen", 1], ["Every mirror in here has seen worse.", "", "drink", "seen", 1]]})
+	main.nail.open_for(Ver.actions_at("cafe")[0], Game.works[-1])
+	await _shot("ui_nail_poem")
+	main.nail._speak("cheek")
+	for k in 8:
+		if main.nail._next >= 0:
+			main.nail._one_more()
+	await _shot("ui_nail_poem_total")
+	main.nail._leave()
+	main.paper.open_paper(Game.nail["last"])
+	await _shot("ui_paper_poem")
+	main.paper.close_modal()
