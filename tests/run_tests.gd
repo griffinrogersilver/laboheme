@@ -5365,6 +5365,21 @@ func test_travel_places() -> void:
 			bare.append(id)
 	check(bare.is_empty(), "no place is left bare (%s)" % ", ".join(bare))
 	check(PR.size_of("rail_bridge") == Vector2i(3, 6) and PR.size_of("warship") == Vector2i(12, 4), "sizes come from whichever painter knows the picture")
+	Game.new_game("dali")
+	Game.ui_lock = 0
+	Game.minute = 11 * 60
+	Game.weather = "clear"
+	var w = WorldScript.new()
+	add_child(w)
+	w.load_scene("seine")
+	w.rebuild()
+	w.load_scene("cadaques")
+	w.rebuild()
+	var sl = w.street_life
+	check(not sl.walkers.is_empty(), "there are people about in Cadaqués, on the sand and the lanes")
+	check(sl.anglers.all(func(a): return not w.is_solid_at(a.position - Vector2(0, 5))), "and nobody fishing from the middle of the sea")
+	w.queue_free()
+	Game.running = false
 	var FA = load("res://scripts/art/facades.gd")
 	var looks := {}
 	for st in ["brick", "whitewash", "stone", "plaster"]:

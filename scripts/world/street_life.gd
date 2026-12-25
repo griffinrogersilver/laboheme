@@ -8,7 +8,7 @@ extends Node2D
 const T := 16
 const StreetProps = preload("res://scripts/art/street_props.gd")
 const PATH := "res://data/street_life.json"
-const OPEN_TILES := ["street", "quay", "floor", "grass", "bench", "lamp"]
+const OPEN_TILES := ["street", "quay", "floor", "grass", "bench", "lamp", "path", "sand"]   # day 239: lanes and beaches too
 const Weather = preload("res://scripts/systems/weather.gd")
 
 var world   # the World node (untyped: its methods resolve at runtime)
@@ -45,6 +45,10 @@ func _ready() -> void:
 func setup(w) -> void:
 	world = w
 	_noted.clear()
+	for a in anglers:   # day 239: they used to stay behind and stand in the next town's sea
+		if is_instance_valid(a):
+			a.queue_free()
+	anglers.clear()
 	if not lamplighter.is_empty():
 		lamplighter["node"].queue_free()
 		lamplighter = {}

@@ -1,4 +1,4 @@
-# Status — day 238, 24 December 2026 (evening)
+# Status — day 239, 24 December 2026 (night)
 
 **Stopping point:** `main` is green (7445 engine tests in CI). Nothing is half-done. **v3.5.0 is published** (the Gallery); before it, v3.4.0 (https://github.com/griffinrogersilver/laboheme/releases/tag/v3.4.0,
 both Windows builds), as the owner asked; its notes are docs/release-notes-v3.4.0.md (the
@@ -8,6 +8,7 @@ GitHub page shows only the changelog link: paste the notes in if wanted).
 |---|---|
 | Waiting on the owner | #13 encores and #14 Gallery picks (Gallery on hold). #15 settled (A + B). |
 | Android (day 233) | A debug APK built and tested on an emulator in CI on every push to android/** and main (`.github/workflows/android.yml`; latest build on the `apk-builds` branch). Controller and touch both work; see docs/ANDROID.md. Not signed for the Play Store. |
+| New (day 239) | The 15 places outside Paris are furnished: 64 new pictures (drawn from steps in data/travel_props.json), brick, whitewash and stone houses, about 340 things to look at where there were 15. People now walk on sand and lanes. |
 | New (days 237–238) | Street pictures shared and memory capped for long sessions; a life no longer opens with its later chapter's introduction; names, clock label and festival decorations fixed. Android 0.2.1. |
 | New (days 235–236) | The ground is one picture instead of 1,152 tiles (about 1,065 draws a frame down to 160 on the emulator). All Saints', Saint Catherine's Day and Epiphany, with their flowers, hats and galettes; on All Saints' Day 17 lives remember their own dead. |
 | New (day 234) | Android 0.2.0: really full screen, wide screens filled, your place kept in the background, touch buttons clear of the stats, a stricter emulator test, updates that install over each other. Six timeline facts looked up; three corrected. |
