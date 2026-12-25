@@ -28,119 +28,37 @@
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
  ],
- "legend": {
-  "g": {
-   "tile": "grass",
-   "vary": "checker2"
-  },
-  ".": {
-   "tile": "path"
-  },
-  "q": {
-   "tile": "quay",
-   "vary": "checker2"
-  },
-  "w": {
-   "tile": "water",
-   "vary": "water3",
-   "solid": true
-  },
-  "r": {
-   "tile": "roof",
-   "solid": true
-  },
-  "#": {
-   "tile": "wall",
-   "vary": "wall",
-   "solid": true
-  },
-  "s": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "t": {
-   "tile": "tree",
-   "solid": true
-  }
- },
- "slots": {
-  "B": "bernard_studio",
-  "I": "la_sirene",
-  "N": "asnieres_bank",
-  "Z": "asnieres_stop"
- },
- "slot_tiles": {
-  "B": {
-   "tile": "path"
-  },
-  "I": {
-   "tile": "path"
-  },
-  "N": {
-   "tile": "quay",
-   "vary": "checker2"
-  },
-  "Z": {
-   "tile": "path"
-  }
- },
+ "legend": {"g": {"tile": "grass", "vary": "checker2"}, ".": {"tile": "path"}, "q": {"tile": "quay", "vary": "checker2"}, "w": {"tile": "water", "vary": "water3", "solid": true}, "r": {"tile": "roof", "solid": true}, "#": {"tile": "wall", "vary": "wall", "solid": true}, "s": {"tile": "street", "vary": "street3"}, "t": {"tile": "tree", "solid": true}},
+ "slots": {"B": "bernard_studio", "I": "la_sirene", "N": "asnieres_bank", "Z": "asnieres_stop"},
+ "slot_tiles": {"B": {"tile": "path"}, "I": {"tile": "path"}, "N": {"tile": "quay", "vary": "checker2"}, "Z": {"tile": "path"}},
  "solid_slots": [],
  "buildings": [
-  {
-   "x": 4,
-   "y": 3,
-   "w": 10,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 91,
-   "wall": "#ece2cc"
-  },
-  {
-   "x": 30,
-   "y": 2,
-   "w": 9,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 92,
-   "wall": "#e8d8c0"
-  }
+  {"x": 4, "y": 3, "w": 10, "h": 5, "style": "plaster", "shop": "", "seed": 91, "wall": "#d8c49c", "door": 5},
+  {"x": 30, "y": 2, "w": 9, "h": 5, "style": "plaster", "shop": "bistro", "seed": 92, "wall": "#e8d8c0", "door": 4}
  ],
  "garlands": [],
  "exits": {},
  "props": [
-  {
-   "kind": "pavilion",
-   "x": 39,
-   "y": 2,
-   "note": "The new iron railway bridge to Clichy, with smoke from the factories behind it.",
-   "solid": true
-  }
+  {"kind": "rail_bridge", "x": 42, "y": 15, "solid": true, "note": "The iron railway bridge to Clichy, with smoke from the factories behind it. You've set up your easel under it more than once."},
+  {"kind": "factory_bank", "x": 0, "y": 21},
+  {"kind": "factory_bank", "x": 12, "y": 21},
+  {"kind": "factory_bank", "x": 24, "y": 21},
+  {"kind": "factory_bank", "x": 36, "y": 21},
+  {"kind": "arbour", "x": 36, "y": 7, "solid": true, "note": "The arbour of the Sirène: white tables, fried gudgeon, and boatmen's girls in striped jerseys."},
+  {"kind": "rowboat", "x": 8, "y": 15, "solid": true, "note": "Rowing boats for hire by the hour.", "variant": 0},
+  {"kind": "rowboat", "x": 12, "y": 16, "solid": true, "variant": 1},
+  {"kind": "rowboat", "x": 16, "y": 15, "solid": true, "variant": 0},
+  {"kind": "sailboat", "x": 27, "y": 17},
+  {"kind": "sailboat", "x": 33, "y": 16, "variant": 1},
+  {"kind": "easel", "x": 24, "y": 11, "solid": true, "note": "Your easel, with the bridges half laid in: blue, orange, and dots borrowed from Signac."},
+  {"kind": "poplar_line", "x": 1, "y": 4, "solid": true},
+  {"kind": "poplar_line", "x": 16, "y": 3, "solid": true},
+  {"kind": "poplar_line", "x": 26, "y": 3, "solid": true},
+  {"kind": "flowerbed", "x": 15, "y": 8},
+  {"kind": "laundry_line", "x": 41, "y": 3, "solid": true},
+  {"kind": "folding_stool", "x": 25, "y": 12},
+  {"kind": "nets", "x": 4, "y": 13}
  ],
- "residents": [
-  {
-   "npc": "bernard",
-   "at": "bernard_studio",
-   "eras": [
-    "1887"
-   ],
-   "home": "bernard_studio"
-  }
- ],
- "reach": {
-  "label": "Walk out to Asnières",
-  "from": "station",
-  "return_at": "asnieres_stop",
-  "back_label": "Walk back into Paris",
-  "eras": [
-   "1887"
-  ],
-  "fare": 0,
-  "minutes": 90,
-  "lives": [
-   "van_gogh"
-  ],
-  "hint": "The river, the bridges, the restaurants and the factories: everything Seurat painted, in your own colours."
- }
+ "residents": [{"npc": "bernard", "at": "bernard_studio", "eras": ["1887"], "home": "bernard_studio"}],
+ "reach": {"label": "Walk out to Asnières", "from": "station", "return_at": "asnieres_stop", "back_label": "Walk back into Paris", "eras": ["1887"], "fare": 0, "minutes": 90, "lives": ["van_gogh"], "hint": "The river, the bridges, the restaurants and the factories: everything Seurat painted, in your own colours."}
 }

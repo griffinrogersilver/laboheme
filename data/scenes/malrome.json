@@ -28,111 +28,47 @@
   "gggggggggggggggggggggggggggggggggggggggggggggggg",
   "gggggggggggggggggggggggggggggggggggggggggggggggg"
  ],
- "legend": {
-  "g": {
-   "tile": "grass",
-   "vary": "checker2"
-  },
-  ".": {
-   "tile": "path"
-  },
-  "q": {
-   "tile": "quay",
-   "vary": "checker2"
-  },
-  "w": {
-   "tile": "water",
-   "vary": "water3",
-   "solid": true
-  },
-  "r": {
-   "tile": "roof",
-   "solid": true
-  },
-  "#": {
-   "tile": "wall",
-   "vary": "wall",
-   "solid": true
-  },
-  "s": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "t": {
-   "tile": "tree",
-   "solid": true
-  },
-  "v": {
-   "tile": "poppies"
-  }
- },
- "slots": {
-  "M": "malrome_salon",
-  "V": "malrome_vines",
-  "P": "malrome_park",
-  "Z": "malrome_stop"
- },
- "slot_tiles": {
-  "M": {
-   "tile": "path"
-  },
-  "V": {
-   "tile": "path"
-  },
-  "P": {
-   "tile": "path"
-  },
-  "Z": {
-   "tile": "path"
-  }
- },
+ "legend": {"g": {"tile": "grass", "vary": "checker2"}, ".": {"tile": "path"}, "q": {"tile": "quay", "vary": "checker2"}, "w": {"tile": "water", "vary": "water3", "solid": true}, "r": {"tile": "roof", "solid": true}, "#": {"tile": "wall", "vary": "wall", "solid": true}, "s": {"tile": "street", "vary": "street3"}, "t": {"tile": "tree", "solid": true}, "v": {"tile": "poppies"}},
+ "slots": {"M": "malrome_salon", "V": "malrome_vines", "P": "malrome_park", "Z": "malrome_stop"},
+ "slot_tiles": {"M": {"tile": "path"}, "V": {"tile": "path"}, "P": {"tile": "path"}, "Z": {"tile": "path"}},
  "solid_slots": [],
  "buildings": [
-  {
-   "x": 14,
-   "y": 2,
-   "w": 18,
-   "h": 6,
-   "style": "plaster",
-   "shop": "",
-   "seed": 151,
-   "wall": "#efe4cc"
-  }
+  {"x": 14, "y": 2, "w": 18, "h": 6, "style": "stone", "shop": "", "seed": 151, "wall": "#e2d6b8", "shutter": "#8a9a94", "door": 8}
  ],
  "garlands": [],
  "exits": {},
  "props": [
-  {
-   "kind": "cart",
-   "x": 44,
-   "y": 12,
-   "solid": true,
-   "note": "A cart of grapes for the press. The vintage is the Countess's pride."
-  }
+  {"kind": "cart", "x": 44, "y": 12, "solid": true, "note": "A cart of grapes for the press. The vintage is the Countess's pride."},
+  {"kind": "round_tower", "x": 12, "y": 1, "solid": true},
+  {"kind": "round_tower", "x": 31, "y": 1, "solid": true},
+  {"kind": "fountain_basin", "x": 21, "y": 9, "solid": true},
+  {"kind": "topiary", "x": 19, "y": 9, "solid": true},
+  {"kind": "topiary", "x": 25, "y": 9, "solid": true},
+  {"kind": "flowerbed", "x": 16, "y": 9},
+  {"kind": "flowerbed", "x": 27, "y": 9},
+  {"kind": "vine_row", "x": 4, "y": 15, "note": "The Countess your mother runs the vineyard herself, and keeps the accounts."},
+  {"kind": "vine_row", "x": 9, "y": 15},
+  {"kind": "vine_row", "x": 14, "y": 15},
+  {"kind": "vine_row", "x": 4, "y": 17},
+  {"kind": "vine_row", "x": 9, "y": 17},
+  {"kind": "vine_row", "x": 14, "y": 17},
+  {"kind": "vine_row", "x": 4, "y": 19},
+  {"kind": "vine_row", "x": 9, "y": 19},
+  {"kind": "vine_row", "x": 14, "y": 19},
+  {"kind": "vine_row", "x": 4, "y": 21},
+  {"kind": "vine_row", "x": 9, "y": 21},
+  {"kind": "vine_row", "x": 14, "y": 21},
+  {"kind": "barrels", "x": 1, "y": 15, "solid": true},
+  {"kind": "pond", "x": 35, "y": 14, "solid": true, "note": "The pond in the park. You come every summer, and draw whatever will hold still."},
+  {"kind": "horse", "x": 42, "y": 14, "solid": true, "note": "A carriage horse, out at grass. You could draw a horse before you could spell one."},
+  {"kind": "horse", "x": 31, "y": 17, "solid": true},
+  {"kind": "horse", "x": 38, "y": 19, "solid": true},
+  {"kind": "plane_tree", "x": 25, "y": 17, "solid": true},
+  {"kind": "plane_tree", "x": 2, "y": 1, "solid": true},
+  {"kind": "poplar_line", "x": 36, "y": 1, "solid": true},
+  {"kind": "poplar_line", "x": 42, "y": 8, "solid": true},
+  {"kind": "folding_stool", "x": 34, "y": 17, "note": "A sketching stool, and a box of pencils left out in the grass."}
  ],
- "residents": [
-  {
-   "npc": "adele",
-   "at": "malrome_salon",
-   "eras": [
-    "1887"
-   ],
-   "home": "malrome_salon"
-  }
- ],
- "reach": {
-  "label": "Take the train to Malromé",
-  "from": "station",
-  "return_at": "malrome_stop",
-  "back_label": "Take the train back to Paris",
-  "eras": [
-   "1887"
-  ],
-  "fare": 0,
-  "minutes": 600,
-  "lives": [
-   "lautrec"
-  ],
-  "hint": "Your mother's château among the vines near Langon: summer, rest, and no Bruant."
- }
+ "residents": [{"npc": "adele", "at": "malrome_salon", "eras": ["1887"], "home": "malrome_salon"}],
+ "reach": {"label": "Take the train to Malromé", "from": "station", "return_at": "malrome_stop", "back_label": "Take the train back to Paris", "eras": ["1887"], "fare": 0, "minutes": 600, "lives": ["lautrec"], "hint": "Your mother's château among the vines near Langon: summer, rest, and no Bruant."}
 }

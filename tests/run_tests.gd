@@ -193,6 +193,7 @@ func _ready() -> void:
 	test_ground_picture()
 	test_textures_are_shared()
 	test_day_238_fixes()
+	test_travel_places()
 	test_resume_file()
 	test_any_screen_shape()
 	test_touch_buttons()
@@ -5345,3 +5346,27 @@ func test_day_238_fixes() -> void:
 	Game.minute = 12 * 60
 	Game.ui_lock = 0
 	Game.running = false
+
+
+## Day 239: the places you travel to are furnished, with pictures of their own.
+func test_travel_places() -> void:
+	var TP = load("res://scripts/art/travel_props.gd")
+	var PR = load("res://scripts/art/props.gd")
+	check(TP.kinds().size() >= 60, "the travel pictures load (%d)" % TP.kinds().size())
+	var empty: Array = []
+	for k in TP.kinds():
+		var img: Image = PR.texture(k, {}).get_image()
+		if img.get_size() != TP.size_of(k) * 16 or img.get_used_rect().get_area() < 20:
+			empty.append(k)
+	check(empty.is_empty(), "every one paints something, at its size (%s)" % ", ".join(empty))
+	var bare: Array = []
+	for id in ["arcueil", "asnieres", "belley", "brest", "cadaques", "chicago", "essoyes", "london", "malrome", "milandes", "pamplona", "riviera", "rozven", "saint_bernard", "vallauris"]:
+		if Data.scenes[id].get("props", []).size() < 15:
+			bare.append(id)
+	check(bare.is_empty(), "no place is left bare (%s)" % ", ".join(bare))
+	check(PR.size_of("rail_bridge") == Vector2i(3, 6) and PR.size_of("warship") == Vector2i(12, 4), "sizes come from whichever painter knows the picture")
+	var FA = load("res://scripts/art/facades.gd")
+	var looks := {}
+	for st in ["brick", "whitewash", "stone", "plaster"]:
+		looks[FA.building({"x": 0, "y": 0, "w": 8, "h": 5, "style": st, "seed": 1}, {}, 0.0).get_image().get_data()] = true
+	check(looks.size() == 4, "the new wall styles each look different")

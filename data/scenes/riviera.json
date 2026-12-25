@@ -28,124 +28,44 @@
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
  ],
- "legend": {
-  "g": {
-   "tile": "grass",
-   "vary": "checker2"
-  },
-  ".": {
-   "tile": "path"
-  },
-  "q": {
-   "tile": "sand",
-   "vary": "checker2"
-  },
-  "w": {
-   "tile": "water",
-   "vary": "water3",
-   "solid": true
-  },
-  "r": {
-   "tile": "roof",
-   "solid": true
-  },
-  "#": {
-   "tile": "wall",
-   "vary": "wall",
-   "solid": true
-  },
-  "s": {
-   "tile": "street",
-   "vary": "street3"
-  },
-  "t": {
-   "tile": "tree",
-   "solid": true
-  }
- },
- "slots": {
-  "V": "villa_america",
-  "G": "garoupe_beach",
-  "C": "hotel_du_cap",
-  "Z": "riviera_stop"
- },
- "slot_tiles": {
-  "V": {
-   "tile": "path"
-  },
-  "G": {
-   "tile": "sand",
-   "vary": "checker2"
-  },
-  "C": {
-   "tile": "path"
-  },
-  "Z": {
-   "tile": "path"
-  }
- },
+ "legend": {"g": {"tile": "grass", "vary": "checker2"}, ".": {"tile": "path"}, "q": {"tile": "sand", "vary": "checker2"}, "w": {"tile": "water", "vary": "water3", "solid": true}, "r": {"tile": "roof", "solid": true}, "#": {"tile": "wall", "vary": "wall", "solid": true}, "s": {"tile": "street", "vary": "street3"}, "t": {"tile": "tree", "solid": true}},
+ "slots": {"V": "villa_america", "G": "garoupe_beach", "C": "hotel_du_cap", "Z": "riviera_stop"},
+ "slot_tiles": {"V": {"tile": "path"}, "G": {"tile": "sand", "vary": "checker2"}, "C": {"tile": "path"}, "Z": {"tile": "path"}},
  "solid_slots": [],
  "buildings": [
-  {
-   "x": 4,
-   "y": 2,
-   "w": 11,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 111,
-   "wall": "#f2ead8"
-  },
-  {
-   "x": 30,
-   "y": 2,
-   "w": 12,
-   "h": 5,
-   "style": "plaster",
-   "shop": "",
-   "seed": 112,
-   "wall": "#f0e0c8"
-  }
+  {"x": 4, "y": 2, "w": 11, "h": 5, "style": "whitewash", "shop": "", "seed": 111, "wall": "#e9ddbf", "shutter": "#d8b83a", "door": 5},
+  {"x": 30, "y": 2, "w": 12, "h": 5, "style": "whitewash", "shop": "hotel", "seed": 112, "wall": "#f4efe4", "shutter": "#6a8a9a", "door": 6}
  ],
- "garlands": [
-  {
-   "from": [
-    30.0,
-    8.0
-   ],
-   "to": [
-    42.0,
-    8.0
-   ],
-   "sag": 0.3
-  }
- ],
+ "garlands": [{"from": [30.0, 8.0], "to": [42.0, 8.0], "sag": 0.3}],
  "exits": {},
  "props": [
-  {
-   "kind": "crates",
-   "x": 14,
-   "y": 13,
-   "solid": true,
-   "note": "Beach umbrellas and straw mats, laid out by the Murphys' gardeners every morning."
-  }
+  {"kind": "crates", "x": 14, "y": 13, "solid": true, "note": "Beach umbrellas and straw mats, laid out by the Murphys' gardeners every morning."},
+  {"kind": "beach_umbrella", "x": 18, "y": 12, "solid": true, "note": "The Murphys' umbrella. Sherry at noon, dry biscuits, and everybody you've heard of."},
+  {"kind": "beach_umbrella_blue", "x": 21, "y": 14, "solid": true},
+  {"kind": "beach_umbrella", "x": 26, "y": 12, "solid": true},
+  {"kind": "beach_umbrella_blue", "x": 29, "y": 14, "solid": true},
+  {"kind": "beach_umbrella", "x": 33, "y": 12, "solid": true},
+  {"kind": "beach_umbrella_blue", "x": 7, "y": 13, "solid": true},
+  {"kind": "bathing_hut", "x": 2, "y": 13, "solid": true},
+  {"kind": "bathing_hut", "x": 42, "y": 13, "solid": true, "note": "A bathing hut. Until these last few summers nobody came to this coast in July if they could help it."},
+  {"kind": "palm", "x": 27, "y": 3, "solid": true},
+  {"kind": "palm", "x": 43, "y": 4, "solid": true},
+  {"kind": "palm", "x": 20, "y": 3, "solid": true},
+  {"kind": "umbrella_pine", "x": 16, "y": 1, "solid": true, "note": "Umbrella pines, cicadas, and somebody's gramophone."},
+  {"kind": "umbrella_pine", "x": 0, "y": 4, "solid": true},
+  {"kind": "mimosa", "x": 2, "y": 8, "solid": true},
+  {"kind": "mimosa", "x": 25, "y": 8, "solid": true, "note": "The Murphys' garden: mimosa, heliotrope, and trees brought from everywhere."},
+  {"kind": "mimosa", "x": 44, "y": 9, "solid": true},
+  {"kind": "motorcar", "x": 33, "y": 9, "solid": true, "variant": 0},
+  {"kind": "terrace", "x": 37, "y": 8},
+  {"kind": "flowerbed", "x": 11, "y": 8},
+  {"kind": "sailboat", "x": 9, "y": 18},
+  {"kind": "sailboat", "x": 22, "y": 20, "variant": 1},
+  {"kind": "sailboat", "x": 36, "y": 17},
+  {"kind": "sea_rocks", "x": 0, "y": 16, "solid": true},
+  {"kind": "sea_rocks", "x": 45, "y": 16, "solid": true},
+  {"kind": "gulls", "x": 38, "y": 14}
  ],
  "residents": [],
- "reach": {
-  "label": "Take the Blue Train south to the Riviera",
-  "from": "station",
-  "return_at": "riviera_stop",
-  "back_label": "Take the train back to Paris",
-  "eras": [
-   "1925",
-   "1929"
-  ],
-  "fare": 0,
-  "minutes": 900,
-  "lives": [
-   "fitzgerald",
-   "picasso"
-  ],
-  "hint": "La Garoupe beach, the Murphys' Villa America, the Hôtel du Cap and the warm sea."
- }
+ "reach": {"label": "Take the Blue Train south to the Riviera", "from": "station", "return_at": "riviera_stop", "back_label": "Take the train back to Paris", "eras": ["1925", "1929"], "fare": 0, "minutes": 900, "lives": ["fitzgerald", "picasso"], "hint": "La Garoupe beach, the Murphys' Villa America, the Hôtel du Cap and the warm sea."}
 }
