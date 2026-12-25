@@ -1,5 +1,5 @@
 # Day 240: a quick look, for work in progress. Pushing a try/** branch runs only the scenes listed
-# in the file .try (one a line; "gl " in front runs it in a window with software OpenGL, so
+# in the file .try (one a line; "gl " in front, or "glw " for a phone's shape, runs it in a window with software OpenGL, so
 # screenshots of the real screen come out) and force-pushes what they wrote (logs, screenshots,
 # results) to the `try-results` branch. About two minutes, against twenty for the full suite.
 name: Try
@@ -44,7 +44,7 @@ jobs:
 
       - name: Software OpenGL
         run: |
-          grep -q '^gl ' .try || exit 0
+          grep -q '^glw\? ' .try || exit 0
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 libegl1 > /dev/null
 
       - name: Run what .try asks for
@@ -70,9 +70,10 @@ jobs:
           n=0
           while read -r line; do
             [ -z "$line" ] && continue
-            n=$((n + 1)); scene="${line#gl }"; name=$(basename "$scene" .tscn)
+            n=$((n + 1)); scene="${line#gl* }"; name=$(basename "$scene" .tscn)
             if [ "$line" != "$scene" ]; then
-              watch "out/${n}_${name}.log" xvfb-run -a -s "-screen 0 1280x720x24" ~/godot/godot --path . --rendering-driver opengl3 --audio-driver Dummy --resolution 1280x720 "$scene"
+              size=1280x720; [ "${line%% *}" = glw ] && size=1520x720   # "glw": as wide as a phone
+              watch "out/${n}_${name}.log" xvfb-run -a -s "-screen 0 ${size}x24" ~/godot/godot --path . --rendering-driver opengl3 --audio-driver Dummy --resolution $size "$scene"
             else
               watch "out/${n}_${name}.log" ~/godot/godot --headless --path . "$scene"
             fi
