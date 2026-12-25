@@ -118,6 +118,13 @@ func _count(n: int) -> int:
 	return int(n * cover * float(w * h) / FULL)
 
 
+## Worn out, the brush misses whole streaks of the canvas (not single points).
+func _missed(x: int, y: int) -> bool:
+	if vigour >= 0.45:
+		return false
+	return sin(x * 0.13 + y * 0.9) + sin(x * 0.047 - y * 0.55 + 1.7) + 0.5 * sin(x * 0.31 + y * 2.3) > 0.35 + vigour * 3.4
+
+
 func _prime() -> void:
 	canvas.fill(BARE)
 	for i in int(700.0 * float(w * h) / FULL):
@@ -199,7 +206,7 @@ func _begin_rope() -> void:
 	_jobs.append([_rope_stroke.bind(_soft6, 13.0, 4), _count(800)])
 	_jobs.append([_rope_stroke.bind(_soft3, 10.0, 3), _count(2000)])
 	_jobs.append([_rope_stroke.bind(view, 7.0, 2), _count(1500)])
-	_add_focus(760, 1)
+	_add_focus(1150, 1)
 
 
 func _current(x: float, y: float) -> float:
@@ -272,12 +279,13 @@ func _begin_planes() -> void:
 	var n := int(_order.size() * (0.45 + 0.55 * vigour))
 	_jobs.append([_patch.bind(_soft3, 14, 12), n])
 	_jobs.append([_patch.bind(_soft2, 9, 8), n])
+	_jobs.append([_broken_stroke.bind(view, 4.0, 2), _count(520)])   # a few touches to find the edges again
 	_add_focus(700, 1)
 	_jobs.append([_contour_row, h])
 
 
 func _patch(k: int, src: Image, pw: int, ph: int) -> void:
-	var p: Vector2i = _order[(k * 7 + pw) % _order.size()]
+	var p: Vector2i = _order[k if pw > 10 else _order.size() - 1 - k]
 	var x := p.x + rng.randi_range(-3, 3)
 	var y := p.y + rng.randi_range(-3, 3)
 	var c := src.get_pixel(clampi(x + pw / 2, 0, w - 1), clampi(y + ph / 2, 0, h - 1))
@@ -304,7 +312,7 @@ func _contour_row(y: int) -> void:
 func _begin_flat() -> void:
 	_choose_colours(10, 0.80 + 0.70 * vigour, 0.86 + 0.20 * vigour)
 	_which.resize(w * h)
-	_jobs.append([_flat_row.bind(0.35 + 0.65 * vigour), h])
+	_jobs.append([_flat_row, h])
 	_jobs.append([_line_row, h])
 	_jobs.append([_spatter, int(_count(420) * vigour)])
 
@@ -380,11 +388,11 @@ func _colour_at(x: int, y: int) -> int:
 	return int(_nearest[key])
 
 
-func _flat_row(y: int, share_painted: float) -> void:
+func _flat_row(y: int) -> void:
 	for x in w:
 		var i := _colour_at(x, y)
 		_which[y * w + x] = i
-		if share_painted >= 1.0 or (x + y) % 3 == 0 or rng.randf() < share_painted:
+		if not _missed(x, y):
 			canvas.set_pixel(x, y, _colours[i][1])
 
 
@@ -413,8 +421,9 @@ func _spatter(_k: int) -> void:
 func _begin_naive() -> void:
 	_choose_colours(16, 1.05 + 0.15 * vigour, 0.98 + 0.14 * vigour)
 	_which.resize(w * h)
-	_jobs.append([_flat_row.bind(0.45 + 0.55 * vigour), h])
-	_jobs.append([_leaf, _count(280)])
+	_jobs.append([_flat_row, h])
+	if horizon > 0:
+		_jobs.append([_leaf, _count(280)])
 	_add_focus(420, 1)
 
 
@@ -432,7 +441,7 @@ func _leaf(_k: int) -> void:
 func _smooth_row(y: int) -> void:
 	var fy := (y - h / 2.0) / (h / 2.0)
 	for x in w:
-		if vigour < 0.45 and rng.randf() > cover + 0.25:
+		if _missed(x, y):
 			continue
 		var c := _soft2.get_pixel(x, y).lerp(view.get_pixel(x, y), 0.45)
 		var fx := (x - w / 2.0) / (w / 2.0)
@@ -455,7 +464,7 @@ func _begin_facets() -> void:
 
 func _facet_under(y: int) -> void:
 	for x in w:
-		if vigour < 0.45 and rng.randf() > cover + 0.2:
+		if _missed(x, y):
 			continue
 		canvas.set_pixel(x, y, _stone(_soft3.get_pixel(x, y), 0.55).darkened(0.08))
 
@@ -502,8 +511,10 @@ func _shard(at: Vector2, half_w: float, half_h: float, shift: float) -> void:
 # --- dream: a plain that never ends, long shadows, things gone soft ---------------------------------------------------
 
 func _dream_row(y: int) -> void:
-	var hz := horizon if horizon > 0 else int(h * 0.55)
+	var hz := horizon if horizon > 0 else int(h * 0.66)
 	for x in w:
+		if _missed(x, y):
+			continue
 		var ground: Color
 		if y < hz:
 			ground = Color(0.36, 0.54, 0.69).lerp(Color(0.96, 0.84, 0.59), float(y) / hz)
@@ -512,14 +523,18 @@ func _dream_row(y: int) -> void:
 		var sag := 5.0 * sin(x * 0.09 + 1.0) + 4.0 * sin(x * 0.21)
 		var sy := clampi(int(y - sag * maxf(0.0, (y - hz * 0.6) / h) * 2.0), 0, h - 1)
 		var c := _soft2.get_pixel(x, sy)
+		if horizon == 0:   # a sitter, or things on a table: the wall behind them is gone
+			var wall := _soft2.get_pixel(1, sy)
+			if absf(c.r - wall.r) + absf(c.g - wall.g) + absf(c.b - wall.b) > 0.14:
+				ground = c.lerp(ground, 0.12)
+			canvas.set_pixel(x, y, ground)
+			continue
 		var sky := _soft2.get_pixel(x, 2)
-		if y < hz + int(h * 0.24) and (horizon == 0 or absf(c.get_luminance() - sky.get_luminance()) > 0.10 or absf(c.h - sky.h) > 0.16):
+		if y < hz + int(h * 0.24) and (absf(c.get_luminance() - sky.get_luminance()) > 0.10 or absf(c.h - sky.h) > 0.16):
 			ground = ground.lerp(c, 0.84)
 		elif y >= hz:   # every upright thing throws a shadow to the right, far too long
 			var back := (y - hz) * 2
 			var foot := _soft2.get_pixel(clampi(x - back, 0, w - 1), clampi(hz - 3, 0, h - 1))
 			if x - back >= 0 and absf(foot.get_luminance() - sky.get_luminance()) > 0.12:
 				ground = ground.darkened(0.26)
-		if vigour < 0.45 and rng.randf() > cover + 0.25:
-			continue
 		canvas.set_pixel(x, y, ground)

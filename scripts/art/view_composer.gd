@@ -18,6 +18,7 @@ const HORIZON := 44
 const FOCAL := 84.0
 const EYE := 43.0       # how high the eye is, in world pixels
 const NEAREST := 22.0   # nothing closer than this is drawn
+const TOO_CLOSE := 74.0   # things (not people) nearer than this are left out
 const COMFORT := 150.0  # stand at least this far back from the nearest façade
 const PAN := 88         # how far "a little to the left" is
 
@@ -230,7 +231,9 @@ static func _draw_beyond(img: Image, kind: String, edge: float, pal: Dictionary,
 				img.fill_rect(Rect2i(x + 1, py + 1, pw - 2, ph - 2), Color.from_hsv(rng.randf(), 0.32, rng.randf_range(0.28, 0.6)))
 				x += pw + rng.randi_range(10, 34)
 		"sea":
-			img.fill_rect(Rect2i(0, HORIZON, W, foot - HORIZON + 1), Color(pal.get("water", "#3a5a80")).lerp(haze, 0.35))
+			var sea := Color(pal.get("water", "#3a5a80"))
+			for y in range(HORIZON, foot + 1):
+				img.fill_rect(Rect2i(0, y, W, 1), sea.lerp(haze, 0.42 * (1.0 - float(y - HORIZON) / maxf(1.0, foot - HORIZON))))
 			for i in 26:
 				img.fill_rect(Rect2i(rng.randi_range(0, W), rng.randi_range(HORIZON + 1, maxi(HORIZON + 1, foot)), rng.randi_range(2, 6), 1), haze.lightened(0.2))
 		"roofs":   # more of the city, going blue with distance
@@ -241,7 +244,7 @@ static func _draw_beyond(img: Image, kind: String, edge: float, pal: Dictionary,
 				var x := -rng.randi_range(0, 14)
 				while x < W:
 					var bw := maxi(6, int(rng.randf_range(38.0, 74.0) * ls))
-					var bh := maxi(5, int(rng.randf_range(58.0, 92.0) * ls))
+					var bh := maxi(5, int(rng.randf_range(44.0, 72.0) * ls))
 					var wall := Color(pal.get("wall", "#c8b89a")).lerp(Color.from_hsv(rng.randf_range(0.05, 0.12), 0.25, 0.75), 0.5).lerp(haze, 0.62 if layer == 0 else 0.34)
 					var roof := Color(pal.get("roof", "#5a6070")).lerp(haze, 0.55 if layer == 0 else 0.3)
 					img.fill_rect(Rect2i(x, base - bh, bw, bh), wall)
@@ -266,7 +269,8 @@ static func _draw_beyond(img: Image, kind: String, edge: float, pal: Dictionary,
 			var leaf := Color(pal.get("tree", "#2f5a2a")).lerp(haze, 0.3)
 			while px < W:
 				var ph := rng.randi_range(6, 12)
-				img.fill_rect(Rect2i(px, HORIZON + 3 - ph, 2, ph), leaf)
+				img.fill_rect(Rect2i(px, HORIZON + 3 - ph, 1, ph), leaf)   # tapered: one side stands higher
+				img.fill_rect(Rect2i(px + 1, HORIZON + 5 - ph, 1, ph - 2), leaf.darkened(0.12))
 				px += rng.randi_range(4, 7) if rng.randf() < 0.7 else rng.randi_range(18, 40)
 	if weather == "fog" and kind != "wall":
 		_veil(img, haze, 0.55, foot + 2)
@@ -439,7 +443,7 @@ static func _draw_items(img: Image, items: Array, cx: float, look: int, weather:
 	var tags := {}
 	var veils: Array = [[420.0, 0.16], [260.0, 0.10]]
 	if weather == "fog":
-		veils = [[420.0, 0.4], [270.0, 0.34], [190.0, 0.28], [130.0, 0.2]]
+		veils = [[420.0, 0.4], [270.0, 0.34], [190.0, 0.3], [130.0, 0.24], [96.0, 0.14]]
 	elif weather == "rain" or weather == "snow" or weather == "storm":
 		veils = [[420.0, 0.26], [260.0, 0.16], [170.0, 0.08]]
 	for it in items:
@@ -455,6 +459,8 @@ static func _draw_items(img: Image, items: Array, cx: float, look: int, weather:
 		var sh := maxi(1, roundi(size.y * s))
 		if sh < 2 or sx + sw / 2.0 < 0.0 or sx - sw / 2.0 > W:
 			continue
+		if d < TOO_CLOSE and String(it["is"]) != "person" and String(it["is"]) != "with" and String(it["is"]) != "animal":
+			continue   # a lamp-post at your elbow would fill the picture
 		var pic: Image = (tex as Image).duplicate() if tex is Image else (tex as Texture2D).get_image()
 		if pic.get_format() != Image.FORMAT_RGBA8:
 			pic.convert(Image.FORMAT_RGBA8)

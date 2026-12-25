@@ -116,9 +116,9 @@ static func portrait(look_in: Dictionary, backdrop: Color, seed_value: int, turn
 			_box(img, cx - 15 + rng.randi_range(0, 29), fy + 18 + rng.randi_range(0, 13), 1, 4, hair.lightened(0.2))
 	if marks.has("moustache_up"):   # waxed, the points turned up past the nose
 		for i in 14:
-			var rise := pow(maxf(0.0, i - 3.0), 1.7) * 0.17
-			_box(img, cx + 1 + i, fy + 14 - rise, 2, 2 if i < 9 else 1, INK)
-			_box(img, cx - 3 - i, fy + 14 - rise, 2, 2 if i < 9 else 1, INK)
+			var rise := pow(maxf(0.0, i - 7.0), 2.0) * 0.36
+			_box(img, cx + 1 + i, fy + 13 - rise, 2, 2 if i < 7 else 1, INK)
+			_box(img, cx - 2 - i, fy + 13 - rise, 2, 2 if i < 7 else 1, INK)
 	if marks.has("glasses"):
 		var wire := Color(0.24, 0.24, 0.26)
 		for s: int in [-1, 1]:
