@@ -191,6 +191,8 @@ func _ready() -> void:
 	test_pets()
 	test_android_input()
 	test_ground_picture()
+	test_textures_are_shared()
+	test_day_238_fixes()
 	test_resume_file()
 	test_any_screen_shape()
 	test_touch_buttons()
@@ -209,6 +211,7 @@ func _ready() -> void:
 	test_diary_by_day()
 	test_lamp_moths()
 	test_vendanges()
+	test_autumn_festivals()
 	test_regulars()
 	test_chimney_smoke()
 	test_sunday_promenade()
@@ -4848,6 +4851,63 @@ func test_vendanges() -> void:
 	Game.day = 1
 
 
+## Day 236: All Saints', Saint Catherine's Day and Epiphany, on their real dates.
+func test_autumn_festivals() -> void:
+	var FE = load("res://scripts/systems/festivals.gd")
+	var BD = load("res://scripts/systems/birthdays.gd")
+	var per := int(Data.weather.get("days_per_season", 14))
+	var start := {"Spring": 0, "Summer": 1, "Autumn": 2, "Winter": 3}
+	Game.new_game("custom", {"name": "Midinette", "career": "poet", "era": "1925"})
+	Game.ui_lock = 0
+	for row in [["toussaint", 11, 1], ["sainte_catherine", 11, 25], ["epiphany", 1, 6]]:
+		var gd: Array = BD.game_date(row[1], row[2])
+		Game.day = int(start[gd[0]]) * per + int(gd[1]) + 1
+		check(String(FE.today().get("id", "")) == row[0], "%s falls on its real date" % row[0])
+	Game.day = 2 * per + 9 + 1
+	Game.needs["social"] = 50.0
+	FE.morning()
+	check(is_equal_approx(float(Game.needs["social"]), 50.0), "All Saints' is no party")
+	check(FE.remembered() == "", "your own bohemian has no one in the books to remember")
+	Game.character_id = "colette"
+	check(FE.remembered().contains("Sido"), "Colette remembers Sido")
+	Game.day = 1
+	check(FE.remembered() == "", "only on the day")
+	Game.character_id = "custom"
+	var wf = WorldScript.new()
+	add_child(wf)
+	wf.load_scene("montparnasse")
+	var shops: Array = wf.festival_layer.fronts().map(func(s): return s["shop"])
+	check(shops.has("boulangerie"), "there's a baker's window for the galette in Montparnasse")
+	check(not shops.has("coupole"), "and nothing stands at La Coupole before it was built")
+	wf.queue_free()
+	Game.day = 2 * per + 12 + 1
+	Game.minute = 14 * 60
+	Game.weather = "clear"
+	Game.scene_id = "seine"
+	var w = WorldScript.new()
+	add_child(w)
+	var sl = w.street_life
+	check(sl.catherinettes_out(), "the catherinettes are out in Paris in the afternoon")
+	sl._add_catherinettes()
+	var girls: Array = sl.walkers.filter(func(x): return x.get("kind", "") == "catherinette")
+	check(girls.size() == 3 and girls.all(func(g): return g["node"].has_node("hat")), "three of them, each with her hat")
+	check(girls[0]["path"] == girls[2]["path"], "going the same way")
+	Game.scene_id = "london"
+	check(not sl.catherinettes_out(), "but not in London")
+	Game.scene_id = "seine"
+	Game.era_id = "1887"
+	check(FE.today().is_empty(), "the hats belong to the twentieth century here")
+	Game.era_id = "1925"
+	Game.minute = 22 * 60
+	sl._step_catherinettes(0.1)
+	check(girls.all(func(g): return g["path"].is_empty()), "and by ten they have gone in to dance")
+	w.queue_free()
+	Game.day = 1
+	Game.minute = 12 * 60
+	Game.ui_lock = 0
+	Game.running = false
+
+
 func test_lamp_moths() -> void:
 	Game.new_game("custom", {"name": "Papillon", "career": "poet", "era": "1887"})
 	var w = WorldScript.new()
@@ -5235,3 +5295,53 @@ func test_ground_picture() -> void:
 	w.palette = pal
 	check(w._ground == null, "a new season's palette repaints the ground")
 	w.free()
+
+
+## Day 237: a long session mustn't fill the phone's memory with copies of the same pictures.
+func test_textures_are_shared() -> void:
+	Game.new_game("custom", {"name": "Pigeon", "career": "poet", "era": "1887"})
+	var sl = load("res://scripts/world/street_life.gd").new()
+	add_child(sl)
+	check(sl._umbrella_texture(1) == sl._umbrella_texture(1) and sl._umbrella_texture(1) != sl._umbrella_texture(2), "umbrellas of a pattern share one picture")
+	check(sl._animal_texture("dog", 0) == sl._animal_texture("dog", 0) and sl._animal_texture("dog", 0) != sl._animal_texture("cat", 0), "so do dogs, but not with cats")
+	var birds := {}
+	for i in 40:
+		birds[sl._bird_texture()] = true
+	check(birds.size() <= 2, "forty pigeons, two pictures at most")
+	check(sl._trade_texture("glazier") == sl._trade_texture("glazier"), "and the street traders")
+	var mine: Array = Pixel.character_frames({"coat": "#123456"})
+	for i in Pixel.PEOPLE_KEPT + 50:
+		Pixel.character_frames({"coat": "#%06x" % (i * 97 + 1)})
+	check(Pixel._people.size() <= Pixel.PEOPLE_KEPT, "the crowd's pictures are kept to a limit (%d)" % Pixel._people.size())
+	check(mine[0].get_width() > 0 and Pixel.character_frames({"coat": "#123456"})[0].get_image().get_data() == mine[0].get_image().get_data(), "and anyone painted again looks the same")
+	sl.queue_free()
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 238: what the festival pictures showed up.
+func test_day_238_fixes() -> void:
+	var LE = load("res://scripts/systems/letters.gd")
+	check(LE.mid_sentence("Your mother") == "your mother" and LE.mid_sentence("Abel") == "Abel" and LE.mid_sentence("A student in Lyon") == "a student in Lyon", "only names keep their capital inside a sentence")
+	var cards: Array = []
+	var catch := func(title: String, _body: String) -> void: cards.append(title)
+	Events.story_card.connect(catch)
+	Game.new_game("colette")
+	var later: String = Data.plots["colette_1947"]["title"]
+	check(cards.any(func(t): return t.begins_with(Data.plots["colette"]["title"])), "a life opens with its own story")
+	check(not cards.any(func(t): return t.begins_with(later)), "and doesn't give away the later chapter")
+	cards.clear()
+	Plots._announce_later_chapters("colette")
+	check(cards.any(func(t): return t.begins_with(later)), "which is announced when the first one ends")
+	Events.story_card.disconnect(catch)
+	var hub = load("res://scripts/ui/time_hub.gd").new()
+	add_child(hub)
+	for h in [6, 10, 14, 19, 23]:
+		Game.minute = h * 60
+		hub.refresh()
+		check(hub._part.position.x + hub._part.get_minimum_size().x <= hub.SIZE.x - 1.0 and hub._part.position.x >= hub._time.position.x + hub._time.get_minimum_size().x, "\"%s\" fits beside the time" % hub._part.text)
+	hub.queue_free()
+	Game.new_game("lautrec")
+	Game.minute = 12 * 60
+	Game.ui_lock = 0
+	Game.running = false

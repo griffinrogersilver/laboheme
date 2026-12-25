@@ -324,6 +324,76 @@ func _step_couples(delta: float) -> void:
 		_note_once("couples", "Couples stroll arm in arm in the long evening light.")
 
 
+## Day 236: on Saint Catherine's Day the dressmakers' unmarried twenty-five-year-olds go about
+## Paris arm in arm, in threes, wearing the green and yellow hats made for the day.
+const PARIS_STREETS := ["seine", "latin_quarter", "montmartre", "montparnasse", "marais", "les_halles"]
+
+
+func catherinettes_out() -> bool:
+	var h := Game.minute / 60
+	return h >= 11 and h < 21 and PARIS_STREETS.has(Game.scene_id) and load("res://scripts/systems/festivals.gd").decor() == "hats"
+
+
+func _step_catherinettes(delta: float) -> void:
+	var mine := walkers.filter(func(w): return w.get("kind", "") == "catherinette")
+	if not catherinettes_out():
+		for w in mine:
+			w["path"] = []
+		return
+	if mine.size() < 6 and rng.randf() < delta * 0.25:
+		_add_catherinettes()
+
+
+func _add_catherinettes() -> void:
+	var first: Dictionary = {}
+	for i in 3:
+		var look := random_look()
+		for k in ["beard", "hat"]:
+			look.erase(k)
+		look["dress"] = true
+		look["coat"] = _pick("dresses", "#5a3a3a")
+		look["marks"] = [era_fashion()] if era_fashion() not in ["", "cloche"] else []
+		var w := _add_walker(false, look, "catherinette")
+		var s: Sprite2D = w["node"]
+		for nm in ["umbrella", "paper"]:
+			var x = s.get_node_or_null(nm)
+			if x != null:
+				x.free()
+		var hat := Sprite2D.new()
+		hat.name = "hat"
+		hat.texture = _share("catherine:%d" % i, _catherine_hat.bind(i))
+		hat.position = Vector2(0, -16)
+		s.add_child(hat)
+		w["speed"] = 18.0
+		if first.is_empty():
+			first = w
+		else:
+			s.position = (first["node"] as Sprite2D).position + Vector2(9 * i, i % 2)
+			w["path"] = (first["path"] as Array).duplicate()
+	_note_once("catherine", "Three dressmakers' girls go by arm in arm, in enormous green and yellow hats. It's Saint Catherine's Day.")
+
+
+## Three hats, all in the saint's colours: a wide brim with a bow, a tall cone, a basket of flowers.
+func _catherine_hat(which: int) -> ImageTexture:
+	var img := Image.create(16, 9, false, Image.FORMAT_RGBA8)
+	var green := Color(0.2, 0.6, 0.28)
+	var yellow := Color(0.98, 0.84, 0.2)
+	match which % 3:
+		0:
+			img.fill_rect(Rect2i(1, 6, 14, 2), green)
+			img.fill_rect(Rect2i(4, 3, 8, 3), yellow)
+			img.fill_rect(Rect2i(10, 1, 4, 3), green)
+		1:
+			for y in 8:
+				img.fill_rect(Rect2i(7 - y / 2, y, 2 + (y / 2) * 2, 1), yellow if (y / 2) % 2 == 0 else green)
+		2:
+			img.fill_rect(Rect2i(2, 5, 12, 3), yellow)
+			for x in range(2, 14, 3):
+				img.fill_rect(Rect2i(x, 3 - (x % 2), 2, 2), green)
+				img.set_pixel(x, 2 - (x % 2), Color(0.95, 0.4, 0.4))
+	return ImageTexture.create_from_image(img)
+
+
 ## Day 221: the anglers of the quays, sitting on the bank with a long rod, as they did in every
 ## era: by day, in dry weather, at the river's edge (a bank tile with water just below).
 var anglers: Array = []
@@ -915,6 +985,7 @@ func _process(delta: float) -> void:
 	_step_children(delta)
 	_step_sweepers(delta)   # day 220
 	_step_couples(delta)   # day 221
+	_step_catherinettes(delta)   # day 236
 	_step_postman(delta)   # day 224
 	_step_sandwich(delta)   # day 231
 	_step_boats(delta)
@@ -1152,7 +1223,22 @@ func _step_cars(delta: float) -> void:
 
 # --- little pictures -----------------------------------------------------------------
 
+## Day 237: one picture for all the pigeons of a colour, all the umbrellas of a pattern and so on.
+## Painting a copy each made the phone draw them one by one, and re-paint them all in every scene.
+static var _shared := {}
+
+
+func _share(key: String, paint: Callable) -> ImageTexture:
+	if not _shared.has(key):
+		_shared[key] = paint.call()
+	return _shared[key]
+
+
 func _trade_texture(kind: String) -> ImageTexture:
+	return _share("trade:%s:%s" % [kind, Game.era_id], _paint_trade.bind(kind))
+
+
+func _paint_trade(kind: String) -> ImageTexture:
 	var img := Image.create(12, 12, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 	var put := func(x: int, y: int, w: int, h: int, c: Color) -> void:
@@ -1307,6 +1393,10 @@ func _parasol_texture(variant: int) -> ImageTexture:
 
 
 func _umbrella_texture(variant: int) -> ImageTexture:
+	return _share("umbrella:%d" % variant, _paint_umbrella.bind(variant))
+
+
+func _paint_umbrella(variant: int) -> ImageTexture:
 	var img := Image.create(16, 10, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 	var c: Color = [Color(0.1, 0.1, 0.12), Color(0.15, 0.2, 0.35), Color(0.45, 0.12, 0.15), Color(0.2, 0.3, 0.2)][variant]
@@ -1323,9 +1413,14 @@ func _umbrella_texture(variant: int) -> ImageTexture:
 
 
 func _bird_texture() -> ImageTexture:
+	var pale := rng.randf() < 0.7
+	return _share("bird:%s" % pale, _paint_bird.bind(pale))
+
+
+func _paint_bird(pale: bool) -> ImageTexture:
 	var img := Image.create(7, 5, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
-	var grey := Color(0.55, 0.56, 0.6) if rng.randf() < 0.7 else Color(0.35, 0.35, 0.4)
+	var grey := Color(0.55, 0.56, 0.6) if pale else Color(0.35, 0.35, 0.4)
 	for p in [Vector2i(1, 1), Vector2i(2, 1), Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2), Vector2i(4, 2), Vector2i(2, 3), Vector2i(3, 3), Vector2i(4, 3), Vector2i(5, 3)]:
 		img.set_pixelv(p, grey)
 	img.set_pixel(1, 1, grey.darkened(0.3))
@@ -1336,6 +1431,10 @@ func _bird_texture() -> ImageTexture:
 
 
 func _animal_texture(kind: String, variant: int) -> ImageTexture:
+	return _share("%s:%d" % [kind, variant], _paint_animal.bind(kind, variant))
+
+
+func _paint_animal(kind: String, variant: int) -> ImageTexture:
 	var img := Image.create(12, 8, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 	var coat: Color = [Color(0.55, 0.38, 0.22), Color(0.2, 0.18, 0.16), Color(0.8, 0.75, 0.65)][variant]
