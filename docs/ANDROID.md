@@ -60,6 +60,10 @@ story card is open. Menus and story cards are tapped directly. The phone's Back 
   `main`, and on demand from the Actions tab.
 - Each build is installed on an Android 11 emulator (2280x1080) and `tools/android_smoke.sh`
   fails the build unless all of these hold:
+  - **The update (day 249):** a life is begun in the last version that was handed out, this one is
+    installed over it, and "Continue your life" goes on with the same life, day, money and works.
+    That version is on the branch `apk-released`, with the button presses that begin a life in it
+    (`start.txt`). After handing out a new one, force-push it there.
   - **Controller:** from the title through the flea market into a first life. The emulator has no gamepad, so the game
     replays real pad-button events through Godot's input (debug builds only; see
     `scripts/systems/pad_replay.gd`).

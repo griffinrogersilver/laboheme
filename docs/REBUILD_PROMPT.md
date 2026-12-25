@@ -233,13 +233,14 @@ docs/design/TEN_IDEAS.md, files in docs/ARCHITECTURE.md:
 9. *Saturday* (`verdict`): the nail, five voices, 21 invented judges, *Le Clou* on Sunday.
 10. *The bargain* (`bargain`): three lies about your work, each of which can be caught out.
 After them (day 249): what people say about a life is said to the person (`to_you`); an evening's work for the concierge
-against the rent; nobody asks a favour before you've met.
+against the rent; nobody asks a favour before you've met; lives begun in an earlier version open and go on
+(`tests/saves/<version>/`, and an update test on the Android emulator with the branch `apk-released`).
 Rules: no new artist and no new minigame; only the player's own invented works are at stake (a collector's real
 pictures don't hang on the nail and aren't for sale); Rimbaud is seventeen, and nothing between him and Verlaine is
 anything but poetry, drink, money and leaving; every
 rule in a system without UI, with a default for when nobody is there to choose.
 
-**Tests and tools.** About 10,000 engine tests (CI fails on any script error as well as on a
+**Tests and tools.** About 12,000 engine tests (CI fails on any script error as well as on a
 failed check); a data validator (including goal-key and duplicate-
 function checks); suites of their own in `tests/suites/` (`tests/quick_runner.tscn` runs just those in seconds);
 `try/**` branches that run a scene in CI and send back its pictures (`try.yml`); a screenshot smoke run; a playthrough bot that plays every life and

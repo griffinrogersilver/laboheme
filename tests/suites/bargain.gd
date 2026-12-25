@@ -20,6 +20,7 @@ func run(tests: Node) -> void:
 	_one_brilliant_night()
 	_that_one()
 	_they_said()
+	_who_waited()
 	_the_list()
 	_a_good_stretch()
 
@@ -162,6 +163,31 @@ func _they_said() -> void:
 	Game.minute = 19 * 60
 	t.check(Table.blocker({"special": "sit_table"}) == "You said that you were busy", "stay in, and you miss an evening")
 	t.check(Game.table["news"].any(func(n): return String(n["line"]).contains("put a coat on it")), "and you were missed")
+
+
+## Day 249: in the week it takes, nobody has been waiting for somebody who came.
+func _who_waited() -> void:
+	for came in [false, true]:
+		Game.new_game("van_gogh")
+		Game.day = 20
+		var here: Array = Table.company()
+		t.check(not here.is_empty(), "Vincent has company")
+		Game.bargain = {"week_until": 20 + Bargain.WEEK - 2}
+		Bargain.morning()
+		if came:
+			Game.set_flag("sat:20")
+			for id in here:
+				Game.last_seen[id] = 20
+		var told: Array = []
+		var f := func(_a: String, b: String) -> void: told.append(b)
+		Events.story_card.connect(f)
+		Game.day = 21
+		Table.morning()
+		Events.story_card.disconnect(f)
+		var word := " ".join(PackedStringArray(told))
+		t.check(word.contains("last night") if came else (word.contains("until ten") or word.contains("coldly")), "%s: %s" % ["you came" if came else "you didn't", word.left(200)])
+
+
 
 
 func _the_list() -> void:

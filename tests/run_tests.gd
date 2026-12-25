@@ -1115,6 +1115,14 @@ func test_season_review() -> void:
 	Game.reset_state()
 	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
 	check(int(Game.season_base.get("create_any", -1)) == 4, "the snapshot survives save and load")
+	for who in [["patron", "collect", "4 pictures bought, 0 sold"], ["vendor", "stall_sales", "4 sales at your stall"]]:   # day 249
+		Game.new_game("custom", {"name": "Reviewer", "career": who[0], "era": "1887"})
+		SeasonReview.snapshot()
+		Game.bump(who[1], 4)
+		var told := SeasonReview.summary()
+		check(told.contains(who[2]) and not told.contains("works made") and not told.contains("quiet"), "a %s's season is about what a %s does" % [who[0], who[0]])
+		Game.season_base = {"memoirs": 0, "day": 1, "create_any": 0}   # begun in an older version
+		check(not SeasonReview.summary().contains(who[2]), "and what the season didn't start by counting isn't guessed at")
 	Game.ui_lock = 0
 	Game.running = false
 

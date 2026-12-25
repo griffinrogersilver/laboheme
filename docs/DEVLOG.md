@@ -917,3 +917,4 @@ Checkpoints 53–60 (days 209–239): see docs/progress/.
 Checkpoint 61 (days 240–243): the ten ideas, 1, 2, 3, 6 and 7. The version before them is `snapshot/day-239-before-the-ten-ideas`.
 Checkpoint 62 (days 244–247): ideas 9, 10, 5 and 8. The full test run went from 20 minutes to 1.
 Day 249: a month of all twenty-one lives, read from end to end (`tests/month.gd`); 178 lines said to your face; the concierge's letters.
+Later the same day: 27 lives played in 0.3.0 and opened in this version. Nothing was lost, but their poems had no words in 1971, four songs could share a title, and Stein's real pictures could be sold. The Android build is now installed over the last version handed out, with a life begun in it.

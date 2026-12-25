@@ -1344,6 +1344,9 @@ for _l in ("night", "that_one", "they_said"):
             errors.append(f"bargain: {_l} has no {_k}")
 if "988" not in _bg.get("help", "") or "findahelpline.com" not in _bg.get("help", ""):
     errors.append("bargain: the help line is missing")
+for _k in ("stood_up", "stood_up_there"):
+    if not _bg.get(_k) or any("{who}" not in x for x in _bg[_k]):
+        errors.append(f"bargain: {_k} has to name who")
 for _life, _who in list(_bg.get("not_tonight", {}).items()) + [(k, [v]) for k, v in _bg.get("instead", {}).items()]:
     if _life not in characters or any(w not in npcs for w in _who):
         errors.append(f"bargain: unknown {_life} / {_who}")

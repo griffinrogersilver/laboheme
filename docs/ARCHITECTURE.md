@@ -215,6 +215,13 @@ reach then. A typo, or a person from the wrong era, fails the check with the ste
 
 Tests never touch a player's files: they redirect `SaveLoad.prefix` and `Lives.path`.
 
+**Older saves (day 249).** `tests/saves/<version>/` holds saves that version wrote itself, 27 lives from 1 to 164
+days in. `tests/suites/old_saves.gd` opens each, checks that nothing is lost, puts its works through everything
+that has been added since, and plays a fortnight. When data or fields change meaning, put the change for older
+saves in `SaveLoad._rename` or beside it (`_number_titles`), never in the systems. To add a version: run
+`tests/make_saves.tscn` in the commit that was handed out. `"save:0.3.0/monet"` in `tests/month.gd` reads out
+the month after the update.
+
 
 ### Recipe: later chapters and lasting choices (days 149–152)
 
