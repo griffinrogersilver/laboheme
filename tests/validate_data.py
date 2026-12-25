@@ -301,8 +301,8 @@ for m in _mem:
     if "when" in m:
         _mem_cond(m["when"], where)
     # The biography says "they ...": a clause must agree with it (day 43 bug: "they was accepted").
-    if re.match(r"(was|has|is)\b", m.get("bio", "")):
-        errors.append(f"{where}: bio clause must agree with 'they' ({m.get('bio')})")
+    if re.match(r"(was|were|has|is|are)\b", m.get("bio", "")) or re.search(r"\btheir\b(?!})", m.get("bio", "")):
+        errors.append(f"{where}: bio clause must agree with he, she and they: use {{were}} and {{their}} ({m.get('bio')})")
 
 # Day 44: apprentices need names in every era.
 _appr = load("apprentices.json") or {}
