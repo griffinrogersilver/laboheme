@@ -56,7 +56,13 @@ static func person(e: Dictionary, who: String) -> Dictionary:
 # --- which are open --------------------------------------------------------------------------------------
 
 static func is_open(id: String) -> bool:
-	return SaveLoad.unlocks().has("evening:" + id)
+	var u := SaveLoad.unlocks()
+	if u.has("evening:" + id):
+		return true
+	for c in evening(id).get("chairs", []):   # day 249: a life finished before there were evenings opened its art
+		if u.has("gallery:" + String(c)) and String(of_life(String(c)).get("id", "")) == id:
+			return true
+	return false
 
 
 static func any_open() -> bool:
@@ -66,7 +72,7 @@ static func any_open() -> bool:
 ## A life's own story is finished (Plots): its evening opens.
 static func on_plot_done(pid: String) -> void:
 	var e := of_life(pid)
-	if e.is_empty() or is_open(e["id"]):
+	if e.is_empty() or SaveLoad.unlocks().has("evening:" + String(e["id"])):
 		return
 	SaveLoad.add_unlock("evening:" + String(e["id"]), String(cfg()["opened"]).replace("{title}", String(e["title"])).replace("{date}", String(e["date"])))
 

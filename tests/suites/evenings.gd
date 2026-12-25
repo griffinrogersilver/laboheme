@@ -63,6 +63,14 @@ func _opens() -> void:
 	Game.new_game("van_gogh")
 	var a: Dictionary = Evenings.actions_at("horloge")[0]
 	t.check(Careers.action_blocker(a) == "", "you can sit in on it at Ondine's")
+	SaveLoad.add_unlock("gallery:monet", "", true)   # day 249: Monet's life, finished in a version without evenings
+	t.check(Evenings.is_open("nadar") and not Evenings.is_open("flame"), "a life finished long ago has its evening too")
+	var said := [0]
+	var f := func(_s: String) -> void: said[0] += 1
+	Events.toast.connect(f)
+	Evenings.on_plot_done("monet")
+	Events.toast.disconnect(f)
+	t.check(said[0] == 1 and SaveLoad.unlocks().has("evening:nadar"), "and finishing it now still says so")
 
 
 func _what_you_did_is_what_they_see() -> void:
