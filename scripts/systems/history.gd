@@ -30,7 +30,7 @@ static func seen_flag(card_id: String) -> String:
 static func triggered(card: Dictionary) -> bool:
 	var t: Dictionary = card.get("after", {})
 	if t.has("plot_done"):
-		return bool(Game.plot_state.get(t["plot_done"], {}).get("done", false))
+		return bool(Game.plot_state.get(t["plot_done"], {}).get("done", false)) and not _still_to_come(card, String(t["plot_done"]))
 	if t.has("plot"):
 		var st: Dictionary = Game.plot_state.get(t["plot"], {})
 		if st.is_empty():
@@ -44,6 +44,16 @@ static func triggered(card: Dictionary) -> bool:
 		return false
 	if t.has("era"):
 		return Game.era_id == t["era"] and Game.day >= int(t.get("day", 1))
+	return false
+
+
+## Day 248: a life with a later chapter used to read about its own funeral before that chapter began. What
+## happened after the year of the next chapter waits until the chapter has been lived.
+static func _still_to_come(card: Dictionary, plot_id: String) -> bool:
+	for pid in Data.plots:
+		var p: Dictionary = Data.plots[pid]
+		if String(p.get("after", "")) == plot_id and p.get("character", "") == Game.character_id and not bool(Game.plot_state.get(pid, {}).get("done", false)):
+			return int(card.get("year", 0)) > int(String(p.get("era", "9999")))
 	return false
 
 

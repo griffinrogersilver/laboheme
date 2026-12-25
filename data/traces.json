@@ -1,0 +1,101 @@
+{
+ "note": "Day 241: time answers back (systems/traces.gd). Things you leave in one Paris and find in another: a tree outside the Café des Heures Perdues, initials under a café table, a letter in a bookstall. All invented.",
+ "tree": {
+  "plant": "You push a stick of a plane tree into the square of earth outside the Café des Heures Perdues. “Nobody will notice,” says Ondine. “That's the best start a tree can have.”",
+  "ages": [
+   [
+    0,
+    4,
+    "sapling",
+    "A plane tree, about as thick as a pencil. You planted it."
+   ],
+   [
+    5,
+    20,
+    "young",
+    "The plane tree you planted. Somebody has tied it to a stake, with a proper knot."
+   ],
+   [
+    21,
+    49,
+    "grown",
+    "Your plane tree. It has sent a root under the kerb and lifted it."
+   ],
+   [
+    50,
+    79,
+    "old",
+    "Your plane tree. Two people couldn't get their arms round it. You have seen two people try."
+   ],
+   [
+    80,
+    200,
+    "ancient",
+    "Your plane tree. There's a small sign on it asking people not to lean bicycles."
+   ]
+  ],
+  "sit": {
+   "sapling": "You sit beside it. You can't sit under it; it hasn't got an under yet.",
+   "young": "There's enough shade for a hat. You sit with your hat in it.",
+   "grown": "You sit under your own tree. Two pigeons are arguing about who planted it.",
+   "old": "You sit under it all through the hot part of the day. A man tells you it was planted by Napoleon's gardener. You let him.",
+   "ancient": "You put your hand flat on the bark. It's warm, like something that has been waiting without minding."
+  }
+ },
+ "initials": {
+  "carve": "You carve your initials under the edge of the café table, where the waiter's cloth doesn't reach. The knife slips on the second letter.",
+  "found": {
+   "1874": "This is the same table; it moved here when the other place was done up. You feel under the edge. There they are.",
+   "1887": "The table has moved house, like everyone. Your initials are under the edge, and someone has filled them in with ink.",
+   "1925": "You've felt under every table in the place, and people have begun to look. Then your fingers find it: your initials, varnished over, and beside them a second pair that you don't know.",
+   "1929": "Your initials, and the second pair, and now a third, much smaller, down where a child could reach.",
+   "1947": "There's a burn across your initials, the shape of an iron. The other two pairs are untouched. Somebody has carved a date: 25 AOÛT 1944.",
+   "1971": "The table is in the window now, with a card: DO NOT SIT. You kneel down and feel for it, as if you'd dropped something. There are eleven pairs."
+  }
+ },
+ "letter": {
+  "hide": "You fold the letter small and put it in the bookstall, inside a book on beekeeping that nobody will ever buy.",
+  "kinds": [
+   {
+    "id": "question",
+    "label": "Ask a question: “Is it still raining there?”",
+    "text": "To whoever finds this: is it still raining there?",
+    "answers": {
+     "1874": "Yes. — A.",
+     "1887": "On and off since Tuesday. My sister says it always was. Put this back when you've read it.",
+     "1925": "It has stopped! I ran down to look at the river so that I could tell you. — Lucie, nine and a half",
+     "1929": "Lucie again. I'm thirteen now and it's raining. I put it back because you never know.",
+     "1947": "It rained for five years. It's dry this morning. — L.",
+     "1971": "My grandmother Lucie said there'd be a letter in the bee book. She said to tell you: no. It's a lovely day."
+    }
+   },
+   {
+    "id": "debt",
+    "label": "Own up to a debt: “I still owe the café eleven francs.”",
+    "text": "I still owe the café eleven francs. If you're ever passing, tell them I haven't forgotten.",
+    "answers": {
+     "1874": "They haven't either.",
+     "1887": "I went and told them. They laughed. Then they asked where you live.",
+     "1925": "With interest it comes to a hundred and six. I worked it out while waiting for somebody who didn't come.",
+     "1929": "She came in the end. We've paid eleven francs of it, and called it a wedding present.",
+     "1947": "New owner. He says the debt came with the chairs, and he'll take a drawing.",
+     "1971": "The café has kept your page of the slate. It's on the wall, behind glass. Eleven francs, and your name."
+    }
+   },
+   {
+    "id": "advice",
+    "label": "Give some advice: “Don't sell the good one.”",
+    "text": "Don't sell the good one.",
+    "answers": {
+     "1874": "Which one is the good one?",
+     "1887": "I sold it. You were right. I've put your letter back for somebody quicker.",
+     "1925": "I didn't sell it. We were hungry for a month, and it's over the bed.",
+     "1929": "I was going to sell it on Thursday.",
+     "1947": "They came for the good one, and we said it was the bad one, and we'd hung it so badly that they believed us.",
+     "1971": "I'm keeping it. I don't even know which one it is yet."
+    }
+   }
+  ]
+ },
+ "offer_after": "clock_unlocked"
+}

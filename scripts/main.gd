@@ -32,6 +32,22 @@ const CafeJob = preload("res://scripts/systems/cafe_job.gd")
 const Demons = preload("res://scripts/systems/demons.gd")
 const Making = preload("res://scripts/systems/making.gd")
 const MakingScreen = preload("res://scripts/ui/making_screen.gd")
+const Legacy = preload("res://scripts/systems/legacy.gd")
+const FindCard = preload("res://scripts/ui/find_card.gd")
+const WorkPicker = preload("res://scripts/ui/work_picker.gd")
+const PayInKind = preload("res://scripts/systems/pay_in_kind.gd")
+const Table = preload("res://scripts/systems/table.gd")
+const Verdict = preload("res://scripts/systems/verdict.gd")
+const Bargain = preload("res://scripts/systems/bargain.gd")
+const BargainScreen = preload("res://scripts/ui/bargain_screen.gd")
+const Exhibition1971 = preload("res://scripts/systems/exhibition_1971.gd")
+const ExhibitionScreen = preload("res://scripts/ui/exhibition_screen.gd")
+const EveningScreen = preload("res://scripts/ui/evening_screen.gd")
+const NailScreen = preload("res://scripts/ui/nail_screen.gd")
+const PaperScreen = preload("res://scripts/ui/paper_screen.gd")
+const FirstSteps = preload("res://scripts/systems/first_steps.gd")
+const Prologue = preload("res://scripts/ui/prologue.gd")
+const WayMarker = preload("res://scripts/world/way_marker.gd")
 const Press = preload("res://scripts/systems/press.gd")
 const Letters = preload("res://scripts/systems/letters.gd")
 const Keepsakes = preload("res://scripts/systems/keepsakes.gd")
@@ -55,6 +71,14 @@ var era_menu
 var title
 var settings
 var making
+var find_card
+var picker
+var nail
+var paper
+var bargain
+var exhibition
+var evenings
+var prologue
 
 
 func _ready() -> void:
@@ -92,18 +116,66 @@ func _ready() -> void:
 	ui_root.add_child(title)
 	settings = SettingsScript.new()
 	settings.large_text_changed.connect(_on_large_text)
+	settings.steps_skipped.connect(_on_steps_skipped)
 	ui_root.add_child(settings)
 	card_table = CardTableScript.new()   # v3.1: the café card game
 	ui_root.add_child(card_table)
 	making = MakingScreen.new()   # day 240: painting what you see, writing what you heard
 	ui_root.add_child(making)
+	find_card = FindCard.new()   # day 241: something of yours, in another year
+	ui_root.add_child(find_card)
+	Events.find_opened.connect(func(id: String) -> void: find_card.open_at.call_deferred(id))
+	picker = WorkPicker.new()   # day 241: choose one of your works
+	ui_root.add_child(picker)
+	nail = NailScreen.new()   # day 244: Saturday
+	ui_root.add_child(nail)
+	paper = PaperScreen.new()   # and Sunday
+	ui_root.add_child(paper)
+	Events.paper_out.connect(func() -> void: paper.pending = true)
+	bargain = BargainScreen.new()   # day 245: late, at home
+	ui_root.add_child(bargain)
+	Events.bargain_offered.connect(func() -> void: bargain.open_offer.call_deferred(Bargain.offer()))
+	bargain.finished.connect(func() -> void: action_menu.close_modal())
+	exhibition = ExhibitionScreen.new()   # day 246: 1971
+	ui_root.add_child(exhibition)
+	Events.exhibition_opened.connect(func() -> void:
+		action_menu.close_modal()
+		exhibition.open_show.call_deferred(Exhibition1971.show()))
+	exhibition.life_ended.connect(func() -> void: Lives.retire())
+	title.exhibition_wanted.connect(func(show: Dictionary) -> void: exhibition.open_show(show, true))
+	evenings = EveningScreen.new()   # day 247: from the title, and at Ondine's
+	ui_root.add_child(evenings)
+	Events.evenings_opened.connect(func() -> void:
+		action_menu.close_modal()
+		evenings.open_list.call_deferred())
+	title.evenings_wanted.connect(func() -> void: evenings.open_list())
+	evenings.closed.connect(func() -> void:
+		if title.visible:
+			title._focus_first())
+	exhibition.closed.connect(func() -> void:
+		if title.visible:
+			title._focus_first())
+	nail.finished.connect(func() -> void:
+		if action_menu.is_open:
+			action_menu.rebuild()
+			action_menu._focus_first())
+	dialogue.give_requested.connect(_give_work)
+	action_menu.picking_requested.connect(_pay_in_kind)
 	action_menu.making_requested.connect(func(a: Dictionary) -> void:
 		making.world = world
 		making.open_for(a))
 	making.finished.connect(func() -> void:
+		_check_first_steps()   # day 248: what was in the frame
 		if action_menu.is_open:
 			action_menu.rebuild()
 			action_menu._focus_first())
+	prologue = Prologue.new()   # day 248: how it begins, and an hour into the first life
+	ui_root.add_child(prologue)
+	title.prologue_wanted.connect(func() -> void:
+		title.visible = false
+		prologue.begin())
+	prologue.chosen.connect(_on_prologue_chosen)
+	prologue.closed.connect(func() -> void: hud.refresh())
 	story = StoryScript.new()
 	ui_root.add_child(story)
 
@@ -116,6 +188,7 @@ func _ready() -> void:
 	Events.location_opened.connect(func(id): Routines.on_location(id))   # day 210: each life's daily habit
 	Events.location_opened.connect(func(id): Regulars.on_location(id))   # day 222: becoming a regular
 	Events.location_opened.connect(func(id): Making.on_location(id))   # day 240: learning by looking
+	Events.location_opened.connect(func(id): Bargain.on_location(id))   # day 245: somebody's waiting up for you
 	Events.minigame_requested.connect(_open_minigame)   # day 210: the café shift
 	Events.dialogue_requested.connect(func(id): dialogue.talk(id))
 	action_menu.travel_requested.connect(func(): era_menu.open_menu())
@@ -136,7 +209,78 @@ func _ready() -> void:
 	Events.day_started.connect(func(_d): Favours.morning())   # day 212: favours
 	Events.day_started.connect(func(_d): Invitations.morning())   # day 219: suppers
 	Events.day_started.connect(func(_d): Festivals.morning())   # day 211: the year's festivals
+	Events.day_started.connect(func(_d): Legacy.morning())   # day 241: Madame Personne
+	Events.day_started.connect(func(_d): Table.morning())   # day 243: who comes to your table, and who doesn't
+	Events.day_started.connect(func(_d): Verdict.morning())   # day 244: the nail, and Sunday's paper
+	Events.day_started.connect(func(_d): Bargain.morning())   # day 245: a good stretch, or a week that's owed
+	Events.plot_advanced.connect(func(_p, _s): Legacy.rename())
+	Events.game_started.connect(Legacy.rename)
 	Events.minigame_requested.connect(_open_demon)
+
+
+## Day 248: whose it was. "" is somebody else's: the whole list.
+func _on_prologue_chosen(life: String) -> void:
+	if life == "":
+		title.visible = true
+		title.show_characters()
+		return
+	FirstSteps.wanted = true
+	Game.new_game(life)
+
+
+## Day 248: in a first life, has the thing to do been done?
+func _check_first_steps() -> void:
+	var did := FirstSteps.check()
+	if did == "":
+		return
+	hud.refresh()
+	match did:
+		"make":
+			var w := FirstSteps.in_the_frame()
+			if not w.is_empty():
+				action_menu.close_modal()
+				prologue.reveal(w)
+		"eat":
+			Plots.announce_current()   # what people want of you
+			story.release()
+
+
+## "I know all this", from the settings menu.
+func _on_steps_skipped() -> void:
+	hud.refresh()
+	Plots.announce_current()
+	story.release()
+
+
+## Day 242: supper, or the rent, for one of your works.
+func _pay_in_kind(a: Dictionary) -> void:
+	if a["picks"] == "nail":   # day 244
+		picker.open_for("For the nail", String(a.get("hint", "")), Verdict.can_hang(), func(w: Dictionary) -> void: nail.open_for(a, w), Verdict.note, "Hang this one")
+		return
+	var rent: bool = a["picks"] == "rent"
+	picker.open_for("Against the rent" if rent else "For your supper",
+		"The concierge will take one, if it's good enough. You won't see it again." if rent else "The patron will take one. You won't see it again, unless you come in and eat under it.",
+		PayInKind.good_enough_for_rent() if rent else PayInKind.edible(),
+		func(w: Dictionary) -> void:
+			var with := a.duplicate(true)
+			with["work"] = w
+			Game.do_action(with)
+			if action_menu.is_open:
+				action_menu.rebuild()
+				action_menu._focus_first(),
+		func(w: Dictionary) -> String: return PayInKind.says(a, w), "Hand it over")
+
+
+## Day 241: give a friend something you made.
+func _give_work(npc_id: String) -> void:
+	var who := String(Data.npcs.get(npc_id, {}).get("name", npc_id))
+	picker.open_for("For %s" % who, "What you give away is looked after by somebody who'd miss it.", Game.works.duplicate(),
+		func(w: Dictionary) -> void:
+			dialogue.say(Legacy.give(npc_id, w)),
+		func(w: Dictionary) -> String:
+			var e := w.duplicate()
+			e["left"] = {"way": "gift", "era": Game.era_id, "who": npc_id, "rep": int(Game.reputation), "loc": "", "day": Game.day}
+			return "With %s, it %s." % [who, Legacy.word(e)], "Give this one")
 
 
 func _on_touch_layout(on: bool) -> void:
@@ -163,6 +307,9 @@ func _on_game_started() -> void:
 		world.player = player
 		world.add_child(player)
 		player.setup_camera_limits(world.size_px())
+		var way := WayMarker.new()   # day 248: an arrow, for a first life
+		way.world = world
+		world.add_child(way)
 	world.load_scene(Game.scene_id)
 	player.setup_camera_limits(world.size_px())
 	world.rebuild()
@@ -217,10 +364,18 @@ func _process(_delta: float) -> void:
 		hud.prompt.text = ""
 		hud.show_note("")
 		return
+	if paper.pending:
+		paper.open_paper(Game.nail.get("last", {}))
+		return
+	if FirstSteps.on():   # day 248
+		_check_first_steps()
 	var note: String = world.note_near(player.position)
 	hud.show_note(note)
 	if note != "":
 		StreetNotes.read(note)
+	if world.at_your_table(player.position):   # day 243
+		hud.prompt.text = "%s — %s" % [InputMode.interact_key(), Data.location_name("your_table", Game.era_id)]
+		return
 	var npc = world.npc_near(player.position)
 	if npc != null:
 		hud.prompt.text = "%s — talk to %s" % [InputMode.interact_key(), Data.npcs.get(npc.npc_id, {}).get("name", "")]

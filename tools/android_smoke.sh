@@ -5,6 +5,8 @@
 #   2. The Home button mid-life: the game must write its resume file, and nothing else.
 #   3. A fresh start after being killed: A on "Continue your life" must bring the life back.
 #   4. A touch run: tap Continue, hold the on-screen d-pad, and the player must have moved.
+#   5. The exhibition of 1971 (day 248): the on-screen d-pad walks along the wall, and the poster
+#      is saved as a picture.
 # It also checks that the picture fills the whole screen, and the log for script errors.
 # Usage: tools/android_smoke.sh <apk> <out dir>
 set -u
@@ -31,7 +33,9 @@ adb shell settings put secure immersive_mode_confirmations confirmed
 
 echo "== 1. controller"
 launch; sleep 8; stop
-pads 'A 5\nA 6\nA 3\nA 3\nA 3\nA 3\nRIGHT 0.4\nRIGHT 0.4\nRIGHT 0.4\nRIGHT 2\nY 4\nB 3\nSTART 3\nB 3\n'
+# Day 248: "Begin", the flea market (three francs, a sleeve, somewhere dry, three things out of the
+# back of a frame, the clock), a first life, a few steps, the journal and the menu.
+pads 'A 5\nA 3\nA 3\nA 2\nA 2\nA 2\nA 2\nA 3\nA 3\nA 3\nA 3\nA 4\nA 8\nRIGHT 0.4\nRIGHT 0.4\nRIGHT 0.4\nRIGHT 2\nY 4\nB 3\nSTART 3\nB 3\n'
 launch; wait_for "pad replay done" 200; sleep 6; shot 1_controller; log pad_run
 grep -q "pad replay done running=true" "$OUT/pad_run.txt" && ok "a controller starts a life" || fail "the controller run didn't reach a running life"
 
@@ -53,18 +57,38 @@ echo "== 4. touch"
 # The view is 360 units high, so on this 1080-line screen one unit is 3 pixels.
 W=$(python3 -c "import struct,sys; print(struct.unpack('>II', open(sys.argv[1],'rb').read()[16:24])[0])" "$OUT/3_resumed.png")
 C=$((W / 2))
-launch; wait_for "running=false" 90; sleep 12; shot 4a_title
-adb shell input tap "$C" 381; wait_for "running=true" 60; sleep 8; shot 4b_touch_life
+launch; wait_for "title button" 90; sleep 12; shot 4a_title
+# the title says where its first button is, in view units
+Y=$(adb logcat -d | grep -o "BP: title button at ([0-9.]*, [0-9.]*)" | tail -1 | sed 's/.*, //; s/)//')
+adb shell input tap "$C" "$(python3 -c "print(round(float('${Y:-127}') * 3))")"; wait_for "running=true" 60; sleep 8; shot 4b_touch_life
 # hold ">" on the d-pad: its middle is at (70 + 29.75, 294) in view units
 adb shell input swipe 299 882 299 882 4000; sleep 6; shot 4c_walked; log touch
 grep -q "running=true" "$OUT/touch.txt" && ok "a tap on Continue starts the life" || fail "tapping Continue did nothing"
 N=$(grep "running=true" "$OUT/touch.txt" | grep -o "player=(.*)" | sort -u | wc -l)
 [ "$N" -ge 2 ] && ok "the on-screen d-pad walks the player" || fail "the on-screen d-pad didn't move the player"
 
+[ -n "$(adb shell pidof "$PKG" | tr -d '\r')" ] && ok "still running after the touch run" || fail "the game is not running any more"
+
+echo "== 5. 1971"
+adb shell input keyevent KEYCODE_HOME; sleep 4; stop
+pads 'A 12\nDO exhibition 26\nDO poster 5\n'
+launch; wait_for "exhibition open=true" 120; sleep 2; shot 5a_exhibition
+adb shell input tap "$C" 60; sleep 1                 # a finger on the screen brings the buttons back
+adb shell input swipe 299 882 299 882 7000; sleep 1; shot 5b_along_the_wall
+wait_for "pad replay done" 120; sleep 2; log show
+grep -q "exhibition open=true" "$OUT/show.txt" && ok "the exhibition opens" || fail "the exhibition didn't open"
+N=$(grep "exhibition open=true" "$OUT/show.txt" | grep -o "me=[0-9]*" | sort -u | wc -l)
+[ "$N" -ge 3 ] && ok "the on-screen d-pad walks along the wall" || fail "the on-screen d-pad didn't move anybody in 1971"
+grep "BP: poster" "$OUT/show.txt" | tail -1
+adb shell "ls -l /sdcard/Download" | tr -d '\r' > "$OUT/downloads.txt"; cat "$OUT/downloads.txt"
+if grep -q "Bohemian Paris.*png" "$OUT/downloads.txt"; then
+  adb pull "/sdcard/Download/$(grep -o "Bohemian Paris.*png" "$OUT/downloads.txt" | head -1)" "$OUT/5c_poster.png" > /dev/null
+  python3 -c "import sys; d = open(sys.argv[1], 'rb').read(); sys.exit(0 if d[:8] == b'\x89PNG\r\n\x1a\n' and len(d) > 20000 else 1)" "$OUT/5c_poster.png" && ok "the poster is in Downloads, and it's a picture" || fail "the poster in Downloads is broken"
+else fail "the poster isn't where a player could find it"; fi
+
 echo "== the picture"
 python3 tools/android_picture.py "$OUT/4b_touch_life.png" "$OUT/touch.txt" && ok "the picture fills the screen" || fail "the picture doesn't fill the screen"
 grep "running=true" "$OUT/touch.txt" | tail -4
-[ -n "$(adb shell pidof "$PKG" | tr -d '\r')" ] && ok "still running at the end" || fail "the game is not running any more"
 if cat "$OUT"/*_full.txt | grep -q "SCRIPT ERROR"; then fail "script errors"; cat "$OUT"/*_full.txt | grep -A3 "SCRIPT ERROR" | head -40; fi
 echo "Android smoke: $FAILS failed" | tee -a "$OUT/result.txt"
 [ "$FAILS" -eq 0 ]

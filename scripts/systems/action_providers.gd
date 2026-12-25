@@ -22,6 +22,13 @@ const PROVIDERS := [
 	preload("res://scripts/systems/favours.gd"),   # day 212: favours for friends
 	preload("res://scripts/systems/invitations.gd"),   # day 219: supper with friends
 	preload("res://scripts/systems/gifts.gd"),   # day 226: small gifts
+	preload("res://scripts/systems/legacy.gd"),   # day 241: what became of your things
+	preload("res://scripts/systems/traces.gd"),   # day 241: what you leave for another year
+	preload("res://scripts/systems/pay_in_kind.gd"),   # day 242: supper for a picture
+	preload("res://scripts/systems/table.gd"),   # day 243: your table
+	preload("res://scripts/systems/verdict.gd"),   # day 244: the Saturday verdict
+	preload("res://scripts/systems/exhibition_1971.gd"),   # day 246: what's left, on one wall
+	preload("res://scripts/systems/evenings.gd"),   # day 247: somebody else's chair
 ]
 
 

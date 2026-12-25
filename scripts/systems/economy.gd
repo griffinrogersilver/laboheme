@@ -4,6 +4,7 @@ extends RefCounted
 const Needs = preload("res://scripts/systems/needs_system.gd")
 const Relationships = preload("res://scripts/systems/relationships.gd")
 const Making = preload("res://scripts/systems/making.gd")
+const Legacy = preload("res://scripts/systems/legacy.gd")
 const HOME_NAMES := ["No fixed abode", "Attic garret", "Two-room flat", "Studio apartment"]
 const HOME_RENT_FACTOR := [0.0, 1.0, 1.9, 3.4]
 const HOME_SLEEP_QUALITY := [0.55, 0.85, 1.0, 1.15]
@@ -20,9 +21,14 @@ static func price_mult() -> float:
 	return float(Data.era(Game.era_id).get("price_mult", 1.0))
 
 
+## Day 242: the concierge reads the papers. Each rank after the first puts the rent up by this much,
+## so money still matters once you have a name (tuned with tools/balance_sim.py, docs/BALANCE.md).
+const RENT_PER_RANK := 0.18
+
+
 static func weekly_rent() -> float:
 	var base := float(Data.era(Game.era_id).get("rent", 20))
-	return base * HOME_RENT_FACTOR[Game.home_level]
+	return base * HOME_RENT_FACTOR[Game.home_level] * (1.0 + RENT_PER_RANK * (Game.career_rank - 1))
 
 
 static func home_name() -> String:
@@ -107,6 +113,9 @@ static func _shift_demand(work_type: String, delta: float) -> void:
 	Game.market[work_type] = clampf(demand(work_type) + delta, DEMAND_MIN, DEMAND_MAX)
 
 
+const PLURAL := {"story": "stories"}
+
+
 static func _market_day() -> void:
 	# Recovery toward normal.
 	for t in Game.market.keys():
@@ -124,7 +133,7 @@ static func _market_day() -> void:
 	if randf() < 0.15:
 		var lucky: String = ["painting", "poem", "song", "manuscript", "story"][randi() % 5]
 		_shift_demand(lucky, 0.15)
-		Events.toast.emit("Collectors are hungry for %ss this week." % lucky)
+		Events.toast.emit("Collectors are hungry for %s this week." % PLURAL.get(lucky, lucky + "s"))
 
 
 ## Creates a work of the given type using the player's skill, mood and inspiration. Day 240: a plan
@@ -135,6 +144,7 @@ static func create_work(work_type: String, skill: String, base_value: float, bon
 	bonus += furniture_quality_bonus(skill)
 	bonus += Relationships.rivalry_bonus()
 	bonus += float(made["bonus"])
+	bonus += load("res://scripts/systems/bargain.gd").stretch_bonus()   # day 245: sleep, supper and company
 	var luck := randf_range(-float(made["spread"]), float(made["spread"]))
 	var q := (12.0 + lvl * 7.5 + Game.career_rank * 1.5 + bonus) * Needs.work_multiplier()
 	q += luck
@@ -170,11 +180,18 @@ static func _title_for(work_type: String) -> String:
 			break
 	if titles.is_empty():
 		return "Untitled"
+	# Day 248: a title nothing of yours has yet; and when they've all been used, the next number of one.
+	var used := {}
+	for w in Game.works + Game.legacy:
+		used[String(w.get("title", ""))] = true
+	var fresh: Array = titles.filter(func(x): return not used.has(x))
+	if not fresh.is_empty():
+		return String(fresh[randi() % fresh.size()])
 	var base: String = titles[randi() % titles.size()]
-	var n := Game.count("create:" + work_type)
-	if n >= titles.size():
-		base += " No. %d" % (n / titles.size() + 1)
-	return base
+	var n := 2
+	while used.has("%s No. %d" % [base, n]):
+		n += 1
+	return "%s No. %d" % [base, n]
 
 
 static func quality_word(q: int) -> String:
@@ -223,6 +240,8 @@ static func sell_work(index: int, loc_id: String) -> void:
 	var w: Dictionary = Game.works[index]
 	var price := sell_price(w, loc_id)
 	Game.works.remove_at(index)
+	Legacy.leave(w, Legacy.way_of_sale(loc_id, w), {"loc": loc_id})   # day 241
+	load("res://scripts/systems/table.gd").on_sale(w, price)   # day 243: people like to know what they fetched
 	_shift_demand(w["type"], -SALE_HIT)
 	Game.add_money(price, "for “%s”" % w["title"])
 	Game.reputation = minf(100.0, Game.reputation + 0.5 + w["quality"] / 40.0)
@@ -259,6 +278,17 @@ static func sell_from_collection(index: int) -> void:
 	Game.bump("sell:collection")
 	Game.bump("earned", int(price))
 	Game.advance_time(30)
+
+
+## Day 241: an eviction puts everything on the landing. One work doesn't make it to the street.
+static func _lose_on_the_landing() -> void:
+	if Game.works.is_empty():
+		return
+	var i := randi() % Game.works.size()
+	var w: Dictionary = Game.works[i]
+	Game.works.remove_at(i)
+	Legacy.leave(w, "evicted", {"loc": "home"})
+	Events.toast.emit("“%s” was on the landing. It isn't now." % w["title"])
 
 
 ## Daily upkeep at midnight ---------------------------------------------------------------
@@ -303,8 +333,9 @@ static func _collect_rent() -> void:
 			Game.home_level = 0
 			Game.rent_arrears = 0
 			Game.bump("evicted")
+			_lose_on_the_landing()
 			Game.log_event("Evicted by the concierge.")
 			Events.story_card.emit("Evicted!", "The concierge has had enough. Your few belongings are on the landing and the lock has been changed.\n\nYou can sleep rough on a park bench, or save up and rent a garret again at your old door.")
 		else:
-			Events.toast.emit("You cannot pay the rent (%s ₣). The concierge glares. Next time, eviction." % fmt(rent))
+			Events.toast.emit("You can't pay the rent (%s ₣). “Next week,” says the concierge, “or the landing.” She might take a picture against it." % fmt(rent) if Game.works.any(func(w): return w["type"] == "painting") else "You can't pay the rent (%s ₣). “Next week,” says the concierge, “or the landing.”" % fmt(rent))
 			Game.log_event("Missed the rent.")

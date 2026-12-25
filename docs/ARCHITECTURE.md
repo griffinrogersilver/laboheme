@@ -60,6 +60,16 @@ data/*.json ──► Data (autoload) ──► systems (scripts/systems/*.gd, s
 | Daily habits (day 210) | `systems/routines.gd`, `data/routines.json` | each life's real working routine at its places and hours: once a day, a card the first time, a second on day seven (+2 reputation) | Events.location_opened (one line in main.gd) |
 | Café shift (day 210) | `systems/cafe_job.gd`, `minigames/cafe_shift.gd`, `data/cafe_job.json` | at every era's café: a light diner-dash shift for wages, tips and the staff meal; write at your table or talk with a regular to save | action provider; Events.minigame_requested, hosted in main.gd; the shift reuses the Gallery level frame (`keep_record = false`) |
 | Inner demons (day 210) | `systems/demons.gd`, `minigames/demon_fight.gd`, `data/demons.json` | each life's demon comes after a story step and on bad nights (mood < 30, every 5 days at most); "Face it" at home opens a dodge-and-answer fight; winning lifts inspiration and energy, losing costs the night (never a life); the help page and the losing card give a real help line | day_started and the minigame host in main.gd; action provider; the validator bans harm words in whispers |
+| Making (day 240) | `systems/making.gd` (what's made, how, what's risked, what it's worth), `systems/notebook.gd` (lines overheard), `systems/tunes.gd`, `art/view_composer.gd` (the scene as a picture), `art/canvas_painter.gd` (manners), `art/sitters.gd`, `ui/making_screen.gd`, `data/making.json` | two or three choices inside the actions that make things; a work keeps its `how`, `pic` and `text`; `plan_default()` chooses when nobody is there to | careers, economy (`create_work` takes a plan) |
+| What survives (day 241) | `systems/legacy.gd`, `data/legacy.json`, `ui/find_card.gd`, `ui/work_picker.gd`; the café's story in `data/plots/lost_hours.json` | every work that leaves your hands (`Legacy.leave(work, way, opts)`) and what's become of it by any year (`alive_in`, `final`); things of yours that turn up in other eras | economy, gifts, pay_in_kind, exhibitions |
+| Time answers back (day 241) | `systems/traces.gd`, `world/traces_layer.gd`, `systems/aging.gd`, `data/traces.json` | the tree, the initials, the letters; how a picture yellows | clock travel |
+| Paying in kind (day 242) | `systems/pay_in_kind.gd` | supper and rent for a work (an action with `picks`, see `main._pay_in_kind`) | legacy |
+| Your table (day 243) | `systems/table.gd`, `world/table_layer.gd`, `ui/chairs_strip.gd`, `data/table.json` | five chairs from six to eleven; what each friend thinks of each of the 257 story choices (`on_choice`) | plots, verdict, bargain |
+| The nail (day 244) | `systems/verdict.gd`, `ui/nail_screen.gd`, `ui/paper_screen.gd`, `data/verdict.json` | Saturday's five voices, Sunday's *Le Clou*, the 21 judges | table, making |
+| The bargain (day 245) | `systems/bargain.gd`, `ui/bargain_screen.gd`, `data/bargain.json` | the demon's three lies and how each is caught out; a good stretch (up to 6 points of quality) | making, table, demons |
+| The exhibition of 1971 (day 246) | `systems/exhibition_1971.gd`, `ui/exhibition_screen.gd`, `ui/exhibition_poster.gd`, `data/exhibition_1971.json` | what hangs, the labels, the visitors and their book, the poster (PNG); a past life keeps its own in lives.json | legacy, lives |
+| The evenings (day 247) | `systems/evenings.gd`, `ui/evening_screen.gd`, `art/evening_sets.gd`, `data/evenings.json` | nine nights from every chair; your choices in `user://evenings.json` | plots (opens one when a life's story ends) |
+| The first ten minutes (day 248) | `ui/prologue.gd`, `art/prologue_sets.gd`, `systems/first_steps.gd`, `world/way_marker.gd`, `data/prologue.json`, `data/first_steps.json` | the flea market; one thing to do at a time, and only what's needed on the screen (`FirstSteps.hides(what)`, `only(actions)`) | hud, action_menu, story_card, title |
 | Saving | `systems/save_load.gd` | `FIELDS` (what is saved), three slots | Game |
 | World | `world/world.gd`, `scene_map.gd`, `daylight.gd`, `night_lights.gd`, `fairy_lights.gd`, `npc.gd`, `player.gd`, `weather_fx.gd`, `name_tag.gd`; art in `art/facades.gd`, `art/props.gd` | the scene from `data/scenes/`, light over the day, people walking home, weather effects, labels | systems (read only) |
 | Screens | `ui/*.gd` (`modal.gd` is the base for every overlay; `ui_kit.gd` the theme and widgets such as `scroll_text`) | HUD, menus, journal, cards, settings, title | systems (call) |
@@ -137,6 +147,18 @@ and shows them in the journal. See docs/LIFE_DEPTH.md.
 
 **…add a history card?** One entry in `data/history/<life>.json` (see docs/HISTORY.md).
 
+**…add a Saturday judge, an evening, or a friend's opinion?** One entry in `data/verdict.json`,
+`data/evenings.json` or `data/table.json` (`plot:step:choice`). The validator says who's missing from a
+chair, and which choice nobody has an opinion about.
+
+**…read what a player is told?** `tests/month.tscn` lives twenty-eight days of six lives as an ordinary player
+would, and writes every notice, card, paper and offer to `screenshots/month_<life>.txt` with its day and hour. It
+checks nothing; it's for reading, and it's the quickest way to hear a line that comes round too often. When
+something is said in turn, use `Game.next_of("key")`, which counts per life.
+
+**…make something new follow a work out of the door?** Call `Legacy.leave(work, "<way>", {...})` and add the
+way to `ways` in `data/legacy.json` with its `base` chance.
+
 **…add a memoir, tip, exhibition or help section?** One entry in `data/memoirs.json`,
 `guide.json`, `exhibitions.json` or `help.json`. The validator checks counters, eras, places
 and placeholders.
@@ -155,8 +177,9 @@ in `scripts/world/name_tag.gd`, and title-screen layout constants at the top of
    you forget either step.
 5. If it should show in the journal's Life tab, give it `journal_section()` and list it in
    `journal_sections.gd`.
-6. Add a `test_<name>()` to `tests/run_tests.gd` and call it from `_ready()` (the validator
-   refuses uncalled tests).
+6. Add a file to `tests/suites` with a `func run(t: Node)` that calls `t.check(cond, "what it means")`.
+   It's found by itself, and `tests/quick_runner.tscn` runs only these files, in under a minute.
+   (An older `test_<name>()` in `tests/run_tests.gd` has to be named in `TESTS`; the validator checks.)
 
 **…remove a system?** Undo those same lines; nothing else refers to it.
 

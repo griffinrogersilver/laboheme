@@ -32,6 +32,7 @@ static func person(text: String, historical: bool) -> Label:
 	var l := _base(text, PERSON_SIZE, HISTORICAL_COLOR if historical else PERSON_COLOR, 2)
 	l.size = Vector2(PERSON_WIDTH, 8)
 	l.position = PERSON_OFFSET
+	l.z_index = 4   # day 248: over the table outside the café, which hid half of Madame Pipelet
 	return l
 
 

@@ -25,7 +25,7 @@ bohemian Paris across five eras, 1872 → 1971. Built in **Godot 4.x / GDScript*
    Gertrude Stein, Ernest Hemingway, F. Scott Fitzgerald, or your own invented bohemian.
    Jim Morrison appears as a **guest** (NPC cameo, 1971, with a short guest storyline).
 5. **Plots.** Every historical character has a quest chain grounded in documented history.
-   A separate, **non-historical main plot** — *The Lost Hours* — belongs to the game itself
+   A separate, **non-historical main plot** — *The Lost Hours* (since day 241 *What Survives*) — belongs to the game itself
    and is available to every character.
 6. **Pixel art with no external assets.** All sprites and tiles are generated at runtime from
    palette-indexed pixel strings, so the repo has no binary assets to license or lose.

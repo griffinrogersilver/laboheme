@@ -29,6 +29,7 @@ func _panel_size() -> Vector2:
 
 
 func open_journal() -> void:
+	Game.bump("read_journal")
 	open_modal()
 	_build()
 

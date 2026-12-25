@@ -6,7 +6,7 @@
    "from": [
     "Verlaine"
    ],
-   "line": "Seventeen or eighteen, and already the oldest poet in Paris, he says."
+   "line": "Verlaine says that makes you the oldest poet in Paris, and orders something green."
   },
   "verlaine": {
    "born": "1844-03-30",
@@ -93,7 +93,7 @@
    "line": "Your mother would have sent a plant. You buy one for yourself."
   },
   "baker": {
-   "born": "1906-06-03",
+   "born": "1906-06-03", "late": true,
    "from": [
     "the company"
    ],

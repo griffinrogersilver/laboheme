@@ -1,0 +1,77 @@
+{
+ "note": "Day 248: the first steps of a first life (systems/first_steps.gd): one thing to do at a time, and only what's needed on the screen. 'hides' is what stays off the screen until a later step; 'only' names the action a calling is sent to when it isn't one that makes something.",
+ "steps": [
+  {
+   "id": "make",
+   "hides": [
+    "needs",
+    "money",
+    "objectives",
+    "stories",
+    "help",
+    "clock"
+   ],
+   "text": {
+    "painter": "Walk down to the river, and paint what you see.",
+    "poet": "Go into the café, and write three lines down.",
+    "writer": "Go into the café, and write something.",
+    "bard": "Go into the café, and make a song out of what people say.",
+    "patron": "Go into the café. Somebody there is hungry enough to sell you a picture.",
+    "vendor": "Go down to the market, and buy a crate of anything."
+   },
+   "at": {
+    "painter": "quay",
+    "poet": "cafe",
+    "writer": "cafe",
+    "bard": "cafe",
+    "patron": "cafe",
+    "vendor": "market"
+   },
+   "only": {
+    "patron": "patron_buy",
+    "vendor": "buy_stock"
+   },
+   "how": {
+    "keys": "{move} to walk, {go} to go in",
+    "pad": "The stick or the d-pad to walk, {go} to go in",
+    "touch": "The arrows to walk, A to go in"
+   }
+  },
+  {
+   "id": "eat",
+   "hides": [
+    "objectives",
+    "stories"
+   ],
+   "text": {
+    "any": "You've forgotten to eat. The café does soup, and the market's cheaper."
+   },
+   "at": {
+    "any": "cafe"
+   }
+  },
+  {
+   "id": "story",
+   "hides": [],
+   "text": {
+    "any": "People want things from you. {journal} opens your journal: it's all in there."
+   },
+   "at": {}
+  },
+  {
+   "id": "table",
+   "hides": [],
+   "text": {
+    "any": "Your friends come to the table outside the café at six. Go and sit down with them.",
+    "early": "Your friends come to the table outside the café at six. Until then, Paris is yours."
+   },
+   "at": {
+    "any": "your_table"
+   }
+  }
+ ],
+ "rest": "There's more here. It can wait.",
+ "done": "That's everything. The rest is Paris.",
+ "skip": "I know all this: show me everything",
+ "making": "Turn until you like what you see. Then decide how much you want to risk."
+}

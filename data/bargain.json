@@ -1,0 +1,141 @@
+{
+ "note": "Day 245: the demon that bargains, and lies (systems/bargain.gd). Late at night, at home, each life's own demon (data/demons.json) makes an offer. All three offers are lies, and the game shows it with the player's own work: what's made in one sleepless night is never as good as it looks at four in the morning, the picture it wants out of the room is always the best one there, and the friend it warns you about was glad you came. It never asks you to hurt yourself, and no such thing is ever mentioned. ('not_tonight': Rimbaud is seventeen in 1872; he and Verlaine aren't each other's midnight callers in this game.) The most it can destroy is a canvas.",
+ "lies": {
+  "night": {
+   "say": [
+    "“You're awake,” says {demon}. “So am I. Here's an offer. Tonight you make the best thing you've ever made. In return I take the week. You weren't using it.”",
+    "“They're all asleep,” says {demon}. “That's why you've never heard of them. One night. I'll hold the lamp. You can pay me back a little at a time, until about Thursday.”",
+    "“You've been eating,” says {demon}. “You've been sleeping. You've been seeing people. And when did you last make anything that frightened you? One night. I know a short cut.”",
+    "“Everybody knows it comes out better when you're miserable,” says {demon}. “Ask anybody. Ask me.”"
+   ],
+   "options": {
+    "yes": "Work until morning",
+    "no": "Go to bed",
+    "friend": "Write to {friend} instead"
+   },
+   "yes": "You work. At four in the morning it's the best thing you've ever made. You can feel how good it is from the other side of the room. “{title},” you write underneath, and put out the lamp.",
+   "no": [
+    "“As you like,” says {demon}. It sits on the end of the bed for a while. After that it's only the end of the bed.",
+    "You pull the blanket over your head. It goes on talking. It sounds like somebody else's conversation, through a wall."
+   ],
+   "friend": [
+    "You write two pages to {friend}, about nothing. Halfway down the second you notice that it has stopped talking.",
+    "You write to {friend} that you can't sleep. By the time you've found an envelope, you can."
+   ],
+   "day_yes": [
+    "You look at “{title}” by daylight. It was made by somebody who hadn't slept, and who wanted you to know.",
+    "By daylight “{title}” has one good corner. You remember doing that corner. It was early, before {demon} started helping."
+   ],
+   "best": "The best thing you've ever made is still “{best}”. You made that {when}, and you'd slept.",
+   "no_better": "It's no better than what you make in the daytime. It only took more out of you.",
+   "bill": "{Demon} isn't there in the morning. It has left the bill: a week.",
+   "day_no": [
+    "You sleep, and nothing happens. It's extraordinary how much nothing there is in a night.",
+    "In the morning you've slept, and you've lost nothing, not even an umbrella."
+   ],
+   "day_friend": [
+    "{friend} writes back the same day. It's four pages, also about nothing.",
+    "{friend} comes round with the letter in one hand and a loaf in the other. “You can't spell when you're tired,” says {friend}."
+   ]
+  },
+  "that_one": {
+   "say": [
+    "{Demon} has been looking at “{title}” for some time. “I wasn't going to mention it,” it says. “But they're all too polite. You'd want to know, wouldn't you? I'd have it out of the room.”",
+    "“People only remember the worst one,” says {demon}. “That'll be ‘{title}’. It's cold in here, and there's a stove.”",
+    "“I'm only thinking of you,” says {demon}. “When they come to look at your things one day, is that what you want them to find? ‘{title}’?”"
+   ],
+   "options": {
+    "yes_painting": "Paint over it",
+    "yes_paper": "Put it in the stove",
+    "no_painting": "Turn it to the wall until morning",
+    "no_paper": "Put it in a drawer until morning",
+    "friend": "Carry it round to {friend}, now"
+   },
+   "yes": "It doesn't take long. It never does. “There,” says {demon}. “Don't you feel better?” You wait to feel better.",
+   "no": [
+    "“It'll still be bad in the morning,” says {demon}. You say that you'll look at it in the morning, then."
+   ],
+   "friend": [
+    "{friend} opens the door with a candle, looks at “{title}”, looks at you, and takes it in out of the cold. Then you as well."
+   ],
+   "day_yes": [
+    "By daylight you remember “{title}” very well. It was good. You go through the others, and it was better than any of them. {Demon} has never once asked for a bad one."
+   ],
+   "day_no": [
+    "You'd got yourself ready for it. In daylight, “{title}” is good. It's the best thing in the room. You begin to see what {demon} is afraid of."
+   ],
+   "day_friend": [
+    "“{title}” is already up on {friend}'s wall, crooked, opposite the bed. “So I can see it when I can't sleep,” says {friend}. “Don't you dare ask for it back.”"
+   ]
+  },
+  "they_said": {
+   "say": [
+    "“{friend} was very kind about you tonight,” says {demon}. “To the others. After you'd gone. You know what people mean by kind.”",
+    "“I counted,” says {demon}. “{friend} looked at the clock four times while you were talking. I'd stay in tomorrow, if I were you. I'd stay in for a while.”",
+    "“You talk too much,” says {demon}. “Then you go home, and they're all so relieved. Have you seen {friend}'s shoulders? They come down.”"
+   ],
+   "options": {
+    "yes": "Stay in tomorrow",
+    "no": "“Go to sleep,” you tell it",
+    "friend": "Go and ask {friend}"
+   },
+   "yes": "“That's best,” says {demon}. “I'll be here, anyway.”",
+   "no": [
+    "You turn over. It talks for another hour. You don't catch most of it."
+   ],
+   "friend": [
+    "“Kind?” says {friend}. “I said that you owed me eleven francs and were the best company in Paris. Which half did you hear?”",
+    "“The clock's behind you,” says {friend}. “I was looking at you.”",
+    "“My shoulders come down because I've been laughing,” says {friend}. “Come in. You look terrible. Who have you been talking to?”"
+   ],
+   "day_yes": [
+    "In the morning you send a boy round to the café to say that you're busy tonight. “Busy with what?” says the boy."
+   ],
+   "next_day": "{friend} kept your chair until ten, and then put a coat on it, so that nobody would take it.",
+   "day_no": [
+    "In the morning you can't remember what it said. It was something about shoulders.",
+    "You sleep. In the morning it all seems a lot of trouble to have gone to, for a person who doesn't exist."
+   ],
+   "day_friend": [
+    "You sleep like somebody who has had it out with somebody."
+   ]
+  }
+ },
+ "list": {
+  "option": "Show it the list",
+  "title": "The list",
+  "text": "You've kept a list: the five best things you've made, and what sort of week each of them came out of. You hold it up to the lamp. {count} came from ordinary weeks, when you'd slept, and eaten, and seen people. One has soup on it.\n\n{Demon} reads it twice. “This can't be right,” it says, in a much smaller voice. Then it says that it had better be going. It doesn't slam the door. It isn't that sort of demon.",
+  "after": "It'll come back one day, a little; they do. You have the list.",
+  "truth_title": "What really happened",
+  "truth": "There's a story that great art comes out of misery, and Van Gogh is always the example. He didn't think so. In March 1890 he told his brother Theo that his branches of almond blossom were perhaps the best and most patient thing he had done, and that he'd painted them calmly. The next day he fell ill, and for two months he could hardly work at all."
+ },
+ "not_tonight": {
+  "rimbaud": [
+   "verlaine"
+  ],
+  "verlaine": [
+   "rimbaud"
+  ]
+ },
+ "instead": {
+  "rimbaud": "banville",
+  "verlaine": "nina"
+ },
+ "counts": [
+  "None of them",
+  "One of them",
+  "Two of them",
+  "Three of them",
+  "Four of them",
+  "All five"
+ ],
+ "week": "You owe a week. It's collecting.",
+ "week_end": "That was the week it wanted. It's paid.",
+ "stood_up": [
+  "You said that you'd be there. {who} waited until ten, and then stopped looking at the door.",
+  "{who} has eaten your supper as well. “It was going cold,” says {who}, coldly."
+ ],
+ "stretch": "You've slept, and eaten, and seen people: %d days running. It shows.",
+ "stretch_short": "A good stretch: %d days.",
+ "help": "If a voice like this one is real for you, you don't have to argue with it alone. In the US, call or text 988. Elsewhere, findahelpline.com lists free, confidential lines."
+}

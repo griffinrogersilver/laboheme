@@ -9,8 +9,8 @@
   "############.############.############.ggggTgggg",
   "###0###a1a##.###2####3###.###4###a5a##.ggggggggg",
   "S.L.....LsCs..L.....L.....L.....L......gggbggggg",
-  "....................................s..gTggggggg",
-  ".......................................gggggggTg",
+  ".....Y..............................s..gTggggggg",
+  "...ssss................................gggggggTg",
   "rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.ggggPgggg",
   "rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.gggggbggg",
   "############.############.############.ggggggggg",
@@ -105,7 +105,8 @@
   "C": "terrace",
   "R": "bridge",
   "V": "flowers",
-  "S": "station"
+  "S": "station",
+  "Y": "your_table"
  },
  "slot_tiles": {
   "P": {
@@ -136,6 +137,10 @@
    "vary": "street3"
   },
   "S": {
+   "tile": "street",
+   "vary": "street3"
+  },
+  "Y": {
    "tile": "street",
    "vary": "street3"
   }
@@ -433,7 +438,7 @@
   },
   {
    "kind": "vespasienne",
-   "x": 6,
+   "x": 24,
    "y": 6,
    "solid": true,
    "note": "A vespasienne — a public urinal behind a curved iron screen, plastered with bills."

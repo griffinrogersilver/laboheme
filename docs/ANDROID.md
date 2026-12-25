@@ -60,12 +60,14 @@ story card is open. Menus and story cards are tapped directly. The phone's Back 
   `main`, and on demand from the Actions tab.
 - Each build is installed on an Android 11 emulator (2280x1080) and `tools/android_smoke.sh`
   fails the build unless all of these hold:
-  - **Controller:** from the title into a new life. The emulator has no gamepad, so the game
+  - **Controller:** from the title through the flea market into a first life. The emulator has no gamepad, so the game
     replays real pad-button events through Godot's input (debug builds only; see
     `scripts/systems/pad_replay.gd`).
   - **Home button:** the resume file is written and the player's own save is left alone.
   - **After being killed:** "Continue your life" brings the life back.
   - **Touch:** a tap starts the life and holding the d-pad moves the player.
+  - **1971 (day 248):** the exhibition opens, the on-screen d-pad walks along the wall, and the poster is
+    a real picture in Downloads. (Since Android 10 an app may only put its own files there or in Documents.)
   - The picture has the shape of the screen, there are no script errors, and the game is
     still running at the end.
 - The APK, the screenshots and the logs are pushed to `apk-builds` from `main`, and to

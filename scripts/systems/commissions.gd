@@ -47,6 +47,9 @@ static func offer() -> Dictionary:
 	for n in Data.npcs_in_era(Game.era_id):
 		if n.get("character", "") == Game.character_id or _has_request_from(n["id"]):
 			continue
+		# Day 248: not somebody you've no way of having met, and not the woman who tidies things away.
+		if n["id"] == "personne" or n.get("scene_only", false) or (n.has("requires_flag") and not Game.has_flag(String(n["requires_flag"]))):
+			continue
 		people.append(n["id"])
 		if Game.relationship(n["id"]) >= 10:
 			known.append(n["id"])
@@ -121,6 +124,7 @@ static func deliver(id: String) -> String:
 	var idx := matching_work(c)
 	var w: Dictionary = Game.works[idx]
 	Game.works.remove_at(idx)
+	load("res://scripts/systems/legacy.gd").leave(w, "commission", {"who": c["npc"]})   # day 241
 	Game.commissions.erase(c)
 	Game.add_money(float(c["fee"]), "commission from %s" % _npc_name(c["npc"]))
 	Game.relationships[c["npc"]] = clampi(Game.relationship(c["npc"]) + 10, -100, 100)

@@ -10,6 +10,7 @@ const Keybinds = preload("res://scripts/systems/keybinds.gd")
 const ToastStack = preload("res://scripts/ui/toast_stack.gd")
 const TimeHub = preload("res://scripts/ui/time_hub.gd")
 const StatHub = preload("res://scripts/ui/stat_hub.gd")
+const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 var stat_hub: StatHub
 
 var _name: Label
@@ -18,6 +19,10 @@ var _money: Label
 var _speed: Label
 var _mood: Label
 var _objectives: Label
+var _step: Label               # day 248: the one thing to do, in a first life
+var _how: Label
+var _step_box: PanelContainer
+var _time_hub: Control
 var prompt: Label
 var note: Label   # day 122: a caption for the street detail beside you
 var note_box: PanelContainer
@@ -86,6 +91,25 @@ func _ready() -> void:
 	stat_hub = StatHub.new()
 	add_child(stat_hub)
 
+	_step_box = PanelContainer.new()
+	var plate := StyleBoxFlat.new()
+	plate.bg_color = Color(0.08, 0.07, 0.06, 0.86)
+	plate.border_color = Color(0.62, 0.47, 0.22)
+	plate.border_width_left = 3
+	plate.set_content_margin_all(5)
+	plate.content_margin_left = 9
+	_step_box.add_theme_stylebox_override("panel", plate)
+	_step_box.position = Vector2(4, 23)
+	_step_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_step_box.visible = false
+	add_child(_step_box)
+	var stepcol := VBoxContainer.new()
+	stepcol.add_theme_constant_override("separation", 1)
+	_step_box.add_child(stepcol)
+	_step = UiKit.label("", 10, Color(1.0, 0.86, 0.5))
+	_how = UiKit.label("", 8, Color(0.92, 0.88, 0.8))
+	stepcol.add_child(_step)
+	stepcol.add_child(_how)
 	_objectives = UiKit.label("", 7, Color(0.9, 0.85, 0.7))
 	_objectives.position = Vector2(6, 22)
 	_objectives.add_theme_color_override("font_outline_color", Color(0, 0, 0))
@@ -121,7 +145,8 @@ func _ready() -> void:
 	_anchor(_help, 0.0, 1.0, Rect2(155, -12, 300, 10))
 	add_child(_help)
 
-	add_child(TimeHub.new())   # day 95: time, day and season live in the top-right hub
+	_time_hub = TimeHub.new()   # day 95: time, day and season live in the top-right hub
+	add_child(_time_hub)
 
 	_toasts = ToastStack.new()
 	_anchor(_toasts, 1.0, 1.0, Rect2(-240, -130, ToastStack.WIDTH, 60))
@@ -154,6 +179,19 @@ func refresh() -> void:
 	lines = lines.slice(0, 3)
 	lines.append_array(errand_lines())   # day 227: a favour asked, supper tonight
 	_objectives.text = "\n".join(PackedStringArray(lines))
+	_first_steps()
+
+
+## Day 248: in a first life each part of the screen waits until it's needed (systems/first_steps.gd).
+func _first_steps() -> void:
+	for part in [[_money, "money"], [_mood, "needs"], [stat_hub, "needs"], [_speed, "clock"], [_time_hub, "clock"], [_objectives, "objectives"], [_help, "help"]]:
+		(part[0] as Control).visible = not FirstSteps.hides(part[1])
+	_step_box.visible = FirstSteps.on()
+	_step.text = FirstSteps.text()
+	_how.text = FirstSteps.how()
+	_how.visible = _how.text != ""
+	_step_box.reset_size()
+	_objectives.position.y = 50.0 if _step_box.visible else 22.0
 
 
 ## Day 227: the day's small errands under the story goals: a favour a friend asked, tonight's

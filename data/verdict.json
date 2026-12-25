@@ -1,0 +1,1114 @@
+{
+ "note": "Day 244: the Saturday verdict (systems/verdict.gd). One nail by the café's door; every Saturday one work hangs there and five people say what they think of it, and on Sunday the café's own one-sheet newspaper prints the result. The judges, the newspaper and everything in it are invented.",
+ "wants": {
+  "water": {
+   "word": "water",
+   "tags": [
+    "water",
+    "boats",
+    "sea",
+    "rain"
+   ],
+   "themes": [
+    "water"
+   ]
+  },
+  "weather": {
+   "word": "weather",
+   "tags": [
+    "rain",
+    "snow",
+    "fog",
+    "heat"
+   ],
+   "themes": [
+    "water",
+    "night"
+   ]
+  },
+  "faces": {
+   "word": "people",
+   "tags": [
+    "sitter",
+    "self",
+    "people"
+   ],
+   "themes": [
+    "love"
+   ]
+  },
+  "streets": {
+   "word": "the street",
+   "tags": [
+    "street",
+    "people"
+   ],
+   "themes": [
+    "city",
+    "work"
+   ]
+  },
+  "country": {
+   "word": "the country",
+   "tags": [
+    "fields",
+    "trees",
+    "flowers"
+   ],
+   "themes": [
+    "light"
+   ]
+  },
+  "table": {
+   "word": "something on a table",
+   "tags": [
+    "things",
+    "indoors",
+    "flowers"
+   ],
+   "themes": [
+    "hunger",
+    "drink"
+   ]
+  },
+  "night": {
+   "word": "the night",
+   "tags": [
+    "night",
+    "lamps",
+    "dusk"
+   ],
+   "themes": [
+    "night",
+    "death"
+   ]
+  },
+  "early": {
+   "word": "early light",
+   "tags": [
+    "dawn"
+   ],
+   "themes": [
+    "light",
+    "work"
+   ]
+  },
+  "gold": {
+   "word": "gold",
+   "tags": [
+    "gold",
+    "dawn"
+   ],
+   "themes": [
+    "money",
+    "light"
+   ]
+  },
+  "dream": {
+   "word": "something that couldn't happen",
+   "tags": [
+    "night",
+    "fog",
+    "things"
+   ],
+   "themes": [
+    "night",
+    "death"
+   ]
+  }
+ },
+ "judges": [
+  {
+   "id": "paulin",
+   "era": "1872",
+   "name": "Madame Paulin",
+   "who": "who keeps the laundry",
+   "short": "Madame Paulin",
+   "want": "water",
+   "likes": "silence",
+   "hates": "talk",
+   "risk": "safe",
+   "look": {
+    "skin": "#e8b896",
+    "hair": "#6a4a34",
+    "coat": "#4a6a8a",
+    "shirt": "#e8e0d0",
+    "dress": true
+   },
+   "announce": "Madame Paulin, from the laundry, will be at the nail. She has her arms in water six days a week, and would like to see some that's going somewhere. She doesn't care for speeches.",
+   "match": "“That's water,” says Madame Paulin. “You can tell it isn't thinking about shirts.”",
+   "yes": "Madame Paulin dries her hands on her apron and puts one of them up.",
+   "no": [
+    "“It'll never come out,” says Madame Paulin.",
+    "Madame Paulin looks at it the way she looks at a cuff."
+   ]
+  },
+  {
+   "id": "brissard",
+   "era": "1872",
+   "name": "Colonel Brissard",
+   "who": "retired, twice",
+   "short": "the Colonel",
+   "want": "faces",
+   "likes": "silence",
+   "hates": "cheek",
+   "risk": "safe",
+   "look": {
+    "skin": "#d8a080",
+    "hair": "#c8c4bc",
+    "coat": "#2a3a5a",
+    "shirt": "#e8e0d0",
+    "hat": "#22304a",
+    "beard": true
+   },
+   "announce": "Colonel Brissard (retired) will give his opinion. He has seen enough landscape, most of it lying down. He'd like to see somebody standing up. He doesn't put up with cheek.",
+   "match": "“I'd have made that one a corporal,” says the Colonel. It's the highest thing he has ever said about art.",
+   "yes": "The Colonel puts his hand up as if somebody had asked for volunteers.",
+   "no": [
+    "“In my day,” says the Colonel, and tells everybody about his day.",
+    "The Colonel salutes the nail, and turns his back on what's hanging from it."
+   ]
+  },
+  {
+   "id": "compositors",
+   "era": "1872",
+   "name": "Four compositors",
+   "who": "from the printer's across the yard",
+   "short": "the compositors",
+   "want": "streets",
+   "likes": "cheek",
+   "hates": "talk",
+   "risk": "all",
+   "look": {
+    "skin": "#e0a880",
+    "hair": "#2a2018",
+    "coat": "#3a3a40",
+    "shirt": "#c8c0b0",
+    "hat": "#2a2a2e"
+   },
+   "announce": "Four compositors from the printer's will come straight off their shift. They set other people's opinions all week and have saved up their own. They like a street, and they like a fight. They don't like being told things: they get enough of that in type.",
+   "match": "“I've been thrown out of that street,” says the youngest compositor, with tears in his eyes.",
+   "yes": "The compositors put up eight hands between them. The waiter allows one.",
+   "no": [
+    "“I've set funeral notices with more life in them,” says a compositor.",
+    "“Cut it,” say the compositors, all four, from habit."
+   ]
+  },
+  {
+   "id": "vauquelin",
+   "era": "1874",
+   "name": "Monsieur Vauquelin",
+   "who": "second-class medal, 1851",
+   "short": "Monsieur Vauquelin",
+   "want": "country",
+   "likes": "talk",
+   "hates": "cheek",
+   "risk": "safe",
+   "look": {
+    "skin": "#e8b896",
+    "hair": "#b8b0a4",
+    "coat": "#2a2a30",
+    "shirt": "#f0ece0",
+    "hat": "#1a1a1e",
+    "beard": true
+   },
+   "announce": "Monsieur Vauquelin (second-class medal, Salon of 1851) has agreed to attend. He'll mention the medal. He admires a well-behaved tree. He likes to have things explained to him, so that he can explain them back.",
+   "match": "“One could walk in it,” says Monsieur Vauquelin, “if one wiped one's feet.”",
+   "yes": "Monsieur Vauquelin raises two fingers. In 1851 that was considered a lot.",
+   "no": [
+    "“Unfinished,” says Monsieur Vauquelin, who has brought the word with him from home.",
+    "Monsieur Vauquelin asks whether you know about his medal."
+   ]
+  },
+  {
+   "id": "aubertin",
+   "era": "1874",
+   "name": "Mademoiselle Aubertin",
+   "who": "who teaches drawing to forty girls",
+   "short": "Mademoiselle Aubertin",
+   "want": "table",
+   "likes": "silence",
+   "hates": "cheek",
+   "risk": "own",
+   "look": {
+    "skin": "#ecc4a4",
+    "hair": "#8a5a30",
+    "coat": "#5a4a5a",
+    "shirt": "#f0ece0",
+    "dress": true,
+    "marks": [
+     "glasses"
+    ]
+   },
+   "announce": "Mademoiselle Aubertin teaches drawing to forty girls at once, from one plaster foot. She asks, if it isn't any trouble, for something that isn't a foot. A jug would do. A pear would be heaven. She has quite enough people talking to her.",
+   "match": "Mademoiselle Aubertin looks for a long time, and then eats something out of her bag.",
+   "yes": "“I shall tell the girls,” says Mademoiselle Aubertin. She looks frightened of what she'll tell them.",
+   "no": [
+    "“See me afterwards,” says Mademoiselle Aubertin, before she can stop herself.",
+    "Mademoiselle Aubertin gives it six out of ten. She's sorry about it at once, and stays sorry."
+   ]
+  },
+  {
+   "id": "cabmen",
+   "era": "1874",
+   "name": "The cabmen",
+   "who": "from the rank outside",
+   "short": "the cabmen",
+   "want": "weather",
+   "likes": "cheek",
+   "hates": "silence",
+   "risk": "own",
+   "look": {
+    "skin": "#d09070",
+    "hair": "#4a3020",
+    "coat": "#4a3a2a",
+    "shirt": "#8a7a60",
+    "hat": "#c8b890",
+    "beard": true
+   },
+   "announce": "The cabmen from the rank outside will have their say. They've sat in every weather there is. They'd like to see some that's happening to somebody else. They expect to be shouted at. They'd worry otherwise.",
+   "match": "“That's a wet Tuesday,” says a cabman. “November. You'd want the second blanket.”",
+   "yes": "The cabmen stamp. With cabmen you have to ask which kind of stamping it is. It's the good kind.",
+   "no": [
+    "“My horse does those,” says a cabman.",
+    "The cabmen go out to see to the horses. All of them. There are two horses."
+   ]
+  },
+  {
+   "id": "marcelin",
+   "era": "1887",
+   "name": "Firmin's cousin Marcelin",
+   "who": "up from the Auvergne for his teeth",
+   "short": "Marcelin",
+   "want": "country",
+   "likes": "silence",
+   "hates": "talk",
+   "risk": "own",
+   "look": {
+    "skin": "#d8a078",
+    "hair": "#5a4028",
+    "coat": "#5a4a30",
+    "shirt": "#d8d0b8",
+    "hat": "#3a3020"
+   },
+   "announce": "Old Firmin's cousin Marcelin is in Paris for his teeth. He has never looked at art on purpose. He misses his field. He can't say much this week, and would rather nobody else did.",
+   "match": "Marcelin points. He can't speak, because of the teeth, but everybody can see that it's his field.",
+   "yes": "Marcelin nods, which hurts, and nods again.",
+   "no": [
+    "Marcelin asks, by signs, whether there's a wall behind it.",
+    "Marcelin puts his hand to his face. It may be the teeth."
+   ]
+  },
+  {
+   "id": "ledoux",
+   "era": "1887",
+   "name": "Madame Ledoux",
+   "who": "a widow, who buys",
+   "short": "Madame Ledoux",
+   "want": "night",
+   "likes": "talk",
+   "hates": "silence",
+   "risk": "all",
+   "look": {
+    "skin": "#e8c0a8",
+    "hair": "#3a3030",
+    "coat": "#1a1a20",
+    "shirt": "#2a2a30",
+    "dress": true
+   },
+   "announce": "Madame Ledoux hasn't slept since the funeral, and that was a long time ago. She knows the night the way other people know their street. She likes to be talked to. She has also been known to buy.",
+   "match": "“Twenty past three,” says Madame Ledoux. “That's exactly twenty past three.”",
+   "yes": "Madame Ledoux puts up her hand, and asks whether it minds stairs.",
+   "no": [
+    "“It's very cheerful,” says Madame Ledoux. She doesn't mean to be cruel.",
+    "Madame Ledoux yawns. She looks delighted; it's the first time in years."
+   ],
+   "buys": true
+  },
+  {
+   "id": "students",
+   "era": "1887",
+   "name": "Six students",
+   "who": "from the École, with a drum",
+   "short": "the students",
+   "want": "faces",
+   "likes": "cheek",
+   "hates": "talk",
+   "risk": "all",
+   "look": {
+    "skin": "#e8b896",
+    "hair": "#7a4a20",
+    "coat": "#3a4a30",
+    "shirt": "#e8e0d0",
+    "hat": "#5a3a50"
+   },
+   "announce": "Six students from the École will be there with a drum. They've been told to draw plaster since October, and would like to see somebody breathe. They respect only rudeness. They have a drum for explanations.",
+   "match": "“It's breathing!” shout the students, and beat the drum until the waiter takes the sticks.",
+   "yes": "Five of the students put their hands up. The sixth is the drum.",
+   "no": [
+    "The students play it a funeral march. They're quite good.",
+    "“Plaster!” shout the students. It's the worst word they know."
+   ]
+  },
+  {
+   "id": "poole",
+   "era": "1925",
+   "name": "Miss Harriet Poole",
+   "who": "of Cleveland, Ohio, with a cheque book",
+   "short": "Miss Harriet Poole",
+   "want": "streets",
+   "likes": "talk",
+   "hates": "cheek",
+   "risk": "safe",
+   "look": {
+    "skin": "#f0c8a8",
+    "hair": "#c89850",
+    "coat": "#a86a78",
+    "shirt": "#f0ece0",
+    "hat": "#d8c8a0",
+    "dress": true
+   },
+   "announce": "Miss Harriet Poole, of Cleveland, Ohio, has eleven days, a cheque book and a list. She'd like to take home a street, if somebody could wrap one. Do explain things. She writes it all down, and she doesn't get jokes till Thursday.",
+   "match": "“Why, that's right outside!” says Miss Poole, and goes out to check, and comes back, and puts her hand up.",
+   "yes": "Miss Poole writes something in her notebook, underlines it, and shows it to everyone. It says YES.",
+   "no": [
+    "“It's very interesting,” says Miss Poole. Somebody translates. It isn't good news.",
+    "Miss Poole asks where one might find a different one."
+   ],
+   "buys": true
+  },
+  {
+   "id": "vasseur",
+   "era": "1925",
+   "name": "Madame Vasseur",
+   "who": "the accordionist's mother",
+   "short": "Madame Vasseur",
+   "want": "faces",
+   "likes": "silence",
+   "hates": "cheek",
+   "risk": "safe",
+   "look": {
+    "skin": "#e0b090",
+    "hair": "#9a948a",
+    "coat": "#5a3a4a",
+    "shirt": "#d8d0c0",
+    "dress": true
+   },
+   "announce": "Madame Vasseur, mother of the accordionist, has sat through everything her son ever played, and has kept an open mind. She cries at weddings, at stations and at dogs. Give her a face to cry at, and don't talk while she's doing it.",
+   "match": "Madame Vasseur is crying. Her neighbour passes her a napkin, looks again, and keeps half of it.",
+   "yes": "“It's not my son,” says Madame Vasseur, “but it's very nice.”",
+   "no": [
+    "Madame Vasseur gets out her knitting. You can hear the needles.",
+    "Madame Vasseur says that her son could have done it, and that she'd have told him not to."
+   ]
+  },
+  {
+   "id": "zed",
+   "era": "1925",
+   "name": "Monsieur Zed",
+   "who": "who signs his manifestos with a number",
+   "short": "Monsieur Zed",
+   "want": "dream",
+   "likes": "cheek",
+   "hates": "talk",
+   "risk": "all",
+   "look": {
+    "skin": "#e8c8b0",
+    "hair": "#1a1a1a",
+    "coat": "#1a1a1e",
+    "shirt": "#e8e8e8",
+    "marks": [
+     "glasses"
+    ]
+   },
+   "announce": "Monsieur Zed (see Manifesto No. 14) is against pictures, against poems, against Sundays, and against this newspaper. He is said to be in favour of fog. If you have an explanation, he's against it.",
+   "match": "“At last,” says Monsieur Zed, deeply moved. “Nothing.”",
+   "yes": "Monsieur Zed puts his hand up, and declares that it's a protest.",
+   "no": [
+    "“I understood it,” says Monsieur Zed. He has never been so insulted.",
+    "Monsieur Zed resigns. Nobody's sure what from."
+   ]
+  },
+  {
+   "id": "delorme",
+   "era": "1929",
+   "name": "Monsieur Delorme",
+   "who": "a broker, with good news from New York",
+   "short": "Monsieur Delorme",
+   "want": "gold",
+   "likes": "talk",
+   "hates": "silence",
+   "risk": "all",
+   "look": {
+    "skin": "#e8b090",
+    "hair": "#4a3828",
+    "coat": "#4a4a58",
+    "shirt": "#f0ece0",
+    "hat": "#3a3a44"
+   },
+   "announce": "Monsieur Delorme, the broker, has had such good news from New York that he's buying everybody's coffee. He likes gold: in the light, in the teeth, he isn't particular. Tell him that it's going up. He'll believe you.",
+   "match": "“It's going up!” says Monsieur Delorme, and buys it a drink.",
+   "yes": "Monsieur Delorme puts up his hand, and then the other one, on credit.",
+   "no": [
+    "“Sell,” says Monsieur Delorme. He's never said it before. He seems to be listening to the sound of it.",
+    "Monsieur Delorme looks at his watch, and then at New York, through the wall."
+   ],
+   "buys": true
+  },
+  {
+   "id": "bakers",
+   "era": "1929",
+   "name": "The night shift",
+   "who": "from the bakery",
+   "short": "the bakers",
+   "want": "early",
+   "likes": "silence",
+   "hates": "talk",
+   "risk": "own",
+   "look": {
+    "skin": "#f0d0b8",
+    "hair": "#d8d0c0",
+    "coat": "#f0ece4",
+    "shirt": "#f8f4ec",
+    "hat": "#f4f0e8"
+   },
+   "announce": "The night shift from the bakery will call in on their way to work. They've seen every sunrise since the Armistice, and nobody has ever asked them about it. They fall asleep if you explain.",
+   "match": "“Ten to five,” says the head baker. “The milk's late.” All the bakers nod.",
+   "yes": "The bakers put up their hands. There's a small white cloud.",
+   "no": [
+    "Two of the bakers have gone to sleep standing up. The third says it isn't the work. It's partly the work.",
+    "“It wants another hour,” says the head baker."
+   ]
+  },
+  {
+   "id": "two_surrealists",
+   "era": "1929",
+   "name": "Two surrealists",
+   "who": "who aren't speaking to each other",
+   "short": "the surrealists",
+   "want": "dream",
+   "likes": "cheek",
+   "hates": "talk",
+   "risk": "all",
+   "look": {
+    "skin": "#e8c0a0",
+    "hair": "#2a1a10",
+    "coat": "#3a2a4a",
+    "shirt": "#e8e0d0"
+   },
+   "announce": "Two surrealists who aren't speaking will attend, separately, at the same table. Each of them wants to dream tonight, and has asked that the other shouldn't. Bring something that couldn't happen, and be rude about it.",
+   "match": "Both surrealists say “I dreamt that” at the same time. It's the first thing they've agreed on since March.",
+   "yes": "One surrealist votes yes. The other votes yes too, so that it won't look like agreement.",
+   "no": [
+    "“Reasonable,” says one surrealist. The other covers his eyes.",
+    "The surrealists look at each other. It's as bad as that."
+   ]
+  },
+  {
+   "id": "oriol",
+   "era": "1947",
+   "name": "Madame Oriol",
+   "who": "from the ration office",
+   "short": "Madame Oriol",
+   "want": "table",
+   "likes": "silence",
+   "hates": "cheek",
+   "risk": "safe",
+   "look": {
+    "skin": "#e0b498",
+    "hair": "#6a5a50",
+    "coat": "#5a6058",
+    "shirt": "#d8d4c8",
+    "dress": true,
+    "marks": [
+     "glasses"
+    ]
+   },
+   "announce": "Madame Oriol, of the ration office, hasn't stamped a ham since 1940. She doesn't want to talk about it. She'd like to see something on a plate, and to be left alone with it for a minute.",
+   "match": "Madame Oriol feels in her bag for the stamp, and has to be reminded where she is.",
+   "yes": "“Category A,” says Madame Oriol. Nobody has ever been given Category A.",
+   "no": [
+    "“Come back with the other form,” says Madame Oriol.",
+    "Madame Oriol closes the hatch. She doesn't have a hatch with her. You can hear it close."
+   ]
+  },
+  {
+   "id": "cellar_band",
+   "era": "1947",
+   "name": "The band from the cellar",
+   "who": "before work",
+   "short": "the band",
+   "want": "night",
+   "likes": "cheek",
+   "hates": "talk",
+   "risk": "all",
+   "look": {
+    "skin": "#8a5a3a",
+    "hair": "#1a1210",
+    "coat": "#3a3a5a",
+    "shirt": "#e8e0d0",
+    "hat": "#2a2a30"
+   },
+   "announce": "The band from the cellar will stop by before work, which for them is breakfast. They like it dark, they like it loud, and they don't like it explained.",
+   "match": "“That's two in the morning, in B flat,” says the trumpet.",
+   "yes": "The band says yes, one after another, with the drummer slightly late.",
+   "no": [
+    "The band plays you what it thinks of it. It's eight bars, and they all go down.",
+    "“Needs a middle,” says the bass player. It's the only thing he's said this year."
+   ]
+  },
+  {
+   "id": "philosophers",
+   "era": "1947",
+   "name": "A philosophy class",
+   "who": "eleven of them, sharing one coffee",
+   "short": "the philosophers",
+   "want": "faces",
+   "likes": "talk",
+   "hates": "silence",
+   "risk": "own",
+   "look": {
+    "skin": "#e8c0a0",
+    "hair": "#3a2a20",
+    "coat": "#4a4438",
+    "shirt": "#c8c0b0",
+    "marks": [
+     "glasses",
+     "scarf"
+    ]
+   },
+   "announce": "Eleven students of philosophy will share one coffee and form one opinion. They want to see other people, so as to know whether they themselves exist. Explain yourself at length. They've nowhere warm to go.",
+   "match": "“Somebody else!” say the philosophers, and everyone shakes hands.",
+   "yes": "The philosophers vote. It's seven for, three against, and one who won't choose, which, as they tell him, is a choice.",
+   "no": [
+    "“It's there,” say the philosophers. “It's simply there.” They look at you as if you'd left it on the stairs.",
+    "The philosophers ask who made the coffee."
+   ]
+  },
+  {
+   "id": "pradel",
+   "era": "1971",
+   "name": "Monsieur Pradel",
+   "who": "from the Ministry, who's lost",
+   "short": "Monsieur Pradel",
+   "want": "streets",
+   "likes": "talk",
+   "hates": "cheek",
+   "risk": "safe",
+   "look": {
+    "skin": "#e8b896",
+    "hair": "#6a6058",
+    "coat": "#5a5a60",
+    "shirt": "#f0f0ec",
+    "marks": [
+     "glasses"
+    ]
+   },
+   "announce": "Monsieur Pradel, from the Ministry, was looking for a different building. He has agreed to stay until somebody finds it. He'd like to see a street, if possible with its name on it. Kindly make your remarks slowly, for the report.",
+   "match": "“I know that street!” says Monsieur Pradel. “I was there at two o'clock. And at three. And at four.”",
+   "yes": "Monsieur Pradel approves it, in triplicate.",
+   "no": [
+    "“The Ministry takes note,” says Monsieur Pradel, and puts his pen away.",
+    "Monsieur Pradel asks whether this is the way out."
+   ]
+  },
+  {
+   "id": "fernand",
+   "era": "1971",
+   "name": "Fernand",
+   "who": "forty years a porter at Les Halles",
+   "short": "Fernand",
+   "want": "early",
+   "likes": "silence",
+   "hates": "talk",
+   "risk": "own",
+   "look": {
+    "skin": "#d89878",
+    "hair": "#a8a098",
+    "coat": "#3a4a6a",
+    "shirt": "#c8c0b0",
+    "hat": "#5a5040",
+    "beard": true
+   },
+   "announce": "Fernand carried crates at Les Halles for forty years, from midnight till breakfast. The market has gone to Rungis, and he still wakes up for it. Show him a morning. He isn't a great talker, and he doesn't trust one.",
+   "match": "“You can smell that,” says Fernand. Everybody leans in. He's right, you can, nearly.",
+   "yes": "Fernand lifts it off the nail to see what it weighs, and puts it back. “There's something in it,” he says.",
+   "no": [
+    "“Nothing in it,” says Fernand, who'd know.",
+    "Fernand holds it out at arm's length. He held everything like that, and it was all heavier."
+   ]
+  },
+  {
+   "id": "commune",
+   "era": "1971",
+   "name": "Nine people and a goat",
+   "who": "from a farm in the Ardèche",
+   "short": "the people with the goat",
+   "want": "country",
+   "likes": "cheek",
+   "hates": "silence",
+   "risk": "all",
+   "look": {
+    "skin": "#e0b090",
+    "hair": "#8a5a30",
+    "coat": "#a86a40",
+    "shirt": "#d8b060",
+    "beard": true
+   },
+   "announce": "Nine people have come from a farm in the Ardèche to see what became of Paris. They're against property and in favour of trees. They like people who say what they think. They vote by sitting down. The goat has the casting vote.",
+   "match": "All nine of them sit down. So does the goat.",
+   "yes": "Eight of them sit down. The ninth is holding the goat, and says he's sitting down inside.",
+   "no": [
+    "“It's a bit, like, finished,” they say.",
+    "The goat eats a corner of it. They ask you not to read anything into that."
+   ]
+  }
+ ],
+ "looks": {
+  "painter": {
+   "skin": "#e8b896",
+   "hair": "#5a3a20",
+   "coat": "#4a5a6a",
+   "shirt": "#d8d0c0",
+   "hat": "#2a2420",
+   "beard": true
+  },
+  "butcher": {
+   "skin": "#e89880",
+   "hair": "#3a2a20",
+   "coat": "#e8e4dc",
+   "shirt": "#f4f0e8"
+  },
+  "back": {
+   "skin": "#d8a888",
+   "hair": "#4a4038",
+   "coat": "#5a5048",
+   "shirt": "#a8a090",
+   "hat": "#4a4640"
+  },
+  "matches": {
+   "skin": "#ecc4a4",
+   "hair": "#a06a38",
+   "coat": "#7a5a6a",
+   "shirt": "#e0d8c8",
+   "dress": true
+  }
+ },
+ "names": {
+  "painter": "The painter at the next table",
+  "butcher": "The butcher",
+  "back": "Somebody at the back",
+  "matches": "A stranger"
+ },
+ "voices": {
+  "painter": {
+   "yes_all": [
+    "“I'd have given up halfway,” says the painter at the next table. “I'm glad you didn't.”",
+    "The painter at the next table has stopped smiling, which is how you can tell.",
+    "“You'll never do that again,” says the painter at the next table. He means it kindly. He also means it.",
+    "The painter at the next table gets up to have a closer look, and forgets to go back to his drink.",
+    "“Who taught you that?” asks the painter at the next table, and doesn't believe the answer."
+   ],
+   "yes": [
+    "“It's honest,” says the painter at the next table, who owes money to everyone in the room.",
+    "The painter at the next table puts his hand up without turning round. He looked when you weren't looking.",
+    "“There's a bit in the corner I'd steal,” says the painter at the next table. By Tuesday he has.",
+    "The painter at the next table says that it isn't bad. He has never said that before ten o'clock.",
+    "The painter at the next table looks at it with one eye shut, and then with the other. It passes both.",
+    "“I'd have gone on,” says the painter at the next table, “and spoilt it.”"
+   ],
+   "no_safe": [
+    "“Very nice,” says the painter at the next table. He couldn't have said anything worse.",
+    "“I know that one,” says the painter at the next table. “I did that one. I burnt it.”",
+    "“My aunt would love that,” says the painter at the next table. His aunt has a house full of them.",
+    "The painter at the next table asks where one buys them.",
+    "“It's very finished,” says the painter at the next table, the way one says it of a candle."
+   ],
+   "no": [
+    "“Nearly,” says the painter at the next table.",
+    "The painter at the next table is looking at his shoes. They aren't finished either.",
+    "“You were tired,” says the painter at the next table. He isn't asking.",
+    "The painter at the next table says that he'd keep the nail.",
+    "“It's an idea,” says the painter at the next table. “Bring it back when it's something else.”",
+    "The painter at the next table is about to say something, and orders instead."
+   ]
+  },
+  "butcher": {
+   "yes_safe": [
+    "“I'd have that in the shop,” says the butcher. “Over the veal.”",
+    "“You can tell what it's meant to be,” says the butcher. “Somebody's taken trouble.”",
+    "“Now that,” says the butcher, “is one you could have with a meal.”",
+    "“You know where you are with that,” says the butcher. “You're here.”",
+    "The butcher would like to know whether it comes in a larger size."
+   ],
+   "yes": [
+    "“I don't know anything about it,” says the butcher, with his hand up.",
+    "The butcher puts his hand up, sees that he's the only butcher who has, and leaves it there.",
+    "“I've seen worse go for more,” says the butcher.",
+    "The butcher says that there's something in it, and that he'd know what if he could turn it over.",
+    "“My wife will ask me what I saw,” says the butcher, “and I shan't be able to tell her.” He puts his hand up all the same.",
+    "The butcher puts up a hand. It's a very large hand. The waiter counts it once, after some thought."
+   ],
+   "no_all": [
+    "“Is it hurt?” asks the butcher.",
+    "“I've dropped things that landed better,” says the butcher.",
+    "“Does it do that all night?” asks the butcher.",
+    "The butcher asks if anybody would mind the window being opened.",
+    "“I'd have stopped that,” says the butcher, “with something heavy.”"
+   ],
+   "no": [
+    "“I'd want a bit taken off,” says the butcher.",
+    "The butcher weighs it up. It comes out light.",
+    "“I've nothing against it,” says the butcher, and moves his chair further off.",
+    "The butcher says that he'd need to see it in daylight. It's been tried in daylight.",
+    "“Mostly bone,” says the butcher.",
+    "The butcher says there's a time and a place, that this is both, and no."
+   ]
+  },
+  "back": {
+   "yes": [
+    "Somebody at the back can't see, and votes for it on the strength of the others.",
+    "“What is it? What is it?” says somebody at the back, with both hands up.",
+    "Somebody at the back has been asleep, wakes up, sees hands, and adds one.",
+    "“Well, I like it,” says somebody at the back, to nobody, in the dark.",
+    "Somebody at the back gets up on a chair to see. The chair votes against. He votes for.",
+    "Somebody at the back says that it reminds him of his mother, and has to go and stand outside for a minute."
+   ],
+   "no": [
+    "Somebody at the back was going to put a hand up, looks round, and scratches an ear with it.",
+    "“Shame,” says somebody at the back, who hasn't seen it.",
+    "Somebody at the back asks when the music starts.",
+    "Somebody at the back had a hand up, but it was for the bill.",
+    "“Sit down!” says somebody at the back, to a person who is sitting down.",
+    "Somebody at the back says that he could have done that, and is asked why he hasn't."
+   ]
+  },
+  "friend": {
+   "yes": [
+    "{friend} has had a hand up since before you hung it.",
+    "“That's my friend,” says {friend} to a man who hadn't asked.",
+    "{friend} puts a hand up, and then puts up the hand of the man in the next chair.",
+    "{friend} claps, alone. It's a terrible sound, and it goes on until there are two of them.",
+    "{friend} says “There,” as if it had been a long argument.",
+    "{friend} had promised to be fair, and has a hand up before you've finished.",
+    "{friend} tells everybody which part was done while {friend} was out fetching the bread."
+   ],
+   "no": [
+    "{friend} is looking hard at the sugar. You'll hear about it later, kindly.",
+    "“I liked the last one,” says {friend}, which is what friends say.",
+    "{friend} asks whether you've been sleeping.",
+    "“It's very you,” says {friend}, and pats your sleeve.",
+    "{friend} drops a spoon just as they're voting, and is some time under the table."
+   ]
+  },
+  "matches": {
+   "yes": [
+    "A woman who only came in for matches puts her hand up on the way out.",
+    "A woman who only came in for matches says “Oh!” and forgets the matches.",
+    "A woman who only came in for matches says that her sister has to see this, and comes back with her sister.",
+    "A woman who only came in for matches lights one, to see it better."
+   ],
+   "no": [
+    "A woman who only came in for matches looks at it, and asks for the matches.",
+    "A woman who only came in for matches laughs, and then sees that nobody else has.",
+    "A woman who only came in for matches says that it isn't her place to say. Then it is.",
+    "A woman who only came in for matches asks whether it's like this every Saturday."
+   ]
+  }
+ },
+ "words": {
+  "silence": {
+   "label": "Hang it up and say nothing",
+   "did": "You hang it up, step back and say nothing. It's very hard to do."
+  },
+  "talk": {
+   "label": "Explain it",
+   "did": "You explain it. Then you explain the explanation. Somebody orders another."
+  },
+  "cheek": {
+   "label": "Insult them first",
+   "did": "“It's wasted on you,” you tell the room, “but the nail was free.”"
+  }
+ },
+ "liked": [
+  "{judge} liked that.",
+  "You can see {judge} warming to you."
+ ],
+ "hated": [
+  "It was the wrong thing to say in front of {judge}.",
+  "You feel {judge} getting colder from here."
+ ],
+ "first": [
+  "The nail by the door",
+  "{waiter} has banged a nail into the wall by the café's door. “Saturdays,” says {waiter}, “somebody hangs up something they've made, and the rest of us say what we think. It's cheaper than a band. On Sundays we print the result.” There's a newspaper. It has one page.\n\nThis Saturday: {announce}"
+ ],
+ "reminder": "Tonight at the café: {judge} at the nail, hoping for {want}.",
+ "hands_words": [
+  "no hands",
+  "one hand",
+  "two hands",
+  "three hands",
+  "four hands",
+  "five hands"
+ ],
+ "heads": {
+  "5": [
+   "Five hands for “{title}”",
+   "{name} fills the café",
+   "The nail has never held so much",
+   "All five. We counted twice",
+   "{name} is asked to do it again, and sits down"
+  ],
+  "4": [
+   "Four hands for “{title}”",
+   "{name} nearly has the whole room",
+   "A very good Saturday for the nail",
+   "Four. The fifth was holding a glass",
+   "“{title}” wins over everyone but one, who's being spoken to"
+  ],
+  "3": [
+   "“{title}” carries it by a hand",
+   "{name} wins a short war, three to two",
+   "The hands have it, and are buying",
+   "“{title}” gets in by the kitchen door",
+   "Three to two. There'll be letters"
+  ],
+  "2": [
+   "Two hands for “{title}”, and some coughing",
+   "{name} divides the café. It divides badly",
+   "Respectful silence. Also the other kind",
+   "Two for, three at the bar",
+   "“{title}” has friends. We counted them"
+  ],
+  "1": [
+   "One hand for “{title}”. We've found out whose",
+   "{name} has a supporter",
+   "The nail holds. Opinion doesn't",
+   "A hand goes up. It may have been a yawn",
+   "“{title}” isn't alone, by one"
+  ],
+  "0": [
+   "No hands for “{title}”",
+   "{name} hangs alone",
+   "The nail regrets",
+   "“{title}” has a quiet evening",
+   "Nobody. But nobody went home either"
+  ]
+ },
+ "hung": {
+  "painting": "On Saturday night {name} hung a picture on the nail and called it “{title}”.",
+  "poem": "On Saturday night {name} pinned a poem to the nail and read it out. It's called “{title}”.",
+  "song": "On Saturday night {name} pinned a song to the nail and played it, twice. It's called “{title}”.",
+  "manuscript": "On Saturday night {name} pinned up a page of a novel called “{title}”. The rest of it stayed at home, heavily.",
+  "story": "On Saturday night {name} read us a story called “{title}”, to the end, although the soup was getting cold.",
+  "collection": "On Saturday night {name} hung up a picture by somebody else, “{title}”, and dared us to say who'd paid too much."
+ },
+ "close": {
+  "safe_yes": [
+   "It's a {work} nobody could object to, and nobody much did. We've been trying to remember it all morning.",
+   "Well made, well meant, well received. We think there was a tree.",
+   "It was exactly what was wanted. It has already gone a little soft at the edges.",
+   "There was nothing wrong with it. We looked.",
+   "Everybody was pleased, and went home early."
+  ],
+  "safe_no": [
+   "It took no risks, and neither did we.",
+   "It asked for our approval, and we said that we'd let it know.",
+   "It did everything that was asked of it. Nobody had asked.",
+   "It was quite correct. So is the timetable.",
+   "We've seen it before, and it was shorter."
+  ],
+  "own_yes": [
+   "It could only have been by {name}. That used to be a complaint.",
+   "You'd know it for {name}'s from across the road, and people crossed.",
+   "{name} did what {name} does. This time it was Saturday, and we were in.",
+   "We'd asked for nothing like it, and we'd like another.",
+   "It still had its working clothes on. So had we."
+  ],
+  "own_no": [
+   "It could only have been by {name}. We'll leave it there.",
+   "{name} has a way of doing things. This is one of the things.",
+   "It was sincere. A good deal is.",
+   "There's a better one inside it. We hope that {name} goes back in for it.",
+   "{name} will be back. The nail isn't going anywhere."
+  ],
+  "all_yes": [
+   "It could have gone very wrong. We'll still be thinking of it when we've forgotten the others.",
+   "Nobody has the least idea how it was done, and that includes {name}.",
+   "We don't know what it was. We've stopped asking, and sat down.",
+   "Somebody said that it oughtn't to be allowed. We're glad we saw it first.",
+   "It shouldn't have worked. We've been back to look, and it still does."
+  ],
+  "all_no": [
+   "They laughed at it for an hour. We notice that nobody changed the subject.",
+   "It was terrible. Three people have asked us what time it can be seen.",
+   "It fell from a great height. One has to get up there first.",
+   "Nobody put a hand up, and nobody went home.",
+   "We'd like it known that we were there."
+  ],
+  "collection_yes": [
+   "{name} has an eye, and didn't mind lending it to us.",
+   "We'd have walked past it. That's the difference between {name} and us.",
+   "We asked what it cost. {name} told us what it was worth, which took longer.",
+   "Whoever made it ought to be told. {name} says that they've been paid, which is the same thing."
+  ],
+  "collection_no": [
+   "{name} says that we'll be sorry in thirty years. We'll be sorry for something.",
+   "There's no accounting for taste, but {name} has the receipt.",
+   "It's said to be very important. It looked as if it knew.",
+   "{name} took it home in a blanket. It was the blanket people asked about."
+  ]
+ },
+ "nobody": [
+  "Nobody hung anything on Saturday, so we judged the nail. Four hands.",
+  "Nobody hung anything on Saturday. {waiter} hung a coat on it. It was thought derivative.",
+  "The nail was empty on Saturday. Several people said it was the best yet.",
+  "Nothing on the nail on Saturday. The judge gave an opinion anyway, and was asked to leave.",
+  "Nothing was hung on Saturday. A minute's silence was proposed, and lasted nine seconds.",
+  "The nail had the evening off on Saturday, and so did we. This is the whole of the news."
+ ],
+ "again": "“Again?” say two people at once.",
+ "new_friend": [
+  "{who}, who has never once said good morning to you, has moved a chair to your table.",
+  "{who} was in the café on Saturday. {who} would like to have been the first to say so, and sits down.",
+  "{who} has been telling people that you're old friends, and has come over to make it true.",
+  "{who} asks whether it's always this loud at your table, and sits down to find out.",
+  "“Not bad, Saturday,” says {who}. From {who} that's a speech. There's a chair free, and then there isn't."
+ ],
+ "consoled": [
+  "{who} says that they were all standing in the wrong place.",
+  "{who} says Saturday's crowd once threw a roll at a singing teacher, and that you did better than the roll.",
+  "{who} says that the butcher once voted against the sea.",
+  "{who} has brought you a pastry, and doesn't mention Saturday, loudly."
+ ],
+ "ads": [
+  [
+   0,
+   9999,
+   "LOST, between the counter and the door: one umbrella, black. The finder is asked to be ashamed."
+  ],
+  [
+   0,
+   9999,
+   "FOR SALE: a piano. The stairs aren't included."
+  ],
+  [
+   0,
+   9999,
+   "TO LET: garret. North light. North wind."
+  ],
+  [
+   0,
+   9999,
+   "POET writes love letters, any length. Replies are extra."
+  ],
+  [
+   0,
+   9999,
+   "The gentleman who left his teeth in the glass at table six may have them back. Table six would like its glass."
+  ],
+  [
+   0,
+   9999,
+   "CAT found. Answers to nothing."
+  ],
+  [
+   0,
+   9999,
+   "MODEL seeks work. Can hold any pose except the one where you stand up."
+  ],
+  [
+   0,
+   9999,
+   "WILL EXCHANGE a good overcoat for a good supper. Spring only."
+  ],
+  [
+   0,
+   9999,
+   "SECOND-HAND canvas, used on one side."
+  ],
+  [
+   0,
+   9999,
+   "LESSONS in perspective. Room at the far end of a very long corridor."
+  ],
+  [
+   0,
+   9999,
+   "The management has seen the drawing on table four, and would like to know who she is."
+  ],
+  [
+   0,
+   9999,
+   "SOUP. The recipe hasn't changed. We've had the letters."
+  ],
+  [
+   0,
+   9999,
+   "WANTED: quiet room, for a trombonist's neighbour."
+  ],
+  [
+   0,
+   9999,
+   "FOUND: one glove, left. Will exchange for right."
+  ],
+  [
+   0,
+   9999,
+   "The person who has been writing “soon” on the walls of the corridor is asked to say when."
+  ],
+  [
+   0,
+   1890,
+   "GENTLEMAN with a ladder would like to meet a lamplighter without one."
+  ],
+  [
+   1880,
+   1930,
+   "We now have a TELEPHONE. We're waiting for somebody else to get one."
+  ],
+  [
+   1920,
+   1935,
+   "TANGO taught. Bring your own regret."
+  ],
+  [
+   1920,
+   1935,
+   "AMERICAN wishes to meet Frenchman with a view to misunderstanding."
+  ],
+  [
+   1945,
+   1950,
+   "REAL COFFEE, Tuesday, from ten until ten past."
+  ],
+  [
+   1945,
+   1950,
+   "WILL SWAP two tyres for one bicycle."
+  ],
+  [
+   1968,
+   1975,
+   "The revolution has been moved to the back room, because of the billiards."
+  ],
+  [
+   1968,
+   1975,
+   "GUITAR for sale. Knows four chords. Owner knows three."
+  ]
+ ],
+ "paper": {
+  "name": "LE CLOU",
+  "motto": "One nail. Every Saturday.",
+  "price": {
+   "1872": "5 centimes",
+   "1874": "5 centimes",
+   "1887": "5 centimes",
+   "1925": "25 centimes",
+   "1929": "25 centimes",
+   "1947": "4 francs",
+   "1971": "50 centimes"
+  }
+ }
+}

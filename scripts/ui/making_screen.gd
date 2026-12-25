@@ -14,6 +14,7 @@ const Tunes = preload("res://scripts/systems/tunes.gd")
 const Composer = preload("res://scripts/art/view_composer.gd")
 const Painter = preload("res://scripts/art/canvas_painter.gd")
 const Sitters = preload("res://scripts/art/sitters.gd")
+const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 
 const SIDE := 262.0            # width of the column with the choices
 const FRAME := Vector2(328, 252)
@@ -199,7 +200,11 @@ func _begin_picture() -> void:
 	if kind == "sketch":
 		_side.add_child(_text("Hold up your thumb. What will you keep?", 8))
 	else:
-		_side.add_child(_text(String(Making.state().get("say", "")), 8))
+		var first: bool = String(FirstSteps.step().get("id", "")) == "make"   # day 248
+		_side.add_child(_text(String(FirstSteps.cfg()["making"] if first else Making.state().get("say", "")), 8))
+		var good: String = load("res://scripts/systems/bargain.gd").stretch_line()   # day 245
+		if good != "":
+			_side.add_child(_text(good, 7, FITS))
 	if _subjects.size() > 1:
 		_turner("subject", _turn_subject)
 	_turner("cam", _turn_cam)

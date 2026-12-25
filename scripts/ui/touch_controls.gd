@@ -90,7 +90,7 @@ static func _disc(col: Color) -> ImageTexture:
 ## Hidden behind menus too, which you tap directly, but not in the café shift or a demon fight.
 func _refresh() -> void:
 	var in_level := not get_tree().get_nodes_in_group("art_level").is_empty()
-	var on: bool = Game.running and InputMode.show_touch()
+	var on: bool = (Game.running or in_level) and InputMode.show_touch()   # day 246: a past life's exhibition, from the title
 	visible = on and (Game.ui_lock == 0 or in_level)
 	layout_wanted.emit(on)
 

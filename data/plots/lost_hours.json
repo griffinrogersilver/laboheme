@@ -1,15 +1,15 @@
 {
  "id": "lost_hours",
- "title": "The Lost Hours",
+ "title": "What Survives",
  "character": "any",
  "announce_at_start": true,
- "summary": "A café that exists in every era, a keeper named Ondine, and a grey gentleman who steals the hours that make art possible. The game's own story — not history's.",
- "ending_title": "The Lost Hours",
+ "summary": "A café that stands in every year, a keeper with a ledger, and a woman nobody remembers. You can't change history. You can change what it keeps. The game's own story, not history's.",
+ "ending_title": "What Survives",
  "steps": [
   {
    "id": "door",
-   "title": "The café that shouldn't exist",
-   "intro": "Behind a door you are sure wasn't there yesterday, on the lower boulevard, a sign reads CAFÉ DES HEURES PERDUES. The clock above the door has thirteen numbers.",
+   "title": "The café that wasn't there yesterday",
+   "intro": "On the lower boulevard there's a door you'd swear wasn't there yesterday. CAFÉ DES HEURES PERDUES, says the glass. The clock above it has thirteen numbers, and is right.",
    "objective": "Visit the Café des Heures Perdues and talk to Ondine.",
    "conditions": [
     {
@@ -26,7 +26,7 @@
     }
    ],
    "dialogue": {
-    "ondine": "You can see my door? Then you're one of us — someone who notices. Sit. Someone has been stealing hours from Paris, and I need help getting them back."
+    "ondine": "You can see the door? Good. Most people see a wall. Sit down, and tell me what you notice about that one."
    },
    "rewards": {
     "flags": [
@@ -37,13 +37,13 @@
      "inspiration": 15
     }
    },
-   "outro": "Ondine explains: every work of art is made of hours — hours of attention, longing and hunger. A man called Monsieur Tic-Tac has been collecting them in his pocket watch, and artists in every era wake up empty. The great clock behind her counter lets you step between the years. “Bring the hours back,” she says, “by making things that matter.”\n\n(The clock is now open: use “Step through the great clock” at the Café des Heures Perdues to travel between eras.)"
+   "outro": "The wall behind the counter is covered in pale rectangles, where pictures used to be.\n\n“Each of those was the best thing somebody ever did,” says Ondine. “I can't bring them back. What happened has happened: the wars, the dates, who painted what. All that is written down, and it stays written. But there's room round the edges. What you make yourself, nobody has written down yet. It will get as far as 1971, or it won't.”\n\nShe nods at the great clock. “That will take you to look.”\n\n(The clock is open: “Step through the great clock” at the Café des Heures Perdues takes you to another Paris.)"
   },
   {
    "id": "first_hour",
-   "title": "The first lost hour",
-   "intro": "Ondine says that anything made with real attention releases an hour back into the city.",
-   "objective": "Create any work of art, then tell Ondine.",
+   "title": "Something of your own",
+   "intro": "“Make something,” says Ondine. “It needn't be good. It needs to be yours.”",
+   "objective": "Make any work of art, then tell Ondine.",
    "conditions": [
     {
      "type": "counter",
@@ -59,7 +59,7 @@
     }
    ],
    "dialogue": {
-    "ondine": "There — I felt it. One hour, back where it belongs. Tic-Tac will have felt it too."
+    "ondine": "There. Now it exists, which is the easy half. Who's going to look after it?"
    },
    "rewards": {
     "money": 5,
@@ -68,13 +68,13 @@
     },
     "rep": 2
    },
-   "outro": "The clock's hands tremble. Somewhere, a stuck painter picks up a brush."
+   "outro": "She gets down a ledger as thick as a paving stone and writes one line in it. “Your things will leave you,” she says. “You'll sell them, and give them away, and pay for soup with them. Whose hands they end up in matters more than whether they were any good. I've seen masterpieces go under a leaking pipe.”\n\n(The Works page of your journal now follows what has left your hands, and says how likely it is to last.)"
   },
   {
    "id": "through",
-   "title": "Through the clock",
-   "intro": "“The hours were stolen from every year,” says Ondine. “You must make things in more than one Paris.”",
-   "objective": "Step through the clock into another era and create something there.",
+   "title": "The other side of the clock",
+   "intro": "“Go and see,” says Ondine. “Take something to do. It's a long way, and it takes no time at all.”",
+   "objective": "Step through the clock into another era and make something there.",
    "conditions": [
     {
      "type": "counter",
@@ -95,33 +95,33 @@
     },
     "career_xp": 30
    },
-   "outro": "The years fold like a fan. It is the same river with other people beside it, arguing about art in other words. Your work belongs here too."
+   "outro": "It's the same river, with other people beside it arguing about art in other words. Out of vanity, you ask after something you made. Nobody has heard of it. Then again, nobody has heard of most things."
   },
   {
    "id": "grey",
-   "title": "The grey gentleman",
-   "intro": "A man in grey has been seen in the park, in every year, never ageing, always checking his watch.",
-   "objective": "Find Monsieur Tic-Tac in the park and speak with him twice.",
+   "title": "The woman in the park",
+   "intro": "There's a woman in the park with a portfolio under her arm, tied up with a bootlace. You asked the man who rents the chairs about her. He said: what woman?",
+   "objective": "Find the woman in the park and speak with her twice.",
    "conditions": [
     {
      "type": "counter",
-     "key": "talk:tictac",
+     "key": "talk:personne",
      "delta": 2,
-     "label": "Speak with Monsieur Tic-Tac"
+     "label": "Speak with the woman in the park"
     }
    ],
    "dialogue": {
-    "tictac": "So you're Ondine's new errand-runner. Paris was perfect, once, for one evening. I simply intend to keep it so. Stop making things. Things change."
+    "personne": "You're looking straight at me. People don't. I painted for thirty-one years. There was a fire, then a flood, then a nephew with a van. There isn't a line about me anywhere. I've looked."
    },
    "rewards": {
     "rep": 3
    },
-   "outro": "His watch ticks louder than any watch should. Inside, for a moment, you glimpse thousands of tiny glowing moments — stolen afternoons and midnights. He snaps it shut and walks away without hurrying."
+   "outro": "A page of somebody's song comes over the grass. She catches it, reads it through, and puts it in the portfolio.\n\n“Nobody was using it,” she says.\n\nAt the gate you find you never asked her name, and that you can't say what colour her coat was. Ondine can. “Madame Personne,” she says. “She isn't wicked. She comes for whatever nobody is looking after.”"
   },
   {
    "id": "friends",
-   "title": "Friends across time",
-   "intro": "“He steals hours from lonely people first,” says Ondine. “Lonely people don't notice.”",
+   "title": "Somebody who'd notice",
+   "intro": "“Do you know what she can't pick up?” says Ondine. “Anything that would be missed.”",
    "objective": "Talk with people six times, and become friends with Ondine (25).",
    "conditions": [
     {
@@ -142,12 +142,12 @@
     },
     "money": 10
    },
-   "outro": "Every conversation loosens Tic-Tac's grip a little. Hours, it turns out, are also made of people."
+   "outro": "What lasts isn't always the best. It's what somebody couldn't bring themselves to throw out: a landlady, a printer, a friend who moved eleven times and carried it every time. You've begun to look at people as if they were good dry cupboards."
   },
   {
    "id": "name",
-   "title": "A name in Paris",
-   "intro": "To fight a man who wants time to stop, become someone the city cannot forget.",
+   "title": "A name is a handle",
+   "intro": "“A name helps,” says Ondine. “It gives people something to pick you up by.”",
    "objective": "Reach reputation 25.",
    "conditions": [
     {
@@ -158,13 +158,13 @@
    "rewards": {
     "career_xp": 60
    },
-   "outro": "People start to recognise you in more than one century. Ondine laughs: “That's how you fight him — you become impossible to forget.”"
+   "outro": "A man you've never met gets your name nearly right. Across the grass, Madame Personne claps, twice, with her gloves on."
   },
   {
    "id": "seventh",
-   "title": "The seventh hour",
-   "intro": "One last hour is locked inside the watch, and only a true masterwork can pull it out.",
-   "objective": "Create a masterwork (quality 70 or more).",
+   "title": "A nail in the wall",
+   "intro": "Ondine has knocked a nail into the middle of the pale rectangles. “For something worth the trouble,” she says. “Take your time. I've plenty.”",
+   "objective": "Make a work of quality 70 or more.",
    "conditions": [
     {
      "type": "counter",
@@ -177,25 +177,25 @@
     "rep": 5,
     "money": 30
    },
-   "outro": "The moment you finish, every clock in Paris strikes at once. In the park, Tic-Tac's watch cracks across its face. That evening Ondine sends for you."
+   "outro": "You bring it in under your coat, and it goes up on the nail. When you turn round, Madame Personne is standing behind you in a wet coat, with her portfolio. She's looking at it the way people look at bread."
   },
   {
    "id": "choice",
-   "title": "The clock's choice",
-   "intro": "Ondine holds Tic-Tac's cracked watch. “It holds every perfect moment Paris ever had. We can release them, and time goes on — messy, cruel, alive. Or we keep them safe, and Paris stays beautiful and never changes again. You choose.”",
-   "objective": "At the Café des Heures Perdues, decide what to do with the watch.",
+   "title": "The brass plate",
+   "intro": "Under your work there's a small brass plate with nothing on it. Ondine has the engraver's tool.\n\n“One plate,” she says. “It could carry your name. That one would never be lost; I'd see to it. Or it could carry hers.”\n\nMadame Personne studies the floor. She hasn't asked. She would never ask.",
+   "objective": "At the Café des Heures Perdues, decide whose name goes on the plate.",
    "conditions": [
     {
      "type": "any",
-     "label": "Make your choice",
+     "label": "Cut a name into the plate",
      "of": [
       {
        "type": "flag",
-       "flag": "ending_free"
+       "flag": "ending_named"
       },
       {
        "type": "flag",
-       "flag": "ending_frozen"
+       "flag": "ending_kept"
       }
      ]
     }
@@ -203,30 +203,34 @@
    "actions": [
     {
      "id": "lh_free",
-     "label": "Open the watch and let the hours go",
+     "label": "Cut her name into the plate",
      "location": "horloge",
      "minutes": 30,
      "once": true,
+     "special": "brass_plate",
+     "item": "named",
      "set_flags": [
-      "ending_free"
+      "ending_named"
      ],
      "story": {
-      "title": "The hours fly",
-      "body": "You open the watch. Ten thousand hours fly out over the rooftops like sparks — into studios, attics and cafés, into 1872 and 1971 and every year between. Paris keeps moving: it will be bombed, rebuilt, sold and loved. Art keeps being made, because time keeps running out."
+      "title": "Honorine Vial",
+      "body": "“What is it?” you ask her. “Your name.”\n\nIt has been so long that she has to look for it. Then she tells you, and you say it back to her and cut it into the brass. It's a long business, and the V is crooked.\n\nShe reads it. She says it aloud. Outside, a man lifts his hat to her, and she stops dead, as if he'd shouted.\n\n“I know every attic in this city,” says Honorine Vial. “I know which ones leak. Leave the rest of yours to me.”\n\n(Your best work goes into the world under another painter's name. Everything else you make is now likelier to last.)"
      }
     },
     {
      "id": "lh_frozen",
-     "label": "Keep the watch and stop the clocks",
+     "label": "Cut your own name into the plate",
      "location": "horloge",
      "minutes": 30,
      "once": true,
+     "special": "brass_plate",
+     "item": "kept",
      "set_flags": [
-      "ending_frozen"
+      "ending_kept"
      ],
      "story": {
-      "title": "The perfect evening",
-      "body": "You close your hand around the watch. Every clock in Paris stops on a golden evening — and nothing new is ever made again. The cafés fill with people who have nothing left to talk about. After a long time, or no time at all, you open the watch anyway. Some perfection is just a prettier kind of ending."
+      "title": "Your own name",
+      "body": "You cut it yourself. It's good brass, and it takes a good line.\n\n“That one's safe,” says Ondine. “Whatever else happens.”\n\nMadame Personne reads the plate, politely, to the end. “It's a very nice name,” she says. She does up the bootlace on her portfolio. By the time you've thought of something to say, there's a wet patch on the floor and nobody standing in it, and you have a feeling that you've left something on a train.\n\n(Your best work will last, under your name. She'll go on coming for what nobody looks after.)"
      }
     }
    ],
@@ -234,7 +238,7 @@
     "unlock": "lost_hours_complete",
     "rep": 10
    },
-   "outro": "Whatever you chose, Ondine pours two cups of tea. “There will be other thieves,” she says. “There are always other thieves. Keep making things.”"
+   "outro": "Ondine pours two cups of tea and, after a moment, gets down a third. “Drink up,” she says. “You've still everything else to make.”"
   }
  ]
 }
