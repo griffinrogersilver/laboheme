@@ -23,8 +23,10 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var spot: Vector2i = world.spots[FirstSteps.target()]
-	var to := Vector2(spot * T) + Vector2(8, 0)
+	var loc := FirstSteps.target()
+	if world == null or world.player == null or not world.spots.has(loc):
+		return   # the train left between one look and the next
+	var to := Vector2(world.spots[loc] * T) + Vector2(8, 0)
 	var cam: Camera2D = world.player.camera
 	var half := get_viewport_rect().size / cam.zoom / 2.0
 	var mid := cam.get_screen_center_position()

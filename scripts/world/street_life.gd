@@ -925,9 +925,10 @@ func _step_trades(delta: float) -> void:
 				(tr["node"] as Sprite2D).flip_h = int(a / 2.0) % 2 == 0   # turning to call out
 		var kind := String(tr["kind"])
 		if not _noted.has(kind) and (tr["node"] as Sprite2D).position.distance_to(player_pos) < 40.0:
+			var fresh := _worth_saying(kind)
 			_noted[kind] = true
 			var line := note_for(kind)
-			if line != "":
+			if line != "" and fresh:
 				Events.toast.emit(line)
 			if kind == "organ_grinder" and get_node_or_null("/root/Audio") != null:
 				get_node("/root/Audio").play_sfx("barrel_organ")   # day 228: he turns the handle as you pass
@@ -1140,7 +1141,20 @@ func _note_once(key: String, line: String) -> void:
 	if _noted.has("night:" + key):
 		return
 	_noted["night:" + key] = true
-	Events.toast.emit(line)
+	if _worth_saying(key):
+		Events.toast.emit(line)
+
+
+## Day 248: the street says a thing once a season. The anglers and the postman had the same line every
+## morning of a life. Kept with the life: Game.counters["said:<era>:<what>"] = the day it was said.
+const AGAIN_AFTER := 14
+
+static func _worth_saying(what: String) -> bool:
+	var k := "said:%s:%s" % [Game.era_id, what]
+	if Game.counters.has(k) and Game.day - int(Game.counters[k]) < AGAIN_AFTER:
+		return false
+	Game.counters[k] = Game.day
+	return true
 
 
 func _step_walkers(delta: float) -> void:

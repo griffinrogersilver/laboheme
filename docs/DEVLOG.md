@@ -915,4 +915,4 @@ Checkpoint 51 (day 204–206): owner's creative choices built (After the Fire li
 Checkpoint 52 (days 205–208): the Gallery, 21 works with encores; the saved version snapshot/day-206-gallery; Colette 1947 decision. 6512/6512 tests; CI green.
 Checkpoints 53–60 (days 209–239): see docs/progress/.
 Checkpoint 61 (days 240–243): the ten ideas, 1, 2, 3, 6 and 7. The version before them is `snapshot/day-239-before-the-ten-ideas`.
-Checkpoint 62 (days 244–247): ideas 9, 10, 5 and 8. The full test run went from 20 minutes to 5.
+Checkpoint 62 (days 244–247): ideas 9, 10, 5 and 8. The full test run went from 20 minutes to 1.
