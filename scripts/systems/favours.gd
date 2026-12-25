@@ -4,6 +4,7 @@ extends RefCounted
 ## you at the cabaret with money. Do it at that place for a little reward and a closer friend.
 ## In the life's own era, and one in each later chapter. Hooked into main.gd on day_started and as an action provider.
 
+const Letters := preload("res://scripts/systems/letters.gd")
 const PATH := "res://data/favours.json"
 const HANDLES := ["do_favour"]
 const EVERY := 6
@@ -53,7 +54,7 @@ static func actions_at(loc_id: String) -> Array:
 	var f := active()
 	if f.is_empty() or String(f["at"]) != loc_id:
 		return []
-	return [{"id": "do_favour", "label": "%s (for %s)" % [f["label"], f["from"]], "special": "do_favour", "location": loc_id, "minutes": 60}]
+	return [{"id": "do_favour", "label": "%s (for %s)" % [f["label"], Letters.mid_sentence(String(f["from"]))], "special": "do_favour", "location": loc_id, "minutes": 60}]
 
 
 static func blocker(_a: Dictionary) -> String:
@@ -73,7 +74,7 @@ static func perform(_a: Dictionary) -> String:
 	var npc := String(f.get("npc", ""))
 	if npc != "":
 		Game.relationships[npc] = clampi(Game.relationship(npc) + FRIENDSHIP, -100, 100)
-	Events.story_card.emit("A favour for %s" % f["from"], String(f["done"]))
+	Events.story_card.emit("A favour for %s" % Letters.mid_sentence(String(f["from"])), String(f["done"]))
 	_all_done()
 	return ""
 

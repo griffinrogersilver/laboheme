@@ -68,6 +68,8 @@ static func announce_current() -> void:
 		elif Data.plots[pid].get("announce_at_start", false):
 			ordered.append(pid)
 	for pid in ordered:
+		if String(Data.plots[pid].get("after", "")) != "":
+			continue   # day 238: a later chapter is announced when the first one ends, not before it begins
 		var step := current_step(pid)
 		if not step.is_empty():
 			Events.story_card.emit(Data.plots[pid]["title"] + " — " + step.get("title", ""), text(step, "intro"))
@@ -215,8 +217,8 @@ static func _complete_step(pid: String, step: Dictionary) -> void:
 		st["done"] = true
 		Game.bump("plot_done:" + pid)
 		Gallery.on_plot_done(pid)   # day 206: a finished life opens its art
-		_announce_later_chapters(pid)
 		Events.story_card.emit(plot["title"] + " — " + step.get("title", ""), body + "\n\n— " + plot.get("ending_title", "The End") + " —")
+		_announce_later_chapters(pid)
 	else:
 		var nxt: Dictionary = steps[int(st["step"])]
 		if body != "":
@@ -347,3 +349,7 @@ static func _announce_later_chapters(done_pid: String) -> void:
 		if p.get("after", "") == done_pid:
 			var era_name: String = Data.era(String(p.get("era", ""))).get("name", p.get("era", ""))
 			Events.toast.emit("Your story goes on in %s: “%s”. Travel there through the café clock." % [era_name, p.get("title", pid)])
+			var step := current_step(pid)
+			var intro := text(step, "intro")
+			if intro != "":
+				Events.story_card.emit(String(p["title"]) + " — " + String(step.get("title", "")), intro)

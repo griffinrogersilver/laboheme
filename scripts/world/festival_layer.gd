@@ -105,7 +105,7 @@ func _draw() -> void:
 			# the custom (1919), wreaths of immortelles before that.
 			for b in world.scene.buildings:
 				if r2.randf() < 0.5:
-					var p := Vector2((int(b["x"]) + r2.randi_range(0, maxi(0, int(b["w"]) - 1))) * T + 3, (int(b["y"]) + int(b["h"])) * T + 1)
+					var p := Vector2((int(b["x"]) + r2.randi_range(0, maxi(0, int(b["w"]) - 1))) * T + 3, (int(b["y"]) + int(b["h"])) * T - 5)   # against the wall, behind the café tables
 					if int(Game.era_id) >= 1919:
 						for k in 3:
 							var q := p + Vector2(k * 6, r2.randi_range(0, 1))

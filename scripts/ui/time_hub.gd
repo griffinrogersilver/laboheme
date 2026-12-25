@@ -69,6 +69,7 @@ func refresh() -> void:
 	var m := Game.minute
 	_time.text = "%02d:%02d" % [m / 60, m % 60]
 	_part.text = part_of_day(m)
+	_part.position.x = SIZE.x - 5.0 - _part.get_minimum_size().x   # day 238: "Afternoon" ran out of the box
 	_day.text = "%s · Day %d" % [TimeSys.weekday().substr(0, 3), Game.day]
 	_season.text = "%s · %s" % [Weather.season(), Weather.current().get("name", Game.weather)]
 	queue_redraw()

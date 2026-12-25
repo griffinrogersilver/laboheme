@@ -192,6 +192,7 @@ func _ready() -> void:
 	test_android_input()
 	test_ground_picture()
 	test_textures_are_shared()
+	test_day_238_fixes()
 	test_resume_file()
 	test_any_screen_shape()
 	test_touch_buttons()
@@ -5307,5 +5308,33 @@ func test_textures_are_shared() -> void:
 	check(Pixel._people.size() <= Pixel.PEOPLE_KEPT, "the crowd's pictures are kept to a limit (%d)" % Pixel._people.size())
 	check(mine[0].get_width() > 0 and Pixel.character_frames({"coat": "#123456"})[0].get_image().get_data() == mine[0].get_image().get_data(), "and anyone painted again looks the same")
 	sl.queue_free()
+	Game.ui_lock = 0
+	Game.running = false
+
+
+## Day 238: what the festival pictures showed up.
+func test_day_238_fixes() -> void:
+	var LE = load("res://scripts/systems/letters.gd")
+	check(LE.mid_sentence("Your mother") == "your mother" and LE.mid_sentence("Abel") == "Abel" and LE.mid_sentence("A student in Lyon") == "a student in Lyon", "only names keep their capital inside a sentence")
+	var cards: Array = []
+	var catch := func(title: String, _body: String) -> void: cards.append(title)
+	Events.story_card.connect(catch)
+	Game.new_game("colette")
+	var later: String = Data.plots["colette_1947"]["title"]
+	check(cards.any(func(t): return t.begins_with(Data.plots["colette"]["title"])), "a life opens with its own story")
+	check(not cards.any(func(t): return t.begins_with(later)), "and doesn't give away the later chapter")
+	cards.clear()
+	Plots._announce_later_chapters("colette")
+	check(cards.any(func(t): return t.begins_with(later)), "which is announced when the first one ends")
+	Events.story_card.disconnect(catch)
+	var hub = load("res://scripts/ui/time_hub.gd").new()
+	add_child(hub)
+	for h in [6, 10, 14, 19, 23]:
+		Game.minute = h * 60
+		hub.refresh()
+		check(hub._part.position.x + hub._part.get_minimum_size().x <= hub.SIZE.x - 2.0 and hub._part.position.x >= hub._time.position.x + hub._time.get_minimum_size().x, "\"%s\" fits beside the time" % hub._part.text)
+	hub.queue_free()
+	Game.new_game("lautrec")
+	Game.minute = 12 * 60
 	Game.ui_lock = 0
 	Game.running = false

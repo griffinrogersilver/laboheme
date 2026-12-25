@@ -30,6 +30,10 @@ func _ready() -> void:
 		main.world.load_scene(s[3])
 		main.world.rebuild()
 		var mid := Vector2(main.world.size_px()) / 2.0
+		for b in main.world.scene.buildings:   # a shop front near the middle
+			var foot := Vector2((int(b["x"]) + int(b["w"]) / 2.0) * 16.0, (int(b["y"]) + int(b["h"]) + 1) * 16.0)
+			if foot.distance_to(Vector2(main.world.size_px()) / 2.0) < 140.0:
+				mid = foot
 		var spots: Array = main.world.street_life.open_tiles.duplicate()
 		spots.sort_custom(func(a, b): return (Vector2(a) * 16.0).distance_to(mid) < (Vector2(b) * 16.0).distance_to(mid))
 		main.player.position = Vector2(spots[0]) * 16.0 + Vector2(8, 10)

@@ -12,6 +12,14 @@ const Plots = preload("res://scripts/systems/plots.gd")
 static var _cfg: Dictionary = {}
 
 
+## Day 238: "Your mother" and "A student in Lyon" lose their capital inside a sentence; names keep it.
+static func mid_sentence(who: String) -> String:
+	for w in ["Your ", "A ", "An ", "The "]:
+		if who.begins_with(w):
+			return who.left(1).to_lower() + who.substr(1)
+	return who
+
+
 static func cfg() -> Dictionary:
 	if _cfg.is_empty() and FileAccess.file_exists(PATH):
 		var parsed = JSON.parse_string(FileAccess.get_file_as_string(PATH))
@@ -50,7 +58,7 @@ static func morning() -> bool:
 		if not Game.has_flag("letter_read:" + String(l["id"])):
 			Game.set_flag("letter_waiting:" + String(l["id"]))
 			Game.bump("letter_last_day", Game.day - Game.count("letter_last_day"))
-			Events.toast.emit("A letter has come for you from %s. It's at home." % l["from"])
+			Events.toast.emit("A letter has come for you from %s. It's at home." % mid_sentence(String(l["from"])))
 			return true
 	return false
 
@@ -59,7 +67,7 @@ static func actions_at(loc_id: String) -> Array:
 	var l := waiting()
 	if loc_id != "home" or l.is_empty():
 		return []
-	return [{"id": "read_letter", "label": "Read the letter from %s" % l["from"], "special": "read_letter", "location": "home", "minutes": 15}]
+	return [{"id": "read_letter", "label": "Read the letter from %s" % mid_sentence(String(l["from"])), "special": "read_letter", "location": "home", "minutes": 15}]
 
 
 static func blocker(_a: Dictionary) -> String:
@@ -74,6 +82,6 @@ static func perform(_a: Dictionary) -> String:
 	Game.set_flag("letter_read:" + String(l["id"]))
 	Game.bump("letters_read")
 	Plots.apply_rewards(l.get("effects", {}))
-	Events.story_card.emit("A letter from %s" % l["from"], String(l["text"]))
-	Game.log_event("A letter from %s." % l["from"])
+	Events.story_card.emit("A letter from %s" % mid_sentence(String(l["from"])), String(l["text"]))
+	Game.log_event("A letter from %s." % mid_sentence(String(l["from"])))
 	return ""
