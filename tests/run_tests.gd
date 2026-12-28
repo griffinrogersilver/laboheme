@@ -1660,7 +1660,7 @@ func test_scene_data() -> void:
 		kinds[p["kind"]] = true
 	for k in ["bouquiniste", "plane_tree", "peniche", "bridge"]:
 		check(kinds.has(k), "the quay has a %s" % k)
-	check(sc.is_solid(Vector2i(2, 22)) and not sc.is_solid(Vector2i(21, 19)), "stalls block, the bridge is walkable")
+	check(sc.is_solid(Vector2i(2, 29)) and not sc.is_solid(Vector2i(21, 26)), "stalls block, the bridge is walkable")
 	# day 92: street life
 	for k in ["terrace", "flower_stall", "market_stall", "morris_column"]:
 		check(kinds.has(k), "the street has a %s" % k)
@@ -2177,7 +2177,7 @@ func test_street_detail() -> void:
 	var m = SceneMap.load_scene("seine")
 	check(m.solid_prop_at(Vector2i(28, 6), "1925"), "the Métro entrance blocks the pavement in 1925")
 	check(not m.solid_prop_at(Vector2i(28, 6), "1872"), "and isn't there in 1872")
-	check(m.solid_prop_at(Vector2i(19, 6), "1874") and not m.solid_prop_at(Vector2i(19, 6), "1947"), "fiacres in the 1870s, not after the war")
+	check(m.solid_prop_at(Vector2i(19, 9), "1874") and not m.solid_prop_at(Vector2i(17, 9), "1947"), "fiacres in the 1870s, not after the war")
 	check(m.note_near(Vector2i(28, 8), "1925").contains("Guimard"), "a caption beside the Métro")
 	check(m.note_near(Vector2i(14, 5), "1925").contains("On les aura"), "the 1925 hoarding shows the old war-loan poster")
 	check(m.note_near(Vector2i(14, 5), "1887").contains("Chéret"), "and Chéret's posters in 1887")
@@ -5053,7 +5053,7 @@ func test_android_input() -> void:
 	check(fb != null and String(fb.text) != "Back", "on the character page a pad starts on a life, not on Back")
 	ts.queue_free()
 	var KB = load("res://scripts/systems/keybinds.gd")
-	check(KB.help_text("pad").contains("Start menu") and KB.help_text("touch").contains("tap") and KB.help_text().contains("interact"), "the help line names the controls in use")
+	check(KB.help_text("pad").contains("Start  menu") and KB.help_text("touch").contains("A  do") and KB.help_text().contains("interact"), "the help line names the controls in use")
 	var PRP = load("res://scripts/systems/pad_replay.gd")
 	check(not PRP.wanted(), "the pad replay only runs when the emulator test asks for it")
 	check(PRP.BUTTONS["A"] == JOY_BUTTON_A and PRP.BUTTONS["START"] == JOY_BUTTON_START, "it presses real pad buttons")
