@@ -351,7 +351,8 @@ func _arrived_by_clock() -> bool:
 func _place_player_at(loc_id: String) -> void:
 	var t: Vector2i = world.spots.get(loc_id, Vector2i(20, 6))
 	var p: Vector2i = world._nearest_walkable(t + Vector2i(0, 1))
-	player.position = Vector2(p * 16) + Vector2(8, 10)
+	player.position = world.standing_at(p)
+	player.seated = false
 	player.camera.reset_smoothing()
 
 

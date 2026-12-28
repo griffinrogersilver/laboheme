@@ -459,6 +459,7 @@ func _begin(risk: String) -> void:
 
 
 func _process(delta: float) -> void:
+	super._process(delta)   # day 250: keeps your place
 	if phase != "paint" or _painter == null:
 		return
 	_t += delta

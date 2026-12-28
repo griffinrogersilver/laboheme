@@ -9,6 +9,7 @@ var _sprite: Sprite2D
 var _frames: Array = []
 var _anim := 0.0
 var camera: Camera2D
+var seated := false      # day 250: in a chair, until you move
 
 
 func _ready() -> void:
@@ -44,7 +45,8 @@ func _process(delta: float) -> void:
 	if dir == Vector2.ZERO:
 		_sprite.texture = _frames[0]
 		return
-	_sprite.scale.y = 1.0
+	if seated or _blocked(position):
+		get_up()
 	var step := dir * SPEED * delta
 	# Slide along walls: try each axis independently.
 	if not _blocked(position + Vector2(step.x, 0)):
@@ -60,7 +62,21 @@ func _process(delta: float) -> void:
 ## Day 243: down in your chair until you move.
 func sit(at: Vector2) -> void:
 	position = at
+	seated = true
 	_sprite.scale.y = 0.88
+
+
+## Day 250: up, and clear of whatever you were in. A chair puts your feet under the table, and nothing
+## walks out of something solid: for a week nobody who sat down could leave. So before any step, if your
+## feet are in anything at all, you're put back on the nearest open ground.
+func get_up() -> void:
+	seated = false
+	_sprite.scale.y = 1.0
+	if _blocked(position):
+		var t: Vector2i = world.tile_of(position)
+		if world.is_solid_tile(t):
+			t = world._nearest_walkable(t)
+		position = world.standing_at(t)
 
 
 func _blocked(p: Vector2) -> bool:

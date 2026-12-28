@@ -11,6 +11,7 @@ const ToastStack = preload("res://scripts/ui/toast_stack.gd")
 const TimeHub = preload("res://scripts/ui/time_hub.gd")
 const StatHub = preload("res://scripts/ui/stat_hub.gd")
 const FirstSteps = preload("res://scripts/systems/first_steps.gd")
+const Goals = preload("res://scripts/systems/goals.gd")
 var stat_hub: StatHub
 
 var _name: Label
@@ -194,21 +195,8 @@ func _first_steps() -> void:
 	_objectives.position.y = 50.0 if _step_box.visible else 22.0
 
 
-## Day 227: the day's small errands under the story goals: a favour a friend asked, tonight's
-## supper invitation, a gift you're carrying.
 static func errand_lines() -> Array:
-	var out := []
-	var f: Dictionary = load("res://scripts/systems/favours.gd").active()
-	if not f.is_empty():
-		out.append("Favour for %s: %s, %s." % [load("res://scripts/systems/letters.gd").mid_sentence(String(f["from"])), String(f["label"]).left(1).to_lower() + String(f["label"]).substr(1), Data.at_place(String(f["at"]), Game.era_id)])
-	var inv: Dictionary = load("res://scripts/systems/invitations.gd").today()
-	if not inv.is_empty():
-		var iv = load("res://scripts/systems/invitations.gd")
-		out.append("Supper with %s %s, from seven." % [iv.Table.name_of(inv["npc"]), iv.where(inv["npc"])])
-	var g: String = load("res://scripts/systems/gifts.gd").carrying()
-	if g != "":
-		out.append("Carrying %s to give someone." % g)
-	return out
+	return Goals.errands()
 
 
 func show_toast(text: String) -> void:

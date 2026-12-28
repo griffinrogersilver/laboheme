@@ -66,6 +66,7 @@ var finds: Array = []          # things of yours that have turned up in this era
 var bargain: Dictionary = {}   # what your demon has offered, and a good stretch, see Bargain (day 245)
 var nail: Dictionary = {}      # the Saturday verdict, see Verdict (day 244)
 var table: Dictionary = {}     # who sits at your table, see Table (day 243)
+var followed := ""             # the story you're following, see Goals (day 250)
 var first_steps: Dictionary = {}   # a first life learns the screen a piece at a time, see FirstSteps (day 248)
 var traces: Array = []         # a tree, initials, letters: what you've left behind, see Traces
 var relationships := {}
@@ -223,6 +224,7 @@ func reset_state() -> void:
 	nail = {}
 	bargain = {}
 	first_steps = {}
+	followed = ""
 	relationships = {}
 	romance = {}
 	rivalry = {}

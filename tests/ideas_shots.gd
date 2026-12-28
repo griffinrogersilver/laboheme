@@ -2,7 +2,7 @@ extends Node
 ## Days 240 on: the screens of the ten ideas as a player sees them. Needs a window (or "gl " in .try).
 ## Saves to res://screenshots/ui_*.png. A file named .shots with section names, one a line, narrows it.
 
-const SECTIONS := ["making", "legacy", "hunger", "table", "verdict", "bargain", "exhibition", "evenings", "first", "old"]
+const SECTIONS := ["making", "legacy", "hunger", "table", "verdict", "bargain", "exhibition", "evenings", "first", "old", "journal"]
 const MainScene = preload("res://scenes/main.tscn")
 const Notebook = preload("res://scripts/systems/notebook.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
@@ -71,8 +71,7 @@ func _making() -> void:
 		load("res://scripts/systems/economy.gd").create_work("painting", "painting", 40.0, 10.0, {"risk": ["safe", "own", "all"][k % 3], "manner": ["rope", "smooth", "dots", "flat", "broken", "planes", "facets"][k], "at": ["quay", "park", "cafe", "bridge", "gallery", "easel", "terrace"][k], "tags": [], "subject": "view", "minute": 480 + k * 120, "title": ["Slow Water", "Leaves, Counted", "Everyone but Me", "Half of a Bridge", "Late, with Windows", "No Shadows Today", "The Usual Crowd"][k]})
 	for i in 2:
 		load("res://scripts/systems/economy.gd").create_work(["poem", "song"][i], "poetry", 40.0, 10.0, {"risk": "own", "at": "cafe", "title": ["Menus", "Bells for Everyone"][i], "lines": [["I read menus the way other men read love letters.", "", "hunger", "seen", 1], ["Noon drops its bells on everyone alike.", "", "city", "seen", 1], ["Every mirror in here has seen worse.", "", "drink", "seen", 1]]})
-	main.journal._tab = "works"
-	main.journal.open_journal()
+	main.journal.open_journal("work")
 	await _shot("ui_wall")
 	main.journal.close_modal()
 
@@ -92,12 +91,9 @@ func _legacy() -> void:
 	Game.works = Game.works.slice(5)
 	Game.legacy[1]["luck"] = 0.01
 	Tra.leave("tree")
-	main.journal._tab = "works"
-	main.journal.open_journal()
+	main.journal.open_journal("work")
 	await _frames(2)
-	for c in main.journal.body.get_children():
-		if c.has_method("enter"):
-			c.enter("world")
+	main.journal.turn_to("work", "gone_0")
 	await _shot("ui_legacy_wall")
 	main.journal.close_modal()
 	Game.relationships["renoir"] = 40
@@ -592,3 +588,39 @@ func _old() -> void:
 				main.exhibition._drop_close()
 				break
 		main.exhibition.leave()
+
+
+## Day 250: the journal as somebody with a pad sees it, on the first morning and a month in.
+func _journal() -> void:
+	const SL = preload("res://scripts/systems/save_load.gd")
+	const IM = preload("res://scripts/systems/input_mode.gd")
+	IM.mode = "pad"
+	await _start("rimbaud", "cafe", 10 * 60)
+	main.journal.open_journal()
+	await _frames(4)
+	await _shot("ui_j_first_front")
+	main.journal.turn_to("goals")
+	await _frames(4)
+	await _shot("ui_j_first_goals")
+	main.journal.close_modal()
+	SL.prefix = "user://old_shots"
+	for life in ["van_gogh", "colette", "stein"]:
+		var f := FileAccess.open(SL.path(1), FileAccess.WRITE)
+		f.store_string(FileAccess.get_file_as_string("res://tests/saves/0.3.0/%s.json" % life))
+		f.close()
+		SL.clear_resume(1)
+		main.title.visible = false
+		SL.continue_game(1)
+		await _frames(20)
+		main.story._queue.clear()
+		if main.story.is_open:
+			main.story.close_modal()
+		Game.needs["hunger"] = 22.0
+		main.journal.open_journal()
+		await _frames(4)
+		await _shot("ui_j_%s_front" % life)
+		for t in [["you", ""], ["you", "hunger"], ["you", "skills"], ["goals", ""], ["work", ""], ["people", ""], ["memories", "letters"]]:
+			main.journal.turn_to(t[0], t[1])
+			await _frames(4)
+			await _shot("ui_j_%s_%s_%s" % [life, t[0], t[1]])
+		main.journal.close_modal()

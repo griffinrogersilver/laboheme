@@ -146,7 +146,7 @@ func _unstick_player() -> void:
 			for dx in range(-r, r + 1):
 				var t := here + Vector2i(dx, dy)
 				if t.x >= 0 and t.y >= 0 and t.x < scene.width() and t.y < scene.height() and not scene.is_solid(t):
-					player.position = Vector2(t.x * T + T / 2.0, t.y * T + T / 2.0)
+					player.position = standing_at(t)
 					return
 
 
@@ -372,6 +372,11 @@ func home_spot(npc_id: String) -> Vector2i:
 	if ex.size() == 2:
 		return _nearest_walkable(Vector2i(int(ex[0]), int(ex[1])))
 	return spot_for(npc_id, Data.npcs.get(npc_id, {}).get("haunt", "cafe"))
+
+
+## Day 250: where you stand on a tile with both feet on it (and none on the next one).
+func standing_at(t: Vector2i) -> Vector2:
+	return Vector2(t * T) + Vector2(8, 8)
 
 
 func tile_of(p: Vector2) -> Vector2i:
