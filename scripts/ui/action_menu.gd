@@ -14,6 +14,8 @@ const ChairsStrip = preload("res://scripts/ui/chairs_strip.gd")
 const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 ## Width of the icon column in front of each action (day 97).
 const CHIPS_W := 80
+const WIDE := 470.0
+const LINE_H := 50.0          # what the one you're on does, in words (day 250)
 
 signal travel_requested
 signal making_requested(action: Dictionary)   # day 240: see making_screen.gd
@@ -21,14 +23,15 @@ signal picking_requested(action: Dictionary)   # day 242: an action that needs o
 
 var loc_id := ""
 var _list: VBoxContainer
+var _line: VBoxContainer       # day 250: the hint, and what it raises and lowers, for the row you're on
 
 
 ## The action list grows with its contents up to this height, then scrolls (polish).
-const MAX_LIST_HEIGHT := 190.0
+const MAX_LIST_HEIGHT := 172.0
 
 
 func _panel_size() -> Vector2:
-	return Vector2(410, 60)
+	return Vector2(WIDE + 12, 60)
 
 
 func open_location(id: String) -> void:
@@ -41,9 +44,11 @@ func open_location(id: String) -> void:
 func rebuild() -> void:
 	UiKit.clear(body)
 	var loc: Dictionary = Data.locations.get(loc_id, {})
-	body.add_child(UiKit.label(Data.location_name(loc_id, Game.era_id), 12, UiKit.GOLD))
+	body.add_child(UiKit.label(Data.location_name(loc_id, Game.era_id), 14, UiKit.GOLD))
 	var blurb: String = Data.era(Game.era_id).get("location_blurbs", {}).get(loc_id, loc.get("description", ""))
-	body.add_child(UiKit.wrap_label(blurb, 7, 398))
+	var about := UiKit.wrap_label(blurb, 9, WIDE)
+	about.add_theme_color_override("font_color", Color(0.82, 0.75, 0.66))
+	body.add_child(about)
 	if loc_id == "home" and Game.home_level > 0:
 		_add_room_strip()
 	if loc_id == "cafe":
@@ -62,9 +67,10 @@ func rebuild() -> void:
 		var parts := []
 		for t in buys:
 			parts.append("%ss %s" % [t, Economy.demand_word(t)])
-		body.add_child(UiKit.label("Demand today: " + ", ".join(PackedStringArray(parts)), 7, UiKit.DIM))
+		body.add_child(UiKit.label("Demand today: " + ", ".join(PackedStringArray(parts)), 9, UiKit.DIM))
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(398, MAX_LIST_HEIGHT)
+	scroll.custom_minimum_size = Vector2(WIDE, MAX_LIST_HEIGHT)
+	scroll.follow_focus = true
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	body.add_child(scroll)
 	_list = VBoxContainer.new()
@@ -75,29 +81,35 @@ func rebuild() -> void:
 	for a in few:
 		_add_action(a)
 	if brief:
-		_list.add_child(UiKit.label(String(FirstSteps.cfg()["rest"]), 8, UiKit.DIM))
+		_list.add_child(UiKit.label(String(FirstSteps.cfg()["rest"]), 9, UiKit.DIM))
 
 	# Selling your own works here.
 	var sellable: Array = Economy.sellable_here(loc_id) if not brief else []
 	if not sellable.is_empty():
-		_list.add_child(UiKit.label("— Sell your work —", 8, UiKit.GOLD))
+		_list.add_child(UiKit.label("Sell your work", 10, UiKit.GOLD))
 		for i in sellable:
 			var w: Dictionary = Game.works[i]
 			var idx: int = i
 			var price := Economy.sell_price(w, loc_id)
-			_list.add_child(UiKit.button("Sell “%s” (%s, q%d) — %s ₣" % [w["title"], w["type"], w["quality"], Economy.fmt(price)],
-				func(): _sell(idx)))
+			_add_row([], "“%s”" % w["title"], "%s ₣" % Economy.fmt(price), "", func(): _sell(idx),
+				[["Sell this %s. It's of quality %d." % [w["type"], w["quality"]], UiKit.INK]])
 	# Selling from a collection (patrons and dealers) at galleries.
 	if loc.get("buys_collection", false) and Game.collection.any(func(c): return not c.get("real", false)) and not brief:
-		_list.add_child(UiKit.label("— Your collection —", 8, UiKit.GOLD))
+		_list.add_child(UiKit.label("Sell from your collection", 10, UiKit.GOLD))
 		for j in Game.collection.size():
 			var c: Dictionary = Game.collection[j]
 			if c.get("real", false):   # day 249: what was really hers isn't for sale
 				continue
 			var jdx: int = j
-			_list.add_child(UiKit.button("Sell %s's “%s” — %s ₣ (paid %s)" % [c["artist"], c["title"], Economy.fmt(c["value"]), Economy.fmt(c["bought"])],
-				func(): _sell_collection(jdx)))
-	body.add_child(UiKit.button("Leave", close_modal))
+			_add_row([], "“%s”" % c["title"], "%s ₣" % Economy.fmt(c["value"]), "", func(): _sell_collection(jdx),
+				[["By %s. You paid %s ₣ for it." % [c["artist"], Economy.fmt(c["bought"])], UiKit.INK]])
+	_line = VBoxContainer.new()
+	_line.custom_minimum_size = Vector2(WIDE, LINE_H)
+	_line.add_theme_constant_override("separation", 1)
+	body.add_child(_line)
+	var leave := UiKit.button("Leave", close_modal, 11)
+	leave.focus_entered.connect(func(): _explain([]))
+	body.add_child(leave)
 	_fit(scroll)
 
 
@@ -115,19 +127,35 @@ func _add_action(a: Dictionary) -> void:
 	if not SkillGates.unlock_visible(a):
 		return   # day 185: a skill unlock far above your level stays out of the menu
 	var blocker := Careers.action_blocker(a)
-	var desc := Careers.describe(a)
-	var text: String = a.get("label", a.get("id", "?"))
-	if a.has("career"):
-		text = "★ " + text
-	if desc != "":
-		text += "  (" + desc + ")"
-	if blocker != "":
-		text += "  — " + blocker
-	var b := UiKit.button(text, func(): _do(a))
-	b.disabled = blocker != ""
 	var fx := Effects.of(a)
-	b.tooltip_text = "\n".join(PackedStringArray([a.get("hint", ""), Effects.summary(fx)])).strip_edges()
+	var says: Array = []
+	if blocker != "":
+		says.append(["Not now: %s." % (blocker.left(1).to_lower() + blocker.substr(1)).trim_suffix("."), Color(0.98, 0.62, 0.5)])
+	if String(a.get("hint", "")) != "":
+		says.append([String(a["hint"]), UiKit.INK])
+	says.append_array(Effects.worded(fx))
+	var text: String = a.get("label", a.get("id", "?"))
+	_add_row(fx, ("★ " if a.has("career") else "") + text, Careers.describe(a), blocker, func(): _do(a), says)
+
+
+## One line of the list: what it raises and lowers in small drawings, its name, and what it costs.
+func _add_row(fx: Array, text: String, cost: String, blocker: String, cb: Callable, says: Array) -> void:
+	var b := UiKit.button(text, cb, 11)
+	b.disabled = blocker != ""
+	b.tooltip_text = "\n".join(PackedStringArray(says.filter(func(s): return s[1] is Color).map(func(s): return String(s[0])) + [Effects.summary(fx)])).strip_edges()
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.clip_text = true
+	b.focus_entered.connect(_explain.bind(says))
+	b.mouse_entered.connect(_explain.bind(says))
+	if cost != "":
+		var c := UiKit.label(cost, 10, UiKit.GOLD if blocker == "" else UiKit.DIM)
+		c.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+		c.offset_left = -120
+		c.offset_right = -7
+		c.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		c.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(c)
 	var chips := EffectChips.new()
 	chips.set_effects(fx)
 	chips.custom_minimum_size.x = CHIPS_W
@@ -136,6 +164,21 @@ func _add_action(a: Dictionary) -> void:
 	row.add_child(chips)
 	row.add_child(b)
 	_list.add_child(row)
+
+
+## Under the list: what the row you're on is for, and what those small drawings mean.
+func _explain(says: Array) -> void:
+	UiKit.clear(_line)
+	var fx := HFlowContainer.new()
+	fx.add_theme_constant_override("h_separation", 10)
+	for s in says:
+		if s[1] is Color:
+			var l := UiKit.wrap_label(String(s[0]), 10, WIDE)
+			l.add_theme_color_override("font_color", s[1])
+			_line.add_child(l)
+		else:
+			fx.add_child(UiKit.label(String(s[0]), 10, EffectChips.UP if s[1] else EffectChips.DOWN.lightened(0.15)))
+	_line.add_child(fx)
 
 
 func _do(a: Dictionary) -> void:
@@ -170,7 +213,7 @@ func _sell_collection(i: int) -> void:
 func _add_room_strip() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 4)
-	row.add_child(UiKit.label("%s · furniture %d/%d" % [Economy.home_name(), Game.furniture.size(), Economy.furniture_slots()], 7, UiKit.GOLD))
+	row.add_child(UiKit.label("%s · furniture %d/%d" % [Economy.home_name(), Game.furniture.size(), Economy.furniture_slots()], 9, UiKit.GOLD))
 	for fid in Game.furniture:
 		var icon := TextureRect.new()
 		icon.texture = Pixel.furniture_icon(fid)
@@ -190,7 +233,7 @@ func _add_cafe_wall() -> void:
 		return
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 4)
-	row.add_child(UiKit.label("On the wall:", 7, UiKit.GOLD))
+	row.add_child(UiKit.label("On the wall:", 9, UiKit.GOLD))
 	for w in up.slice(maxi(0, up.size() - 6)):
 		var th := Thumbs.new()
 		th.setup(w)

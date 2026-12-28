@@ -109,10 +109,21 @@ func place_at(t: Vector2i, present: bool) -> void:
 	visible = present
 
 
+## Close by, and not printed over somebody closer (day 250).
+func _shows_name() -> bool:
+	var me: Vector2 = world.player.position
+	if me.distance_to(position) >= 40.0:
+		return false
+	var near = world.npc_near(me)
+	if near == null or near == self:
+		return true
+	return not seated and (absf(near.position.x - position.x) > 48.0 or absf(near.position.y - position.y) > 10.0)
+
+
 func _process(delta: float) -> void:
 	# Name tags appear only when the player is close, so crowded doorways stay readable.
 	if world.player != null:
-		_name_label.visible = world.player.position.distance_to(position) < 40.0 and (not seated or world.npc_near(world.player.position) == self)
+		_name_label.visible = _shows_name()
 	if Game.ui_lock > 0 or not Game.running or not visible:
 		return
 	if seated:   # leaning in to say something, now and then

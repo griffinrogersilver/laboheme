@@ -4,6 +4,7 @@ extends Node2D
 
 const T := 16
 const NameTag = preload("res://scripts/world/name_tag.gd")
+const LabelTidier = preload("res://scripts/world/label_tidier.gd")
 const SceneMap = preload("res://scripts/world/scene_map.gd")
 ## The scene shown (day 89: scenes are data in data/scenes/; only the Seine exists so far).
 const DEFAULT_SCENE := "seine"
@@ -65,6 +66,7 @@ var _last_total := -1
 var _season := ""
 var _labels: Array = []
 var _light: CanvasModulate
+var way_marker: Node2D = null      # day 250: main.gd adds it
 
 
 func _ready() -> void:
@@ -96,6 +98,9 @@ func _ready() -> void:
 	table_layer = TableLayer.new()
 	add_child(table_layer)
 	Events.table_changed.connect(_on_table_changed)
+	var tidier := LabelTidier.new()   # day 250: the names over the doors
+	tidier.world = self
+	add_child(tidier)
 	greet_layer = GreetLayer.new()
 	add_child(greet_layer)
 	street_life = StreetLife.new()
@@ -209,7 +214,9 @@ func _rebuild_labels() -> void:
 		var below: bool = Data.is_outdoor(loc_id)
 		var door := Vector2(t.x * T + T / 2.0, t.y * T + T / 2.0)
 		var l := NameTag.place(Data.location_name(loc_id, Game.era_id), door, below)
+		l.set_meta("loc", loc_id)
 		add_child(l)
+		LabelTidier.keep_on(l, scene.width() * T)
 		_labels.append(l)
 
 

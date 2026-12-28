@@ -8,7 +8,7 @@ const UiKit = preload("res://scripts/ui/ui_kit.gd")
 ## Order effects are shown in.
 const ORDER := ["hunger", "energy", "social", "inspiration", "health", "money",
 	"painting", "poetry", "music", "prose", "commerce", "charm", "renown", "career"]
-const NAMES := {"hunger": "Fed", "energy": "Energy", "social": "Social", "inspiration": "Creativity",
+const NAMES := {"hunger": "Food", "energy": "Energy", "social": "Company", "inspiration": "Inspiration",
 	"health": "Health", "money": "Money", "painting": "Painting", "poetry": "Poetry", "music": "Music",
 	"prose": "Prose", "commerce": "Commerce", "charm": "Charm", "renown": "Renown", "career": "Career"}
 const COLORS := {"money": Color(0.95, 0.8, 0.35), "renown": Color(0.95, 0.6, 0.3),
@@ -79,6 +79,21 @@ static func steps(key: String, delta: float) -> int:
 
 static func icon_key(key: String) -> String:
 	return key if ICONS.has(key) else "skill"
+
+
+## One of the small drawings, seven dots a side.
+static func draw_icon(on: CanvasItem, key: String, at: Vector2) -> void:
+	var rows: Array = ICONS[icon_key(key)]
+	for y in rows.size():
+		var r: String = rows[y]
+		for x in r.length():
+			if r[x] == "#":
+				on.draw_rect(Rect2(at + Vector2(x, y), Vector2.ONE), color(key))
+
+
+## What it does to you, in words: "Food +35", "Energy −8". Rises in one colour, falls in another.
+static func worded(effects: Array) -> Array:
+	return effects.map(func(e): return ["%s %s%d" % [e["name"], "+" if e["delta"] > 0 else "−", int(absf(e["delta"]))], float(e["delta"]) > 0.0])
 
 
 static func color(key: String) -> Color:

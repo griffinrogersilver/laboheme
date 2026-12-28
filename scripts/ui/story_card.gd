@@ -16,19 +16,19 @@ var _choosing := false
 
 
 func _panel_size() -> Vector2:
-	return Vector2(380, 120)
+	return Vector2(480, 130)
 
 
 func _ready() -> void:
 	dim_alpha = 0.6
 	super._ready()
-	_title = UiKit.label("", 12, UiKit.GOLD)
+	_title = UiKit.label("", 15, UiKit.GOLD)
 	body.add_child(_title)
-	_text = UiKit.wrap_label("", 9, 364)
+	_text = UiKit.wrap_label("", 12, 462)
 	body.add_child(_text)
 	_choices = VBoxContainer.new()
 	body.add_child(_choices)
-	_continue = UiKit.button("Continue", _next)
+	_continue = UiKit.button("Continue", _next, 12)
 	body.add_child(_continue)
 	Events.story_card.connect(push)
 	Events.story_choice.connect(push_choice)
@@ -72,7 +72,7 @@ func _show_next() -> void:
 		for o in opts:
 			var hid: String = item[1]
 			var oid: String = o["id"]
-			_choices.add_child(UiKit.button("➤ " + o.get("label", oid), func(): _choose_history(hid, oid)))
+			_choices.add_child(UiKit.button("➤ " + o.get("label", oid), func(): _choose_history(hid, oid), 11))
 		_continue.visible = opts.is_empty()
 		_choosing = not opts.is_empty()
 		open_modal()
@@ -90,11 +90,11 @@ func _show_next() -> void:
 			var cid: String = c["id"]
 			var req: Dictionary = SkillGates.choice_req(c)
 			if req.is_empty():
-				_choices.add_child(UiKit.button("➤ " + c.get("label", cid), func(): _choose(pid, sid, cid)))
+				_choices.add_child(UiKit.button("➤ " + c.get("label", cid), func(): _choose(pid, sid, cid), 11))
 			elif SkillGates.met(req):
-				_choices.add_child(UiKit.button("➤ %s  [%s]" % [c.get("label", cid), SkillGates.text(req)], func(): _choose(pid, sid, cid)))
+				_choices.add_child(UiKit.button("➤ %s  [%s]" % [c.get("label", cid), SkillGates.text(req)], func(): _choose(pid, sid, cid), 11))
 			else:   # day 182: shown but locked, so you can see what a better skill would open
-				var b: Button = UiKit.button("🔒 %s  [needs %s]" % [c.get("label", cid), SkillGates.missing(req)], func(): pass)
+				var b: Button = UiKit.button("🔒 %s  [needs %s]" % [c.get("label", cid), SkillGates.missing(req)], func(): pass, 11)
 				b.disabled = true
 				_choices.add_child(b)
 		_continue.visible = false

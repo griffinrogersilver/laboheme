@@ -309,6 +309,7 @@ func _on_game_started() -> void:
 		player.setup_camera_limits(world.size_px())
 		var way := WayMarker.new()   # day 248: an arrow, for a first life
 		way.world = world
+		world.way_marker = way
 		world.add_child(way)
 	world.load_scene(Game.scene_id)
 	player.setup_camera_limits(world.size_px())

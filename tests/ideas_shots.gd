@@ -2,7 +2,7 @@ extends Node
 ## Days 240 on: the screens of the ten ideas as a player sees them. Needs a window (or "gl " in .try).
 ## Saves to res://screenshots/ui_*.png. A file named .shots with section names, one a line, narrows it.
 
-const SECTIONS := ["making", "legacy", "hunger", "table", "verdict", "bargain", "exhibition", "evenings", "first", "old", "journal"]
+const SECTIONS := ["making", "legacy", "hunger", "table", "verdict", "bargain", "exhibition", "evenings", "first", "old", "journal", "street"]
 const MainScene = preload("res://scenes/main.tscn")
 const Notebook = preload("res://scripts/systems/notebook.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
@@ -624,3 +624,45 @@ func _journal() -> void:
 			await _frames(4)
 			await _shot("ui_j_%s_%s_%s" % [life, t[0], t[1]])
 		main.journal.close_modal()
+
+
+## Day 250: the street, the menus and the people as somebody with a pad sees them.
+func _street() -> void:
+	const IM = preload("res://scripts/systems/input_mode.gd")
+	const SL = preload("res://scripts/systems/save_load.gd")
+	IM.mode = "pad"
+	await _start("rimbaud", "cafe", 10 * 60)
+	await _frames(40)
+	await _shot("ui_s_first_street")
+	await _open("cafe", "")
+	await _frames(4)
+	await _shot("ui_s_cafe")
+	main.action_menu.close_modal()
+	main.dialogue.talk("verlaine")
+	await _frames(4)
+	await _shot("ui_s_talk")
+	main.dialogue.close_modal()
+	main.story.push("Come, dear great soul", "Verlaine's letter said: come, dear great soul, we await you, we desire you. You have eight francs, a poem about a boat, and an address in the rue Nicolet.")
+	await _frames(4)
+	await _shot("ui_s_card")
+	main.story.close_modal()
+	SL.prefix = "user://old_shots"
+	for life in ["van_gogh", "kiki"]:
+		var f := FileAccess.open(SL.path(1), FileAccess.WRITE)
+		f.store_string(FileAccess.get_file_as_string("res://tests/saves/0.3.0/%s.json" % life))
+		f.close()
+		SL.clear_resume(1)
+		main.title.visible = false
+		SL.continue_game(1)
+		main.story._queue.clear()
+		if main.story.is_open:
+			main.story.close_modal()
+		Game.needs["hunger"] = 12.0
+		Events.stats_changed.emit()
+		Events.toast.emit("You're hungry. Eat at the café or the market.")
+		await _frames(50)
+		await _shot("ui_s_%s_street" % life)
+		await _open("home", "")
+		await _frames(4)
+		await _shot("ui_s_%s_home" % life)
+		main.action_menu.close_modal()

@@ -80,6 +80,7 @@ var apprentice := {}            # {name, since, lessons, last_lesson}, see Appre
 var hints_seen := {}            # guide tip id -> true (per life), see Guide (day 39)
 var weather_fx_enabled := true  # from the settings menu (day 69); not part of a save
 var hints_enabled := true       # from the settings menu; not part of a save
+var show_way := true            # an arrow to the next thing in the story you follow (day 250); from the settings menu
 var making_screens := true      # choose how you paint and write (day 240); from the settings menu
 var last_hint_at := -1          # day*1440+minute of the last tip shown
 var commissions: Array = []    # open requests {id, npc, type, min_q, fee, due, what}, see Commissions (day 38)

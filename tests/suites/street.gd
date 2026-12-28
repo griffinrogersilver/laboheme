@@ -54,6 +54,7 @@ func _labels() -> void:
 
 class Nowhere extends Node:
 	var spots := {}
+	var npc_nodes := []
 	var player: Node = self
 
 
