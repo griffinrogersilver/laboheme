@@ -4,12 +4,15 @@ extends Node2D
 
 const T := 16
 const NameTag = preload("res://scripts/world/name_tag.gd")
+const LabelTidier = preload("res://scripts/world/label_tidier.gd")
 const SceneMap = preload("res://scripts/world/scene_map.gd")
 ## The scene shown (day 89: scenes are data in data/scenes/; only the Seine exists so far).
 const DEFAULT_SCENE := "seine"
 
+const FriendWalk = preload("res://scripts/world/friend_walk.gd")
+const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 const NpcScript = preload("res://scripts/world/npc.gd")
-const Schedules = preload("res://scripts/systems/schedules.gd")
+const Whereabouts = preload("res://scripts/systems/whereabouts.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
 
 var palette: Dictionary = {}:
@@ -49,6 +52,7 @@ var footprints: Node2D       # day 216: prints in the snow
 var chimney_smoke: Node2D    # day 222: smoke from the chimneys
 var lamp_moths: Node2D       # day 224: moths round the lamps
 var river_mist: Node2D       # day 229: morning mist on the river
+var friend_walk: Node2D      # day 250: somebody shows you round, on a first morning
 var season_layer: Node2D   # day 209: leaves, snow on the roofs, blossom
 var street_life: Node2D   # day 209: passers-by, traffic, pigeons
 var night_lights: NightLights
@@ -58,6 +62,7 @@ var scene: RefCounted:         # SceneMap for the current scene
 		scene = v
 		_ground = null
 var spots := {}           # loc_id -> Vector2i tile
+var doorsteps := {}       # day 250: tile -> the door it belongs to
 var npc_nodes: Array = []
 var player: Node2D
 var _last_hour := -1
@@ -65,6 +70,7 @@ var _last_total := -1
 var _season := ""
 var _labels: Array = []
 var _light: CanvasModulate
+var way_marker: Node2D = null      # day 250: main.gd adds it
 
 
 func _ready() -> void:
@@ -96,8 +102,14 @@ func _ready() -> void:
 	table_layer = TableLayer.new()
 	add_child(table_layer)
 	Events.table_changed.connect(_on_table_changed)
+	var tidier := LabelTidier.new()   # day 250: the names over the doors
+	tidier.world = self
+	add_child(tidier)
 	greet_layer = GreetLayer.new()
 	add_child(greet_layer)
+	friend_walk = FriendWalk.new()
+	friend_walk.world = self
+	add_child(friend_walk)
 	street_life = StreetLife.new()
 	add_child(street_life)
 	_set_scene(Game.scene_id if Data.scenes.has(Game.scene_id) else DEFAULT_SCENE)
@@ -119,6 +131,7 @@ func load_scene(scene_id: String) -> void:
 func _set_scene(scene_id: String) -> void:
 	scene = SceneMap.load_scene(scene_id)
 	spots = scene.spots()
+	doorsteps = scene.doorsteps()
 	night_lights.setup(scene)
 	fairy_lights.setup(scene, global_position)
 	_lit = -1.0   # force the façades to repaint for the new scene
@@ -146,7 +159,7 @@ func _unstick_player() -> void:
 			for dx in range(-r, r + 1):
 				var t := here + Vector2i(dx, dy)
 				if t.x >= 0 and t.y >= 0 and t.x < scene.width() and t.y < scene.height() and not scene.is_solid(t):
-					player.position = Vector2(t.x * T + T / 2.0, t.y * T + T / 2.0)
+					player.position = standing_at(t)
 					return
 
 
@@ -209,7 +222,9 @@ func _rebuild_labels() -> void:
 		var below: bool = Data.is_outdoor(loc_id)
 		var door := Vector2(t.x * T + T / 2.0, t.y * T + T / 2.0)
 		var l := NameTag.place(Data.location_name(loc_id, Game.era_id), door, below)
+		l.set_meta("loc", loc_id)
 		add_child(l)
+		LabelTidier.keep_on(l, scene.width() * T)
 		_labels.append(l)
 
 
@@ -219,7 +234,9 @@ func _spawn_npcs() -> void:
 	npc_nodes.clear()
 	table_layer.setup(self)   # day 243: the chairs first, then who sits in them
 	var hour := Game.minute / 60
-	for data in people_here():
+	var here := people_here()
+	_sort_inside(here, hour)
+	for data in here:
 		_spawn_one(data, hour)
 	_last_hour = hour
 	_last_total = Game.day * 1440 + Game.minute
@@ -237,9 +254,39 @@ func _spawn_one(data: Dictionary, hour: int) -> void:
 	npc.loc_id = loc
 	var haunt: String = data.get("haunt", "cafe")
 	add_child(npc)
-	npc.place_at(spot_for(data["id"], haunt if loc == "off" else loc), loc != "off")
+	npc.inside = _inside.has(data["id"])
+	npc.place_at(_in_front(loc) if npc.inside else spot_for(data["id"], haunt if loc == "off" else loc), loc != "off" and not npc.inside)
 	npc_nodes.append(npc)
 	take_seat(npc)
+
+
+## Day 250: who's inside this hour (systems/whereabouts.gd). In the country everybody's out of doors.
+var _inside := {}
+
+
+func _sort_inside(here: Array, hour: int) -> void:
+	_inside = {}
+	Whereabouts.indoors = {}
+	if not scene.residents.is_empty() or Data.scenes.get(scene.id, {}).has("residents"):
+		return
+	var at := {}
+	for data in here:
+		at[data["id"]] = want_for(data, hour)
+	_inside = Whereabouts.sort(at)
+	for id in _inside:
+		if not Whereabouts.indoors.has(at[id]):
+			Whereabouts.indoors[at[id]] = []
+		Whereabouts.indoors[at[id]].append(id)
+
+
+## Day 250: where somebody stands who's walked you to a place: beside the way in, not on it.
+func beside(loc_id: String) -> Vector2i:
+	var t: Vector2i = spots.get(loc_id, Vector2i(20, 6)) + (Vector2i(2, 1) if not Data.is_outdoor(loc_id) else Vector2i(2, 0))
+	return _nearest_walkable(t)
+
+
+func _in_front(loc_id: String) -> Vector2i:
+	return _nearest_walkable(spots.get(loc_id, Vector2i(20, 6)) + Vector2i(0, 1))
 
 
 ## Day 243: somebody at your table sits down in their own chair.
@@ -299,7 +346,7 @@ func want_for(data: Dictionary, hour: int) -> String:
 			return Table.PLACE
 		if data.get("scene_only", false) and scene.residents.is_empty():
 			return "off"
-	var want := Schedules.location_at(data, hour)
+	var want := Whereabouts.want(data, hour)
 	if want == "off":
 		return "off"
 	for r in scene.residents:
@@ -317,14 +364,32 @@ func spot_for(npc_id: String, loc_id: String) -> Vector2i:
 	var base: Vector2i = spots.get(loc_id, Vector2i(20, 6))
 	if not Data.is_outdoor(loc_id):
 		base += Vector2i(0, 1)
-	var spread := int(absi(hash(npc_id)) % 5) - 2
-	var t := _nearest_walkable(base + Vector2i(spread, int(absi(hash(npc_id + "y")) % 2)))
-	return _nearest_walkable(t - Vector2i(0, 1)) if is_reserved(t) else t   # not in somebody's chair
+	# Day 250: a place of their own, clear of the doors and of each other.
+	var taken := {}      # tile -> is it somebody at the same place?
+	for n in npc_nodes:
+		if n.npc_id != npc_id and not n.inside and n.loc_id != "off":
+			taken[n.path.back() if not n.path.is_empty() else n.home] = n.loc_id == loc_id
+	var free: Array = []
+	for dy in range(0, 4):
+		for dx in range(-4, 5):
+			var t := base + Vector2i(dx, dy)
+			if is_solid_tile(t) or is_reserved(t) or taken.has(t) or taken.keys().any(func(o): return taken[o] and absi(o.x - t.x) <= 1 and o.y == t.y):
+				continue
+			free.append(t)
+	if free.is_empty():
+		return _nearest_walkable(base)
+	free.sort_custom(func(a, b): return _apart(a, base) < _apart(b, base))
+	return free[absi(hash(npc_id)) % mini(8, free.size())]
 
 
-## Day 243: the chairs at your table are kept for the people who sit in them.
+## How far along the pavement: a step sideways is nearer than a step into the road.
+static func _apart(t: Vector2i, base: Vector2i) -> float:
+	return absf(t.x - base.x) + absf(t.y - base.y) * 1.7 + t.x * 0.001
+
+
+## Day 243: the chairs at your table are kept for the people who sit in them. Day 250: and so is the way in.
 func is_reserved(t: Vector2i) -> bool:
-	return table_layer != null and table_layer.is_reserved(t)
+	return doorsteps.has(t) or table_layer != null and table_layer.is_reserved(t)
 
 
 ## Re-routes NPCs whenever the hour changes. After a long jump in time (sleep, hospital)
@@ -339,20 +404,32 @@ func _update_routines() -> void:
 	if hour != _last_hour and (hour == Table.FROM / 60 or hour == Table.UNTIL / 60 or hour == Table.FROM / 60 - 1 or jumped):
 		table_layer.setup(self)   # day 243: glasses out, chairs up
 	_last_hour = hour
+	_sort_inside(people_here(), hour)
 	for n in npc_nodes:
+		if n.led:
+			continue   # day 250: they're showing you round
 		var data: Dictionary = Data.npcs.get(n.npc_id, {})
 		var want := want_for(data, hour)
-		if want == n.loc_id and not jumped:
+		var goes_in: bool = _inside.has(n.npc_id)
+		if want == n.loc_id and goes_in == n.inside and not jumped:
 			continue
+		var was_in: bool = n.inside
+		n.inside = goes_in
 		var haunt: String = data.get("haunt", "cafe")
-		var dest := home_spot(n.npc_id) if want == "off" else spot_for(n.npc_id, want)
+		var dest := home_spot(n.npc_id) if want == "off" else (_in_front(want) if goes_in else spot_for(n.npc_id, want))
 		if jumped:
-			n.place_at(dest, want != "off")
-		elif want == "off":
+			n.place_at(dest, want != "off" and not goes_in)
+		elif want == "off" or goes_in:
+			if was_in:
+				n.place_at(_in_front(n.loc_id), true)
+			elif n.loc_id == "off":
+				n.place_at(home_spot(n.npc_id), true)
 			n.walk_route(find_path(tile_of(n.position), dest), true)
 		else:
 			if n.loc_id == "off":   # morning: they come in from home
 				n.place_at(home_spot(n.npc_id), true)
+			elif was_in:
+				n.place_at(_in_front(n.loc_id), true)
 			n.walk_route(find_path(tile_of(n.position), dest), false)
 		n.loc_id = want
 		if n.path.is_empty():
@@ -372,6 +449,11 @@ func home_spot(npc_id: String) -> Vector2i:
 	if ex.size() == 2:
 		return _nearest_walkable(Vector2i(int(ex[0]), int(ex[1])))
 	return spot_for(npc_id, Data.npcs.get(npc_id, {}).get("haunt", "cafe"))
+
+
+## Day 250: where you stand on a tile with both feet on it (and none on the next one).
+func standing_at(t: Vector2i) -> Vector2:
+	return Vector2(t * T) + Vector2(8, 8)
 
 
 func tile_of(p: Vector2) -> Vector2i:
@@ -448,6 +530,23 @@ func location_near(p: Vector2) -> String:
 func note_near(p: Vector2) -> String:
 	var yours: String = traces_layer.note_near(p)   # day 241
 	return yours if yours != "" else scene.note_near(Vector2i(floori(p.x / T), floori(p.y / T)), Game.era_id)
+
+
+## Day 250: what A does where you're standing: {"kind": "table" | "npc" | "door", "npc": node, "loc": id}, or {}.
+## Your own chair first; then, on a doorstep, the door, whoever's passing; anywhere else, whoever's nearest.
+func at_hand(p: Vector2) -> Dictionary:
+	if at_your_table(p):
+		var later := FirstSteps.shut_place(Table.PLACE)      # its day hasn't come
+		return {"kind": "table", "loc": Table.PLACE} if later == "" else {"kind": "later", "loc": Table.PLACE, "text": later}
+	var loc := location_near(p)
+	if loc != "" and FirstSteps.shut_place(loc) != "":
+		return {"kind": "later", "loc": loc, "text": FirstSteps.shut_place(loc)}
+	if loc != "" and doorsteps.get(tile_of(p), "") == loc:
+		return {"kind": "door", "loc": loc}
+	var npc := npc_near(p)
+	if npc != null:
+		return {"kind": "npc", "npc": npc}
+	return {"kind": "door", "loc": loc} if loc != "" else {}
 
 
 func npc_near(p: Vector2) -> Node2D:

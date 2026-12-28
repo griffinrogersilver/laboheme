@@ -5,6 +5,7 @@ extends RefCounted
 const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
+const Economy = preload("res://scripts/systems/economy.gd")
 const Making = preload("res://scripts/systems/making.gd")
 const Guide = preload("res://scripts/systems/guide.gd")
 const Lives = preload("res://scripts/systems/lives.gd")
@@ -113,7 +114,7 @@ func _one_after_another() -> void:
 	var mini_action: Dictionary = Careers.actions_at("quay").filter(func(a): return a["id"] == "plein_air")[0]
 	Game.do_action(mini_action)
 	t.check(FirstSteps.check() == "make" and not FirstSteps.hides("needs") and not FirstSteps.hides("money") and FirstSteps.hides("stories"), "then what you need, and what you have")
-	t.check(FirstSteps.target() == "cafe" and FirstSteps.how() == "", "and where there's soup")
+	t.check(FirstSteps.target() == "cafe" and FirstSteps.how().contains("bars"), "and where there's soup, and what those bars are")
 	var food := FirstSteps.only(Careers.actions_at("cafe"))
 	t.check(not food.is_empty() and food.size() < Careers.actions_at("cafe").size() and food.any(func(a): return Careers.action_blocker(a) == ""), "the café offers supper, and can be paid")
 	t.check(FirstSteps.only(Careers.actions_at("gallery")).size() == Careers.actions_at("gallery").size(), "a place that has nothing to do with it is as it always was")
@@ -126,9 +127,28 @@ func _one_after_another() -> void:
 	Game.bump("read_journal")
 	t.check(FirstSteps.check() == "story", "until it's opened")
 	Game.minute = 14 * 60
-	t.check(FirstSteps.target() == "" and FirstSteps.text().contains("Until then"), "in the afternoon there's no hurry")
+	t.check(not FirstSteps.showing() and FirstSteps.target() == "", "in the afternoon the day's yours")
+	Game.minute = 20 * 60 + 5
+	t.check(FirstSteps.showing() and FirstSteps.target() == "home", "at eight somebody mentions bed")
+	FirstSteps.check()
+	Game.bump("action:sleep")
+	t.check(FirstSteps.check() == "sleep", "and that's a day")
+	# --- one new thing a day
+	t.check(FirstSteps.on() and FirstSteps.step().is_empty() and not FirstSteps.showing(), "nothing more till tomorrow")
+	t.check(not FirstSteps.is_open("sell") and FirstSteps.when("sell") == "From Tuesday" and FirstSteps.when("clock") == "From next Monday", "what's to come says when")
+	Game.day = 2
+	Game.minute = 9 * 60
+	t.check(FirstSteps.is_open("sell") and FirstSteps.target() == "gallery" and String(FirstSteps.new_on(2)["id"]) == "sell", "on Tuesday you can sell it")
+	t.check(FirstSteps.shut({"id": "train_x", "special": "go_scene"}) == "From Friday" and FirstSteps.shut({"id": "train_x", "special": "go_scene", "plot": "van_gogh"}) == "", "the train's on Friday, unless your story's on it")
+	t.check(FirstSteps.shut_place("your_table") == "From Wednesday" and FirstSteps.shut_place("cafe") == "", "the table's on Wednesday")
+	FirstSteps.check()
+	Economy.sell_work(0, "gallery")
+	t.check(FirstSteps.check() == "sell", "sold")
+	Game.day = 3
+	Game.minute = 14 * 60
+	t.check(not FirstSteps.showing() and FirstSteps.shut_place("your_table") == "", "by day there's no hurry")
 	Game.minute = 18 * 60
-	t.check(FirstSteps.target() == "your_table", "at six there is")
+	t.check(FirstSteps.showing() and FirstSteps.target() == "your_table", "at six there is")
 	# kept with the life
 	var kept: Dictionary = JSON.parse_string(JSON.stringify(SaveLoad.to_dict()))
 	Game.new_game("monet")
@@ -137,7 +157,19 @@ func _one_after_another() -> void:
 	t.check(FirstSteps.is_new(), "it isn't over yet")
 	FirstSteps.check()
 	Game.bump("sat_at_table")
-	t.check(FirstSteps.check() == "table" and not FirstSteps.on() and FirstSteps.text() == "", "then you know your way")
+	t.check(FirstSteps.check() == "table" and FirstSteps.on() and FirstSteps.text() == "", "then there's Thursday")
+	Game.day = 6
+	Game.minute = 16 * 60 + 5
+	t.check(FirstSteps.target() == "cafe" and FirstSteps.text().contains("nail"), "on Saturday, the nail")
+	FirstSteps.check()
+	Game.day = 7
+	t.check(FirstSteps.check() == "nail", "or not: it'll be there next week")
+	Game.day = 8
+	Game.minute = 11 * 60
+	FirstSteps.check()
+	t.check(FirstSteps.target() == "horloge", "and in the second week, the clock")
+	Game.bump("visit:horloge")
+	t.check(FirstSteps.check() == "clock" and not FirstSteps.on() and FirstSteps.text() == "", "then you know your way")
 	t.check(not FirstSteps.is_new(), "and so does this device")
 	_forget()
 	# nobody is kept at the journal, or the table, for ever
@@ -146,10 +178,19 @@ func _one_after_another() -> void:
 	FirstSteps.check()
 	Game.advance_time(FirstSteps.READ_FOR + 1)
 	t.check(FirstSteps.check() == "story", "a journal nobody opens is left closed")
+	Game.first_steps["step"] = 5
+	Game.day = 3
+	Game.minute = 18 * 60
 	FirstSteps.check()
-	Game.day += 1
-	Game.minute += 1
+	Game.day = 4
 	t.check(FirstSteps.check() == "table", "and so is a chair nobody takes")
+	# somebody who never does any of it isn't kept waiting either
+	Game.day = 30
+	for k in 6:
+		FirstSteps.check()
+		Game.advance_time(60)
+		Game.day += 3
+	t.check(not FirstSteps.on() and FirstSteps.is_open("clock"), "it all opens by itself")
 	_forget()
 	# tips would talk over them
 	Game.hints_enabled = true
@@ -306,7 +347,7 @@ func _on_screen() -> void:
 	Game.do_action(Careers.actions_at("quay").filter(func(a): return a["id"] == "plein_air")[0])
 	FirstSteps.check()
 	h.refresh()
-	t.check(h.stat_hub.visible and h._money.visible and h._time_hub.visible and not h._objectives.visible and not h._how.visible, "then the needs, the money and the clock")
+	t.check(h.stat_hub.visible and h._money.visible and h._time_hub.visible and not h._objectives.visible and h._how.visible, "then the needs, the money and the clock")
 	var m = Menu.new()
 	t.add_child(m)
 	m.open_location("cafe")
@@ -316,12 +357,18 @@ func _on_screen() -> void:
 	m.rebuild()
 	h.refresh()
 	await t.get_tree().process_frame
-	t.check(m._list.get_child_count() > rows, "and whole again when you know your way")
+	t.check(m._list.get_child_count() == 4 and _says(m).contains("More"), "then three things, and More")
+	m._show_all()
+	t.check(m._list.get_child_count() > rows, "and the rest is one press away")
 	t.check(not h._step_box.visible and h._objectives.visible, "and so is the screen")
 	m.close_modal()
 	m.free()
 	h.free()
 	_forget()
+
+
+func _says(root: Node) -> String:
+	return " ".join(PackedStringArray(root.find_children("*", "Button", true, false).map(func(b): return b.text)))
 
 
 func _title() -> void:

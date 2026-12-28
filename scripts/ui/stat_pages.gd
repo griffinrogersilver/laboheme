@@ -10,13 +10,19 @@ const SkillGates = preload("res://scripts/systems/skill_gates.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
+const HowYouAre = preload("res://scripts/systems/how_you_are.gd")
 
 const PAGES := ["needs", "mood", "skills", "career", "people", "money"]
-const TITLES := {"needs": "Needs", "mood": "Mood", "skills": "Skills", "career": "Career",
+const TITLES := {"needs": "How you are", "mood": "Mood", "skills": "Skills", "career": "Career",
 	"people": "People", "money": "Money"}
 const MAX_ROWS := 5
 const GOOD := Color(0.55, 0.8, 0.45)
 const BAD := Color(0.85, 0.4, 0.35)
+
+
+## The first page's title is your mood, in a word, over the five things it's made of.
+static func title(page: String) -> String:
+	return Needs.mood_label() if page == "needs" else String(TITLES[page])
 
 
 static func rows(page: String) -> Array:
@@ -38,8 +44,11 @@ static func row(label: String, bar: float, text: String = "", color: Color = UiK
 static func _needs() -> Array:
 	var out: Array = []
 	for k in Game.NEED_KEYS:
-		var v := float(Game.needs.get(k, 0.0))
-		out.append(row(String(k).capitalize(), v / 100.0, "", UiKit.NEED_COLORS.get(k, UiKit.GOLD)))
+		var n := HowYouAre.need(k)   # day 250: one name for a thing, everywhere
+		var r := row(String(n["name"]), float(n["value"]) / 100.0, "", {"low": Color(0.93, 0.5, 0.2), "bad": Color(0.9, 0.22, 0.17)}.get(n["state"], UiKit.NEED_COLORS.get(k, UiKit.GOLD)))
+		r["icon"] = k
+		r["low"] = n["state"] in ["low", "bad"]
+		out.append(r)
 	return out
 
 
@@ -50,7 +59,7 @@ static func _mood() -> Array:
 	for k in Game.NEED_KEYS:
 		if float(Game.needs.get(k, 0.0)) < low:
 			low = float(Game.needs.get(k, 0.0))
-			lowest = String(k).capitalize()
+			lowest = HowYouAre.name_of(k)
 	return [
 		row("Mood", m / 100.0, Needs.mood_label(), GOOD.lerp(BAD, 1.0 - m / 100.0)),
 		row("Weakest", -1.0, "%s (%d)" % [lowest, int(low)]),

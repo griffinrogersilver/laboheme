@@ -35,16 +35,16 @@ func _ready() -> void:
 	_close_cards()
 	main.journal.open_journal()
 	await _shot("08_journal_life")
-	main.journal._switch("skills")   # day 190: the Skill book
+	main.journal.turn_to("you", "skills")   # day 190: the Skill book
 	await _shot("08b_journal_skills")
-	main.journal._switch("stories")
+	main.journal.turn_to("goals")
 	await _shot("09_journal_stories")
 	# Day 211: the Letters page, with a letter read.
 	var LE = load("res://scripts/systems/letters.gd")
 	var first_letters: Array = LE.mine()
 	if not first_letters.is_empty():
 		Game.set_flag("letter_read:" + String(first_letters[0]["id"]))
-	main.journal._switch("letters")
+	main.journal.turn_to("memories", "letters")
 	await _shot("09b_journal_letters")
 	main.journal.close_modal()
 
@@ -123,7 +123,7 @@ func _ready() -> void:
 	Game.bump("travel")
 	Game.check_progress()
 	main.journal.open_journal()
-	main.journal._switch("memoirs")
+	main.journal.turn_to("memories", "memoirs")
 	await _shot("19_memoirs")
 	main.journal.close_modal()
 	_close_cards()

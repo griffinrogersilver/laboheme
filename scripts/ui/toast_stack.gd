@@ -4,11 +4,11 @@ extends VBoxContainer
 
 const UiKit = preload("res://scripts/ui/ui_kit.gd")
 
-const MAX_VISIBLE := 4      # older notices drop off the top
-const HOLD_SECONDS := 4.0   # how long a notice stays fully visible
+const MAX_VISIBLE := 3      # older notices drop off the top
+const HOLD_SECONDS := 6.0   # how long a notice stays fully visible
 const FADE_SECONDS := 1.0
 const WIDTH := 236.0
-const BACKING := Color(0.05, 0.04, 0.06, 0.55)   # faint box so text reads over the map
+const BACKING := Color(0.05, 0.04, 0.06, 0.8)   # faint box so text reads over the map
 
 
 func _ready() -> void:
@@ -21,11 +21,11 @@ func push(text: String) -> void:
 	var box := PanelContainer.new()
 	var style := StyleBoxFlat.new()
 	style.bg_color = BACKING
-	style.set_content_margin_all(2)
+	style.set_content_margin_all(4)
 	style.set_corner_radius_all(2)
 	box.add_theme_stylebox_override("panel", style)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var l := UiKit.wrap_label(text, 7, WIDTH - 4.0)
+	var l := UiKit.wrap_label(text, 9, WIDTH - 8.0)
 	l.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	l.add_theme_constant_override("outline_size", 3)
 	box.add_child(l)

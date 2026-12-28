@@ -4,6 +4,8 @@ extends RefCounted
 ## "Hints" in the settings menu (Game.hints_enabled).
 
 const Plots = preload("res://scripts/systems/plots.gd")
+const Keybinds = preload("res://scripts/systems/keybinds.gd")
+const InputMode = preload("res://scripts/systems/input_mode.gd")
 
 const GAP_MINUTES := 120
 
@@ -28,5 +30,7 @@ static func reveal(id: String) -> void:
 		if h["id"] == id:
 			Game.hints_seen[id] = true
 			Game.last_hint_at = Game.day * 1440 + Game.minute
-			Events.toast.emit("Tip: " + h["text"])
+			var key := func(a: String) -> String:   # day 250: the button you're holding, not a key you haven't got
+				return {"pad": Keybinds.pad_label(a), "touch": "A" if a == "interact" else "Y"}.get(InputMode.mode, Keybinds.label(a))
+			Events.toast.emit("Tip: " + String(h["text"]).replace("{interact}", key.call("interact")).replace("{journal}", key.call("journal")))
 			return

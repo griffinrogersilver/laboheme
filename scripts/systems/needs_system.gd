@@ -1,6 +1,8 @@
 extends RefCounted
 
+const Nature = preload("res://scripts/systems/nature.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
+const HowHard = preload("res://scripts/systems/how_hard.gd")
 ## Needs decay and their consequences. All needs run 0–100.
 
 # Change per game hour while awake.
@@ -14,6 +16,8 @@ static func decay(minutes: int, sleeping: bool) -> void:
 	var rates: Dictionary = SLEEP_RATES if sleeping else AWAKE_RATES
 	for k in rates:
 		var r: float = rates[k]
+		if r < 0.0:
+			r *= HowHard.fall() * Nature.by("fall", {"need": k})   # day 250
 		if sleeping and k == "energy":
 			r *= Game.sleep_quality
 		Game.change_need(k, r * hours)

@@ -55,10 +55,14 @@ adb install -r "$APK" | tee "$OUT/install.txt"
 echo "== 1. controller"
 launch; sleep 8; stop
 # Day 248: "Begin", the flea market (three francs, a sleeve, somewhere dry, three things out of the
-# back of a frame, the clock), a first life, a few steps, the journal and the menu.
-pads 'A 5\nA 3\nA 3\nA 2\nA 2\nA 2\nA 2\nA 3\nA 3\nA 3\nA 3\nA 4\nA 8\nRIGHT 0.4\nRIGHT 0.4\nRIGHT 0.4\nRIGHT 2\nY 4\nB 3\nSTART 3\nB 3\n'
+# back of a frame, the clock), a first life, a few steps, the journal and the menu. Day 250: the
+# opening pages come first (who you are, your gift, how hard, how you live), and at the end somebody
+# sits down at the café table and has to be able to walk away from it.
+pads 'A 5\nA 3\nA 3\nA 2\nA 2\nA 2\nA 2\nA 3\nA 3\nA 3\nA 3\nA 4\nA 8\nA 3\nA 3\nA 3\nA 4\nRIGHT 0.4\nRIGHT 0.4\nRIGHT 0.4\nRIGHT 2\nY 4\nB 3\nSTART 3\nB 3\nDO table 2\n'
 launch; wait_for "pad replay done" 200; sleep 6; shot 1_controller; log pad_run
 grep -q "pad replay done running=true" "$OUT/pad_run.txt" && ok "a controller starts a life" || fail "the controller run didn't reach a running life"
+N=$(grep -o "BP: table .*walked=[0-9]*" "$OUT/pad_run.txt" | tail -1 | grep -o "[0-9]*$")
+[ "${N:-0}" -ge 16 ] && ok "you can get up from the table" || fail "sat down at the table and couldn't leave (${N:-nothing})"
 
 echo "== 2. Home button"
 adb shell input keyevent KEYCODE_HOME; sleep 6; log paused

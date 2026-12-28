@@ -1,0 +1,249 @@
+{
+ "note": "Day 250: how you are, in words (systems/how_you_are.gd). 'from' is where each state starts; 'words' and 'does' go good, fine, low, bad. The numbers in 'does' are the rules' own: needs_system.gd (health falls, work suffers), leveling.gd (learning), economy.gd (quality), bargain.gd (a good stretch).",
+ "needs": {
+  "hunger": {
+   "name": "Food",
+   "from": [
+    70,
+    40,
+    15
+   ],
+   "words": [
+    "Well fed",
+    "Fed",
+    "Hungry",
+    "Starving"
+   ],
+   "does": [
+    "Nothing to worry about for a while.",
+    "You're all right until this evening.",
+    "Your mood drops, and what you make gets worse with it.",
+    "Your health falls every hour, and you learn more slowly."
+   ],
+   "falls": "It runs down all day, and more slowly while you sleep.",
+   "low": "You're hungry",
+   "helps": [
+    "Eat at the café, or more cheaply at the market.",
+    "No money? The café will take a picture or a poem for supper."
+   ]
+  },
+  "energy": {
+   "name": "Energy",
+   "from": [
+    70,
+    40,
+    20
+   ],
+   "words": [
+    "Rested",
+    "Awake",
+    "Tired",
+    "Worn out"
+   ],
+   "does": [
+    "You could work all day.",
+    "Enough for a few hours' work.",
+    "Your mood drops, and what you make gets worse with it.",
+    "You learn more slowly. Soon you'll be too tired to make anything, and you may fall asleep where you stand."
+   ],
+   "falls": "Being awake uses it up. Work uses more.",
+   "low": "You're tired",
+   "helps": [
+    "Sleep at home. A nap helps a little.",
+    "Be in bed by two, or you'll fall asleep in the street."
+   ]
+  },
+  "social": {
+   "name": "Company",
+   "from": [
+    70,
+    40,
+    20
+   ],
+   "words": [
+    "Among friends",
+    "Not alone",
+    "Lonely",
+    "Very alone"
+   ],
+   "does": [
+    "Good company lifts your mood.",
+    "You could do with a chat.",
+    "Your mood drops, and what you make gets worse with it.",
+    "It starts to wear on your health."
+   ],
+   "falls": "It runs down slowly when you're by yourself.",
+   "low": "You're lonely",
+   "helps": [
+    "Talk to somebody in the street.",
+    "Sit at your table outside the café from six."
+   ]
+  },
+  "inspiration": {
+   "name": "Inspiration",
+   "from": [
+    75,
+    40,
+    15
+   ],
+   "words": [
+    "Inspired",
+    "Full of ideas",
+    "Running dry",
+    "Empty"
+   ],
+   "does": [
+    "You learn a quarter faster.",
+    "Enough to work with.",
+    "Your mood drops, and what you make gets worse with it.",
+    "Anything you make will be weak. Go and look at something first."
+   ],
+   "falls": "It runs down slowly, and making things uses it.",
+   "low": "You're running dry",
+   "helps": [
+    "Walk by the river or in the park.",
+    "Look at pictures, read the papers, or argue at the café."
+   ]
+  },
+  "health": {
+   "name": "Health",
+   "from": [
+    70,
+    40,
+    20
+   ],
+   "words": [
+    "Well",
+    "Run down",
+    "Ill",
+    "Close to collapse"
+   ],
+   "does": [
+    "Nothing to worry about.",
+    "It mends by itself if you eat and sleep.",
+    "Your mood drops. Look after yourself today.",
+    "If it runs out you'll wake up in hospital: two days gone, and a quarter of your money."
+   ],
+   "falls": "It mends slowly while you're fed and rested, and falls when you're starving or worn out.",
+   "low": "You're ill",
+   "helps": [
+    "Eat, and sleep in your own bed.",
+    "Everything else can wait."
+   ]
+  }
+ },
+ "mood": {
+  "does": "Your mood is all five together. The better it is, the better your work comes out.",
+  "words": [
+   [
+    80,
+    "Euphoric",
+    "Whatever you make today will be as good as you can make it."
+   ],
+   [
+    62,
+    "Content",
+    "Your work comes out well."
+   ],
+   [
+    45,
+    "Restless",
+    "Your work comes out a little below your best."
+   ],
+   [
+    28,
+    "Melancholy",
+    "Your work suffers, and somebody may be waiting up for you at home."
+   ],
+   [
+    0,
+    "Despairing",
+    "Leave the work. Eat, sleep, and see somebody you like."
+   ]
+  ]
+ },
+ "statuses": {
+  "hunger_low": {
+   "name": "Hungry",
+   "does": "Your mood drops, and what you make gets worse with it.",
+   "helps": "Eat at the café or the market."
+  },
+  "hunger_bad": {
+   "name": "Starving",
+   "does": "Your health falls every hour until you eat.",
+   "helps": "Eat at the café or the market. The café takes a picture or a poem for supper."
+  },
+  "energy_low": {
+   "name": "Tired",
+   "does": "Your mood drops, and what you make gets worse with it.",
+   "helps": "Sleep at home, or take a nap there."
+  },
+  "energy_bad": {
+   "name": "Worn out",
+   "does": "You learn more slowly, and soon you'll be too tired to work.",
+   "helps": "Go home and sleep."
+  },
+  "social_low": {
+   "name": "Lonely",
+   "does": "Your mood drops, and what you make gets worse with it.",
+   "helps": "Talk to somebody, or sit at your table from six."
+  },
+  "social_bad": {
+   "name": "Very alone",
+   "does": "It starts to wear on your health.",
+   "helps": "Talk to somebody, or sit at your table from six."
+  },
+  "inspiration_low": {
+   "name": "Running dry",
+   "does": "Your mood drops, and what you make gets worse with it.",
+   "helps": "Walk by the river, look at pictures, or argue at the café."
+  },
+  "inspiration_bad": {
+   "name": "Out of ideas",
+   "does": "Anything you make will be weak.",
+   "helps": "Look at something before you work: the river, the park, the gallery."
+  },
+  "health_low": {
+   "name": "Ill",
+   "does": "Your mood drops until you mend.",
+   "helps": "Eat, and sleep in your own bed."
+  },
+  "health_bad": {
+   "name": "Close to collapse",
+   "does": "If your health runs out you'll lose two days, and a quarter of your money.",
+   "helps": "Eat now, then go home and sleep."
+  },
+  "arrears": {
+   "name": "Behind with the rent",
+   "does": "Miss it once more and you'll lose your room.",
+   "helps": "Sell something before Monday, or ask at home what the concierge would take instead."
+  },
+  "homeless": {
+   "name": "No room",
+   "does": "You sleep badly outside, and it wears on your health.",
+   "helps": "Save up, then rent a room again at your old door."
+  },
+  "week_owed": {
+   "name": "A week owed",
+   "does": "You bought a night's work with a week's sleep, and you wake tired and empty until it's paid.",
+   "helps": "It passes in a few days."
+  },
+  "inspired": {
+   "good": true,
+   "name": "Inspired",
+   "does": "You learn a quarter faster."
+  },
+  "stretch": {
+   "good": true,
+   "name": "A good stretch",
+   "does": "{n} good days running. Everything you make comes out better.",
+   "helps": "Keep sleeping, eating and seeing people."
+  },
+  "muse": {
+   "good": true,
+   "name": "In love",
+   "does": "{who} is your muse: a little company and inspiration every day.",
+   "helps": "Make time for each other, or it fades."
+  }
+ }
+}

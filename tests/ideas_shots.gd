@@ -2,7 +2,7 @@ extends Node
 ## Days 240 on: the screens of the ten ideas as a player sees them. Needs a window (or "gl " in .try).
 ## Saves to res://screenshots/ui_*.png. A file named .shots with section names, one a line, narrows it.
 
-const SECTIONS := ["making", "legacy", "hunger", "table", "verdict", "bargain", "exhibition", "evenings", "first", "old"]
+const SECTIONS := ["making", "legacy", "hunger", "table", "verdict", "bargain", "exhibition", "evenings", "first", "old", "journal", "street", "ways_in"]
 const MainScene = preload("res://scenes/main.tscn")
 const Notebook = preload("res://scripts/systems/notebook.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
@@ -71,8 +71,7 @@ func _making() -> void:
 		load("res://scripts/systems/economy.gd").create_work("painting", "painting", 40.0, 10.0, {"risk": ["safe", "own", "all"][k % 3], "manner": ["rope", "smooth", "dots", "flat", "broken", "planes", "facets"][k], "at": ["quay", "park", "cafe", "bridge", "gallery", "easel", "terrace"][k], "tags": [], "subject": "view", "minute": 480 + k * 120, "title": ["Slow Water", "Leaves, Counted", "Everyone but Me", "Half of a Bridge", "Late, with Windows", "No Shadows Today", "The Usual Crowd"][k]})
 	for i in 2:
 		load("res://scripts/systems/economy.gd").create_work(["poem", "song"][i], "poetry", 40.0, 10.0, {"risk": "own", "at": "cafe", "title": ["Menus", "Bells for Everyone"][i], "lines": [["I read menus the way other men read love letters.", "", "hunger", "seen", 1], ["Noon drops its bells on everyone alike.", "", "city", "seen", 1], ["Every mirror in here has seen worse.", "", "drink", "seen", 1]]})
-	main.journal._tab = "works"
-	main.journal.open_journal()
+	main.journal.open_journal("work")
 	await _shot("ui_wall")
 	main.journal.close_modal()
 
@@ -92,12 +91,9 @@ func _legacy() -> void:
 	Game.works = Game.works.slice(5)
 	Game.legacy[1]["luck"] = 0.01
 	Tra.leave("tree")
-	main.journal._tab = "works"
-	main.journal.open_journal()
+	main.journal.open_journal("work")
 	await _frames(2)
-	for c in main.journal.body.get_children():
-		if c.has_method("enter"):
-			c.enter("world")
+	main.journal.turn_to("work", "gone_0")
 	await _shot("ui_legacy_wall")
 	main.journal.close_modal()
 	Game.relationships["renoir"] = 40
@@ -592,3 +588,180 @@ func _old() -> void:
 				main.exhibition._drop_close()
 				break
 		main.exhibition.leave()
+
+
+## Day 250: the journal as somebody with a pad sees it, on the first morning and a month in.
+func _journal() -> void:
+	const SL = preload("res://scripts/systems/save_load.gd")
+	const IM = preload("res://scripts/systems/input_mode.gd")
+	IM.mode = "pad"
+	await _start("rimbaud", "cafe", 10 * 60)
+	main.journal.open_journal()
+	await _frames(4)
+	await _shot("ui_j_first_front")
+	main.journal.turn_to("goals")
+	await _frames(4)
+	await _shot("ui_j_first_goals")
+	main.journal.close_modal()
+	SL.prefix = "user://old_shots"
+	for life in ["van_gogh", "colette", "stein"]:
+		var f := FileAccess.open(SL.path(1), FileAccess.WRITE)
+		f.store_string(FileAccess.get_file_as_string("res://tests/saves/0.3.0/%s.json" % life))
+		f.close()
+		SL.clear_resume(1)
+		main.title.visible = false
+		SL.continue_game(1)
+		await _frames(20)
+		main.story._queue.clear()
+		if main.story.is_open:
+			main.story.close_modal()
+		Game.needs["hunger"] = 22.0
+		main.journal.open_journal()
+		await _frames(4)
+		await _shot("ui_j_%s_front" % life)
+		for t in [["you", ""], ["you", "hunger"], ["you", "skills"], ["goals", ""], ["work", ""], ["people", ""], ["memories", "letters"]]:
+			main.journal.turn_to(t[0], t[1])
+			await _frames(4)
+			await _shot("ui_j_%s_%s_%s" % [life, t[0], t[1]])
+		main.journal.close_modal()
+
+
+## Day 250: the street, the menus and the people as somebody with a pad sees them.
+func _street() -> void:
+	const IM = preload("res://scripts/systems/input_mode.gd")
+	const SL = preload("res://scripts/systems/save_load.gd")
+	IM.mode = "pad"
+	await _start("rimbaud", "cafe", 10 * 60)
+	await _frames(40)
+	await _shot("ui_s_first_street")
+	await _open("cafe", "")
+	await _frames(4)
+	await _shot("ui_s_cafe")
+	main.action_menu.close_modal()
+	main.dialogue.talk("verlaine")
+	await _frames(4)
+	await _shot("ui_s_talk")
+	main.dialogue.close_modal()
+	main.story.push("Come, dear great soul", "Verlaine's letter said: come, dear great soul, we await you, we desire you. You have eight francs, a poem about a boat, and an address in the rue Nicolet.")
+	await _frames(4)
+	await _shot("ui_s_card")
+	main.story.close_modal()
+	SL.prefix = "user://old_shots"
+	for life in ["van_gogh", "kiki"]:
+		var f := FileAccess.open(SL.path(1), FileAccess.WRITE)
+		f.store_string(FileAccess.get_file_as_string("res://tests/saves/0.3.0/%s.json" % life))
+		f.close()
+		SL.clear_resume(1)
+		main.title.visible = false
+		SL.continue_game(1)
+		main.story._queue.clear()
+		if main.story.is_open:
+			main.story.close_modal()
+		Game.needs["hunger"] = 12.0
+		Events.stats_changed.emit()
+		Events.toast.emit("You're hungry. Eat at the café or the market.")
+		await _frames(50)
+		await _shot("ui_s_%s_street" % life)
+		await _open("home", "")
+		await _frames(4)
+		await _shot("ui_s_%s_home" % life)
+		main.action_menu.close_modal()
+
+
+## Day 250: the ways in: the opening pages, the first morning with a friend, three choices, a page at bedtime.
+func _ways_in() -> void:
+	const IM = preload("res://scripts/systems/input_mode.gd")
+	const FS = preload("res://scripts/systems/first_steps.gd")
+	const LC = preload("res://scripts/ui/life_card.gd")
+	IM.mode = "pad"
+	main.title.visible = true
+	main.title.show_characters()
+	await _frames(6)
+	await _shot("ui_w_choose")
+	FS.wanted = true
+	LC.wanted = true
+	Game.new_game("van_gogh")
+	Game.weather = "clear"
+	await _frames(6)
+	for i in 3:
+		await _shot("ui_w_card_%d" % i)
+		if i == 2:
+			main.life_card._choose("gentle")
+		else:
+			main.life_card._next()
+		await _frames(4)
+	await _shot("ui_w_card_3")
+	main.life_card._next()
+	await _frames(100)
+	await _shot("ui_w_friend_hello")
+	var goal: Vector2i = main.world.beside("quay") + Vector2i(-1, 0)
+	for k in 2600:      # after him
+		var way: Array = main.world.find_path(main.world.tile_of(main.player.position), goal)
+		if way.is_empty() or k > 60 and main.player.position.distance_to(Vector2(goal * 16)) < 14.0:
+			break
+		main.player.position = main.player.position.move_toward(main.world.standing_at(way[0]), 1.1)
+		await get_tree().process_frame
+		if k == 150:
+			await _shot("ui_w_friend_walk")
+	await _frames(160)
+	await _shot("ui_w_friend_quay")
+	main.action_menu.open_location("quay")
+	await _frames(4)
+	await _shot("ui_w_quay")
+	main.action_menu.close_modal()
+	Game.needs["hunger"] = 22.0
+	Game.needs["energy"] = 30.0
+	for a in Careers.actions_at("quay"):
+		if a["id"] == "plein_air":
+			main.action_menu._do(a)
+	await _frames(4)
+	main.making._begin("own")
+	await _frames(20)
+	main.making._finish_painting()
+	main.making._finish("The Bridge, Before Breakfast")
+	await _frames(4)
+	await _shot("ui_w_hungry")
+	main.making._close()
+	main.prologue.close()
+	await _frames(30)
+	await _shot("ui_w_eat")
+	main.action_menu.open_location("cafe")
+	await _frames(4)
+	await _shot("ui_w_supper")
+	main.action_menu.close_modal()
+	FS.finish(true)
+	main.story._queue.clear()
+	main.story.close_modal()
+	Game.hints_seen = {}
+	Game.minute = 15 * 60
+	await _frames(40)
+	await _shot("ui_w_told")
+	main.action_menu.open_location("cafe")
+	await _frames(4)
+	await _shot("ui_w_three")
+	main.action_menu._show_all()
+	await _frames(4)
+	await _shot("ui_w_more")
+	main.action_menu.close_modal()
+	main.journal.open_journal("you")
+	await _frames(6)
+	await _shot("ui_w_how")
+	main.journal._do("way:hunger")
+	await _frames(40)
+	await _shot("ui_w_way")
+	main.journal.open_journal()
+	await _frames(6)
+	await _shot("ui_w_journal")
+	main.journal.close_modal()
+	for a in Careers.actions_at("home"):
+		if a["id"] == "sleep":
+			Game.do_action(a)
+	await _frames(6)
+	await _shot("ui_w_night")
+	main.night._done()
+	main.story._queue.clear()
+	main.story.close_modal()
+	main.night.show_page(preload("res://scripts/systems/bedtime.gd").so_far())
+	await _frames(4)
+	await _shot("ui_w_so_far")
+	main.night._done()

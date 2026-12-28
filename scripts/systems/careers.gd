@@ -16,6 +16,7 @@ extends RefCounted
 ##   consume_work "type", requires.works {type: n}
 ##   once (only once per game), set_flags [..], story {title, body}  (used by plot actions)
 
+const Nature = preload("res://scripts/systems/nature.gd")
 const Dreams = preload("res://scripts/systems/dreams.gd")
 const Needs = preload("res://scripts/systems/needs_system.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
@@ -26,6 +27,7 @@ const Weather = preload("res://scripts/systems/weather.gd")
 const ActionProviders = preload("res://scripts/systems/action_providers.gd")
 const SkillGates = preload("res://scripts/systems/skill_gates.gd")
 const Making = preload("res://scripts/systems/making.gd")
+const HowHard = preload("res://scripts/systems/how_hard.gd")
 
 
 static func rank_threshold(career_id: String, rank: int) -> int:
@@ -154,10 +156,12 @@ static func actions_at(loc_id: String) -> Array:
 
 
 static func cost_of(a: Dictionary) -> float:
+	if HowHard.is_free(a):
+		return 0.0   # day 250: a new face gets the first one on the house
 	var c := float(a.get("cost", 0.0)) * Economy.price_mult()
 	if a.get("id", "") == "cook":
 		c *= 1.0 - minf(0.9, Economy.furniture_effect("cook_discount"))
-	return c
+	return c * Nature.by("cost", {"food": float(a.get("needs", {}).get("hunger", 0.0)) > 0.0})
 
 
 static func action_blocker(a: Dictionary) -> String:
@@ -241,14 +245,21 @@ static func _consume_work(t: String) -> void:
 		Game.works.remove_at(idx)
 
 
+## Day 250: how long it takes you: some people paint faster than others.
+static func minutes_of(a: Dictionary) -> int:
+	return int(round(int(a.get("minutes", 0)) * Nature.by("minutes", {"kind": Making.makes(a)}) / 5.0)) * 5 if int(a.get("minutes", 0)) > 0 and Making.makes(a) != "" else int(a.get("minutes", 0))
+
+
 static func describe(a: Dictionary) -> String:
 	var parts := []
-	var mins := int(a.get("minutes", 0))
+	var mins := minutes_of(a)
 	if a.get("special", "") == "sleep":
 		parts.append("until morning")
 	elif mins > 0:
 		parts.append("%dh%02d" % [mins / 60, mins % 60] if mins >= 60 else "%dm" % mins)
 	var c := cost_of(a)
+	if HowHard.is_free(a):
+		parts.append("free, the first time")
 	if c > 0.0:
 		parts.append("%s ₣" % Economy.fmt(c))
 	if a.get("special", "") == "upgrade_home" and Economy.upgrade_cost() > 0.0:
@@ -264,8 +275,11 @@ static func perform(a: Dictionary) -> void:
 	var cost := cost_of(a)
 	if cost > 0.0:
 		Game.money -= cost
+	if HowHard.is_free(a):
+		HowHard.used("supper")
+		Events.toast.emit("The first supper's on the house. After this it's %s ₣." % Economy.fmt(cost_of(a)))
 	var special: String = a.get("special", "")
-	var minutes := int(a.get("minutes", 0))
+	var minutes := minutes_of(a)
 	var message: String = a.get("text", "")
 	# Day 240: how the thing is to be made, if this action makes one (systems/making.gd).
 	var plan: Dictionary = a.get("plan", {}) if a.has("plan") else Making.plan_default(a)
@@ -277,6 +291,7 @@ static func perform(a: Dictionary) -> void:
 	match special:
 		"sleep":
 			Needs.sleep(maxi(60, TimeSys.minutes_until_morning()), Economy.sleep_quality())
+			Events.slept.emit.call_deferred()      # day 250: the page at bedtime
 			message = "You sleep in your %s." % Economy.home_name().to_lower()
 			var dream := Dreams.tonight()   # day 216
 			if dream != "":
@@ -321,14 +336,14 @@ static func perform(a: Dictionary) -> void:
 			var artist: String = artists[randi() % artists.size()]
 			var hidden := price * randf_range(0.6, 2.0) * (1.0 + Game.skill_level("commerce") * 0.1)
 			var bought := Economy._title_for("collected")   # day 249: they were all called "Canvas from the café"
-			Game.collection.append({"title": bought, "artist": artist, "value": snappedf(hidden, 0.5), "bought": price})
+			Game.collection.append({"title": bought, "artist": artist, "value": snappedf(hidden * Nature.by("bought"), 0.5), "bought": price})
 			Game.bump("collect")
 			message = "You buy “%s” from %s for %s ₣. Is it any good? Time will tell." % [bought, artist, Economy.fmt(price)]
 		"commission":
 			var artists2: Array = Data.era(Game.era_id).get("struggling_artists", ["an unknown painter"])
 			var artist2: String = artists2[randi() % artists2.size()]
 			var val := cost * randf_range(0.9, 1.7) * (1.0 + Game.career_rank * 0.06)
-			Game.collection.append({"title": Economy._title_for("commissioned"), "artist": artist2, "value": snappedf(val, 0.5), "bought": cost})
+			Game.collection.append({"title": Economy._title_for("commissioned"), "artist": artist2, "value": snappedf(val * Nature.by("bought"), 0.5), "bought": cost})
 			Game.bump("commission")
 			message = "You commission a portrait from %s: “%s”." % [artist2, Game.collection[-1]["title"]]
 		"host_salon":
@@ -353,7 +368,7 @@ static func perform(a: Dictionary) -> void:
 			Game.advance_time(minutes)
 			minutes = 0
 			var fx: Dictionary = Making.effects(plan)
-			var cq := (12.0 + Game.skill_level("prose") * 8.0 + Game.career_rank * 1.5 + float(fx["bonus"])) * Needs.work_multiplier() + randf_range(-float(fx["spread"]), float(fx["spread"]))
+			var cq := (12.0 + Game.skill_level("prose") * 8.0 + Game.career_rank * 1.5 + float(fx["bonus"]) + float(Nature.quality("chapter", plan)[0])) * Needs.work_multiplier() + randf_range(-float(fx["spread"]), float(fx["spread"]))
 			Game.chapters.append(clampf(cq, 1.0, 100.0))
 			Making.remember_chapter(plan)
 			Game.bump("chapter")
@@ -377,7 +392,10 @@ static func perform(a: Dictionary) -> void:
 
 	var needs: Dictionary = a.get("needs", {})
 	for k in needs:
-		Game.change_need(k, float(needs[k]))
+		var d := float(needs[k])
+		Game.change_need(k, d * (Nature.by("gain", {"need": k}) if d > 0.0 else (Nature.by("effort", {"kind": Making.makes(a)}) if k == "energy" else 1.0)))
+	if String(a.get("id", "")) == "wine":
+		Game.change_need("health", Nature.plus("wine"))
 
 	if a.has("produce"):
 		var p: Dictionary = a["produce"]
@@ -390,7 +408,7 @@ static func perform(a: Dictionary) -> void:
 			* Economy.price_mult() * (0.7 + Needs.mood() / 300.0) * randf_range(0.8, 1.2)
 		if is_evolved():
 			amt *= float(Data.career(Game.career_id).get("evolves", {}).get("earn_mult", 1.0))
-		amt *= 1.0 + (Game.career_rank - 1) * 0.12
+		amt *= (1.0 + (Game.career_rank - 1) * 0.12) * Nature.by("earn")
 		Game.add_money(amt, a.get("earn_label", ""))
 		Game.bump("earned", int(amt))
 
@@ -400,7 +418,7 @@ static func perform(a: Dictionary) -> void:
 	if (a.has("career") or a.has("plot")) and int(a.get("career_xp", 0)) > 0:
 		add_xp(int(a["career_xp"]))
 	if a.has("rep"):
-		Game.reputation = clampf(Game.reputation + float(a["rep"]), 0.0, 100.0)
+		Game.reputation = clampf(Game.reputation + float(a["rep"]) * (Nature.by("rep") if float(a["rep"]) > 0.0 else 1.0), 0.0, 100.0)
 
 	Game.bump("action:" + a.get("id", "?"))
 	Game.bump("visit:" + a.get("location", "?"))

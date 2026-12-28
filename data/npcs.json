@@ -119,7 +119,7 @@
    "Your rhymes are dead. Paris is full of dead rhymes.",
    "One must be absolutely modern."
   ],
-  "schedule": "bohemian",
+  "schedule": "vagabond",
   "rival": true,
   "home": {
    "address": "A room on rue Monsieur-le-Prince",
@@ -157,7 +157,7 @@
    "Mathilde says I come home too late. She is right, of course.",
    "Another glass of the green fairy? No. Well. Perhaps one."
   ],
-  "schedule": "bohemian",
+  "schedule": "clerk",
   "rival": true,
   "home": {
    "address": "His in-laws' house, 14 rue Nicolet",
@@ -227,7 +227,7 @@
    "The baby is called Georges. Paul hardly sees him.",
    "My father's house is not an inn for vagabond poets."
   ],
-  "schedule": "worker",
+  "schedule": "morning_walk",
   "home": {
    "address": "Her parents' house, 14 rue Nicolet",
    "area": "Montmartre",
@@ -261,7 +261,10 @@
    "My father wants a separation. I want my husband back, the one who wrote me poems.",
    "The boy from Charleville looks at me as if I'm furniture."
   ],
-  "short": "Mathilde"
+  "short": "Mathilde",
+  "household": [
+   "verlaine"
+  ]
  },
  {
   "id": "banville",
@@ -359,7 +362,7 @@
    "Play something! Recite something! Do anything but be dull.",
    "Half the Commune ate at my table. Don't tell the police."
   ],
-  "schedule": "host",
+  "schedule": "night_owl",
   "home": {
    "address": "Her house in the Batignolles",
    "area": "Batignolles",
@@ -426,7 +429,7 @@
    "I owe money to everyone in Argenteuil.",
    "Shadows are not black. Look again."
   ],
-  "schedule": "painter",
+  "schedule": "open_air",
   "rival": true,
   "home": {
    "address": "A rented house in Argenteuil, down the Seine",
@@ -478,7 +481,7 @@
    "Claude and I used to share one loaf of bread. And one pot of paint.",
    "Come dancing on Sunday!"
   ],
-  "schedule": "painter",
+  "schedule": "studio_painter",
   "rival": true,
   "home": {
    "address": "35 rue Saint-Georges",
@@ -515,7 +518,7 @@
    "A woman painter must be twice as stubborn. I am three times.",
    "Paint the air between things."
   ],
-  "schedule": "stroller",
+  "schedule": "morning_walk",
   "rival": true,
   "home": {
    "address": "16 rue Guichard, Passy",
@@ -583,7 +586,7 @@
    "Impression! Yes, I received an impression.",
    "A critic's duty is to be amused."
   ],
-  "schedule": "writer",
+  "schedule": "critic",
   "home": {
    "address": "A flat near the Grands Boulevards",
    "area": "Grands Boulevards",
@@ -617,7 +620,7 @@
    "We moved to Argenteuil because rent was cheaper. It isn't.",
    "Claude paints me in every light. I am tired of standing in the sun."
   ],
-  "schedule": "worker",
+  "schedule": "morning_walk",
   "home": {
    "address": "The house in Argenteuil, with Claude and little Jean",
    "area": "Argenteuil",
@@ -658,7 +661,10 @@
    "Claude's family cut off his allowance when he married me. We manage.",
    "When Claude paints me I feel like the most important person in the world, for an hour."
   ],
-  "short": "Camille"
+  "short": "Camille",
+  "household": [
+   "monet"
+  ]
  },
  {
   "id": "van_gogh",
@@ -683,7 +689,7 @@
    "Theo is a saint. Theo is a saint and I am a burden.",
    "The Japanese draw quickly, like lightning, because their nerves are finer."
   ],
-  "schedule": "painter",
+  "schedule": "open_air",
   "rival": true,
   "home": {
    "address": "Theo's flat, 54 rue Lepic",
@@ -1052,7 +1058,7 @@
    "Have a cake. I baked it myself.",
    "Gertrude is working. Come back on Saturday."
   ],
-  "schedule": "host",
+  "schedule": "market_basket",
   "home": {
    "address": "27 rue de Fleurus",
    "area": "Luxembourg",
@@ -1095,7 +1101,7 @@
    "Never write about a place until you're away from it.",
    "The café is warm and the coffee is cheap. That's a working day."
   ],
-  "schedule": "writer",
+  "schedule": "morning_writer",
   "rival": true,
   "home": {
    "address": "113 rue Notre-Dame-des-Champs, over a sawmill",
@@ -1170,7 +1176,7 @@
    "Let me buy you a drink. Let me buy everyone a drink.",
    "There's a young man named Hemingway you simply must read."
   ],
-  "schedule": "night_owl",
+  "schedule": "late_riser",
   "rival": true,
   "home": {
    "address": "14 rue de Tilsitt, by the Étoile",
@@ -1213,7 +1219,7 @@
    "Scott writes our life down and sells it.",
    "Paris is the only place where being bored is a crime."
   ],
-  "schedule": "night_owl",
+  "schedule": "late_riser",
   "rival": true,
   "home": {
    "address": "14 rue de Tilsitt, by the Étoile",
@@ -1320,7 +1326,7 @@
    "I don't seek. I find.",
    "Good artists copy. Never mind the rest of that saying."
   ],
-  "schedule": "painter",
+  "schedule": "studio_painter",
   "rival": true,
   "home": {
    "address": "23 rue La Boétie",
@@ -1414,7 +1420,7 @@
    "Rimbaud walked these streets. I keep looking for his footprints.",
    "Got a notebook? I always need another notebook."
   ],
-  "schedule": "bohemian",
+  "schedule": "late_riser",
   "rival": true,
   "home": {
    "address": "17–19 rue Beautreillis",
@@ -1487,7 +1493,7 @@
    "The Marais is falling down. Good — let artists have it.",
    "Make art the bourgeois can't hang over a sofa."
   ],
-  "schedule": "stroller",
+  "schedule": "afternoon_walk",
   "romance": true,
   "rival": true,
   "home": {
@@ -1520,7 +1526,7 @@
    "I shot the barricades in '68. Now I shoot tourists.",
    "Stand there. No — there. The light likes you."
   ],
-  "schedule": "painter",
+  "schedule": "open_air",
   "romance": true,
   "rival": true,
   "home": {
@@ -1630,7 +1636,7 @@
   "historical": false,
   "romance": true,
   "rival": true,
-  "schedule": "night_owl",
+  "schedule": "late_riser",
   "look": {
    "skin": "#e0b090",
    "hair": "#2a1a12",
@@ -1664,7 +1670,7 @@
   "historical": false,
   "romance": true,
   "rival": true,
-  "schedule": "stroller",
+  "schedule": "afternoon_walk",
   "look": {
    "skin": "#f0d0b8",
    "hair": "#1a1010",
@@ -1708,7 +1714,7 @@
    "I write ten pages a day. Most of them are wrong, which is useful.",
    "Have you read the new number of Les Temps modernes? Tell me where it's weak."
   ],
-  "schedule": "writer",
+  "schedule": "cafe_writer",
   "home": {
    "address": "42 rue Bonaparte, with his mother",
    "area": "Saint-Germain",
@@ -1790,7 +1796,7 @@
    "I'm thinking about what it has meant to me to be a woman. It's a bigger question than I thought.",
    "Freedom is not a gift. It's a task."
   ],
-  "schedule": "writer",
+  "schedule": "cafe_writer",
   "home": {
    "address": "Hôtel La Louisiane, 60 rue de Seine",
    "area": "Saint-Germain",
@@ -1873,7 +1879,7 @@
    "Football taught me most of what I know about ethics.",
    "Sartre and I agree on almost everything. For now."
   ],
-  "schedule": "writer",
+  "schedule": "critic",
   "home": {
    "address": "18 rue Séguier",
    "area": "Saint-Germain",
@@ -1989,7 +1995,7 @@
    "I've been working on the same head for a week. Tomorrow I'll start again.",
    "Come and sit for me. You won't recognise yourself, and that's the point."
   ],
-  "schedule": "painter",
+  "schedule": "studio_painter",
   "home": {
    "address": "His studio, 46 rue Hippolyte-Maindron",
    "area": "Plaisance",
@@ -2122,7 +2128,7 @@
    "My moustache is still small. Give it time.",
    "I paint with a brush in one hand and a camera's eye in the other. Breton hasn't decided if he approves."
   ],
-  "schedule": "painter",
+  "schedule": "studio_painter",
   "home": {
    "address": "A hotel room in Montparnasse",
    "area": "Montparnasse",
@@ -2187,7 +2193,7 @@
    "The Surrealist revolution is not a style. It's a way of life.",
    "Half of my friends I have expelled. The other half are on probation."
   ],
-  "schedule": "host",
+  "schedule": "critic",
   "home": {
    "address": "42 rue Fontaine",
    "area": "Pigalle",
@@ -2226,7 +2232,7 @@
    "I was in a sanatorium in Switzerland once, with a poet. I married him.",
    "Cadaqués this summer, perhaps. Paul wants to visit the young Spaniard."
   ],
-  "schedule": "stroller",
+  "schedule": "afternoon_walk",
   "home": {
    "address": "With Paul Éluard, north of Paris",
    "area": "",
@@ -2311,7 +2317,7 @@
    "Kiki was my model for eight years. She's still the best-known face in Montparnasse.",
    "A mistake in the darkroom is called solarisation if you're clever."
   ],
-  "schedule": "painter",
+  "schedule": "studio_painter",
   "home": {
    "address": "31 bis rue Campagne-Première",
    "area": "Montparnasse",
@@ -2401,7 +2407,7 @@
    "I took young Dalí to see Goemans. He'll do well. Too well, maybe.",
    "I'd like to murder painting. Then start again."
   ],
-  "schedule": "painter",
+  "schedule": "studio_painter",
   "home": {
    "address": "22 rue Tourlaque, Montmartre",
    "area": "Montmartre",
@@ -3376,7 +3382,7 @@
    "I write in the mornings and walk in the afternoons. The walking is the hard part — I keep stopping.",
    "Everyone here is from somewhere else. It makes it easier to start over."
   ],
-  "schedule": "writer",
+  "schedule": "morning_writer",
   "home": {
    "address": "A hotel room near the boulevard Saint-Michel",
    "area": "Latin Quarter",
@@ -3404,7 +3410,7 @@
    "Film is still hard to find. My uncle knows a man who knows a man.",
    "A photograph is a way of saying: this happened, and I was there."
   ],
-  "schedule": "stroller",
+  "schedule": "afternoon_walk",
   "home": {
    "address": "A maid's room on rue de Buci",
    "area": "Saint-Germain",
@@ -3433,7 +3439,7 @@
    "Paris is full of clever people. Very few of them are kind as well.",
    "Walk with me to the river? I think better when I'm walking."
   ],
-  "schedule": "stroller",
+  "schedule": "afternoon_walk",
   "home": {
    "address": "A flat in the 16th arrondissement",
    "area": "Passy",
@@ -3508,7 +3514,7 @@
    "I was a mime once, in the music halls. It teaches you that the body tells the truth.",
    "My cats are better critics than most of the newspapers."
   ],
-  "schedule": "writer",
+  "schedule": "late_riser",
   "home": {
    "address": "A flat in Paris",
    "area": "Paris",
@@ -3731,7 +3737,7 @@
    "We're poor, but we're poor in Paris. That's different.",
    "Tatie works best in the mornings. I take the baby out so it's quiet."
   ],
-  "schedule": "stroller",
+  "schedule": "morning_walk",
   "home": {
    "address": "113 rue Notre-Dame-des-Champs",
    "area": "Montparnasse",
@@ -3794,7 +3800,7 @@
    "Pablo lives upstairs in his studio. I live downstairs with Paulo and the guests.",
    "In Russia we knew how to be elegant. Paris has forgotten."
   ],
-  "schedule": "stroller",
+  "schedule": "morning_walk",
   "home": {
    "address": "23 rue La Boétie",
    "area": "Eighth arrondissement",
@@ -3826,7 +3832,7 @@
    "Maman locks the door. I paint what I can see from the window.",
    "The white walls. Everyone wants my white walls."
   ],
-  "schedule": "stroller",
+  "schedule": "open_air",
   "home": {
    "address": "12 rue Cortot",
    "area": "Montmartre",
@@ -3875,7 +3881,7 @@
    "Suzanne paints better than all of us. Don't tell her I said so.",
    "Money comes in the front door and goes out the back."
   ],
-  "schedule": "stroller",
+  "schedule": "studio_painter",
   "home": {
    "address": "12 rue Cortot",
    "area": "Montmartre",
@@ -3908,7 +3914,7 @@
    "He wants a child. I want to paint. We'll see who gets their way.",
    "In the summer we'll go south, to the sea."
   ],
-  "schedule": "stroller",
+  "schedule": "studio_painter",
   "home": {
    "address": "7 rue des Grands-Augustins",
    "area": "Sixth arrondissement",
@@ -3941,7 +3947,7 @@
    "In Essoyes we'd have vines and a garden. Here we have the stairs.",
    "He's redrawn that woman's arm forty times. I've counted."
   ],
-  "schedule": "stroller",
+  "schedule": "market_basket",
   "home": {
    "address": "Montmartre",
    "area": "Montmartre",
@@ -4005,7 +4011,7 @@
    "The memoirs will sell; I'll see to it.",
    "Everyone in Montparnasse knows her. Now all France will."
   ],
-  "schedule": "stroller",
+  "schedule": "critic",
   "home": {
    "address": "Montparnasse",
    "area": "Montparnasse",
@@ -4631,7 +4637,7 @@
    "Paris is wonderful, but I keep thinking about Toronto.",
    "Scott keeps time. Badly."
   ],
-  "schedule": "writer",
+  "schedule": "morning_writer",
   "home": {
    "address": "A hotel on the rue Notre-Dame-des-Champs",
    "area": "Montparnasse",
@@ -4729,7 +4735,7 @@
    "The flat on the rue Beautreillis has a marble fireplace and a view of the roofs.",
    "I want to open a boutique here one day. Paris suits me."
   ],
-  "schedule": "bohemian",
+  "schedule": "late_riser",
   "home": {
    "address": "17–19 rue Beautreillis",
    "area": "Marais",

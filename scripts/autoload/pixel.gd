@@ -280,6 +280,11 @@ func tile(kind: String, pal: Dictionary, variant: int = 0) -> ImageTexture:
 	match kind:
 		"street":
 			_cobbles(img, Color(pal.get("street", "#6b6560")), rng)
+		"pavement":   # day 250: flagstones, where the doors are
+			_flags(img, Color(pal.get("street", "#6b6560")), rng, variant)
+		"kerb":
+			_flags(img, Color(pal.get("street", "#6b6560")), rng, variant)
+			_kerb(img, Color(pal.get("street", "#6b6560")))
 		"quay":
 			_cobbles(img, Color(pal.get("quay", "#9a8f80")), rng)
 		"grass":
@@ -298,7 +303,10 @@ func tile(kind: String, pal: Dictionary, variant: int = 0) -> ImageTexture:
 			_speckle(img, Color(pal.get("grass", "#4f7a3a")), rng, 0.12)
 			_tree(img, Color(pal.get("tree", "#2f5a2a")))
 		"lamp":
-			_cobbles(img, Color(pal.get("street", "#6b6560")), rng)
+			if variant == 1:   # day 250: on the pavement
+				_flags(img, Color(pal.get("street", "#6b6560")), rng, 0)
+			else:
+				_cobbles(img, Color(pal.get("street", "#6b6560")), rng)
 			_lamp(img, Color(pal.get("lamp", "#ffd890")))
 		"bench":
 			_speckle(img, Color(pal.get("grass", "#4f7a3a")), rng, 0.12)
@@ -404,6 +412,29 @@ func _cobbles(img: Image, base: Color, rng: RandomNumberGenerator) -> void:
 			var off := 2 if row % 2 == 1 else 0
 			if y % 4 == 3 or (x + off) % 5 == 4:
 				img.set_pixel(x, y, mortar)
+
+
+## Day 250: the pavement in front of the shops: big smooth stones, a little lighter than the road.
+func _flags(img: Image, base: Color, rng: RandomNumberGenerator, variant: int) -> void:
+	var stone := base.lerp(Color("#a89c8a"), 0.34)
+	_speckle(img, stone, rng, 0.03)
+	var joint := stone.darkened(0.16)
+	for x in TILE:
+		img.set_pixel(x, 7, joint)
+		img.set_pixel(x, 15, joint)
+	for y in 7:
+		img.set_pixel([4, 9, 14][variant % 3], y, joint)
+		img.set_pixel([12, 1, 6][variant % 3], y + 8, joint)
+
+
+func _kerb(img: Image, base: Color) -> void:
+	var stone := base.lerp(Color("#cfc4b0"), 0.55)
+	for x in TILE:
+		img.set_pixel(x, 11, base.darkened(0.12))
+		img.set_pixel(x, 12, stone.lightened(0.12))
+		img.set_pixel(x, 13, stone if x % 8 != 7 else stone.darkened(0.2))
+		img.set_pixel(x, 14, stone.darkened(0.12))
+		img.set_pixel(x, 15, base.darkened(0.42))      # the gutter
 
 
 func _water(img: Image, base: Color, rng: RandomNumberGenerator, variant: int) -> void:

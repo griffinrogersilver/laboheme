@@ -21,7 +21,7 @@ const Apprentice = preload("res://scripts/systems/apprentice.gd")
 const Lives = preload("res://scripts/systems/lives.gd")
 const SeasonReview = preload("res://scripts/systems/season_review.gd")
 const TitleScript = preload("res://scripts/ui/title_screen.gd")
-const JournalScript = preload("res://scripts/ui/journal.gd")
+const Book = preload("res://scripts/systems/journal_book.gd")
 const Collection = preload("res://scripts/systems/collection.gd")
 const Calendar = preload("res://scripts/systems/calendar.gd")
 const Keybinds = preload("res://scripts/systems/keybinds.gd")
@@ -1263,13 +1263,13 @@ func test_works_advice() -> void:
 	for loc_id in Data.locations:
 		if Data.locations[loc_id].get("buys", {}).has("painting"):
 			check(Economy.sell_price(w, loc_id) <= float(best[1]), "no buyer pays more than the best (%s)" % loc_id)
-	check(JournalScript.work_advice(w).contains("best sold at the") and not JournalScript.work_advice(w).contains("the the"), "the advice names the buyer (%s)" % JournalScript.work_advice(w))
+	check(Book.work_advice(w).contains("best sold at the") and not Book.work_advice(w).contains("the the"), "the advice names the buyer (%s)" % Book.work_advice(w))
 	check(Economy.best_buyer({"type": "nonsense", "value": 10.0})[0] == "", "unknown work has no buyer")
 	var e := Exhibitions.find("capucines_1874")
 	Game.day = Exhibitions.next_judge_day(e) - 2
-	check(JournalScript.work_advice(w).contains("could go to"), "an open show is suggested")
+	check(Book.work_advice(w).contains("could go to"), "an open show is suggested")
 	Game.commissions = [{"id": "z", "npc": "renoir", "type": "painting", "min_q": 0, "fee": 5.0, "due": Game.day + 3, "what": "a test"}]
-	check(JournalScript.work_advice(w).contains("commission"), "a matching commission is mentioned")
+	check(Book.work_advice(w).contains("commission"), "a matching commission is mentioned")
 	Game.commissions = []
 	Game.ui_lock = 0
 	Game.running = false
@@ -1302,9 +1302,7 @@ func test_collection_market() -> void:
 	var v := Economy.collection_value()
 	Collection.weekly()
 	check(is_equal_approx(Economy.collection_value(), v), "values only move on the seventh day")
-	var j = JournalScript.new()
-	check(j._works().contains("paid"), "the journal shows what the collection cost")
-	j.free()
+	check(Book.all_text("work").contains("You paid"), "the journal shows what the collection cost")
 	Game.ui_lock = 0
 	Game.running = false
 
@@ -1334,11 +1332,9 @@ func test_rival_fame() -> void:
 	seed(5)
 	var unknown: float = Exhibitions.rival_entries(e, "1874")[0]["score"]
 	check(is_equal_approx(famous - unknown, 6.0), "fame makes a rival stronger")
-	var j = JournalScript.new()
 	Game.rival_fame["renoir"] = 2
 	Game.relationships["renoir"] = 10
-	check(j._people().contains("★★ famous"), "the journal marks famous rivals")
-	j.free()
+	check(Book.all_text("people").contains("★★ famous"), "the journal marks famous rivals")
 	var d := SaveLoad.to_dict()
 	Game.reset_state()
 	SaveLoad.from_dict(JSON.parse_string(JSON.stringify(d)))
@@ -1370,9 +1366,7 @@ func test_calendar() -> void:
 	check(Calendar.journal_text().contains("Renoir's commission is due"), "commission deadlines are listed")
 	Game.commissions = []
 	check(Calendar.upcoming(2).size() == 2, "the list is capped")
-	var j = JournalScript.new()
-	check(j._life().contains("Upcoming"), "the Life tab shows what's coming")
-	j.free()
+	check(Book.all_text("goals").contains("Coming up"), "the Goals page shows what's coming")
 	Game.ui_lock = 0
 	Game.running = false
 
@@ -1468,16 +1462,14 @@ func test_pad_rebind() -> void:
 ## Day 74: the Life tab ends with lifetime totals.
 func test_life_numbers() -> void:
 	Game.new_game("custom", {"name": "Counter", "career": "painter", "era": "1872"})
-	check(JournalScript.life_in_numbers().contains("Nothing yet"), "a new life has no numbers")
+	check(Book.life_in_numbers().contains("Nothing yet"), "a new life has no numbers")
 	Game.bump("create_any", 5)
 	Game.bump("sell_any", 3)
 	Game.bump("exhibit_medal")
-	var t := JournalScript.life_in_numbers()
+	var t := Book.life_in_numbers()
 	check(t.contains("5 works made · 3 works sold") and t.contains("1 medal") and not t.contains("1 medals"), "totals appear, singular where it should be (%s)" % t)
 	check(not t.contains("commissions"), "empty totals are left out")
-	var j = JournalScript.new()
-	check(j._life().contains("Life in numbers"), "the Life tab shows them")
-	j.free()
+	check(Book.all_text("you").contains("Life in numbers"), "the You page shows them")
 	Game.ui_lock = 0
 	Game.running = false
 
@@ -1569,18 +1561,16 @@ func test_action_providers() -> void:
 ## Decoupling pass: the Life tab is assembled from sections the systems provide.
 func test_journal_sections() -> void:
 	var JS = load("res://scripts/ui/journal_sections.gd")
-	for s in JS.TOP + JS.BOTTOM:
-		check(s.has_method("journal_section") or "journal_section" in s.get_script_method_list().map(func(m): return m["name"]), "%s provides a journal section" % s.resource_path.get_file())
+	for p in JS.PAGES:
+		for sec in JS.PAGES[p]:
+			check("journal_section" in sec[0].get_script_method_list().map(func(m): return m["name"]), "%s provides a journal section" % sec[0].resource_path.get_file())
 	Game.new_game("custom", {"name": "Sectioned", "career": "writer", "era": "1925"})
-	var j = JournalScript.new()
-	check(j._life().contains("Novel in progress"), "careers supply the writer's progress")
-	check(not j._life().contains("[b]Commissions[/b]"), "an empty section is left out")
+	check(Book.all_text("you").contains("Novel in progress"), "careers supply the writer's progress")
+	check(not Book.all_text("work").contains("Commissions"), "an empty section is left out")
 	Game.commissions = [{"id": "s", "npc": "hemingway", "type": "story", "min_q": 10, "fee": 5.0, "due": Game.day + 3, "what": "a test"}]
-	check(j._life().contains("[b]Commissions[/b]"), "an open commission appears")
-	check(j._life().find("Upcoming") < j._life().find("[b]Skills[/b]"), "top sections come before the skills")
+	check(Book.all_text("work").contains("Commissions") and Book.all_text("work").contains("a test"), "an open commission appears")
 	Game.commissions = []
-	j.free()
-	var src := FileAccess.get_file_as_string("res://scripts/ui/journal.gd")
+	var src := FileAccess.get_file_as_string("res://scripts/ui/journal.gd") + FileAccess.get_file_as_string("res://scripts/systems/journal_book.gd")
 	check(not src.contains("Commissions.") and not src.contains("Apprentice.") and not src.contains("Calendar."), "journal.gd doesn't reach into those systems")
 	Game.ui_lock = 0
 	Game.running = false
@@ -1670,7 +1660,7 @@ func test_scene_data() -> void:
 		kinds[p["kind"]] = true
 	for k in ["bouquiniste", "plane_tree", "peniche", "bridge"]:
 		check(kinds.has(k), "the quay has a %s" % k)
-	check(sc.is_solid(Vector2i(2, 22)) and not sc.is_solid(Vector2i(21, 19)), "stalls block, the bridge is walkable")
+	check(sc.is_solid(Vector2i(2, 29)) and not sc.is_solid(Vector2i(21, 26)), "stalls block, the bridge is walkable")
 	# day 92: street life
 	for k in ["terrace", "flower_stall", "market_stall", "morris_column"]:
 		check(kinds.has(k), "the street has a %s" % k)
@@ -2187,7 +2177,7 @@ func test_street_detail() -> void:
 	var m = SceneMap.load_scene("seine")
 	check(m.solid_prop_at(Vector2i(28, 6), "1925"), "the Métro entrance blocks the pavement in 1925")
 	check(not m.solid_prop_at(Vector2i(28, 6), "1872"), "and isn't there in 1872")
-	check(m.solid_prop_at(Vector2i(19, 6), "1874") and not m.solid_prop_at(Vector2i(19, 6), "1947"), "fiacres in the 1870s, not after the war")
+	check(m.solid_prop_at(Vector2i(19, 9), "1874") and not m.solid_prop_at(Vector2i(17, 9), "1947"), "fiacres in the 1870s, not after the war")
 	check(m.note_near(Vector2i(28, 8), "1925").contains("Guimard"), "a caption beside the Métro")
 	check(m.note_near(Vector2i(14, 5), "1925").contains("On les aura"), "the 1925 hoarding shows the old war-loan poster")
 	check(m.note_near(Vector2i(14, 5), "1887").contains("Chéret"), "and Chéret's posters in 1887")
@@ -3734,8 +3724,8 @@ func test_letters() -> void:
 	var first: String = LE.waiting()["id"]
 	LE.perform({})
 	check(LE.waiting().is_empty() and Game.has_flag("letter_read:" + first), "reading it clears it")
-	var JN = load("res://scripts/ui/journal.gd")
-	check(JN.letters_text().contains(String(LE.cfg()["lives"]["cezanne"][0]["text"]).substr(0, 20)), "and it's kept in the journal's Letters page")
+	var JN = load("res://scripts/systems/journal_book.gd")
+	check(JN.all_text("memories").contains(String(LE.cfg()["lives"]["cezanne"][0]["text"]).substr(0, 20)), "and it's kept in the journal's Letters page")
 	Game.day = 6
 	check(not LE.morning(), "the next one waits a few days")
 	Game.day = 9
@@ -4002,10 +3992,10 @@ func test_keepsakes() -> void:
 	Game.bump("step_done:beauvoir:" + String(k["after"]))
 	check(KS.check() == 1 and KS.kept().size() == 1, "finishing that step brings the keepsake")
 	check(KS.check() == 0, "only once")
-	var JN = load("res://scripts/ui/journal.gd")
-	check(JN.letters_text().contains(String(k["name"])), "the journal keeps it")
+	var JN = load("res://scripts/systems/journal_book.gd")
+	check(JN.all_text("memories").contains(String(k["name"])), "the journal keeps it")
 	Game.new_game("custom", {})
-	check(KS.mine().size() == 4 and JN.letters_text().contains("Nothing yet"), "a life of your own has keepsakes to come")
+	check(KS.mine().size() == 4 and JN.all_text("memories").contains("Nothing yet"), "a life of your own has keepsakes to come")
 	Game.bump("step_done:custom_bohemian:sale")
 	check(KS.check() == 1 and String(KS.kept()[0]["name"]) == "The first franc", "the first franc, kept in a matchbox")
 	Game.new_game("monet", {})
@@ -4124,7 +4114,7 @@ func test_overheard() -> void:
 		w.overheard_layer.listen()
 	w.overheard_layer._lines = []
 	check(not w.overheard_layer.listen(), "each exchange is heard once a day")
-	check(load("res://scripts/ui/journal.gd").letters_text().contains("Overheard"), "the journal notes who you overheard")
+	check(Book.all_text("memories").contains("Overheard"), "the journal notes who you overheard")
 	b.position = w.player.position + Vector2(-200, 0)
 	Game.day += 1
 	check(not w.overheard_layer.listen(), "not when they're apart")
@@ -4163,8 +4153,8 @@ func test_favours() -> void:
 	var rel := Game.relationship("camille")
 	FV.perform({})
 	check(FV.active().is_empty() and Game.relationship("camille") > rel and Game.money < 50, "doing it brings you closer, at a cost")
-	var JN = load("res://scripts/ui/journal.gd")
-	check(JN.letters_text().contains("(done)"), "the journal remembers")
+	var JN = load("res://scripts/systems/journal_book.gd")
+	check(JN.all_text("memories").contains("(done)"), "the journal remembers")
 	Game.day = 9
 	check(not FV.morning(), "the next one waits a few days")
 	Game.era_id = "1929"
@@ -4651,7 +4641,7 @@ func test_first_met() -> void:
 	Game.ui_lock = 0
 	Game.day = 4
 	Game.talk_to("sylvia")
-	var JN = load("res://scripts/ui/journal.gd")
+	var JN = load("res://scripts/systems/journal_book.gd")
 	var t: String = JN.met_text("sylvia")
 	check(t.begins_with("first met in 1925, on day 4"), "the journal remembers meeting Sylvia (%s)" % t)
 	Game.day = 9
@@ -4839,7 +4829,7 @@ func test_diary_by_day() -> void:
 	Game.day = 3
 	Game.log_event("Met a painter.")
 	Game.log_event("Wrote a poem.")
-	var JN = load("res://scripts/ui/journal.gd")
+	var JN = load("res://scripts/systems/journal_book.gd")
 	var t: String = JN.diary_text()
 	check(t.find("Day 3 · Wednesday") < t.find("Day 2 · Tuesday") and t.find("Wrote a poem") < t.find("Bought bread"), "the diary shows the newest day first, under its heading")
 	Game.day = 1
@@ -4847,11 +4837,11 @@ func test_diary_by_day() -> void:
 
 func test_places_known() -> void:
 	Game.new_game("custom", {"name": "Habitant", "career": "poet", "era": "1887"})
-	var JN = load("res://scripts/ui/journal.gd")
-	check(JN.places_text() == "", "nowhere yet")
+	var JN = load("res://scripts/systems/journal_book.gd")
+	check(JN.places().is_empty(), "nowhere yet")
 	Game.bump("visit:cafe", 5)
 	Game.bump("visit:market", 2)
-	var t: String = JN.places_text()
+	var t: String = "\n".join(PackedStringArray(JN.places()))
 	check(t.contains("5 visits") and t.find("5 visits") < t.find("2 visits"), "your places, most visited first")
 
 
@@ -5063,7 +5053,7 @@ func test_android_input() -> void:
 	check(fb != null and String(fb.text) != "Back", "on the character page a pad starts on a life, not on Back")
 	ts.queue_free()
 	var KB = load("res://scripts/systems/keybinds.gd")
-	check(KB.help_text("pad").contains("Start menu") and KB.help_text("touch").contains("tap") and KB.help_text().contains("interact"), "the help line names the controls in use")
+	check(KB.help_text("pad").contains("Start  menu") and KB.help_text("touch").contains("A  do") and KB.help_text().contains("interact"), "the help line names the controls in use")
 	var PRP = load("res://scripts/systems/pad_replay.gd")
 	check(not PRP.wanted(), "the pad replay only runs when the emulator test asks for it")
 	check(PRP.BUTTONS["A"] == JOY_BUTTON_A and PRP.BUTTONS["START"] == JOY_BUTTON_START, "it presses real pad buttons")

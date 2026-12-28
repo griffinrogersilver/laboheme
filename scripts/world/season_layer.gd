@@ -75,7 +75,7 @@ func _ground_tiles() -> Array:
 	for y in sc.height():
 		for x in sc.width():
 			var kind: String = sc.tile_at(x, y)[0]
-			if not sc.is_solid(Vector2i(x, y)) and ["street", "quay", "grass", "floor"].has(kind):
+			if not sc.is_solid(Vector2i(x, y)) and ["street", "quay", "grass", "floor", "pavement", "kerb"].has(kind):
 				out.append(Vector2i(x, y))
 	return out
 

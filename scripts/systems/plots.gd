@@ -60,12 +60,13 @@ static func current_step(pid: String) -> Dictionary:
 
 
 ## Show the opening of the character's own story, then the game's own plot.
-static func announce_current() -> void:
+## Day 250: a life opens with its own story; the one that belongs to everybody is told a few days on (main.gd).
+static func announce_current(which: String = "mine") -> void:
 	var ordered := []
 	for pid in Game.plot_state:
-		if Data.plots[pid].get("character", "any") == Game.character_id:
+		if Data.plots[pid].get("character", "any") == Game.character_id and which != "shared":
 			ordered.push_front(pid)
-		elif Data.plots[pid].get("announce_at_start", false):
+		elif Data.plots[pid].get("announce_at_start", false) and which != "mine":
 			ordered.append(pid)
 	for pid in ordered:
 		if String(Data.plots[pid].get("after", "")) != "":

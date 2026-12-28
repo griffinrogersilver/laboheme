@@ -3,6 +3,7 @@ extends Node2D
 ## Le Chat Noir, the Revue Nègre, Le Tabou. Which bill goes where is fixed by the scene and era.
 ## Stand by one to read it. Paris only; the blue enamel street plaques name real streets of the quarter. Drawn above the façades, like the season layer.
 
+const NameTag = preload("res://scripts/world/name_tag.gd")
 const T := 16
 const PATH := "res://data/posters.json"
 const W := 8
@@ -130,22 +131,14 @@ func _process(delta: float) -> void:
 	if world == null or world.player == null:
 		return
 	var p := near(world.player.position)
-	if p.is_empty():
+	if p.is_empty() or world.friend_walk != null and world.friend_walk.speaking():
 		if _label != null:
 			_label.visible = false
 		return
 	if _label == null:
-		_label = Label.new()
-		_label.add_theme_font_size_override("font_size", 5)
-		_label.size = Vector2(160, 8)
-		_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_label.z_index = 6
-		_label.add_theme_color_override("font_color", Color(1, 0.95, 0.8))
-		_label.add_theme_color_override("font_outline_color", Color(0, 0, 0))
-		_label.add_theme_constant_override("outline_size", 2)
+		_label = NameTag.speech(Color(1, 0.95, 0.8))
 		add_child(_label)
-	_label.text = "%s — %s" % [p["text"], p["sub"]]
-	_label.position = world.player.position + Vector2(-80, -34)
+	NameTag.say_over(_label, "%s — %s" % [p["text"], p["sub"]], world.player.position, world.scene.width() * 16.0)
 	_label.visible = true
 
 

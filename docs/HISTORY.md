@@ -646,6 +646,29 @@ father) who were alive to write them.
 **Names.** A search for a painter called Honorine Vial (the invented woman behind *What Survives*) found
 none. The judges, the paper *Le Clou* and its small ads are invented.
 
+## Day 250: a gift and a challenge for each life
+
+`data/natures.json` says what each does and, in 'because', why. All from the standard biographies and letters, not looked
+up again unless noted: Rimbaud's letters of May 1871 and the evening with Carjat's sword-stick (winter 1871–72); Verlaine's
+"Art poétique" and "Il pleure dans mon cœur"; Cézanne on Monet ("only an eye", reported by Vollard); the house, garden and
+servants at Argenteuil and the begging letters; Renoir's answer to Gleyre; Van Gogh's more than two hundred Paris pictures,
+and the letters about bread and coffee; Lautrec's *tremblement de terre*; Degas buying Valadon's drawings; Vollard's 115
+sittings and the shirt front; Satie's directions to the player (the nightingale with toothache is from 1913) and the walk
+home to Arcueil (from 1898); the Steins' walls, and Gertrude's quarrels; Hemingway's mornings, and *The Torrents of Spring*;
+Fitzgerald's "How to Live on $36,000 a Year" (*Saturday Evening Post*, April 1924); Colette at *Le Matin*, and Willy's locked
+door, which is her own account; Baker's nights (Chez Joséphine opened in December 1926); Picasso and Paul Rosenberg, next
+door in the rue La Boétie; Kiki elected queen of Montparnasse (1929); Dalí's laughing fits and the streets he couldn't cross;
+Beauvoir's hours and hotels; Sartre's lecture of 29 October 1945, his roll of banknotes and his tips; Morrison's beard. They
+are caricatures with one feature each, as a game has to be.
+
+Who shows whom round on the first morning: Verlaine and Rimbaud, Banville and Verlaine, Renoir and Monet (both ways), Theo
+and Vincent, Bernard and Lautrec, Aline Charigot and Valadon, Zola and Cézanne, Toklas and Stein, Hadley and Hemingway, Zelda
+and Fitzgerald, Olga and Picasso, Miró and Dalí, Sartre and Beauvoir (both ways) and Pamela Courson and Morrison knew each
+other. Lucien, Margot, Jacques, Marcel, Yann and Madame Pipelet are invented. So is everything any of them says.
+
+The pavement of the boulevard is wider than it was, and people keep the hours of what they were (painters with the light,
+Sartre and Beauvoir at the Flore in the morning and again from late afternoon); the hours of any one day are invented.
+
 ## Known liberties
 
 - Cards after a story ends arrive together as an epilogue ("the years pass"); the map stays in the life's own era.

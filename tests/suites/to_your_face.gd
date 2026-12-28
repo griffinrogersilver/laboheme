@@ -318,6 +318,8 @@ func _real_ones() -> void:
 	Game.works.clear()
 	Game.rent_arrears = 1
 	menu.open_location("home")
+	t.check(_buttons(menu)[0].contains("against the rent"), "the rent's one of the three")
+	menu._show_all()
 	var home := _buttons(menu)
 	menu.close_modal()
 	t.check(not home.is_empty() and home[0].contains("against the rent"), "the rent comes first (%s)" % [home.slice(0, 2)])

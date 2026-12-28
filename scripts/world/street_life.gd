@@ -8,7 +8,7 @@ extends Node2D
 const T := 16
 const StreetProps = preload("res://scripts/art/street_props.gd")
 const PATH := "res://data/street_life.json"
-const OPEN_TILES := ["street", "quay", "floor", "grass", "bench", "lamp", "path", "sand"]   # day 239: lanes and beaches too
+const OPEN_TILES := ["street", "quay", "floor", "grass", "bench", "lamp", "path", "sand", "pavement", "kerb"]   # day 239: lanes and beaches too
 const Weather = preload("res://scripts/systems/weather.gd")
 
 var world   # the World node (untyped: its methods resolve at runtime)
@@ -23,6 +23,7 @@ var boats: Array = []         # {node, vel}
 var _boat_clock := 6.0
 var cars: Array = []        # {node, speed: float, lane_y: float}
 var lanes: Array = []       # y of rows wide open enough for traffic
+var doorsteps := {}          # day 250: nobody sets up shop on one
 var open_tiles: Array = []  # walkable street tiles
 var trades: Array = []      # {node, prop: Sprite2D, kind, anim} street traders and buskers (day 209)
 var _car_clock := 0.0
@@ -70,6 +71,10 @@ func setup(w) -> void:
 	var arena := Rect2i(int(kc[0]), int(kc[1]), int(kc[2]), int(kc[3]))
 	water_tiles.clear()
 	river_lanes.clear()
+	var given: bool = Data.scenes.get(sc.id, {}).has("lanes")   # day 250: a street with a pavement says where its traffic goes
+	for y in Data.scenes.get(sc.id, {}).get("lanes", []):
+		lanes.append(int(y) * T + T * 0.5)
+	doorsteps = sc.doorsteps()
 	for y in sc.height():
 		var wet := 0
 		for x in sc.width():
@@ -89,7 +94,7 @@ func setup(w) -> void:
 				open_tiles.append(t)
 				if kind == "street":
 					open += 1
-		if open >= int(sc.width() * 0.8):
+		if open >= int(sc.width() * 0.8) and not given:
 			lanes.append(y * T + T * 0.5)
 	if open_tiles.is_empty():
 		return
@@ -871,7 +876,7 @@ func _step_lamplighter(delta: float) -> void:
 
 func _add_trade(kind: String) -> void:
 	# A trader keeps to the edge of the street, next to a wall: a tile with something solid above.
-	var spots: Array = open_tiles.filter(func(t): return world.scene.is_solid(t + Vector2i(0, -1)) and world.scene.tile_at(t.x, t.y)[0] == "street")
+	var spots: Array = open_tiles.filter(func(t): return world.scene.is_solid(t + Vector2i(0, -1)) and ["street", "pavement"].has(world.scene.tile_at(t.x, t.y)[0]) and not doorsteps.has(t))
 	if spots.is_empty():
 		spots = open_tiles
 	var t: Vector2i = spots[rng.randi() % spots.size()]
