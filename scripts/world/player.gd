@@ -90,18 +90,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Game.ui_lock > 0 or not Game.running:
 		return
 	if event.is_action_pressed("interact"):
-		if world.at_your_table(position):   # day 243: your own chair comes before the neighbours
+		var hand: Dictionary = world.at_hand(position)   # day 250: one answer, the same as the prompt's
+		if hand.is_empty():
+			return
+		if hand["kind"] == "table":
 			sit(world.table_layer.your_position())
 			Events.location_opened.emit("your_table")
-			get_viewport().set_input_as_handled()
-			return
-		var npc = world.npc_near(position)
-		if npc != null:
-			npc.face(position)
-			Events.dialogue_requested.emit(npc.npc_id)
-			get_viewport().set_input_as_handled()
-			return
-		var loc: String = world.location_near(position)
-		if loc != "":
-			Events.location_opened.emit(loc)
-			get_viewport().set_input_as_handled()
+		elif hand["kind"] == "npc":
+			hand["npc"].face(position)
+			Events.dialogue_requested.emit(hand["npc"].npc_id)
+		else:
+			Events.location_opened.emit(hand["loc"])
+		get_viewport().set_input_as_handled()

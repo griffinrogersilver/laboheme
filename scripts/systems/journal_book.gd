@@ -377,7 +377,7 @@ static func _person_blocks(id: String) -> Array:
 	if not Goals.is_here(id):
 		out.append(["text", "In %s." % ", ".join(PackedStringArray(n.get("eras", [])))])
 	else:
-		out.append(["text", "Asleep now." if at == "" else "%s now." % (Data.at_place(at, Game.era_id).left(1).to_upper() + Data.at_place(at, Game.era_id).substr(1))])
+		out.append(["text", "Not about just now. Try %s." % Goals.next_seen(id) if at == "" else "%s now." % (Data.at_place(at, Game.era_id).left(1).to_upper() + Data.at_place(at, Game.era_id).substr(1))])
 		out.append(["dim", Schedules.describe(n)])
 	var met := met_text(id)
 	if met != "":

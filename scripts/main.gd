@@ -375,15 +375,13 @@ func _process(_delta: float) -> void:
 	hud.show_note(note)
 	if note != "":
 		StreetNotes.read(note)
-	if world.at_your_table(player.position):   # day 243
-		hud.prompt.text = "%s — %s" % [InputMode.interact_key(), Data.location_name("your_table", Game.era_id)]
-		return
-	var npc = world.npc_near(player.position)
-	if npc != null:
-		hud.prompt.text = "%s — talk to %s" % [InputMode.interact_key(), Data.npcs.get(npc.npc_id, {}).get("name", "")]
-		return
-	var loc: String = world.location_near(player.position)
-	hud.prompt.text = "%s — %s" % [InputMode.interact_key(), Data.location_name(loc, Game.era_id)] if loc != "" else ""
+	var hand: Dictionary = world.at_hand(player.position)   # day 250: a doorstep is the door's
+	if hand.is_empty():
+		hud.prompt.text = ""
+	elif hand["kind"] == "npc":
+		hud.prompt.text = "%s — talk to %s" % [InputMode.interact_key(), Data.npcs.get(hand["npc"].npc_id, {}).get("name", "")]
+	else:
+		hud.prompt.text = "%s — %s" % [InputMode.interact_key(), Data.location_name(hand["loc"], Game.era_id)]
 
 
 ## Android MVP: remember whether the player is on keys, a pad or the touchscreen.

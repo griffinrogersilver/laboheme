@@ -87,6 +87,18 @@ func spots() -> Dictionary:
 	return out
 
 
+## Day 250: the tiles in front of a door: the step itself, one each side, and the one behind you. Nobody
+## stands about on them, and on one of them the door comes before the people.
+func doorsteps() -> Dictionary:
+	var out := {}
+	var all := spots()
+	for loc in all:
+		if not Data.is_outdoor(loc):
+			for d in [Vector2i(0, 1), Vector2i(-1, 1), Vector2i(1, 1), Vector2i(0, 2)]:
+				out[all[loc] + d] = loc
+	return out
+
+
 ## Which generated tile to draw at (x, y): kind and variant.
 func tile_at(x: int, y: int) -> Array:
 	var ch := char_at(Vector2i(x, y))
@@ -103,6 +115,8 @@ static func variant(rule: String, x: int, y: int) -> int:
 			return (x * 7 + y * 3) % 3
 		"checker2":
 			return (x + y) % 2
+		"paved":      # day 250: the lamps by the doors stand on the pavement
+			return 1 if y < 10 else 0
 		"water3":
 			return (x + y) % 3
 		"wall":

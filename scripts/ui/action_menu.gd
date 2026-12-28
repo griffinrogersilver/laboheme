@@ -11,6 +11,7 @@ const MakingScreen = preload("res://scripts/ui/making_screen.gd")
 const PayInKind = preload("res://scripts/systems/pay_in_kind.gd")
 const Thumbs = preload("res://scripts/ui/work_thumb.gd")
 const ChairsStrip = preload("res://scripts/ui/chairs_strip.gd")
+const Whereabouts = preload("res://scripts/systems/whereabouts.gd")
 const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 ## Width of the icon column in front of each action (day 97).
 const CHIPS_W := 80
@@ -103,6 +104,13 @@ func rebuild() -> void:
 			var jdx: int = j
 			_add_row([], "“%s”" % c["title"], "%s ₣" % Economy.fmt(c["value"]), "", func(): _sell_collection(jdx),
 				[["By %s. You paid %s ₣ for it." % [c["artist"], Economy.fmt(c["bought"])], UiKit.INK]])
+	# Day 250: whoever's in here, now that they don't all stand on the step.
+	var people: Array = Whereabouts.inside_now(loc_id) if not brief else []
+	if not people.is_empty():
+		_list.add_child(UiKit.label("Who's here", 10, UiKit.GOLD))
+		for id in people:
+			var n: Dictionary = Data.npcs[id]
+			_add_row([], "Talk to %s" % n["name"], "", "", _talk.bind(String(id)), [[String(n.get("role", "")) + ".", UiKit.INK]])
 	_line = VBoxContainer.new()
 	_line.custom_minimum_size = Vector2(WIDE, LINE_H)
 	_line.add_theme_constant_override("separation", 1)
@@ -164,6 +172,11 @@ func _add_row(fx: Array, text: String, cost: String, blocker: String, cb: Callab
 	row.add_child(chips)
 	row.add_child(b)
 	_list.add_child(row)
+
+
+func _talk(npc_id: String) -> void:
+	close_modal()
+	Events.dialogue_requested.emit(npc_id)
 
 
 ## Under the list: what the row you're on is for, and what those small drawings mean.

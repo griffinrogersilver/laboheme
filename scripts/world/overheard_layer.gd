@@ -4,6 +4,7 @@ extends Node2D
 
 const Overheard = preload("res://scripts/systems/overheard.gd")
 const Notebook = preload("res://scripts/systems/notebook.gd")
+const NameTag = preload("res://scripts/world/name_tag.gd")
 const EARSHOT := 70.0
 const CLOSE := 56.0
 const LINE_TIME := 2.5
@@ -30,8 +31,8 @@ func speaking() -> bool:
 
 ## Starts an exchange if two people who know each other are close together near the player.
 func listen() -> bool:
-	if world == null or world.player == null or speaking():
-		return false
+	if world == null or world.player == null or speaking() or (world.greet_layer != null and world.greet_layer.speaking()):
+		return false   # day 250: one at a time
 	var near := []
 	for n in world.npc_nodes:
 		if is_instance_valid(n) and n.visible and n.position.distance_to(world.player.position) < EARSHOT:
@@ -81,20 +82,13 @@ func _show() -> void:
 			_label.visible = false
 		return
 	if _label == null:
-		_label = Label.new()
-		_label.add_theme_font_size_override("font_size", 5)
-		_label.size = Vector2(160, 8)
-		_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_label.z_index = 6
-		_label.add_theme_color_override("font_color", Color(1.0, 1.0, 0.92))
-		_label.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.08))
-		_label.add_theme_constant_override("outline_size", 2)
+		_label = NameTag.speech(Color(1.0, 1.0, 0.92))
 		add_child(_label)
 	var line := String(_lines[0])
 	var s := _speaker_for(line)
 	Notebook.hear(line, String(Data.npcs.get(s.npc_id, {}).get("name", "")) if s != null else "")   # day 240
-	_label.text = "“%s”" % line.get_slice(":", 1).strip_edges() if line.contains(":") else line
-	_label.position = (s.position if s != null else world.player.position) + Vector2(-80, -34)
+	var said := "“%s”" % line.get_slice(":", 1).strip_edges() if line.contains(":") else line
+	NameTag.say_over(_label, said, s.position if s != null else world.player.position, world.scene.width() * 16.0)
 	_label.visible = true
 
 

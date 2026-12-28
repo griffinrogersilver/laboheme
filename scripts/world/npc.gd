@@ -26,6 +26,7 @@ var activity := ""             # day 209: what they're doing while they stand ab
 var _activity: Sprite2D
 var _smoke: Sprite2D
 var _smoke_t := 0.0
+var inside := false            # day 250: gone in; the place's menu has them
 var seated := false            # day 243: in a chair at your table
 const SEATED := 0.88           # as the terraces draw their customers
 

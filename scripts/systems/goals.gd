@@ -220,8 +220,32 @@ static func where_is(npc_id: String) -> String:
 		for r in Data.scenes[sid].get("residents", []):
 			if r["npc"] == npc_id and r.get("eras", []).has(Game.era_id) and (sid == Game.scene_id or SceneTravel.reachable(sid)):
 				return String(r["at"])
-	var at := Schedules.location_at(n, Game.minute / 60)
+	var at := _their_place(n, Game.minute / 60)
 	return "" if at == "off" else at
+
+
+static func _their_place(n: Dictionary, hour: int) -> String:
+	var at := Schedules.location_at(n, hour)
+	return "off" if at == "home" and n.has("household") and not n["household"].has(Game.character_id) else at
+
+
+## Day 250: when they'll next be about, and where: "at the café from four o'clock"; "" if it can't be said.
+static func next_seen(npc_id: String) -> String:
+	var n: Dictionary = Data.npcs.get(npc_id, {})
+	for k in range(1, 25):
+		var h := (Game.minute / 60 + k) % 24
+		var at := _their_place(n, h)
+		if at != "off":
+			return "%s from %s" % [Data.at_place(at, Game.era_id), oclock(h)]
+	return ""
+
+
+static func oclock(h: int) -> String:
+	const WORDS := ["midnight", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "noon"]
+	var w: String = WORDS[h] if h <= 12 else WORDS[h - 12]
+	if h == 0 or h == 12:
+		return w
+	return w + (" in the morning" if h < 12 else (" in the afternoon" if h < 18 else (" in the evening" if h < 22 else " at night")))
 
 
 static func walk_to(pid: String) -> String:
@@ -245,7 +269,10 @@ static func where_text(pid: String) -> String:
 			var years: Array = Data.npcs.get(p["npc"], {}).get("eras", [])
 			return "" if years.is_empty() else "%s is in another year. The clock in the Café des Heures Perdues goes to %s." % [who, years[0]]
 		var at := where_is(p["npc"])
-		return "%s is asleep. Try in the morning." % who if at == "" else "%s is %s now." % [who, Data.at_place(at, Game.era_id)]
+		if at == "":
+			var next := next_seen(p["npc"])
+			return "%s isn't about just now. Try %s." % [who, next] if next != "" else "%s isn't about just now." % who
+		return "%s is %s now." % [who, Data.at_place(at, Game.era_id)]
 	if p.has("loc"):
 		var sid := scene_of(p["loc"])
 		var s := Data.at_place(p["loc"], Game.era_id)

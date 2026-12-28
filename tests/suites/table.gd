@@ -150,7 +150,7 @@ func _world() -> void:
 	for x in 4:
 		t.check(w.is_solid_tile(w.spots["your_table"] + Vector2i(x - 2, 1)), "nobody walks through the table")
 	for n in w.npc_nodes:
-		t.check(not w.is_reserved(w.tile_of(n.position)), "%s isn't standing in a chair at noon" % n.npc_id)
+		t.check(not n.visible or not w.is_reserved(w.tile_of(n.position)), "%s isn't standing in a chair at noon" % n.npc_id)
 	for from in ["home", "cafe", "studio"]:
 		var way: Array = w.find_path(w.spots[from] + Vector2i(0, 1), w.spots["your_table"])
 		t.check(way.size() > 1, "there's a way from the %s to the table" % from)

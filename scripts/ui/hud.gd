@@ -211,7 +211,9 @@ func _show_goal() -> void:
 	# as wide as the words, up to GOAL_WIDTH
 	var w := _goal.get_theme_font("font").get_string_size(_goal.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 4.0
 	_goal.custom_minimum_size.x = minf(w, GOAL_WIDTH)
+	_goal.size = Vector2(minf(w, GOAL_WIDTH), 0.0)      # or it keeps the height of the last one
 	_objectives.reset_size()
+	_objectives.reset_size.call_deferred()
 
 
 ## Up to three words over the needs: "Hungry", "Inspired". What each does is in the journal, under You.
