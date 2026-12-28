@@ -27,7 +27,6 @@ func _panel_size() -> Vector2:
 func _ready() -> void:
 	dim_alpha = 0.7
 	super._ready()
-	set_process(false)
 
 
 func open_for(a: Dictionary, w: Dictionary) -> void:
@@ -88,10 +87,10 @@ func _speak(words: String) -> void:
 		Audio.play_tune(_work["how"]["lines"], String(_work["how"].get("risk", "own")), Game.era_id)
 	_next = 0
 	_t = 0.4
-	set_process(true)
 
 
 func _process(delta: float) -> void:
+	super._process(delta)   # day 250: keeps your place
 	if _next < 0:
 		return
 	_t -= delta
@@ -114,7 +113,6 @@ func _one_more() -> void:
 
 func _total() -> void:
 	_next = -1
-	set_process(false)
 	var n := int(_out["hands"])
 	var j := Verdict.judge()
 	var c := Verdict.cfg()

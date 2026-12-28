@@ -9,11 +9,11 @@ signal give_requested(npc_id: String)   # day 241: give them something you made 
 var npc_id := ""
 var _line: Label
 var _rel: Label
-var _rel_row: HBoxContainer
+var _rel_row: HFlowContainer
 
 
 func _panel_size() -> Vector2:
-	return Vector2(360, 90)
+	return Vector2(460, 100)
 
 
 func talk(id: String) -> void:
@@ -33,17 +33,17 @@ func talk(id: String) -> void:
 	row.add_child(portrait)
 	var col := VBoxContainer.new()
 	row.add_child(col)
-	col.add_child(UiKit.label(data.get("name", id), 11, UiKit.GOLD))
-	col.add_child(UiKit.label(data.get("role", ""), 7, UiKit.DIM))
-	_rel = UiKit.label("", 7, UiKit.DIM)
+	col.add_child(UiKit.label(data.get("name", id), 14, UiKit.GOLD))
+	col.add_child(UiKit.label(data.get("role", ""), 9, UiKit.DIM))
+	_rel = UiKit.label("", 9, UiKit.DIM)
 	col.add_child(_rel)
-	_line = UiKit.wrap_label("", 9, 290)
+	_line = UiKit.wrap_label("", 12, 386)
 	col.add_child(_line)
 	var buttons := HBoxContainer.new()
 	body.add_child(buttons)
-	buttons.add_child(UiKit.button("Keep talking (15 min)", _say))
-	buttons.add_child(UiKit.button("Goodbye", close_modal))
-	_rel_row = HBoxContainer.new()
+	buttons.add_child(UiKit.button("Keep talking (15 min)", _say, 11))
+	buttons.add_child(UiKit.button("Goodbye", close_modal, 11))
+	_rel_row = HFlowContainer.new()
 	body.add_child(_rel_row)
 	_say()
 
@@ -79,12 +79,12 @@ func _refresh_status(word: String, r: int) -> void:
 		var label: String = o[1]
 		if not o[2]:
 			label += " — " + o[3]
-		var b := UiKit.button(label, func(): _relate(kind), 8)
+		var b := UiKit.button(label, func(): _relate(kind), 10)
 		b.disabled = not o[2]
 		_rel_row.add_child(b)
 	if not Game.works.is_empty() and r >= Legacy.GIFT_AT:   # day 241
 		var why := Legacy.can_give(npc_id)
-		var give := UiKit.button("Give them something you made" + ("" if why == "" else " — " + why), func(): give_requested.emit(npc_id), 8)
+		var give := UiKit.button("Give them something you made" + ("" if why == "" else " — " + why), func(): give_requested.emit(npc_id), 10)
 		give.disabled = why != ""
 		_rel_row.add_child(give)
 

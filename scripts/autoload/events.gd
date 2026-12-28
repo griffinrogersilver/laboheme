@@ -24,3 +24,5 @@ signal find_opened(loc_id: String)    # day 241: something of yours has turned u
 signal plot_advanced(plot_id: String, step_index: int)
 signal game_started
 signal game_over(reason: String)
+signal how_asked                      # day 250: "how am I?": the journal at You, see stat_hub.gd
+signal slept                          # day 250: a night in your own bed, see Bedtime

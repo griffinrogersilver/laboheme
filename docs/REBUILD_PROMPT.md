@@ -94,11 +94,11 @@ recovery point objective of 4 days or less.
 - **Day 182:** Sims-style leveling: you continue a story only with enough levels in the right
   attribute (charm, writing, painting…).
 
-### C. What exists (day 249)
+### C. What exists (day 250)
 
 **Engine.** Godot 4.8, GDScript, Windows ARM64 target (portable editor `C:\Tools\godot\godot.exe`).
 Autoloads `Data`, `Game`, `Pixel`, `Events`. All art generated at runtime from palette
-strings (no binary assets). Scenes are 48×24 tile maps in JSON with legends, slots
+strings (no binary assets). Scenes are tile maps (the Seine is 48×31, the rest 48×24) in JSON with legends, slots
 (locations), buildings, props, residents, per-era variants (`maps_by_era`) and `reach`
 rules (who can travel there, from where, in which eras, optionally after a choice).
 
@@ -240,6 +240,17 @@ pictures don't hang on the nail and aren't for sale); Rimbaud is seventeen, and 
 anything but poetry, drink, money and leaving; every
 rule in a system without UI, with a default for when nobody is there to choose.
 
+**The ways in (day 250).** From the owner's first play on a phone; docs/design/WAYS_IN.md has the table. The journal is
+one page with three goals and five doors (`journal_book`, `ledger`); a life opens with four short pages (`life_card`,
+`how_to_live.json`); the first week opens one thing a day (`first_steps`), with a friend walking ahead of you on the first
+morning (`friend`, `friend_walk`); the first supper, late rent and Saturday are free, and Paris is Gentle, Honest or Hard
+(`how_hard`); menus show three choices and More (`useful`); X shows the way to whatever's wrong (`ways`); each status is
+explained once (`how_you_are`); three lines at bedtime (`bedtime`); every life has a gift and a challenge from the real
+person (`nature`, `natures.json`). The street has a pavement and a road, nineteen kinds of day, at most three people outside
+a door and the rest inside (`whereabouts`), and on a doorstep A is always the door.
+Rules: the first week never shuts what a story needs; an older save is as it was; pages stay under 110 words; everything
+works with a pad alone, and `tests/suites/hands.gd` and `tests/pad_player.gd` check that nothing holds you.
+
 **Tests and tools.** About 12,000 engine tests (CI fails on any script error as well as on a
 failed check); a data validator (including goal-key and duplicate-
 function checks); suites of their own in `tests/suites/` (`tests/quick_runner.tscn` runs just those in seconds);
@@ -257,7 +268,7 @@ Kerlan, Montmartre 1925, the playthrough bot, life places); 179–188 more life 
 skill gates; 189–197 promotions, the Skill book, mentors, five more later chapters, Morrison's
 and Kerlan's stories deepened, decisions in later chapters; 198–206 the Gallery; 207–239 the street and the
 lives in depth, the café shift, the demons, Android; 240–248 the ten ideas, in this order: 1, 2 and 6, 3, 7, 9, 10,
-5, 8, 4; 249 a month of every life read through, and what it turned up. Day-by-day detail:
+5, 8, 4; 249 a month of every life read through, and what it turned up; 250 the ways in, after the owner played it. Day-by-day detail:
 docs/progress/ and docs/DEVLOG.md.
 
 ### E. Working setup (as it was)
@@ -268,14 +279,16 @@ Windows PC through a device bridge (`C:\dev\sync-from-bundle.sh` applies
 plugin (`tools/run_tests_background.sh tests|smoke`) and in CI. Any setup that can run Godot
 headless works as well: `godot --headless --path . res://tests/test_runner.tscn`.
 
-### F. Next work (as planned on day 249)
+### F. Next work (as planned on day 250)
 
-1. The owner plays the ten ideas on a phone and a PC: above all the first ten minutes, and whether Saturday and
-   the table make him want one more week. His picks from docs/CREATIVE_CHOICES.md, 16 to 23.
-2. Tune what play shows: how often things survive (`data/legacy.json`), what Saturday expects
-   (`Verdict.expected`), how often the demon calls, how short the first steps are.
-3. Minigames stay on hold (the owner's call, 22 December), except the café shift and the demons. No new artists: deepen
+1. The owner plays 0.5.0 on his phone, from a new life: is he still "thrown in there"? Is three-and-More too few? His picks
+   from docs/CREATIVE_CHOICES.md, 13, 14 and 16 to 26.
+2. "See the ending first" is on the branch `idea/see-the-ending-first`. Bring it in when he asks.
+3. Tune what play shows: how often things survive (`data/legacy.json`), what Saturday expects (`Verdict.expected`), how strong
+   the gifts and challenges are (`data/natures.json`), what each day of the first week opens (`data/first_steps.json`).
+4. The other quarters could have a pavement like the boulevard's.
+5. Minigames stay on hold (the owner's call, 22 December), except the café shift and the demons. No new artists: deepen
    the lives there are.
-4. More evenings (candidates in CREATIVE_CHOICES 20), more finds, more judges: all of it is data.
-5. Works still under copyright never get copied: original, history-based levels only.
-6. Publishing a release is the owner's call. So is a permanent signing key for Android (docs/ANDROID.md).
+6. More evenings (candidates in CREATIVE_CHOICES 20), more finds, more judges: all of it is data.
+7. Works still under copyright never get copied: original, history-based levels only.
+8. Publishing a release is the owner's call. So is a permanent signing key for Android (docs/ANDROID.md).

@@ -4,6 +4,7 @@ extends Node2D
 ## "Bonsoir" after; close friends (50+) add something warmer. Day 217: rivals snub you, and a
 ## sweetheart is glad to see you.
 
+const NameTag = preload("res://scripts/world/name_tag.gd")
 const NEAR := 34.0
 const FRIEND := 25
 const CLOSE := 50
@@ -27,6 +28,10 @@ func setup(w: Node) -> void:
 		_label.visible = false
 
 
+func speaking() -> bool:
+	return _t > 0.0
+
+
 static func greeting(npc_id: String, minute: int) -> String:
 	var rel := Game.relationship(npc_id)
 	var first := String(Game.display_name).get_slice(" ", 0)
@@ -46,7 +51,7 @@ static func greeting(npc_id: String, minute: int) -> String:
 
 ## Greets you if a friend is near and hasn't today. Returns the line, or "".
 func look() -> String:
-	if world == null or world.player == null:
+	if world == null or world.player == null or (world.overheard_layer != null and world.overheard_layer.speaking()) or (world.friend_walk != null and world.friend_walk.speaking()):
 		return ""
 	for n in world.npc_nodes:
 		if not is_instance_valid(n) or not n.visible or n.position.distance_to(world.player.position) > NEAR:
@@ -65,13 +70,7 @@ func look() -> String:
 
 func _show(n: Node, text: String) -> void:
 	if _label == null:
-		_label = Label.new()
-		_label.add_theme_font_size_override("font_size", 5)
-		_label.add_theme_color_override("font_color", Color(1.0, 0.92, 0.7))
-		_label.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.08))
-		_label.add_theme_constant_override("outline_size", 2)
-		_label.size = Vector2(160, 8)
-		_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_label = NameTag.speech(Color(1.0, 0.92, 0.7))
 		add_child(_label)
 	_speaker = n
 	_label.text = "“%s”" % text
@@ -83,7 +82,7 @@ func _process(delta: float) -> void:
 	if _t > 0.0:
 		_t -= delta
 		if is_instance_valid(_speaker):
-			_label.position = _speaker.position + Vector2(-80, -40)
+			NameTag.say_over(_label, _label.text, _speaker.position, world.scene.width() * 16.0)
 		if _t <= 0.0:
 			_label.visible = false
 		return

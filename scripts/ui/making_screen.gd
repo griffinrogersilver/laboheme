@@ -14,6 +14,7 @@ const Tunes = preload("res://scripts/systems/tunes.gd")
 const Composer = preload("res://scripts/art/view_composer.gd")
 const Painter = preload("res://scripts/art/canvas_painter.gd")
 const Sitters = preload("res://scripts/art/sitters.gd")
+const Nature = preload("res://scripts/systems/nature.gd")
 const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 
 const SIDE := 262.0            # width of the column with the choices
@@ -44,6 +45,7 @@ var _manner := 0
 var _tags: Array = []
 var _horizon := 0
 var _painter = null
+var _seed := 0
 var _t := 0.0
 var _chosen: Array = []        # notebook entries picked
 var _entries: Array = []
@@ -453,12 +455,14 @@ func _begin(risk: String) -> void:
 	_focus_first.call_deferred()
 	_t = 0.0
 	_painter = Painter.new()
-	_painter.begin(view, String(plan["manner"]), {"seed": absi(hash("%d%s%d" % [Game.day, plan["at"], Game.minute])), "vigour": Making.vigour(),
+	_seed = absi(hash("%d%s%d" % [Game.day, plan["at"], Game.minute]))
+	_painter.begin(view, String(plan["manner"]), {"seed": _seed, "vigour": Making.vigour(),
 		"horizon": _horizon, "focus": Sitters.FACE if ["sitter", "self"].has(String(plan["subject"])) else Rect2i()})
 	_show(_painter.canvas)
 
 
 func _process(delta: float) -> void:
+	super._process(delta)   # day 250: keeps your place
 	if phase != "paint" or _painter == null:
 		return
 	_t += delta
@@ -503,11 +507,13 @@ func _finish(title: String) -> void:
 	if phase != "title":
 		return
 	plan["title"] = title
-	var why: Array = Making.effects(plan)["why"]   # before the new work counts against itself
+	var why: Array = Making.effects(plan)["why"] + Nature.quality(kind, plan)[1]   # before the new work counts against itself
 	var a := action.duplicate(true)
 	a["plan"] = plan
 	var chapters := Game.chapters.size()
 	Making.last_made = {}
+	var needs: Dictionary = Game.needs.duplicate()      # day 250: how you were when you made it
+	var mult: float = load("res://scripts/systems/needs_system.gd").work_multiplier()
 	Game.do_action(a)
 	phase = "done"
 	UiKit.clear(_side)
@@ -524,13 +530,50 @@ func _finish(title: String) -> void:
 			_side.add_child(_text("Something happened on this one. You couldn't say what, and you couldn't do it again.", 8, UiKit.GOLD))
 	for y in why:
 		_side.add_child(_text(String(y), 8, UiKit.DIM))
-	if kind == "painting" and _painter != null and _painter.vigour < Making.POORLY:
+	var bare: bool = kind == "painting" and _painter != null and _painter.vigour < Making.POORLY
+	if bare:
 		_side.add_child(_text("Bare canvas shows where you ran out of strength.", 8, UiKit.DIM))
+	# Day 250: and what it would have been. That's the whole lesson, and nobody has to say it twice.
+	var cost: Dictionary = Making.what_it_cost(needs, mult, int(w["quality"]) if not w.is_empty() else 0)
+	if not cost.is_empty():
+		var word := Economy.quality_word(int(cost["quality"]))
+		_side.add_child(_text("%s. %s, it would have been %s (quality %d)." % [cost["why"], cost["cure"], word if word != Economy.quality_word(int(w["quality"])) else "better", int(cost["quality"])], 10, Color(1.0, 0.72, 0.5)))
+		if kind == "painting" and _painter != null and view != null:
+			_beside(String(cost["cure"]))
 	if kind == "song":
 		_side.add_child(UiKit.button("Hear it", func(): Audio.play_tune(plan["lines"], String(plan["risk"]), Game.era_id), 9))
 	var b := UiKit.button("Put it with the others" if kind != "chapter" else "On to the next", _close, 9)
 	_side.add_child(b)
 	b.grab_focus.call_deferred()
+
+
+## The picture you painted, and the one you'd have painted, side by side.
+func _beside(cure: String) -> void:
+	var other := Painter.new()
+	other.begin(view, String(plan["manner"]), {"seed": _seed, "vigour": 0.96, "horizon": _horizon,
+		"focus": Sitters.FACE if ["sitter", "self"].has(String(plan["subject"])) else Rect2i()})
+	other.work()
+	UiKit.clear(_left)
+	var hold := VBoxContainer.new()
+	hold.custom_minimum_size = FRAME
+	hold.alignment = BoxContainer.ALIGNMENT_CENTER
+	hold.add_theme_constant_override("separation", 3)
+	_left.add_child(hold)
+	for x in [[canvas, "This one"], [other.canvas, cure]]:
+		var row := HBoxContainer.new()
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.add_theme_constant_override("separation", 8)
+		hold.add_child(row)
+		var gilt := PanelContainer.new()
+		gilt.add_theme_stylebox_override("panel", _gilt())
+		row.add_child(gilt)
+		var p := TextureRect.new()
+		p.texture = ImageTexture.create_from_image(x[0])
+		p.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		gilt.add_child(p)
+		var l := UiKit.wrap_label(String(x[1]), 10, 104)
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		row.add_child(l)
 
 
 # --- words -----------------------------------------------------------------------------------------------------------

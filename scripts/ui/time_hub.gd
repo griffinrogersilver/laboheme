@@ -8,7 +8,7 @@ const TimeSys = preload("res://scripts/systems/time_system.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
 const Daylight = preload("res://scripts/world/daylight.gd")
 
-const SIZE := Vector2(104, 46)
+const SIZE := Vector2(128, 52)
 const DIAL_R := 17.0
 const DAY_SKY := Color(0.55, 0.72, 0.9)
 const NIGHT_SKY := Color(0.12, 0.16, 0.42)
@@ -33,9 +33,9 @@ func _ready() -> void:
 	offset_bottom = 18 + SIZE.y
 	var x0 := DIAL_R * 2 + 8
 	_time = _add(UiKit.label("", 11, UiKit.INK), Vector2(x0, 1))
-	_part = _add(UiKit.label("", 6, UiKit.GOLD), Vector2(x0 + 34, 5))
-	_day = _add(UiKit.label("", 7, UiKit.INK), Vector2(x0, 17))
-	_season = _add(UiKit.label("", 6, UiKit.DIM), Vector2(x0, 29))
+	_part = _add(UiKit.label("", 8, UiKit.GOLD), Vector2(x0 + 34, 4))
+	_day = _add(UiKit.label("", 9, UiKit.INK), Vector2(x0, 18))
+	_season = _add(UiKit.label("", 8, Color(0.78, 0.72, 0.65)), Vector2(x0, 33))
 	Events.time_changed.connect(refresh)
 	Events.stats_changed.connect(refresh)
 	refresh()

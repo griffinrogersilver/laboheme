@@ -11,6 +11,7 @@ extends RefCounted
 ##   Verdict.morning()            the notice, the reminder, and Sunday's paper
 ## State: Game.nail = {last: {...}, shown: [[day, era, title, hands, want], …], held: day}
 
+const HowHard = preload("res://scripts/systems/how_hard.gd")
 const Making = preload("res://scripts/systems/making.gd")
 const Table = preload("res://scripts/systems/table.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
@@ -267,10 +268,14 @@ static func _again(w: Dictionary) -> bool:
 
 static func _settle(w: Dictionary, out: Dictionary) -> void:
 	var n := int(out["hands"])
-	Game.reputation = clampf(Game.reputation + float(REP[n]), 0.0, 100.0)
-	Game.change_need("inspiration", float(CHEER[n]))
+	var kind := HowHard.first("nail")   # day 250: the first Saturday can only help you
+	if kind:
+		HowHard.used("nail")
+		out["first"] = true
+	Game.reputation = clampf(Game.reputation + maxf(float(REP[n]), 0.0 if kind else -100.0), 0.0, 100.0)
+	Game.change_need("inspiration", maxf(float(CHEER[n]), 0.0 if kind else -100.0))
 	Game.change_need("social", 14.0)
-	w["value"] = snappedf(float(w["value"]) * float(WORTH[n]), 0.5)
+	w["value"] = snappedf(float(w["value"]) * maxf(float(WORTH[n]), 1.0 if kind else 0.0), 0.5)
 	w["nail"] = [n, Game.day, Game.era_id]
 	w["noticed"] = float(w.get("noticed", 0.0)) + float(NOTICED[n]) + (LAUGHED_AT if n <= 1 and out["risk"] == "all" else 0.0)
 	var hat := snappedf(n * HAT * Economy.price_mult(), 0.5)

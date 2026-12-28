@@ -81,9 +81,9 @@ static func reset() -> void:
 ## touchscreen it names those controls instead.
 static func help_text(mode: String = "keys") -> String:
 	if mode == "pad":
-		return "Stick/d-pad move · %s interact · %s journal · X stats · LB/RB speed · B back · Start menu" % [pad_label("interact"), pad_label("journal")]
+		return "%s  do      %s  journal      X  how you are      Start  menu" % [pad_label("interact"), pad_label("journal")]
 	if mode == "touch":
-		return "D-pad move · A interact · Y journal · B back · tap anything to choose"
+		return "A  do      Y  journal      B  menu"
 	return "%s%s%s%s move · %s interact · %s journal · 1-3 speed · %s pause · H stats · M mute · Esc settings · F5/F9 save/load" % [
 		label("move_up"), label("move_left"), label("move_down"), label("move_right"),
 		label("interact"), label("journal"), label("pause")]

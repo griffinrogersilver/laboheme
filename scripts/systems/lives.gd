@@ -6,7 +6,7 @@ extends RefCounted
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const Memoirs = preload("res://scripts/systems/memoirs.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
-const JournalScript = preload("res://scripts/ui/journal.gd")
+const Book = preload("res://scripts/systems/journal_book.gd")
 
 const MAX_LIVES := 30
 static var path := "user://lives.json"
@@ -31,7 +31,7 @@ static func retire() -> Dictionary:
 		# Day 66: historical characters close with what became of the real person.
 		"coda": String(Data.characters.get(Game.character_id, {}).get("coda", "")),
 		# Day 76: the lifetime totals, so past lives can be compared.
-		"numbers": JournalScript.numbers_line(),
+		"numbers": Book.numbers_line(),
 	}
 	var show: Dictionary = load("res://scripts/systems/exhibition_1971.gd").pack_for_life()   # day 246: its exhibition stays open
 	if not show.is_empty():

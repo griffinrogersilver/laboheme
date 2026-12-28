@@ -119,6 +119,26 @@ player of a singer or a writer was on the landing on day 15.
 
 Swap: A is one file, `data/rent_by_hand.json`, and thirty lines in `systems/pay_in_kind.gd`.
 
+### 24. The journal and the opening pages (day 250)
+- **A (built): a carnet.** Cream paper; the front page has three goals (now, by Monday, this life) and five doors; a door
+  opens a list, and a line in the list says more. The opening pages of a life are written on the same paper.
+- B: a desk: the letters, the rent book, the notebook and the paper lying on it, each one picked up.
+- C: no pages at all: the concierge tells you how things stand when you ask her.
+Swap: B is a new front page over the same lists (`systems/journal_book.gd`), about a morning.
+
+### 25. Which gift and which challenge (day 250)
+Each is one line of data with its reason (`data/natures.json`), and any can be changed in a minute. The ones with a real
+alternative: **Lautrec** (built: every drink costs him his health; or: he tires on a long walk), **Baker** (built: tires
+faster; or: gives her money away), **Kiki** (built: no good before noon; or: never has a sou), **Morrison** (built: company
+does him less good; or: the bottle), **Verlaine** (built: can't be alone; or: the green hour).
+
+### 26. Which lives are kind to a beginner (day 250)
+- **A (built):** Van Gogh, Verlaine, Colette, Baker and Stein: one for each craft, with an income, a friend or a
+  name to start from.
+- B: the three out of the back of the frame only (Van Gogh, Colette, Baker).
+- C: your own bohemian first, with nobody's history to live up to.
+Swap: one line in `scripts/ui/title_screen.gd` (`KIND`).
+
 ## Settled
 
 Answered by the owner at 12:30 on 21 December 2026: the built version kept for **every** choice,

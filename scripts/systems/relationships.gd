@@ -115,7 +115,7 @@ static func act(kind: String, id: String) -> String:
 			line = String(t.get("how", "You learn something."))
 		"argue":
 			Game.advance_time(45)
-			Game.rivalry[id] = mini(100, rivalry(id) + 15)
+			Game.rivalry[id] = mini(100, rivalry(id) + int(round(15 * load("res://scripts/systems/nature.gd").by("rival"))))
 			Game.relationships[id] = clampi(Game.relationship(id) - 3, -100, 100)
 			Game.change_need("inspiration", 15.0)
 			Game.change_need("social", 5.0)

@@ -1,0 +1,35 @@
+{
+ "note": "Day 250: How hard should Paris be? (systems/how_hard.gd). 'fall' multiplies how fast the needs run down, 'rent' the rent; 'late' is how many Mondays you can miss, 0 for as many as you like. 'honest' is the game as it always was.",
+ "order": [
+  "gentle",
+  "honest",
+  "hard"
+ ],
+ "usual": "honest",
+ "levels": {
+  "gentle": {
+   "name": "Gentle",
+   "fall": 0.6,
+   "rent": 0.8,
+   "late": 0,
+   "free": true,
+   "says": "You get hungry more slowly, the rent's lower, and nobody can put you out."
+  },
+  "honest": {
+   "name": "Honest",
+   "fall": 1.0,
+   "rent": 1.0,
+   "late": 2,
+   "free": true,
+   "says": "Rent every Monday. Miss it twice, and you lose your room."
+  },
+  "hard": {
+   "name": "Hard",
+   "fall": 1.25,
+   "rent": 1.25,
+   "late": 2,
+   "free": false,
+   "says": "Hungrier, dearer, and nothing's free the first time."
+  }
+ }
+}

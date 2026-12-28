@@ -8,16 +8,23 @@
   "############.############.############.ggggggggg",
   "############.############.############.ggggTgggg",
   "###0###a1a##.###2####3###.###4###a5a##.ggggggggg",
-  "S.L.....LsCs..L.....L.....L.....L......gggbggggg",
-  ".....Y..............................s..gTggggggg",
-  "...ssss................................gggggggTg",
+  "S,L,,,,,LsCs,,L,,,,,L,,,,,L,,,,,L,,,,,,gggbggggg",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,s,,gTggggggg",
+  ",,,,,Y,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,gggggggTg",
+  ";;;ssss;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;ggggggggg",
+  ".......................................gggTggggg",
+  ".......................................ggggggggT",
+  ".......................................ggggggggg",
   "rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.ggggPgggg",
   "rrrrrrrrrrrr.rrrrrrrrrrrr.rrrrrrrrrrrr.gggggbggg",
   "############.############.############.ggggggggg",
   "############.############.############.gggTggggg",
   "###a6a######.####a7a#####.####a8a#####.ggggggggg",
-  "......ss......Vs...sss..........sss....gggggggTg",
-  ".......................................gTggggggg",
+  ",,,,,,ss,,,,,,Vs,,,sss,,,,,,,,,,sss,,,,gggggggTg",
+  ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;gTggggggg",
+  ".......................................ggggggTgg",
+  ".......................................ggTgggggg",
+  ".......................................ggggggggg",
   "..L.....L.....L.....L.....L.....L......ggggggggg",
   "qqqqqqqqqqQqqqqqqqqqqqqqqqqqqqEqqqqqqqqqqqqqqqqq",
   "wwwwwwwwwwwwwwwwwwww====wwwwwwwwwwwwwwwwwwwwwwww",
@@ -31,6 +38,14 @@
  "legend": {
   ".": {
    "tile": "street",
+   "vary": "street3"
+  },
+  ",": {
+   "tile": "pavement",
+   "vary": "street3"
+  },
+  ";": {
+   "tile": "kerb",
    "vary": "street3"
   },
   "r": {
@@ -58,7 +73,8 @@
    "tile": "bench"
   },
   "L": {
-   "tile": "lamp"
+   "tile": "lamp",
+   "vary": "paved"
   },
   "q": {
    "tile": "quay",
@@ -83,7 +99,7 @@
    "solid": true
   },
   "s": {
-   "tile": "street",
+   "tile": "pavement",
    "vary": "street3",
    "solid": true
   }
@@ -126,22 +142,22 @@
    "vary": "checker2"
   },
   "C": {
-   "tile": "street",
+   "tile": "pavement",
    "vary": "street3"
   },
   "R": {
    "tile": "floor"
   },
   "V": {
-   "tile": "street",
+   "tile": "pavement",
    "vary": "street3"
   },
   "S": {
-   "tile": "street",
+   "tile": "pavement",
    "vary": "street3"
   },
   "Y": {
-   "tile": "street",
+   "tile": "pavement",
    "vary": "street3"
   }
  },
@@ -218,7 +234,7 @@
   },
   {
    "x": 0,
-   "y": 8,
+   "y": 12,
    "w": 8,
    "h": 5,
    "style": "plaster",
@@ -227,7 +243,7 @@
   },
   {
    "x": 8,
-   "y": 8,
+   "y": 12,
    "w": 4,
    "h": 5,
    "style": "haussmann",
@@ -235,7 +251,7 @@
   },
   {
    "x": 13,
-   "y": 8,
+   "y": 12,
    "w": 4,
    "h": 5,
    "style": "timber",
@@ -243,7 +259,7 @@
   },
   {
    "x": 17,
-   "y": 8,
+   "y": 12,
    "w": 8,
    "h": 5,
    "style": "deco",
@@ -252,7 +268,7 @@
   },
   {
    "x": 26,
-   "y": 8,
+   "y": 12,
    "w": 4,
    "h": 5,
    "style": "plaster",
@@ -260,7 +276,7 @@
   },
   {
    "x": 30,
-   "y": 8,
+   "y": 12,
    "w": 8,
    "h": 5,
    "style": "haussmann",
@@ -273,89 +289,89 @@
   {
    "kind": "bridge",
    "x": 20,
-   "y": 17
+   "y": 24
   },
   {
    "kind": "bouquiniste",
    "x": 2,
-   "y": 22
+   "y": 29
   },
   {
    "kind": "bouquiniste",
    "x": 8,
-   "y": 22
+   "y": 29
   },
   {
    "kind": "bouquiniste",
    "x": 14,
-   "y": 22
+   "y": 29
   },
   {
    "kind": "bouquiniste",
    "x": 28,
-   "y": 22
+   "y": 29
   },
   {
    "kind": "bouquiniste",
    "x": 34,
-   "y": 22
+   "y": 29
   },
   {
    "kind": "bouquiniste",
    "x": 40,
-   "y": 22
+   "y": 29
   },
   {
    "kind": "plane_tree",
    "x": 5,
-   "y": 21
+   "y": 28
   },
   {
    "kind": "plane_tree",
    "x": 11,
-   "y": 21
+   "y": 28
   },
   {
    "kind": "plane_tree",
    "x": 31,
-   "y": 21
+   "y": 28
   },
   {
    "kind": "plane_tree",
    "x": 37,
-   "y": 21
+   "y": 28
   },
   {
    "kind": "plane_tree",
    "x": 43,
-   "y": 21
+   "y": 28
   },
   {
    "kind": "peniche",
    "x": 4,
-   "y": 18
+   "y": 25
   },
   {
    "kind": "peniche",
    "x": 31,
-   "y": 19,
+   "y": 26,
    "variant": 1
   },
   {
    "kind": "rowboat",
    "x": 15,
-   "y": 20
+   "y": 27
   },
   {
    "kind": "rowboat",
    "x": 26,
-   "y": 18,
+   "y": 25,
    "variant": 1
   },
   {
    "kind": "steps",
    "x": 4,
-   "y": 17
+   "y": 24
   },
   {
    "kind": "terrace",
@@ -365,22 +381,22 @@
   {
    "kind": "terrace",
    "x": 19,
-   "y": 13
+   "y": 17
   },
   {
    "kind": "terrace",
    "x": 32,
-   "y": 13
+   "y": 17
   },
   {
    "kind": "flower_stall",
    "x": 14,
-   "y": 13
+   "y": 17
   },
   {
    "kind": "market_stall",
    "x": 6,
-   "y": 13
+   "y": 17
   },
   {
    "kind": "morris_column",
@@ -390,7 +406,7 @@
   {
    "kind": "easel",
    "x": 30,
-   "y": 15
+   "y": 22
   },
   {
    "kind": "station_sign",
@@ -415,7 +431,7 @@
   {
    "kind": "kiosk",
    "x": 26,
-   "y": 13,
+   "y": 17,
    "solid": true,
    "notes": {
     "1872": "A newspaper kiosk: Le Figaro, Le Petit Journal, Le Temps — and talk of nothing but the indemnity to Germany.",
@@ -480,7 +496,7 @@
   {
    "kind": "fiacre",
    "x": 18,
-   "y": 6,
+   "y": 9,
    "eras": [
     "1872",
     "1874",
@@ -492,7 +508,7 @@
   {
    "kind": "motorcar",
    "x": 18,
-   "y": 7,
+   "y": 9,
    "eras": [
     "1925",
     "1929"
@@ -503,7 +519,7 @@
   {
    "kind": "motorcar",
    "x": 18,
-   "y": 7,
+   "y": 9,
    "variant": 1,
    "eras": [
     "1947"
@@ -514,7 +530,7 @@
   {
    "kind": "motorcar",
    "x": 18,
-   "y": 7,
+   "y": 9,
    "variant": 2,
    "eras": [
     "1971"
@@ -525,7 +541,7 @@
   {
    "kind": "horse_omnibus",
    "x": 36,
-   "y": 14,
+   "y": 19,
    "eras": [
     "1872",
     "1874",
@@ -758,7 +774,7 @@
   {
    "kind": "poster_wall",
    "x": 7,
-   "y": 11,
+   "y": 15,
    "eras": [
     "1872"
    ],
@@ -767,7 +783,7 @@
   {
    "kind": "poster_wall",
    "x": 7,
-   "y": 11,
+   "y": 15,
    "eras": [
     "1874"
    ],
@@ -776,7 +792,7 @@
   {
    "kind": "poster_wall",
    "x": 7,
-   "y": 11,
+   "y": 15,
    "variant": 1,
    "eras": [
     "1887"
@@ -786,7 +802,7 @@
   {
    "kind": "poster_wall",
    "x": 7,
-   "y": 11,
+   "y": 15,
    "variant": 2,
    "eras": [
     "1925"
@@ -796,7 +812,7 @@
   {
    "kind": "poster_wall",
    "x": 7,
-   "y": 11,
+   "y": 15,
    "variant": 3,
    "eras": [
     "1929"
@@ -806,7 +822,7 @@
   {
    "kind": "poster_wall",
    "x": 7,
-   "y": 11,
+   "y": 15,
    "variant": 4,
    "eras": [
     "1947"
@@ -816,7 +832,7 @@
   {
    "kind": "poster_wall",
    "x": 7,
-   "y": 11,
+   "y": 15,
    "variant": 5,
    "eras": [
     "1971"
@@ -839,7 +855,7 @@
   {
    "kind": "bullet_scars",
    "x": 27,
-   "y": 12,
+   "y": 16,
    "eras": [
     "1947",
     "1971"
@@ -877,110 +893,110 @@
   {
    "from": [
     19.1,
-    13.1
+    17.1
    ],
    "to": [
     21.9,
-    13.1
+    17.1
    ],
    "sag": 0.3
   },
   {
    "from": [
     32.1,
-    13.1
+    17.1
    ],
    "to": [
     34.9,
-    13.1
+    17.1
    ],
    "sag": 0.3
   },
   {
    "from": [
     2.5,
-    15.2
+    22.2
    ],
    "to": [
     8.5,
-    15.2
+    22.2
    ],
    "sag": 0.45
   },
   {
    "from": [
     8.5,
-    15.2
+    22.2
    ],
    "to": [
     14.5,
-    15.2
+    22.2
    ],
    "sag": 0.45
   },
   {
    "from": [
     14.5,
-    15.2
+    22.2
    ],
    "to": [
     20.5,
-    15.2
+    22.2
    ],
    "sag": 0.45
   },
   {
    "from": [
     20.5,
-    15.2
+    22.2
    ],
    "to": [
     26.5,
-    15.2
+    22.2
    ],
    "sag": 0.45
   },
   {
    "from": [
     26.5,
-    15.2
+    22.2
    ],
    "to": [
     32.5,
-    15.2
+    22.2
    ],
    "sag": 0.45
   },
   {
    "from": [
     6.5,
-    21.6
+    28.6
    ],
    "to": [
     12.5,
-    21.6
+    28.6
    ],
    "sag": 0.6
   },
   {
    "from": [
     32.5,
-    21.6
+    28.6
    ],
    "to": [
     38.5,
-    21.6
+    28.6
    ],
    "sag": 0.6
   },
   {
    "from": [
     38.5,
-    21.6
+    28.6
    ],
    "to": [
     44.5,
-    21.6
+    28.6
    ],
    "sag": 0.6
   }
@@ -993,15 +1009,22 @@
   ],
   "south": [
    21,
-   23
+   30
   ],
   "east": [
    47,
-   6
+   7
   ],
   "west": [
    0,
-   6
+   7
   ]
- }
+ },
+ "lanes_note": "Rows the traffic keeps to. Without this, any row that's open nearly all the way along (street_life.gd).",
+ "lanes": [
+  10,
+  11,
+  20,
+  21
+ ]
 }

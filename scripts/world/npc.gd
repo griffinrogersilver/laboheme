@@ -6,6 +6,7 @@ extends Node2D
 const T := 16
 const WANDER_SPEED := 22.0
 const WALK_SPEED := 42.0
+const WITH_YOU := 76.0         # day 250: showing you round, a little quicker than you walk
 
 const NameTag = preload("res://scripts/world/name_tag.gd")
 const ActivityProps = preload("res://scripts/art/activity_props.gd")
@@ -26,6 +27,9 @@ var activity := ""             # day 209: what they're doing while they stand ab
 var _activity: Sprite2D
 var _smoke: Sprite2D
 var _smoke_t := 0.0
+var led := false               # showing you round (friend_walk.gd): their own day can wait
+var busy := false              # doing it first, for you to see
+var inside := false            # day 250: gone in; the place's menu has them
 var seated := false            # day 243: in a chair at your table
 const SEATED := 0.88           # as the terraces draw their customers
 
@@ -109,10 +113,23 @@ func place_at(t: Vector2i, present: bool) -> void:
 	visible = present
 
 
+## Close by, and not printed over somebody closer (day 250).
+func _shows_name() -> bool:
+	if led:
+		return true
+	var me: Vector2 = world.player.position
+	if me.distance_to(position) >= 40.0:
+		return false
+	var near = world.npc_near(me)
+	if near == null or near == self:
+		return true
+	return not seated and (absf(near.position.x - position.x) > 48.0 or absf(near.position.y - position.y) > 10.0)
+
+
 func _process(delta: float) -> void:
 	# Name tags appear only when the player is close, so crowded doorways stay readable.
 	if world.player != null:
-		_name_label.visible = world.player.position.distance_to(position) < 40.0 and (not seated or world.npc_near(world.player.position) == self)
+		_name_label.visible = _shows_name()
 	if Game.ui_lock > 0 or not Game.running or not visible:
 		return
 	if seated:   # leaning in to say something, now and then
@@ -120,6 +137,9 @@ func _process(delta: float) -> void:
 		_sprite.position.y = -1.0 if fmod(_act_t + hash(npc_id) % 7, 5.0) < 0.35 else 0.0
 		return
 	_show_activity(delta)
+	if led and path.is_empty():
+		_sprite.texture = _frames[int(Time.get_ticks_msec() / 260) % 2 if busy else 0]
+		return
 	if _talk_pause > 0.0:
 		_talk_pause -= delta
 		_sprite.texture = _frames[0]
@@ -206,7 +226,7 @@ func _follow_path(delta: float) -> void:
 	var goal := tile_center(path[0])
 	var to := goal - position
 	var dist := to.length()
-	var move := WALK_SPEED * delta
+	var move := (WITH_YOU if led else WALK_SPEED) * delta
 	if dist <= move:
 		position = goal
 		var reached: Vector2i = path.pop_front()
