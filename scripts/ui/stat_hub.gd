@@ -1,10 +1,11 @@
 extends Control
 ## Day 96: the stat hub in the lower-left corner, in the spirit of the console Sims' corner
-## dial: one page at a time — Needs, Mood, Skills, Career, People, Money — cycled with H,
-## the X button, or the arrows. Pages come from stat_pages.gd; this file only draws them.
+## dial: one page at a time — Needs, Mood, Skills, Career, People, Money — turned with its arrows.
+## Day 250: H or X opens the journal at You, where a low bar shows the way; so does a finger on it. Pages come from stat_pages.gd; this file only draws them.
 
 const UiKit = preload("res://scripts/ui/ui_kit.gd")
 const Pages = preload("res://scripts/ui/stat_pages.gd")
+const Ways = preload("res://scripts/systems/ways.gd")
 const Needs = preload("res://scripts/systems/needs_system.gd")
 const Effects = preload("res://scripts/ui/effects.gd")
 
@@ -58,13 +59,20 @@ func page_id() -> String:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if Game.running and Game.ui_lock == 0 and InputMap.has_action("stat_hub") and event.is_action_pressed("stat_hub"):
-		cycle(1)
+		Events.how_asked.emit()      # day 250: the page that says what to do about it
 		get_viewport().set_input_as_handled()
 
 
 func _on_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		cycle(-1 if event.position.x < SIZE.x / 2.0 else 1)
+		if event.position.y < 19.0:
+			cycle(-1 if event.position.x < SIZE.x - 24.0 else 1)
+		else:      # day 250: a finger on a bar asks the way
+			var i := int((event.position.y - 20.0) / ROW_H)
+			if page_id() == "needs" and i >= 0 and i < Game.NEED_KEYS.size():
+				Ways.start(Game.NEED_KEYS[i])
+			else:
+				Events.how_asked.emit()
 		accept_event()
 
 

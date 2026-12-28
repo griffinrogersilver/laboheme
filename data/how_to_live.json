@@ -1,0 +1,363 @@
+{
+ "note": "Day 250: the opening pages of a life (ui/life_card.gd), and the friend who shows you round on the first morning (systems/friend.gd). 'who' and 'want' are read out on the first page, and 'want' stays in the journal as what this life is about. The facts are the ones in characters.json; everything the friend says is invented.",
+ "lives": {
+  "rimbaud": {
+   "who": "You're seventeen, from Charleville, with a poem about a boat in your pocket and no manners at all.",
+   "want": "Make Paris listen to you, find a new way to write, and decide when to leave.",
+   "friend": "verlaine",
+   "hello": [
+    "You came! I half thought you'd get off at Reims.",
+    "This way. There's a table where nobody minds how long we stay."
+   ],
+   "do": "Watch. You listen to the room, and you keep three things somebody said.",
+   "with": "There. Now you. Three lines, and no moon in them.",
+   "eat": "You've eaten nothing since the train. Sit. The first supper's on the house here.",
+   "bye": "I have to go home and be respectable. You know the way now."
+  },
+  "verlaine": {
+   "who": "You're twenty-seven, a poet with a wife, a new baby, and no job since the Commune.",
+   "want": "Write the songs you can hear in your head, and choose between the house and the café.",
+   "friend": "banville",
+   "hello": [
+    "Verlaine! Out of an office, and into the fresh air.",
+    "Come along to the café. An unemployed poet should be seen working."
+   ],
+   "do": "One listens first. The waiter said something rather good just now.",
+   "with": "Your turn. Something short enough to hum.",
+   "eat": "Eat something, dear boy. They never charge a man for his first supper.",
+   "bye": "I'm expected at home. Keep the good lines in your notebook."
+  },
+  "monet": {
+   "who": "You're thirty-three and broke, and the Salon turns you down every year. You paint light on water, fast, before it moves.",
+   "want": "Put on your own exhibition with your friends, and keep your family fed until somebody buys.",
+   "friend": "renoir",
+   "hello": [
+    "Up already? The light's just right on the river.",
+    "Come on, I'll carry the umbrella."
+   ],
+   "do": "I always start with the sky. Everything else is borrowing from it.",
+   "with": "Now you, before that cloud makes up its mind.",
+   "eat": "Lunch. The café's good for one free supper, if you've never been in before.",
+   "bye": "I'm off to find a model who'll sit for a bun. Good luck, Claude."
+  },
+  "renoir": {
+   "who": "You're thirty-three, a tailor's son who started out painting flowers on china. You like sunlight, dancing and pretty hats.",
+   "want": "Paint people enjoying themselves, and make a living at it.",
+   "friend": "monet",
+   "hello": [
+    "There you are. I've been up since five.",
+    "The river, quickly. It won't hold this colour."
+   ],
+   "do": "Don't draw it. Just put down what colour it is.",
+   "with": "Go on. You'll want to put a hat in it. Put a hat in it.",
+   "eat": "You're hungry, I can hear it from here. The café's first supper is free.",
+   "bye": "I've got a train to catch and a haystack to argue with."
+  },
+  "van_gogh": {
+   "who": "You're a Dutch painter, a year in Paris, living on your brother Theo's allowance and his patience.",
+   "want": "Find your colour here, and then find out where to take it.",
+   "friend": "theo",
+   "hello": [
+    "Good morning, Vincent. I'll walk down with you before the gallery opens.",
+    "The river's this way. You'll like it. It's full of things you haven't painted."
+   ],
+   "do": "Père Tanguy says to put the yellow down first and let the rest catch up.",
+   "with": "Now you. I'll hold the paint, and I won't say anything.",
+   "eat": "You've forgotten to eat again. Come. The café gives everybody one supper on the house.",
+   "bye": "I must open the gallery. Come and see me there. And eat, Vincent."
+  },
+  "lautrec": {
+   "who": "You're twenty-two, a count's son with a studio in Montmartre, and you know every singer and doorman by name.",
+   "want": "Draw the cabarets the way they are, and sign your own name to it.",
+   "friend": "bernard",
+   "hello": [
+    "You're up before noon! Is somebody ill?",
+    "The river. Fresh air won't kill you, whatever you've heard."
+   ],
+   "do": "Big flat shapes, see, and a line round them. Never mind the shadows.",
+   "with": "Your turn. Pretend the bridge is a dancer.",
+   "eat": "Let's eat. Nobody pays for their first supper at the café.",
+   "bye": "Cormon will be shouting by now. I'll see you at the table one of these evenings."
+  },
+  "valadon": {
+   "who": "You're twenty-one, and you used to be an acrobat. Every painter in Montmartre has drawn you. None of them knows that you draw too.",
+   "want": "Stop being the picture, and start being the one who makes it.",
+   "friend": "aline",
+   "hello": [
+    "Not posing today? Good. My feet are still asleep from yesterday.",
+    "Come down to the river. Bring the pencils you think nobody knows about."
+   ],
+   "do": "They always say hold still. Nobody tells the water to hold still.",
+   "with": "Go on, Maria. Nobody's looking but me.",
+   "eat": "I'm starving. The café does you one supper for nothing, the first time.",
+   "bye": "I've got washing to fetch. Show somebody that picture."
+  },
+  "cezanne": {
+   "who": "You're thirty-three, from Aix, and the Salon has refused you every single year. Your father mustn't find out about Hortense, or the baby.",
+   "want": "Learn to look slowly, and paint one picture that stands up by itself.",
+   "friend": "zola",
+   "hello": [
+    "Paul! You've got paint on your collar and it isn't even nine.",
+    "Walk with me. I write in the mornings, but I can carry a box."
+   ],
+   "do": "I'd put down what's there and what it cost. But that's novels.",
+   "with": "Now you. Take your time. You always do.",
+   "eat": "You look like a drawing of a man. Come and eat; the first one's on the house.",
+   "bye": "I've four pages to write before supper. Don't scrape it all off again."
+  },
+  "satie": {
+   "who": "You're twenty-one, out of the army and out of your father's house, with a few slow piano pieces that sound like nobody else's.",
+   "want": "Find a piano, a hat, and somebody who'll sit still for a slow tune.",
+   "friend": "lucien",
+   "hello": [
+    "You're the fellow with the slow music? I'm the fellow with the fast debts.",
+    "Café first. That's where songs come from. They fall out of people."
+   ],
+   "do": "Three things somebody said, and a tune you can walk home to.",
+   "with": "Now you. As slowly as you like.",
+   "eat": "Supper! One free, for a new face. I've been a new face there four times.",
+   "bye": "I'm on at the cabaret tonight. Come and be unimpressed."
+  },
+  "stein": {
+   "who": "You're an American writer, and your walls on the rue de Fleurus are covered with pictures that people laugh at. You buy them anyway.",
+   "want": "Choose the painters who'll matter, write your own books, and make Saturday evenings count.",
+   "friend": "toklas",
+   "hello": [
+    "Good morning, Lovey. The coffee's made, and somebody's left another canvas on the stairs.",
+    "The café. There's a boy there who hasn't sold anything since March."
+   ],
+   "do": "One looks at the hands first. Then at the picture. Then at what he's had for lunch.",
+   "with": "Now you. Buy what you'd be sorry not to see again.",
+   "eat": "We should eat. They won't let us pay, the first time.",
+   "bye": "I'll see to the cakes for Saturday. You see to the geniuses."
+  },
+  "hemingway": {
+   "who": "You're a young newspaper man from Illinois, poor and happy, in a cold flat over a sawmill.",
+   "want": "Write one true sentence, then a book of them, and see what it costs.",
+   "friend": "hadley",
+   "hello": [
+    "Bumby's asleep and the stove's lit. Go on, I'll walk you to the corner.",
+    "The café's warm, and they let you sit all morning over one coffee."
+   ],
+   "do": "You always say to write down only what you heard. That man just said something.",
+   "with": "Go on, then. One true one, and stop while it's going well.",
+   "eat": "You'll say you've eaten. You haven't. The first supper's free here.",
+   "bye": "I'm going round by the gardens. Come home before the stew does."
+  },
+  "fitzgerald": {
+   "who": "You've just published The Great Gatsby. The parties are endless, and the money is always nearly gone.",
+   "want": "Keep the parties, the marriage and the next book going, all at once.",
+   "friend": "zelda",
+   "hello": [
+    "It's morning, Scott. I've checked twice.",
+    "The café. Bring a pencil, and look like somebody with a deadline."
+   ],
+   "do": "I'd write down the way she's holding that glass. As if it might tell on her.",
+   "with": "Now you. Make it sound as if it cost nothing.",
+   "eat": "We ought to eat something that isn't an olive. It's on the house, the first time.",
+   "bye": "I've got a class. Don't let anybody buy you lunch until you've finished the page."
+  },
+  "colette": {
+   "who": "You're fifty-two and famous, twice divorced or nearly, and every paper in Paris wants a page from you.",
+   "want": "Write what you know better than anybody, go back on the stage, and take your time about love.",
+   "friend": "margot",
+   "hello": [
+    "Madame Colette? I take photographs. You're the first person this week who's looked back.",
+    "I'm walking to the café. You could be writing while I'm being ignored."
+   ],
+   "do": "I wait until people forget I'm there. Then they say something.",
+   "with": "Your turn. You don't need telling about looking.",
+   "eat": "You must be hungry. I'm always hungry. They give you the first supper.",
+   "bye": "The light's good on the bridge. I'm going to go and waste some film."
+  },
+  "baker": {
+   "who": "You're nineteen, from St. Louis, just off the boat with a company of dancers. Paris hasn't seen you yet.",
+   "want": "Stop Paris in its tracks, and then decide what to do with it.",
+   "friend": "jacques",
+   "hello": [
+    "You're with the show? I play drums. Everybody plays drums, but I'm paid for it.",
+    "Come to the café. You can't learn a town from a hotel window."
+   ],
+   "do": "Hear that? Cups, spoons, somebody complaining. That's a rhythm. Now you want words.",
+   "with": "You try. Sing it like you're telling on somebody.",
+   "eat": "Dancers never eat. Come on, the first supper's on the house.",
+   "bye": "I've got to go and hit things. See you at the cabaret."
+  },
+  "picasso": {
+   "who": "You're forty-three and the most famous painter in Paris, with a grand flat downstairs and a glorious mess upstairs.",
+   "want": "Break something open again, before being famous finishes you.",
+   "friend": "olga",
+   "hello": [
+    "You're not going out in that jacket. You are. Very well.",
+    "I'll walk with you to the river. You've been shut up in that room for days."
+   ],
+   "do": "When I danced, we marked it first. Small. Then full out.",
+   "with": "Now you. And come home before the guests do, this time.",
+   "eat": "Pablo. Eat something. They won't take money for your first supper here.",
+   "bye": "I have a fitting. Dinner's at eight, with people."
+  },
+  "kiki": {
+   "who": "You're Alice Prin, twenty-eight, the best-known face in Montparnasse. You've sung, sat, and painted for your supper.",
+   "want": "Finish with one man, find out what's yours, and be crowned for it.",
+   "friend": "marcel",
+   "hello": [
+    "Kiki! You still owe me for a coffee in 1926.",
+    "Come and sit inside. They're in good voice this morning, I warn you."
+   ],
+   "do": "I hear everything, you know. I just don't sing it.",
+   "with": "Go on, make a song of them. Make it rude.",
+   "eat": "Eat. The first supper's on the house, and I never saw you before in my life.",
+   "bye": "I've tables. Mind the step, it's been drinking."
+  },
+  "dali": {
+   "who": "You're twenty-five, from Catalonia, terribly shy, and planning to be the most famous man in Paris.",
+   "want": "Be noticed, by the right people, for the right wrong reasons.",
+   "friend": "miro",
+   "hello": [
+    "You found it! You only had to ask one policeman. I was told nine.",
+    "I'll come to the river with you. Look left before you step off. Always left."
+   ],
+   "do": "I put down the smallest thing first. Then I leave it alone.",
+   "with": "Now you. Something you'd be afraid of in the dark.",
+   "eat": "You've gone pale. Paler. The café gives a stranger his first supper.",
+   "bye": "I have a small star to finish. Come to the studio. Mind the trams."
+  },
+  "beauvoir": {
+   "who": "You write novels and philosophy at a café table, because the café is heated and your hotel isn't.",
+   "want": "Ask the question nobody has asked properly, and write down the answer.",
+   "friend": "sartre",
+   "hello": [
+    "Good morning, Beaver. The stove at the Flore is lit; I went to look.",
+    "Come and work. There'll be tourists by eleven."
+   ],
+   "do": "I write down what that gentleman said, and then I ask what he meant to hide.",
+   "with": "Your turn. I'm not looking. I'm looking a little.",
+   "eat": "We must eat. Gaston insists on giving us the first one.",
+   "bye": "I'm expected at the review. Finish the page first; it's better than the review."
+  },
+  "sartre": {
+   "who": "You're the most talked-about philosopher in the world, and people come to the café to watch you drink coffee.",
+   "want": "Say what you mean, stay out of everybody's pocket, and find out who your friends are.",
+   "friend": "beauvoir",
+   "hello": [
+    "You've ink on your chin. Leave it, they'll photograph it.",
+    "The Flore. We've two hours before you're a monument again."
+   ],
+   "do": "One takes three things people said, and refuses to be polite about them.",
+   "with": "Now you. Shorter than usual.",
+   "eat": "You've lived on coffee for two days. Eat. It's a present from the house.",
+   "bye": "I'm seeing a publisher. Don't agree to anything while I'm out."
+  },
+  "morrison": {
+   "who": "You're twenty-seven, a rock singer who'd like to be left alone, with a heap of notebooks and a rented flat in the Marais.",
+   "want": "Find out whether Paris will take you seriously as a poet.",
+   "friend": "pamela",
+   "hello": [
+    "Nobody's recognised you for a whole block. How's it feel?",
+    "There's a café. Bring the notebook, leave the voice."
+   ],
+   "do": "Listen to them. I don't even know the words and it's a song.",
+   "with": "Go on, Jim. Just the words this time.",
+   "eat": "You need food that isn't in a glass. They don't charge the first time.",
+   "bye": "I'm going to look at a coat I can't afford. Find me later."
+  },
+  "kerlan": {
+   "who": "You're a folk singer from Brest with a borrowed guitar, and everybody tells you to sing in English.",
+   "want": "Find out which songs are yours, and sing them on a stage with your name on it.",
+   "friend": "yann",
+   "hello": [
+    "Annie! You've brought the rain with you. Good, I was homesick.",
+    "The café. They'll let you play if you don't frighten the soup."
+   ],
+   "do": "My grandfather made songs out of gossip. Listen to that pair.",
+   "with": "Now you. In whatever language it comes.",
+   "eat": "Soup. The first one's free, they told me, and the second time they remembered me.",
+   "bye": "I've to see a man about an accordion. Sing it for me tonight."
+  }
+ },
+ "anyone": {
+  "who": "You've come to Paris with a cardboard suitcase, and nobody here knows your name.",
+  "want": "Find out what you're good at, and make a name that people remember.",
+  "friend": "concierge",
+  "hello": [
+   "So you're the new one on the top floor. I'm Madame Pipelet. Wipe your feet.",
+   "I'm going that way. I'll show you, once. I don't do it twice."
+  ],
+  "do": "I've seen a hundred of your sort begin. That's how they begin.",
+  "with": "Now you. Go on, I haven't got all day. I have, but it's a secret.",
+  "eat": "You're thin. The café gives a new face one supper for nothing. Don't tell them I said.",
+  "bye": "I've stairs to wash. Rent's on Mondays."
+ },
+ "anyone_by": {
+  "painter": [
+   "That fellow just stands there and paints the water. It doesn't even keep still for him.",
+   "Now you. Try and get the bridge the right way up."
+  ],
+  "poet": [
+   "They sit, they listen, they write three lines down. Then they look sorry for themselves.",
+   "Now you. Three lines. It's not digging a road."
+  ],
+  "writer": [
+   "They sit, they listen, and they put it all in a book with the names changed.",
+   "Now you. Leave me out of it."
+  ],
+  "bard": [
+   "They take what people say and they sing it back. People like that. I can't think why.",
+   "Now you. Not too loud."
+  ],
+  "patron": [
+   "That boy in the corner hasn't eaten. He's got a picture under the table he'd sell for soup.",
+   "Go on. If you like it, buy it. If you don't, buy him the soup."
+  ],
+  "vendor": [
+   "Prices are lowest first thing. They shout, you shout, somebody goes home with onions.",
+   "Now you. Ten crates. Mind your back."
+  ]
+ },
+ "callings": {
+  "painter": {
+   "make": "Paint by the river, where the light's free, or indoors at the studio.",
+   "sell": "Sell to the gallery. The market pays about half.",
+   "tip": "Fed and rested, you paint better."
+  },
+  "poet": {
+   "make": "Write at the café, by the river or at home. You keep lines you hear in a notebook.",
+   "sell": "Sell poems at the bookshop, or recite them at the café for tips.",
+   "tip": "Poems don't pay much. A few recitals keep you fed."
+  },
+  "writer": {
+   "make": "Write at the café or at home: columns, stories, and a novel in eight chapters.",
+   "sell": "Sell to the bookshop. Newspaper columns pay at once.",
+   "tip": "The columns pay the rent. The novel pays you back later."
+  },
+  "bard": {
+   "make": "Make songs at the café, by the river or at home, out of what people say.",
+   "sell": "Sell songs to the cabaret, or sing in the street for coins.",
+   "tip": "The better you play, the bigger the stage."
+  },
+  "patron": {
+   "make": "You don't make things. You buy pictures from hungry painters at the café, before anybody wants them.",
+   "sell": "Sell at the gallery when a price has gone up, or keep them.",
+   "tip": "You have an income. Your job is to choose well."
+  },
+  "vendor": {
+   "make": "Buy ten crates at the market in the morning.",
+   "sell": "Run your stall there and sell them for more.",
+   "tip": "Later you can deal in pictures instead of onions."
+  }
+ },
+ "everyone": [
+  [
+   "rent",
+   "The rent's due on Mondays: {rent} ₣. The first time you're late, she'll let it go."
+  ],
+  [
+   "needs",
+   "Eat, sleep and see people. When something's low, press {how} and it shows you the way."
+  ],
+  [
+   "lasts",
+   "In the end, what counts is what's still there in 1971. Most things aren't."
+  ]
+ ]
+}

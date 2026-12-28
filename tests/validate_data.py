@@ -1397,8 +1397,38 @@ for _c in characters:
 # that's there, and each thing out of the back of the frame is a life that says who it is.
 _fs = load("first_steps.json") or {}
 _steps = _fs.get("steps", [])
-if [_s.get("id") for _s in _steps] != ["make", "eat", "story", "table"]:
-    errors.append("first_steps: make, eat, story, table, in that order")
+if [_s.get("id") for _s in _steps] != ["make", "eat", "story", "sleep", "sell", "table", "nail", "clock"]:
+    errors.append("first_steps: the week goes make, eat, story, sleep, sell, table, nail, clock")
+if [_s.get("day", 0) for _s in _steps] != sorted(_s.get("day", 0) for _s in _steps):
+    errors.append("first_steps: the days go forwards")
+if len({_o["day"] for _o in _fs.get("opens", [])}) != len(_fs.get("opens", [])):
+    errors.append("first_steps: one new thing a day, not two")
+# Day 250: the opening pages (data/how_to_live.json) and each life's gift and challenge (data/natures.json).
+_live = load("how_to_live.json") or {}
+_nat = (load("natures.json") or {}).get("lives", {})
+_ON = {"quality", "fall", "gain", "minutes", "effort", "sell", "earn", "cost", "xp", "friend", "rival", "rep", "rent", "wine", "talk_energy", "bought", "lasts", "morning"}
+for _c in characters:
+    if _c not in _nat:
+        errors.append(f"natures: {_c} has no gift and challenge")
+        continue
+    if _c != "custom" and _c not in _live.get("lives", {}):
+        errors.append(f"how_to_live: {_c} isn't told who they are")
+    for _h in ("gift", "challenge"):
+        _n = _nat[_c].get(_h, {})
+        if not (_n.get("name") and _n.get("says") and _n.get("because") and _n.get("rules")):
+            errors.append(f"natures: {_c}'s {_h} is incomplete")
+        for _r in _n.get("rules", []):
+            if _r.get("on") not in _ON:
+                errors.append(f"natures: {_c}: nothing asks about {_r.get('on')}")
+for _c, _l in list(_live.get("lives", {}).items()) + [("custom", _live.get("anyone", {}))]:
+    _f = npcs.get(_l.get("friend"), {})
+    _era = characters.get(_c, {}).get("era")
+    if not _f or not (_era in _f.get("eras", []) or "all" in _f.get("eras", [])):
+        errors.append(f"how_to_live: {_c}'s friend {_l.get('friend')} isn't in Paris that year")
+    if _f.get("character") == _c:
+        errors.append(f"how_to_live: {_c} shows themselves round")
+if set(_live.get("callings", {})) != set(careers):
+    errors.append("how_to_live: every calling says how it lives")
 for _s in _steps:
     _said = set(_s.get("text", {}))
     if "any" not in _said and _said != set(careers):

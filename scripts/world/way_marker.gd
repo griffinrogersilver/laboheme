@@ -29,6 +29,9 @@ func loc() -> String:
 func ask() -> void:
 	_loc = ""
 	_who = ""
+	if not Game.way.is_empty():      # you asked the way to something (systems/ways.gd)
+		_loc = Game.way["loc"] if world != null and world.spots.has(Game.way["loc"]) else ""
+		return
 	if FirstSteps.on():
 		_loc = FirstSteps.target()
 		if _loc == "" and FirstSteps.hides("objectives"):

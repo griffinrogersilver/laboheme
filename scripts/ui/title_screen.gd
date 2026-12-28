@@ -7,6 +7,10 @@ const Help = preload("res://scripts/systems/help.gd")
 const UiKit = preload("res://scripts/ui/ui_kit.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const Gallery = preload("res://scripts/systems/gallery.gd")
+const LifeCard = preload("res://scripts/ui/life_card.gd")
+const Nature = preload("res://scripts/systems/nature.gd")
+const KIND := ["van_gogh", "verlaine", "colette", "baker", "stein"]      # day 250: one for each craft, with money or a friend to start with
+const CARD_W := 292.0
 const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 
 const LOOK_PRESETS := [
@@ -284,16 +288,18 @@ func _small_button(text: String, cb: Callable) -> Button:
 func show_characters() -> void:
 	UiKit.clear(_content)
 	_content.add_child(UiKit.label("Whose life will you live?", 14, UiKit.GOLD))
+	_content.add_child(UiKit.label("The five with a gold corner are kind to a beginner, and each teaches one craft.", 9, UiKit.INK))
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(600, PAGE_HEIGHT)
 	_content.add_child(scroll)
 	var grid := GridContainer.new()
-	grid.columns = 3
+	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 6)
 	grid.add_theme_constant_override("v_separation", 6)
 	scroll.add_child(grid)
 	var unlocked := SaveLoad.unlocks()
-	for id in Data.character_order:
+	var order: Array = Data.character_order.filter(func(id): return KIND.has(id)) + Data.character_order.filter(func(id): return not KIND.has(id))
+	for id in order:
 		var c: Dictionary = Data.characters[id]
 		if c.get("hidden", false):
 			continue
@@ -306,7 +312,15 @@ func show_characters() -> void:
 
 func _card(id: String, c: Dictionary, locked: bool) -> PanelContainer:
 	var p := PanelContainer.new()
-	p.custom_minimum_size = Vector2(194, 92)
+	p.custom_minimum_size = Vector2(CARD_W, 118)
+	if KIND.has(id) and not locked:   # day 250
+		var gold: StyleBoxFlat = p.get_theme_stylebox("panel").duplicate() if p.get_theme_stylebox("panel") is StyleBoxFlat else StyleBoxFlat.new()
+		gold.bg_color = UiKit.BG
+		gold.border_color = UiKit.GOLD
+		gold.set_border_width_all(1)
+		gold.border_width_left = 4
+		gold.set_content_margin_all(5)
+		p.add_theme_stylebox_override("panel", gold)
 	var row := HBoxContainer.new()
 	p.add_child(row)
 	var portrait := TextureRect.new()
@@ -321,11 +335,16 @@ func _card(id: String, c: Dictionary, locked: bool) -> PanelContainer:
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(col)
-	col.add_child(UiKit.label(c.get("name", id) + ("  (invented)" if c.get("invented", false) else ""), 10, UiKit.GOLD))
+	col.add_child(UiKit.label(c.get("name", id) + ("  (invented)" if c.get("invented", false) else ""), 11, UiKit.GOLD))
 	var career_name: String = Data.career(c.get("career", "")).get("name", "")
-	col.add_child(UiKit.label("%s · %s" % [Data.era(c.get("era", "")).get("short", ""), career_name], 7, UiKit.DIM))
+	col.add_child(UiKit.label("%s · %s" % [Data.era(c.get("era", "")).get("short", ""), career_name] + ("  ·  a good first life" if KIND.has(id) else ""), 8, UiKit.DIM))
 	var blurb: String = c.get("unlock_hint", "Locked") if locked else c.get("blurb", "")
-	col.add_child(UiKit.wrap_label(blurb, 6, 140))
+	if locked:
+		col.add_child(UiKit.wrap_label(blurb, 8, CARD_W - 58))
+	else:   # day 250: what you'd be good at, and what you'd be up against
+		for x in [[Nature.gift(id), Color(0.66, 0.86, 0.55)], [Nature.challenge(id), Color(0.98, 0.62, 0.5)]]:
+			col.add_child(UiKit.label(String(x[0].get("name", "")), 9, x[1]))
+			col.add_child(UiKit.wrap_label(String(x[0].get("says", "")), 8, CARD_W - 58))
 	var b := UiKit.button("Live this life", func(): _start(id, {}), 8)
 	b.disabled = locked
 	col.add_child(b)
@@ -334,11 +353,11 @@ func _card(id: String, c: Dictionary, locked: bool) -> PanelContainer:
 
 func _custom_card() -> PanelContainer:
 	var p := PanelContainer.new()
-	p.custom_minimum_size = Vector2(194, 92)
+	p.custom_minimum_size = Vector2(CARD_W, 118)
 	var col := VBoxContainer.new()
 	p.add_child(col)
 	col.add_child(UiKit.label("Your own bohemian", 10, UiKit.GOLD))
-	col.add_child(UiKit.wrap_label("An unknown arrival with a cardboard suitcase. Choose a calling, an era and a face. History won't tell your story — you will, in “A Name of Your Own”.", 6, 180))
+	col.add_child(UiKit.wrap_label("An unknown arrival with a cardboard suitcase. Choose a calling, an era and a face. History won't tell your story — you will, in “A Name of Your Own”.", 8, CARD_W - 16))
 	col.add_child(UiKit.button("Create…", show_custom, 8))
 	return p
 
@@ -392,6 +411,7 @@ func _start_custom() -> void:
 
 func _start(id: String, custom: Dictionary) -> void:
 	FirstSteps.wanted = FirstSteps.is_new() or FirstSteps.frame   # day 248: a first life learns the screen a piece at a time
+	LifeCard.wanted = true   # day 250: and every life opens with who you are
 	Game.new_game(id, custom)
 
 

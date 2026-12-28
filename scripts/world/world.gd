@@ -9,6 +9,8 @@ const SceneMap = preload("res://scripts/world/scene_map.gd")
 ## The scene shown (day 89: scenes are data in data/scenes/; only the Seine exists so far).
 const DEFAULT_SCENE := "seine"
 
+const FriendWalk = preload("res://scripts/world/friend_walk.gd")
+const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 const NpcScript = preload("res://scripts/world/npc.gd")
 const Whereabouts = preload("res://scripts/systems/whereabouts.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
@@ -50,6 +52,7 @@ var footprints: Node2D       # day 216: prints in the snow
 var chimney_smoke: Node2D    # day 222: smoke from the chimneys
 var lamp_moths: Node2D       # day 224: moths round the lamps
 var river_mist: Node2D       # day 229: morning mist on the river
+var friend_walk: Node2D      # day 250: somebody shows you round, on a first morning
 var season_layer: Node2D   # day 209: leaves, snow on the roofs, blossom
 var street_life: Node2D   # day 209: passers-by, traffic, pigeons
 var night_lights: NightLights
@@ -104,6 +107,9 @@ func _ready() -> void:
 	add_child(tidier)
 	greet_layer = GreetLayer.new()
 	add_child(greet_layer)
+	friend_walk = FriendWalk.new()
+	friend_walk.world = self
+	add_child(friend_walk)
 	street_life = StreetLife.new()
 	add_child(street_life)
 	_set_scene(Game.scene_id if Data.scenes.has(Game.scene_id) else DEFAULT_SCENE)
@@ -273,6 +279,12 @@ func _sort_inside(here: Array, hour: int) -> void:
 		Whereabouts.indoors[at[id]].append(id)
 
 
+## Day 250: where somebody stands who's walked you to a place: beside the way in, not on it.
+func beside(loc_id: String) -> Vector2i:
+	var t: Vector2i = spots.get(loc_id, Vector2i(20, 6)) + (Vector2i(2, 1) if not Data.is_outdoor(loc_id) else Vector2i(2, 0))
+	return _nearest_walkable(t)
+
+
 func _in_front(loc_id: String) -> Vector2i:
 	return _nearest_walkable(spots.get(loc_id, Vector2i(20, 6)) + Vector2i(0, 1))
 
@@ -353,15 +365,15 @@ func spot_for(npc_id: String, loc_id: String) -> Vector2i:
 	if not Data.is_outdoor(loc_id):
 		base += Vector2i(0, 1)
 	# Day 250: a place of their own, clear of the doors and of each other.
-	var taken := {}
+	var taken := {}      # tile -> is it somebody at the same place?
 	for n in npc_nodes:
-		if n.npc_id != npc_id and n.loc_id == loc_id:
-			taken[n.path.back() if not n.path.is_empty() else n.home] = true
+		if n.npc_id != npc_id and not n.inside and n.loc_id != "off":
+			taken[n.path.back() if not n.path.is_empty() else n.home] = n.loc_id == loc_id
 	var free: Array = []
 	for dy in range(0, 4):
 		for dx in range(-4, 5):
 			var t := base + Vector2i(dx, dy)
-			if is_solid_tile(t) or is_reserved(t) or taken.keys().any(func(o): return absi(o.x - t.x) <= 1 and o.y == t.y):
+			if is_solid_tile(t) or is_reserved(t) or taken.has(t) or taken.keys().any(func(o): return taken[o] and absi(o.x - t.x) <= 1 and o.y == t.y):
 				continue
 			free.append(t)
 	if free.is_empty():
@@ -394,6 +406,8 @@ func _update_routines() -> void:
 	_last_hour = hour
 	_sort_inside(people_here(), hour)
 	for n in npc_nodes:
+		if n.led:
+			continue   # day 250: they're showing you round
 		var data: Dictionary = Data.npcs.get(n.npc_id, {})
 		var want := want_for(data, hour)
 		var goes_in: bool = _inside.has(n.npc_id)
@@ -522,8 +536,11 @@ func note_near(p: Vector2) -> String:
 ## Your own chair first; then, on a doorstep, the door, whoever's passing; anywhere else, whoever's nearest.
 func at_hand(p: Vector2) -> Dictionary:
 	if at_your_table(p):
-		return {"kind": "table", "loc": Table.PLACE}
+		var later := FirstSteps.shut_place(Table.PLACE)      # its day hasn't come
+		return {"kind": "table", "loc": Table.PLACE} if later == "" else {"kind": "later", "loc": Table.PLACE, "text": later}
 	var loc := location_near(p)
+	if loc != "" and FirstSteps.shut_place(loc) != "":
+		return {"kind": "later", "loc": loc, "text": FirstSteps.shut_place(loc)}
 	if loc != "" and doorsteps.get(tile_of(p), "") == loc:
 		return {"kind": "door", "loc": loc}
 	var npc := npc_near(p)

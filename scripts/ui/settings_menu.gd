@@ -6,6 +6,7 @@ const Lives = preload("res://scripts/systems/lives.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const Keybinds = preload("res://scripts/systems/keybinds.gd")
 const Help = preload("res://scripts/systems/help.gd")
+const HowHard = preload("res://scripts/systems/how_hard.gd")
 const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 const PATH := "user://settings.cfg"
 const BUSES := ["Music", "SFX", "Ambience"]
@@ -16,7 +17,7 @@ var _capturing_pad := ""        # action waiting for its new gamepad button (day
 
 signal large_text_changed(on: bool)
 
-var values := {"Music": 0.8, "SFX": 0.8, "Ambience": 0.7, "speed": 1, "large_text": false, "fullscreen": false, "hints": true, "weather_fx": true, "making": true, "way": true, "keys": {}, "pad": {}}
+var values := {"Music": 0.8, "SFX": 0.8, "Ambience": 0.7, "speed": 1, "large_text": false, "fullscreen": false, "hints": true, "weather_fx": true, "making": true, "way": true, "short": true, "night": true, "keys": {}, "pad": {}}
 
 
 func _panel_size() -> Vector2:
@@ -56,6 +57,8 @@ func apply_all() -> void:
 	Game.weather_fx_enabled = bool(values["weather_fx"])
 	Game.making_screens = bool(values["making"])
 	Game.show_way = bool(values["way"])
+	Game.short_menus = bool(values["short"])
+	Game.night_page = bool(values["night"])
 	if values["keys"] is Dictionary:
 		Keybinds.from_dict(values["keys"])
 	if values["pad"] is Dictionary:
@@ -99,12 +102,18 @@ func open_menu() -> void:
 		body.add_child(_toggle("Fullscreen", "fullscreen"))
 	body.add_child(_toggle("Hints for new players", "hints"))
 	body.add_child(_toggle("Show the way (an arrow to your next goal)", "way"))
+	body.add_child(_toggle("Three choices first, then More", "short"))
+	body.add_child(_toggle("A page of your journal at bedtime", "night"))
 	body.add_child(_toggle("Weather effects (rain, snow, fog)", "weather_fx"))
 	body.add_child(_toggle("Choose how you paint and write (off: it's done for you)", "making"))
+	if Game.running:
+		body.add_child(UiKit.button("Paris is %s:  %s" % [String(HowHard.level()["name"]).to_lower(), HowHard.level()["says"]], _cycle_hard, 9))
 	var extra := HBoxContainer.new()
 	extra.add_theme_constant_override("separation", 6)
 	extra.add_child(UiKit.button("Controls…", open_controls, 9))
 	extra.add_child(UiKit.button("How to play", open_help, 9))
+	if Game.running:
+		extra.add_child(UiKit.button("Who you are", _read_pages, 9))
 	body.add_child(extra)
 	var row2 := HBoxContainer.new()
 	if Game.running:
@@ -120,6 +129,20 @@ func open_menu() -> void:
 
 
 signal steps_skipped
+signal pages_wanted      # day 250: who you are, and how you live, again
+
+
+## Day 250: Paris can be made kinder or harder at any time.
+func _cycle_hard() -> void:
+	var order: Array = HowHard.cfg()["order"]
+	var id := String(order[(order.find(HowHard.id()) + 1) % order.size()])
+	Game.hard = "" if id == String(HowHard.cfg()["usual"]) else id
+	open_menu()
+
+
+func _read_pages() -> void:
+	close_modal()
+	pages_wanted.emit()
 
 
 func _skip_first_steps() -> void:

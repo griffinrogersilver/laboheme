@@ -1,0 +1,692 @@
+{
+ "note": "Day 250: each life's own gift and challenge, from what's known of the person (systems/nature.gd). 'says' is what it does in the game, 'because' where it comes from (docs/HISTORY.md has the sources). Rules: quality adds to what's made ('kind', 'when'); fall/gain multiply a need running down or being filled; minutes, effort, sell, earn, cost, xp, friend, rival, rep, rent multiply; wine and talk_energy add; bought multiplies what a picture bought for the collection is worth; lasts adds to a work's chances of reaching 1971; morning is the share of money above 'over' that's gone each morning.",
+ "lives": {
+  "rimbaud": {
+   "gift": {
+    "name": "The seer",
+    "says": "Poems you risk everything on come out better.",
+    "because": "In May 1871 he wrote that a poet makes himself a seer by a long, immense, reasoned derangement of all the senses.",
+    "rules": [
+     {
+      "on": "quality",
+      "add": 9,
+      "kind": [
+       "poem"
+      ],
+      "when": {
+       "risk": "all"
+      }
+     }
+    ]
+   },
+   "challenge": {
+    "name": "No manners",
+    "says": "People warm to you slowly.",
+    "because": "He insulted Verlaine's friends at their dinners, and went for the photographer Carjat with a sword-stick.",
+    "rules": [
+     {
+      "on": "friend",
+      "by": 0.6
+     }
+    ]
+   }
+  },
+  "verlaine": {
+   "gift": {
+    "name": "Music before everything",
+    "says": "Your poems come out better, and better still in the rain.",
+    "because": "His poem on the art of poetry asks for music before everything else, and one of his most famous is about rain on the town.",
+    "rules": [
+     {
+      "on": "quality",
+      "add": 4,
+      "kind": [
+       "poem"
+      ]
+     },
+     {
+      "on": "quality",
+      "add": 5,
+      "kind": [
+       "poem"
+      ],
+      "when": {
+       "rain": true
+      }
+     }
+    ]
+   },
+   "challenge": {
+    "name": "Can't be alone",
+    "says": "You need company sooner than other people.",
+    "because": "He went from his mother's house to his in-laws', to Rimbaud, and back, and did badly whenever he was by himself.",
+    "rules": [
+     {
+      "on": "fall",
+      "by": 1.4,
+      "need": "social"
+     }
+    ]
+   }
+  },
+  "monet": {
+   "gift": {
+    "name": "Only an eye",
+    "says": "Pictures painted out of doors come out better.",
+    "because": "Cézanne is said to have called him only an eye, but what an eye. He worked in the open whenever he could.",
+    "rules": [
+     {
+      "on": "quality",
+      "add": 8,
+      "kind": [
+       "painting"
+      ],
+      "when": {
+       "outdoors": true
+      }
+     }
+    ]
+   },
+   "challenge": {
+    "name": "A house he can't afford",
+    "says": "Your rent is a third higher.",
+    "because": "At Argenteuil he kept a house, a garden and servants on money he hadn't got, and wrote to everybody he knew for loans.",
+    "rules": [
+     {
+      "on": "rent",
+      "by": 1.33
+     }
+    ]
+   }
+  },
+  "renoir": {
+   "gift": {
+    "name": "Good company",
+    "says": "Pictures of people come out better, and company cheers you more.",
+    "because": "He painted his friends dancing, eating and rowing, and had them all sit for him.",
+    "rules": [
+     {
+      "on": "quality",
+      "add": 8,
+      "kind": [
+       "painting"
+      ],
+      "when": {
+       "subject": [
+        "sitter",
+        "self"
+       ]
+      }
+     },
+     {
+      "on": "gain",
+      "by": 1.25,
+      "need": "social"
+     }
+    ]
+   },
+   "challenge": {
+    "name": "Only for pleasure",
+    "says": "Your ideas run out faster.",
+    "because": "He told his teacher Gleyre that if painting didn't amuse him he wouldn't do it.",
+    "rules": [
+     {
+      "on": "fall",
+      "by": 1.6,
+      "need": "inspiration"
+     }
+    ]
+   }
+  },
+  "van_gogh": {
+   "gift": {
+    "name": "Like a man possessed",
+    "says": "You paint in two thirds of the time.",
+    "because": "He painted more than two hundred pictures in his two years in Paris.",
+    "rules": [
+     {
+      "on": "minutes",
+      "by": 0.66,
+      "kind": [
+       "painting"
+      ]
+     }
+    ]
+   },
+   "challenge": {
+    "name": "Forgets to eat",
+    "says": "You get hungry much faster.",
+    "because": "He wrote to Theo that he lived on bread and coffee, and spent the rest on paint.",
+    "rules": [
+     {
+      "on": "fall",
+      "by": 1.4,
+      "need": "hunger"
+     }
+    ]
+   }
+  },
+  "lautrec": {
+   "gift": {
+    "name": "At home at night",
+    "says": "What you make after six in the evening comes out better.",
+    "because": "He drew in the cabarets night after night, and went to the printer's in the morning in the same clothes.",
+    "rules": [
+     {
+      "on": "quality",
+      "add": 9,
+      "kind": [
+       "painting",
+       "sketch"
+      ],
+      "when": {
+       "after": 18
+      }
+     }
+    ]
+   },
+   "challenge": {
+    "name": "One more glass",
+    "says": "Every drink costs you your health.",
+    "because": "He mixed his own drinks, one of them called the Earthquake, and they ruined him.",
+    "rules": [
+     {
+      "on": "wine",
+      "by": -9
+     }
+    ]
+   }
+  },
+  "valadon": {
+   "gift": {
+    "name": "She was watching",
+    "says": "You learn to paint much faster.",
+    "because": "She learned by posing for Puvis, Renoir and Lautrec, and looking at what they did. Nobody taught her.",
+    "rules": [
+     {
+      "on": "xp",
+      "by": 1.45,
+      "skill": "painting"
+     }
+    ]
+   },
+   "challenge": {
+    "name": "Only a model",
+    "says": "Buyers pay less until you've made a name.",
+    "because": "A laundress's daughter who posed for a living wasn't expected to draw. Degas was the first who bought.",
+    "rules": [
+     {
+      "on": "sell",
+      "by": 0.7,
+      "rep_below": 30
+     }
+    ]
+   }
+  },
+  "cezanne": {
+   "gift": {
+    "name": "Looks until he sees",
+    "says": "Your pictures come out better, and last longer.",
+    "because": "His dealer Vollard says he sat for him a hundred and fifteen times, and that Cézanne was only not displeased with the shirt front.",
+    "rules": [
+     {
+      "on": "quality",
+      "add": 9,
+      "kind": [
+       "painting"
+      ]
+     },
+     {
+      "on": "lasts",
+      "by": 0.12
+     }
+    ]
+   },
+   "challenge": {
+    "name": "So slowly",
+    "says": "A picture takes you more than half as long again.",
+    "because": "The fruit he painted from rotted before he'd finished, so he used paper flowers.",
+    "rules": [
+     {
+      "on": "minutes",
+      "by": 1.6,
+      "kind": [
+       "painting"
+      ]
+     }
+    ]
+   }
+  },
+  "satie": {
+   "gift": {
+    "name": "Nobody else's music",
+    "says": "Songs you risk everything on come out better.",
+    "because": "He marked his scores with advice such as “like a nightingale with toothache”, and left out the bar lines.",
+    "rules": [
+     {
+      "on": "quality",
+      "add": 9,
+      "kind": [
+       "song"
+      ],
+      "when": {
+       "risk": "all"
+      }
+     }
+    ]
+   },
+   "challenge": {
+    "name": "Poor by choice",
+    "says": "Music pays you less.",
+    "because": "He sold his cabaret songs for almost nothing, and walked home to Arcueil at night to save the fare.",
+    "rules": [
+     {
+      "on": "sell",
+      "by": 0.8,
+      "kind": [
+       "song"
+      ]
+     },
+     {
+      "on": "earn",
+      "by": 0.85
+     }
+    ]
+   }
+  },
+  "stein": {
+   "gift": {
+    "name": "An eye for them",
+    "says": "Pictures you buy are worth more than you paid.",
+    "because": "She and her brother bought Picassos, Matisses and Cézannes while people came to the flat to laugh at them.",
+    "rules": [
+     {
+      "on": "bought",
+      "by": 1.25
+     }
+    ]
+   },
+   "challenge": {
+    "name": "Always right",
+    "says": "Your quarrels grow faster.",
+    "because": "She fell out with her brother Leo, with Hemingway, and for a while with Picasso.",
+    "rules": [
+     {
+      "on": "rival",
+      "by": 1.6
+     }
+    ]
+   }
+  },
+  "hemingway": {
+   "gift": {
+    "name": "First light",
+    "says": "What you write before noon comes out better.",
+    "because": "He wrote as soon after dawn as he could, and stopped while he still knew what came next.",
+    "rules": [
+     {
+      "on": "quality",
+      "add": 9,
+      "kind": [
+       "story",
+       "manuscript",
+       "chapter"
+      ],
+      "when": {
+       "before": 12
+      }
+     }
+    ]
+   },
+   "challenge": {
+    "name": "Hard on his friends",
+    "says": "Your quarrels grow faster, and friends warm to you more slowly.",
+    "because": "He made fun of Sherwood Anderson, Stein and Fitzgerald in print, and all three had helped him.",
+    "rules": [
+     {
+      "on": "rival",
+      "by": 1.4
+     },
+     {
+      "on": "friend",
+      "by": 0.8
+     }
+    ]
+   }
+  },
+  "fitzgerald": {
+   "gift": {
+    "name": "The Post pays",
+    "says": "Your stories sell for half as much again.",
+    "because": "The Saturday Evening Post paid him more for a story than most people in America earned in a year.",
+    "rules": [
+     {
+      "on": "sell",
+      "by": 1.5,
+      "kind": [
+       "story"
+      ]
+     }
+    ]
+   },
+   "challenge": {
+    "name": "It runs through his fingers",
+    "says": "Everything costs you more.",
+    "because": "He once wrote an article about how impossible it was to live on 36,000 dollars a year.",
+    "rules": [
+     {
+      "on": "cost",
+      "by": 1.35
+     }
+    ]
+   }
+  },
+  "colette": {
+   "gift": {
+    "name": "Every paper wants her",
+    "says": "Newspapers and reviews pay you more.",
+    "because": "She was literary editor of Le Matin, and wrote for nearly every paper in Paris.",
+    "rules": [
+     {
+      "on": "earn",
+      "by": 1.35
+     }
+    ]
+   },
+   "challenge": {
+    "name": "The blank page",
+    "says": "Writing tires you more.",
+    "because": "Her first husband locked her in a room to make her write, and she said all her life that she'd never wanted to.",
+    "rules": [
+     {
+      "on": "effort",
+      "by": 1.5,
+      "kind": [
+       "story",
+       "manuscript",
+       "chapter"
+      ]
+     }
+    ]
+   }
+  },
+  "baker": {
+   "gift": {
+    "name": "Stops the show",
+    "says": "Performing pays you more.",
+    "because": "Three months after she arrived, half of Paris had seen her or was pretending to have.",
+    "rules": [
+     {
+      "on": "earn",
+      "by": 1.4
+     }
+    ]
+   },
+   "challenge": {
+    "name": "Three shows a night",
+    "says": "You tire faster.",
+    "because": "She would dance at the theatre, then at the Folies, then at her own club until morning.",
+    "rules": [
+     {
+      "on": "fall",
+      "by": 1.3,
+      "need": "energy"
+     }
+    ]
+   }
+  },
+  "picasso": {
+   "gift": {
+    "name": "Already Picasso",
+    "says": "Your pictures sell for more.",
+    "because": "By 1925 his dealer next door, Paul Rosenberg, could sell nearly anything he signed.",
+    "rules": [
+     {
+      "on": "sell",
+      "by": 1.3,
+      "kind": [
+       "painting"
+      ]
+     }
+    ]
+   },
+   "challenge": {
+    "name": "Bored by yesterday",
+    "says": "A picture in the same manner as the last one comes out worse.",
+    "because": "He'd been through a blue period, a pink one, Cubism and the classics, and changed again whenever people caught up.",
+    "rules": [
+     {
+      "on": "quality",
+      "add": -9,
+      "kind": [
+       "painting"
+      ],
+      "when": {
+       "same_manner": true
+      }
+     }
+    ]
+   }
+  },
+  "kiki": {
+   "gift": {
+    "name": "Everybody knows Kiki",
+    "says": "People warm to you quickly.",
+    "because": "Half the painters of Montparnasse had her portrait, and the whole quarter elected her its queen in 1929.",
+    "rules": [
+     {
+      "on": "friend",
+      "by": 1.4
+     }
+    ]
+   },
+   "challenge": {
+    "name": "Up till dawn",
+    "says": "What you make before noon comes out worse.",
+    "because": "She sang at the Jockey until it closed, and Montparnasse went on afterwards.",
+    "rules": [
+     {
+      "on": "quality",
+      "add": -9,
+      "kind": [
+       "song",
+       "painting",
+       "poem",
+       "story",
+       "chapter"
+      ],
+      "when": {
+       "before": 12
+      }
+     }
+    ]
+   }
+  },
+  "dali": {
+   "gift": {
+    "name": "Makes an entrance",
+    "says": "Your name spreads faster.",
+    "because": "He came to Paris unknown in 1929 and had scandalised it by Christmas.",
+    "rules": [
+     {
+      "on": "rep",
+      "by": 1.4
+     }
+    ]
+   },
+   "challenge": {
+    "name": "Painfully shy",
+    "says": "Talking to people tires you.",
+    "because": "Friends from those years remember a silent young man who laughed until he cried and couldn't cross the street alone.",
+    "rules": [
+     {
+      "on": "talk_energy",
+      "by": -4
+     }
+    ]
+   }
+  },
+  "beauvoir": {
+   "gift": {
+    "name": "By the clock",
+    "says": "What you write at the café comes out better.",
+    "because": "She worked every morning and again from five, at a table in the Flore, near the stove.",
+    "rules": [
+     {
+      "on": "quality",
+      "add": 8,
+      "kind": [
+       "story",
+       "manuscript",
+       "chapter"
+      ],
+      "when": {
+       "at": [
+        "cafe"
+       ]
+      }
+     }
+    ]
+   },
+   "challenge": {
+    "name": "No kitchen",
+    "says": "Food costs you more.",
+    "because": "She lived in hotels for years so as never to keep house, and ate all her meals out.",
+    "rules": [
+     {
+      "on": "cost",
+      "by": 1.5,
+      "food": true
+     }
+    ]
+   }
+  },
+  "sartre": {
+   "gift": {
+    "name": "Everybody reads him",
+    "says": "Your name spreads faster.",
+    "because": "A lecture he gave in October 1945 was so crowded that people fainted.",
+    "rules": [
+     {
+      "on": "rep",
+      "by": 1.5
+     }
+    ]
+   },
+   "challenge": {
+    "name": "Never keeps a franc",
+    "says": "Every morning you find you've given some of your money away.",
+    "because": "He carried his money about in a roll, left huge tips, and paid several friends' rent.",
+    "rules": [
+     {
+      "on": "morning",
+      "by": 0.06,
+      "over": 60
+     }
+    ]
+   }
+  },
+  "morrison": {
+   "gift": {
+    "name": "That voice",
+    "says": "Performing pays you more, and your songs come out better.",
+    "because": "The Doors had sold millions of records before he left for Paris.",
+    "rules": [
+     {
+      "on": "earn",
+      "by": 1.4
+     },
+     {
+      "on": "quality",
+      "add": 5,
+      "kind": [
+       "song"
+      ]
+     }
+    ]
+   },
+   "challenge": {
+    "name": "No peace",
+    "says": "Company does you less good.",
+    "because": "He grew a beard and put on weight, and was still recognised.",
+    "rules": [
+     {
+      "on": "gain",
+      "by": 0.65,
+      "need": "social"
+     }
+    ]
+   }
+  },
+  "kerlan": {
+   "gift": {
+    "name": "Songs from home",
+    "says": "Songs made by the water or in the rain come out better.",
+    "because": "An invented life. Brest is where the rain comes from, and where the songs do.",
+    "rules": [
+     {
+      "on": "quality",
+      "add": 9,
+      "kind": [
+       "song"
+      ],
+      "when": {
+       "at": [
+        "quay",
+        "bridge"
+       ]
+      }
+     },
+     {
+      "on": "quality",
+      "add": 5,
+      "kind": [
+       "song"
+      ],
+      "when": {
+       "rain": true
+      }
+     }
+    ]
+   },
+   "challenge": {
+    "name": "Not in English",
+    "says": "Your songs sell for less.",
+    "because": "In 1971 the money was in English songs. Everyone tells her so.",
+    "rules": [
+     {
+      "on": "sell",
+      "by": 0.8,
+      "kind": [
+       "song"
+      ]
+     }
+    ]
+   }
+  },
+  "custom": {
+   "gift": {
+    "name": "Nothing to lose",
+    "says": "You learn everything a little faster.",
+    "because": "An invented life. You have a cardboard suitcase and no reputation to keep up.",
+    "rules": [
+     {
+      "on": "xp",
+      "by": 1.15
+     }
+    ]
+   },
+   "challenge": {
+    "name": "A stranger",
+    "says": "People take longer to trust you.",
+    "because": "An invented life. Nobody here knows your family, or whether you'll pay them back.",
+    "rules": [
+     {
+      "on": "friend",
+      "by": 0.8
+     }
+    ]
+   }
+  }
+ }
+}

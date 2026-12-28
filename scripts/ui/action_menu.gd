@@ -11,6 +11,8 @@ const MakingScreen = preload("res://scripts/ui/making_screen.gd")
 const PayInKind = preload("res://scripts/systems/pay_in_kind.gd")
 const Thumbs = preload("res://scripts/ui/work_thumb.gd")
 const ChairsStrip = preload("res://scripts/ui/chairs_strip.gd")
+const Useful = preload("res://scripts/systems/useful.gd")
+const Goals = preload("res://scripts/systems/goals.gd")
 const Whereabouts = preload("res://scripts/systems/whereabouts.gd")
 const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 ## Width of the icon column in front of each action (day 97).
@@ -37,6 +39,7 @@ func _panel_size() -> Vector2:
 
 func open_location(id: String) -> void:
 	loc_id = id
+	_all = false
 	Game.bump("visit:" + id)
 	open_modal()
 	rebuild()
@@ -58,59 +61,35 @@ func rebuild() -> void:
 		var chairs := ChairsStrip.new()
 		chairs.setup()
 		body.add_child(chairs)
-	var all: Array = Careers.actions_at(loc_id)
-	var few: Array = FirstSteps.only(all)   # day 248: in a first life, one thing at a time
-	if few.all(func(a): return Careers.action_blocker(a) != ""):
-		few = all
-	var brief := few.size() < all.size()
-	var buys: Dictionary = loc.get("buys", {})
-	if not buys.is_empty() and not brief:
-		var parts := []
-		for t in buys:
-			parts.append("%ss %s" % [t, Economy.demand_word(t)])
-		body.add_child(UiKit.label("Demand today: " + ", ".join(PackedStringArray(parts)), 9, UiKit.DIM))
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(WIDE, MAX_LIST_HEIGHT)
 	scroll.follow_focus = true
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	body.add_child(scroll)
 	_list = VBoxContainer.new()
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(_list)
-
-	few = few.filter(func(a): return a.get("urgent", false)) + few.filter(func(a): return not a.get("urgent", false))   # day 249: the rent comes first
-	for a in few:
-		_add_action(a)
-	if brief:
-		_list.add_child(UiKit.label(String(FirstSteps.cfg()["rest"]), 9, UiKit.DIM))
-
-	# Selling your own works here.
-	var sellable: Array = Economy.sellable_here(loc_id) if not brief else []
-	if not sellable.is_empty():
-		_list.add_child(UiKit.label("Sell your work", 10, UiKit.GOLD))
-		for i in sellable:
-			var w: Dictionary = Game.works[i]
-			var idx: int = i
-			var price := Economy.sell_price(w, loc_id)
-			_add_row([], "“%s”" % w["title"], "%s ₣" % Economy.fmt(price), "", func(): _sell(idx),
-				[["Sell this %s. It's of quality %d." % [w["type"], w["quality"]], UiKit.INK]])
-	# Selling from a collection (patrons and dealers) at galleries.
-	if loc.get("buys_collection", false) and Game.collection.any(func(c): return not c.get("real", false)) and not brief:
-		_list.add_child(UiKit.label("Sell from your collection", 10, UiKit.GOLD))
-		for j in Game.collection.size():
-			var c: Dictionary = Game.collection[j]
-			if c.get("real", false):   # day 249: what was really hers isn't for sale
-				continue
-			var jdx: int = j
-			_add_row([], "“%s”" % c["title"], "%s ₣" % Economy.fmt(c["value"]), "", func(): _sell_collection(jdx),
-				[["By %s. You paid %s ₣ for it." % [c["artist"], Economy.fmt(c["bought"])], UiKit.INK]])
-	# Day 250: whoever's in here, now that they don't all stand on the step.
-	var people: Array = Whereabouts.inside_now(loc_id) if not brief else []
-	if not people.is_empty():
-		_list.add_child(UiKit.label("Who's here", 10, UiKit.GOLD))
-		for id in people:
-			var n: Dictionary = Data.npcs[id]
-			_add_row([], "Talk to %s" % n["name"], "", "", _talk.bind(String(id)), [[String(n.get("role", "")) + ".", UiKit.INK]])
+	var rows := _rows()
+	var few := _few(rows)
+	if few.is_empty() and not loc.get("buys", {}).is_empty() and FirstSteps.is_open("sell"):
+		var parts := []
+		for t in loc["buys"]:
+			parts.append("%ss %s" % [t, Economy.demand_word(t)])
+		body.add_child(UiKit.label("Demand today: " + ", ".join(PackedStringArray(parts)), 9, UiKit.DIM))
+	body.add_child(scroll)
+	if few.is_empty():
+		var under := ""
+		for r in rows:
+			if r["head"] != under:
+				under = r["head"]
+				_list.add_child(UiKit.label(under, 10, UiKit.GOLD))
+			_put(r)
+	else:
+		for r in few:
+			_put(r)
+		if _only_step:
+			_list.add_child(UiKit.label(String(FirstSteps.cfg()["rest"]), 9, UiKit.DIM))
+		elif rows.size() > few.size():
+			_add_row([], "More", "%d" % (rows.size() - few.size()), "", _show_all, [["Everything else you can do here.", UiKit.INK]])
 	_line = VBoxContainer.new()
 	_line.custom_minimum_size = Vector2(WIDE, LINE_H)
 	_line.add_theme_constant_override("separation", 1)
@@ -131,19 +110,114 @@ func _fit(scroll: ScrollContainer) -> void:
 	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
 
 
-func _add_action(a: Dictionary) -> void:
-	if not SkillGates.unlock_visible(a):
-		return   # day 185: a skill unlock far above your level stays out of the menu
-	var blocker := Careers.action_blocker(a)
+## Day 250: three choices, then "More" (systems/useful.gd says which). In a first life's first steps, only what
+## the step is about.
+var _all := false
+var _only_step := false
+
+
+func _show_all() -> void:
+	_all = true
+	_row = 0
+	rebuild()
+	for row in _list.get_children():      # the first one that wasn't there before
+		for b in row.get_children():
+			if b is Button and not b.disabled:
+				b.grab_focus.call_deferred()
+				return
+
+
+## What to show of them: the few, or [] for the lot.
+func _few(rows: Array) -> Array:
+	_only_step = false
+	var step: Array = rows.filter(func(r): return r.get("step", false) and r["blocker"] == "")
+	if not step.is_empty():
+		_only_step = true
+		return rows.filter(func(r): return r.get("step", false))
+	if _all or not Game.short_menus or rows.size() <= Useful.SHOW + 1:
+		return []
+	var order := rows.filter(func(r): return r["score"] > Useful.NEVER)
+	if order.is_empty():
+		return []
+	for k in order.size():
+		order[k]["at"] = k
+	order.sort_custom(func(a, b): return a["score"] > b["score"] or a["score"] == b["score"] and a["at"] < b["at"])
+	return order.slice(0, Useful.SHOW)
+
+
+## Everything there is to do here, as rows: {head, fx, text, cost, blocker, cb, says, score}.
+func _rows() -> Array:
+	var out: Array = []
+	var all: Array = Careers.actions_at(loc_id)
+	var step: Array = FirstSteps.only(all)
+	if step.size() == all.size():
+		step = []
+	all = all.filter(func(a): return a.get("urgent", false)) + all.filter(func(a): return not a.get("urgent", false))   # day 249: the rent comes first
+	for a in all:
+		if not SkillGates.unlock_visible(a):
+			continue   # day 185: a skill unlock far above your level stays out of the menu
+		out.append(_action_row(a, step.has(a)))
+	if not FirstSteps.is_open("sell") and not Goals.wants_sale():
+		return out + _people_rows()
+	var for_sale: Array = Economy.sellable_here(loc_id)
+	var best := -1.0
+	for i in for_sale:
+		best = maxf(best, Economy.sell_price(Game.works[i], loc_id))
+	for i in for_sale:
+		var w: Dictionary = Game.works[i]
+		var idx: int = i
+		var price := Economy.sell_price(w, loc_id)
+		var u := Useful.of_sale(price) if is_equal_approx(price, best) else [0.0, ""]
+		best = best if price < best else -1.0      # one of them stands for the rest
+		out.append(_entry("Sell your work", [], ("Sell “%s”" if not _all else "“%s”") % w["title"], "%s ₣" % Economy.fmt(price), "", func(): _sell(idx),
+			[["A %s, of quality %d. Once it's sold it's out in the world." % [w["type"], w["quality"]], UiKit.INK]], u))
+	# Selling from a collection (patrons and dealers) at galleries.
+	if Data.locations.get(loc_id, {}).get("buys_collection", false):
+		for j in Game.collection.size():
+			var c: Dictionary = Game.collection[j]
+			if c.get("real", false):   # day 249: what was really hers isn't for sale
+				continue
+			var jdx: int = j
+			out.append(_entry("Sell from your collection", [], "“%s”" % c["title"], "%s ₣" % Economy.fmt(c["value"]), "", func(): _sell_collection(jdx),
+				[["By %s. You paid %s ₣ for it." % [c["artist"], Economy.fmt(c["bought"])], UiKit.INK]], [10.0 + (40.0 if float(c["value"]) > float(c["bought"]) else 0.0), ""]))
+	return out + _people_rows()
+
+
+## Whoever's in here, now that they don't all stand on the step.
+func _people_rows() -> Array:
+	return Whereabouts.inside_now(loc_id).map(func(id):
+		var n: Dictionary = Data.npcs[id]
+		return _entry("Who's here", [], "Talk to %s" % n["name"], "", "", _talk.bind(String(id)), [[String(n.get("role", "")) + ".", UiKit.INK]], Useful.of_person(String(id))))
+
+
+func _action_row(a: Dictionary, step: bool) -> Dictionary:
 	var fx := Effects.of(a)
 	var says: Array = []
-	if blocker != "":
+	var blocker := Careers.action_blocker(a)
+	var cost := Careers.describe(a)
+	var later := FirstSteps.shut(a)      # its day hasn't come
+	if later != "":
+		blocker = later
+		cost = later
+		says.append([later + ".", UiKit.GOLD])
+	elif blocker != "":
 		says.append(["Not now: %s." % (blocker.left(1).to_lower() + blocker.substr(1)).trim_suffix("."), Color(0.98, 0.62, 0.5)])
 	if String(a.get("hint", "")) != "":
 		says.append([String(a["hint"]), UiKit.INK])
 	says.append_array(Effects.worded(fx))
-	var text: String = a.get("label", a.get("id", "?"))
-	_add_row(fx, ("★ " if a.has("career") else "") + text, Careers.describe(a), blocker, func(): _do(a), says)
+	var r := _entry("", fx, ("★ " if a.has("career") else "") + String(a.get("label", a.get("id", "?"))), cost, blocker, func(): _do(a), says, Useful.of(a))
+	r["step"] = step
+	return r
+
+
+static func _entry(head: String, fx: Array, text: String, cost: String, blocker: String, cb: Callable, says: Array, use: Array) -> Dictionary:
+	if use[1] != "" and blocker == "":
+		says = [[use[1], UiKit.GOLD]] + says
+	return {"head": head, "fx": fx, "text": text, "cost": cost, "blocker": blocker, "cb": cb, "says": says, "score": float(use[0])}
+
+
+func _put(r: Dictionary) -> void:
+	_add_row(r["fx"], r["text"], r["cost"], r["blocker"], r["cb"], r["says"])
 
 
 ## One line of the list: what it raises and lowers in small drawings, its name, and what it costs.

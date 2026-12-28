@@ -9,6 +9,7 @@ extends RefCounted
 ## A plan: {risk: safe|own|all, manner (painters), tags: [...], subject: view|sketch|sitter|things,
 ##          who (a sitter's name), lines: [[text, who], ...] (writers and singers), title, tune}
 
+const Nature = preload("res://scripts/systems/nature.gd")
 const Notebook = preload("res://scripts/systems/notebook.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
 const Needs = preload("res://scripts/systems/needs_system.gd")
@@ -65,6 +66,23 @@ static func _painter() -> Dictionary:
 
 
 ## The manner that's yours: a known painter's own; for anyone else, the one they've used most.
+## Day 250: what being hungry, tired or low cost the thing you've just made: {why, quality} with what it would
+## have come to, fed and rested; {} when it cost nothing worth saying. Ask before the action, with its quality
+## after it.
+static func what_it_cost(needs: Dictionary, was: float, quality: int) -> Dictionary:
+	var low := ""
+	for k in ["hunger", "energy", "inspiration", "health", "social"]:
+		if float(needs.get(k, 100.0)) < 40.0 and (low == "" or float(needs[k]) < float(needs[low])):
+			low = k
+	if low == "" or was <= 0.0:
+		return {}
+	var would := clampi(int(round(quality * (0.6 + 78.0 / 250.0) / was)), 0, 100)
+	if would - quality < 4:
+		return {}
+	return {"why": {"hunger": "You were hungry", "energy": "You were tired", "inspiration": "You'd run dry", "health": "You were ill", "social": "You were lonely"}[low],
+		"cure": {"hunger": "On a full stomach", "energy": "After a night's sleep", "inspiration": "With something to say", "health": "In good health", "social": "In better company"}[low], "quality": would}
+
+
 static func own_manner() -> String:
 	var mine := String(_painter().get("own", "smooth"))
 	if cfg().get("painters", {}).has(Game.character_id):
@@ -294,7 +312,7 @@ static func remember(w: Dictionary, plan: Dictionary, luck: float) -> void:
 		how["broke_through"] = true
 		Game.bump("broke_through")
 	w["how"] = how
-	w["luck"] = snappedf(randf(), 0.001)   # day 241: whether it lasts, decided now and never rolled again
+	w["luck"] = snappedf(maxf(0.0, randf() - Nature.plus("lasts")), 0.001)   # day 241: whether it lasts, decided now and never rolled again
 	if plan.has("manner"):
 		Game.bump("manner:" + String(plan["manner"]))
 	Game.bump("risk:" + String(how["risk"]))

@@ -1,6 +1,8 @@
 extends RefCounted
 ## Money: works of art as goods, selling, weekly rent, stipends, collections.
 
+const Nature = preload("res://scripts/systems/nature.gd")
+const HowHard = preload("res://scripts/systems/how_hard.gd")
 const Needs = preload("res://scripts/systems/needs_system.gd")
 const Relationships = preload("res://scripts/systems/relationships.gd")
 const Making = preload("res://scripts/systems/making.gd")
@@ -28,7 +30,7 @@ const RENT_PER_RANK := 0.18
 
 static func weekly_rent() -> float:
 	var base := float(Data.era(Game.era_id).get("rent", 20))
-	return base * HOME_RENT_FACTOR[Game.home_level] * (1.0 + RENT_PER_RANK * (Game.career_rank - 1))
+	return base * HOME_RENT_FACTOR[Game.home_level] * (1.0 + RENT_PER_RANK * (Game.career_rank - 1)) * HowHard.rent() * Nature.by("rent")
 
 
 static func home_name() -> String:
@@ -141,6 +143,7 @@ static func _market_day() -> void:
 static func create_work(work_type: String, skill: String, base_value: float, bonus: float = 0.0, plan: Dictionary = {}) -> Dictionary:
 	var lvl := Game.skill_level(skill)
 	var made: Dictionary = Making.effects(plan)
+	bonus += float(Nature.quality(work_type, plan)[0])
 	bonus += furniture_quality_bonus(skill)
 	bonus += Relationships.rivalry_bonus()
 	bonus += float(made["bonus"])
@@ -211,7 +214,7 @@ static func sell_price(w: Dictionary, loc_id: String) -> float:
 	var loc: Dictionary = Data.locations.get(loc_id, {})
 	var factor := float(loc.get("buys", {}).get(w["type"], 0.0))
 	var charm_bonus := 1.0 + Game.skill_level("charm") * 0.03 + Game.skill_level("commerce") * 0.03
-	return snappedf(float(w["value"]) * factor * charm_bonus * demand(w["type"]), 0.5)
+	return snappedf(float(w["value"]) * factor * charm_bonus * demand(w["type"]) * Nature.by("sell", {"kind": w["type"]}), 0.5)
 
 
 ## Day 58: where a work sells best today, as [location id, price] ("" if nowhere buys it).
@@ -245,7 +248,7 @@ static func sell_work(index: int, loc_id: String) -> void:
 	load("res://scripts/systems/table.gd").on_sale(w, price)   # day 243: people like to know what they fetched
 	_shift_demand(w["type"], -SALE_HIT)
 	Game.add_money(price, "for “%s”" % w["title"])
-	Game.reputation = minf(100.0, Game.reputation + 0.5 + w["quality"] / 40.0)
+	Game.reputation = minf(100.0, Game.reputation + (0.5 + w["quality"] / 40.0) * Nature.by("rep"))
 	Game.bump("sell:" + w["type"])
 	Game.bump("sell_any")
 	Game.bump("earned", int(price))
@@ -313,6 +316,7 @@ static func daily_upkeep() -> void:
 			for k in daily:
 				Game.change_need(k, float(daily[k]))
 	Relationships.daily()
+	Nature.morning()
 	_market_day()
 	# Fame fades a little if you are idle.
 	Game.reputation = maxf(0.0, Game.reputation - 0.15)
@@ -328,9 +332,14 @@ static func _collect_rent() -> void:
 		Game.rent_arrears = 0
 		Events.toast.emit("Rent paid: %s ₣ to the concierge." % fmt(rent))
 		Game.log_event("Paid %s ₣ rent." % fmt(rent))
+	elif HowHard.first("rent"):   # day 250: the first time can't hurt
+		HowHard.used("rent")
+		Events.story_card.emit("The concierge, on the stairs", "It's Monday, and the rent is %s ₣. You have %s ₣.\n\nShe looks at you, and at your shoes. “This once,” she says. “After this it's twice late, and out you go.”%s" % [fmt(rent), fmt(Game.money),
+			"" if HowHard.puts_you_out(99) else " She has never put anybody out. She doesn't like it known."])
+		Game.log_event("The concierge let the rent go, once.")
 	else:
 		Game.rent_arrears += 1
-		if Game.rent_arrears >= 2:
+		if HowHard.puts_you_out(Game.rent_arrears):
 			Game.home_level = 0
 			Game.rent_arrears = 0
 			Game.bump("evicted")

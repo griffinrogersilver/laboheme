@@ -12,6 +12,8 @@ const Careers = preload("res://scripts/systems/careers.gd")
 const Economy = preload("res://scripts/systems/economy.gd")
 const Plots = preload("res://scripts/systems/plots.gd")
 const Goals = preload("res://scripts/systems/goals.gd")
+const Live = preload("res://scripts/systems/live.gd")
+const Nature = preload("res://scripts/systems/nature.gd")
 const HowYouAre = preload("res://scripts/systems/how_you_are.gd")
 const Schedules = preload("res://scripts/systems/schedules.gd")
 const Relationships = preload("res://scripts/systems/relationships.gd")
@@ -45,7 +47,28 @@ static func state_colour(state: String) -> Color:
 static func front() -> Dictionary:
 	var pid := Goals.followed()
 	return {"next": Goals.text(pid) if pid != "" else "Nothing's waiting for you. Paris is yours.", "title": Goals.title(pid),
-		"where": Goals.where_text(pid) if pid != "" else "", "left": Goals.left(pid) if pid != "" else "", "note": worth_knowing(), "doors": doors()}
+		"where": Goals.where_text(pid) if pid != "" else "", "left": Goals.left(pid) if pid != "" else "", "note": worth_knowing(), "doors": doors(), "week": week(), "life": Live.want()}
+
+
+## Day 250: the week's goal is the rent, in as many words as it needs.
+static func week() -> String:
+	if Game.home_level <= 0:
+		return "Find a room."
+	var rent := Economy.weekly_rent()
+	if Game.money >= rent:
+		return "Keep %s ₣ for the rent. You have it." % Economy.fmt(rent)
+	return "Rent: %s ₣. You need %s more." % [Economy.fmt(rent), Economy.fmt(rent - Game.money)]
+
+
+## The need that wants you most, for the page to open at; "mood" when nothing does.
+static func worst() -> String:
+	var low := "mood"
+	var v := 40.0
+	for k in Game.NEED_KEYS:
+		if float(Game.needs[k]) < v:
+			v = float(Game.needs[k])
+			low = k
+	return low
 
 
 ## One thing, or nothing: what a friend would mention at the door.
@@ -56,7 +79,7 @@ static func worth_knowing() -> String:
 	var errands := Goals.errands()
 	if not errands.is_empty():
 		return String(errands[0])
-	return HowYouAre.rent_line()
+	return ""      # the rent has a line of its own (day 250)
 
 
 ## Each page's name and the one thing about it worth seeing from the front.
@@ -114,6 +137,7 @@ static func _you() -> Array:
 		e["bar"] = [float(n["value"]) / 100.0, state_colour(n["state"])]
 		out.append(e)
 	out.append({"head": "Your life"})
+	out.append(_row("nature", "Gift and challenge", "", _nature_blocks))
 	var best := _best_skill()
 	out.append(_row("skills", "Skills", "%s %d" % [SkillGates.skill_name(best), Game.skill_level(best)], _skill_blocks))
 	out.append(_row("calling", "Your calling", "rank %d" % Game.career_rank, _calling_blocks))
@@ -137,12 +161,19 @@ static func _mood_blocks() -> Array:
 
 static func _need_blocks(k: String) -> Array:
 	var n := HowYouAre.need(k)
-	var out: Array = [["big", n["word"], state_colour(n["state"])], ["text", n["does"]], ["head", "What helps"]]
+	var out: Array = [["big", n["word"], state_colour(n["state"])], ["text", n["does"]], ["do", "Show me the way", "way:" + k], ["head", "What helps"]]
 	for h in n["helps"]:
 		out.append(["text", h])
 	out.append(["head", "How it works"])
 	out.append(["dim", n["falls"]])
 	return out
+
+
+static func _nature_blocks() -> Array:
+	var g := Nature.gift()
+	var c := Nature.challenge()
+	return [["big", String(g.get("name", "")), GOOD], ["text", String(g.get("says", ""))], ["dim", String(g.get("because", ""))],
+		["big", String(c.get("name", "")), BAD], ["text", String(c.get("says", ""))], ["dim", String(c.get("because", ""))], ["do", "Read the opening pages again", "pages"]]
 
 
 static func _best_skill() -> String:
@@ -197,6 +228,8 @@ static func _money_blocks() -> Array:
 		if Game.rent_arrears > 0:
 			out.append(["text", "You're behind with it. Once more and you'll lose the room."])
 		out.append(["dim", "The rent is taken first thing on Monday."])
+		if Game.money < Economy.weekly_rent():
+			out.append(["do", "Show me the way to some money", "way:rent"])
 	if not Game.collection.is_empty():
 		out.append(["text", "Your collection is worth %s ₣." % Economy.fmt(Economy.collection_value())])
 	return out

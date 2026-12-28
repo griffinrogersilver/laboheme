@@ -159,6 +159,8 @@ static func _of_key(key: String, step: Dictionary) -> Dictionary:
 ## The place of the first action that fits: the story's own, your calling's, then anybody's; somewhere in
 ## this scene if it can be.
 static func _of_action(step: Dictionary, fits: Callable) -> Dictionary:
+	if not _asked.is_empty():      # wants() asks about one action, not where it is
+		return {"hit": true} if fits.call(_asked) else {}
 	var first := ""
 	for list in [step.get("actions", []), Data.career(Game.career_id).get("actions", [])]:
 		for a in list:
@@ -178,6 +180,40 @@ static func _of_action(step: Dictionary, fits: Callable) -> Dictionary:
 		if (Data.locations[loc].get("actions", []) as Array).any(fits):
 			return {"loc": String(loc)}
 	return {}
+
+
+static var _asked := {}
+
+
+## Day 250: would doing this get a story of yours further along? With a story named, that one only.
+static func wants(a: Dictionary, pid: String = "") -> bool:
+	for p in ([pid] if pid != "" else going()):
+		var step := Plots.current_step(p)
+		if a.get("plot", "") == p:
+			return true
+		for c in step.get("conditions", []):
+			if Plots._cond_ok(p, c):
+				continue
+			_asked = a
+			var at := _place_of(c, step)
+			_asked = {}
+			if at.has("hit"):
+				return true
+	return false
+
+
+## Has a story asked you to sell something, or to earn?
+static func wants_sale() -> bool:
+	for p in going():
+		for c in Plots.current_step(p).get("conditions", []):
+			if not Plots._cond_ok(p, c) and (String(c.get("key", "")).begins_with("sell") or c.get("key", "") == "earned"):
+				return true
+	return false
+
+
+## Is a story of yours sending you there, or through there?
+static func wants_place(loc: String) -> bool:
+	return going().any(func(p): return walk_to(p) == loc)
 
 
 static func in_scene(loc: String, scene_id: String) -> bool:

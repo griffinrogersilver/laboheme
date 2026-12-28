@@ -8,6 +8,7 @@ extends "res://scripts/ui/modal.gd"
 const Book = preload("res://scripts/systems/journal_book.gd")
 const Goals = preload("res://scripts/systems/goals.gd")
 const TimeSys = preload("res://scripts/systems/time_system.gd")
+const Ways = preload("res://scripts/systems/ways.gd")
 const Kit = preload("res://scripts/ui/paper_kit.gd")
 const Ledger = preload("res://scripts/ui/ledger.gd")
 const Keybinds = preload("res://scripts/systems/keybinds.gd")
@@ -20,6 +21,9 @@ const WIDE := 560.0
 var page := ""           # "" is the front
 var ledger: Ledger = null
 var _been := {}          # page -> the row you were on
+
+
+signal pages_wanted      # the opening pages again
 
 
 func _panel_size() -> Vector2:
@@ -36,7 +40,7 @@ func _ready() -> void:
 
 func open_journal(at: String = "") -> void:
 	Game.bump("read_journal")
-	_been = {}
+	_been = {"you": Book.worst()}
 	open_modal()
 	turn_to(at)
 
@@ -89,13 +93,24 @@ func _front(from: String) -> void:
 	body.add_child(Kit.rule(WIDE))
 	body.add_child(Kit.gap(2))
 
-	body.add_child(Kit.words("NEXT" + ("   %s" % f["left"] if f["left"] != "" else ""), Kit.SMALL, Kit.RED))
+	body.add_child(Kit.words("NOW" + ("   %s" % f["left"] if f["left"] != "" else ""), Kit.SMALL, Kit.RED))
 	body.add_child(Kit.words(String(f["next"]), 17, Kit.INK, WIDE))
 	if f["where"] != "":
 		body.add_child(Kit.words(String(f["where"]), Kit.BODY, Kit.SOFT, WIDE))
 	if f["note"] != "":
 		body.add_child(Kit.gap(1))
 		body.add_child(Kit.words("•  " + String(f["note"]), Kit.BODY, Kit.RED, WIDE))
+	# Day 250: always three goals: now, by Monday, and what this life is about.
+	body.add_child(Kit.gap(2))
+	var two := HBoxContainer.new()
+	two.add_theme_constant_override("separation", 16)
+	body.add_child(two)
+	for g in [["BY MONDAY", f["week"]], ["THIS LIFE", f["life"]]]:
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", 0)
+		col.add_child(Kit.words(g[0], Kit.SMALL, Kit.RED))
+		col.add_child(Kit.words(String(g[1]), Kit.BODY, Kit.INK, WIDE * (0.38 if g[0] == "BY MONDAY" else 0.62) - 8.0))
+		two.add_child(col)
 	body.add_child(Kit.gap(2))
 	body.add_child(Kit.rule(WIDE))
 	body.add_child(Kit.gap(2))
@@ -192,6 +207,12 @@ static func _back_key() -> String:
 func _do(what: String) -> void:
 	var p := what.split(":")
 	match p[0]:
+		"way":      # day 250: point at a problem and get the way
+			if Ways.start(p[1]):
+				close_modal()
+		"pages":
+			close_modal()
+			pages_wanted.emit()
 		"follow":
 			Goals.follow(p[1])
 			turn_to("goals", "goal_" + p[1])

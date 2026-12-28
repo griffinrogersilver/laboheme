@@ -75,6 +75,8 @@ static func say_over(l: Label, text: String, at: Vector2, map_w: float) -> void:
 	var f := l.get_theme_font("font")
 	var one := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 6).x + 8.0
 	var w := minf(one, SPEECH_W)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF if one <= SPEECH_W else TextServer.AUTOWRAP_WORD_SMART
 	var h := f.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, w - 6.0, 6).y + 2.0
+	l.reset_size()
 	l.size = Vector2(w, h)
 	l.position = Vector2(clampf(at.x - w / 2.0, 2.0, maxf(2.0, map_w - w - 2.0)), maxf(2.0, at.y - 23.0 - h)).round()

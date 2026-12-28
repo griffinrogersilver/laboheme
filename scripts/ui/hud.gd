@@ -12,6 +12,8 @@ const TimeHub = preload("res://scripts/ui/time_hub.gd")
 const StatHub = preload("res://scripts/ui/stat_hub.gd")
 const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 const Goals = preload("res://scripts/systems/goals.gd")
+const Ways = preload("res://scripts/systems/ways.gd")
+const InputMode = preload("res://scripts/systems/input_mode.gd")
 const HowYouAre = preload("res://scripts/systems/how_you_are.gd")
 const GOAL_WIDTH := 300.0
 const HELP_DAYS := 3           # by then your thumbs know
@@ -105,7 +107,6 @@ func _ready() -> void:
 	plate.set_content_margin_all(5)
 	plate.content_margin_left = 9
 	_step_box.add_theme_stylebox_override("panel", plate)
-	_step_box.z_index = 1
 	_step_box.position = Vector2(4, 23)
 	_step_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_step_box.visible = false
@@ -208,6 +209,9 @@ func _show_goal() -> void:
 	if pid == "" and not errands.is_empty():
 		_goal_title.text = "Today"
 		_goal.text = String(errands[0])
+	if not Game.way.is_empty():      # you asked the way to something
+		_goal_title.text = Ways.title()
+		_goal.text = String(Game.way["text"])
 	# as wide as the words, up to GOAL_WIDTH
 	var w := _goal.get_theme_font("font").get_string_size(_goal.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 4.0
 	_goal.custom_minimum_size.x = minf(w, GOAL_WIDTH)
@@ -249,7 +253,7 @@ func _place_tags() -> void:
 func _first_steps() -> void:
 	for part in [[_money, "money"], [stat_hub, "needs"], [tags, "needs"], [_speed, "clock"], [_time_hub, "clock"], [_objectives, "objectives"], [_help, "help"]]:
 		(part[0] as Control).visible = not FirstSteps.hides(part[1])
-	_step_box.visible = FirstSteps.on()
+	_step_box.visible = FirstSteps.showing() and Game.way.is_empty()
 	_step.text = FirstSteps.text()
 	_how.text = FirstSteps.how()
 	_how.visible = _how.text != ""
@@ -258,6 +262,55 @@ func _first_steps() -> void:
 		_objectives.visible = false
 	if _help.visible and Game.day > HELP_DAYS:
 		_help.visible = false
+
+
+# --- day 250: what a thing is, the first time it happens ---------------------------------------------------------
+# "Hungry" means nothing until somebody says what it does. The first time each status turns up, a plate over the
+# needs says it in two lines, and which button shows the way.
+
+const TELL_FOR := 11.0
+var _tell: PanelContainer
+var _tell_t := 0.0
+
+
+func telling() -> bool:
+	return _tell != null and _tell.visible
+
+
+func tell(s: Dictionary) -> void:
+	if _tell == null:
+		_tell = PanelContainer.new()
+		var st := StyleBoxFlat.new()
+		st.bg_color = Color(0.08, 0.07, 0.06, 0.94)
+		st.border_color = Color(0.62, 0.47, 0.22)
+		st.border_width_left = 3
+		st.set_content_margin_all(6)
+		st.content_margin_left = 9
+		_tell.add_theme_stylebox_override("panel", st)
+		_tell.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_tell.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		add_child(_tell)
+	UiKit.clear(_tell)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	_tell.add_child(col)
+	col.add_child(UiKit.label(String(s["name"]), 12, Color(0.72, 0.9, 0.6) if s["good"] else Color(1.0, 0.66, 0.52)))
+	col.add_child(UiKit.wrap_label(String(s["does"]), 10, 236))
+	if String(s["helps"]) != "":
+		col.add_child(UiKit.wrap_label(String(s["helps"]), 10, 236))
+	if not s["good"]:
+		col.add_child(UiKit.label("%s shows you the way" % {"pad": "X", "touch": "Tap the bar and it"}.get(InputMode.mode, "H"), 9, UiKit.GOLD))
+	_tell.visible = true
+	_tell_t = TELL_FOR
+	_anchor(_tell, 0.0, 1.0, Rect2(4, stat_hub.offset_top - 26, 252, 0))
+	_tell.reset_size()
+
+
+func _process(delta: float) -> void:
+	if _tell_t > 0.0 and Game.ui_lock == 0:
+		_tell_t -= delta
+		if _tell_t <= 0.0:
+			_tell.visible = false
 
 
 static func errand_lines() -> Array:

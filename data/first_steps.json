@@ -1,5 +1,5 @@
 {
- "note": "Day 248: the first steps of a first life (systems/first_steps.gd): one thing to do at a time, and only what's needed on the screen. 'hides' is what stays off the screen until a later step; 'only' names the action a calling is sent to when it isn't one that makes something.",
+ "note": "Day 248, and the whole first week since day 250 (systems/first_steps.gd): one thing to do at a time, only what's needed on the screen, and one new thing a day. In 'steps', 'day' is the day of the life it belongs to, 'from' the minute it's said, 'hides' what stays off the screen until a later step, 'only' the action a calling is sent to when it isn't one that makes something, and 'how' a second line. 'opens' is what's new each day: until then it's there, but shut, with the day on it, unless a story needs it. 'opens' matches actions by 'specials', 'ids' or 'prefixes'; 'sells' and 'relates' are the shops' and the conversation's own buttons.",
  "steps": [
   {
    "id": "make",
@@ -35,7 +35,8 @@
     "keys": "{move} to walk, {go} to go in",
     "pad": "The stick or the d-pad to walk, {go} to go in",
     "touch": "The arrows to walk, A to go in"
-   }
+   },
+   "day": 1
   },
   {
    "id": "eat",
@@ -44,34 +45,197 @@
     "stories"
    ],
    "text": {
-    "any": "You've forgotten to eat. The café does soup, and the market's cheaper."
+    "any": "You've forgotten to eat. The café gives a new face one supper on the house."
    },
    "at": {
     "any": "cafe"
+   },
+   "day": 1,
+   "how": {
+    "any": "The five bars are how you are. A red one needs you first."
    }
   },
   {
    "id": "story",
    "hides": [],
    "text": {
-    "any": "People want things from you. {journal} opens your journal: it's all in there."
+    "any": "People want things from you now. Follow the gold arrow, or press {journal} for your journal."
    },
-   "at": {}
+   "at": {},
+   "day": 1,
+   "for": 45
+  },
+  {
+   "id": "sleep",
+   "day": 1,
+   "hides": [],
+   "from": 1200,
+   "text": {
+    "any": "It's getting late. Go home and sleep."
+   },
+   "at": {
+    "any": "home"
+   },
+   "how": {
+    "any": "If you're still up at two, you'll fall asleep in the street."
+   }
+  },
+  {
+   "id": "sell",
+   "day": 2,
+   "hides": [],
+   "text": {
+    "painter": "Take your picture to the gallery, and sell it.",
+    "poet": "Take your poem to the bookshop, and sell it.",
+    "writer": "Go to the bookshop. They'll pay for a column, or a story.",
+    "bard": "Take your song to the cabaret, and sell it.",
+    "patron": "Go to the salon, and have some people in.",
+    "vendor": "Your crates are waiting. Go to the market, and run your stall."
+   },
+   "at": {
+    "painter": "gallery",
+    "poet": "bookshop",
+    "writer": "bookshop",
+    "bard": "cabaret",
+    "patron": "salon",
+    "vendor": "market"
+   },
+   "how": {
+    "any": "Rent's on Monday. Your money's at the top."
+   },
+   "for": 2880
   },
   {
    "id": "table",
    "hides": [],
    "text": {
-    "any": "Your friends come to the table outside the café at six. Go and sit down with them.",
-    "early": "Your friends come to the table outside the café at six. Until then, Paris is yours."
+    "any": "Your friends are at the table outside the café. Go and sit down with them."
    },
    "at": {
     "any": "your_table"
+   },
+   "day": 3,
+   "from": 1035,
+   "how": {
+    "any": "A full table lifts your mood, and they'll speak up for you."
    }
+  },
+  {
+   "id": "nail",
+   "day": 6,
+   "hides": [],
+   "from": 960,
+   "text": {
+    "any": "There's a nail in the café wall. Hang something of yours on it, and hear what five people think."
+   },
+   "at": {
+    "any": "cafe"
+   },
+   "how": {
+    "any": "The first Saturday can't do you any harm."
+   }
+  },
+  {
+   "id": "clock",
+   "day": 8,
+   "hides": [],
+   "from": 600,
+   "text": {
+    "any": "There's an odd little café on the lower boulevard, with a clock in the window. Go and look."
+   },
+   "at": {
+    "any": "horloge"
+   },
+   "for": 2880
   }
  ],
  "rest": "There's more here. It can wait.",
- "done": "That's everything. The rest is Paris.",
+ "done": "You've seen it all now. The rest is Paris.",
  "skip": "I know all this: show me everything",
- "making": "Turn until you like what you see. Then decide how much you want to risk."
+ "making": "Turn until you like what you see. Then decide how much you want to risk.",
+ "opens": [
+  {
+   "id": "sell",
+   "day": 2,
+   "head": "You can sell what you make",
+   "text": "Shops buy different things, and get tired of too many alike. There are odd jobs too, if you're short.",
+   "sells": true,
+   "specials": [
+    "cafe_shift",
+    "lend_exhibition"
+   ],
+   "ids": [
+    "haul",
+    "wash_glasses",
+    "proofread",
+    "criticism"
+   ]
+  },
+  {
+   "id": "table",
+   "day": 3,
+   "head": "Your friends' table",
+   "text": "From six o'clock your friends sit outside the café. Sit with them. They talk about what you do.",
+   "place": "your_table"
+  },
+  {
+   "id": "people",
+   "day": 4,
+   "head": "Favours, presents and suppers",
+   "text": "People will ask you for things, and ask you round. When you talk to somebody you can do more than talk.",
+   "relates": true,
+   "specials": [
+    "buy_gift"
+   ]
+  },
+  {
+   "id": "away",
+   "day": 5,
+   "head": "A home, and a way out of town",
+   "text": "You can furnish your room, and take a train to the country.",
+   "specials": [
+    "buy_furniture",
+    "upgrade_home",
+    "go_scene"
+   ]
+  },
+  {
+   "id": "nail",
+   "day": 6,
+   "head": "Saturday, and the nail",
+   "text": "On Saturdays from four, something of yours can hang on the café wall. Five people say what they think.",
+   "specials": [
+    "saturday_nail",
+    "card_game"
+   ]
+  },
+  {
+   "id": "clock",
+   "day": 8,
+   "head": "Ondine's clock",
+   "text": "There's a café on the lower boulevard whose clock goes to other years. What you leave in one, you may find in another.",
+   "place": "horloge",
+   "specials": [
+    "leave_trace"
+   ]
+  },
+  {
+   "id": "bad_nights",
+   "day": 10,
+   "head": "Bad nights",
+   "text": "When things go badly, something may be waiting for you at home. You can always stand up to it."
+  },
+  {
+   "id": "shows",
+   "day": 11,
+   "head": "Exhibitions",
+   "text": "Four times a year your best work can go before a jury.",
+   "specials": [
+    "enter_exhibition",
+    "opening_stall",
+    "take_apprentice"
+   ]
+  }
+ ],
+ "closed": "From {day}"
 }

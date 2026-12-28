@@ -19,6 +19,7 @@ const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const Relationships = preload("res://scripts/systems/relationships.gd")
 const Memoirs = preload("res://scripts/systems/memoirs.gd")
 const Guide = preload("res://scripts/systems/guide.gd")
+const Nature = preload("res://scripts/systems/nature.gd")
 
 const NEED_KEYS := ["hunger", "energy", "social", "inspiration", "health"]
 const SKILL_KEYS := ["painting", "poetry", "music", "prose", "commerce", "charm"]
@@ -67,6 +68,8 @@ var bargain: Dictionary = {}   # what your demon has offered, and a good stretch
 var nail: Dictionary = {}      # the Saturday verdict, see Verdict (day 244)
 var table: Dictionary = {}     # who sits at your table, see Table (day 243)
 var followed := ""             # the story you're following, see Goals (day 250)
+var hard := ""                 # how hard Paris is, see HowHard (day 250); "" is honest
+var last_night: Dictionary = {}    # how things stood when you woke, see Bedtime (day 250)
 var first_steps: Dictionary = {}   # a first life learns the screen a piece at a time, see FirstSteps (day 248)
 var traces: Array = []         # a tree, initials, letters: what you've left behind, see Traces
 var relationships := {}
@@ -80,6 +83,9 @@ var apprentice := {}            # {name, since, lessons, last_lesson}, see Appre
 var hints_seen := {}            # guide tip id -> true (per life), see Guide (day 39)
 var weather_fx_enabled := true  # from the settings menu (day 69); not part of a save
 var hints_enabled := true       # from the settings menu; not part of a save
+var way: Dictionary = {}        # what the arrow's helping with just now, see Ways (day 250)
+var night_page := true          # three lines at bedtime (day 250); from the settings menu
+var short_menus := true         # three choices, then "More" (day 250); from the settings menu
 var show_way := true            # an arrow to the next thing in the story you follow (day 250); from the settings menu
 var making_screens := true      # choose how you paint and write (day 240); from the settings menu
 var last_hint_at := -1          # day*1440+minute of the last tip shown
@@ -225,6 +231,9 @@ func reset_state() -> void:
 	nail = {}
 	bargain = {}
 	first_steps = {}
+	hard = ""
+	last_night = {}
+	way = {}
 	followed = ""
 	relationships = {}
 	romance = {}
@@ -340,7 +349,7 @@ func skill_level(skill: String) -> int:
 func add_skill_xp(skill: String, xp: int) -> void:
 	var before := skill_level(skill)
 	if xp > 0:   # day 186: mood changes how fast you learn
-		xp = maxi(1, int(round(xp * float(Leveling.learning()["rate"]))))
+		xp = maxi(1, int(round(xp * float(Leveling.learning()["rate"]) * Nature.by("xp", {"skill": skill}))))
 	skills_xp[skill] = int(skills_xp.get(skill, 0)) + xp
 	var after := skill_level(skill)
 	if after > before:
@@ -441,8 +450,10 @@ func talk_to(npc_id: String) -> String:
 	if not talked_today.has(npc_id):
 		gain = 6 + int(skill_level("charm") / 2)
 		talked_today[npc_id] = true
+	gain = maxi(1, int(round(gain * Nature.by("friend"))))   # day 250
 	relationships[npc_id] = clampi(relationship(npc_id) + gain, -100, 100)
-	change_need("social", 10)
+	change_need("social", 10 * Nature.by("gain", {"need": "social"}))
+	change_need("energy", Nature.plus("talk_energy"))
 	add_skill_xp("charm", 3)
 	bump("talk:" + npc_id)
 	if count("talk:" + npc_id) == 1:   # day 221: remember where and when you met

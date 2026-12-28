@@ -4,9 +4,14 @@ extends RefCounted
 ## your friends' table. Each part of the screen appears when it's first of use. It runs once on each
 ## device (or whenever somebody asks for the beginning again), can be skipped, and never bars a door:
 ## it only says less.
+## Day 250: the first week, now. Day 1 is make, eat and sleep; then one new thing a day (selling, your table,
+## people, the train, the nail, Ondine's clock). What hasn't had its day yet is there but shut, with the day
+## on it, unless a story of yours needs it. It opens by itself; nothing has to be passed.
 ##   FirstSteps.wanted = true, then Game.new_game(id)     starts them
 ##   FirstSteps.hides("needs")                            is this still off the screen?
 ##   FirstSteps.check()                                   the id of a step just finished, or ""
+##   FirstSteps.shut(action)                              "From Saturday", or "" when it's open
+##   FirstSteps.is_open("table")                          has that had its day?
 ## State: Game.first_steps = {on, step, frame, base: {...}}
 
 const Making = preload("res://scripts/systems/making.gd")
@@ -15,8 +20,8 @@ const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const Keybinds = preload("res://scripts/systems/keybinds.gd")
 const InputMode = preload("res://scripts/systems/input_mode.gd")
 const PATH := "res://data/first_steps.json"
-const DONE := "first_steps_done"        # in the unlocks file: this device has seen them
-const SOON := 17 * 60 + 15              # when the table is worth walking to
+const DONE := "first_week_done"         # in the unlocks file: this device has seen them (day 250: the whole week)
+const Goals = preload("res://scripts/systems/goals.gd")
 const READ_FOR := 45                    # minutes after which the journal is taken as read
 const SUPPERS := ["supper_in_kind", "slate_supper"]
 
@@ -46,6 +51,11 @@ static func fresh() -> Dictionary:
 	return s
 
 
+## Day 250: from the opening pages, for a life that's just begun without them.
+static func start() -> void:
+	Game.first_steps = {"on": true, "step": 0, "frame": false}
+
+
 static func on() -> bool:
 	return bool(Game.first_steps.get("on", false))
 
@@ -55,7 +65,71 @@ static func step() -> Dictionary:
 		return {}
 	var all: Array = cfg().get("steps", [])
 	var i := int(Game.first_steps.get("step", 0))
-	return all[i] if i < all.size() else {}
+	if i >= all.size() or Game.day < int(all[i].get("day", 1)):
+		return {}      # tomorrow's
+	return all[i]
+
+
+## Is there something to say just now? Some of them wait for their hour.
+static func showing() -> bool:
+	var s := step()
+	return not s.is_empty() and Game.minute >= int(s.get("from", 0))
+
+
+static func _over() -> bool:
+	return int(Game.first_steps.get("step", 0)) >= (cfg().get("steps", []) as Array).size()
+
+
+# --- one new thing a day -------------------------------------------------------------------------------------
+
+static func opens() -> Array:
+	return cfg().get("opens", [])
+
+
+static func is_open(id: String) -> bool:
+	if not on():
+		return true
+	for o in opens():
+		if o["id"] == id:
+			return Game.day >= int(o["day"])
+	return true
+
+
+## What's new on a day of the life, or {}.
+static func new_on(day: int) -> Dictionary:
+	for o in opens():
+		if int(o["day"]) == day:
+			return o
+	return {}
+
+
+static func when(id: String) -> String:
+	for o in opens():
+		if o["id"] == id:
+			var d := int(o["day"])
+			var names: Array = load("res://scripts/systems/time_system.gd").DAY_NAMES
+			return String(cfg()["closed"]).replace("{day}", String(names[(d - 1) % 7]) if d - Game.day < 7 else "next %s" % names[(d - 1) % 7])
+	return ""
+
+
+## A thing in a menu whose day hasn't come: "From Friday". What a story of yours needs is never shut.
+static func shut(a: Dictionary) -> String:
+	if not on() or a.has("plot") or a.get("urgent", false):
+		return ""
+	for o in opens():
+		if Game.day < int(o["day"]) and ((o.get("specials", []) as Array).has(a.get("special", "")) or (o.get("ids", []) as Array).has(a.get("id", ""))):
+			return "" if Goals.wants(a) else when(o["id"])
+	return ""
+
+
+## Is a whole place still to come? "" when it isn't.
+static func shut_place(loc: String) -> String:
+	if not on():
+		return ""
+	for o in opens():
+		if o.get("place", "") == loc and Game.day < int(o["day"]) and not Goals.wants_place(loc):
+			return when(o["id"])
+	return ""
 
 
 static func hides(what: String) -> bool:
@@ -72,10 +146,7 @@ static func text() -> String:
 	var s := step()
 	if s.is_empty():
 		return ""
-	var t: Dictionary = s["text"]
-	if t.has("early") and Game.minute < SOON:
-		return String(t["early"])
-	return _by_calling(t).replace("{journal}", _key("journal"))
+	return _by_calling(s["text"]).replace("{journal}", _key("journal"))
 
 
 ## How one walks, for as long as that's news.
@@ -83,6 +154,8 @@ static func how() -> String:
 	var h: Dictionary = step().get("how", {})
 	if h.is_empty():
 		return ""
+	if h.has("any"):
+		return String(h["any"])
 	var move := ", ".join(PackedStringArray(["move_up", "move_left", "move_down", "move_right"].map(func(a): return Keybinds.label(a))))
 	return String(h.get(InputMode.mode, h["keys"])).replace("{move}", move).replace("{go}", _key("interact"))
 
@@ -94,7 +167,7 @@ static func _key(action: String) -> String:
 ## The place to walk to, for the arrow; "" when there's nowhere in particular.
 static func target() -> String:
 	var s := step()
-	if s.is_empty() or (s["text"].has("early") and Game.minute < SOON):
+	if s.is_empty() or not showing():
 		return ""
 	return _by_calling(s.get("at", {}))
 
@@ -118,32 +191,49 @@ static func _made() -> int:
 	return Game.count("create_any") + Game.count("action:write_chapter") + Game.count("collect") + Game.count("action:buy_stock")
 
 
+static func _sold() -> int:
+	return Game.count("sell_any") + Game.count("sell:collection") + Game.count("stall_sales") + Game.count("salon") + Game.count("action:column")
+
+
 ## Looks at how things stand. When a step has been done it moves on and returns that step's id.
 static func check() -> String:
 	var s := step()
 	if s.is_empty():
+		if on() and _over():
+			finish()
 		return ""
 	var fs: Dictionary = Game.first_steps
 	var now := Game.day * 1440 + Game.minute
 	if not fs.has("base"):
-		fs["base"] = {"hunger": float(Game.needs["hunger"]), "made": 0 if s["id"] == "make" else _made(), "at": now, "read": Game.count("read_journal"), "sat": Game.count("sat_at_table")}
+		fs["base"] = {"hunger": float(Game.needs["hunger"]), "made": 0 if s["id"] == "make" else _made(), "at": now, "read": Game.count("read_journal"), "sat": Game.count("sat_at_table"),
+			"sold": _sold(), "slept": Game.count("action:sleep"), "hung": Game.count("saturdays"), "seen": Game.count("visit:horloge")}
 	var b: Dictionary = fs["base"]
-	var done := false
+	var done: bool = now - int(b["at"]) >= int(s.get("for", 1440))      # nobody's kept waiting for ever
+	if Game.day > int(s.get("day", 1)) and s["id"] != "make" and s["id"] != "sell" and s["id"] != "clock":
+		done = true
 	match String(s["id"]):
 		"make":
 			done = _made() > int(b["made"])
+		"sell":
+			done = done or _sold() > int(b["sold"])
+		"sleep":
+			done = done or Game.count("action:sleep") > int(b["slept"])
+		"nail":
+			done = done or Game.count("saturdays") > int(b["hung"])
+		"clock":
+			done = done or Game.count("visit:horloge") > int(b["seen"])
 		"eat":
-			done = float(Game.needs["hunger"]) >= float(b["hunger"]) + 6.0
+			done = done or float(Game.needs["hunger"]) >= float(b["hunger"]) + 6.0
 			b["hunger"] = minf(float(b["hunger"]), float(Game.needs["hunger"]))
 		"story":
-			done = Game.count("read_journal") > int(b["read"]) or now - int(b["at"]) >= READ_FOR
+			done = done or Game.count("read_journal") > int(b["read"]) or now - int(b["at"]) >= READ_FOR
 		"table":
-			done = Game.count("sat_at_table") > int(b["sat"]) or now - int(b["at"]) >= 1440
+			done = done or Game.count("sat_at_table") > int(b["sat"])
 	if not done:
 		return ""
 	fs["step"] = int(fs["step"]) + 1
 	fs.erase("base")
-	if step().is_empty():
+	if _over():
 		finish()
 	return String(s["id"])
 

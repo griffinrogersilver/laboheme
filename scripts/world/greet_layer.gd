@@ -51,7 +51,7 @@ static func greeting(npc_id: String, minute: int) -> String:
 
 ## Greets you if a friend is near and hasn't today. Returns the line, or "".
 func look() -> String:
-	if world == null or world.player == null or (world.overheard_layer != null and world.overheard_layer.speaking()):
+	if world == null or world.player == null or (world.overheard_layer != null and world.overheard_layer.speaking()) or (world.friend_walk != null and world.friend_walk.speaking()):
 		return ""
 	for n in world.npc_nodes:
 		if not is_instance_valid(n) or not n.visible or n.position.distance_to(world.player.position) > NEAR:

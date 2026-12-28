@@ -8,7 +8,7 @@ const Keybinds = preload("res://scripts/systems/keybinds.gd")
 static func fill(text: String) -> String:
 	return text.format({
 		"move": "%s%s%s%s or the arrows" % [Keybinds.label("move_up"), Keybinds.label("move_left"), Keybinds.label("move_down"), Keybinds.label("move_right")],
-		"interact": Keybinds.label("interact"), "journal": Keybinds.label("journal"),
+		"interact": Keybinds.label("interact"), "journal": Keybinds.label("journal"), "how": "H, or X on a pad",
 		"settings": "Esc", "save": "F5", "load": "F9"})
 
 

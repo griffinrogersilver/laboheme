@@ -26,6 +26,8 @@ var activity := ""             # day 209: what they're doing while they stand ab
 var _activity: Sprite2D
 var _smoke: Sprite2D
 var _smoke_t := 0.0
+var led := false               # showing you round (friend_walk.gd): their own day can wait
+var busy := false              # doing it first, for you to see
 var inside := false            # day 250: gone in; the place's menu has them
 var seated := false            # day 243: in a chair at your table
 const SEATED := 0.88           # as the terraces draw their customers
@@ -112,6 +114,8 @@ func place_at(t: Vector2i, present: bool) -> void:
 
 ## Close by, and not printed over somebody closer (day 250).
 func _shows_name() -> bool:
+	if led:
+		return true
 	var me: Vector2 = world.player.position
 	if me.distance_to(position) >= 40.0:
 		return false
@@ -132,6 +136,9 @@ func _process(delta: float) -> void:
 		_sprite.position.y = -1.0 if fmod(_act_t + hash(npc_id) % 7, 5.0) < 0.35 else 0.0
 		return
 	_show_activity(delta)
+	if led and path.is_empty():
+		_sprite.texture = _frames[int(Time.get_ticks_msec() / 260) % 2 if busy else 0]
+		return
 	if _talk_pause > 0.0:
 		_talk_pause -= delta
 		_sprite.texture = _frames[0]

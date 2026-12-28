@@ -31,7 +31,7 @@ func speaking() -> bool:
 
 ## Starts an exchange if two people who know each other are close together near the player.
 func listen() -> bool:
-	if world == null or world.player == null or speaking() or (world.greet_layer != null and world.greet_layer.speaking()):
+	if world == null or world.player == null or speaking() or (world.greet_layer != null and world.greet_layer.speaking()) or (world.friend_walk != null and world.friend_walk.speaking()):
 		return false   # day 250: one at a time
 	var near := []
 	for n in world.npc_nodes:

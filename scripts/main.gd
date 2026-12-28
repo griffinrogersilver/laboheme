@@ -46,6 +46,11 @@ const EveningScreen = preload("res://scripts/ui/evening_screen.gd")
 const NailScreen = preload("res://scripts/ui/nail_screen.gd")
 const PaperScreen = preload("res://scripts/ui/paper_screen.gd")
 const FirstSteps = preload("res://scripts/systems/first_steps.gd")
+const LifeCard = preload("res://scripts/ui/life_card.gd")
+const NightPage = preload("res://scripts/ui/night_page.gd")
+const Bedtime = preload("res://scripts/systems/bedtime.gd")
+const Ways = preload("res://scripts/systems/ways.gd")
+const HowYouAre = preload("res://scripts/systems/how_you_are.gd")
 const Prologue = preload("res://scripts/ui/prologue.gd")
 const WayMarker = preload("res://scripts/world/way_marker.gd")
 const Press = preload("res://scripts/systems/press.gd")
@@ -79,6 +84,8 @@ var bargain
 var exhibition
 var evenings
 var prologue
+var life_card
+var night
 
 
 func _ready() -> void:
@@ -178,6 +185,19 @@ func _ready() -> void:
 	prologue.closed.connect(func() -> void: hud.refresh())
 	story = StoryScript.new()
 	ui_root.add_child(story)
+	life_card = LifeCard.new()   # day 250: who you are, what you want, how you live
+	ui_root.add_child(life_card)
+	life_card.begun.connect(_on_life_begun)
+	life_card.closed.connect(func() -> void: hud.refresh())
+	settings.pages_wanted.connect(func() -> void: life_card.again())
+	journal.pages_wanted.connect(func() -> void: life_card.again())
+	night = NightPage.new()      # and three lines at bedtime
+	ui_root.add_child(night)
+	night.closed.connect(func() -> void:
+		story.wait = false
+		story.release())
+	Events.slept.connect(_on_slept)
+	Events.how_asked.connect(func() -> void: journal.open_journal("you"))
 
 	_fit_hud()
 	get_viewport().size_changed.connect(_fit_hud)
@@ -198,7 +218,9 @@ func _ready() -> void:
 	Events.plot_advanced.connect(func(_p, _s): History.deliver())
 	Events.plot_advanced.connect(func(_p, _s): Keepsakes.check())   # day 211: keepsakes
 	Events.day_started.connect(func(_d): History.deliver())
-	Events.day_started.connect(func(_d): Demons.check())   # day 210: the inner demon comes
+	Events.day_started.connect(func(_d) -> void:
+		if FirstSteps.is_open("bad_nights"):   # day 250: not in the first week
+			Demons.check())   # day 210: the inner demon comes
 	Events.day_started.connect(func(_d): Press.morning())   # day 211: the morning papers
 	Events.day_started.connect(func(_d): Letters.morning())   # day 211: the post
 	Events.day_started.connect(func(_d): Birthdays.morning())   # day 212: your birthday
@@ -206,13 +228,22 @@ func _ready() -> void:
 	Events.day_started.connect(func(_d): Birthdays.anniversary_morning())   # day 230: a year since you met
 	Events.dialogue_requested.connect(func(id): Birthdays.on_talk(id))
 	Events.dialogue_requested.connect(func(id): Gifts.on_talk(id))   # day 226
-	Events.day_started.connect(func(_d): Favours.morning())   # day 212: favours
-	Events.day_started.connect(func(_d): Invitations.morning())   # day 219: suppers
+	Events.day_started.connect(func(_d) -> void:   # day 212: favours; day 219: suppers
+		if FirstSteps.is_open("people"):
+			Favours.morning()
+			Invitations.morning())
 	Events.day_started.connect(func(_d): Festivals.morning())   # day 211: the year's festivals
+	Events.day_started.connect(func(d) -> void:   # day 250: Ondine's story, once you've your feet under you
+		if d == (8 if FirstSteps.on() else 3) and int(Game.plot_state.get("lost_hours", {}).get("step", 1)) == 0:
+			Plots.announce_current("shared"))
 	Events.day_started.connect(func(_d): Legacy.morning())   # day 241: Madame Personne
-	Events.day_started.connect(func(_d): Table.morning())   # day 243: who comes to your table, and who doesn't
+	Events.day_started.connect(func(_d) -> void:
+		if FirstSteps.is_open("table"):
+			Table.morning())   # day 243: who comes to your table, and who doesn't
 	Events.day_started.connect(func(_d): Verdict.morning())   # day 244: the nail, and Sunday's paper
-	Events.day_started.connect(func(_d): Bargain.morning())   # day 245: a good stretch, or a week that's owed
+	Events.day_started.connect(func(_d) -> void:
+		if FirstSteps.is_open("bad_nights"):
+			Bargain.morning())   # day 245: a good stretch, or a week that's owed
 	Events.plot_advanced.connect(func(_p, _s): Legacy.rename())
 	Events.game_started.connect(Legacy.rename)
 	Events.minigame_requested.connect(_open_demon)
@@ -225,7 +256,29 @@ func _on_prologue_chosen(life: String) -> void:
 		title.show_characters()
 		return
 	FirstSteps.wanted = true
+	LifeCard.wanted = true
 	Game.new_game(life)
+
+
+## Day 250: the opening pages have been read, and Paris is as hard as you asked.
+func _on_life_begun() -> void:
+	Bedtime.wake()
+	story.wait = false
+	Events.stats_changed.emit()
+	if not FirstSteps.hides("stories") and story._queue.is_empty():
+		Plots.announce_current()
+	story.release()
+
+
+## Day 250: you've slept. Three lines about yesterday, then whatever the morning brings.
+func _on_slept() -> void:
+	if not Game.running:
+		return
+	var p := Bedtime.page()
+	Bedtime.wake()
+	if Game.night_page and not Game.last_night.is_empty():
+		action_menu.close_modal()
+		night.show_page(p)
 
 
 ## Day 248: in a first life, has the thing to do been done?
@@ -317,6 +370,17 @@ func _on_game_started() -> void:
 	player.refresh_look()
 	_place_player_at("home")
 	hud.refresh()
+	story.wait = false
+	if LifeCard.wanted:   # day 250: somebody has just begun this one
+		LifeCard.wanted = false
+		story.wait = true
+		life_card.begin.call_deferred()
+	elif Bedtime.been_away(SaveLoad.waiting_since):   # and somebody's come back to this one
+		story.wait = true
+		night.show_page.call_deferred(Bedtime.so_far())
+	SaveLoad.waiting_since = 0
+	if Game.last_night.is_empty():
+		Bedtime.wake()
 
 
 ## Day 46: a retired life returns to the title screen, which shows its epilogue.
@@ -357,6 +421,9 @@ func _place_player_at(loc_id: String) -> void:
 	player.camera.reset_smoothing()
 
 
+var _looked_at := -1
+
+
 func _process(_delta: float) -> void:
 	if _android_log:
 		_process_android_log(_delta)
@@ -371,6 +438,13 @@ func _process(_delta: float) -> void:
 		return
 	if FirstSteps.on():   # day 248
 		_check_first_steps()
+	if Game.minute != _looked_at:   # day 250: once a minute of theirs, not sixty times a second of ours
+		_looked_at = Game.minute
+		Ways.check()
+		if Game.hints_enabled and not FirstSteps.hides("needs") and not hud.telling():
+			var news := HowYouAre.news()
+			if not news.is_empty():
+				hud.tell(news)
 	var note: String = world.note_near(player.position)
 	hud.show_note(note)
 	if note != "":
@@ -378,6 +452,8 @@ func _process(_delta: float) -> void:
 	var hand: Dictionary = world.at_hand(player.position)   # day 250: a doorstep is the door's
 	if hand.is_empty():
 		hud.prompt.text = ""
+	elif hand["kind"] == "later":
+		hud.prompt.text = "%s. %s." % [Data.location_name(hand["loc"], Game.era_id), hand["text"]]
 	elif hand["kind"] == "npc":
 		hud.prompt.text = "%s — talk to %s" % [InputMode.interact_key(), Data.npcs.get(hand["npc"].npc_id, {}).get("name", "")]
 	else:

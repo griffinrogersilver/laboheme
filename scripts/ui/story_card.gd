@@ -13,6 +13,7 @@ var _text: Label
 var _continue: Button
 var _choices: VBoxContainer
 var _choosing := false
+var wait := false             # day 250: until the opening pages are read
 
 
 func _panel_size() -> Vector2:
@@ -53,7 +54,7 @@ func push_history(card_id: String) -> void:
 ## Shows what's waiting. Day 248: in a first life the stories wait until something has been made and
 ## something eaten (systems/first_steps.gd); main.gd calls this when it's their turn.
 func release() -> void:
-	if not is_open and not _queue.is_empty() and not FirstSteps.hides("stories"):
+	if not wait and not is_open and not _queue.is_empty() and not FirstSteps.hides("stories"):
 		_show_next()
 
 
