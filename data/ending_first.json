@@ -1,0 +1,16 @@
+{
+ "note": "Idea 2 of docs/design/WAYS_IN.md, on the branch idea/see-the-ending-first only (ui/ending_first.gd). As soon as somebody has made their first thing, they can look at 1971 and see what becomes of it, three ways, before they choose one. The fates here are fixed: it's a lesson, not a draw. All invented.",
+ "ask": "What will you do with it?",
+ "why": "You can't change history. Only what it keeps. Look at all three before you make up your mind.",
+ "ways": [
+  {"id": "gift", "label": "Give it to {friend}", "alive": true, "place": "Paris, 1971. A sitting room, over a radiator.",
+   "found": "“It was my grandmother's. Somebody gave it to a friend of hers, and nobody ever had the heart to throw it out.”", "lesson": "People look after what they were given."},
+  {"id": "market", "label": "Sell it off a stall, for {price} ₣", "alive": false, "place": "Paris, 1971. A list in a drawer at the town hall.",
+   "found": "“One picture, no name on it, sold with the frame. The frame was wanted for a mirror.”", "lesson": "You ate that night. That's not nothing."},
+  {"id": "kept", "label": "Put it under your bed", "alive": false, "place": "Paris, 1971. A cellar in your old street.",
+   "found": "“There was a trunk, but the river got in, in 1910 or thereabouts. Mind the step.”", "lesson": "What nobody has seen, nobody misses."}
+ ],
+ "after_1910": "“There was a trunk, but a pipe burst over it one winter. Mind the step.”",
+ "choose": "That's what I'll do",
+ "again": "Go back, and look at another"
+}

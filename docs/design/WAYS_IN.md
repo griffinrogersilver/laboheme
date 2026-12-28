@@ -11,7 +11,7 @@ meet every system before going round it once. So most of this takes things off t
 | # | Idea | How it's built | Files |
 |---|---|---|---|
 | 1 | One new thing a day | The first week: make, eat, sleep; then selling, the table, people, the train, the nail, the clock. What's to come is there but shut, with its day on it, unless a story needs it. It opens by itself. | `systems/first_steps.gd`, `data/first_steps.json` (`steps`, `opens`) |
-| 2 | See the ending first | **Not in the game.** On the branch `idea/see-the-ending-first`, for later. | |
+| 2 | See the ending first | **On this branch only.** As soon as you've made your first thing, 1971 shows you what becomes of it three ways (given to a friend, sold off a stall, under the bed), and then you choose. | `ui/ending_first.gd`, `data/ending_first.json`, `tests/suites/ending_first.gd`; one call in `main._check_first_steps` |
 | 3 | A friend shows you | Somebody the person knew walks ahead of you on the first morning: they do it, you do it, next day you do it alone. | `systems/friend.gd`, `world/friend_walk.gd`, `data/how_to_live.json` |
 | 4 | The first one's free | The first supper, the first late rent, the first Saturday on the nail. | `systems/how_hard.gd`, flags `free:*` |
 | 5 | Three choices, then More | The best three for you just now, with the reason; the rest one press away. | `systems/useful.gd`, `ui/action_menu.gd` |

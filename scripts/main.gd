@@ -86,6 +86,7 @@ var evenings
 var prologue
 var life_card
 var night
+var ending_first
 
 
 func _ready() -> void:
@@ -191,6 +192,8 @@ func _ready() -> void:
 	life_card.closed.connect(func() -> void: hud.refresh())
 	settings.pages_wanted.connect(func() -> void: life_card.again())
 	journal.pages_wanted.connect(func() -> void: life_card.again())
+	ending_first = load("res://scripts/ui/ending_first.gd").new()
+	ui_root.add_child(ending_first)
 	night = NightPage.new()      # and three lines at bedtime
 	ui_root.add_child(night)
 	night.closed.connect(func() -> void:
@@ -290,9 +293,13 @@ func _check_first_steps() -> void:
 	match did:
 		"make":
 			var w := FirstSteps.in_the_frame()
+			action_menu.close_modal()
 			if not w.is_empty():
-				action_menu.close_modal()
 				prologue.reveal(w)
+				await prologue.closed
+			# idea/see-the-ending-first: and what becomes of it is up to you
+			if not Game.works.is_empty():
+				ending_first.open_for(Game.works.back())
 		"eat":
 			Plots.announce_current()   # what people want of you
 			story.release()

@@ -2,7 +2,7 @@ extends Node
 ## Days 240 on: the screens of the ten ideas as a player sees them. Needs a window (or "gl " in .try).
 ## Saves to res://screenshots/ui_*.png. A file named .shots with section names, one a line, narrows it.
 
-const SECTIONS := ["making", "legacy", "hunger", "table", "verdict", "bargain", "exhibition", "evenings", "first", "old", "journal", "street", "ways_in"]
+const SECTIONS := ["making", "legacy", "hunger", "table", "verdict", "bargain", "exhibition", "evenings", "first", "old", "journal", "street", "ways_in", "ending"]
 const MainScene = preload("res://scenes/main.tscn")
 const Notebook = preload("res://scripts/systems/notebook.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
@@ -765,3 +765,25 @@ func _ways_in() -> void:
 	await _frames(4)
 	await _shot("ui_w_so_far")
 	main.night._done()
+
+
+## idea/see-the-ending-first
+func _ending() -> void:
+	await _start("van_gogh", "quay", 11 * 60)
+	for a in Careers.actions_at("quay"):
+		if a["id"] == "plein_air":
+			main.action_menu._do(a)
+	await _frames(4)
+	main.making._begin("own")
+	await _frames(20)
+	main.making._finish_painting()
+	main.making._finish("The River, About Ten")
+	main.making._close()
+	main.ending_first.open_for(Game.works.back())
+	await _frames(4)
+	await _shot("ui_x_ask")
+	for id in ["gift", "market"]:
+		main.ending_first._look(id)
+		await _frames(4)
+		await _shot("ui_x_" + id)
+	main.ending_first._do("gift")
