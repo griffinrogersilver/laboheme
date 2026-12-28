@@ -72,8 +72,9 @@ func keep_place() -> void:
 	if not on_top():
 		return
 	var all := buttons()
+	var near := clampi(_row, 0, maxi(0, all.size() - 1))      # the list may have got shorter
 	for d in all.size():
-		for i in [_row + d, _row - d]:
+		for i in [near + d, near - d]:
 			if i >= 0 and i < all.size() and not all[i].disabled and all[i].focus_mode != Control.FOCUS_NONE:
 				all[i].grab_focus()
 				return

@@ -685,10 +685,13 @@ func _ways_in() -> void:
 	await _frames(6)
 	for i in 3:
 		await _shot("ui_w_card_%d" % i)
-		main.life_card._next()
+		if i == 2:
+			main.life_card._choose("gentle")
+		else:
+			main.life_card._next()
 		await _frames(4)
 	await _shot("ui_w_card_3")
-	main.life_card._choose("gentle")
+	main.life_card._next()
 	await _frames(100)
 	await _shot("ui_w_friend_hello")
 	var goal: Vector2i = main.world.beside("quay") + Vector2i(-1, 0)
@@ -698,7 +701,7 @@ func _ways_in() -> void:
 			break
 		main.player.position = main.player.position.move_toward(main.world.standing_at(way[0]), 1.1)
 		await get_tree().process_frame
-		if k == 420:
+		if k == 150:
 			await _shot("ui_w_friend_walk")
 	await _frames(160)
 	await _shot("ui_w_friend_quay")

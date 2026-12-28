@@ -207,6 +207,13 @@ func _a_place_is_kept() -> void:
 		await t.get_tree().process_frame
 		await t.get_tree().process_frame
 		t.check(on.call() != null and menu.is_ancestor_of(on.call()), "and still has after it's drawn again (%d)" % k)
+	menu._show_all()
+	menu._row = 14
+	menu._all = false
+	menu.rebuild()
+	await t.get_tree().process_frame
+	await t.get_tree().process_frame
+	t.check(on.call() != null and menu.is_ancestor_of(on.call()), "a long list that turns into a short one too")
 	menu.close_modal()
 	menu.free()
 	var j = Journal.new()

@@ -1301,3 +1301,36 @@ words and the thoughts are invented; what you choose in one chair is what the ot
 | Without a Coat, 12 December 1946 | Camus's quarrel with Merleau-Ponty, the slammed door, Sartre in the street | The coat |
 | Four in the Morning, Rue Fontaine, winter 1926 | Baker's cabaret, and who the three women were | The night: nobody has recorded them at one table |
 | Half a Sandwich, June 1971 | Morrison in the Marais, and the doubtful tape | Annie Kerlan, and the evening |
+
+## A gift and a challenge, and who shows you round (day 250)
+
+What each does in the game is a caricature with one feature. Why it's theirs is below (`data/natures.json`; sources in
+HISTORY.md, day 250).
+
+| Life | The gift | The challenge |
+|---|---|---|
+| Arthur Rimbaud | The seer: In May 1871 he wrote that a poet makes himself a seer by a long, immense, reasoned derangement of all the senses. | No manners: He insulted Verlaine's friends at their dinners, and went for the photographer Carjat with a sword-stick. |
+| Paul Verlaine | Music before everything: His poem on the art of poetry asks for music before everything else, and one of his most famous is about rain on the town. | Can't be alone: He went from his mother's house to his in-laws', to Rimbaud, and back, and did badly whenever he was by himself. |
+| Claude Monet | Only an eye: Cézanne is said to have called him only an eye, but what an eye. He worked in the open whenever he could. | A house he can't afford: At Argenteuil he kept a house, a garden and servants on money he hadn't got, and wrote to everybody he knew for loans. |
+| Pierre-Auguste Renoir | Good company: He painted his friends dancing, eating and rowing, and had them all sit for him. | Only for pleasure: He told his teacher Gleyre that if painting didn't amuse him he wouldn't do it. |
+| Vincent van Gogh | Like a man possessed: He painted more than two hundred pictures in his two years in Paris. | Forgets to eat: He wrote to Theo that he lived on bread and coffee, and spent the rest on paint. |
+| Henri de Toulouse-Lautrec | At home at night: He drew in the cabarets night after night, and went to the printer's in the morning in the same clothes. | One more glass: He mixed his own drinks, one of them called the Earthquake, and they ruined him. |
+| Suzanne Valadon | She was watching: She learned by posing for Puvis, Renoir and Lautrec, and looking at what they did. Nobody taught her. | Only a model: A laundress's daughter who posed for a living wasn't expected to draw. Degas was the first who bought. |
+| Paul Cézanne | Looks until he sees: His dealer Vollard says he sat for him a hundred and fifteen times, and that Cézanne was only not displeased with the shirt front. | So slowly: The fruit he painted from rotted before he'd finished, so he used paper flowers. |
+| Erik Satie | Nobody else's music: He marked his scores with advice such as “like a nightingale with toothache”, and left out the bar lines. | Poor by choice: He sold his cabaret songs for almost nothing, and walked home to Arcueil at night to save the fare. |
+| Gertrude Stein | An eye for them: She and her brother bought Picassos, Matisses and Cézannes while people came to the flat to laugh at them. | Always right: She fell out with her brother Leo, with Hemingway, and for a while with Picasso. |
+| Ernest Hemingway | First light: He wrote as soon after dawn as he could, and stopped while he still knew what came next. | Hard on his friends: He made fun of Sherwood Anderson, Stein and Fitzgerald in print, and all three had helped him. |
+| F. Scott Fitzgerald | The Post pays: The Saturday Evening Post paid him more for a story than most people in America earned in a year. | It runs through his fingers: He once wrote an article about how impossible it was to live on 36,000 dollars a year. |
+| Colette | Every paper wants her: She was literary editor of Le Matin, and wrote for nearly every paper in Paris. | The blank page: Her first husband locked her in a room to make her write, and she said all her life that she'd never wanted to. |
+| Josephine Baker | Stops the show: Three months after she arrived, half of Paris had seen her or was pretending to have. | Three shows a night: She would dance at the theatre, then at the Folies, then at her own club until morning. |
+| Pablo Picasso | Already Picasso: By 1925 his dealer next door, Paul Rosenberg, could sell nearly anything he signed. | Bored by yesterday: He'd been through a blue period, a pink one, Cubism and the classics, and changed again whenever people caught up. |
+| Kiki de Montparnasse | Everybody knows Kiki: Half the painters of Montparnasse had her portrait, and the whole quarter elected her its queen in 1929. | Up till dawn: She sang at the Jockey until it closed, and Montparnasse went on afterwards. |
+| Salvador Dalí | Makes an entrance: He came to Paris unknown in 1929 and had scandalised it by Christmas. | Painfully shy: Friends from those years remember a silent young man who laughed until he cried and couldn't cross the street alone. |
+| Simone de Beauvoir | By the clock: She worked every morning and again from five, at a table in the Flore, near the stove. | No kitchen: She lived in hotels for years so as never to keep house, and ate all her meals out. |
+| Jean-Paul Sartre | Everybody reads him: A lecture he gave in October 1945 was so crowded that people fainted. | Never keeps a franc: He carried his money about in a roll, left huge tips, and paid several friends' rent. |
+| Jim Morrison | That voice: The Doors had sold millions of records before he left for Paris. | No peace: He grew a beard and put on weight, and was still recognised. |
+| Annie Kerlan | Songs from home: An invented life. Brest is where the rain comes from, and where the songs do. | Not in English: In 1971 the money was in English songs. Everyone tells her so. |
+| Your own bohemian | Nothing to lose: An invented life. You have a cardboard suitcase and no reputation to keep up. | A stranger: An invented life. Nobody here knows your family, or whether you'll pay them back. |
+
+On the first morning somebody walks you round. They knew each other: Paul Verlaine (Arthur Rimbaud), Théodore de Banville (Paul Verlaine), Pierre-Auguste Renoir (Claude Monet), Claude Monet (Pierre-Auguste Renoir), Theo van Gogh (Vincent van Gogh), Émile Bernard (Henri de Toulouse-Lautrec), Aline Charigot (Suzanne Valadon), Émile Zola (Paul Cézanne), Alice B. Toklas (Gertrude Stein), Hadley Hemingway (Ernest Hemingway), Zelda Fitzgerald (F. Scott Fitzgerald), Olga Khokhlova (Pablo Picasso), Joan Miró (Salvador Dalí), Jean-Paul Sartre (Simone de Beauvoir), Simone de Beauvoir (Jean-Paul Sartre), Pamela Courson (Jim Morrison). **Invented:** Lucien,
+Margot, Jacques, Marcel, Yann, Madame Pipelet, and every word that any of them says.

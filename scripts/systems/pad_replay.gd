@@ -6,6 +6,7 @@ extends Node
 ## for example "A 4" or "DOWN 1". Every press goes through Input.parse_input_event exactly as a
 ## real pad's would, and the log says what had focus and whether a life was running.
 ## Day 248: "DO exhibition 14" and "DO poster 6" get a test to 1971 without playing there.
+## Day 250: "DO table 2" sits down at the café table and holds left, as somebody did for a week in vain.
 
 const PATH := "user://pad_test.txt"
 const BUTTONS := {"A": JOY_BUTTON_A, "B": JOY_BUTTON_B, "X": JOY_BUTTON_X, "Y": JOY_BUTTON_Y,
@@ -60,6 +61,16 @@ func _do(what: String, seconds: float) -> void:
 			for i in int(seconds):
 				await get_tree().create_timer(1.0).timeout
 				print("BP: exhibition open=%s me=%d of %d" % [show.is_open, int(show.me), int(show._length())])
+		"table":
+			var main = get_parent()
+			main.player.sit(main.world.table_layer.your_position())
+			await get_tree().create_timer(1.0).timeout
+			var from: Vector2 = main.player.position
+			_button("LEFT", true)
+			await get_tree().create_timer(1.2).timeout
+			_button("LEFT", false)
+			print("BP: table sat=%s walked=%d" % [str(from.round()), int(main.player.position.distance_to(from))])
+			await get_tree().create_timer(seconds).timeout
 		"poster":
 			print("BP: poster %s" % await load("res://scripts/ui/exhibition_poster.gd").save(show, show.data))
 			await get_tree().create_timer(seconds).timeout
@@ -67,9 +78,13 @@ func _do(what: String, seconds: float) -> void:
 
 static func press(name: String) -> void:
 	for down in [true, false]:
-		var ev := InputEventJoypadButton.new()
-		ev.device = 0
-		ev.button_index = BUTTONS[name]
-		ev.pressed = down
-		ev.pressure = 1.0 if down else 0.0
-		Input.parse_input_event(ev)
+		_button(name, down)
+
+
+static func _button(name: String, down: bool) -> void:
+	var ev := InputEventJoypadButton.new()
+	ev.device = 0
+	ev.button_index = BUTTONS[name]
+	ev.pressed = down
+	ev.pressure = 1.0 if down else 0.0
+	Input.parse_input_event(ev)

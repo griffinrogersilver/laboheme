@@ -3,6 +3,7 @@ extends RefCounted
 ## Reads the action's own data (needs, xp, cost, earn, rep, career_xp, special), so new
 ## actions get icons with no extra work. Icons are 7×7 pixel patterns kept here.
 
+const HowHard = preload("res://scripts/systems/how_hard.gd")
 const UiKit = preload("res://scripts/ui/ui_kit.gd")
 
 ## Order effects are shown in.
@@ -36,7 +37,7 @@ static func of(a: Dictionary) -> Array:
 		acc[k] = float(acc.get(k, 0.0)) + float(a["needs"][k])
 	for k in SPECIAL.get(a.get("special", ""), {}):
 		acc[k] = float(acc.get(k, 0.0)) + float(SPECIAL[a["special"]][k])
-	var money := _earn(a) - float(a.get("cost", 0.0))
+	var money := _earn(a) - (0.0 if HowHard.is_free(a) else float(a.get("cost", 0.0)))
 	if money != 0.0:
 		acc["money"] = money
 	for k in a.get("xp", {}):

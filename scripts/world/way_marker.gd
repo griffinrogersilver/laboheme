@@ -78,7 +78,7 @@ func _draw() -> void:
 	var cam: Camera2D = world.player.camera
 	var half := get_viewport_rect().size / cam.zoom / 2.0
 	var mid := cam.get_screen_center_position()
-	var room := Rect2(mid - half, half * 2.0).grow_individual(-16, -40, -16, -46)   # clear of the words at the top and the prompt below
+	var room := Rect2(mid - half, half * 2.0).grow_individual(-16, -50, -16, -46)   # clear of the words at the top and the prompt below
 	if room.has_point(to):
 		_arrow(to + Vector2(0, -8.0 - absf(sin(_t * 4.0)) * 4.0), PI / 2.0)
 	else:

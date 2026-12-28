@@ -131,7 +131,7 @@ func _process(delta: float) -> void:
 	if world == null or world.player == null:
 		return
 	var p := near(world.player.position)
-	if p.is_empty():
+	if p.is_empty() or world.friend_walk != null and world.friend_walk.speaking():
 		if _label != null:
 			_label.visible = false
 		return

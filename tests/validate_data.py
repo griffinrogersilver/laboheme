@@ -356,7 +356,7 @@ for h in (load("help.json") or []):
     if not h.get("title") or not h.get("text"):
         errors.append(f"help: section missing title or text: {h}")
     for ph in re.findall(r"\{(\w+)\}", h.get("text", "")):
-        if ph not in ("move", "interact", "journal", "settings", "save", "load"):
+        if ph not in ("move", "interact", "journal", "how", "settings", "save", "load"):
             errors.append(f"help '{h.get('title')}': unknown placeholder {{{ph}}}")
 
 # Day 122: prop sizes, read from both painters so data and art never disagree.

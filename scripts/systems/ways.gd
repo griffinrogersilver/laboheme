@@ -49,6 +49,8 @@ static func _best(k: String) -> Dictionary:
 			if gain < 8.0 or Careers.action_blocker(a) != "" or FirstSteps.shut(a) != "":
 				continue
 			var s := minf(gain, 105.0 - float(Game.needs[k])) - 40.0 * Careers.cost_of(a) / maxf(1.0, Game.money) - Careers.minutes_of(a) / 12.0
+			if a.get("special", "") == "supper_in_kind":
+				s -= 25.0      # it costs a picture
 			for other in a["needs"]:
 				if other != k:
 					s += float(a["needs"][other]) * 0.15

@@ -121,6 +121,7 @@ func play(life: String, seed_: int, beats: int) -> void:
 		Game.new_game("custom", {"name": "Dominique Vidal", "career": life.get_slice(":", 1), "era": life.get_slice(":", 2)})
 	elif life.begins_with("first:"):   # with the first steps on, as somebody new has them
 		FirstSteps.wanted = true
+		load("res://scripts/ui/life_card.gd").wanted = true
 		Game.new_game(life.get_slice(":", 1))
 	else:
 		Game.new_game(life)
@@ -178,7 +179,7 @@ func _poke(top: String, n: int) -> void:
 	if top in ["cafe_shift", "demon_fight"]:
 		await press(["LEFT", "RIGHT", "UP", "DOWN", "A", "A"][rng.randi() % 6], 3)
 		return
-	if get_viewport().gui_get_focus_owner() == null and n > 6 and top in ["action_menu", "journal", "work_picker", "era_menu", "settings_menu", "dialogue_box"]:
+	if get_viewport().gui_get_focus_owner() == null and n > 6 and top in ["action_menu", "journal", "work_picker", "era_menu", "settings_menu", "dialogue_box", "life_card", "night_page", "story_card"]:
 		var over: Array = main.ui_root.get_children().filter(func(c): return c is Control and c.visible and c.mouse_filter == Control.MOUSE_FILTER_STOP).map(func(c): return String(c.name))
 		wrong("nothing chosen in %s (%s)" % [top, ", ".join(PackedStringArray(over))])
 	if r < 0.42:
