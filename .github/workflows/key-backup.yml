@@ -1,0 +1,64 @@
+# One-off: hands the owner an encrypted copy of the Android debug key that otherwise lives only in
+# the Actions cache. Encrypted to a certificate whose private half is not in this repository.
+# This branch is deleted once the copy is made.
+name: Key backup
+on:
+  push:
+    branches: ["chore/key-backup"]
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/bp-key
+          key: bp-debug-key-v1
+      - name: Check and encrypt
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_B64 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p ~/bp-key ~/out
+          if [ -n "${KEYSTORE_B64:-}" ]; then
+            printf '%s' "$KEYSTORE_B64" | base64 -d > ~/bp-key/debug.keystore; echo "source: secret"
+          else echo "source: cache"; fi
+          test -s ~/bp-key/debug.keystore || { echo "::error::no key found"; exit 1; }
+          keytool -list -v -keystore ~/bp-key/debug.keystore -storepass android 2>/dev/null | grep "SHA256:"
+          cat > ~/recipient.pem <<'PEM'
+          -----BEGIN CERTIFICATE-----
+          MIIEETCCAnmgAwIBAgIUelXOtJP0SZvcQyvftliWwmXkyDowDQYJKoZIhvcNAQEL
+          BQAwGDEWMBQGA1UEAwwNYnAga2V5IGJhY2t1cDAeFw0yNjEyMjgyMjA4NTdaFw0y
+          NjEyMzAyMjA4NTdaMBgxFjAUBgNVBAMMDWJwIGtleSBiYWNrdXAwggGiMA0GCSqG
+          SIb3DQEBAQUAA4IBjwAwggGKAoIBgQC0NRWmA056c1Jw5ow+mVLwppcVv33oIYiw
+          8LCgerZp3Z21Gi6r4teVVJlIHfXvDWzbrd3NXalicxDfA+9sqp7/rJPWGJe0QxwW
+          cVckOtfWZ3PF+TR4OSoFue5BNQ5Dj7FfK2kh62jEsP+EsNG/seBA3qocbh3z+umd
+          Sa09QZY9YXDVa/sXmownBh9XFYn/yZdEFnAU2aFmF/FqFKybmDOEcL/lF8ZGwGRw
+          Obg+thR99tK9RRw7G6VFkQk891DBt/4j6z3e/rXpRGGKVikEHZwUuUSb4w7ZNoI9
+          kHzvGIrYpkLI4gcKSi1Us0DkzndTW2b7wed1+b2QzeCudPuWFrnpnQ8fwXrc49lN
+          XjeTxTTf+rd2Zs2JuW2+sD4EBvuiH5TsUzxgjzqpbqpnLoqEMwOqJNWKdG4GZqy0
+          XgWJMZw5AXsoNVs+5/egefdpkxZiXrzCIvokOX0o/i5HszYZ3A+FC7kEvU78WgVw
+          eRlWPoZxFnXRDjF5bIL80aXjMP5M2dsCAwEAAaNTMFEwHQYDVR0OBBYEFK8jmh8d
+          lMC33uMhuzqLHwqf0Y7QMB8GA1UdIwQYMBaAFK8jmh8dlMC33uMhuzqLHwqf0Y7Q
+          MA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggGBACF78dFakzN44poa
+          ooUMSsnBoXTJBq5jr0uwPIL4PfIpYtBrrogLlwJjAU402ligeJ1EBj2mfGqvxgaP
+          AJyMiN3RoQMi+m4+pjbhpKxAnmzPvx47AYCA2Aw5IvUqnAIBygu6KzUZSJIATSPT
+          1iPWsdsnY/wvTf3aLYe1AsXIN5iq7BdKpVSnEy/imi+COq6xm0lXU9VvAoOVWUWL
+          XJUIFXfR+737BUYO1Kz4E+iiKVIQ0TQYJ1nhEmPrP5lnuCUESubjNwbr8YmYgBBX
+          Whhy6evRCLP0+Nng+9yKqvKevWJ4nhwAUw/1S5KD3VDlWCBYuVGHcNoGsNbxisop
+          wPkMLyynbWSsFePqYb66oT+1m2dnu9zLtEbmBKV0oV2z+6aHH+A+oXbcbnFgpCOe
+          F59teGg67hW8IsTVYqpqR89VNpZNoiCtPyAwQ6GxDUIeU0w+xov9UhEbxz4QVerH
+          itGP5/Zld2IiM1p/ten+S2lF/1iyRKtHwsO2318OY1IvLm2N+w==
+          -----END CERTIFICATE-----
+          PEM
+          openssl cms -encrypt -aes-256-cbc -binary -outform DER -in ~/bp-key/debug.keystore -out ~/out/key.cms ~/recipient.pem
+          ls -l ~/out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: key-backup
+          path: ~/out/key.cms
+          retention-days: 1
+          if-no-files-found: error
