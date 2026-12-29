@@ -1,0 +1,16 @@
+bargain: 112 checks, 127 ms
+evenings: 258 checks, 181 ms
+exhibition: 62 checks, 2907 ms
+first_steps: 297 checks, 642 ms
+hands: 417 checks, 18444 ms
+hunger: 56 checks, 20 ms
+legacy: 1133 checks, 472 ms
+making: 462 checks, 1668 ms
+old_saves: 443 checks, 11649 ms
+street: 11 checks, 1 ms
+table: 81 checks, 254 ms
+to_your_face: 720 checks, 961 ms
+verdict: 101 checks, 510 ms
+ways_in: 421 checks, 1878 ms
+words: 611 checks, 49 ms
+=== 5185 passed, 0 failed ===
