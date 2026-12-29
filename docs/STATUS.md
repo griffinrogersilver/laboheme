@@ -1,4 +1,4 @@
-# Status — day 250, 28 December 2026
+# Status — day 251, 28 December 2026
 
 **Stopping point:** the owner's first play on a phone is answered (docs/design/WAYS_IN.md): the table lets you go, the
 journal is one calm page, a first life is shown round, and the street has room in it. Built, tested and on `main`.
@@ -7,8 +7,10 @@ journal is one calm page, a first life is shown round, and the street has room i
 
 | Item | State |
 |---|---|
+| Name | **A Portable Banquet** since 28 December 2026 (the owner's choice, after Hemingway's *A Moveable Feast*); *Bohemian Paris* before. Saves, the Android package id and the APK's file name keep the old name. |
 | Waiting on the owner | Creative choices #13, #14 and #16–26 (docs/CREATIVE_CHOICES.md): each has something built, and alternatives. |
-| Android | 0.5.0, a debug APK built and tested on an emulator in CI on every push to `main` (latest on the `apk-builds` branch). Since day 249 each build is also installed over the last version handed out, with a life begun in it, and the life has to be there. Not signed for the Play Store. See docs/ANDROID.md. |
+| Android | 0.5.1, a debug APK built and tested on an emulator in CI on every push to `main` (latest on the `apk-builds` branch). Since day 249 each build is also installed over the last version handed out, with a life begun in it, and the life has to be there. Not signed for the Play Store. See docs/ANDROID.md. |
+| New (day 251) | You walk behind trees, in front of them and round them; they have an outline, darker bark and a shadow, and thin out when you're behind one. The clock can be paused, slow, easy, normal, fast or very fast, from the keys, a pad or buttons under the clock. |
 | New (day 250) | You can get up from the table. One calm journal; one goal on the screen; the first week opens one thing a day, with a friend for the first morning; Gentle, Honest or Hard; three choices, then More; ask the way to what's wrong; what a status means, said once; a page at bedtime; a gift and a challenge for each life; a wide pavement, people at their own hours, and the rest inside. |
 | New (day 249) | Read a month of every life as a player is told it, and put right what was wrong: people talk to you, not about you (178 lines); friends go by short names; letters from home only from mothers who could have sent them; birthdays, confidences and memories by year; no suppers, favours or fond memories from people you haven't met or have quarrelled with; the rent for an evening's work; names for the pictures a collector buys; a life so far that says he, she or they. Lives begun in 0.3.0 open and go on: 27 saves written by that version are tests now. 11,984 tests. |
 | New (days 240–248) | **The ten ideas** (docs/design/TEN_IDEAS.md): make the art yourself; what survives; supper for a picture; the first ten minutes; the exhibition of 1971; time answers back; your table at the café; the same night from the other chair; the Saturday nail; a demon that bargains. |

@@ -32,7 +32,14 @@ const SIZES := {   # kind -> size in tiles
 	"windmill": Vector2i(3, 4),
 	"scaffold": Vector2i(8, 6),
 	"church": Vector2i(5, 6),
+	"park_tree": Vector2i(2, 3),
 }
+## Things you can walk behind: a trunk or a post on the ground, and the rest up in the air. kind -> where each
+## trunk's middle is, in pixels from the left. world/tall_layer.gd draws them, and only the trunk is in the way.
+const TALL := {"plane_tree": [24], "willow": [24], "poplar": [8], "park_tree": [16], "poplar_line": [8, 24, 40],
+	"olive_tree": [17], "cypress": [8], "umbrella_pine": [25], "palm": [18], "mimosa": [16], "street_lamp": [8]}
+const TRUNK := Vector2(10, 5)      # a little wider than it's drawn, or feet either side of it would walk through
+const LINE := Color(0.07, 0.08, 0.06)
 const IRON := Color(0.11, 0.11, 0.13)
 const STONE := Color(0.78, 0.74, 0.64)
 
@@ -47,6 +54,12 @@ static func size_of(kind: String) -> Vector2i:
 	return SIZES.get(kind, Vector2i(1, 1))
 
 
+## The parts of a tall thing that are in the way, in pixels from its top left corner.
+static func trunks(kind: String) -> Array:
+	var h := size_of(kind).y * T
+	return TALL.get(kind, []).map(func(cx): return Rect2(cx - TRUNK.x / 2.0, h - TRUNK.y, TRUNK.x, TRUNK.y))
+
+
 static func texture(kind: String, pal: Dictionary, variant: int = 0) -> ImageTexture:
 	var key := "%s|%d|%s" % [kind, variant, JSON.stringify(pal)]
 	if _cache.has(key):
@@ -59,6 +72,7 @@ static func texture(kind: String, pal: Dictionary, variant: int = 0) -> ImageTex
 		"bouquiniste": _bouquiniste(img, rng)
 		"bouquiniste_shut": _bouquiniste_shut(img)
 		"plane_tree": _plane_tree(img, Color(pal.get("tree", "#2f5a2a")), rng)
+		"park_tree": _park_tree(img, Color(pal.get("tree", "#2f5a2a")), rng, variant)
 		"peniche": _peniche(img, rng, variant)
 		"rowboat": _rowboat(img, variant)
 		"bridge": _bridge(img, Color(pal.get("quay", "#9a8f80")), Color(pal.get("lamp", "#ffd890")))
@@ -84,6 +98,10 @@ static func texture(kind: String, pal: Dictionary, variant: int = 0) -> ImageTex
 				TravelProps.paint(kind, img)
 			else:
 				StreetProps.paint(kind, img, rng, variant)   # day 122: street furniture
+	if TALL.has(kind) and kind != "street_lamp":
+		_outline(img)
+		for cx in TALL[kind]:
+			_shade_foot(img, int(cx))
 	var tex := ImageTexture.create_from_image(img)
 	_cache[key] = tex
 	return tex
@@ -122,26 +140,80 @@ static func _bouquiniste_shut(img: Image) -> void:
 	img.set_pixel(15, 7, Color(0.2, 0.2, 0.2))
 
 
-## A London plane: mottled trunk, broad canopy.
-static func _plane_tree(img: Image, leaf: Color, rng: RandomNumberGenerator) -> void:
-	for y in range(26, 48):
-		for x in range(21, 27):
-			var c := Color(0.62, 0.58, 0.45) if rng.randf() < 0.5 else Color(0.48, 0.44, 0.34)
+## A dark line round everything painted so far, so a tree doesn't melt into the paving behind it.
+static func _outline(img: Image) -> void:
+	var was: Image = img.duplicate()
+	var w := img.get_width()
+	var h := img.get_height()
+	for y in h:
+		for x in w:
+			if was.get_pixel(x, y).a > 0.0:
+				continue
+			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				var q: Vector2i = Vector2i(x, y) + d
+				if q.x >= 0 and q.y >= 0 and q.x < w and q.y < h and was.get_pixelv(q).a > 0.5:
+					img.set_pixel(x, y, LINE)
+					break
+
+
+## The shadow on the ground round a trunk.
+static func _shade_foot(img: Image, cx: int) -> void:
+	var h := img.get_height()
+	for y in range(h - 5, h):
+		for x in range(maxi(0, cx - 9), mini(img.get_width(), cx + 9)):
+			if pow((x - cx + 0.5) / 9.0, 2.0) + pow((y - h + 2.5) / 2.6, 2.0) <= 1.0 and img.get_pixel(x, y).a == 0.0:
+				img.set_pixel(x, y, Color(0, 0, 0, 0.32))
+
+
+## Leaves in overlapping rounds, [x, y, radius]: lit from the top left, dark underneath.
+static func _crown(img: Image, rounds: Array, leaf: Color, rng: RandomNumberGenerator) -> void:
+	for y in img.get_height():
+		for x in img.get_width():
+			var best := 99.0
+			var lit := 0.0
+			for r in rounds:
+				var d := Vector2(x + 0.5 - r[0], (y + 0.5 - r[1]) * 1.1)
+				var k := d.length() / float(r[2])
+				if k < best:
+					best = k
+					lit = (-d.x * 0.5 - d.y) / float(r[2])
+			if best > 1.0:
+				continue
+			var c := leaf.lightened(0.10)
+			if lit > 0.45:
+				c = leaf.lightened(0.30)
+			elif lit < -0.45:
+				c = leaf.darkened(0.28)
+			var f := rng.randf()
+			if f < 0.12:
+				c = c.lightened(0.16)
+			elif f < 0.24:
+				c = c.darkened(0.14)
 			img.set_pixel(x, y, c)
-	var center := Vector2(24, 15)
-	for y in 32:
-		for x in 48:
-			var d := Vector2(x, y * 1.15).distance_to(center)
-			var edge := 15.0 + sin(x * 0.9 + y * 0.4) * 2.0
-			if d < edge:
-				var c := leaf
-				if d > edge - 3.0:
-					c = leaf.darkened(0.3)
-				elif rng.randf() < 0.18:
-					c = leaf.lightened(0.25)
-				elif rng.randf() < 0.12:
-					c = leaf.darkened(0.15)
-				img.set_pixel(x, y, c)
+
+
+## A London plane: patchy bark, broad canopy.
+static func _plane_tree(img: Image, leaf: Color, rng: RandomNumberGenerator) -> void:
+	for y in range(24, 48):
+		var half := 4 if y >= 46 else 3
+		for x in range(24 - half, 24 + half):
+			var c := Color(0.42, 0.32, 0.22)
+			if x < 23 - half + 2:
+				c = Color(0.56, 0.45, 0.31)
+			elif x >= 24 + half - 2:
+				c = Color(0.29, 0.21, 0.15)
+			if rng.randf() < 0.16:
+				c = Color(0.70, 0.63, 0.47)
+			img.set_pixel(x, y, c)
+	_crown(img, [[24, 13, 12], [12, 18, 10], [36, 18, 10], [24, 21, 11]], leaf, rng)
+
+
+## Day 250: a tree in a square or along an avenue. It used to be one tile high, no taller than the people.
+static func _park_tree(img: Image, leaf: Color, rng: RandomNumberGenerator, variant: int) -> void:
+	for y in range(26, 48):
+		for x in range(14, 18):
+			img.set_pixel(x, y, Color(0.50, 0.37, 0.25) if x == 14 else (Color(0.27, 0.19, 0.13) if x == 17 else Color(0.38, 0.27, 0.18)))
+	_crown(img, [[[16, 12, 10], [10, 20, 9], [22, 20, 9]], [[16, 13, 11], [11, 21, 9], [22, 18, 9]], [[15, 11, 9], [16, 20, 13]]][variant % 3], leaf, rng)
 
 
 ## A long river barge with a cabin and washing on a line.

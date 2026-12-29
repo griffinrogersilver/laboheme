@@ -81,19 +81,19 @@ static func reset() -> void:
 ## touchscreen it names those controls instead.
 static func help_text(mode: String = "keys") -> String:
 	if mode == "pad":
-		return "%s  do      %s  journal      X  how you are      Start  menu" % [pad_label("interact"), pad_label("journal")]
+		return "%s  do      %s  journal      X  how you are      LB RB  speed      %s  pause      Start  menu" % [pad_label("interact"), pad_label("journal"), pad_label("pause")]
 	if mode == "touch":
 		return "A  do      Y  journal      B  menu"
-	return "%s%s%s%s move · %s interact · %s journal · 1-3 speed · %s pause · H stats · M mute · Esc settings · F5/F9 save/load" % [
+	return "%s%s%s%s move · %s interact · %s journal · 1-5 speed · %s pause · H stats · M mute · Esc settings · F5/F9 save/load" % [
 		label("move_up"), label("move_left"), label("move_down"), label("move_right"),
 		label("interact"), label("journal"), label("pause")]
 
 
 # --- Gamepad (day 71) -------------------------------------------------------------------
 ## Rebindable pad actions. B (back), Start (settings) and the d-pad (moving, menus) are reserved.
-const PAD_REBINDABLE := ["interact", "journal", "speed_1", "speed_3"]
-const PAD_LABELS := {"interact": "Interact", "journal": "Journal", "speed_1": "Normal speed", "speed_3": "Fast speed"}
-const PAD_DEFAULTS := {"interact": JOY_BUTTON_A, "journal": JOY_BUTTON_Y, "speed_1": JOY_BUTTON_LEFT_SHOULDER, "speed_3": JOY_BUTTON_RIGHT_SHOULDER}
+const PAD_REBINDABLE := ["interact", "journal", "speed_1", "speed_3", "pause"]
+const PAD_LABELS := {"interact": "Interact", "journal": "Journal", "speed_1": "Slow the clock", "speed_3": "Speed it up", "pause": "Stop the clock"}
+const PAD_DEFAULTS := {"interact": JOY_BUTTON_A, "journal": JOY_BUTTON_Y, "speed_1": JOY_BUTTON_LEFT_SHOULDER, "speed_3": JOY_BUTTON_RIGHT_SHOULDER, "pause": JOY_BUTTON_BACK}
 const PAD_RESERVED := [JOY_BUTTON_B, JOY_BUTTON_START, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT]
 const PAD_NAMES := {JOY_BUTTON_A: "A", JOY_BUTTON_B: "B", JOY_BUTTON_X: "X", JOY_BUTTON_Y: "Y",
 	JOY_BUTTON_LEFT_SHOULDER: "LB", JOY_BUTTON_RIGHT_SHOULDER: "RB", JOY_BUTTON_BACK: "Back",

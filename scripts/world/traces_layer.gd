@@ -18,6 +18,7 @@ var world: Node = null
 func setup(w: Node) -> void:
 	world = w
 	z_index = 1
+	y_sort_enabled = true
 	for c in get_children():
 		c.queue_free()
 	_notes.clear()
@@ -38,12 +39,15 @@ func _plant(tile: Vector2i) -> void:
 	match String(now[0]):
 		"sapling", "young":
 			s.texture = _small_tree(String(now[0]) == "young", Color(world.palette.get("tree", "#2f5a2a")))
-			s.position = foot - Vector2(0, s.texture.get_height() / 2.0)
+			s.position = foot - Vector2(0, 7)
+			s.offset.y = 7.0 - s.texture.get_height() / 2.0
 		_:
 			s.texture = Props.texture("plane_tree", world.palette, 1)
 			var k: float = {"grown": 0.7, "old": 1.0, "ancient": 1.25}.get(String(now[0]), 1.0)
 			s.scale = Vector2(k, k)
-			s.position = foot - Vector2(0, 24.0 * k)
+			s.position = foot - Vector2(0, 7)
+			s.offset.y = 7.0 / k - 24.0
+	s.z_index = 1      # with the people, who are at 2
 	add_child(s)
 	_notes.append([foot, String(now[1])])
 

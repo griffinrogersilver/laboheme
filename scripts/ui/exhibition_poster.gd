@@ -21,7 +21,7 @@ static func save(from: Node, d: Dictionary) -> String:
 	var c := Show.cfg()
 	if img == null or img.is_empty():
 		return String(c["unsaved"])
-	var file := "Bohemian Paris - %s 1971.png" % _plain(String(d["name"]))
+	var file := "A Portable Banquet - %s 1971.png" % _plain(String(d["name"]))
 	var phone := OS.has_feature("android")
 	var dir := OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS if phone else OS.SYSTEM_DIR_PICTURES)
 	var folder := "Downloads" if phone else "Pictures"
@@ -118,7 +118,7 @@ func _draw() -> void:
 	draw_multiline_string(bold, Vector2(60, 1160), String(data["counts"]), HORIZONTAL_ALIGNMENT_LEFT, size.x - 120, 28, 2, INK)
 	draw_string(font, Vector2(60, 1246), "%s · %s · %s" % [p["place"], p["when"], p["small"]], HORIZONTAL_ALIGNMENT_LEFT, size.x - 120, 19, RED)
 	draw_string(font, Vector2(60, 1286), String(c["closing"]), HORIZONTAL_ALIGNMENT_LEFT, size.x - 120, 19, INK)
-	draw_string(font, Vector2(60, 1318), "From a life in the game Bohemian Paris. The works and the exhibition are invented.", HORIZONTAL_ALIGNMENT_LEFT, size.x - 120, 15, Color(0.45, 0.41, 0.38))
+	draw_string(font, Vector2(60, 1318), "From a life in the game A Portable Banquet. The works and the exhibition are invented.", HORIZONTAL_ALIGNMENT_LEFT, size.x - 120, 15, Color(0.45, 0.41, 0.38))
 
 
 func _dashes(r: Rect2) -> void:

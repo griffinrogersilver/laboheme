@@ -1,6 +1,7 @@
-# Bohemian Paris
+# A Portable Banquet
 
 *A pixel-art life sim of bohemian Paris, 1872 – 1971.* Built with **Godot 4.8** and GDScript.
+The title is a homage to Hemingway's Paris memoir, *A Moveable Feast*. (Until December 2026 the game was called *Bohemian Paris*.)
 
 ![The quai at night, with fairy lights over the café terrace](docs/screenshots/11_night_1971.png)
 
@@ -102,7 +103,7 @@ Godot copies found on this machine: `C:\Tools\godot\godot.exe` (used by the laun
 
 ### Controls
 
-`WASD`/arrows move · `E`/`Space` enter a door or talk · `J`/`Tab` journal · `1` `2` `3` game speed ·
+`WASD`/arrows move · `E`/`Space` enter a door or talk · `J`/`Tab` journal · `1`–`5` game speed (or `-` `+`) ·
 `P` pause · `M` mute · `F5` save · `F9` load · `Esc` close a menu, or open **Settings** (volumes, speed,
 large text, fullscreen, hints, weather effects, and **Controls…** to rebind the main keys and gamepad buttons).
 

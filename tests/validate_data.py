@@ -361,6 +361,7 @@ for h in (load("help.json") or []):
 
 # Day 122: prop sizes, read from both painters so data and art never disagree.
 _PROP_SIZES = {}
+_TALL = {k: [int(n) for n in v.split(",")] for k, v in re.findall(r'"(\w+)": \[([\d, ]+)\]', open(os.path.join(ROOT, "..", "scripts", "art", "props.gd"), encoding="utf-8").read().split("const TALL := {")[1].split("}")[0])}
 for _pf in ("props.gd", "street_props.gd"):
     _src = open(os.path.join(ROOT, "..", "scripts", "art", _pf), encoding="utf-8").read()
     for _k, _w, _h in re.findall(r'"(\w+)": Vector2i\((\d+), (\d+)\)', _src.split("const SIZES")[1].split("}")[0]):
@@ -680,7 +681,10 @@ for sid, sc, where in _scene_variants:
       for pr in sc.get("props", []):
         if pr.get("solid") and (not pr.get("eras") or _era in pr["eras"]):
             _w, _h = _PROP_SIZES.get(pr.get("kind"), (1, 1))
-            _blocked |= {(pr["x"] + i, pr["y"] + j) for i in range(_w) for j in range(_h)}
+            if pr["kind"] in _TALL:      # only the trunk is in the way
+                _blocked |= {(pr["x"] + cx // 16, pr["y"] + _h - 1) for cx in _TALL[pr["kind"]]}
+            else:
+                _blocked |= {(pr["x"] + i, pr["y"] + j) for i in range(_w) for j in range(_h)}
       for (_bx, _by) in _blocked:
           if 0 <= _by < len(rows) and 0 <= _bx < len(rows[0]) and rows[_by][_bx] in slots:
               errors.append(f"{where}: a solid prop covers place {rows[_by][_bx]!r} in {_era}")

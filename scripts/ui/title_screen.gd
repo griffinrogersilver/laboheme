@@ -85,7 +85,7 @@ func _add_skyline() -> void:
 func show_main() -> void:
 	Audio.play_theme("1887")
 	UiKit.clear(_content)
-	var title := UiKit.label("BOHEMIAN PARIS", 28, UiKit.GOLD)
+	var title := UiKit.label("A PORTABLE BANQUET", 28, UiKit.GOLD)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_content.add_child(title)
 	for l in [["You can't change history. Only what it keeps.", 11, UiKit.INK], ["a life among poets, painters and dreamers · 1872 – 1971", 8, UiKit.DIM]]:

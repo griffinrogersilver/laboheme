@@ -79,7 +79,7 @@ var failures: Array = []
 
 
 func _ready() -> void:
-	print("=== Bohemian Paris test suite ===")
+	print("=== A Portable Banquet test suite ===")
 	# Day 206: unlocks and Gallery scores go to test files, never the player's own.
 	SaveLoad.unlock_path = "user://unlocks_test.json"
 	load("res://scripts/systems/gallery.gd").record_path = "user://gallery_test.json"
@@ -1510,6 +1510,8 @@ func test_help() -> void:
 
 ## Day 78: three save slots; slot 1 is the old save path; tests use their own files.
 func test_save_slots() -> void:
+	# The game's name changed once; the folder its saves are in must not follow it.
+	check(OS.get_user_data_dir().replace("\\", "/").ends_with("Godot/app_userdata/Bohemian Paris"), "saves stay in the folder they have always been in: " + OS.get_user_data_dir())
 	var real_prefix: String = SaveLoad.prefix
 	check(SaveLoad.path(1) == "user://save.json" and SaveLoad.path(2) == "user://save_2.json", "slot 1 keeps the original save file")
 	SaveLoad.prefix = "user://test_slot"

@@ -1,6 +1,6 @@
 {
   "version": "0.2.0",
   "configurations": [
-    { "name": "Godot: play Bohemian Paris", "type": "godot", "request": "launch", "project": "${workspaceFolder}" }
+    { "name": "Godot: play A Portable Banquet", "type": "godot", "request": "launch", "project": "${workspaceFolder}" }
   ]
 }

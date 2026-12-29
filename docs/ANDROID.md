@@ -40,7 +40,8 @@ game. Xbox, PlayStation, 8BitDo and most Android controllers work.
 | B (Circle) | Back, close |
 | Y (Triangle) | Journal |
 | X (Square) | Stats |
-| LB / RB | Normal / fast time |
+| LB / RB | Slow the clock / speed it up |
+| Back | Stop the clock, or start it again |
 | Start | Menu (settings, save, load) |
 
 The prompts and the help line switch to the pad's buttons as soon as you touch the controller.
@@ -49,7 +50,8 @@ You can rebind buttons in Settings → Controls.
 ## Playing by touch
 
 With no controller connected, an on-screen d-pad appears bottom left, with A, B and Y
-bottom right, and the stats panel moves up out of their way. The buttons hide while a menu or
+bottom right, and the stats panel moves up out of their way. The strip under the clock stops,
+slows and hurries time. The buttons hide while a menu or
 story card is open. Menus and story cards are tapped directly. The phone's Back gesture works like B.
 
 ## How it's built and tested

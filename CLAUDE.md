@@ -1,4 +1,7 @@
-# CLAUDE.md: Bohemian Paris
+# CLAUDE.md: A Portable Banquet
+
+Called *Bohemian Paris* until 28 December 2026. The repo (`laboheme`), the PC folder, the save folder, the Android
+package id and the APK's file name keep the old name on purpose: links, saves and updates depend on them.
 
 A pixel-art life sim of bohemian Paris across several eras, in Godot 4.8 (GDScript).
 Read **docs/ARCHITECTURE.md** before changing code: it's the component map and has the recipes.

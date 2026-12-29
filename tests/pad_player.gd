@@ -125,7 +125,7 @@ func play(life: String, seed_: int, beats: int) -> void:
 		Game.new_game(life.get_slice(":", 1))
 	else:
 		Game.new_game(life)
-	Game.speed = 1
+	Game.speed = 1.0
 	await _frames(20)
 	log_.append("== %s %d" % [life, seed_])
 	var in_screens := 0

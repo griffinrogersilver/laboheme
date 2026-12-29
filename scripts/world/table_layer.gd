@@ -20,6 +20,7 @@ var _top: Node2D = null       # drawn over whoever sits behind it
 func setup(w: Node) -> void:
 	world = w
 	z_index = 1
+	y_sort_enabled = true
 	for c in get_children():   # at once: this runs several times a day, and a skipped week is one frame
 		remove_child(c)
 		c.free()
@@ -29,8 +30,12 @@ func setup(w: Node) -> void:
 		return
 	_chairs()
 	_top = Node2D.new()
-	_top.z_index = 3      # over the people (2) and you (3): this layer is already at 1
-	add_child(_top)
+	var hold := Node2D.new()      # sorted with the people: over whoever sits behind it, under whoever stands in front
+	hold.z_index = 1              # this layer is already at 1, and people are at 2
+	hold.position.y = _place.y * T + 27.0
+	_top.position.y = -hold.position.y
+	hold.add_child(_top)
+	add_child(hold)
 	var s := Sprite2D.new()
 	s.name = "your_table"
 	s.texture = _table_texture()

@@ -36,7 +36,8 @@ var look: Dictionary = {}
 # --- time ---
 var day := 1
 var minute := 9 * 60
-var speed := 1
+var usual_speed := 1.0         # what a new life starts at (Settings, "The clock")
+var speed := 1.0               # how fast the clock runs by itself; 0 is stopped. See Pace
 var running := false
 var ui_lock := 0
 var sleep_quality := 1.0
@@ -125,7 +126,7 @@ func _register_inputs() -> void:
 		"move_up": [KEY_W, KEY_UP], "move_down": [KEY_S, KEY_DOWN],
 		"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT],
 		"interact": [KEY_E, KEY_SPACE, KEY_ENTER], "journal": [KEY_J, KEY_TAB],
-		"speed_1": [KEY_1], "speed_2": [KEY_2], "speed_3": [KEY_3],
+		"speed_1": [KEY_1, KEY_MINUS], "speed_2": [KEY_2], "speed_3": [KEY_3, KEY_EQUAL], "speed_4": [KEY_4], "speed_5": [KEY_5],
 		"pause": [KEY_P], "quick_save": [KEY_F5], "quick_load": [KEY_F9],
 		"ui_close": [KEY_ESCAPE], "stat_hub": [KEY_H],
 	}
@@ -143,7 +144,7 @@ func _register_inputs() -> void:
 		"move_left": JOY_BUTTON_DPAD_LEFT, "move_right": JOY_BUTTON_DPAD_RIGHT,
 		"interact": JOY_BUTTON_A, "journal": JOY_BUTTON_Y, "ui_close": JOY_BUTTON_B,
 		"speed_1": JOY_BUTTON_LEFT_SHOULDER, "speed_3": JOY_BUTTON_RIGHT_SHOULDER,
-		"stat_hub": JOY_BUTTON_X,
+		"stat_hub": JOY_BUTTON_X, "pause": JOY_BUTTON_BACK,
 	}
 	for action in pad:
 		var jb := InputEventJoypadButton.new()
@@ -201,7 +202,7 @@ func reset_state() -> void:
 	look = {}
 	day = 1
 	minute = 9 * 60
-	speed = 1
+	speed = usual_speed
 	running = false
 	ui_lock = 0
 	money = 0.0
