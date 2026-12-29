@@ -1,0 +1,330 @@
+--------- beginning of main
+12-29 03:51:55.126   494  1137 D WifiNl80211Manager: Scan result ready event
+12-29 03:51:55.126   494  1137 D WifiNative: Scan result ready event
+12-29 03:51:55.622   416   416 I perfetto: probes_producer.cc:329  Producer stop (id=11)
+12-29 03:51:55.622   417   417 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-29 03:51:55.622   417   417 I perfetto: ng_service_impl.cc:1948 Tracing session 11 ended, total sessions:0
+12-29 03:51:55.623   416   416 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+--------- beginning of kernel
+12-29 03:51:55.848     0     0 W perfetto: disabled ftrace
+12-29 03:51:57.296     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7124 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+--------- beginning of system
+12-29 03:51:57.113   494  1137 I ActivityManager: Force stopping com.griffinrogersilver.bohemianparis appid=10168 user=0: from pid 7131
+12-29 03:51:57.113   494  1137 I ActivityManager: Killing 6766:com.griffinrogersilver.bohemianparis/u0a168 (adj 700): stop com.griffinrogersilver.bohemianparis due to from pid 7131
+12-29 03:51:57.120   494  1137 W ActivityTaskManager: Force removing ActivityRecord{b691b4b u0 com.griffinrogersilver.bohemianparis/com.godot.game.GodotAppLauncher t13 f}}: app died, no saved state
+12-29 03:51:57.124  1027  1027 D CarrierSvcBindHelper: No carrier app for: 0
+12-29 03:51:57.124  7131  7133 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-29 03:51:57.142   494   529 W ActivityManager: setHasOverlayUi called on unknown pid: 6766
+12-29 03:51:57.144   287   287 I Zygote  : Process 6766 exited due to signal 9 (Killed)
+12-29 03:51:57.163   494   537 I libprocessgroup: Successfully killed process cgroup uid 10168 pid 6766 in 44ms
+12-29 03:51:57.647   494   528 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-29 03:51:59.224  7145  7145 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 03:51:59.226  7145  7145 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-29 03:51:59.226  7145  7145 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-29 03:51:59.226  7145  7145 I AndroidRuntime: Using default boot image
+12-29 03:51:59.226  7145  7145 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-29 03:51:59.226  7145  7145 I AndroidRuntime: Leaving lock profiling enabled
+12-29 03:51:59.226  7145  7145 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-29 03:51:59.220  7145  7145 W app_process: type=1400 audit(0.0:105): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8239 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-29 03:51:59.228  7145  7145 I app_process: Core platform API reporting enabled, enforcing=false
+12-29 03:51:59.220  7145  7145 W app_process: type=1400 audit(0.0:106): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8239 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-29 03:51:59.220  7145  7145 I chatty  : uid=2000(shell) app_process identical 1 line
+12-29 03:51:59.220  7145  7145 W app_process: type=1400 audit(0.0:108): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8239 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-29 03:51:59.268  7145  7145 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-29 03:51:59.268  7145  7145 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-29 03:51:59.271  7145  7145 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-29 03:51:59.272  7145  7145 I app_process: The ClassLoaderContext is a special shared library.
+12-29 03:51:59.277  7145  7145 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-29 03:51:59.279  7145  7145 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-29 03:51:59.280  7145  7145 W Monkey  : args: [-p, com.griffinrogersilver.bohemianparis, -c, android.intent.category.LAUNCHER, 1]
+12-29 03:51:59.280  7145  7145 W Monkey  :  arg: "-p"
+12-29 03:51:59.280  7145  7145 W Monkey  :  arg: "com.griffinrogersilver.bohemianparis"
+12-29 03:51:59.280  7145  7145 W Monkey  :  arg: "-c"
+12-29 03:51:59.280  7145  7145 W Monkey  :  arg: "android.intent.category.LAUNCHER"
+12-29 03:51:59.280  7145  7145 W Monkey  :  arg: "1"
+12-29 03:51:59.280  7145  7145 W Monkey  : data="com.griffinrogersilver.bohemianparis"
+12-29 03:51:59.280  7145  7145 W Monkey  : data="android.intent.category.LAUNCHER"
+12-29 03:51:57.648   494   528 I chatty  : uid=1000(system) android.io identical 2 lines
+12-29 03:51:57.649   494   528 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-29 03:51:59.289   494   535 W BroadcastQueue: Skipping deliver [background] BroadcastRecord{f851733 u-1 android.net.conn.CONNECTIVITY_CHANGE} to ReceiverList{d2e9af0 7145 (unknown name)/2000/u-1 remote:806f26d}: process gone or crashing
+12-29 03:51:59.292   494  1896 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.griffinrogersilver.bohemianparis/com.godot.game.GodotAppLauncher} from uid 2000
+12-29 03:51:59.292   494   529 D EventSequenceValidator: inc AccIntentStartedEvents to 2
+12-29 03:51:59.294   417   417 I perfetto: ing_service_impl.cc:758 Configured tracing session 12, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-29 03:51:59.294   416   416 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=12)
+12-29 03:51:59.296  7145  7145 I Monkey  : Events injected: 1
+12-29 03:51:59.296   494   529 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10168; state: DISABLED
+12-29 03:51:59.297   494   536 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10168; state: ENABLED
+12-29 03:51:59.300   287   287 D Zygote  : Forked child process 7163
+12-29 03:51:59.302  7145  7145 I Monkey  : ## Network stats: elapsed time=9ms (0ms mobile, 0ms wifi, 9ms not connected)
+12-29 03:51:59.302   494   536 I ActivityManager: Start proc 7163:com.griffinrogersilver.bohemianparis/u0a168 for pre-top-activity {com.griffinrogersilver.bohemianparis/com.godot.game.GodotAppLauncher}
+12-29 03:51:59.302  7145  7145 I app_process: System.exit called, status: 0
+12-29 03:51:59.302  7145  7145 I AndroidRuntime: VM exiting with result code 0.
+12-29 03:51:59.319   416   416 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+12-29 03:51:59.543     0     0 W perfetto: enabled ftrace
+12-29 03:51:59.330  7163  7163 I r.bohemianpari: Late-enabling -Xcheck:jni
+12-29 03:51:59.355  7163  7163 I r.bohemianpari: Unquickening 12 vdex files!
+12-29 03:51:59.360  7163  7163 W r.bohemianpari: Unexpected CPU variant for X86 using defaults: x86_64
+12-29 03:51:59.654     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7173 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:51:59.489   394   409 I adbd    : jdwp connection from 7163
+12-29 03:51:59.618   494   529 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw392dp w392dp h750dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2280) mAppBounds=Rect(0, 0 - 1080, 2148) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.438} unchanged for IME proc com.google.android.inputmethod.latin
+12-29 03:51:59.619   494   529 I ActivityTaskManager: Config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w781dp h362dp 440dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2280, 1080) mAppBounds=Rect(0, 0 - 2148, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.473}
+12-29 03:51:59.624   494   529 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw392dp w392dp h750dp 440dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2280) mAppBounds=Rect(0, 0 - 1080, 2148) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.438} unchanged for IME proc com.google.android.inputmethod.latin
+12-29 03:51:59.624   494   529 I WindowManager: Override config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w781dp h362dp 440dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2280, 1080) mAppBounds=Rect(0, 0 - 2148, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.473} for displayId=0
+12-29 03:51:59.642   494   529 V ActivityTaskManager: Sending to IME proc com.google.android.inputmethod.latin new config {1.0 310mcc260mnc [en_US] ldltr sw392dp w781dp h362dp 440dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2280, 1080) mAppBounds=Rect(0, 0 - 2148, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.473}
+12-29 03:51:59.645   494   529 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw392dp w781dp h362dp 440dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2280, 1080) mAppBounds=Rect(0, 0 - 2148, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.473} unchanged for IME proc com.google.android.inputmethod.latin
+12-29 03:51:59.646   494   529 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{ac6920 u0 com.android.systemui.ImageWallpaper}, surfaceController Surface(name=com.android.systemui.ImageWallpaper)/@0x2bdfb7f
+12-29 03:51:59.655   494   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-29 03:51:59.656   494   535 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-29 03:51:59.659  1581  1581 W GoogleInputMethodService: GoogleInputMethodService.onConfigurationChanged():1401 onConfigurationChanged() : NewConfig = {1.0 310mcc260mnc [en_US] ldltr sw392dp w781dp h362dp 440dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2280, 1080) mAppBounds=Rect(0, 0 - 2148, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.1 s.491}
+12-29 03:51:59.659  1581  1581 W KeyboardModeManager: KeyboardModeManager.reloadOrientationAwareData():457 reloadOrientationAwareData() : orientation = 2
+12-29 03:51:59.663  1581  1581 W KeyboardModeManager: KeyboardModeManager.setInputView():302 setInputView() : inputView = null
+12-29 03:51:59.664  1581  1581 I GoogleInputMethodService: GoogleInputMethodService.initializeKeyboardTheme():1171 Apply keyboard theme: theme_border_stylesheet_googleblue_materiallight_assets:theme_package_metadata_google_blue_light.binarypb_land
+12-29 03:51:59.664  1581  1581 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:392
+12-29 03:51:59.665  1581  1581 I chatty  : uid=10134(com.google.android.inputmethod.latin) identical 4 lines
+12-29 03:51:59.665  1581  1581 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:392
+12-29 03:51:59.687  1581  1581 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():128 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-29 03:51:59.723  1581  1581 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-29 03:51:59.737   709   709 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-29 03:51:59.760   494   529 I InputManager-JNI: Viewport [0] to add: local:8141241408256768, isActive: true
+12-29 03:51:59.761   494   590 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO | 
+12-29 03:51:59.761   494   590 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 03:51:59.761   494   590 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 03:51:59.761   494   590 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 03:51:59.761   494   590 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 03:51:59.761   494   590 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 03:51:59.761   494   590 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 03:51:59.761   494   590 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 03:51:59.761   494   590 I InputReader: Device reconfigured: id=4, name='virtio_input_multi_touch_1', size 1080x2280, orientation 1, mode 1, display id 0
+12-29 03:51:59.761   494   590 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 03:51:59.761   494   590 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 03:51:59.761   494   590 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-29 03:51:59.793  1581  1581 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:392
+12-29 03:51:59.793  1581  1581 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:392
+12-29 03:51:59.833  7163  7163 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-29 03:51:59.833  7163  7163 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-29 03:51:59.859   709  1638 D HostConnection: HostConnection::get() New Host Connection established 0x777f3bcabd90, tid 1638
+12-29 03:51:59.862   709  1638 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-29 03:51:59.865   709  1638 D EGL_emulation: eglCreateContext: 0x777f2bcdfca0: maj 3 min 0 rcv 3
+12-29 03:51:59.866   709  1638 D EGL_emulation: eglMakeCurrent: 0x777f2bcdfca0: ver 3 0 (tinfo 0x777ecbcc5880) (first time)
+12-29 03:51:59.870  7163  7194 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-29 03:51:59.874  7163  7194 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-29 03:51:59.876  7163  7194 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-29 03:51:59.880  1379  7190 I Vision  : Requesting optional module download of ocr.
+12-29 03:51:59.880  1379  7190 I Vision  : Checking for download completion for 334345 -- ocr
+12-29 03:51:59.901  7163  7163 D GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-29 03:51:59.902  7163  7163 D GodotActivity: Launch intent Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.griffinrogersilver.bohemianparis/com.godot.game.GodotAppLauncher } with parameters []
+12-29 03:51:59.919  7163  7163 V GodotActivity: Creating new Godot fragment instance.
+12-29 03:51:59.921   709   709 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-29 03:51:59.922   709   709 I OpaEnabledReceiver: Dispatching OPA eligble = false; AGSA = true; OPA enabled = false
+12-29 03:51:59.923   709   709 I OpaLayout: Setting opa enabled to false
+12-29 03:51:59.923   709   709 I OpaLayout: Setting opa enabled to false
+12-29 03:51:59.923   709   844 D EglHelper: createEglContext start
+12-29 03:51:59.931   709   844 D EGL_emulation: eglCreateContext: 0x777f2bce2480: maj 3 min 0 rcv 3
+12-29 03:51:59.931   709   844 D EglHelper: createEglContext done
+12-29 03:51:59.932   709   844 D EglHelper: createEglSurface start
+12-29 03:51:59.946   709   844 D EglHelper: createEglSurface done
+12-29 03:51:59.968  7163  7163 V Godot   : Initializing Godot plugin registry
+12-29 03:51:59.992  7163  7163 I GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+12-29 03:51:59.993  7163  7163 V Godot   : InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-29 03:52:00.014  7163  7163 V Godot   : Godot native layer initialization completed: true
+12-29 03:52:00.014  7163  7163 V Godot   : Setting up native layer with params: [--xr-mode, off, --fullscreen]
+12-29 03:52:00.036  7163  7163 V Godot   : Godot native layer setup completed
+12-29 03:52:00.036  7163  7163 V Godot   : OnInitRenderView: GodotFragment{6d32b7f} (d1068d45-da13-413b-aa8f-4092f83f7f8a id=0x7f07002c)
+12-29 03:52:00.048  7163  7163 D Godot   : Render view should be transparent: false
+12-29 03:52:00.048  7163  7163 D Godot   : renderingDevice: opengl3 (ProjectSettings)
+12-29 03:52:00.048  7163  7163 D Godot   : 			renderer: gl_compatibility (ProjectSettings)
+12-29 03:52:00.064   709   709 D KeyguardClockSwitch: Updating clock: 352
+12-29 03:52:00.065   709   709 D KeyguardClockSwitch: Updating clock: 352
+12-29 03:52:00.073  7163  7163 V Godot   : OnStart: GodotFragment{6d32b7f} (d1068d45-da13-413b-aa8f-4092f83f7f8a id=0x7f07002c)
+12-29 03:52:00.075  7163  7163 V Godot   : OnResume: GodotFragment{6d32b7f} (d1068d45-da13-413b-aa8f-4092f83f7f8a id=0x7f07002c)
+12-29 03:52:00.254  7163  7192 D HostConnection: HostConnection::get() New Host Connection established 0x777f3bc723d0, tid 7192
+12-29 03:52:00.260   494  1157 V WindowManager: nav_input_consumer created.
+12-29 03:52:00.367  7163  7192 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-29 03:52:00.394   163   163 I hwservicemanager: getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device manifest.
+12-29 03:52:00.408  7163  7198 D HostConnection: HostConnection::get() New Host Connection established 0x777f3bc72010, tid 7198
+12-29 03:52:00.412  7163  7192 D EGL_emulation: eglCreateContext: 0x777f2bcfc3c0: maj 3 min 0 rcv 3
+12-29 03:52:00.413  7163  7192 D EGL_emulation: eglMakeCurrent: 0x777f2bcfc3c0: ver 3 0 (tinfo 0x777ecbcbacc0) (first time)
+12-29 03:52:00.421  7163  7198 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-29 03:52:00.423  7163  7198 W RegularContextFactory: creating OpenGL ES 3.0 context :
+12-29 03:52:00.425  7163  7198 D EGL_emulation: eglCreateContext: 0x777f2bcfb4a0: maj 3 min 0 rcv 3
+12-29 03:52:00.474   163   163 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-29 03:52:00.474  7163  7192 I Gralloc4: mapper 4.x is not supported
+12-29 03:52:00.475  7163  7192 D HostConnection: createUnique: call
+12-29 03:52:00.476  7163  7192 D HostConnection: HostConnection::get() New Host Connection established 0x777f3bc71e90, tid 7192
+12-29 03:52:00.535  7163  7198 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-29 03:52:00.558  7163  7198 D EGL_emulation: eglMakeCurrent: 0x777f2bcfb4a0: ver 3 0 (tinfo 0x777ecbcbabd0) (first time)
+12-29 03:52:00.862     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7202 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:00.655  7163  7198 I godot   : Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+12-29 03:52:00.812  2001  2463 I PBSessionCacheImpl: Deleted sessionId[8802289584751092] from persistence.
+12-29 03:52:00.830  2001  2274 W SearchServiceCore: Abort, client detached.
+12-29 03:52:00.975  7163  7198 I godot   : 1: 
+12-29 03:52:00.975  7163  7198 E godot   : ERROR: SceneShaderGLES3: Program linking failed:
+12-29 03:52:00.975  7163  7198 E godot   : Fragment shader active uniforms exceed GL_MAX_FRAGMENT_UNIFORM_VECTORS (261)
+12-29 03:52:00.975  7163  7198 E godot   : 
+12-29 03:52:00.975  7163  7198 E godot   :    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:275)
+12-29 03:52:00.975  7163  7198 E godot   : ERROR: Method/function failed.
+12-29 03:52:00.975  7163  7198 E godot   :    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:477)
+12-29 03:52:00.976  7163  7198 E godot   : WARNING: shader failed to compile, unable to bind shader.
+12-29 03:52:00.976  7163  7198 E godot   :    at: _version_bind_shader (./drivers/gles3/shader_gles3.h:217)
+12-29 03:52:00.979  7163  7198 I godot   : OpenGL API OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1) - Compatibility - Using Device: Google (Google Inc.) - Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-29 03:52:00.981   494  1157 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-29 03:52:00.981   494  1157 I chatty  : uid=1000(system) Binder:494_C identical 2 lines
+12-29 03:52:00.981   494  1157 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-29 03:52:00.981  7163  7198 D r.bohemianpari: PlayerBase::PlayerBase()
+12-29 03:52:00.981  7163  7198 D r.bohemianpari: TrackPlayerBase::TrackPlayerBase()
+12-29 03:52:00.981  7163  7198 I libOpenSLES: Emulating old channel mask behavior (ignoring positional mask 0x3, using default mask 0x3 based on channel count of 2)
+12-29 03:52:00.982   378  6737 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000104) and output flags (00000002)
+12-29 03:52:00.982   378  6737 D AudioFlinger: Client defaulted notificationFrames to 882 for frameCount 1956
+12-29 03:52:00.982   378  6737 D AF::TrackHandle: OpPlayAudio: track:60 usage:1 not muted
+12-29 03:52:00.983  7163  7198 D AudioTrack: createTrack_l(0): AUDIO_OUTPUT_FLAG_FAST denied by server; frameCount 0 -> 1956
+12-29 03:52:00.984   378  6737 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-29 03:52:00.984   378  6737 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-29 03:52:00.984  7163  7198 I godot   : 
+12-29 03:52:00.984   494  1157 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-29 03:52:01.057   494   534 D ArtManagerInternalImpl: /data/misc/iorapd/com.griffinrogersilver.bohemianparis/7/com.godot.game.GodotAppLauncher/compiled_traces/compiled_trace.pb doesn't exist
+12-29 03:52:01.057   494   529 D EventSequenceValidator: dec AccIntentStartedEvents to 1
+12-29 03:52:01.058   494   534 I ActivityTaskManager: Displayed com.griffinrogersilver.bohemianparis/com.godot.game.GodotAppLauncher: +1s764ms
+12-29 03:52:01.073   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(34)
+12-29 03:52:01.355   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(25)
+12-29 03:52:01.445   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(57)
+12-29 03:52:01.968     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7210 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:02.517  7163  7198 V Godot   : OnGodotSetupCompleted
+12-29 03:52:02.555  7163  7198 I godot   : BP: pad replay with 1 presses
+12-29 03:52:02.590  7163  7198 V Godot   : OnGodotMainLoopStarted
+12-29 03:52:02.597   494   534 I ActivityTaskManager: Fully drawn com.griffinrogersilver.bohemianparis/com.godot.game.GodotAppLauncher: +3s304ms
+12-29 03:52:02.610   494  1892 V WindowManager: nav_input_consumer dismissed.
+12-29 03:52:02.993     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7213 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:03.446  7163  7198 I godot   : BP: title button at (380.0, 155.0): Continue your life
+12-29 03:52:04.066     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7216 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:03.984   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(21)
+12-29 03:52:03.987   494  1903 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-29 03:52:04.012   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(6)
+12-29 03:52:04.296   416   416 I perfetto: probes_producer.cc:329  Producer stop (id=12)
+12-29 03:52:04.297   416   416 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-29 03:52:04.297   417   417 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-29 03:52:04.298   417   417 I perfetto: ng_service_impl.cc:1948 Tracing session 12 ended, total sessions:0
+12-29 03:52:04.522     0     0 W perfetto: disabled ftrace
+12-29 03:52:04.478   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(15)
+12-29 03:52:04.640   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(89)
+12-29 03:52:04.865   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(78)
+12-29 03:52:05.101     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7219 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:05.285   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(17)
+12-29 03:52:05.550   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(38)
+12-29 03:52:05.809   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(8)
+12-29 03:52:05.838   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(5)
+12-29 03:52:06.169     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7222 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:06.183   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(22)
+12-29 03:52:06.204  7163  7198 I godot   : BP: pad A focus=Continue your life running=false ui_lock=0
+12-29 03:52:06.269   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(22)
+12-29 03:52:06.288  7163  7198 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-29 03:52:06.347   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(44)
+12-29 03:52:07.199     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7225 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:07.476  5232  5266 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+12-29 03:52:07.476  5232  5232 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
+12-29 03:52:07.477  5232  5232 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+12-29 03:52:07.477  5232  5232 I Dialer  : VvmTaskReceiver - task received
+12-29 03:52:07.477  5232  5232 I Dialer  : VvmTaskReceiver - TaskExecutor already running
+12-29 03:52:07.477  5232  5232 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+12-29 03:52:07.477  5232  5232 I Dialer  : RetryPolicy - retry #4 for com.android.voicemail.impl.ActivationTask@e326976 queued, executing in 5000
+12-29 03:52:07.477  5232  5232 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@e326976 added
+12-29 03:52:07.477  5232  5232 I Dialer  : VvmTaskExecutor - minimal wait time:5000
+12-29 03:52:07.477  5232  5232 I Dialer  : VvmTaskExecutor - sleep for 5000 millis
+12-29 03:52:08.230     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7228 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:08.626   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(27)
+12-29 03:52:08.829   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(41)
+12-29 03:52:09.266     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7231 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:09.091   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(25)
+12-29 03:52:09.158   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(5)
+12-29 03:52:09.225   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(4)
+12-29 03:52:09.858   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(74)
+12-29 03:52:09.897  1379  7235 I Vision  : Requesting optional module download of ocr.
+12-29 03:52:09.897  1379  7235 I Vision  : Checking for download completion for 344362 -- ocr
+12-29 03:52:09.925   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(34)
+12-29 03:52:10.015  7163  7198 I godot   : BP: fps=9 running=true ui_lock=0 cpu_ms=100.1 physics_ms=0.0 draws=97 view=(760.0, 360.0) player=(56.0, 88.0)
+12-29 03:52:10.060   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(1)
+12-29 03:52:10.298     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7236 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:11.326     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7239 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:11.253   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(28)
+12-29 03:52:11.430   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(32)
+12-29 03:52:11.695   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(16)
+12-29 03:52:11.894   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(25)
+12-29 03:52:12.359     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7242 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:12.234   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(33)
+12-29 03:52:12.325   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(54)
+12-29 03:52:12.479   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(36)
+12-29 03:52:12.513  5232  5266 I Dialer  : VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@e326976
+12-29 03:52:12.513  5232  5266 I Dialer  : PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0} already migrated
+12-29 03:52:12.525  5801  5818 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+12-29 03:52:12.526  5232  5266 I Dialer  : VvmActivationTask - VVM content provider configured - vvm_type_cvvm
+12-29 03:52:12.526  5232  5266 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
+12-29 03:52:12.529  5801  5818 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+12-29 03:52:12.533  1027  1286 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-29 03:52:12.534  1027  1286 D SmsNumberUtils: destAddr is not formatted.
+12-29 03:52:12.534  1027  1286 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-29 03:52:12.656   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(15)
+12-29 03:52:12.811   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(2)
+12-29 03:52:13.398     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7245 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:13.652   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(49)
+12-29 03:52:14.094   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(35)
+12-29 03:52:14.469     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7248 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:14.294   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(44)
+12-29 03:52:14.449   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(20)
+12-29 03:52:14.700   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(27)
+12-29 03:52:14.751   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(30)
+12-29 03:52:14.945   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(40)
+12-29 03:52:15.091  7163  7198 I godot   : BP: fps=11 running=true ui_lock=0 cpu_ms=87.3 physics_ms=0.2 draws=94 view=(760.0, 360.0) player=(56.0, 88.0)
+12-29 03:52:15.514     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7251 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:15.298   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(32)
+12-29 03:52:15.696   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(52)
+12-29 03:52:15.852   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(23)
+12-29 03:52:16.069   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(49)
+12-29 03:52:16.095   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(7)
+12-29 03:52:16.555     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7254 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:16.513   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(24)
+12-29 03:52:16.694   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(88)
+12-29 03:52:17.590     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7257 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:17.150   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(88)
+12-29 03:52:18.173   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(25)
+12-29 03:52:18.315   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(62)
+12-29 03:52:18.628     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7260 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:18.648   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(20)
+12-29 03:52:18.737   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(21)
+12-29 03:52:19.200   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(40)
+12-29 03:52:19.712     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7263 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:19.912  1379  7267 I Vision  : Requesting optional module download of ocr.
+12-29 03:52:19.912  1379  7267 I Vision  : Checking for download completion for 354376 -- ocr
+12-29 03:52:20.070  7163  7198 I godot   : BP: pad replay done running=true day=1 scene=seine
+12-29 03:52:20.144  7163  7198 I godot   : BP: fps=11 running=true ui_lock=0 cpu_ms=89.9 physics_ms=0.1 draws=95 view=(760.0, 360.0) player=(56.0, 88.0)
+12-29 03:52:20.240   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(3)
+12-29 03:52:20.340   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(19)
+12-29 03:52:20.373   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(1)
+12-29 03:52:20.746     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7268 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-29 03:52:20.574   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(2)
+12-29 03:52:20.838   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(41)
+12-29 03:52:22.454   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(55)
+12-29 03:52:22.644  2902  3195 I CarrierServices: [83] drv.a: (PEv2-SM): DisabledState: event Timeout
+12-29 03:52:23.162   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(19)
+12-29 03:52:23.870   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(39)
+12-29 03:52:24.059   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(34)
+12-29 03:52:24.091   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(2)
+12-29 03:52:24.278   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(54)
+12-29 03:52:24.304   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(11)
+12-29 03:52:24.544   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(81)
+12-29 03:52:24.765   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(17)
+12-29 03:52:24.832   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(35)
+12-29 03:52:25.023   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(13)
+12-29 03:52:25.075   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(26)
+12-29 03:52:25.138  7163  7198 I godot   : BP: fps=10 running=true ui_lock=0 cpu_ms=91.4 physics_ms=0.0 draws=94 view=(760.0, 360.0) player=(56.0, 88.0)
+12-29 03:52:25.939   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(15)
+12-29 03:52:26.109   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(26)
+12-29 03:52:26.175   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(34)
+12-29 03:52:26.353   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(44)
+12-29 03:52:26.564   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(44)
+12-29 03:52:26.599   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(17)
+12-29 03:52:26.686   163   163 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-29 03:52:26.686  7273  7273 I Gralloc4: mapper 4.x is not supported
+12-29 03:52:26.693  7273  7273 D HostConnection: createUnique: call
+12-29 03:52:26.698  7273  7273 D HostConnection: HostConnection::get() New Host Connection established 0x71c890825950, tid 7273
+12-29 03:52:26.717  7273  7273 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-29 03:52:27.040   378   449 D AudioFlinger: mixer(0x78a5225b5040) throttle end: throttle time(14)
+12-29 03:52:27.313     0     0 D logd    : logdr: UID=2000 GID=2000 PID=7275 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns

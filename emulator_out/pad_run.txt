@@ -1,0 +1,72 @@
+12-29 03:50:16.361  6766  6800 I godot   : BP: pad replay with 26 presses
+12-29 03:50:17.223  6766  6800 I godot   : BP: title button at (380.0, 169.0): Begin
+12-29 03:50:19.972  6766  6800 I godot   : BP: pad A focus=Begin running=false ui_lock=0
+12-29 03:50:20.045  6766  6800 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-29 03:50:22.494  6766  6800 I godot   : BP: fps=8 running=false ui_lock=1 cpu_ms=124.6 physics_ms=0.0 draws=100 view=(760.0, 360.0) player=-
+12-29 03:50:25.655  6766  6800 I godot   : BP: pad A focus=Pull it out running=false ui_lock=1
+12-29 03:50:25.750  6766  6800 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-29 03:50:27.583  6766  6800 I godot   : BP: fps=8 running=false ui_lock=1 cpu_ms=115.2 physics_ms=0.0 draws=98 view=(760.0, 360.0) player=-
+12-29 03:50:28.771  6766  6800 I godot   : BP: pad A focus=Give him three running=false ui_lock=1
+12-29 03:50:28.881  6766  6800 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-29 03:50:32.634  6766  6800 I godot   : BP: pad A focus=Wipe it with your sleeve running=false ui_lock=1
+12-29 03:50:32.738  6766  6800 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-29 03:50:33.588  6766  6800 I godot   : BP: fps=6 running=false ui_lock=1 cpu_ms=164.4 physics_ms=3.9 draws=89 view=(760.0, 360.0) player=-
+12-29 03:50:34.796  6766  6800 I godot   : BP: pad A focus=Wipe it with your sleeve running=false ui_lock=1
+12-29 03:50:34.885  6766  6800 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-29 03:50:36.912  6766  6800 I godot   : BP: pad A focus=Wipe it with your sleeve running=false ui_lock=1
+12-29 03:50:37.004  6766  6800 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-29 03:50:38.773  6766  6800 I godot   : BP: fps=9 running=false ui_lock=1 cpu_ms=112.6 physics_ms=0.1 draws=37 view=(760.0, 360.0) player=-
+12-29 03:50:38.918  6766  6800 I godot   : BP: pad A focus=Wipe it with your sleeve running=false ui_lock=1
+12-29 03:50:39.000  6766  6800 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-29 03:50:40.976  6766  6800 I godot   : BP: pad A focus=Take it somewhere dry running=false ui_lock=1
+12-29 03:50:41.087  6766  6800 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-29 03:50:43.814  6766  6800 I godot   : BP: fps=9 running=false ui_lock=1 cpu_ms=108.8 physics_ms=0.2 draws=26 view=(760.0, 360.0) player=-
+12-29 03:50:44.063  6766  6800 I godot   : BP: pad A focus=Give it to her running=false ui_lock=1
+12-29 03:50:44.154  6766  6800 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-29 03:50:47.115  6766  6800 I godot   : BP: pad A focus=Look at them running=false ui_lock=1
+12-29 03:50:47.206  6766  6800 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-29 03:50:48.814  6766  6800 I godot   : BP: fps=9 running=false ui_lock=1 cpu_ms=107.2 physics_ms=0.0 draws=40 view=(760.0, 360.0) player=-
+12-29 03:50:50.181  6766  6800 I godot   : BP: pad A focus=A bill for paint running=false ui_lock=1
+12-29 03:50:50.263  6766  6800 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-29 03:50:53.256  6766  6800 I godot   : BP: pad A focus=Go and find out running=false ui_lock=1
+12-29 03:50:53.332  6766  6800 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-29 03:50:53.918  6766  6800 I godot   : BP: fps=9 running=false ui_lock=1 cpu_ms=105.2 physics_ms=8.0 draws=22 view=(760.0, 360.0) player=-
+12-29 03:50:57.295  6766  6800 I godot   : BP: pad A focus=Begin running=false ui_lock=1
+12-29 03:50:57.399  6766  6800 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-29 03:51:00.307  6766  6800 I godot   : BP: fps=5 running=true ui_lock=1 cpu_ms=125.1 physics_ms=0.0 draws=97 view=(760.0, 360.0) player=(56.0, 88.0)
+12-29 03:51:05.461  6766  6800 I godot   : BP: fps=8 running=true ui_lock=1 cpu_ms=130.6 physics_ms=0.1 draws=97 view=(760.0, 360.0) player=(56.0, 88.0)
+12-29 03:51:06.800  6766  6800 I godot   : BP: pad A focus=Turn the page running=true ui_lock=1
+12-29 03:51:06.919  6766  6800 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-29 03:51:09.961  6766  6800 I godot   : BP: pad A focus=Turn the page running=true ui_lock=1
+12-29 03:51:10.098  6766  6800 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-29 03:51:10.658  6766  6800 I godot   : BP: fps=8 running=true ui_lock=1 cpu_ms=131.1 physics_ms=14.9 draws=101 view=(760.0, 360.0) player=(56.0, 88.0)
+12-29 03:51:13.175  6766  6800 I godot   : BP: pad A focus=Gentle running=true ui_lock=1
+12-29 03:51:13.316  6766  6800 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-29 03:51:15.958  6766  6800 I godot   : BP: fps=7 running=true ui_lock=1 cpu_ms=130.5 physics_ms=0.0 draws=104 view=(760.0, 360.0) player=(56.0, 88.0)
+12-29 03:51:16.371  6766  6800 I godot   : BP: pad A focus=Begin running=true ui_lock=1
+12-29 03:51:16.502  6766  6800 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-29 03:51:20.438  6766  6800 I godot   : BP: pad RIGHT focus=<Object#null> running=true ui_lock=0
+12-29 03:51:20.531  6766  6800 I godot   : BP: input Joypad Button 14 (D-pad Right), Pressure: 1.0
+12-29 03:51:20.891  6766  6800 I godot   : BP: pad RIGHT focus=<Object#null> running=true ui_lock=0
+12-29 03:51:20.974  6766  6800 I godot   : BP: input Joypad Button 14 (D-pad Right), Pressure: 1.0
+12-29 03:51:20.974  6766  6800 I godot   : BP: fps=11 running=true ui_lock=0 cpu_ms=97.3 physics_ms=0.1 draws=93 view=(760.0, 360.0) player=(56.0, 88.0)
+12-29 03:51:21.339  6766  6800 I godot   : BP: pad RIGHT focus=<Object#null> running=true ui_lock=0
+12-29 03:51:21.423  6766  6800 I godot   : BP: input Joypad Button 14 (D-pad Right), Pressure: 1.0
+12-29 03:51:21.797  6766  6800 I godot   : BP: pad RIGHT focus=<Object#null> running=true ui_lock=0
+12-29 03:51:21.890  6766  6800 I godot   : BP: input Joypad Button 14 (D-pad Right), Pressure: 1.0
+12-29 03:51:23.849  6766  6800 I godot   : BP: pad Y focus=<Object#null> running=true ui_lock=0
+12-29 03:51:23.932  6766  6800 I godot   : BP: input Joypad Button 3 (Top Action, Sony Triangle, Xbox Y, Nintendo X), Pressure: 1.0
+12-29 03:51:26.544  6766  6800 I godot   : BP: fps=6 running=true ui_lock=1 cpu_ms=154.3 physics_ms=0.0 draws=122 view=(760.0, 360.0) player=(56.0, 88.0)
+12-29 03:51:29.268  6766  6800 I godot   : BP: pad B focus= running=true ui_lock=1
+12-29 03:51:29.459  6766  6800 I godot   : BP: input Joypad Button 1 (Right Action, Sony Circle, Xbox B, Nintendo A), Pressure: 1.0
+12-29 03:51:32.395  6766  6800 I godot   : BP: pad START focus=<Object#null> running=true ui_lock=0
+12-29 03:51:32.469  6766  6800 I godot   : BP: input Joypad Button 6 (Start, Xbox Menu, Nintendo +), Pressure: 1.0
+12-29 03:51:32.513  6766  6800 I godot   : BP: fps=11 running=true ui_lock=1 cpu_ms=82.6 physics_ms=0.1 draws=91 view=(760.0, 360.0) player=(56.0, 88.0)
+12-29 03:51:35.538  6766  6800 I godot   : BP: pad B focus=Slow running=true ui_lock=1
+12-29 03:51:35.683  6766  6800 I godot   : BP: input Joypad Button 1 (Right Action, Sony Circle, Xbox B, Nintendo A), Pressure: 1.0
+12-29 03:51:37.669  6766  6800 I godot   : BP: fps=11 running=true ui_lock=0 cpu_ms=84.3 physics_ms=0.1 draws=92 view=(760.0, 360.0) player=(56.0, 88.0)
+12-29 03:51:39.654  6766  6800 I godot   : BP: input Joypad Button 13 (D-pad Left), Pressure: 1.0
+12-29 03:51:40.880  6766  6800 I godot   : BP: table sat=(88.0, 123.0) walked=81
+12-29 03:51:42.682  6766  6800 I godot   : BP: fps=11 running=true ui_lock=0 cpu_ms=86.8 physics_ms=0.2 draws=88 view=(760.0, 360.0) player=(7.0, 120.0)
+12-29 03:51:42.865  6766  6800 I godot   : BP: pad replay done running=true day=1 scene=seine
+12-29 03:51:47.740  6766  6800 I godot   : BP: fps=12 running=true ui_lock=0 cpu_ms=76.0 physics_ms=0.1 draws=86 view=(760.0, 360.0) player=(7.0, 120.0)

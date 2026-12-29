@@ -1,0 +1,9 @@
+12-29 03:49:27.183  6273  6303 I godot   : BP: pad replay with 1 presses
+12-29 03:49:28.129  6273  6303 I godot   : BP: title button at (380.0, 155.0): Continue your life
+12-29 03:49:30.960  6273  6303 I godot   : BP: pad A focus=Continue your life running=false ui_lock=0
+12-29 03:49:31.046  6273  6303 I godot   : BP: input Joypad Button 0 (Bottom Action, Sony Cross, Xbox A, Nintendo B), Pressure: 1.0
+12-29 03:49:34.624  6273  6303 I godot   : BP: fps=11 running=true ui_lock=0 cpu_ms=88.6 physics_ms=0.1 draws=97 view=(760.0, 360.0) player=(56.0, 88.0)
+12-29 03:49:39.655  6273  6303 I godot   : BP: fps=11 running=true ui_lock=0 cpu_ms=110.8 physics_ms=0.1 draws=101 view=(760.0, 360.0) player=(56.0, 88.0)
+12-29 03:49:44.663  6273  6303 I godot   : BP: fps=10 running=true ui_lock=0 cpu_ms=95.9 physics_ms=0.0 draws=94 view=(760.0, 360.0) player=(56.0, 88.0)
+12-29 03:49:44.768  6273  6303 I godot   : BP: pad replay done running=true day=1 scene=seine
+12-29 03:49:49.712  6273  6303 I godot   : BP: fps=11 running=true ui_lock=0 cpu_ms=92.8 physics_ms=0.0 draws=92 view=(760.0, 360.0) player=(56.0, 88.0)
