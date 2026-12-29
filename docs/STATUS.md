@@ -7,6 +7,7 @@ journal is one calm page, a first life is shown round, and the street has room i
 
 | Item | State |
 |---|---|
+| Name | **A Portable Banquet** since 28 December 2026 (the owner's choice, after Hemingway's *A Moveable Feast*); *Bohemian Paris* before. Saves, the Android package id and the APK's file name keep the old name. |
 | Waiting on the owner | Creative choices #13, #14 and #16–26 (docs/CREATIVE_CHOICES.md): each has something built, and alternatives. |
 | Android | 0.5.0, a debug APK built and tested on an emulator in CI on every push to `main` (latest on the `apk-builds` branch). Since day 249 each build is also installed over the last version handed out, with a life begun in it, and the life has to be there. Not signed for the Play Store. See docs/ANDROID.md. |
 | New (day 250) | You can get up from the table. One calm journal; one goal on the screen; the first week opens one thing a day, with a friend for the first morning; Gentle, Honest or Hard; three choices, then More; ask the way to what's wrong; what a status means, said once; a page at bedtime; a gift and a challenge for each life; a wide pavement, people at their own hours, and the rest inside. |

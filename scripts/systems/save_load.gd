@@ -1,5 +1,6 @@
 extends RefCounted
-## JSON persistence in user:// (on Windows: %APPDATA%/Godot/app_userdata/Bohemian Paris).
+## JSON persistence in user:// (on Windows: %APPDATA%/Godot/app_userdata/Bohemian Paris:
+## the game's first name, kept in project.godot so that older saves are still found).
 
 const SAVE_PATH := "user://save.json"
 const UNLOCK_PATH := "user://unlocks.json"

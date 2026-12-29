@@ -1,4 +1,4 @@
-# Bohemian Paris — Android build (MVP)
+# A Portable Banquet — Android build (MVP)
 #
 # Builds a debug-signed APK (arm64 for phones, x86_64 for the emulator), installs it on an
 # Android emulator, launches it, presses controller buttons through the start screen, and
@@ -174,7 +174,7 @@ jobs:
           [ -d emulator_out ] && cp -r emulator_out /tmp/pub/ || true
           cd /tmp/pub
           cat > README.md <<EOS
-          # Latest Android build of Bohemian Paris
+          # Latest Android build of A Portable Banquet
 
           Built from ${GITHUB_SHA::7} on ${GITHUB_REF_NAME}, $(date -u +"%Y-%m-%d %H:%M UTC").
           Debug-signed APK; install by sideloading. This branch is force-pushed on every build.

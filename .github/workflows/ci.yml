@@ -1,4 +1,4 @@
-# Bohemian Paris CI
+# A Portable Banquet CI
 #
 # On every push and pull request: validate data/*.json and run the headless engine
 # test suite (tests/test_runner.tscn) in Godot. A red X on GitHub means a test failed.
@@ -164,7 +164,7 @@ jobs:
         with:
           tag_name: ${{ steps.ver.outputs.tag }}
           target_commitish: ${{ github.sha }}
-          name: Bohemian Paris ${{ steps.ver.outputs.tag }}
+          name: A Portable Banquet ${{ steps.ver.outputs.tag }}
           body_path: /tmp/release-notes.md
           files: export/*.zip
           generate_release_notes: true
