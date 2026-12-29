@@ -103,7 +103,7 @@ Godot copies found on this machine: `C:\Tools\godot\godot.exe` (used by the laun
 
 ### Controls
 
-`WASD`/arrows move · `E`/`Space` enter a door or talk · `J`/`Tab` journal · `1` `2` `3` game speed ·
+`WASD`/arrows move · `E`/`Space` enter a door or talk · `J`/`Tab` journal · `1`–`5` game speed (or `-` `+`) ·
 `P` pause · `M` mute · `F5` save · `F9` load · `Esc` close a menu, or open **Settings** (volumes, speed,
 large text, fullscreen, hints, weather effects, and **Controls…** to rebind the main keys and gamepad buttons).
 

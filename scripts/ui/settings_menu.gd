@@ -6,6 +6,7 @@ const Lives = preload("res://scripts/systems/lives.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const Keybinds = preload("res://scripts/systems/keybinds.gd")
 const Help = preload("res://scripts/systems/help.gd")
+const Pace = preload("res://scripts/systems/pace.gd")
 const HowHard = preload("res://scripts/systems/how_hard.gd")
 const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 const PATH := "user://settings.cfg"
@@ -50,8 +51,9 @@ func apply_all() -> void:
 		var idx := AudioServer.get_bus_index(b)
 		if idx >= 0:
 			AudioServer.set_bus_volume_db(idx, linear_to_db(maxf(0.0001, float(values[b]))))
+	Game.usual_speed = float(values["speed"])
 	if not Game.running:
-		Game.speed = int(values["speed"])
+		Game.speed = Game.usual_speed
 	large_text_changed.emit(bool(values["large_text"]))
 	Game.hints_enabled = bool(values["hints"])
 	Game.weather_fx_enabled = bool(values["weather_fx"])
@@ -90,24 +92,33 @@ func open_menu() -> void:
 		row.add_child(slider)
 		body.add_child(row)
 	var speed_row := HBoxContainer.new()
-	speed_row.add_child(UiKit.label("Default speed", 8))
-	for s in [1, 2, 4]:
-		var sp: int = s
-		var b := UiKit.button("×%d" % s, func(): set_value("speed", sp), 8)
-		b.disabled = int(values["speed"]) == s
+	speed_row.add_child(UiKit.label("The clock", 8))
+	for s in Pace.ALL.slice(1):      # stopping it is for the moment, not a setting
+		var sp := float(s[0])
+		var b := UiKit.button(String(s[1]), func(): set_value("speed", sp), 8)
+		b.disabled = is_equal_approx(Game.speed if Game.running else float(values["speed"]), sp)
 		speed_row.add_child(b)
 	body.add_child(speed_row)
-	body.add_child(_toggle("Large text", "large_text"))
+	# day 251: there were more switches than a screen has room for, and Resume had gone off the bottom
+	var scroll := ScrollContainer.new()
+	scroll.name = "Switches"
+	scroll.custom_minimum_size = Vector2(0, 118)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(list)
+	body.add_child(scroll)
+	list.add_child(_toggle("Large text", "large_text"))
 	if not OS.has_feature("mobile"):   # Android MVP: a phone is always full screen
-		body.add_child(_toggle("Fullscreen", "fullscreen"))
-	body.add_child(_toggle("Hints for new players", "hints"))
-	body.add_child(_toggle("Show the way (an arrow to your next goal)", "way"))
-	body.add_child(_toggle("Three choices first, then More", "short"))
-	body.add_child(_toggle("A page of your journal at bedtime", "night"))
-	body.add_child(_toggle("Weather effects (rain, snow, fog)", "weather_fx"))
-	body.add_child(_toggle("Choose how you paint and write (off: it's done for you)", "making"))
+		list.add_child(_toggle("Fullscreen", "fullscreen"))
+	list.add_child(_toggle("Hints for new players", "hints"))
+	list.add_child(_toggle("Show the way (an arrow to your next goal)", "way"))
+	list.add_child(_toggle("Three choices first, then More", "short"))
+	list.add_child(_toggle("A page of your journal at bedtime", "night"))
+	list.add_child(_toggle("Weather effects (rain, snow, fog)", "weather_fx"))
+	list.add_child(_toggle("Choose how you paint and write (off: it's done for you)", "making"))
 	if Game.running:
-		body.add_child(UiKit.button("Paris is %s:  %s" % [String(HowHard.level()["name"]).to_lower(), HowHard.level()["says"]], _cycle_hard, 9))
+		list.add_child(UiKit.button("Paris is %s:  %s" % [String(HowHard.level()["name"]).to_lower(), HowHard.level()["says"]], _cycle_hard, 9))
 	var extra := HBoxContainer.new()
 	extra.add_theme_constant_override("separation", 6)
 	extra.add_child(UiKit.button("Controls…", open_controls, 9))
@@ -255,6 +266,7 @@ func _toggle(label: String, key: String) -> CheckButton:
 	c.text = label
 	c.add_theme_font_size_override("font_size", 8)
 	c.button_pressed = bool(values[key])
+	c.mouse_filter = Control.MOUSE_FILTER_PASS      # a finger can drag the list
 	c.toggled.connect(func(on): set_value(key, on))
 	return c
 
@@ -262,7 +274,7 @@ func _toggle(label: String, key: String) -> CheckButton:
 func set_value(key: String, v) -> void:
 	values[key] = v
 	if key == "speed" and Game.running:
-		Game.speed = int(v)
+		Pace.choose(float(v))
 	apply_all()
 	save_settings()
 	if key == "speed":

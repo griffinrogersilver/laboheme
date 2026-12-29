@@ -1,7 +1,7 @@
 [
  {
   "title": "Living",
-  "text": "Walk the quarter with {move}, and go through doors and talk with {interact}. When one of the five bars in the corner is low, ask how you are ({how}): pick it, and an arrow shows you the way to something that helps. Rent's due every Monday. Your journal ({journal}) opens on the next thing to do."
+  "text": "Walk the quarter with {move}, and go through doors and talk with {interact}. When one of the five bars in the corner is low, ask how you are ({how}): pick it, and an arrow shows you the way to something that helps. Rent's due every Monday. Your journal ({journal}) opens on the next thing to do. The clock can be stopped, slowed or hurried with the buttons under it (LB and RB, and Back, on a pad). Stopped, you can still walk, read, talk and work: time passes only when you do something."
  },
  {
   "title": "Who you are",

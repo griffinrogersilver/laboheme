@@ -46,6 +46,7 @@ const EveningScreen = preload("res://scripts/ui/evening_screen.gd")
 const NailScreen = preload("res://scripts/ui/nail_screen.gd")
 const PaperScreen = preload("res://scripts/ui/paper_screen.gd")
 const FirstSteps = preload("res://scripts/systems/first_steps.gd")
+const Pace = preload("res://scripts/systems/pace.gd")
 const LifeCard = preload("res://scripts/ui/life_card.gd")
 const NightPage = preload("res://scripts/ui/night_page.gd")
 const Bedtime = preload("res://scripts/systems/bedtime.gd")
@@ -519,19 +520,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("journal"):
 		journal.open_journal()
-	elif event.is_action_pressed("speed_1"):
-		_set_speed(1)
-	elif event.is_action_pressed("speed_2"):
-		_set_speed(2)
-	elif event.is_action_pressed("speed_3"):
-		_set_speed(4)
 	elif event.is_action_pressed("pause"):
-		_set_speed(0 if Game.speed > 0 else 1)
-
-
-func _set_speed(s: int) -> void:
-	Game.speed = s
-	hud.refresh()
+		Pace.toggle()
+	else:
+		for i in range(1, 6):      # the keys 1 to 5; the shoulder buttons, - and + go down and up by one
+			if event.is_action_pressed("speed_%d" % i):
+				var key := event as InputEventKey
+				if key == null or key.physical_keycode in [KEY_MINUS, KEY_EQUAL]:
+					Pace.step(-1 if i == 1 else 1)
+				else:
+					Pace.choose(float(Pace.ALL[i][0]))
 
 
 func _on_large_text(on: bool) -> void:
