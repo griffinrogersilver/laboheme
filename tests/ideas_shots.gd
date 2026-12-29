@@ -791,6 +791,11 @@ func _trees() -> void:
 	main.settings.open_menu()
 	await _frames(4)
 	await _shot("ui_t_settings")
+	for b in main.settings.buttons():
+		if b is CheckButton:
+			b.grab_focus()
+	await _frames(4)
+	await _shot("ui_t_settings2")
 	main.settings.close_modal()
 	for id in Data.scenes:
 		main.world.load_scene(id)

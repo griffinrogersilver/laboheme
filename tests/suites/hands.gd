@@ -37,6 +37,7 @@ func run(tests: Node) -> void:
 	_signs(w, p)
 	_behind_the_trees(w, p)
 	_the_clock()
+	_settings_fit()
 	w.free()
 	await _a_place_is_kept()
 	Game.ui_lock = 0
@@ -300,6 +301,18 @@ func _trunk(w, foot: Vector2) -> int:
 		if tile == Vector2i(floori(foot.x / 16.0), floori((foot.y - 1.0) / 16.0)) and w.scene.blocks(foot + d):
 			bad += 1
 	return bad
+
+
+## Every page of the settings has to fit a phone's screen, Resume and all.
+func _settings_fit() -> void:
+	var menu = load("res://scripts/ui/settings_menu.gd").new()
+	t.add_child(menu)
+	Game.new_game("van_gogh")
+	Game.running = true
+	menu.open_menu()
+	t.check(menu.body.get_combined_minimum_size().y <= 336.0, "settings fit on the screen (%d of 360)" % int(menu.body.get_combined_minimum_size().y))
+	menu.close_modal()
+	menu.queue_free()
 
 
 func _the_clock() -> void:
