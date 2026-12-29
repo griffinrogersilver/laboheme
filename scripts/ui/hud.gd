@@ -8,6 +8,7 @@ const Plots = preload("res://scripts/systems/plots.gd")
 const Weather = preload("res://scripts/systems/weather.gd")
 const Keybinds = preload("res://scripts/systems/keybinds.gd")
 const ToastStack = preload("res://scripts/ui/toast_stack.gd")
+const PaceStrip = preload("res://scripts/ui/pace_strip.gd")
 const TimeHub = preload("res://scripts/ui/time_hub.gd")
 const StatHub = preload("res://scripts/ui/stat_hub.gd")
 const FirstSteps = preload("res://scripts/systems/first_steps.gd")
@@ -22,7 +23,7 @@ var stat_hub: StatHub
 var _name: Label
 var _era: Label
 var _money: Label
-var _speed: Label
+var _pace: Control       # stop, slower and faster, under the clock
 var _objectives: PanelContainer   # day 250: the one goal you're following, on a plate of its own
 var _goal_title: Label
 var _goal: Label
@@ -90,8 +91,7 @@ func _ready() -> void:
 	_name = UiKit.label("", 9, UiKit.GOLD)
 	_era = UiKit.label("")
 	_money = UiKit.label("")
-	_speed = UiKit.label("")
-	for l in [_name, _era, _money, _speed]:
+	for l in [_name, _era, _money]:
 		row.add_child(l)
 	_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
@@ -167,6 +167,8 @@ func _ready() -> void:
 
 	_time_hub = TimeHub.new()   # day 95: time, day and season live in the top-right hub
 	add_child(_time_hub)
+	_pace = PaceStrip.new()
+	add_child(_pace)
 
 	_toasts = ToastStack.new()
 	_anchor(_toasts, 1.0, 1.0, Rect2(-240, -130, ToastStack.WIDTH, 60))
@@ -193,7 +195,6 @@ func refresh() -> void:
 	_name.text = "%s · %s" % [Game.display_name, Game.career_title()]
 	_era.text = String(Data.era(Game.era_id).get("short", Game.era_id))
 	_money.text = "₣ %s" % Economy.fmt(Game.money)
-	_speed.text = "❚❚" if Game.speed == 0 else "▶".repeat(Game.speed)
 	_show_goal()
 	_show_tags()
 	_first_steps()
@@ -251,7 +252,7 @@ func _place_tags() -> void:
 
 ## Day 248: in a first life each part of the screen waits until it's needed (systems/first_steps.gd).
 func _first_steps() -> void:
-	for part in [[_money, "money"], [stat_hub, "needs"], [tags, "needs"], [_speed, "clock"], [_time_hub, "clock"], [_objectives, "objectives"], [_help, "help"]]:
+	for part in [[_money, "money"], [stat_hub, "needs"], [tags, "needs"], [_pace, "clock"], [_time_hub, "clock"], [_objectives, "objectives"], [_help, "help"]]:
 		(part[0] as Control).visible = not FirstSteps.hides(part[1])
 	_step_box.visible = FirstSteps.showing() and Game.way.is_empty()
 	_step.text = FirstSteps.text()

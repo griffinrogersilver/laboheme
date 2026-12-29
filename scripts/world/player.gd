@@ -23,7 +23,7 @@ func _ready() -> void:
 	camera.position_smoothing_enabled = true
 	camera.position_smoothing_speed = 8.0
 	add_child(camera)
-	z_index = 3
+	z_index = 2
 	refresh_look()
 
 

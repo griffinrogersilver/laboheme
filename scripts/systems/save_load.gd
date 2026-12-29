@@ -13,8 +13,8 @@ const FIELDS := [
 ]
 ## Game variables that are deliberately NOT saved (runtime only). Every other `var` in game.gd
 ## must be listed in FIELDS; a test fails otherwise, so new state can't be forgotten by saving.
-const RUNTIME_ONLY := ["running", "ui_lock", "sleep_quality", "_minute_accum", "weather_fx_enabled", "hints_enabled", "last_hint_at", "making_screens", "show_way", "way", "short_menus", "night_page"]
-const INT_FIELDS := ["day", "minute", "speed", "career_xp", "career_rank", "home_level", "rent_arrears", "stock"]
+const RUNTIME_ONLY := ["running", "usual_speed", "ui_lock", "sleep_quality", "_minute_accum", "weather_fx_enabled", "hints_enabled", "last_hint_at", "making_screens", "show_way", "way", "short_menus", "night_page"]
+const INT_FIELDS := ["day", "minute", "career_xp", "career_rank", "home_level", "rent_arrears", "stock"]
 
 
 # --- Save slots (day 78) -----------------------------------------------------------------

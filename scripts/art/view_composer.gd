@@ -461,7 +461,7 @@ static func _draw_items(img: Image, items: Array, cx: float, look: int, weather:
 			continue
 		if d < TOO_CLOSE and String(it["is"]) != "person" and String(it["is"]) != "with" and String(it["is"]) != "animal":
 			continue   # a lamp-post at your elbow would fill the picture
-		var pic: Image = (tex as Image).duplicate() if tex is Image else (tex as Texture2D).get_image()
+		var pic: Image = (tex as Image if tex is Image else (tex as Texture2D).get_image()).duplicate()   # it gets resized
 		if pic.get_format() != Image.FORMAT_RGBA8:
 			pic.convert(Image.FORMAT_RGBA8)
 		pic.resize(sw, sh, Image.INTERPOLATE_NEAREST)

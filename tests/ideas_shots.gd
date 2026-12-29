@@ -2,7 +2,7 @@ extends Node
 ## Days 240 on: the screens of the ten ideas as a player sees them. Needs a window (or "gl " in .try).
 ## Saves to res://screenshots/ui_*.png. A file named .shots with section names, one a line, narrows it.
 
-const SECTIONS := ["making", "legacy", "hunger", "table", "verdict", "bargain", "exhibition", "evenings", "first", "old", "journal", "street", "ways_in"]
+const SECTIONS := ["making", "legacy", "hunger", "table", "verdict", "bargain", "exhibition", "evenings", "first", "old", "journal", "street", "ways_in", "trees"]
 const MainScene = preload("res://scenes/main.tscn")
 const Notebook = preload("res://scripts/systems/notebook.gd")
 const Careers = preload("res://scripts/systems/careers.gd")
@@ -765,3 +765,41 @@ func _ways_in() -> void:
 	await _frames(4)
 	await _shot("ui_w_so_far")
 	main.night._done()
+
+
+## Day 251: behind, in front of and beside the trees, in every quarter that has them; and the clock stopped.
+func _trees() -> void:
+	const IM = preload("res://scripts/systems/input_mode.gd")
+	const Pace = preload("res://scripts/systems/pace.gd")
+	IM.mode = "touch"
+	await _start("van_gogh", "cafe", 11 * 60)
+	for spot in [["behind", Vector2(24, -14)], ["front", Vector2(24, 9)], ["beside", Vector2(38, -1)]]:
+		main.world.load_scene("seine")
+		main.world.rebuild()
+		var tree = main.world.tall_layer.get_children().filter(func(s): return s.texture.get_width() == 48)[1]
+		main.player.position = tree.position + spot[1]
+		main.player.camera.reset_smoothing()
+		await _frames(40)
+		await _shot("ui_t_%s" % spot[0])
+	Pace.choose(0.0)
+	await _frames(4)
+	await _shot("ui_t_paused")
+	Pace.choose(1.0)
+	IM.mode = "pad"
+	await _frames(4)
+	await _shot("ui_t_pad")
+	main.settings.open_menu()
+	await _frames(4)
+	await _shot("ui_t_settings")
+	main.settings.close_modal()
+	for id in Data.scenes:
+		main.world.load_scene(id)
+		main.world.rebuild()
+		var all: Array = main.world.tall_layer.get_children().filter(func(s): return s.texture.get_width() > 16)
+		if all.is_empty() or id == "seine":
+			continue
+		var one = all[all.size() / 2]
+		main.player.position = one.position + Vector2(one.texture.get_width() / 2.0 - 14.0, -13)
+		main.player.camera.reset_smoothing()
+		await _frames(40)
+		await _shot("ui_t_%s" % id)

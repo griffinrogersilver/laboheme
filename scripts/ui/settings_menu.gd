@@ -6,6 +6,7 @@ const Lives = preload("res://scripts/systems/lives.gd")
 const SaveLoad = preload("res://scripts/systems/save_load.gd")
 const Keybinds = preload("res://scripts/systems/keybinds.gd")
 const Help = preload("res://scripts/systems/help.gd")
+const Pace = preload("res://scripts/systems/pace.gd")
 const HowHard = preload("res://scripts/systems/how_hard.gd")
 const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 const PATH := "user://settings.cfg"
@@ -50,8 +51,9 @@ func apply_all() -> void:
 		var idx := AudioServer.get_bus_index(b)
 		if idx >= 0:
 			AudioServer.set_bus_volume_db(idx, linear_to_db(maxf(0.0001, float(values[b]))))
+	Game.usual_speed = float(values["speed"])
 	if not Game.running:
-		Game.speed = int(values["speed"])
+		Game.speed = Game.usual_speed
 	large_text_changed.emit(bool(values["large_text"]))
 	Game.hints_enabled = bool(values["hints"])
 	Game.weather_fx_enabled = bool(values["weather_fx"])
@@ -90,11 +92,11 @@ func open_menu() -> void:
 		row.add_child(slider)
 		body.add_child(row)
 	var speed_row := HBoxContainer.new()
-	speed_row.add_child(UiKit.label("Default speed", 8))
-	for s in [1, 2, 4]:
-		var sp: int = s
-		var b := UiKit.button("×%d" % s, func(): set_value("speed", sp), 8)
-		b.disabled = int(values["speed"]) == s
+	speed_row.add_child(UiKit.label("The clock", 8))
+	for s in Pace.ALL.slice(1):      # stopping it is for the moment, not a setting
+		var sp := float(s[0])
+		var b := UiKit.button(String(s[1]), func(): set_value("speed", sp), 8)
+		b.disabled = is_equal_approx(Game.speed if Game.running else float(values["speed"]), sp)
 		speed_row.add_child(b)
 	body.add_child(speed_row)
 	body.add_child(_toggle("Large text", "large_text"))
@@ -262,7 +264,7 @@ func _toggle(label: String, key: String) -> CheckButton:
 func set_value(key: String, v) -> void:
 	values[key] = v
 	if key == "speed" and Game.running:
-		Game.speed = int(v)
+		Pace.choose(float(v))
 	apply_all()
 	save_settings()
 	if key == "speed":

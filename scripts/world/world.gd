@@ -9,6 +9,7 @@ const SceneMap = preload("res://scripts/world/scene_map.gd")
 ## The scene shown (day 89: scenes are data in data/scenes/; only the Seine exists so far).
 const DEFAULT_SCENE := "seine"
 
+const TallLayer = preload("res://scripts/world/tall_layer.gd")
 const FriendWalk = preload("res://scripts/world/friend_walk.gd")
 const FirstSteps = preload("res://scripts/systems/first_steps.gd")
 const NpcScript = preload("res://scripts/world/npc.gd")
@@ -52,6 +53,7 @@ var footprints: Node2D       # day 216: prints in the snow
 var chimney_smoke: Node2D    # day 222: smoke from the chimneys
 var lamp_moths: Node2D       # day 224: moths round the lamps
 var river_mist: Node2D       # day 229: morning mist on the river
+var tall_layer: Node2D       # trees and lamp posts you can walk behind
 var friend_walk: Node2D      # day 250: somebody shows you round, on a first morning
 var season_layer: Node2D   # day 209: leaves, snow on the roofs, blossom
 var street_life: Node2D   # day 209: passers-by, traffic, pigeons
@@ -105,6 +107,9 @@ func _ready() -> void:
 	var tidier := LabelTidier.new()   # day 250: the names over the doors
 	tidier.world = self
 	add_child(tidier)
+	y_sort_enabled = true        # people, trees and the café table: whoever's lower down the screen is in front
+	tall_layer = TallLayer.new()
+	add_child(tall_layer)
 	greet_layer = GreetLayer.new()
 	add_child(greet_layer)
 	friend_walk = FriendWalk.new()
@@ -179,6 +184,7 @@ func rebuild() -> void:
 	overheard_layer.setup(self)
 	traces_layer.setup(self)
 	table_layer.setup(self)
+	tall_layer.setup(self)
 	greet_layer.setup(self)
 	_place_pet()
 	queue_redraw()
@@ -191,12 +197,13 @@ func _on_day_started(_d: int) -> void:
 		_season = Weather.season()
 		palette = Weather.seasonal_palette(Data.era(Game.era_id).get("palette", {}))
 		queue_redraw()
+		tall_layer.setup(self)
 	_update_light()
 
 
 func _draw() -> void:
 	if _ground == null:
-		_ground = Pixel.ground(scene.width(), scene.height(), palette, scene.tile_at)
+		_ground = Pixel.ground(scene.width(), scene.height(), palette, scene.ground_at)
 	draw_texture(_ground, Vector2.ZERO)
 	for b in scene.buildings:
 		if b.has("eras") and not b["eras"].has(Game.era_id):
@@ -206,6 +213,8 @@ func _draw() -> void:
 		if not scene.prop_in_era(p, Game.era_id):
 			continue   # v3.2: e.g. the Sacré-Cœur's scaffolding only from 1875
 		var kind := String(p["kind"])
+		if Props.TALL.has(kind):
+			continue   # tall_layer.gd: in with the people
 		if kind == "bouquiniste" and _lit > 0.0:
 			kind = "bouquiniste_shut"   # day 230: the green boxes are locked up for the night
 		draw_texture(Props.texture(kind, palette, int(p.get("variant", 0))), Vector2(int(p["x"]) * T, int(p["y"]) * T))
@@ -508,7 +517,7 @@ func is_solid_tile(t: Vector2i) -> bool:
 
 
 func is_solid_at(p: Vector2) -> bool:
-	return is_solid_tile(Vector2i(floori(p.x / T), floori(p.y / T)))
+	return scene.blocks(p)
 
 
 ## The location the player at `p` can use, or "".

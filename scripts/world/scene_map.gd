@@ -139,7 +139,7 @@ static func prop_in_era(p: Dictionary, era: String) -> bool:
 ## Day 122: props marked "solid" block their whole footprint, only in the eras they're there.
 func solid_prop_at(t: Vector2i, era: String) -> bool:
 	for p in props:
-		if p.get("solid", false) and prop_in_era(p, era) and _covers(p, t, 0):
+		if p.get("solid", false) and prop_in_era(p, era) and _covers(p, t, 0) and (not Props.TALL.has(p["kind"]) or _foot_of(p, t)):
 			return true
 	return false
 
@@ -152,6 +152,52 @@ func note_near(t: Vector2i, era: String) -> String:
 			if n != "":
 				return n
 	return ""
+
+
+## Is this tile the one a trunk of it stands on?
+func _foot_of(p: Dictionary, t: Vector2i) -> bool:
+	return Props.trunks(p["kind"]).any(func(r): return Vector2i(int(p["x"]) + int(r.get_center().x) / 16, int(p["y"]) + int(r.end.y - 1.0) / 16) == t)
+
+
+## Is a point, in pixels, inside something? Like is_solid, but a tree is only as wide as its trunk, so you can walk
+## behind it, in front of it and round it.
+func blocks(p: Vector2) -> bool:
+	var t := Vector2i(floori(p.x / 16.0), floori(p.y / 16.0))
+	var foot := false
+	for q in props:
+		if Props.TALL.has(q["kind"]) and prop_in_era(q, Game.era_id):
+			var at := Vector2(int(q["x"]), int(q["y"])) * 16.0
+			for r in Props.trunks(q["kind"]):
+				if Rect2(r.position + at, r.size).has_point(p):
+					return true
+			foot = foot or _foot_of(q, t)
+	if foot:
+		return false
+	if is_tree(t):
+		return Rect2(Vector2(t * 16) + Vector2(8.0 - Props.TRUNK.x / 2.0, 16.0 - Props.TRUNK.y), Props.TRUNK).has_point(p)
+	return is_solid(t)
+
+
+func is_tree(t: Vector2i) -> bool:
+	var ch := char_at(t)
+	return not slots.has(ch) and legend.get(ch, {}).get("tile", "") == "tree"
+
+
+## The ground to paint: under a tree it's whatever's round about, since the tree stands on it.
+func ground_at(x: int, y: int) -> Array:
+	if not is_tree(Vector2i(x, y)):
+		return tile_at(x, y)
+	var count := {}
+	var best := ["grass", (x + y) % 2]
+	for d in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+		var t: Vector2i = Vector2i(x, y) + d
+		if t.x < 0 or t.y < 0 or t.x >= width() or t.y >= height() or is_solid(t):
+			continue
+		var g := tile_at(t.x, t.y)
+		count[g[0]] = int(count.get(g[0], 0)) + 1
+		if int(count[g[0]]) > int(count.get(best[0], 0)) or not count.has(best[0]):
+			best = g
+	return best
 
 
 func _covers(p: Dictionary, t: Vector2i, margin: int) -> bool:

@@ -94,7 +94,7 @@ recovery point objective of 4 days or less.
 - **Day 182:** Sims-style leveling: you continue a story only with enough levels in the right
   attribute (charm, writing, painting…).
 
-### C. What exists (day 250)
+### C. What exists (day 251)
 
 **Engine.** Godot 4.8, GDScript, Windows ARM64 target (portable editor `C:\Tools\godot\godot.exe`).
 Autoloads `Data`, `Game`, `Pixel`, `Events`. All art generated at runtime from palette
@@ -248,6 +248,10 @@ morning (`friend`, `friend_walk`); the first supper, late rent and Saturday are 
 explained once (`how_you_are`); three lines at bedtime (`bedtime`); every life has a gift and a challenge from the real
 person (`nature`, `natures.json`). The street has a pavement and a road, nineteen kinds of day, at most three people outside
 a door and the rest inside (`whereabouts`), and on a doorstep A is always the door.
+**Trees and time (day 251).** People, trees and lamp posts are y-sorted (`tall_layer`); only a trunk is in the way
+(`SceneMap.blocks`); a tree has an outline and thins out when you're behind it. The clock is paused, slow (×¼), easy (×½),
+normal, fast or very fast (`pace`): keys 1 to 5 and P, LB, RB and Back, or the strip under the clock (`pace_strip`). It always
+stops behind a menu, the journal or a conversation.
 Rules: the first week never shuts what a story needs; an older save is as it was; pages stay under 110 words; everything
 works with a pad alone, and `tests/suites/hands.gd` and `tests/pad_player.gd` check that nothing holds you.
 
@@ -268,7 +272,7 @@ Kerlan, Montmartre 1925, the playthrough bot, life places); 179–188 more life 
 skill gates; 189–197 promotions, the Skill book, mentors, five more later chapters, Morrison's
 and Kerlan's stories deepened, decisions in later chapters; 198–206 the Gallery; 207–239 the street and the
 lives in depth, the café shift, the demons, Android; 240–248 the ten ideas, in this order: 1, 2 and 6, 3, 7, 9, 10,
-5, 8, 4; 249 a month of every life read through, and what it turned up; 250 the ways in, after the owner played it. Day-by-day detail:
+5, 8, 4; 249 a month of every life read through, and what it turned up; 250 the ways in, after the owner played it; 251 trees you can walk behind, and six speeds for the clock. Day-by-day detail:
 docs/progress/ and docs/DEVLOG.md.
 
 ### E. Working setup (as it was)
@@ -279,9 +283,9 @@ Windows PC through a device bridge (`C:\dev\sync-from-bundle.sh` applies
 plugin (`tools/run_tests_background.sh tests|smoke`) and in CI. Any setup that can run Godot
 headless works as well: `godot --headless --path . res://tests/test_runner.tscn`.
 
-### F. Next work (as planned on day 250)
+### F. Next work (as planned on day 251)
 
-1. The owner plays 0.5.0 on his phone, from a new life: is he still "thrown in there"? Is three-and-More too few? His picks
+1. The owner plays 0.5.1 on his phone, from a new life: is he still "thrown in there"? Is three-and-More too few? His picks
    from docs/CREATIVE_CHOICES.md, 13, 14 and 16 to 26.
 2. "See the ending first" is on the branch `idea/see-the-ending-first`. Bring it in when he asks.
 3. Tune what play shows: how often things survive (`data/legacy.json`), what Saturday expects (`Verdict.expected`), how strong
